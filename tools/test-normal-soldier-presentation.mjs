@@ -27,12 +27,12 @@ const leaked = JSON.parse(generated);
 leaked.soldiers.push({ normalSoldierId: 340 });
 assert.throws(() => validate(JSON.stringify(leaked)), /unsupported NORMAL Soldier presentation population/);
 const internalNames = await readJson('canonical/normal-soldier-localizations-ko.v1.json');
-for (const id of [806, 817, 819]) {
+for (const id of [340, 806, 817, 819]) {
   const admitted = internalNames.records.find(row => row.soldierId === id);
   if (!admitted) throw new Error(`Missing privately admitted fixture name ${id}`);
   for (const records of [[...localizations.records, admitted], [admitted, ...localizations.records.slice(1)]]) {
     const names = { ...localizations, records };
-    mustFail(`unauthorized public name endpoint ${id}`, () => render(identities, names));
+    assert.throws(() => render(identities, names), /NORMAL localization SP Soldier ID set does not exactly match identity/);
   }
   const leaked = JSON.parse(generated);
   leaked.soldiers[0].normalSoldierId = id;

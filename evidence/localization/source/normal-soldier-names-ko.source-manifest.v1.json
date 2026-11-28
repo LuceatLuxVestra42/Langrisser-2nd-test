@@ -44,6 +44,7 @@
     320,
     324,
     326,
+    340,
     402,
     410,
     413,
@@ -83,7 +84,7 @@
     1111,
     1113
   ],
-  "selectedRowCount": 59,
+  "selectedRowCount": 60,
   "excludedNonTargetIds": [
     100,
     101,
@@ -124,7 +125,6 @@
     337,
     338,
     339,
-    340,
     341,
     400,
     401,
@@ -195,11 +195,11 @@
     1117,
     1118
   ],
-  "claimScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and three internal NORMAL identities (806, 817, 819). This evidence does not establish the full NORMAL Soldier population.",
-  "extraction": "Preserved the original source byte-for-byte. Selected the 56 fixed SP→NORMAL targets and three approved internal NORMAL IDs by exact equality in the explicit SoldierID column. No name matching, ordering inference, ID arithmetic, or population expansion.",
+  "claimScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and four internal NORMAL identities (340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population.",
+  "extraction": "Preserved the original source byte-for-byte. Selected the 56 fixed SP→NORMAL targets and four approved internal NORMAL IDs (340, 806, 817, 819) by exact equality in the explicit SoldierID column. No name matching, ordering inference, ID arithmetic, or population expansion.",
   "knownLimitations": [
     "The source is a Project localization reference; its original upstream source/version and official Korean-server provenance are unverified.",
-    "Korean display labels for the 56 existing public NORMAL Soldier endpoints and three internal NORMAL identities (806, 817, 819). This evidence does not establish the full NORMAL Soldier population.",
+    "Korean display labels for the 56 existing public NORMAL Soldier endpoints and four internal NORMAL identities (340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population.",
     "The remaining source IDs are excluded from canonical admission. IDs 136 and 1039 remain provisional and excluded."
   ]
 }

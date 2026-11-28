@@ -7,8 +7,8 @@ import { loadPublicSoldierPopulation } from './validate-sp-soldier-relation.mjs'
 
 const SOURCE_PATH = 'evidence/localization/source/normal-soldier-names-ko.v1.txt';
 const EVIDENCE_PATH = 'evidence/localization/normal-soldier-names-ko.v1.json';
-const PRIVATE_IDS = [806, 817, 819];
-const CLAIM_SCOPE = 'Korean display labels for the 56 existing public NORMAL Soldier endpoints and three internal NORMAL identities (806, 817, 819). This evidence does not establish the full NORMAL Soldier population.';
+const PRIVATE_IDS = [340, 806, 817, 819];
+const CLAIM_SCOPE = 'Korean display labels for the 56 existing public NORMAL Soldier endpoints and four internal NORMAL identities (340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population.';
 const check = (condition, message) => {
   if (!condition) throw new Error(`NORMAL Soldier KO localization validation failed: ${message}`);
 };

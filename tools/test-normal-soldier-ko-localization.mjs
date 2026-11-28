@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { loadPublicNormalSoldierLocalization, parseNormalSoldierSource, validateNormalSoldierKoLocalization } from './validate-normal-soldier-ko-localization.mjs';
+import { loadPublicNormalSoldierLocalization, loadValidatedNormalSoldierKoLocalization, parseNormalSoldierSource, validateNormalSoldierKoLocalization } from './validate-normal-soldier-ko-localization.mjs';
 
 const sourcePath = 'evidence/localization/source/normal-soldier-names-ko.v1.txt';
 const evidencePath = 'evidence/localization/normal-soldier-names-ko.v1.json';
@@ -20,7 +20,7 @@ assert.equal(new Set(publicIds).size, 56);
 const publicIdentities = { schemaVersion: 1, records: publicIds.map(id => ({ entity: 'Soldier', id, variant: 'NORMAL' })) };
 const args = { soldiers, publicIdentities, canonical, evidence, manifest, rawSource };
 const approved = [
-  [806, '무녀', 149, 129], [817, '바람과 꽃을 찬송하는 자', 157, 137], [819, '산별 구조대', 159, 139],
+  [340, '상아 굴복자', 81, 61], [806, '무녀', 149, 129], [817, '바람과 꽃을 찬송하는 자', 157, 137], [819, '산별 구조대', 159, 139],
 ];
 const admittedIds = [...publicIds, ...approved.map(([id]) => id)].sort((a, b) => a - b);
 assert.deepEqual(canonical.records.map(row => row.soldierId), admittedIds);
@@ -38,9 +38,13 @@ for (const [id, nameKo, line, row] of approved) {
   });
 }
 const validated = validateNormalSoldierKoLocalization(args);
-assert.equal(validated.localizedCount, 59);
-assert.equal(validated.excludedCount, 109);
-const publicNames = (await loadPublicNormalSoldierLocalization()).normalLocalizations.records;
+assert.equal(validated.localizedCount, 60);
+assert.equal(validated.excludedCount, 108);
+const root = process.cwd();
+const full = await loadValidatedNormalSoldierKoLocalization(root);
+assert.deepEqual(full.canonical.records, canonical.records);
+assert.equal(full.result.localizedCount, 60);
+const publicNames = (await loadPublicNormalSoldierLocalization(root)).normalLocalizations.records;
 assert.deepEqual(publicNames.map(row => row.soldierId), publicIds);
 assert.deepEqual(publicNames.map(({ soldierId, nameKo }) => [soldierId, nameKo]),
   publicIds.map(id => [id, sourceRows.find(row => row.id === id).name]));
@@ -53,6 +57,25 @@ const fail = (change, pattern) => {
   change(input);
   assert.throws(() => validateNormalSoldierKoLocalization(input), pattern);
 };
+const row340 = rows => rows.find(row => row.soldierId === 340);
+const neighbor = sourceRows.find(row => row.line === 80);
+assert.deepEqual(neighbor, { id: 339, name: '불꽃 집행자', line: 80, row: 60 });
+fail(x => { row340(x.evidence.records).sourceLine = neighbor.line; }, /evidence locator or schema mismatch 340/);
+fail(x => {
+  row340(x.evidence.records).nameKo = neighbor.name;
+  row340(x.canonical.records).nameKo = neighbor.name;
+}, /source\/canonical name mismatch 340/);
+fail(x => { x.soldiers.records = x.soldiers.records.filter(row => row.id !== 340); }, /expected one registered NORMAL identity for 340/);
+fail(x => { x.soldiers.records.find(row => row.id === 340).variant = 'SP'; }, /expected one registered NORMAL identity for 340/);
+fail(x => { x.manifest.targetIds = x.manifest.targetIds.filter(id => id !== 340); }, /manifest approved target ID set mismatch/);
+fail(x => {
+  const rows = x.evidence.records;
+  const index = rows.findIndex(row => row.soldierId === 806);
+  rows[index] = structuredClone(row340(rows));
+  assert.equal(rows.length, 60);
+  assert.equal(rows.filter(row => row.soldierId === 340).length, 2);
+  assert.ok(!rows.some(row => row.soldierId === 806));
+}, /duplicate evidence ID/);
 fail(x => { x.canonical.records.pop(); }, /coverage mismatch/);
 fail(x => { x.canonical.records.push({ ...x.canonical.records[0], soldierId: 999999 }); }, /coverage mismatch/);
 fail(x => { x.canonical.records[1].soldierId = x.canonical.records[0].soldierId; }, /duplicate canonical ID/);
@@ -91,7 +114,7 @@ with818.manifest.targetIds = with818.manifest.targetIds.map(id => id === 819 ? 8
 with818.manifest.excludedNonTargetIds = with818.manifest.excludedNonTargetIds.map(id => id === 818 ? 819 : id).sort((a, b) => a - b);
 for (const doc of [with818.canonical, with818.evidence]) {
   doc.records.sort((a, b) => a.soldierId - b.soldierId);
-  assert.equal(doc.records.length, 59);
+  assert.equal(doc.records.length, 60);
   assert.deepEqual(doc.records.map(row => row.soldierId), with818.manifest.targetIds);
 }
 assert.equal(with818.publicIdentities.records.length, 56);

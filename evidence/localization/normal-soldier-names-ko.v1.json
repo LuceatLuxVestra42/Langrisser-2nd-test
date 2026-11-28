@@ -192,6 +192,15 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 340,
+      "nameKo": "상아 굴복자",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=340",
+      "sourceLine": 81,
+      "sourceRow": 61,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 402,
       "nameKo": "로열 그리폰",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",

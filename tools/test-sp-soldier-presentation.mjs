@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { loadPublicNormalSoldierLocalization } from './validate-normal-soldier-ko-localization.mjs';
 import { readFile } from 'node:fs/promises';
 import { renderSpSoldiers } from './generate.mjs';
@@ -25,12 +26,12 @@ const validate = (text, points = movePoints) => validateSpSoldierPresentation(id
 
 validate(generated);
 const internalNames = await readJson('canonical/normal-soldier-localizations-ko.v1.json');
-for (const id of [806, 817, 819]) {
+for (const id of [340, 806, 817, 819]) {
   const admitted = internalNames.records.find(row => row.soldierId === id);
   if (!admitted) throw new Error(`Missing privately admitted fixture name ${id}`);
   for (const records of [[...normalLocalizations.records, admitted], [admitted, ...normalLocalizations.records.slice(1)]]) {
     const names = { ...normalLocalizations, records };
-    mustFail(`unauthorized public name endpoint ${id}`, () => render(localizations, names));
+    assert.throws(() => render(localizations, names), /NORMAL localization SP Soldier ID set does not exactly match identity/);
   }
   const leaked = JSON.parse(generated);
   leaked.soldiers[0].normalSoldierId = id;
