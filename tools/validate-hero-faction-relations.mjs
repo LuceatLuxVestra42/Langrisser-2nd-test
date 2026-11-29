@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,7 +45,16 @@ const expectedEvidenceByHero = new Map([
   [60, [1, 8, 9]],
   [67, [5, 8]],
   [89, [2, 6, 11]],
+  [17, [4, 5, 7]], [18, [4, 7]], [20, [4, 5, 6]], [21, [4, 7]], [30, [3, 6]],
 ]);
+// Hero ID, Faction ID, HeroTagInfo row, RelatedHeros_ID offset in the pinned CN source.
+const batchMemberships = [
+  [17, 4, 3, 6], [17, 5, 4, 4], [17, 7, 6, 4],
+  [18, 4, 3, 7], [18, 7, 6, 8],
+  [20, 4, 3, 14], [20, 5, 4, 5], [20, 6, 5, 10],
+  [21, 4, 3, 8], [21, 7, 6, 7],
+  [30, 3, 2, 3], [30, 6, 5, 9],
+];
 const EXPECTED_FACTION_3_MEMBERSHIP = [29, 26, 27, 30, 31, 33, 34, 36, 22, 40, 41, 42, 37, 38, 72, 88, 83, 92, 94, 77, 75, 113, 112, 99161, 99174, 99175, 99178, 99179, 99180, 99189, 99192, 99198, 99205, 99219, 99237, 99238, 99239, 99240, 99248, 99249, 99250, 99261, 99263, 99265, 99271, 99274, 99275];
 const pairKey = (heroId, factionId) => `${heroId}:${factionId}`;
 const fail = (message) => { throw new Error(`Hero–Faction relation validation failed: ${message}`); };
@@ -64,7 +74,7 @@ export async function validateHeroFactionRelations(root = process.cwd()) {
     && evidence.semantics?.excludedField?.name === 'SuperHero_ID', 'membership source must be RelatedHeros_ID; SuperHero_ID is excluded');
   exactKeys(canonical, ['schemaVersion', 'scope', 'sourceEvidence', 'additionalSourceEvidence', 'membershipField', 'records'], 'relation canonical');
   check(canonical.schemaVersion === 1
-    && canonical.scope === 'Explicit CN ConfigData Hero-to-Faction memberships for the 29 existing presentation-slice Heroes plus independently admitted Hero 15 and 16 claims; exactly 31 Hero endpoints / 77 evidence-backed edges, without implying Full Detail or Publication eligibility.'
+    && canonical.scope === 'Explicit CN ConfigData Hero-to-Faction memberships for the original presentation slice and independently admitted Heroes 15, 16, 17, 18, 20, 21 and 30. Publication eligibility is determined separately.'
     && canonical.sourceEvidence === evidencePath
     && canonical.additionalSourceEvidence === hero15EvidencePath
     && canonical.membershipField === 'RelatedHeros_ID', 'canonical scope or provenance pointer drift');
@@ -128,6 +138,11 @@ export async function validateHeroFactionRelations(root = process.cwd()) {
     check(row.ID === factionId && row.RelatedHeros_ID[memberIndex] === 16, `Hero 16 Faction source mismatch for ${factionId}`);
     hero16Pairs.add(pairKey(16, factionId));
   }
+  for (const [heroId, factionId, rowIndex, offset] of batchMemberships) {
+    const row = evidence.records[rowIndex];
+    check(row?.ID === factionId && row.RelatedHeros_ID[offset] === heroId,
+      `Faction ${factionId} source position /${rowIndex}/RelatedHeros_ID/${offset} must contain Hero ${heroId}`);
+  }
   const admittedPairs = new Set([...expectedEvidencePairs, ...hero15SourcePairs, ...hero16Pairs]);
   const expectedPairs = new Set([...expectedByHero].flatMap(([heroId, factionIdsForHero]) => factionIdsForHero.map((factionId) => pairKey(heroId, factionId))));
 
@@ -152,7 +167,18 @@ export async function validateHeroFactionRelations(root = process.cwd()) {
   for (const [heroId, factionIdsForHero] of expectedByHero) {
     for (const factionId of factionIdsForHero) check(canonicalPairs.has(pairKey(heroId, factionId)), `visible Hero ${heroId} presentation relation ${factionId} is missing`);
   }
-  process.stdout.write('Hero–Faction relation owner: PASS (31 Canonical Heroes, 77 admitted edges; 29 presentation Heroes)\n');
+  // Preserve the ordered owner from #370 (blob 3a069291c8e6055d8ee45fd97026a1402d5135da).
+  const prefix = canonical.records.slice(0, 77).map(({ heroId, factionId, provenance }) => [heroId, factionId, provenance]);
+  check(createHash('sha256').update(JSON.stringify(prefix)).digest('hex') === '8435e21fd4a6aa74a9ec8e86fbc4a3530b45a042742e8149664c0d1946a88eb5',
+    'historical relation prefix order or provenance drift');
+  const suffix = canonical.records.slice(prefix.length);
+  check(suffix.length === batchMemberships.length, 'internal batch relation suffix length drift');
+  for (const [i, [heroId, factionId]] of batchMemberships.entries()) {
+    const row = suffix[i];
+    check(row.heroId === heroId && row.factionId === factionId,
+      `relation suffix index ${i}: expected ${heroId}:${factionId}, actual ${row.heroId}:${row.factionId}`);
+  }
+  process.stdout.write(`Hero–Faction relation owner: PASS (${new Set(canonical.records.map(row => row.heroId)).size} Canonical Heroes, ${canonicalPairs.size} admitted edges)\n`);
 }
 
 const invokedPath = process.argv[1] ? resolve(process.argv[1]) : '';
