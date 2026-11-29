@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "sourceScope": "CN ConfigData snapshot 2026-09-02",
+  "repository": "LuceatLuxVestra42/langrisser-future-guide",
+  "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+  "heroInfo": {
+    "path": "data/configdata/ConfigDataHeroInfo.json",
+    "blobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+    "bytes": 16894185
+  },
+  "records": [
+    {
+      "idLocator": "#/18/ID",
+      "ID": 19,
+      "rankLocator": "#/18/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/21/ID",
+      "ID": 22,
+      "rankLocator": "#/21/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/22/ID",
+      "ID": 23,
+      "rankLocator": "#/22/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/23/ID",
+      "ID": 24,
+      "rankLocator": "#/23/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/40/ID",
+      "ID": 41,
+      "rankLocator": "#/40/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/41/ID",
+      "ID": 42,
+      "rankLocator": "#/41/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/42/ID",
+      "ID": 43,
+      "rankLocator": "#/42/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/43/ID",
+      "ID": 44,
+      "rankLocator": "#/43/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/44/ID",
+      "ID": 45,
+      "rankLocator": "#/44/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/46/ID",
+      "ID": 47,
+      "rankLocator": "#/46/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/47/ID",
+      "ID": 48,
+      "rankLocator": "#/47/Rank",
+      "Rank": 2
+    },
+    {
+      "idLocator": "#/67/ID",
+      "ID": 69,
+      "rankLocator": "#/67/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/68/ID",
+      "ID": 70,
+      "rankLocator": "#/68/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/69/ID",
+      "ID": 71,
+      "rankLocator": "#/69/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/70/ID",
+      "ID": 72,
+      "rankLocator": "#/70/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/71/ID",
+      "ID": 73,
+      "rankLocator": "#/71/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/72/ID",
+      "ID": 74,
+      "rankLocator": "#/72/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/73/ID",
+      "ID": 75,
+      "rankLocator": "#/73/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/74/ID",
+      "ID": 76,
+      "rankLocator": "#/74/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/75/ID",
+      "ID": 77,
+      "rankLocator": "#/75/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/76/ID",
+      "ID": 78,
+      "rankLocator": "#/76/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/77/ID",
+      "ID": 79,
+      "rankLocator": "#/77/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/78/ID",
+      "ID": 80,
+      "rankLocator": "#/78/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/79/ID",
+      "ID": 81,
+      "rankLocator": "#/79/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/80/ID",
+      "ID": 82,
+      "rankLocator": "#/80/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/81/ID",
+      "ID": 83,
+      "rankLocator": "#/81/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/82/ID",
+      "ID": 84,
+      "rankLocator": "#/82/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/83/ID",
+      "ID": 85,
+      "rankLocator": "#/83/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/84/ID",
+      "ID": 86,
+      "rankLocator": "#/84/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/125/ID",
+      "ID": 131,
+      "rankLocator": "#/125/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/126/ID",
+      "ID": 132,
+      "rankLocator": "#/126/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/127/ID",
+      "ID": 133,
+      "rankLocator": "#/127/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/128/ID",
+      "ID": 134,
+      "rankLocator": "#/128/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/129/ID",
+      "ID": 135,
+      "rankLocator": "#/129/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/130/ID",
+      "ID": 136,
+      "rankLocator": "#/130/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/131/ID",
+      "ID": 137,
+      "rankLocator": "#/131/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/132/ID",
+      "ID": 138,
+      "rankLocator": "#/132/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/133/ID",
+      "ID": 139,
+      "rankLocator": "#/133/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/134/ID",
+      "ID": 140,
+      "rankLocator": "#/134/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/135/ID",
+      "ID": 141,
+      "rankLocator": "#/135/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/136/ID",
+      "ID": 142,
+      "rankLocator": "#/136/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/137/ID",
+      "ID": 143,
+      "rankLocator": "#/137/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/138/ID",
+      "ID": 144,
+      "rankLocator": "#/138/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/139/ID",
+      "ID": 145,
+      "rankLocator": "#/139/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/140/ID",
+      "ID": 146,
+      "rankLocator": "#/140/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/141/ID",
+      "ID": 147,
+      "rankLocator": "#/141/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/142/ID",
+      "ID": 148,
+      "rankLocator": "#/142/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/176/ID",
+      "ID": 99194,
+      "rankLocator": "#/176/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/177/ID",
+      "ID": 99195,
+      "rankLocator": "#/177/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/178/ID",
+      "ID": 99196,
+      "rankLocator": "#/178/Rank",
+      "Rank": 4
+    }
+  ],
+  "rankInfo": {
+    "path": "data/configdata/ConfigDataRankInfo.json",
+    "blobSha1": "c8a5bb9ece5e3d2869075da68c98f5e3e88f3c0b",
+    "definitions": [
+      {
+        "idLocator": "#/2/ID",
+        "ID": 2,
+        "labelLocator": "#/2/Desc",
+        "Desc": "R"
+      },
+      {
+        "idLocator": "#/3/ID",
+        "ID": 3,
+        "labelLocator": "#/3/Desc",
+        "Desc": "SR"
+      },
+      {
+        "idLocator": "#/4/ID",
+        "ID": 4,
+        "labelLocator": "#/4/Desc",
+        "Desc": "SSR"
+      }
+    ],
+    "bytes": 261
+  },
+  "scope": "Base rarity only. HeroInfo.Rank selects RankInfo.ID and its source label Desc.",
+  "selection": "First approved batch by ascending numeric Hero ID among index-only heroes with no admitted base rarity at cddaad528bc40041407cd19b50ef45b9a51d1ec1. Internal base rarity only."
+}
