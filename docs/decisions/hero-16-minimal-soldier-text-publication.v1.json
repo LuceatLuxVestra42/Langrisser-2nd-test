@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "APPROVED",
+  "heroId": 16,
+  "surface": "hero-minimal-detail-16",
+  "display": "TEXT_ONLY",
+  "placement": "sibling-after-forward-links-before-first-branch",
+  "soldiers": [
+    {
+      "namespace": "NORMAL",
+      "soldierId": 340,
+      "nameKo": "상아 굴복자"
+    }
+  ],
+  "approval": {
+    "source": "Direct user standing approval in the designated 이전 Work, 219fdc8d-940a-402c-a984-6acc0c1f8c50.",
+    "basis": "Existing Lance detail. The reviewed name follows the existing Soldier links as plain text, within the display scope established for Liana in #308."
+  }
+}

@@ -781,3 +781,41 @@ export function lanceSoldierForwardLinks({ relations, directEdges, identities, s
   requireClaim(isDeepStrictEqual(decision.soldiers, links), 'approved ordered destinations');
   return links;
 }
+
+export const lanceSoldierTextDecisionPath = 'docs/decisions/hero-16-minimal-soldier-text-publication.v1.json';
+
+export function lanceSoldierTextNames(rows, decision, { relations, identities, names }) {
+  function requireText(condition, reason) {
+    if (!condition) throw new Error('Lance Soldier text: ' + reason);
+  }
+  requireText(decision, 'publication decision missing');
+  requireText(decision.status === 'APPROVED', 'publication decision status');
+  requireText(decision.schemaVersion === 1 && decision.heroId === 16 && decision.surface === HERO_16_MINIMAL_DETAIL_FRAGMENT
+    && decision.display === 'TEXT_ONLY' && decision.placement === 'sibling-after-forward-links-before-first-branch'
+    && decision.approval?.source?.trim() && decision.approval?.basis?.trim(), 'publication scope');
+
+  const approvedKeys = [['NORMAL', 340]];
+  const keys = soldiers => soldiers.map(row => [row.namespace, row.soldierId]);
+  requireText(Array.isArray(decision.soldiers) && isDeepStrictEqual(keys(decision.soldiers), approvedKeys), 'decision keys');
+  const candidateKeys = keys(rows);
+  requireText(isDeepStrictEqual(candidateKeys, approvedKeys),
+    'packaged candidate keys differ from approved order: ' + JSON.stringify(candidateKeys));
+
+  return rows.map((row, index) => {
+    exactKeys(row, ['namespace', 'soldierId', 'nameKo'], 'Lance Soldier text candidate');
+    const { namespace, soldierId, nameKo } = row;
+    const edges = relations.filter(edge => edge.heroId === decision.heroId && edge.soldierId === soldierId);
+    requireText(edges.length === 1, 'direct relation missing or duplicated');
+    const pool = 'evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=16&soldierId=340';
+    requireText(edges[0].evidenceClass === 'A' && edges[0].evidencePoolLocator === pool
+      && isDeepStrictEqual(edges[0].provenance, [{ sourceKind: 'BASE_SOLDIER_HERO', sourceClass: 'DIRECT',
+        origin: { table: 'ConfigDataSoldierInfo', recordId: soldierId, recordKeyField: 'ID',
+          field: 'GetSoldierHeros_ID', fieldLocator: '/81/GetSoldierHeros_ID/2' } }]), 'direct provenance');
+    const endpoints = identities.filter(endpoint => endpoint.id === soldierId);
+    requireText(endpoints.length === 1 && endpoints[0].entity === 'Soldier' && endpoints[0].variant === namespace, 'NORMAL identity');
+    const labels = names.filter(label => label.soldierId === soldierId);
+    requireText(labels.length === 1 && labels[0].evidenceClass === 'A' && labels[0].nameKo === nameKo
+      && isDeepStrictEqual(decision.soldiers[index], row), 'reviewed Korean name or decision row');
+    return nameKo;
+  });
+}
