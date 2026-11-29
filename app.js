@@ -199,6 +199,21 @@ function fiveHeroBaseRarities() {
   ];
 }
 
+function tenHeroBaseRarities() {
+  return [
+    { cardHeroId: 31, sourceHeroId: 31, rankId: 3, label: 'SR' },
+    { cardHeroId: 34, sourceHeroId: 34, rankId: 3, label: 'SR' },
+    { cardHeroId: 35, sourceHeroId: 35, rankId: 3, label: 'SR' },
+    { cardHeroId: 36, sourceHeroId: 36, rankId: 3, label: 'SR' },
+    { cardHeroId: 38, sourceHeroId: 38, rankId: 4, label: 'SSR' },
+    { cardHeroId: 39, sourceHeroId: 39, rankId: 3, label: 'SR' },
+    { cardHeroId: 49, sourceHeroId: 49, rankId: 3, label: 'SR' },
+    { cardHeroId: 51, sourceHeroId: 51, rankId: 4, label: 'SSR' },
+    { cardHeroId: 54, sourceHeroId: 54, rankId: 4, label: 'SSR' },
+    { cardHeroId: 57, sourceHeroId: 57, rankId: 4, label: 'SSR' },
+  ];
+}
+
 function formatBaseRarity(row) {
   return `등급 · ${row.label}`;
 }
@@ -1577,13 +1592,19 @@ try {
   const data = await response.json();
   const expected = new Map([[31,['소피아',434,'성광의 베일']],[34,['키리카제',297,'삿갓']],[35,['안젤리카',425,'만능 공구 모자']],[36,['실버울프',414,'의적의 가면']],[38,['제리올&레이라',455,'나의 수호자']],[39,['페라키아',411,'악몽의 속삭임']],[49,['파나',429,'스칼렛 윈드']],[51,['셀파닐',293,'카콘시스의 왕관']],[54,['리스틸',490,'마혈의 투구']],[57,['윌러',472,'은하 제독']]]);
   if (data?.schemaVersion !== 1 || !Array.isArray(data.heroes) || data.heroes.length !== expected.size) throw new Error('Unsupported ten-Hero Minimal Detail batch publication scope');
+  const rarityRows = tenHeroBaseRarities();
+  if (rarityRows.length !== data.heroes.length || rarityRows.some((row, i) =>
+    row.cardHeroId !== data.heroes[i].heroId || row.sourceHeroId !== row.cardHeroId)) throw new Error('Ten-Hero Minimal Detail rarity attribution mismatch');
   const navigation = new Map();
-  for (const hero of data.heroes) {
+  for (const [i, hero] of data.heroes.entries()) {
+    const tenRarity = rarityRows[i];
     const [nameKo, equipmentId, equipmentNameKo] = expected.get(hero.heroId) ?? [];
     if (!nameKo || hero.nameKo !== nameKo || hero.exclusiveEquipment?.equipmentId !== equipmentId || hero.exclusiveEquipment?.nameKo !== equipmentNameKo
       || Object.keys(hero).sort().join(',') !== 'exclusiveEquipment,heroId,nameKo'
       || Object.keys(hero.exclusiveEquipment ?? {}).sort().join(',') !== 'effectDescriptionKo,equipmentId,nameKo' || !hero.exclusiveEquipment.effectDescriptionKo?.trim() || navigation.has(hero.heroId)) throw new Error('Malformed or out-of-scope ten-Hero Minimal Detail record');
-    navigation.set(hero.heroId, renderHeroMinimalDetailView({ schemaVersion: 1, heroes: [hero] }, heroMinimalDetailTenBatchContainers.get(hero.heroId), { heroId: hero.heroId, nameKo, equipmentId, equipmentNameKo }));
+    navigation.set(hero.heroId, renderHeroMinimalDetailView({ schemaVersion: 1, heroes: [hero] }, heroMinimalDetailTenBatchContainers.get(hero.heroId), {
+      heroId: hero.heroId, nameKo, equipmentId, equipmentNameKo, profileLines: [formatBaseRarity(tenRarity)],
+    }));
   }
   heroMinimalDetailTenBatchNavigation = navigation;
   heroMinimalDetailTenBatchIds = new Set(navigation.keys());

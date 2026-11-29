@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "sourceScope": "CN ConfigData snapshot 2026-09-02",
+  "repository": "LuceatLuxVestra42/langrisser-future-guide",
+  "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+  "heroInfo": {
+    "path": "data/configdata/ConfigDataHeroInfo.json",
+    "blobSha1": "728daab3370f0c7779449663ea02e638677944d4"
+  },
+  "records": [
+    {
+      "idLocator": "#/30/ID",
+      "ID": 31,
+      "rankLocator": "#/30/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/33/ID",
+      "ID": 34,
+      "rankLocator": "#/33/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/34/ID",
+      "ID": 35,
+      "rankLocator": "#/34/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/35/ID",
+      "ID": 36,
+      "rankLocator": "#/35/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/37/ID",
+      "ID": 38,
+      "rankLocator": "#/37/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/38/ID",
+      "ID": 39,
+      "rankLocator": "#/38/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/48/ID",
+      "ID": 49,
+      "rankLocator": "#/48/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/50/ID",
+      "ID": 51,
+      "rankLocator": "#/50/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/53/ID",
+      "ID": 54,
+      "rankLocator": "#/53/Rank",
+      "Rank": 4
+    },
+    {
+      "idLocator": "#/56/ID",
+      "ID": 57,
+      "rankLocator": "#/56/Rank",
+      "Rank": 4
+    }
+  ],
+  "rankInfo": {
+    "path": "data/configdata/ConfigDataRankInfo.json",
+    "blobSha1": "c8a5bb9ece5e3d2869075da68c98f5e3e88f3c0b",
+    "definitions": [
+      {
+        "idLocator": "#/3/ID",
+        "ID": 3,
+        "labelLocator": "#/3/Desc",
+        "Desc": "SR"
+      },
+      {
+        "idLocator": "#/4/ID",
+        "ID": 4,
+        "labelLocator": "#/4/Desc",
+        "Desc": "SSR"
+      }
+    ]
+  },
+  "scope": "Base rarity only. HeroInfo.Rank selects RankInfo.ID and its source label Desc."
+}
