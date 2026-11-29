@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "decisionType": "TEN_HERO_MINIMAL_BASE_RARITY",
+  "status": "APPROVED",
+  "approval": {
+    "role": "USER",
+    "quote": "이번 10명과 이후 30명·최대 50명씩의 적격 배치에 대해, 기존 영웅 상세의 기본 희귀도 수용·한 줄 공개·필수 검사 통과 시 정상 병합을 계속 직접 승인해"
+  },
+  "surface": "HERO_MINIMAL_DETAIL",
+  "position": "AFTER_REVIEWED_NAME_BEFORE_OWN_EXCLUSIVE_EQUIPMENT",
+  "sourceScope": "CN ConfigData snapshot 2026-09-02",
+  "heroes": [
+    {
+      "heroId": 31,
+      "rankId": 3,
+      "label": "SR"
+    },
+    {
+      "heroId": 34,
+      "rankId": 3,
+      "label": "SR"
+    },
+    {
+      "heroId": 35,
+      "rankId": 3,
+      "label": "SR"
+    },
+    {
+      "heroId": 36,
+      "rankId": 3,
+      "label": "SR"
+    },
+    {
+      "heroId": 38,
+      "rankId": 4,
+      "label": "SSR"
+    },
+    {
+      "heroId": 39,
+      "rankId": 3,
+      "label": "SR"
+    },
+    {
+      "heroId": 49,
+      "rankId": 3,
+      "label": "SR"
+    },
+    {
+      "heroId": 51,
+      "rankId": 4,
+      "label": "SSR"
+    },
+    {
+      "heroId": 54,
+      "rankId": 4,
+      "label": "SSR"
+    },
+    {
+      "heroId": 57,
+      "rankId": 4,
+      "label": "SSR"
+    }
+  ]
+}

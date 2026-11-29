@@ -109,3 +109,73 @@ export function validateHeroMinimalDetailBatch({ generatedText, inputs }) {
   }
   return data;
 }
+
+export const tenRarityEvidencePath = 'evidence/source/hero-rarity-31-34-35-36-38-39-49-51-54-57.v1.json';
+export const tenRarityDecisionPath = 'docs/decisions/hero-31-34-35-36-38-39-49-51-54-57-minimal-rarity-publication.v1.json';
+// Each tuple names a HeroInfo ID, its observed array index and its numeric Rank.
+const tenRaritySource = [
+  [31, 30, 3], [34, 33, 3], [35, 34, 3], [36, 35, 3], [38, 37, 4],
+  [39, 38, 3], [49, 48, 3], [51, 50, 4], [54, 53, 4], [57, 56, 4],
+];
+export const tenRarityIds = tenRaritySource.map(([heroId]) => heroId);
+const rarityScope = 'CN ConfigData snapshot 2026-09-02';
+const retainedRanks = 'evidence/source/configdata/ConfigDataRankInfo.json';
+
+export function validateTenRarityOwner(evidence, rankInfo, identities, owner) {
+  if (evidence.schemaVersion !== 1 || evidence.sourceScope !== rarityScope
+    || evidence.repository !== 'LuceatLuxVestra42/langrisser-future-guide'
+    || evidence.commit !== '6475e63ee23d18adf733756c26a14fa9e3ed662c'
+    || evidence.heroInfo.path !== 'data/configdata/ConfigDataHeroInfo.json'
+    || evidence.heroInfo.blobSha1 !== '728daab3370f0c7779449663ea02e638677944d4'
+    || evidence.rankInfo.path !== 'data/configdata/ConfigDataRankInfo.json'
+    || evidence.rankInfo.blobSha1 !== 'c8a5bb9ece5e3d2869075da68c98f5e3e88f3c0b'
+    || evidence.records.length !== tenRaritySource.length || evidence.rankInfo.definitions.length !== 2) {
+    throw new Error('Ten-Hero rarity pinned source metadata or excerpt scope mismatch');
+  }
+  for (const [i, [id, label]] of [[3, 'SR'], [4, 'SSR']].entries()) {
+    const def = evidence.rankInfo.definitions[i];
+    if (def.ID !== id || def.idLocator !== `#/${id}/ID` || def.labelLocator !== `#/${id}/Desc`
+      || def.Desc !== label || rankInfo[id]?.ID !== id || rankInfo[id]?.Desc !== label) {
+      throw new Error('Ten-Hero RankInfo definition mismatch for Rank ' + id);
+    }
+  }
+  for (const [i, [heroId, index, rank]] of tenRaritySource.entries()) {
+    const row = evidence.records[i];
+    if (row.ID !== heroId || row.idLocator !== `#/${index}/ID` || row.rankLocator !== `#/${index}/Rank`) {
+      throw new Error('Hero ' + heroId + ' rarity source ID or locator mismatch');
+    }
+    if (row.Rank !== rank) throw new Error(`Hero ${heroId} source Rank expected ${rank}, actual ${row.Rank}`);
+  }
+  if (owner.schemaVersion !== 1 || owner.sourceScope !== rarityScope) throw new Error('Ten-Hero rarity Owner scope mismatch');
+  return evidence.records.map(({ ID, Rank }, i) => {
+    const matches = owner.records.filter(row => row.heroId === ID);
+    const [row] = matches;
+    if (matches.length !== 1 || !identities.records.some(hero => hero.heroId === ID) || row.rankId !== Rank
+      || row.provenance?.rank !== tenRarityEvidencePath + '#/records/' + i + '/Rank') {
+      throw new Error('Hero ' + ID + ' rarity Owner rank attribution mismatch');
+    }
+    if (row.label !== rankInfo[Rank].Desc || row.provenance?.label !== `${retainedRanks}#/${Rank}/Desc`) {
+      throw new Error('Hero ' + ID + ' rarity Owner label attribution mismatch');
+    }
+    return row;
+  });
+}
+
+export function validateTenRarityDecision(decision, ownerRows) {
+  if (!decision) throw new Error('Ten-Hero rarity publication decision missing');
+  if (decision.status !== 'APPROVED') throw new Error('Ten-Hero rarity publication status: ' + decision.status);
+  exactKeys(decision, ['schemaVersion','decisionType','status','approval','surface','position','sourceScope','heroes'], 'Ten-Hero rarity decision');
+  if (decision.schemaVersion !== 1 || decision.decisionType !== 'TEN_HERO_MINIMAL_BASE_RARITY'
+    || decision.approval?.role !== 'USER' || !decision.approval.quote?.trim()
+    || decision.sourceScope !== rarityScope || decision.surface !== 'HERO_MINIMAL_DETAIL'
+    || decision.position !== 'AFTER_REVIEWED_NAME_BEFORE_OWN_EXCLUSIVE_EQUIPMENT'
+    || decision.heroes.length !== tenRaritySource.length) throw new Error('Ten-Hero rarity publication scope mismatch');
+  for (const [i, row] of decision.heroes.entries()) {
+    exactKeys(row, ['heroId','rankId','label'], 'Ten-Hero approved rarity');
+    const owner = ownerRows[i];
+    if (row.heroId !== tenRarityIds[i] || row.heroId !== owner.heroId || row.rankId !== owner.rankId || row.label !== owner.label) {
+      throw new Error('Ten-Hero rarity approval attribution for Hero ' + tenRarityIds[i]);
+    }
+  }
+  return decision.heroes;
+}

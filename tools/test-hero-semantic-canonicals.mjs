@@ -225,6 +225,11 @@ try {
   await mutateAndExpectFailure('canonical/hero-rarities.v1.json', doc => {
     doc.records.find(row => row.heroId === 17).provenance.rank = doc.records.find(row => row.heroId === 18).provenance.rank;
   }, 'adjacent Owner provenance', /Hero 17 base rarity Owner attribution mismatch/, 'tools/validate.mjs');
+  await mutateAndExpectFailure('evidence/source/hero-rarity-31-34-35-36-38-39-49-51-54-57.v1.json', doc => {
+    const a = doc.records.find(row => row.ID === 34), b = doc.records.find(row => row.ID === 54);
+    [a.Rank, b.Rank] = [b.Rank, a.Rank];
+  }, 'swapped source Rank values', /Hero 34 source Rank expected 3, actual 4/, 'tools/validate.mjs');
+
   const factionRelationTests = spawnSync(process.execPath, ['tools/test-hero-faction-relations.mjs'], { cwd: repo, encoding: 'utf8' });
   assertExecution(factionRelationTests, 'Hero–Faction relation regression tests');
   if (factionRelationTests.status !== 0) throw new Error(`Hero–Faction relation regression tests failed:\n${factionRelationTests.stdout ?? ''}\n${factionRelationTests.stderr ?? ''}`);
