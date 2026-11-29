@@ -4761,6 +4761,25 @@
     },
     {
       "heroId": 16,
+      "soldierId": 340,
+      "evidenceClass": "A",
+      "evidencePoolLocator": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=16&soldierId=340",
+      "provenance": [
+        {
+          "sourceKind": "BASE_SOLDIER_HERO",
+          "sourceClass": "DIRECT",
+          "origin": {
+            "table": "ConfigDataSoldierInfo",
+            "recordId": 340,
+            "recordKeyField": "ID",
+            "field": "GetSoldierHeros_ID",
+            "fieldLocator": "/81/GetSoldierHeros_ID/2"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 16,
       "soldierId": 402,
       "evidenceClass": "A",
       "evidencePoolLocator": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=16&soldierId=402",
