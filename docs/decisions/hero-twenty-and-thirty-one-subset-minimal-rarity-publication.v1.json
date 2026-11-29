@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "decisionType": "TWENTY_AND_THIRTY_ONE_SUBSET_BASE_RARITY",
+  "status": "APPROVED",
+  "approval": {
+    "role": "USER",
+    "quote": "이번 10명과 이후 30명·최대 50명씩의 적격 배치에 대해, 기존 영웅 상세의 기본 희귀도 수용·한 줄 공개·필수 검사 통과 시 정상 병합을 계속 직접 승인해"
+  },
+  "surface": "HERO_MINIMAL_DETAIL",
+  "position": "AFTER_REVIEWED_NAME_BEFORE_OWN_EXCLUSIVE_EQUIPMENT",
+  "sourceScope": "CN ConfigData snapshot 2026-09-02",
+  "consumers": [
+    {
+      "path": "generated/hero-minimal-detail-batch-58-59-61-62-63-64-65-66-87-88-91-92-93-94-95-96-97-98-99-100.v1.json",
+      "heroes": [
+        {
+          "heroId": 58,
+          "rankId": 3,
+          "label": "SR"
+        },
+        {
+          "heroId": 59,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 61,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 62,
+          "rankId": 3,
+          "label": "SR"
+        },
+        {
+          "heroId": 63,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 64,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 65,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 66,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 87,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 88,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 91,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 92,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 93,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 94,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 95,
+          "rankId": 3,
+          "label": "SR"
+        },
+        {
+          "heroId": 96,
+          "rankId": 3,
+          "label": "SR"
+        },
+        {
+          "heroId": 97,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 98,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 100,
+          "rankId": 4,
+          "label": "SSR"
+        }
+      ]
+    },
+    {
+      "path": "generated/hero-minimal-detail-thirty-one-batch.v1.json",
+      "heroes": [
+        {
+          "heroId": 99164,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99165,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99166,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99167,
+          "rankId": 3,
+          "label": "SR"
+        },
+        {
+          "heroId": 99168,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99169,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99170,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99171,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99172,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99173,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99174,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99175,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99176,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99177,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99178,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99179,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99180,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99181,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99182,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99183,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99184,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99185,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99186,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99187,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99188,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99189,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99190,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99191,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99192,
+          "rankId": 4,
+          "label": "SSR"
+        },
+        {
+          "heroId": 99193,
+          "rankId": 4,
+          "label": "SSR"
+        }
+      ]
+    }
+  ]
+}

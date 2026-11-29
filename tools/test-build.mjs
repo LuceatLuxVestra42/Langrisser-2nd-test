@@ -1,3 +1,4 @@
+import { subsetRarityEvidencePath, subsetRarityDecisionPath, validateSubsetRarityOwner, validateSubsetRarityDecision } from './hero-twenty-and-thirty-one-subset-rarity-contract.mjs';
 import { ordinaryCanonical, ordinaryDecision, ordinaryEvidence, ordinaryPublic, ordinaryPublicV2, ordinaryDecisionV2, ordinaryDecisionV3, ordinaryPublicV3, ordinaryDecisionV4, ordinaryPublicV4, ordinaryDecisionV5, ordinaryPublicV5 } from './hero-16-ordinary-skills-publication-contract.mjs';
 import { lanceTalentDecision, lanceTalentPublic } from './hero-16-talent-publication-contract.mjs';
 import { HERO_15_SOLDIER_TEXT_DECISION, HERO_15_SOLDIER_TEXT_PUBLIC } from './hero-15-soldier-text-publication-contract.mjs';
@@ -144,9 +145,56 @@ async function checkHeroDetailBuildFailures() {
     const swappedThirtySource = app.replace('cardHeroId: 101, sourceHeroId: 101', 'cardHeroId: 101, sourceHeroId: 99161')
       .replace('cardHeroId: 99161, sourceHeroId: 99161', 'cardHeroId: 99161, sourceHeroId: 101');
     assert.throws(() => checkBatchRarityCandidates(swappedThirtySource, thirtyApproved, 'thirtyHeroBaseRarities'), /actual card 101 \/ source 99161/);
+    const subsetEvidence = await json(subsetRarityEvidencePath);
+    const subsetDecision = await json(subsetRarityDecisionPath);
+    const checkSubsetOwner = (source, canonical) => validateSubsetRarityOwner(source, rankInfo, identities, canonical);
+    const subsetOwner = checkSubsetOwner(subsetEvidence, owner);
+    const subsetRows = validateSubsetRarityDecision(subsetDecision, subsetOwner);
+    const swappedRanks = structuredClone(subsetEvidence);
+    const rank59 = swappedRanks.records.find(row => row.ID === 59);
+    const rank99167 = swappedRanks.records.find(row => row.ID === 99167);
+    [rank59.Rank, rank99167.Rank] = [rank99167.Rank, rank59.Rank];
+    assert.throws(() => checkSubsetOwner(swappedRanks, owner), /Hero 59 source Rank expected 4, actual 3/);
+    const subsetLocator = structuredClone(subsetEvidence);
+    subsetLocator.records[0].rankLocator = '#/149/Rank';
+    assert.throws(() => checkSubsetOwner(subsetLocator, owner), /Hero 58 rarity source ID or locator mismatch/);
+    for (const [heroId, field, otherId] of [[58, 'rank', 99167], [99167, 'label', 59]]) {
+      const altered = structuredClone(owner);
+      altered.records.find(row => row.heroId === heroId).provenance[field] =
+        altered.records.find(row => row.heroId === otherId).provenance[field];
+      assert.throws(() => checkSubsetOwner(subsetEvidence, altered), new RegExp(`Hero ${heroId} rarity Owner ${field} attribution mismatch`));
+    }
+    assert.throws(() => validateSubsetRarityDecision(undefined, subsetOwner), /Subset rarity publication decision missing/);
+    assert.throws(() => validateSubsetRarityDecision({ ...subsetDecision, status: 'PENDING' }, subsetOwner), /Subset rarity publication status: PENDING/);
+    const subsetApproval = structuredClone(subsetDecision);
+    subsetApproval.consumers[1].heroes.find(row => row.heroId === 99193).heroId = 99197;
+    assert.throws(() => validateSubsetRarityDecision(subsetApproval, subsetOwner), /Subset rarity approval attribution for Hero 99193/);
+    for (const otherId of [58, 59]) {
+      const swapped = app.replace(`cardHeroId: ${otherId}, sourceHeroId: ${otherId}`, `cardHeroId: ${otherId}, sourceHeroId: 99167`)
+        .replace('cardHeroId: 99167, sourceHeroId: 99167', `cardHeroId: 99167, sourceHeroId: ${otherId}`);
+      assert.throws(() => checkBatchRarityCandidates(swapped, subsetRows[0], 'twentyHeroBaseRarities'),
+        new RegExp(`actual card ${otherId} / source 99167`));
+      assert.throws(() => checkBatchRarityCandidates(swapped, subsetRows[1], 'thirtyOneSubsetBaseRarities'),
+        new RegExp(`actual card 99167 / source ${otherId}`));
+    }
+    const last = "{ cardHeroId: 99193, sourceHeroId: 99193, rankId: 4, label: 'SSR' }";
+    const excluded = last.replaceAll('99193', '99197');
+    for (const [replacement, diagnostic] of [[last + ', ' + excluded, /candidate count/], [excluded, /expected card 99193, actual card 99197/]]) {
+      assert.throws(() => checkBatchRarityCandidates(app.replace(last, replacement), subsetRows[1], 'thirtyOneSubsetBaseRarities'), diagnostic);
+    }
+    const checkSubsetDom = (copy, probe = false) =>
+      checkPackagedBatchRarity(normalPackage, html, copy, approved, tenApproved, thirtyApproved, subsetRows, probe);
+    const missingCard = app.replace('const subsetRarity = rarityById.get(hero.heroId);',
+      'if (hero.heroId === 99197) continue; const subsetRarity = rarityById.get(hero.heroId);');
+    await assert.rejects(checkSubsetDom(missingCard), /Thirty-One-Hero Minimal Detail IDs do not match/);
+    const extraParagraph = app.replace('profileLines: subsetRarity ? [formatBaseRarity(subsetRarity)] : []',
+      'profileLines: subsetRarity ? [formatBaseRarity(subsetRarity)] : ["등급 · SSR"]');
+    await assert.rejects(checkSubsetDom(extraParagraph), /Unapproved rarity paragraph for Hero 99197/);
+    const fixed99167 = app.replace('return `등급 · ${row.label}`;', 'return row.cardHeroId === 99167 ? "등급 · SR" : `등급 · ${row.label}`;');
+    await assert.rejects(checkSubsetDom(fixed99167, true), /rarity label for Hero 99167/);
     const constant99161 = app.replace('return `등급 · ${row.label}`;', 'return row.cardHeroId === 99161 ? "등급 · SSR" : `등급 · ${row.label}`;');
-    await assert.rejects(checkPackagedBatchRarity(normalPackage, html, constant99161, approved, tenApproved, thirtyApproved, true), /rarity label for Hero 99161/);
-    for (const heroId of [38, 99161]) {
+    await assert.rejects(checkPackagedBatchRarity(normalPackage, html, constant99161, approved, tenApproved, thirtyApproved, subsetRows, true), /rarity label for Hero 99161/);
+    for (const heroId of [38, 99161, 99193]) {
       const misplaced = app.replace('for (const text of profileLines)', `for (const text of heroId === ${heroId} ? [] : profileLines)`)
         .replace('article.append(equipment, effect);', `article.append(equipment, effect);
           if (heroId === ${heroId}) for (const text of profileLines) {
@@ -154,16 +202,20 @@ async function checkHeroDetailBuildFailures() {
             line.textContent = text;
             article.append(line);
           }`);
-      await assert.rejects(checkPackagedBatchRarity(normalPackage, html, misplaced, approved, tenApproved, thirtyApproved),
+      await assert.rejects(checkPackagedBatchRarity(normalPackage, html, misplaced, approved, tenApproved, thirtyApproved, subsetRows),
         new RegExp('paragraph position for Hero ' + heroId));
     }
     const constant38 = app.replace('return `등급 · ${row.label}`;', 'return row.cardHeroId === 38 ? "등급 · SSR" : `등급 · ${row.label}`;');
-    await assert.rejects(checkPackagedBatchRarity(normalPackage, html, constant38, approved, tenApproved, thirtyApproved, true), /rarity label for Hero 38/);
+    await assert.rejects(checkPackagedBatchRarity(normalPackage, html, constant38, approved, tenApproved, thirtyApproved, subsetRows, true), /rarity label for Hero 38/);
     for (const [path, hash] of [
+      [HERO_MINIMAL_DETAIL_TWENTY_BATCH_PATH, '99de1bc8f72ec04ff555117bc99af0a07406cebb5d851ab6baa39b9d25ceaf59'],
+      [HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH_PATH, 'bad82a3426e14dfcd2b4ebbd3baa2a1c31462f3b50f3cdbead800af55dcf9005'],
+      [HERO_MINIMAL_DETAIL_FORTY_BATCH_PATH, '84543e65ddd9080cd8091a9020eebd9865d8426bde80bc0e4c5627045611502f'],
       [HERO_MINIMAL_DETAIL_THIRTY_BATCH_PATH, '2bbe730891683caf2b6595b426d5e5295e588762b292c781d36c6e8f2f9dbdb3'],
       [HERO_MINIMAL_DETAIL_BATCH_PATH, '20d99f0a1fdded2db6194e8d46ffaf902547356f326a88bf373dcc90ad253fe7'],
       [HERO_MINIMAL_DETAIL_TEN_BATCH_PATH, 'a3ebccc82a578a6660e770d020b22702e8f1b235e76e67f6f4b3e8a5f99cbf98'],
     ]) assert.equal(createHash('sha256').update(await readFile(join(normalPackage, path))).digest('hex'), hash);
+    console.log(`Twenty and thirty-one subset ${mode}: source/Owner attribution, approval, unfiltered candidates, probes, card order and unranked card PASS`);
     console.log(`Thirty-Hero rarity ${mode}: source Rank/locator, Owner rank/label, approval, swapped source, hardcoded label and DOM position PASS`);
     console.log(`Ten-Hero rarity ${mode}: independent source, both Owner pointers, decision boundaries, source swap, label probes and position PASS`);
     const swapped = app.replace('cardHeroId: 17, sourceHeroId: 17', 'cardHeroId: 17, sourceHeroId: 18')
@@ -172,9 +224,9 @@ async function checkHeroDetailBuildFailures() {
     assert.throws(() => checkBatchRarityCandidates(swapped, approved), /expected card 17, actual card 17 \/ source 18/);
     const misplaced = app.replace('  for (const text of profileLines)', '  article.append(equipment, effect);\n  for (const text of profileLines)')
       .replace('  article.append(equipment, effect);\n  if (talent)', '  if (talent)');
-    await assert.rejects(checkPackagedBatchRarity(normalPackage, html, misplaced, approved, tenApproved, thirtyApproved), /paragraph position for Hero 17/);
+    await assert.rejects(checkPackagedBatchRarity(normalPackage, html, misplaced, approved, tenApproved, thirtyApproved, subsetRows), /paragraph position for Hero 17/);
     const hardcoded = app.replace('등급 · ${row.label}', '등급 · SR');
-    await assert.rejects(checkPackagedBatchRarity(normalPackage, html, hardcoded, approved, tenApproved, thirtyApproved, true), /rarity label for Hero 17/);
+    await assert.rejects(checkPackagedBatchRarity(normalPackage, html, hardcoded, approved, tenApproved, thirtyApproved, subsetRows, true), /rarity label for Hero 17/);
     console.log(`Five-Hero rarity ${mode}: locator, Owner, missing/PENDING decision, source swap, DOM position and formatter label probe PASS`);
   }
   assert.deepEqual(await readFile(join(normalPackage, 'app.js')), approvedApp);
