@@ -54,7 +54,7 @@ for (const [appPath, lines] of [
   ['app.js', ['등급 · SR', '진영 · 빛의 군단 · 제국의 빛 · 전략의 대가', '중국어명 · 兰斯 / 영문명 · Lance', '성우 · 모가미 츠구오']],
 ]) {
   const app = await readFile(appPath, 'utf8');
-  const functions = [...(appPath === 'app.js' ? ['makeAnchor','renderMinimalDetailList','renderSoldierCommandTable'] : []), 'renderHeroMinimalDetailView', 'renderHero16MinimalDetailView'].map(name => extractFunction(app, name));
+  const functions = [...(appPath === 'app.js' ? ['renderLanceSoldierName','makeAnchor','renderMinimalDetailList','renderSoldierCommandTable'] : []), 'renderHeroMinimalDetailView', 'renderHero16MinimalDetailView'].map(name => extractFunction(app, name));
   const element = tag => ({ tag, children: [], addEventListener() {}, append(...nodes) { this.children.push(...nodes); },
     replaceChildren(...nodes) { this.children = nodes; } });
   let target;
@@ -63,9 +63,9 @@ for (const [appPath, lines] of [
   const container = element('div');
   const navigation = render(JSON.parse(generatedText), container);
   const [card] = container.children;
-  const existing = appPath === 'app.js' ? card.children.slice(0, -2) : card.children;
-  if (appPath === 'app.js') assert.deepEqual(card.children.slice(-2).map(node => [node.tag, node.textContent]),
-    [['p','전직 · 호크 나이트 → 드래곤 나이트'], ['p','전직 · 호크 나이트 → 소드맨']]);
+  const existing = appPath === 'app.js' ? card.children.slice(0, -3) : card.children;
+  if (appPath === 'app.js') assert.deepEqual(card.children.slice(-3).map(node => [node.tag, node.textContent]),
+    [['p','상아 굴복자'], ['p','전직 · 호크 나이트 → 드래곤 나이트'], ['p','전직 · 호크 나이트 → 소드맨']]);
   const profile = appPath === 'app.js' ? existing.slice(0, -11) : existing;
   if (appPath === 'app.js') {
     const soldierSection = existing.at(-1);

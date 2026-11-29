@@ -600,6 +600,12 @@ function renderMinimalDetailList(title, labels) {
   return section;
 }
 
+function renderLanceSoldierName(row) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = row.nameKo;
+  return paragraph;
+}
+
 function renderHero16MinimalDetailView(data, container) {
   const jobPath = document.createElement('p');
   jobPath.textContent = '전직 · 호크 나이트 → 하이랜더';
@@ -765,6 +771,9 @@ function renderHero16MinimalDetailView(data, container) {
     paragraph.textContent = text;
     return paragraph;
   });
+  const soldierNames = [
+    { namespace: 'NORMAL', soldierId: 340, nameKo: '상아 굴복자' },
+  ].map(renderLanceSoldierName);
   const soldiers = renderMinimalDetailList('일반 3티어 용병 (일부)', []);
   for (const [nameKo, fragment] of [
     ['근위창병', 'normal-soldier-115'],
@@ -785,7 +794,7 @@ function renderHero16MinimalDetailView(data, container) {
       '등급 · SR', '진영 · 빛의 군단 · 제국의 빛 · 전략의 대가',
       '중국어명 · 兰斯 / 영문명 · Lance', '성우 · 모가미 츠구오',
     ],
-  }, null, null, [jobPath, discipline, bonds, ...finalPaths, command, heart, ...bondDescriptions, soldiers, ...firstBranches]);
+  }, null, null, [jobPath, discipline, bonds, ...finalPaths, command, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]);
 }
 
 async function loadHero16Talent(card) {

@@ -9,12 +9,12 @@ import { createServer } from 'node:http';
 import { readFile, mkdtemp, mkdir, rm, cp, writeFile, symlink, copyFile, rename } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildSite, publicSitePaths, validatePublicSiteDirectory } from './build.mjs';
+import { buildSite, renderPackagedLanceSoldierText, publicSitePaths, validatePublicSiteDirectory } from './build.mjs';
 import { TRAINING_TECH_DECISION_RECORD_PATH } from './soldier-training-tech-presentation-contract.mjs';
 import { EXCLUSIVE_EQUIPMENT_HERO_NAVIGATION_PATH, EXCLUSIVE_EQUIPMENT_HERO_PUBLICATION_PATH } from './exclusive-equipment-hero-navigation-contract.mjs';
 import { slotGoldDecisionPath, bondKeyDecisionPath, HERO_15_INTEGRATED_PUBLICATION_PATH, HERO_15_MINIMAL_DETAIL_PATH } from './hero-15-integrated-publication-contract.mjs';
 import { HERO_15_TALENT_PUBLIC_PATH } from './hero-15-talent-publication-contract.mjs';
-import { lanceEffectFreeze, lanceEffectDecision, lanceGoldDecision, HERO_16_JOB_PATH_DECISION, HERO_16_PROFILE_DECISION, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH } from './hero-16-integrated-publication-contract.mjs';
+import { lanceSoldierTextDecisionPath, lanceEffectFreeze, lanceEffectDecision, lanceGoldDecision, HERO_16_JOB_PATH_DECISION, HERO_16_PROFILE_DECISION, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH } from './hero-16-integrated-publication-contract.mjs';
 import { HERO_MINIMAL_DETAIL_BATCH_PATH, HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TEN_BATCH_PATH, HERO_MINIMAL_DETAIL_TEN_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-ten-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TWENTY_BATCH_PATH, HERO_MINIMAL_DETAIL_TWENTY_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-twenty-batch-contract.mjs';
@@ -76,6 +76,57 @@ async function checkHeroDetailBuildFailures() {
   // Filter the checkout once. Each negative case still receives its own writable source copy.
   const normalSource = join(temp, 'approved-source');
   await cp(process.cwd(), normalSource, { recursive: true, filter: path => path !== join(process.cwd(), '.git') });
+
+  // Exercise both package entry points with a stale cache key. In verify mode
+  // the source app stays approved: only the app in the package is changed.
+  const rowLiteral = "{ namespace: 'NORMAL', soldierId: 340, nameKo: '상아 굴복자' }";
+  const otherKey = rowLiteral.replace('340', '115');
+  const original = approvedApp.toString('utf8');
+  assert.equal(original.split(rowLiteral).length, 2);
+  for (const [label, replacement, expectedKeys] of [
+    ['substituted', otherKey, [['NORMAL', 115]]],
+    ['added', rowLiteral + ', ' + otherKey, [['NORMAL', 340], ['NORMAL', 115]]],
+  ]) {
+    for (const mode of modes) {
+      const dir = await mkdtemp(join(temp, 'lance-text-key-'));
+      const source = join(dir, 'source');
+      const destination = join(dir, 'package');
+      await cp(normalSource, source, { recursive: true });
+      if (mode === '--verify-dir') await cp(normalPackage, destination, { recursive: true });
+      await writeFile(join(mode === '--verify-dir' ? destination : source, 'app.js'), original.replace(rowLiteral, replacement));
+      const result = run(source, mode, destination);
+      assert.equal(result.status, 1, result.stderr);
+      assert.ok(result.stderr.includes('Error: Lance Soldier text: packaged candidate keys differ from approved order: '
+        + JSON.stringify(expectedKeys)), result.stderr);
+      console.log(`Lance ${mode}: rejected ${label} packaged Soldier text key before cache validation`);
+      await rm(dir, { recursive: true });
+    }
+  }
+
+  // Normal Build above has checked the Owner. Mutate just the consumer input or
+  // the paragraph placement in a renderer copy, without rebuilding the site.
+  const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
+  const textDecision = await readJson(lanceSoldierTextDecisionPath);
+  const detail = await readJson(HERO_16_MINIMAL_DETAIL_PATH);
+  const owners = {
+    relations: (await readJson('canonical/hero-soldier-relations.v1.json')).records,
+    identities: (await readJson('canonical/soldiers.v1.json')).records,
+    names: (await readJson('canonical/normal-soldier-localizations-ko.v1.json')).records,
+  };
+  const checkText = (sourceApp, inputs = owners) => renderPackagedLanceSoldierText(sourceApp, detail, textDecision, inputs);
+  assert.deepEqual(checkText(original).names, ['상아 굴복자']);
+  assert.throws(() => checkText(original, { ...owners, relations: owners.relations.filter(row =>
+    !(row.heroId === 16 && row.soldierId === 340)) }), /Lance Soldier text: direct relation missing or duplicated/);
+  const namePlacement = 'soldiers, ...soldierNames, ...firstBranches';
+  for (const parent of ['soldiers.children[1]', 'soldiers']) {
+    const moved = original.replace(namePlacement, `(${parent}.append(...soldierNames), soldiers), ...firstBranches`);
+    assert.notEqual(moved, original);
+    assert.throws(() => checkText(moved), /Lance Soldier text must be a sibling after the forward links section/);
+  }
+  const anchor = original.replace("function renderLanceSoldierName(row) {\n  const paragraph = document.createElement('p')",
+    "function renderLanceSoldierName(row) {\n  const paragraph = document.createElement('a')");
+  assert.notEqual(anchor, original);
+  assert.throws(() => checkText(anchor), /Lance Soldier TEXT_ONLY paragraph/);
 
   const skillDecisionPath = 'docs/decisions/hero-15-minimal-ordinary-skills-publication.v1.json';
   const templatePath = 'canonical/casting-law-template-raw-details.v1.json';
@@ -174,6 +225,10 @@ async function checkHeroDetailBuildFailures() {
   }
   const keyDecision = 'docs/decisions/hero-16-minimal-bond-key-icons-publication.v1.json';
   const cases = [
+    { name: 'Lance Soldier text decision absent', decisionPath: lanceSoldierTextDecisionPath,
+      error: () => 'Error: Lance Soldier text: publication decision missing' },
+    { name: 'Lance Soldier text decision pending', decisionPath: lanceSoldierTextDecisionPath,
+      mutate: decision => { decision.status = 'PENDING'; }, error: () => 'Error: Lance Soldier text: publication decision status' },
     ...[
       ['reference missing', 'input.references = []', 'Heart selection reference mismatch'],
       ['Liana raw detail', 'input.details = [goldDocuments.get(heartDetails).records.find(row => row.heroId === 15)]', 'Heart detail attribution mismatch'],
@@ -941,7 +996,7 @@ function lianaFetterInput(path, union) {
   function moveListAfterNextTotal(index) {
     return `const nodes = [...bonds.children]; [nodes[${index}],nodes[${index+1}]] = [nodes[${index+1}],nodes[${index}]]; bonds.replaceChildren(...nodes);\n` + afterBondPanel;
   }
-  const branchLayout = '[jobPath, discipline, bonds, ...finalPaths, command, heart, ...bondDescriptions, soldiers, ...firstBranches]';
+  const branchLayout = '[jobPath, discipline, bonds, ...finalPaths, command, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]';
   const rendererCases = [
     ...[
       ['rows exchanged', '[rows[0], rows[1]] = [rows[1], rows[0]]'],
@@ -989,8 +1044,8 @@ function lianaFetterInput(path, union) {
     ['Lance displayed movement labels exchanged', 'Lance successor Job movement mismatch: ' + dragonPath,
       finalMovementRows, finalMovementRows.replace('비행','기마').replace(royalPath+' · 기본 사거리 1 · 기마',royalPath+' · 기본 사거리 1 · 비행')],
     ['Lance obsolete first final job paragraph', 'Lance old final job paragraph occurrence: ' + dragonPath,
-      'command, heart, ...bondDescriptions, soldiers, ...firstBranches]);',
-      "command, heart, ...bondDescriptions, soldiers, ...firstBranches, Object.assign(document.createElement('p'), {textContent: '" + dragonPath + "'})]);"],
+      'command, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]);',
+      "command, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches, Object.assign(document.createElement('p'), {textContent: '" + dragonPath + "'})]);"],
     ['Lance bond 4 Gate of Fate number', 'Lance bond 4 rendered Gate of Fate number or text',
       '유대 4 · 나암과 함께 운명의문 4 클리어', '유대 4 · 나암과 함께 운명의문 5 클리어'],
     ['Lance bond 5 Gate of Fate number', 'Lance bond 5 rendered Gate of Fate number or text',
@@ -999,7 +1054,7 @@ function lianaFetterInput(path, union) {
       appParagraphs(['유대 4 · 나암과 함께 운명의문 4 클리어','유대 5 · 쉐리와 함께 운명의문 5 클리어']),
       appParagraphs(['유대 5 · 쉐리와 함께 운명의문 5 클리어','유대 4 · 나암과 함께 운명의문 4 클리어'])],
     ['Lance bond description order', 'Lance bond description placement after Heart Fetter',
-      'command, heart, ...bondDescriptions, soldiers, ...firstBranches]', 'command, heart, ...bondDescriptions.reverse(), soldiers, ...firstBranches]'],
+      'command, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]', 'command, heart, ...bondDescriptions.reverse(), soldiers, ...soldierNames, ...firstBranches]'],
     ['Lance bond 3 missing elite', 'Lance bond description rendered text',
       '란스를 출전시켜 시공의 균열 3-1[정예] 클리어', '란스를 출전시켜 시공의 균열 3-1 클리어'],
     ['10418 renderer threshold','10418 rendered Korean text',windList,
@@ -1012,8 +1067,8 @@ function lianaFetterInput(path, union) {
     ['Lance Heart incoming direction','Lance Heart effect text',dragonFour,dragonFour.replace('받는','주는')],
     ['Lance Heart incoming sign','Lance Heart effect text',royalFour,royalFour.replace('-10%','+10%')],
     ['Lance Heart threshold','Lance Heart effect text',royalSeven,royalSeven.replace('미만','이하')],
-    ['Lance Heart position only','Lance Heart placement after command','[jobPath, discipline, bonds, ...finalPaths, command, heart, ...bondDescriptions, soldiers, ...firstBranches]',
-      '[jobPath, heart, discipline, bonds, ...finalPaths, command, ...bondDescriptions, soldiers, ...firstBranches]'],
+    ['Lance Heart position only','Lance Heart placement after command','[jobPath, discipline, bonds, ...finalPaths, command, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]',
+      '[jobPath, heart, discipline, bonds, ...finalPaths, command, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]'],
 
     ['Lance defense and magic defense values swapped','Soldier Command values: 방어',lanceDefense,
       "['방어', '', '+10%'],\n    ['마방', '+10%', '+25%']"],
@@ -1021,9 +1076,9 @@ function lianaFetterInput(path, union) {
     ...[['aria-label','name'],['aria-description','description']].map(([attribute,label]) =>
       ['Lance blank cell '+attribute,'Lance base magic defense accessible '+label,'cell.textContent = value;',
         "cell.textContent = value; if (stat === '마방' && value === '') cell.setAttribute('"+attribute+"','+0%');"]),
-    ['Lance command additional paragraph','Soldier Command table structure','...finalPaths, command, heart, ...bondDescriptions, soldiers, ...firstBranches]);',
-      "...finalPaths, (command.append(document.createElement('p')), command), heart, ...bondDescriptions, soldiers, ...firstBranches]);"],
-    ['Lance command section moved','Lance command must immediately follow second final job paragraph','...finalPaths, command, heart, ...bondDescriptions, soldiers, ...firstBranches]);','command, ...finalPaths, heart, ...bondDescriptions, soldiers, ...firstBranches]);'],
+    ['Lance command additional paragraph','Soldier Command table structure','...finalPaths, command, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]);',
+      "...finalPaths, (command.append(document.createElement('p')), command), heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]);"],
+    ['Lance command section moved','Lance command must immediately follow second final job paragraph','...finalPaths, command, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]);','command, ...finalPaths, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]);'],
     ['Lance bond totals exchanged', 'Lance bond total paragraph attribution',
       appParagraphs(['유대 1 · Lv.2~10 합계 골드 118,600','유대 2 · Lv.2~10 합계 골드 383,500']),
       appParagraphs(['유대 1 · Lv.2~10 합계 골드 383,500','유대 2 · Lv.2~10 합계 골드 118,600'])],
