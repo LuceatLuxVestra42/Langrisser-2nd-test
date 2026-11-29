@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "APPROVED",
+  "heroId": 16,
+  "surface": "hero-minimal-detail-16",
+  "mode": "NORMAL",
+  "placement": "consecutive-plain-paragraphs-after-bond-gold-before-soldier-command",
+  "nameDecision": "docs/decisions/hero-16-minimal-final-job-paths-publication.v1.json",
+  "movementDecision": "docs/decisions/hero-16-minimal-final-job-movement-publication.v1.json",
+  "predecessorEvidence": [
+    "evidence/source/jobs/hero16-first-job-branches-rank.v1.json",
+    "evidence/source/jobs/hero16-job-path-rank.v1.json"
+  ],
+  "successorEvidence": "evidence/source/jobs/hero16-final-job-rank.v1.json",
+  "paths": [
+    {
+      "predecessor": [
+        161,
+        403,
+        3
+      ],
+      "successor": [
+        164,
+        405,
+        4
+      ],
+      "textKo": "전직 · T3 드래곤 나이트 → T4 드래곤 마스터 · 기본 사거리 1 · 비행 · 이동력 5"
+    },
+    {
+      "predecessor": [
+        162,
+        302,
+        3
+      ],
+      "successor": [
+        165,
+        306,
+        4
+      ],
+      "textKo": "전직 · T3 하이랜더 → T4 로열 나이트 · 기본 사거리 1 · 기마 · 이동력 5"
+    }
+  ],
+  "approval": {
+    "source": "Direct user standing approval in the designated 이전 Work, 219fdc8d-940a-402c-a984-6acc0c1f8c50.",
+    "basis": "Existing final advancement paragraphs with movement attributes, as implemented for Liana in #297."
+  }
+}

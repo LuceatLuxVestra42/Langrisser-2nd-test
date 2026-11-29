@@ -73,7 +73,7 @@ for (const [appPath, lines] of [
     assert.deepEqual(soldierSection.children[1].children.map(item => item.children[0].href),
       [115,324,423,419,402].map(id => '#normal-soldier-' + id));
     assert.deepEqual(existing.slice(-9,-7).map(node => node.textContent),
-      ['전직 · 드래곤 나이트 → 드래곤 마스터 · 기본 사거리 1 · 비행 · 이동력 5','전직 · 하이랜더 → 로열 나이트 · 기본 사거리 1 · 기마 · 이동력 5']);
+      ['전직 · T3 드래곤 나이트 → T4 드래곤 마스터 · 기본 사거리 1 · 비행 · 이동력 5','전직 · T3 하이랜더 → T4 로열 나이트 · 기본 사거리 1 · 기마 · 이동력 5']);
     assert.deepEqual(existing.slice(-5,-1).map(node => [node.tag, node.textContent]),
       [['p', '유대 2 · 레벨 30 달성'], ['p', '유대 3 · 란스를 출전시켜 시공의 균열 3-1[정예] 클리어'],
        ['p', '유대 4 · 나암과 함께 운명의문 4 클리어'], ['p', '유대 5 · 쉐리와 함께 운명의문 5 클리어']]);

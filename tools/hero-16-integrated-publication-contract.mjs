@@ -212,7 +212,7 @@ export function finalJobPathLines(decision, memberships, edges, expected, locali
           + ['predecessor','successor'][role] + ' Job ' + jobId);
       }
       const matches = localizations.records.filter(row => row.jobId === jobId);
-      if (matches.length !== 1 || matches[0].nameKo !== names[index][role]) throw new Error('Hero 16 final Job localization mismatch');
+      if (matches.length !== 1 || matches[0].evidenceClass !== 'A' || matches[0].nameKo !== names[index][role]) throw new Error('Hero 16 final Job localization mismatch');
       return matches[0].nameKo;
     });
     return {predecessor, successor, textKo:'전직 · ' + labels.join(' → ')};
@@ -295,6 +295,53 @@ export function validateJobPathRankEvidence(evidence) {
 
 export function validateBranchRankEvidence(evidence) {
   return validateRankExcerpt(evidence, branchSuccessorRanks);
+}
+
+export const finalRankEvidence = 'evidence/source/jobs/hero16-final-job-rank.v1.json';
+export const finalRankDecision = 'docs/decisions/hero-16-minimal-final-job-rank-publication.v1.json';
+const finalSuccessorRanks = [
+  { jobId: 405, locator: '/256/Rank', rank: 4 },
+  { jobId: 306, locator: '/195/Rank', rank: 4 },
+];
+
+export function validateFinalRankEvidence(evidence) {
+  return validateRankExcerpt(evidence, finalSuccessorRanks);
+}
+
+export function finalJobRankLines(edges, predecessors, successors, movementLines, decision) {
+  if (!decision) throw new Error('Lance final Rank decision missing');
+  if (decision.status !== 'APPROVED') throw new Error('Lance final Rank decision status');
+  if (decision.schemaVersion !== 1 || decision.heroId !== 16 || decision.surface !== HERO_16_MINIMAL_DETAIL_FRAGMENT
+    || decision.mode !== 'NORMAL' || decision.placement !== 'consecutive-plain-paragraphs-after-bond-gold-before-soldier-command'
+    || decision.nameDecision !== finalJobPathDecision || decision.movementDecision !== finalMovementDecision
+    || !isDeepStrictEqual(decision.predecessorEvidence, [branchRankEvidence, jobPathRankEvidence])
+    || decision.successorEvidence !== finalRankEvidence || !decision.approval?.source?.trim() || !decision.approval?.basis?.trim()) {
+    throw new Error('Lance final Rank publication scope');
+  }
+  if (![edges, predecessors, successors, movementLines, decision.paths].every(rows => rows?.length === finalSuccessorRanks.length)) {
+    throw new Error('Lance final Rank path count');
+  }
+  const expectedPredecessors = [branchSuccessorRanks[0], jobPathRanks[1]];
+  return edges.map((edge, i) => {
+    const { predecessorConnectionId, predecessorJobId, successorConnectionId, successorJobId } = edge;
+    const from = predecessors[i];
+    const to = successors[i];
+    for (const [role, jobId, row, expected] of [
+      ['predecessor', predecessorJobId, from, expectedPredecessors[i]],
+      ['successor', successorJobId, to, finalSuccessorRanks[i]],
+    ]) {
+      if (row?.jobId !== jobId) {
+        throw new Error(`Lance final ${successorConnectionId} Rank ${role}: expected Job ${jobId}, actual Job ${row?.jobId}`);
+      }
+      if (!isDeepStrictEqual(row, expected)) throw new Error('Lance final Rank consumer locator or value for Job ' + jobId);
+    }
+    // The movement owner has already authenticated the names, direction and full suffix of this line.
+    const textKo = movementLines[i].replace('전직 · ', '전직 · T' + from.rank + ' ').replace(' → ', ' → T' + to.rank + ' ');
+    const path = { predecessor: [predecessorConnectionId, predecessorJobId, from.rank],
+      successor: [successorConnectionId, successorJobId, to.rank], textKo };
+    if (!isDeepStrictEqual(decision.paths[i], path)) throw new Error('Lance final Rank approved path ' + successorConnectionId);
+    return textKo;
+  });
 }
 
 function validateRankExcerpt(evidence, expectedRows) {
