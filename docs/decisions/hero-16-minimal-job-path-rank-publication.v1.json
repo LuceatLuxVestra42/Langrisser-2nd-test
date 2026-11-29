@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "status": "APPROVED",
+  "heroId": 16,
+  "surface": "hero-minimal-detail-16",
+  "placement": "paragraph-immediately-after-equipment-effect-before-central-discipline",
+  "evidence": "evidence/source/jobs/hero16-job-path-rank.v1.json",
+  "nameDecision": "docs/decisions/hero-16-minimal-job-path-publication.v1.json",
+  "endpoints": [
+    {
+      "connectionId": 160,
+      "jobId": 401,
+      "rank": 2
+    },
+    {
+      "connectionId": 162,
+      "jobId": 302,
+      "rank": 3
+    }
+  ],
+  "textKo": "전직 · T2 호크 나이트 → T3 하이랜더",
+  "approval": {
+    "source": "Direct user standing approval in the designated 이전 Work, 219fdc8d-940a-402c-a984-6acc0c1f8c50.",
+    "basis": "The existing advancement paragraph uses ConfigDataJobInfo.Rank in the display type implemented for Liana in #297."
+  }
+}
