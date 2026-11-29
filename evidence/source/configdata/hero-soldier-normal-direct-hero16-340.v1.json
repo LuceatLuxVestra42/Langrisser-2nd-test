@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "claimType": "hero-soldier-normal-direct-relations",
+  "evidenceClass": "A",
+  "canonical": false,
+  "generated": false,
+  "productionRuntimeDependency": false,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSoldierInfo.json",
+    "gitBlobSha1": "23649493c4d4c602e8d990db7bb5fade11747cc3",
+    "sha256": "8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4",
+    "sourceVersionStatus": "unknown"
+  },
+  "selection": "Select only the approved Hero ID at the recorded array element of the NORMAL Soldier. Retain the entire source array for re-verification.",
+  "limitation": "Internal direct relation only. Other array elements, SP inheritance and publication require separate decisions.",
+  "records": [
+    {
+      "recordLocator": "/81",
+      "rawFields": {
+        "ID": 340,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          14,
+          16,
+          20,
+          53,
+          66,
+          95,
+          127,
+          144,
+          99186,
+          99192,
+          99195,
+          99202,
+          99208,
+          99215,
+          99221,
+          99226,
+          99227,
+          99233,
+          99256,
+          99263,
+          99273,
+          99277,
+          99282,
+          99284,
+          99286
+        ]
+      },
+      "claim": {
+        "heroId": 16,
+        "soldierId": 340,
+        "fieldLocator": "/81/GetSoldierHeros_ID/2"
+      }
+    }
+  ]
+}

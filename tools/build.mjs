@@ -1,4 +1,4 @@
-import { validateLanceDirectRelations, lanceEvidencePath } from './validate-hero-soldier-relations.mjs';
+import { validateLanceDirectRelations, readLanceDirectEvidence } from './validate-hero-soldier-relations.mjs';
 import { generateOrdinarySkills, ordinaryPublic, ordinaryPublicV2, ordinaryPublicV3, ordinaryPublicV4, ordinaryPublicV5, validateOrdinaryPublic } from './hero-16-ordinary-skills-publication-contract.mjs';
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -1148,7 +1148,8 @@ const forwardInputs = {
   destinations: (await readJson('generated/normal-soldiers.v1.json')).soldiers,
   decision: await readLevelDecision(lanceForwardDecisionPath),
 };
-validateLanceDirectRelations(forwardInputs.relations, await readJson(lanceEvidencePath), forwardInputs.source, forwardInputs.identities, forwardInputs.names);
+forwardInputs.directEdges = validateLanceDirectRelations(forwardInputs.relations, await readLanceDirectEvidence(),
+  forwardInputs.source, forwardInputs.identities, forwardInputs.names, heroIdentities.records);
 const forwardLinks = lanceSoldierForwardLinks(forwardInputs);
 await Promise.all([validateHero15FetterReferences(), validateHero15FetterRawDetails(), validateHero15HeartFetterRawDetails()]);
 await validateHero15HeartFetterRawConditions();

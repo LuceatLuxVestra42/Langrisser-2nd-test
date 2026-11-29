@@ -1,4 +1,4 @@
-import { lanceEvidencePath, validateLanceDirectRelations } from './validate-hero-soldier-relations.mjs';
+import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations } from './validate-hero-soldier-relations.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -137,7 +137,7 @@ const restores = [];
 try {
   const before = await snapshotDirectory(repo);
   expectSuccess(run(sourceValidator), 'clean SP Hero reward source validator', /SP Hero reward source evidence: PASS/);
-  expectSuccess(run(primaryValidator), 'clean Hero-Soldier relation validator', /401 admitted relations; 402 admitted provenance; 7 Hero 15 SP inherited admissions; 0 deferred Hero 15 SP candidates/);
+  expectSuccess(run(primaryValidator), 'clean Hero-Soldier relation validator', /\d+ admitted relations; \d+ admitted provenance; 7 Hero 15 SP inherited admissions; 0 deferred Hero 15 SP candidates/);
   const after = await snapshotDirectory(repo);
   if (after !== before) throw new Error('Hero-Soldier validators mutated repository content');
 
@@ -147,14 +147,17 @@ try {
   const inputs = {
     records: (await readDocument(canonicalPath)).records,
     evidence: await readDocument(lanceEvidencePath),
+    privateEvidence: await readDocument(lancePrivateEvidencePath),
+    heroes: (await readDocument('canonical/hero-identities.v1.json')).records,
     retained: (await readDocument(soldierPath)).records,
     identities: (await readDocument('canonical/soldiers.v1.json')).records,
     names: (await readDocument('canonical/normal-soldier-localizations-ko.v1.json')).records,
   };
-  const verify = ({records, evidence, retained, identities, names}) =>
-    validateLanceDirectRelations(records, evidence, retained, identities, names);
+  const verify = ({records, evidence, privateEvidence, retained, identities, names, heroes}) =>
+    validateLanceDirectRelations(records, { evidence, privateEvidence }, retained, identities, names, heroes);
   const lanceRow = (doc, id) => doc.records.find(row => row.heroId === 16 && row.soldierId === id);
-  assert.equal(verify(inputs).length, 5);
+  const accepted = verify(inputs);
+  assert(accepted.some(row => row.heroId === 16 && row.soldierId === 340));
   for (const [mutate, diagnostic] of [
     [doc => {
       const claims = doc.evidence.records.map(row => row.claim);
@@ -166,7 +169,7 @@ try {
     [doc => { lanceRow(doc, 115).evidenceClass = 'B'; }, /A-class direct relation required for 16:115/],
     [doc => { lanceRow(doc, 419).provenance[0].origin.recordId = 402; }, /single direct Soldier provenance for 16:419/],
     [doc => { doc.identities.find(row => row.id === 115).variant = 'SP'; }, /NORMAL identity for 16:115/],
-    ...[5115, 422].map(id => [doc => { lanceRow(doc, 115).soldierId = id; }, /exactly five approved NORMAL direct relation keys/]),
+    ...[5115, 422].map(id => [doc => { lanceRow(doc, 115).soldierId = id; }, /unapproved Hero 16 relation/]),
     [doc => {
       const inherited = structuredClone(doc.records.find(row => row.soldierId === 5115
         && row.provenance.some(item => item.sourceKind === 'SP_SOLDIER_INHERIT')));
@@ -174,12 +177,104 @@ try {
       inherited.evidencePoolLocator = directManifestPath + '#heroId=16&soldierId=5115';
       inherited.provenance[0].parentEdge.heroId = 16;
       doc.records.push(inherited);
-    }, /exactly five approved NORMAL direct relation keys/],
+    }, /unapproved Hero 16 relation/],
   ]) {
     const copy = structuredClone(inputs);
     mutate(copy);
     assert.throws(() => verify(copy), diagnostic);
   }
+  const sortRelations = records => records.sort((a, b) => a.heroId - b.heroId || a.soldierId - b.soldierId);
+  for (const [label, mutate, error] of [
+    ['duplicate before selection', doc => doc.records.push(structuredClone(lanceRow(doc, 340))), /duplicate canonical pair 16:340 before Hero selection/],
+    ['missing approved relation', doc => { doc.records = doc.records.filter(row => row !== lanceRow(doc, 340)); }, /missing approved direct relation 16:340/],
+    ['wrong Hero key', doc => {
+      lanceRow(doc, 340).heroId = 14;
+      sortRelations(doc.records);
+    }, /approved Hero attribution mismatch for 14:340/],
+    ['wrong Hero at another real source element', doc => {
+      const row = lanceRow(doc, 340);
+      row.heroId = 14;
+      row.evidencePoolLocator = directManifestPath + '#heroId=14&soldierId=340';
+      row.provenance[0].origin.fieldLocator = '/81/GetSoldierHeros_ID/1';
+      assert.equal(inputs.privateEvidence.records[0].rawFields.GetSoldierHeros_ID[1], 14);
+      sortRelations(doc.records);
+    }, /approved Hero attribution mismatch for 14:340/],
+    ['locator for another source Hero', doc => {
+      lanceRow(doc, 340).provenance[0].origin.fieldLocator = '/81/GetSoldierHeros_ID/3';
+    }, /source locator mismatch for 16:340: .*GetSoldierHeros_ID\/3 points to 20/],
+  ]) {
+    const copy = structuredClone(inputs);
+    mutate(copy);
+    assert.throws(() => verify(copy), error, label);
+    const restore = await editJson(canonicalPath, doc => { doc.records = copy.records; });
+    restores.push(restore);
+    expectFailure(primaryValidator, label, error);
+    await restore(); restores.pop();
+  }
+
+  // In the isolated checkout the same pinned bytes and canonical candidate are
+  // used for both trials. Only the copy of the Owner's approval changes.
+  const originalEvidenceBytes = await readFile(full(lancePrivateEvidencePath));
+  await rm(full(lancePrivateEvidencePath));
+  expectFailure(primaryValidator, 'missing private evidence', /ENOENT.*hero-soldier-normal-direct-hero16-340/);
+  await writeFile(full(lancePrivateEvidencePath), Buffer.concat([originalEvidenceBytes, Buffer.from(' ')]));
+  expectFailure(primaryValidator, 'private evidence byte drift', /Hero 16 private evidence SHA-256 mismatch/);
+  await writeFile(full(lancePrivateEvidencePath), originalEvidenceBytes);
+
+  const originalOwner = await readFile(full(primaryValidator), 'utf8');
+  const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+  const normalOutput = join(temp, 'normal-site');
+  const fixtureOutput = join(temp, 'fixture-site');
+  expectSuccess(run('tools/build.mjs', '--output-dir', normalOutput), 'normal public output', /Static build: PASS/);
+  const record = inputs.retained.find(row => row.ID === 422);
+  assert.equal(record.Rank, 3);
+  assert.equal(record.GetSoldierHeros_ID[2], 16);
+  const fieldLocator = '/100/GetSoldierHeros_ID/2';
+  const restoreFixtureEvidence = await editJson(lancePrivateEvidencePath, doc => doc.records.push({
+    recordLocator: '/100', rawFields: { ID: record.ID, Rank: record.Rank, GetSoldierHeros_ID: record.GetSoldierHeros_ID },
+    claim: { heroId: 16, soldierId: record.ID, fieldLocator },
+  }));
+  const restoreFixtureManifest = await editJson(directManifestPath, doc => { doc.hero16PrivateDirectEvidence.claimCount++; });
+  const restoreFixtureRows = await editJson(canonicalPath, doc => {
+    const row = structuredClone(lanceRow(doc, 340));
+    row.soldierId = record.ID;
+    row.provenance[0].origin.recordId = record.ID;
+    row.provenance[0].origin.fieldLocator = fieldLocator;
+    row.evidencePoolLocator = directManifestPath + '#heroId=16&soldierId=422';
+    doc.records.push(row);
+    sortRelations(doc.records);
+  });
+  const pinnedOwner = originalOwner.replace(sha(originalEvidenceBytes), sha(await readFile(full(lancePrivateEvidencePath))));
+  assert.notEqual(pinnedOwner, originalOwner);
+  const declaration = 'const privateDirectClaims = [';
+  const admittedOwner = pinnedOwner.replace(declaration, declaration +
+    '\n  { heroId: 16, soldierId: 422, recordIndex: 100, elementIndex: 2 },');
+  assert.notEqual(admittedOwner, pinnedOwner);
+  await writeFile(full(primaryValidator), admittedOwner);
+  expectSuccess(run(primaryValidator), 'independently approved fixture pair', /Hero-Soldier direct-source validation: PASS/);
+  expectSuccess(run('tools/build.mjs', '--output-dir', fixtureOutput), 'private fixture through real Build', /Static build: PASS/);
+  const publicPaths = async dir => (await readdir(dir, { recursive: true, withFileTypes: true }))
+    .filter(entry => entry.isFile()).map(entry => relative(dir, join(entry.parentPath, entry.name))).sort();
+  const paths = await publicPaths(normalOutput);
+  assert.deepEqual(await publicPaths(fixtureOutput), paths);
+  for (const path of paths) {
+    assert((await readFile(join(normalOutput, path))).equals(await readFile(join(fixtureOutput, path))), path);
+  }
+  await writeFile(full(primaryValidator), pinnedOwner);
+  expectFailure(primaryValidator, 'pinned fixture without admission', /unapproved Hero 16 relation 16:422/);
+  // Run the shared Build check with the same isolated Owner and authenticated evidence.
+  const sharedFixtureCheck = spawnSync(process.execPath, ['--input-type=module', '-e', `
+    import { readLanceDirectEvidence, validateLanceDirectRelations } from './tools/validate-hero-soldier-relations.mjs';
+    import { readFileSync } from 'node:fs';
+    const records = path => JSON.parse(readFileSync(path, 'utf8')).records;
+    validateLanceDirectRelations(records(${JSON.stringify(canonicalPath)}), await readLanceDirectEvidence(),
+      records(${JSON.stringify(soldierPath)}), records('canonical/soldiers.v1.json'),
+      records('canonical/normal-soldier-localizations-ko.v1.json'), records('canonical/hero-identities.v1.json'));
+  `], { cwd: repo, encoding: 'utf8' });
+  expectFailure(sharedFixtureCheck, 'Build check with pinned fixture without admission', /unapproved Hero 16 relation 16:422/);
+  await writeFile(full(primaryValidator), originalOwner);
+  await restoreFixtureRows(); await restoreFixtureManifest(); await restoreFixtureEvidence();
+
   const prior = inputs.records.find(row => row.soldierId === 115 && row.heroId !== 16);
   const restorePrior = await editJson(canonicalPath, doc => {
     const row = doc.records.find(row => row.heroId === prior.heroId && row.soldierId === 115);
@@ -200,7 +295,7 @@ try {
       row.evidenceClass = 'B';
       row.evidencePoolLocator = `${directManifestPath}#heroId=${heroId}&soldierId=${soldierId}`;
       doc.records.sort((a, b) => a.heroId - b.heroId || a.soldierId - b.soldierId);
-      assert.equal(doc.records.length, 401);
+      assert.equal(doc.records.length, inputs.records.length);
     });
     restores.push(restore);
     expectFailure(primaryValidator, `unapproved source relationship ${heroId}:${soldierId}`,

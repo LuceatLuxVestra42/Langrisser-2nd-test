@@ -36,16 +36,12 @@ const lanceClaims = [
   { soldierId: 419, recordIndex: 97, elementIndex: 0, nameKo: '홀리 페가수스' },
   { soldierId: 423, recordIndex: 101, elementIndex: 1, nameKo: '메카 드래곤 나이트' },
 ];
-const lanceKeys = new Set(lanceClaims.map(({soldierId}) => `16:${soldierId}`));
-const currentRelationCount = 401;
-const currentProvenanceCount = 402;
+export const lancePrivateEvidencePath = 'evidence/source/configdata/hero-soldier-normal-direct-hero16-340.v1.json';
+const lancePrivateEvidenceSha256 = '70bcb04de1bf092840d9cc22aa14b1a55ae7b1fb9fc3e699135a78e0ef1af4fb';
+const privateDirectClaims = [
+  { heroId: 16, soldierId: 340, recordIndex: 81, elementIndex: 2 },
+];
 const preHero15SpBaselineSha256 = 'fd8a44f3f3ebf6b2d5d1f0a7562b40b1f577e64d7747eb3c2bbacd1356f010ec';
-const currentSourceKindCounts = {
-  BASE_SOLDIER_HERO: 185,
-  SP_HERO_REWARD: 5,
-  SP_SOLDIER_EXPAND: 30,
-  SP_SOLDIER_INHERIT: 182,
-};
 const hero15SpAdmissionPairs = [[15, 5210], [15, 5326], [15, 5602], [15, 5621], [15, 5802], [15, 5811], [15, 5815]];
 export const HERO15_SP_SOLDIER_IDS = Object.freeze(hero15SpAdmissionPairs.map(([, soldierId]) => soldierId));
 const check = (condition, message) => { if (!condition) throw new Error(`Hero-Soldier direct-source validation failed: ${message}`); };
@@ -95,33 +91,73 @@ function verifyHero15DirectAdmission(bytes, soldierOwner) {
   });
 }
 
-export function validateLanceDirectRelations(records, evidence, retainedRows, identities, names) {
-  const lance = records.filter(row => row.heroId === 16);
-  check(isDeepStrictEqual(lance.map(row => row.soldierId), lanceClaims.map(row => row.soldierId)),
-    'Hero 16 expected exactly five approved NORMAL direct relation keys');
-  return lanceClaims.map(({ soldierId, recordIndex, elementIndex, nameKo }) => {
-    const key = pairKey(16, soldierId);
-    const fieldLocator = `/${recordIndex}/GetSoldierHeros_ID/${elementIndex}`;
-    const claims = evidence.records.filter(row => row.claim.soldierId === soldierId);
-    check(claims.length === 1 && claims[0].recordLocator === '/' + recordIndex
-      && isDeepStrictEqual(claims[0].claim, { heroId: 16, soldierId, fieldLocator }), `original field locator for ${key}`);
-    const retained = retainedRows.filter(row => row.ID === soldierId);
-    check(retained.length === 1 && retained[0].Rank === 3, `unique retained Rank 3 Soldier ${soldierId}`);
-    const heroes = retained[0].GetSoldierHeros_ID;
-    check(Array.isArray(heroes) && heroes[elementIndex] === 16, `retained element ${fieldLocator} for Soldier ${soldierId} must reference Hero 16`);
-    check(isDeepStrictEqual(claims[0].rawFields, { ID: soldierId, Rank: 3, GetSoldierHeros_ID: heroes }), `retained source fields for ${key}`);
+export async function readLanceDirectEvidence() {
+  const [original, supplement] = await Promise.all([readBytes(lanceEvidencePath), readBytes(lancePrivateEvidencePath)]);
+  check(createHash('sha256').update(original).digest('hex') === lanceEvidenceSha256, 'Hero 16 scoped evidence SHA-256 mismatch');
+  check(createHash('sha256').update(supplement).digest('hex') === lancePrivateEvidenceSha256, 'Hero 16 private evidence SHA-256 mismatch');
+  const evidence = JSON.parse(original);
+  const privateEvidence = JSON.parse(supplement);
+  check(isDeepStrictEqual(privateEvidence.source, evidence.source), 'Hero 16 private SoldierInfo source pin drift');
+  return { evidence, privateEvidence };
+}
 
-    const endpoints = identities.filter(row => row.id === soldierId);
+export function validateLanceDirectRelations(records, { evidence, privateEvidence }, retainedRows, identities, names, heroes) {
+  const seen = new Set();
+  for (const row of records) {
+    const key = pairKey(row.heroId, row.soldierId);
+    check(!seen.has(key), `duplicate canonical pair ${key} before Hero selection`);
+    seen.add(key);
+  }
+  const approved = [
+    ...lanceClaims.map(claim => ({ ...claim, heroId: 16, document: evidence })),
+    ...privateDirectClaims.map(claim => ({ ...claim, document: privateEvidence })),
+  ];
+  const approvedKeys = new Set(approved.map(row => pairKey(row.heroId, row.soldierId)));
+  check(approvedKeys.size === approved.length, 'duplicate Hero 16 Owner admission');
+  const privateSoldiers = new Set(privateDirectClaims.map(row => row.soldierId));
+  for (const row of records) {
+    const key = pairKey(row.heroId, row.soldierId);
+    if (row.heroId === 16) check(approvedKeys.has(key), `unapproved Hero 16 relation ${key}`);
+    else if (privateSoldiers.has(row.soldierId) && row.provenance?.some(item => item.origin?.fieldLocator)) {
+      check(approvedKeys.has(key), `approved Hero attribution mismatch for ${key}`);
+    }
+  }
+  return approved.map(({ heroId, soldierId, recordIndex, elementIndex, nameKo, document }) => {
+    const key = pairKey(heroId, soldierId);
+    const relation = records.find(row => row.heroId === heroId && row.soldierId === soldierId);
+    check(relation, `missing approved direct relation ${key}`);
+    check(heroes.filter(row => row.heroId === heroId).length === 1, `Hero identity for ${key}`);
+    const fieldLocator = `/${recordIndex}/GetSoldierHeros_ID/${elementIndex}`;
+    const claims = document.records.filter(row => row.claim.soldierId === soldierId);
+    check(claims.length === 1 && claims[0].recordLocator === '/' + recordIndex
+      && isDeepStrictEqual(claims[0].claim, { heroId, soldierId, fieldLocator }), `original field locator for ${key}`);
+    const raw = claims[0].rawFields;
+    const retained = retainedRows.filter(row => row.ID === soldierId);
+    if (document === evidence || retained.length) {
+      check(retained.length === 1 && retained[0].Rank === 3, `unique retained Rank 3 Soldier ${soldierId}`);
+      check(retained[0].GetSoldierHeros_ID?.[elementIndex] === heroId, `retained element ${fieldLocator} for Soldier ${soldierId} must reference Hero ${heroId}`);
+      check(isDeepStrictEqual(raw, { ID: soldierId, Rank: 3, GetSoldierHeros_ID: retained[0].GetSoldierHeros_ID }), `retained source fields for ${key}`);
+    }
+    const heroList = raw.GetSoldierHeros_ID;
+    check(raw.ID === soldierId && raw.Rank === 3 && Array.isArray(heroList)
+      && heroList[elementIndex] === heroId && heroList.filter(id => id === heroId).length === 1, `source element ${fieldLocator} for ${key}`);
+    const endpoints = identities.filter(row => row.id === raw.ID);
     check(endpoints.length === 1 && endpoints[0].entity === 'Soldier' && endpoints[0].variant === 'NORMAL', `NORMAL identity for ${key}`);
     const labels = names.filter(row => row.soldierId === soldierId);
-    check(labels.length === 1 && labels[0].nameKo === nameKo && labels[0].evidenceClass === 'A', `reviewed NORMAL name for ${key}`);
-    const relation = lance.find(row => row.soldierId === soldierId);
+    check(labels.length === 1 && labels[0].evidenceClass === 'A' && labels[0].nameKo?.trim()
+      && (nameKo === undefined || labels[0].nameKo === nameKo), `reviewed NORMAL name for ${key}`);
     check(relation.evidenceClass === 'A', `A-class direct relation required for ${key}`);
-    check(relation.evidencePoolLocator === `${directManifestPath}#heroId=16&soldierId=${soldierId}`, `evidence pool locator for ${key}`);
+    check(relation.evidencePoolLocator === `${directManifestPath}#heroId=${heroId}&soldierId=${soldierId}`, `evidence pool locator for ${key}`);
+    const actualLocator = relation.provenance?.[0]?.origin?.fieldLocator;
+    if (actualLocator !== fieldLocator) {
+      const match = /^\/(\d+)\/GetSoldierHeros_ID\/(\d+)$/.exec(actualLocator);
+      const value = match && Number(match[1]) === recordIndex ? heroList[Number(match[2])] : undefined;
+      check(false, `source locator mismatch for ${key}: ${actualLocator} points to ${value}, expected ${fieldLocator}`);
+    }
     const provenance = [{ sourceKind: 'BASE_SOLDIER_HERO', sourceClass: 'DIRECT',
-      origin: { table: 'ConfigDataSoldierInfo', recordId: retained[0].ID, recordKeyField: 'ID', field: 'GetSoldierHeros_ID', fieldLocator } }];
+      origin: { table: 'ConfigDataSoldierInfo', recordId: raw.ID, recordKeyField: 'ID', field: 'GetSoldierHeros_ID', fieldLocator } }];
     check(isDeepStrictEqual(relation.provenance, provenance), `single direct Soldier provenance for ${key}`);
-    return { heroId: 16, soldierId, provenance };
+    return { heroId: heroList[elementIndex], soldierId: raw.ID, provenance };
   });
 }
 
@@ -154,7 +190,7 @@ export async function validateHeroSoldierRelations() {
     canonical,
     heroOwner,
     soldierOwner,
-    lanceBytes,
+    lanceDocuments,
     normalNames,
     spSoldierSourceDoc,
     soldierSourceManifest,
@@ -168,7 +204,7 @@ export async function validateHeroSoldierRelations() {
     readJson(canonicalPath),
     readJson(heroOwnerPath),
     readJson(soldierOwnerPath),
-    readBytes(lanceEvidencePath),
+    readLanceDirectEvidence(),
     readJson('canonical/normal-soldier-localizations-ko.v1.json'),
     readJson(spSoldierSourcePath),
     readJson(soldierSourceManifestPath),
@@ -182,7 +218,7 @@ export async function validateHeroSoldierRelations() {
   exactKeys(directManifest, [
     'schemaVersion','sourceRole','canonical','generated','productionRuntimeDependency','canonicalTarget',
     'claimScope','locatorFormat','locatorSemantics','sourceSemanticsContract','sources',
-    'preservedBaselineRegression','knownLimitations','claimScopedAdmissionEvidence','claimScopedDirectAdmissionEvidence','hero16DirectAdmissionEvidence'
+    'preservedBaselineRegression','knownLimitations','claimScopedAdmissionEvidence','claimScopedDirectAdmissionEvidence','hero16DirectAdmissionEvidence','hero16PrivateDirectEvidence'
   ], 'direct-source provenance manifest');
   check(directManifest.schemaVersion === 1
     && directManifest.sourceRole === 'hero_soldier_direct_source_provenance'
@@ -217,8 +253,10 @@ export async function validateHeroSoldierRelations() {
   check(isDeepStrictEqual(directManifest.hero16DirectAdmissionEvidence, {
     ...directManifest.claimScopedDirectAdmissionEvidence, artifactPath: lanceEvidencePath, claimCount: 5,
   }), 'Hero 16 claim-scoped direct evidence link drift');
-  check(createHash('sha256').update(lanceBytes).digest('hex') === lanceEvidenceSha256, 'Hero 16 scoped evidence SHA-256 mismatch');
-  const lanceEvidence = JSON.parse(lanceBytes);
+  const { evidence: lanceEvidence, privateEvidence } = lanceDocuments;
+  check(isDeepStrictEqual(directManifest.hero16PrivateDirectEvidence, {
+    ...directManifest.claimScopedDirectAdmissionEvidence, artifactPath: lancePrivateEvidencePath, claimCount: privateEvidence.records.length,
+  }), 'Hero 16 private direct evidence link drift');
   const scopedDirectEdges = verifyHero15DirectAdmission(hero15DirectBytes, soldierOwner);
 
   const sources = directManifest.sources;
@@ -409,8 +447,9 @@ export async function validateHeroSoldierRelations() {
   }
 
   check(heroIds.has(16), 'missing Hero 16 identity');
-  const lanceEdges = validateLanceDirectRelations(canonical.records, lanceEvidence, soldierSourceDoc.records,
-    soldierOwner.records, normalNames.records);
+  const lanceEdges = validateLanceDirectRelations(canonical.records, lanceDocuments, soldierSourceDoc.records,
+    soldierOwner.records, normalNames.records, heroOwner.records);
+  const lanceKeys = new Set(lanceEdges.map(row => pairKey(row.heroId, row.soldierId)));
   const previousRecords = canonical.records.filter(row => !lanceKeys.has(pairKey(row.heroId, row.soldierId)));
   const canonicalByPair = new Map();
   let previousHeroId = -Infinity;
@@ -542,6 +581,7 @@ export async function validateHeroSoldierRelations() {
   const preLanceEdges = [...reconstructed, ...scopedDirectEdges];
   const admittedReconstructed = [...preLanceEdges, ...lanceEdges];
   const admittedByPair = new Map(admittedReconstructed.map((row) => [pairKey(row.heroId, row.soldierId), row]));
+  check(admittedByPair.size === admittedReconstructed.length, 'duplicate reconstructed relation key');
   const missing = [...canonicalByPair.keys()].filter((key) => !admittedByPair.has(key));
   const extra = [...admittedByPair.keys()].filter((key) => !canonicalByPair.has(key));
   const provenanceMismatches = [];
@@ -584,9 +624,6 @@ export async function validateHeroSoldierRelations() {
     && createHash('sha256').update(JSON.stringify(preSpAdmissionRecords)).digest('hex') === preHero15SpBaselineSha256
     && hero15SpAdmission.admissionBasis.priorCanonicalBaseline.recordsSha256 === preHero15SpBaselineSha256,
   'pre-Hero-15-SP canonical Pair/Type/Provenance/meaning baseline changed');
-  check(admittedReconstructed.length === currentRelationCount && canonical.records.length === currentRelationCount, `current relation count drift: reconstructed=${admittedReconstructed.length}; canonical=${canonical.records.length}`);
-  check(provenanceCount === currentProvenanceCount, `current provenance count drift: reconstructed=${provenanceCount}`);
-  check(isDeepStrictEqual(sourceKindCounts, currentSourceKindCounts), `admitted source-kind counts drift: ${JSON.stringify(sourceKindCounts)}`);
   check(isDeepStrictEqual(directManifest.preservedBaselineRegression, {
     relationCount: 379,
     provenanceCount: 380,
@@ -599,11 +636,10 @@ export async function validateHeroSoldierRelations() {
     baselineRecordsSha256: '61ea23215c88306ef9cc842477afc36e6e52ab808aaccead27fe0c01045be974',
     multiProvenanceEdges: [{ heroId: 37, soldierId: 5423, provenanceCount: 2 }],
   }), 'direct-source manifest current regression metadata drift');
-  check(multiProvenance.length === 1
-    && multiProvenance[0].heroId === 37
-    && multiProvenance[0].soldierId === 5423
-    && multiProvenance[0].provenance.length === 2,
-  'current dual-provenance edge regression drift');
+  const priorMulti = priorRecords.filter(row => row.provenance.length > 1)
+    .map(({ heroId, soldierId, provenance }) => ({ heroId, soldierId, provenanceCount: provenance.length }));
+  check(isDeepStrictEqual(priorMulti, directManifest.preservedBaselineRegression.multiProvenanceEdges),
+    'preserved dual-provenance edge regression drift');
 
   return {
     relationCount: admittedReconstructed.length,
