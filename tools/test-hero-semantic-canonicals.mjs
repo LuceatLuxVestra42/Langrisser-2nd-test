@@ -271,6 +271,23 @@ try {
     'wrong retained definition ID', /RankInfo definition mismatch for Rank 2/, 'tools/validate.mjs');
   await mutateAndExpectFailure(rarityOwner, doc => { doc.records.find(row => row.heroId === 22).heroId = 19; },
     'duplicate index-only Owner ID', /canonical scope drift at position \d+: expected Hero 22, actual 19/, 'tools/validate.mjs');
+  const remainingExcerpt = 'evidence/source/hero-rarity-index-only-batch-2.v1.json';
+  await mutateAndExpectFailure(remainingExcerpt, doc => {
+    const a = doc.records.find(row => row.ID === 99200), b = doc.records.find(row => row.ID === 99232);
+    [a.Rank, b.Rank] = [b.Rank, a.Rank];
+  }, 'swapped SSR and LLR source Ranks', /Hero 99200 source Rank expected 4, actual 6/, 'tools/validate.mjs');
+  await mutateAndExpectFailure(remainingExcerpt, doc => { doc.records[0].rankLocator = '#/183/Rank'; },
+    'neighboring Hero Rank locator', /source locator mismatch for Hero 99200/, 'tools/validate.mjs');
+  await mutateAndExpectFailure(rarityOwner, doc => {
+    const a = doc.records.find(row => row.heroId === 99200), b = doc.records.find(row => row.heroId === 99201);
+    [a.provenance.rank, b.provenance.rank] = [b.provenance.rank, a.provenance.rank];
+  }, 'swapped same-rank Owner provenance', /Owner rank attribution mismatch for Hero 99200/, 'tools/validate.mjs');
+  await mutateAndExpectFailure(remainingExcerpt, doc => { doc.records[1] = structuredClone(doc.records[0]); },
+    'duplicate remaining excerpt row', /excerpt duplicate Hero 99200 at position 1, expected 99201/, 'tools/validate.mjs');
+  await mutateAndExpectFailure(rarityOwner, doc => { doc.records.find(row => row.heroId === 99201).heroId = 99200; },
+    'duplicate remaining Owner ID', /canonical scope drift at position \d+: expected Hero 99201, actual 99200/, 'tools/validate.mjs');
+  await mutateAndExpectFailure(remainingExcerpt, doc => { doc.rankInfo.definitions.find(row => row.ID === 6).Desc = 'SSR'; },
+    'LLR excerpt definition mislabeled SSR', /RankInfo definition mismatch for Rank 6/, 'tools/validate.mjs');
   const factionRelationTests = spawnSync(process.execPath, ['tools/test-hero-faction-relations.mjs'], { cwd: repo, encoding: 'utf8' });
   assertExecution(factionRelationTests, 'Hero–Faction relation regression tests');
   if (factionRelationTests.status !== 0) throw new Error(`Hero–Faction relation regression tests failed:\n${factionRelationTests.stdout ?? ''}\n${factionRelationTests.stderr ?? ''}`);

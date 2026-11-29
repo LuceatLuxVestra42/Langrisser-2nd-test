@@ -235,35 +235,57 @@ const indexOnlyRaritySource = [
   [146, 140, 4], [147, 141, 4], [148, 142, 3], [99194, 176, 4],
   [99195, 177, 4], [99196, 178, 4],
 ];
-const indexOnlyRarityPath = 'evidence/source/hero-rarity-index-only-batch-1.v1.json';
-const indexOnlyEvidence = await readJson(indexOnlyRarityPath);
-check(indexOnlyEvidence.schemaVersion === 1 && indexOnlyEvidence.sourceScope === 'CN ConfigData snapshot 2026-09-02'
-  && indexOnlyEvidence.repository === 'LuceatLuxVestra42/langrisser-future-guide'
-  && indexOnlyEvidence.commit === '6475e63ee23d18adf733756c26a14fa9e3ed662c'
-  && indexOnlyEvidence.heroInfo?.path === 'data/configdata/ConfigDataHeroInfo.json'
-  && indexOnlyEvidence.heroInfo.blobSha1 === '728daab3370f0c7779449663ea02e638677944d4' && indexOnlyEvidence.heroInfo.bytes === 16894185
-  && indexOnlyEvidence.rankInfo?.path === 'data/configdata/ConfigDataRankInfo.json'
-  && indexOnlyEvidence.rankInfo.blobSha1 === 'c8a5bb9ece5e3d2869075da68c98f5e3e88f3c0b' && indexOnlyEvidence.rankInfo.bytes === 261,
-'Index-only rarity batch 1 pinned source metadata mismatch');
-const indexOnlyLabels = new Map([[2, 'R'], [3, 'SR'], [4, 'SSR']]);
-const definitions = indexOnlyEvidence.rankInfo.definitions;
-check(definitions.length === indexOnlyLabels.size, 'Index-only rarity RankInfo definition count mismatch');
-for (const [i, [rankId, label]] of [...indexOnlyLabels].entries()) {
-  const def = definitions[i];
-  check(def.ID === rankId && def.Desc === label && def.idLocator === `#/${rankId}/ID` && def.labelLocator === `#/${rankId}/Desc`
-    && rankInfo[rankId]?.ID === rankId && rankInfo[rankId]?.Desc === label, `Index-only rarity RankInfo definition mismatch for Rank ${rankId}`);
+const remainingIndexOnlyRaritySource = [
+  [99200, 182, 4], [99201, 183, 4], [99202, 184, 4], [99209, 191, 4],
+  [99210, 192, 4], [99211, 193, 4], [99222, 204, 4], [99223, 205, 4],
+  [99224, 206, 4], [99232, 214, 6], [99235, 217, 4], [99236, 218, 4],
+  [99237, 219, 4], [99242, 224, 6], [99245, 227, 4], [99246, 228, 4],
+  [99247, 229, 4], [99248, 230, 4], [99251, 233, 6], [99256, 238, 4],
+  [99257, 239, 4], [99258, 240, 4], [99260, 242, 4], [99261, 243, 4],
+  [99262, 244, 4], [99263, 245, 4], [99264, 246, 6], [99265, 247, 4],
+  [99266, 248, 4], [99267, 249, 4], [99268, 250, 4], [99269, 251, 4],
+  [99270, 252, 4], [99271, 253, 4], [99272, 254, 4], [99273, 255, 4],
+  [99274, 256, 4], [99275, 257, 4], [99276, 258, 4], [99277, 259, 4],
+  [99278, 260, 4], [99279, 261, 4], [99280, 262, 4], [99281, 263, 6],
+  [99282, 264, 4], [99283, 265, 4], [99284, 266, 4], [99285, 267, 4],
+  [99286, 268, 4], [99287, 269, 4],
+];
+const indexOnlyClaims = new Map();
+async function validateIndexOnlyExcerpt(batch, source, labels) {
+  const path = `evidence/source/hero-rarity-index-only-batch-${batch}.v1.json`;
+  const evidence = await readJson(path);
+  check(evidence.schemaVersion === 1 && evidence.sourceScope === 'CN ConfigData snapshot 2026-09-02'
+    && evidence.repository === 'LuceatLuxVestra42/langrisser-future-guide'
+    && evidence.commit === '6475e63ee23d18adf733756c26a14fa9e3ed662c'
+    && evidence.heroInfo?.path === 'data/configdata/ConfigDataHeroInfo.json'
+    && evidence.heroInfo.blobSha1 === '728daab3370f0c7779449663ea02e638677944d4' && evidence.heroInfo.bytes === 16894185
+    && evidence.rankInfo?.path === 'data/configdata/ConfigDataRankInfo.json'
+    && evidence.rankInfo.blobSha1 === 'c8a5bb9ece5e3d2869075da68c98f5e3e88f3c0b' && evidence.rankInfo.bytes === 261,
+    `Index-only rarity batch ${batch} pinned source metadata mismatch`);
+  const definitions = evidence.rankInfo.definitions;
+  check(definitions.length === labels.length, 'Index-only rarity RankInfo definition count mismatch');
+  for (const [i, [rankId, label]] of labels.entries()) {
+    const def = definitions[i];
+    check(def.ID === rankId && def.Desc === label && def.idLocator === `#/${rankId}/ID` && def.labelLocator === `#/${rankId}/Desc`
+      && rankInfo[rankId]?.ID === rankId && rankInfo[rankId]?.Desc === label, `Index-only rarity RankInfo definition mismatch for Rank ${rankId}`);
+  }
+  check(evidence.records.length === source.length, 'Index-only rarity excerpt count mismatch');
+  for (const [i, [heroId, rawIndex, rank]] of source.entries()) {
+    const row = evidence.records[i];
+    check(!indexOnlyClaims.has(row.ID), `Index-only rarity excerpt duplicate Hero ${row.ID} at position ${i}, expected ${heroId}`);
+    check(row.ID === heroId && heroIdentities.records.some(hero => hero.heroId === heroId), `Index-only rarity excerpt identity mismatch for Hero ${heroId}`);
+    check(row.idLocator === `#/${rawIndex}/ID` && row.rankLocator === `#/${rawIndex}/Rank`, `Index-only rarity source locator mismatch for Hero ${heroId}`);
+    check(row.Rank === rank, `Index-only rarity Hero ${heroId} source Rank expected ${rank}, actual ${row.Rank}`);
+    indexOnlyClaims.set(heroId, {
+      rank, label: rankInfo[rank].Desc, rankLocator: `${path}#/records/${i}/Rank`,
+      labelLocator: `evidence/source/configdata/ConfigDataRankInfo.json#/${rank}/Desc`,
+    });
+  }
 }
-check(indexOnlyEvidence.records.length === indexOnlyRaritySource.length, 'Index-only rarity excerpt count mismatch');
-const indexOnlyPositions = new Map();
-for (const [i, [heroId, rawIndex, rank]] of indexOnlyRaritySource.entries()) {
-  const row = indexOnlyEvidence.records[i];
-  check(!indexOnlyPositions.has(row.ID), `Index-only rarity excerpt duplicate Hero ${row.ID} at position ${i}, expected ${heroId}`);
-  check(row.ID === heroId && heroIdentities.records.some(hero => hero.heroId === heroId), `Index-only rarity excerpt identity mismatch for Hero ${heroId}`);
-  check(row.idLocator === `#/${rawIndex}/ID` && row.rankLocator === `#/${rawIndex}/Rank`, `Index-only rarity source locator mismatch for Hero ${heroId}`);
-  check(row.Rank === rank, `Index-only rarity Hero ${heroId} source Rank expected ${rank}, actual ${row.Rank}`);
-  indexOnlyPositions.set(heroId, i);
-}
-const allRarityTargets = [...rarityTargets, ...independentlyAdmittedRarityTargets, 16, ...batchRarityHeroIds, ...tenRarityIds, ...thirtyRarityIds, ...subsetRarityIds, ...remainingRarityIds, ...indexOnlyRaritySource.map(([heroId]) => heroId)];
+await validateIndexOnlyExcerpt(1, indexOnlyRaritySource, [[2, 'R'], [3, 'SR'], [4, 'SSR']]);
+await validateIndexOnlyExcerpt(2, remainingIndexOnlyRaritySource, [[4, 'SSR'], [6, 'LLR']]);
+const allRarityTargets = [...rarityTargets, ...independentlyAdmittedRarityTargets, 16, ...batchRarityHeroIds, ...tenRarityIds, ...thirtyRarityIds, ...subsetRarityIds, ...remainingRarityIds,
+  ...indexOnlyRaritySource.map(([heroId]) => heroId), ...remainingIndexOnlyRaritySource.map(([heroId]) => heroId)];
 check(heroRarities.schemaVersion === 1 && heroRarities.sourceScope === canonical.sourceScope
   && heroRarities.records.length === allRarityTargets.length, 'Hero rarity canonical scope drift');
 for (const [i, heroId] of allRarityTargets.entries()) {
@@ -281,13 +303,12 @@ check(independentRarityById.size === hero15RarityEvidence.records.length
 const rankLabelById = new Map(rankInfo.filter((record) => Number.isSafeInteger(record.ID)).map((record) => [record.ID, record.Desc]));
 for (const rarity of heroRarities.records) {
   exactKeys(rarity, ['heroId', 'rankId', 'label', 'provenance'], `Hero ${rarity.heroId} rarity canonical`);
-  if (indexOnlyPositions.has(rarity.heroId)) {
-    const i = indexOnlyPositions.get(rarity.heroId);
-    const { Rank } = indexOnlyEvidence.records[i];
+  const indexOnlyClaim = indexOnlyClaims.get(rarity.heroId);
+  if (indexOnlyClaim) {
     exactKeys(rarity.provenance, ['rank', 'label'], `Index-only Hero ${rarity.heroId} rarity provenance`);
-    check(rarity.rankId === Rank && rarity.provenance.rank === `${indexOnlyRarityPath}#/records/${i}/Rank`,
+    check(rarity.rankId === indexOnlyClaim.rank && rarity.provenance.rank === indexOnlyClaim.rankLocator,
       `Index-only rarity Owner rank attribution mismatch for Hero ${rarity.heroId}`);
-    check(rarity.label === indexOnlyLabels.get(Rank) && rarity.provenance.label === `evidence/source/configdata/ConfigDataRankInfo.json#/${Rank}/Desc`,
+    check(rarity.label === indexOnlyClaim.label && rarity.provenance.label === indexOnlyClaim.labelLocator,
       `Index-only rarity Owner label attribution mismatch for Hero ${rarity.heroId}`);
     continue;
   }
