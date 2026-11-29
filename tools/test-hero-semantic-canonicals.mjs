@@ -252,6 +252,25 @@ try {
   await mutateAndExpectFailure('canonical/hero-rarities.v1.json', doc => {
     doc.records.find(row => row.heroId === 99225).provenance.label = doc.records.find(row => row.heroId === 99197).provenance.label;
   }, 'LLR label provenance points to SSR', /Hero 99225 rarity Owner label attribution mismatch/, 'tools/validate.mjs');
+  const indexOnlyExcerpt = 'evidence/source/hero-rarity-index-only-batch-1.v1.json';
+  const rarityOwner = 'canonical/hero-rarities.v1.json';
+  await mutateAndExpectFailure(indexOnlyExcerpt, doc => { doc.records.find(row => row.ID === 22).ID = 19; },
+    'duplicate index-only excerpt ID', /excerpt duplicate Hero 19 at position 1, expected 22/, 'tools/validate.mjs');
+  await mutateAndExpectFailure(indexOnlyExcerpt, doc => { doc.records.find(row => row.ID === 19).rankLocator = '#/21/Rank'; },
+    'adjacent index-only source locator', /source locator mismatch for Hero 19/, 'tools/validate.mjs');
+  await mutateAndExpectFailure(indexOnlyExcerpt, doc => {
+    const a = doc.records.find(row => row.ID === 19), b = doc.records.find(row => row.ID === 69);
+    [a.Rank, b.Rank] = [b.Rank, a.Rank];
+  }, 'swapped index-only source Ranks', /Hero 19 source Rank expected 2, actual 4/, 'tools/validate.mjs');
+  await mutateAndExpectFailure(rarityOwner, doc => {
+    doc.records.find(row => row.heroId === 19).provenance.rank = doc.records.find(row => row.heroId === 22).provenance.rank;
+  }, 'index-only Owner points at another excerpt row', /Owner rank attribution mismatch for Hero 19/, 'tools/validate.mjs');
+  await mutateAndExpectFailure(indexOnlyExcerpt, doc => { doc.rankInfo.definitions.find(row => row.ID === 2).ID = 99; },
+    'wrong excerpt definition ID', /RankInfo definition mismatch for Rank 2/, 'tools/validate.mjs');
+  await mutateAndExpectFailure('evidence/source/configdata/ConfigDataRankInfo.json', doc => { doc[2].ID = 99; },
+    'wrong retained definition ID', /RankInfo definition mismatch for Rank 2/, 'tools/validate.mjs');
+  await mutateAndExpectFailure(rarityOwner, doc => { doc.records.find(row => row.heroId === 22).heroId = 19; },
+    'duplicate index-only Owner ID', /canonical scope drift at position \d+: expected Hero 22, actual 19/, 'tools/validate.mjs');
   const factionRelationTests = spawnSync(process.execPath, ['tools/test-hero-faction-relations.mjs'], { cwd: repo, encoding: 'utf8' });
   assertExecution(factionRelationTests, 'Hero–Faction relation regression tests');
   if (factionRelationTests.status !== 0) throw new Error(`Hero–Faction relation regression tests failed:\n${factionRelationTests.stdout ?? ''}\n${factionRelationTests.stderr ?? ''}`);

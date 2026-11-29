@@ -219,9 +219,57 @@ check(lance.schemaVersion === 1 && lance.source?.repository === 'LuceatLuxVestra
   && heroIdentities.records.some(row => row.heroId === 16), 'Hero 16 rarity source or endpoint mismatch');
 validateSubsetRarityOwner(await readJson(subsetRarityEvidencePath), rankInfo, heroIdentities, heroRarities);
 validateRemainingRarityOwner(await readJson(remainingRarityEvidencePath), rankInfo, heroIdentities, heroRarities);
-const allRarityTargets = [...rarityTargets, ...independentlyAdmittedRarityTargets, 16, ...batchRarityHeroIds, ...tenRarityIds, ...thirtyRarityIds, ...subsetRarityIds, ...remainingRarityIds];
+// HeroInfo ID, observed zero-based source row and numeric Rank in the pinned CN snapshot.
+const indexOnlyRaritySource = [
+  [19, 18, 2], [22, 21, 2], [23, 22, 2], [24, 23, 2],
+  [41, 40, 2], [42, 41, 2], [43, 42, 2], [44, 43, 2],
+  [45, 44, 2], [47, 46, 2], [48, 47, 2], [69, 67, 4],
+  [70, 68, 4], [71, 69, 4], [72, 70, 4], [73, 71, 3],
+  [74, 72, 3], [75, 73, 4], [76, 74, 4], [77, 75, 3],
+  [78, 76, 3], [79, 77, 4], [80, 78, 4], [81, 79, 3],
+  [82, 80, 4], [83, 81, 4], [84, 82, 4], [85, 83, 4],
+  [86, 84, 3], [131, 125, 3], [132, 126, 4], [133, 127, 4],
+  [134, 128, 4], [135, 129, 4], [136, 130, 4], [137, 131, 4],
+  [138, 132, 4], [139, 133, 3], [140, 134, 4], [141, 135, 4],
+  [142, 136, 3], [143, 137, 4], [144, 138, 4], [145, 139, 3],
+  [146, 140, 4], [147, 141, 4], [148, 142, 3], [99194, 176, 4],
+  [99195, 177, 4], [99196, 178, 4],
+];
+const indexOnlyRarityPath = 'evidence/source/hero-rarity-index-only-batch-1.v1.json';
+const indexOnlyEvidence = await readJson(indexOnlyRarityPath);
+check(indexOnlyEvidence.schemaVersion === 1 && indexOnlyEvidence.sourceScope === 'CN ConfigData snapshot 2026-09-02'
+  && indexOnlyEvidence.repository === 'LuceatLuxVestra42/langrisser-future-guide'
+  && indexOnlyEvidence.commit === '6475e63ee23d18adf733756c26a14fa9e3ed662c'
+  && indexOnlyEvidence.heroInfo?.path === 'data/configdata/ConfigDataHeroInfo.json'
+  && indexOnlyEvidence.heroInfo.blobSha1 === '728daab3370f0c7779449663ea02e638677944d4' && indexOnlyEvidence.heroInfo.bytes === 16894185
+  && indexOnlyEvidence.rankInfo?.path === 'data/configdata/ConfigDataRankInfo.json'
+  && indexOnlyEvidence.rankInfo.blobSha1 === 'c8a5bb9ece5e3d2869075da68c98f5e3e88f3c0b' && indexOnlyEvidence.rankInfo.bytes === 261,
+'Index-only rarity batch 1 pinned source metadata mismatch');
+const indexOnlyLabels = new Map([[2, 'R'], [3, 'SR'], [4, 'SSR']]);
+const definitions = indexOnlyEvidence.rankInfo.definitions;
+check(definitions.length === indexOnlyLabels.size, 'Index-only rarity RankInfo definition count mismatch');
+for (const [i, [rankId, label]] of [...indexOnlyLabels].entries()) {
+  const def = definitions[i];
+  check(def.ID === rankId && def.Desc === label && def.idLocator === `#/${rankId}/ID` && def.labelLocator === `#/${rankId}/Desc`
+    && rankInfo[rankId]?.ID === rankId && rankInfo[rankId]?.Desc === label, `Index-only rarity RankInfo definition mismatch for Rank ${rankId}`);
+}
+check(indexOnlyEvidence.records.length === indexOnlyRaritySource.length, 'Index-only rarity excerpt count mismatch');
+const indexOnlyPositions = new Map();
+for (const [i, [heroId, rawIndex, rank]] of indexOnlyRaritySource.entries()) {
+  const row = indexOnlyEvidence.records[i];
+  check(!indexOnlyPositions.has(row.ID), `Index-only rarity excerpt duplicate Hero ${row.ID} at position ${i}, expected ${heroId}`);
+  check(row.ID === heroId && heroIdentities.records.some(hero => hero.heroId === heroId), `Index-only rarity excerpt identity mismatch for Hero ${heroId}`);
+  check(row.idLocator === `#/${rawIndex}/ID` && row.rankLocator === `#/${rawIndex}/Rank`, `Index-only rarity source locator mismatch for Hero ${heroId}`);
+  check(row.Rank === rank, `Index-only rarity Hero ${heroId} source Rank expected ${rank}, actual ${row.Rank}`);
+  indexOnlyPositions.set(heroId, i);
+}
+const allRarityTargets = [...rarityTargets, ...independentlyAdmittedRarityTargets, 16, ...batchRarityHeroIds, ...tenRarityIds, ...thirtyRarityIds, ...subsetRarityIds, ...remainingRarityIds, ...indexOnlyRaritySource.map(([heroId]) => heroId)];
 check(heroRarities.schemaVersion === 1 && heroRarities.sourceScope === canonical.sourceScope
-  && JSON.stringify(heroRarities.records.map((record) => record.heroId)) === JSON.stringify(allRarityTargets), 'Hero rarity canonical scope drift');
+  && heroRarities.records.length === allRarityTargets.length, 'Hero rarity canonical scope drift');
+for (const [i, heroId] of allRarityTargets.entries()) {
+  const actual = heroRarities.records[i].heroId;
+  check(actual === heroId, `Hero rarity canonical scope drift at position ${i}: expected Hero ${heroId}, actual ${actual}`);
+}
 validateBatchRarityOwner(await readJson(batchRarityEvidencePath), rankInfo, heroIdentities, heroRarities);
 validateTenRarityOwner(await readJson(tenRarityEvidencePath), rankInfo, heroIdentities, heroRarities);
 validateThirtyRarityOwner(await readJson(thirtyRarityEvidencePath), rankInfo, heroIdentities, heroRarities);
@@ -233,6 +281,16 @@ check(independentRarityById.size === hero15RarityEvidence.records.length
 const rankLabelById = new Map(rankInfo.filter((record) => Number.isSafeInteger(record.ID)).map((record) => [record.ID, record.Desc]));
 for (const rarity of heroRarities.records) {
   exactKeys(rarity, ['heroId', 'rankId', 'label', 'provenance'], `Hero ${rarity.heroId} rarity canonical`);
+  if (indexOnlyPositions.has(rarity.heroId)) {
+    const i = indexOnlyPositions.get(rarity.heroId);
+    const { Rank } = indexOnlyEvidence.records[i];
+    exactKeys(rarity.provenance, ['rank', 'label'], `Index-only Hero ${rarity.heroId} rarity provenance`);
+    check(rarity.rankId === Rank && rarity.provenance.rank === `${indexOnlyRarityPath}#/records/${i}/Rank`,
+      `Index-only rarity Owner rank attribution mismatch for Hero ${rarity.heroId}`);
+    check(rarity.label === indexOnlyLabels.get(Rank) && rarity.provenance.label === `evidence/source/configdata/ConfigDataRankInfo.json#/${Rank}/Desc`,
+      `Index-only rarity Owner label attribution mismatch for Hero ${rarity.heroId}`);
+    continue;
+  }
   if (batchRarityHeroIds.includes(rarity.heroId) || tenRarityIds.includes(rarity.heroId) || thirtyRarityIds.includes(rarity.heroId) || subsetRarityIds.includes(rarity.heroId) || remainingRarityIds.includes(rarity.heroId)) continue;
   if (rarity.heroId === 16) {
     check(rarity.rankId === lance.record.Rank && rarity.label === rankLabelById.get(rarity.rankId)

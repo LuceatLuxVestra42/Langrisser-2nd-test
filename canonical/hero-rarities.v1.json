@@ -1504,6 +1504,456 @@
         "rank": "evidence/source/hero-rarity-99197-and-forty-batch.v1.json#/records/40/Rank",
         "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
       }
+    },
+    {
+      "heroId": 19,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/0/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 22,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/1/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 23,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/2/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 24,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/3/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 41,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/4/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 42,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/5/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 43,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/6/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 44,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/7/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 45,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/8/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 47,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/9/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 48,
+      "rankId": 2,
+      "label": "R",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/10/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/2/Desc"
+      }
+    },
+    {
+      "heroId": 69,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/11/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 70,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/12/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 71,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/13/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 72,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/14/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 73,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/15/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 74,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/16/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 75,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/17/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 76,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/18/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 77,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/19/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 78,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/20/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 79,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/21/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 80,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/22/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 81,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/23/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 82,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/24/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 83,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/25/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 84,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/26/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 85,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/27/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 86,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/28/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 131,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/29/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 132,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/30/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 133,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/31/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 134,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/32/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 135,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/33/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 136,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/34/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 137,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/35/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 138,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/36/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 139,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/37/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 140,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/38/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 141,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/39/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 142,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/40/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 143,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/41/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 144,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/42/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 145,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/43/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 146,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/44/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 147,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/45/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 148,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/46/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 99194,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/47/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 99195,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/48/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
+    },
+    {
+      "heroId": 99196,
+      "rankId": 4,
+      "label": "SSR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-index-only-batch-1.v1.json#/records/49/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/4/Desc"
+      }
     }
   ]
 }
