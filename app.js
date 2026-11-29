@@ -766,7 +766,7 @@ function renderHero16MinimalDetailView(data, container) {
     paragraph.textContent = text;
     return paragraph;
   });
-  const firstBranches = ['전직 · 호크 나이트 → 드래곤 나이트', '전직 · 호크 나이트 → 소드맨'].map(text => {
+  const firstBranches = ['전직 · T2 호크 나이트 → T3 드래곤 나이트', '전직 · T2 호크 나이트 → T3 소드맨'].map(text => {
     const paragraph = document.createElement('p');
     paragraph.textContent = text;
     return paragraph;

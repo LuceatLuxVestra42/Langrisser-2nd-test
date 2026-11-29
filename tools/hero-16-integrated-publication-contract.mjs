@@ -137,7 +137,14 @@ export function splitJobAdvancements(advancements) {
 
 export const firstBranchesDecision = 'docs/decisions/hero-16-minimal-first-job-branches-publication.v1.json';
 
-export function firstJobBranchLines(edges, memberships, names, decision) {
+export const branchRankEvidence = 'evidence/source/jobs/hero16-first-job-branches-rank.v1.json';
+export const branchRankDecision = 'docs/decisions/hero-16-minimal-first-job-branches-rank-publication.v1.json';
+const branchSuccessorRanks = [
+  { jobId: 403, locator: '/254/Rank', rank: 3 },
+  { jobId: 202, locator: '/46/Rank', rank: 3 },
+];
+
+export function firstJobBranchLines(edges, memberships, names, decision, predecessorRank, successorRanks, publication) {
   function name(jobId, expected) {
     if (memberships.records.filter(row => row.heroId === 16 && row.jobId === jobId).length !== 1) {
       throw new Error('Lance first branch membership ' + jobId);
@@ -149,12 +156,15 @@ export function firstJobBranchLines(edges, memberships, names, decision) {
     return rows[0].nameKo;
   }
   const start = name(401, '호크 나이트');
+  const targetNames = [];
   const paths = [[161,403,105,'드래곤 나이트'], [163,202,107,'소드맨']].map(([conn, job, index, label], position) => {
     const expected = {heroId:16, predecessorConnectionId:160, predecessorJobId:401,
       successorConnectionId:conn, successorJobId:job,
       sourceLocator:'data/configdata/ConfigDataJobConnectionInfo.json#/' + index + '/PreJobConnectionList/0'};
     if (!edges.some(row => isDeepStrictEqual(row, expected))) throw new Error('Lance first branch edge ' + conn + '/' + job);
-    const line = '전직 · ' + start + ' → ' + name(job, label);
+    const target = name(job, label);
+    targetNames.push(target);
+    const line = '전직 · ' + start + ' → ' + target;
     if (!isDeepStrictEqual(edges[position], expected)) throw new Error('Lance first branch edge order');
     return {predecessor:[160,401], successor:[conn,job], textKo:line};
   });
@@ -164,7 +174,30 @@ export function firstJobBranchLines(edges, memberships, names, decision) {
     || decision.evidence?.admission !== 'evidence/source/jobs/hero16-first-job-branches-direct.v1.json'
     || decision.evidence?.jobNames !== 'canonical/job-localizations-ko.v1.json'
     || !isDeepStrictEqual(decision.paths, paths)) throw new Error('Lance first branch publication scope or order');
-  return paths.map(path => path.textKo);
+  if (!publication) throw new Error('Lance branch Rank decision missing');
+  if (publication.status !== 'APPROVED') throw new Error('Lance branch Rank decision status');
+  if (publication.schemaVersion !== 1 || publication.heroId !== decision.heroId || publication.surface !== decision.surface
+    || publication.mode !== decision.mode || publication.placement !== 'consecutive-plain-paragraphs-immediately-after-soldier-text'
+    || publication.nameDecision !== firstBranchesDecision || publication.predecessorEvidence !== jobPathRankEvidence
+    || publication.successorEvidence !== branchRankEvidence || !publication.approval?.source?.trim() || !publication.approval?.basis?.trim()) {
+    throw new Error('Lance branch Rank publication scope');
+  }
+  if (!isDeepStrictEqual(predecessorRank, jobPathRanks[0]) || successorRanks.length !== edges.length
+    || publication.paths?.length !== edges.length) throw new Error('Lance branch Rank predecessor or path count');
+  const ranked = edges.map((edge, i) => {
+    const row = successorRanks[i];
+    const { predecessorConnectionId, predecessorJobId, successorConnectionId, successorJobId } = edge;
+    if (row?.jobId !== successorJobId) {
+      throw new Error(`Lance branch ${successorConnectionId} Rank attribution: expected Job ${successorJobId}, actual Job ${row?.jobId}`);
+    }
+    if (!isDeepStrictEqual(row, branchSuccessorRanks[i])) throw new Error('Lance branch Rank consumer locator or value for Job ' + successorJobId);
+    const textKo = `전직 · T${predecessorRank.rank} ${start} → T${row.rank} ${targetNames[i]}`;
+    const approved = { predecessor: [predecessorConnectionId, predecessorJobId, predecessorRank.rank],
+      successor: [successorConnectionId, successorJobId, row.rank], textKo };
+    if (!isDeepStrictEqual(publication.paths[i], approved)) throw new Error('Lance branch Rank approved path ' + successorConnectionId);
+    return textKo;
+  });
+  return { ranked, namesOnly: paths.map(path => path.textKo) };
 }
 
 export function finalJobPathLines(decision, memberships, edges, expected, localizations) {
@@ -257,13 +290,21 @@ const jobPathRanks = [
 ];
 
 export function validateJobPathRankEvidence(evidence) {
+  return validateRankExcerpt(evidence, jobPathRanks);
+}
+
+export function validateBranchRankEvidence(evidence) {
+  return validateRankExcerpt(evidence, branchSuccessorRanks);
+}
+
+function validateRankExcerpt(evidence, expectedRows) {
   if (evidence?.schemaVersion !== 1 || !isDeepStrictEqual(evidence.source, {
     repository: 'LuceatLuxVestra42/langrisser-future-guide', commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
     path: 'data/configdata/ConfigDataJobInfo.json', blobSha1: '4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133',
     sha256: '2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf',
   })) throw new Error('Lance Job Rank source metadata mismatch');
-  if (evidence.rows?.length !== jobPathRanks.length) throw new Error('Lance Job Rank excerpt length');
-  for (const [i, expected] of jobPathRanks.entries()) {
+  if (evidence.rows?.length !== expectedRows.length) throw new Error('Lance Job Rank excerpt length');
+  for (const [i, expected] of expectedRows.entries()) {
     const row = evidence.rows[i];
     if (row?.jobId !== expected.jobId) throw new Error('Lance Job Rank excerpt ID or order');
     if (row.locator !== expected.locator) throw new Error('Lance Job Rank excerpt locator for Job ' + row.jobId);

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "APPROVED",
+  "heroId": 16,
+  "surface": "hero-minimal-detail-16",
+  "mode": "NORMAL",
+  "placement": "consecutive-plain-paragraphs-immediately-after-soldier-text",
+  "nameDecision": "docs/decisions/hero-16-minimal-first-job-branches-publication.v1.json",
+  "predecessorEvidence": "evidence/source/jobs/hero16-job-path-rank.v1.json",
+  "successorEvidence": "evidence/source/jobs/hero16-first-job-branches-rank.v1.json",
+  "paths": [
+    {
+      "predecessor": [
+        160,
+        401,
+        2
+      ],
+      "successor": [
+        161,
+        403,
+        3
+      ],
+      "textKo": "전직 · T2 호크 나이트 → T3 드래곤 나이트"
+    },
+    {
+      "predecessor": [
+        160,
+        401,
+        2
+      ],
+      "successor": [
+        163,
+        202,
+        3
+      ],
+      "textKo": "전직 · T2 호크 나이트 → T3 소드맨"
+    }
+  ],
+  "approval": {
+    "source": "Direct user standing approval in the designated 이전 Work, 219fdc8d-940a-402c-a984-6acc0c1f8c50.",
+    "basis": "Two existing Lance advancement paragraphs follow the JobInfo Rank display implemented in #297 and #361."
+  }
+}
