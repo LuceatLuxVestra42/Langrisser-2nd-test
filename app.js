@@ -214,6 +214,41 @@ function tenHeroBaseRarities() {
   ];
 }
 
+function thirtyHeroBaseRarities() {
+  return [
+    { cardHeroId: 101, sourceHeroId: 101, rankId: 4, label: 'SSR' },
+    { cardHeroId: 102, sourceHeroId: 102, rankId: 4, label: 'SSR' },
+    { cardHeroId: 103, sourceHeroId: 103, rankId: 4, label: 'SSR' },
+    { cardHeroId: 104, sourceHeroId: 104, rankId: 4, label: 'SSR' },
+    { cardHeroId: 105, sourceHeroId: 105, rankId: 4, label: 'SSR' },
+    { cardHeroId: 106, sourceHeroId: 106, rankId: 4, label: 'SSR' },
+    { cardHeroId: 108, sourceHeroId: 108, rankId: 4, label: 'SSR' },
+    { cardHeroId: 109, sourceHeroId: 109, rankId: 4, label: 'SSR' },
+    { cardHeroId: 110, sourceHeroId: 110, rankId: 4, label: 'SSR' },
+    { cardHeroId: 111, sourceHeroId: 111, rankId: 4, label: 'SSR' },
+    { cardHeroId: 112, sourceHeroId: 112, rankId: 4, label: 'SSR' },
+    { cardHeroId: 113, sourceHeroId: 113, rankId: 4, label: 'SSR' },
+    { cardHeroId: 114, sourceHeroId: 114, rankId: 4, label: 'SSR' },
+    { cardHeroId: 115, sourceHeroId: 115, rankId: 4, label: 'SSR' },
+    { cardHeroId: 116, sourceHeroId: 116, rankId: 4, label: 'SSR' },
+    { cardHeroId: 118, sourceHeroId: 118, rankId: 4, label: 'SSR' },
+    { cardHeroId: 119, sourceHeroId: 119, rankId: 4, label: 'SSR' },
+    { cardHeroId: 120, sourceHeroId: 120, rankId: 4, label: 'SSR' },
+    { cardHeroId: 121, sourceHeroId: 121, rankId: 4, label: 'SSR' },
+    { cardHeroId: 122, sourceHeroId: 122, rankId: 4, label: 'SSR' },
+    { cardHeroId: 123, sourceHeroId: 123, rankId: 4, label: 'SSR' },
+    { cardHeroId: 124, sourceHeroId: 124, rankId: 4, label: 'SSR' },
+    { cardHeroId: 125, sourceHeroId: 125, rankId: 4, label: 'SSR' },
+    { cardHeroId: 126, sourceHeroId: 126, rankId: 4, label: 'SSR' },
+    { cardHeroId: 127, sourceHeroId: 127, rankId: 4, label: 'SSR' },
+    { cardHeroId: 129, sourceHeroId: 129, rankId: 4, label: 'SSR' },
+    { cardHeroId: 130, sourceHeroId: 130, rankId: 4, label: 'SSR' },
+    { cardHeroId: 99161, sourceHeroId: 99161, rankId: 4, label: 'SSR' },
+    { cardHeroId: 99162, sourceHeroId: 99162, rankId: 4, label: 'SSR' },
+    { cardHeroId: 99163, sourceHeroId: 99163, rankId: 4, label: 'SSR' },
+  ];
+}
+
 function formatBaseRarity(row) {
   return `등급 · ${row.label}`;
 }
@@ -1642,13 +1677,19 @@ try {
   const data = await response.json();
   const expected = new Map([[101,['헬레나',463,'황금 수정의 갑옷']],[102,['세계수의 현자',477,'낡은 두건']],[103,['실린카',451,'역날개의 가면']],[104,['알파',508,'개조된 신체 αEX']],[105,['뮤',497,'만개의 월계관']],[106,['입실론',487,'소멸 · 개']],[108,['사신 크루거',499,'사기꾼의 가면']],[109,['화이트 시시',489,'비즈니스 마인드']],[110,['아레스',475,'자경단의 투구']],[111,['마이야',449,'치명적인 빗자루']],[112,['토와',501,'스피릿 비전 고글']],[113,['탄생의 빛',507,'전생의 글귀']],[114,['마리엘',485,'저스티스 플레일']],[115,['로자리아',478,'세인트 소드']],[116,['노에미',461,'기발한 모자']],[118,['오토크라트 4세',496,'금단의 황실 갑옷']],[119,['루크레치아',526,'면죄의 모자']],[120,['플로렌티아',473,'제국의 보배']],[121,['츠바메',454,'숨겨진 별의 투구']],[122,['힐다',502,'선홍색 무장']],[123,['베르너',486,'기동 폭발검']],[124,['크리스티아네',519,'깃털 장식 모자']],[125,['리코리스',467,'어린 왕']],[126,['팟시르',484,'심취의 베일']],[127,['레나타',450,'드래곤 크레스트']],[129,['구스타프',520,'머나먼 메아리']],[130,['미셸',512,'마도 과학 무장']],[99161,['크림조의 왕',495,'월식 갑옷']],[99162,['수제트',498,'빛의 심판자']],[99163,['초월자',500,'무한한 고리']]]);
   if (data?.schemaVersion !== 1 || !Array.isArray(data.heroes) || data.heroes.length !== expected.size) throw new Error('Unsupported thirty-Hero Minimal Detail batch publication scope');
+  const rarityRows = thirtyHeroBaseRarities();
+  if (rarityRows.length !== data.heroes.length || rarityRows.some((row, i) =>
+    row.cardHeroId !== data.heroes[i].heroId || row.sourceHeroId !== row.cardHeroId)) throw new Error('Thirty-Hero Minimal Detail rarity attribution mismatch');
   const navigation = new Map();
-  for (const hero of data.heroes) {
+  for (const [i, hero] of data.heroes.entries()) {
+    const thirtyRarity = rarityRows[i];
     const [nameKo, equipmentId, equipmentNameKo] = expected.get(hero.heroId) ?? [];
     if (!nameKo || hero.nameKo !== nameKo || hero.exclusiveEquipment?.equipmentId !== equipmentId || hero.exclusiveEquipment?.nameKo !== equipmentNameKo
       || Object.keys(hero).sort().join(',') !== 'exclusiveEquipment,heroId,nameKo'
       || Object.keys(hero.exclusiveEquipment ?? {}).sort().join(',') !== 'effectDescriptionKo,equipmentId,nameKo' || !hero.exclusiveEquipment.effectDescriptionKo?.trim() || navigation.has(hero.heroId)) throw new Error('Malformed or out-of-scope thirty-Hero Minimal Detail record');
-    navigation.set(hero.heroId, renderHeroMinimalDetailView({ schemaVersion: 1, heroes: [hero] }, heroMinimalDetailThirtyBatchContainers.get(hero.heroId), { heroId: hero.heroId, nameKo, equipmentId, equipmentNameKo }));
+    navigation.set(hero.heroId, renderHeroMinimalDetailView({ schemaVersion: 1, heroes: [hero] }, heroMinimalDetailThirtyBatchContainers.get(hero.heroId), {
+      heroId: hero.heroId, nameKo, equipmentId, equipmentNameKo, profileLines: [formatBaseRarity(thirtyRarity)],
+    }));
   }
   heroMinimalDetailThirtyBatchNavigation = navigation;
   heroMinimalDetailThirtyBatchIds = new Set(navigation.keys());

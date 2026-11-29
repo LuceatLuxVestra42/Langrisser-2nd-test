@@ -144,3 +144,76 @@ export function validateHeroMinimalDetailThirtyBatch({ generatedText, inputs }) 
   }
   return data;
 }
+
+export const thirtyRarityEvidencePath = 'evidence/source/hero-rarity-thirty-batch.v1.json';
+export const thirtyRarityDecisionPath = 'docs/decisions/hero-thirty-minimal-base-rarity-publication.v1.json';
+// Each tuple names a HeroInfo ID, its observed array index and its numeric Rank.
+const thirtyRaritySource = [
+  [101, 98, 4], [102, 99, 4], [103, 100, 4], [104, 101, 4], [105, 102, 4],
+  [106, 103, 4], [108, 104, 4], [109, 105, 4], [110, 106, 4], [111, 107, 4],
+  [112, 108, 4], [113, 109, 4], [114, 110, 4], [115, 111, 4], [116, 112, 4],
+  [118, 113, 4], [119, 114, 4], [120, 115, 4], [121, 116, 4], [122, 117, 4],
+  [123, 118, 4], [124, 119, 4], [125, 120, 4], [126, 121, 4], [127, 122, 4],
+  [129, 123, 4], [130, 124, 4], [99161, 143, 4], [99162, 144, 4], [99163, 145, 4],
+];
+export const thirtyRarityIds = thirtyRaritySource.map(([heroId]) => heroId);
+const rarityScope = 'CN ConfigData snapshot 2026-09-02';
+const retainedRanks = 'evidence/source/configdata/ConfigDataRankInfo.json';
+
+export function validateThirtyRarityOwner(evidence, rankInfo, identities, owner) {
+  if (evidence.schemaVersion !== 1 || evidence.sourceScope !== rarityScope
+    || evidence.repository !== 'LuceatLuxVestra42/langrisser-future-guide'
+    || evidence.commit !== '6475e63ee23d18adf733756c26a14fa9e3ed662c'
+    || evidence.heroInfo.path !== 'data/configdata/ConfigDataHeroInfo.json'
+    || evidence.heroInfo.blobSha1 !== '728daab3370f0c7779449663ea02e638677944d4'
+    || evidence.rankInfo.path !== 'data/configdata/ConfigDataRankInfo.json'
+    || evidence.rankInfo.blobSha1 !== 'c8a5bb9ece5e3d2869075da68c98f5e3e88f3c0b'
+    || evidence.heroInfo.bytes !== 16894185 || evidence.rankInfo.bytes !== 261
+    || evidence.records.length !== thirtyRaritySource.length || evidence.rankInfo.definitions.length !== 1) {
+    throw new Error('Thirty-Hero rarity pinned source metadata or excerpt scope mismatch');
+  }
+  const [definition] = evidence.rankInfo.definitions;
+  if (definition.ID !== 4 || definition.idLocator !== '#/4/ID' || definition.labelLocator !== '#/4/Desc'
+    || definition.Desc !== 'SSR' || rankInfo[4]?.ID !== definition.ID || rankInfo[4]?.Desc !== definition.Desc) {
+    throw new Error('Thirty-Hero RankInfo definition mismatch for Rank 4');
+  }
+  for (const [i, [heroId, index, rank]] of thirtyRaritySource.entries()) {
+    const row = evidence.records[i];
+    if (row.ID !== heroId || row.idLocator !== `#/${index}/ID` || row.rankLocator !== `#/${index}/Rank`) {
+      throw new Error('Hero ' + heroId + ' rarity source ID or locator mismatch');
+    }
+    if (row.Rank !== rank) throw new Error(`Hero ${heroId} source Rank expected ${rank}, actual ${row.Rank}`);
+  }
+  if (owner.schemaVersion !== 1 || owner.sourceScope !== rarityScope) throw new Error('Thirty-Hero rarity Owner scope mismatch');
+  return evidence.records.map(({ ID, Rank }, i) => {
+    const matches = owner.records.filter(row => row.heroId === ID);
+    const [row] = matches;
+    if (matches.length !== 1 || !identities.records.some(hero => hero.heroId === ID) || row.rankId !== Rank
+      || row.provenance?.rank !== thirtyRarityEvidencePath + '#/records/' + i + '/Rank') {
+      throw new Error('Hero ' + ID + ' rarity Owner rank attribution mismatch');
+    }
+    if (row.label !== rankInfo[Rank].Desc || row.provenance?.label !== `${retainedRanks}#/${Rank}/Desc`) {
+      throw new Error('Hero ' + ID + ' rarity Owner label attribution mismatch');
+    }
+    return row;
+  });
+}
+
+export function validateThirtyRarityDecision(decision, ownerRows) {
+  if (!decision) throw new Error('Thirty-Hero rarity publication decision missing');
+  if (decision.status !== 'APPROVED') throw new Error('Thirty-Hero rarity publication status: ' + decision.status);
+  exactKeys(decision, ['schemaVersion','decisionType','status','approval','surface','position','sourceScope','heroes'], 'Thirty-Hero rarity decision');
+  if (decision.schemaVersion !== 1 || decision.decisionType !== 'THIRTY_HERO_MINIMAL_BASE_RARITY'
+    || decision.approval?.role !== 'USER' || !decision.approval.quote?.trim()
+    || decision.sourceScope !== rarityScope || decision.surface !== 'HERO_MINIMAL_DETAIL'
+    || decision.position !== 'AFTER_REVIEWED_NAME_BEFORE_OWN_EXCLUSIVE_EQUIPMENT'
+    || decision.heroes.length !== thirtyRaritySource.length) throw new Error('Thirty-Hero rarity publication scope mismatch');
+  for (const [i, row] of decision.heroes.entries()) {
+    exactKeys(row, ['heroId','rankId','label'], 'Thirty-Hero approved rarity');
+    const owner = ownerRows[i];
+    if (row.heroId !== thirtyRarityIds[i] || row.heroId !== owner.heroId || row.rankId !== owner.rankId || row.label !== owner.label) {
+      throw new Error('Thirty-Hero rarity approval attribution for Hero ' + thirtyRarityIds[i]);
+    }
+  }
+  return decision.heroes;
+}
