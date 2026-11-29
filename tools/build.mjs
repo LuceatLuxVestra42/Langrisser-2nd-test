@@ -40,7 +40,7 @@ import { expectedAdvancements, validateAdvancementUnion } from './validate-hero1
 import { validateFile as validateLianaJobTree } from './hero-15-job-tree-internal.mjs';
 import { loadInputs as commandBaseInputs, validateHero15SoldierCommandBase } from './validate-hero-15-soldier-command-base.mjs';
 import { loadInputs as commandBondInputs, validateHero15SoldierCommandBondContribution } from './validate-hero-15-soldier-command-bond-contribution.mjs';
-import { branchRankEvidence, branchRankDecision, validateBranchRankEvidence, firstBranchesDecision, firstJobBranchLines, finalMovementEvidence, finalMovementDecision, validateFinalMovementEvidence, finalJobMovementLines, commandDecisionPath, lanceCommandRows, finalJobPathDecision, splitJobAdvancements, finalJobPathLines, readLanceFetterTotals, readLanceCentralEffect, readLanceGoldDisplay, HERO_16_JOB_PATH_DECISION, hero16JobPathLine, jobPathRankEvidence, jobPathRankDecision, validateJobPathRankEvidence, HERO_16_PROFILE_DECISION, hero16ProfileLines, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH, validateHero16IntegratedPublication, validateHero16MinimalDetail } from './hero-16-integrated-publication-contract.mjs';
+import { finalRankDecision, finalRankEvidence, validateFinalRankEvidence, finalJobRankLines, branchRankEvidence, branchRankDecision, validateBranchRankEvidence, firstBranchesDecision, firstJobBranchLines, finalMovementEvidence, finalMovementDecision, validateFinalMovementEvidence, finalJobMovementLines, commandDecisionPath, lanceCommandRows, finalJobPathDecision, splitJobAdvancements, finalJobPathLines, readLanceFetterTotals, readLanceCentralEffect, readLanceGoldDisplay, HERO_16_JOB_PATH_DECISION, hero16JobPathLine, jobPathRankEvidence, jobPathRankDecision, validateJobPathRankEvidence, HERO_16_PROFILE_DECISION, hero16ProfileLines, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH, validateHero16IntegratedPublication, validateHero16MinimalDetail } from './hero-16-integrated-publication-contract.mjs';
 import { HERO_MINIMAL_DETAIL_BATCH_PATH, HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailBatchPublication, validateHeroMinimalDetailBatch } from './hero-minimal-detail-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TEN_BATCH_PATH, HERO_MINIMAL_DETAIL_TEN_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailBatchPublication as validateHeroMinimalDetailTenBatchPublication, validateHeroMinimalDetailBatch as validateHeroMinimalDetailTenBatch } from './hero-minimal-detail-ten-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TWENTY_BATCH_PATH, HERO_MINIMAL_DETAIL_TWENTY_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailTwentyBatchPublication, validateHeroMinimalDetailTwentyBatch } from './hero-minimal-detail-twenty-batch-contract.mjs';
@@ -462,6 +462,11 @@ function checkFinalPathText(card, lines = []) {
     for (const child of node.children ?? []) collect(child);
   }
   collect(card);
+  const ranked = lines.some(line => line.startsWith('전직 · T'));
+  const withoutRanks = text => text.replace(/T[0-9]+ /g, '');
+  if (ranked && paragraphs.indexOf(lines[1]) >= 0 && paragraphs.indexOf(lines[0]) > paragraphs.indexOf(lines[1])) {
+    assert.fail('Lance final job paragraph order');
+  }
   for (const [index, oldText] of finalJobText.entries()) {
     const newText = finalMovementText[index];
     const oldCount = paragraphs.filter(text => text === oldText).length;
@@ -469,6 +474,15 @@ function checkFinalPathText(card, lines = []) {
     assert.equal(oldCount, Number(lines.includes(oldText)), 'Lance old final job paragraph occurrence: ' + oldText);
     if (lines.includes(newText) && paragraphs.some(text => text.startsWith(oldText + ' ·') && text !== newText)) {
       assert.fail('Lance successor Job movement mismatch: ' + oldText);
+    }
+    if (ranked) {
+      const expected = lines[index];
+      const expectedPath = expected.split(' · 기본 사거리')[0];
+      const matching = paragraphs.filter(text => withoutRanks(text).startsWith(oldText + ' ·'));
+      assert.equal(matching.length, 1, 'Lance final job paragraph attribution');
+      const [actual] = matching;
+      assert.equal(actual.split(' · ').slice(0, 2).join(' · '), expectedPath, 'Lance final job Rank display: ' + oldText);
+      assert.equal(actual, expected, 'Lance successor Job movement mismatch: ' + oldText);
     }
     assert.equal(newCount, Number(lines.includes(newText)), 'Lance final job paragraph attribution');
   }
@@ -550,13 +564,13 @@ function checkBranchParagraphs(card, approved, soldierNames = []) {
   }
 }
 
-function checkLanceSiblingChain(card, base, jobPath, branches, soldierNames = []) {
+function checkLanceSiblingChain(card, base, jobPath, finalPaths, branches, soldierNames = []) {
   checkBranchParagraphs(card, branches, soldierNames);
   const optional = ['hero-talent', 'hero-ordinary-skills'].flatMap(className =>
     card.children.filter(node => node.className === className));
   const required = [
     ['p', jobPath], ['section', '중앙율정'], ['details', '유대 강화 골드'],
-    ...finalMovementText.map(line => ['p', line]), ['section', '병사 지휘 보정'], ['section', '마음의 유대'],
+    ...finalPaths.map(line => ['p', line]), ['section', '병사 지휘 보정'], ['section', '마음의 유대'],
     ['p', '유대 2 · 레벨 30 달성'], ['p', '유대 3 · 란스를 출전시켜 시공의 균열 3-1[정예] 클리어'],
     ['p', '유대 4 · 나암과 함께 운명의문 4 클리어'], ['p', '유대 5 · 쉐리와 함께 운명의문 5 클리어'],
     ['section', '일반 3티어 용병 (일부)'], ...soldierNames.map(name => ['p', name]), ...(branches ?? []).map(line => ['p', line]),
@@ -614,7 +628,7 @@ function checkPackagedHero16({ root, card, names }, detail, profileLines, jobPat
   assert.deepEqual(Object.keys(path), Object.keys(element('p')), 'Packaged Hero 16 job path must have no additional properties');
   checkBranchParagraphs(card, firstBranches, names);
   checkFinalPathText(card, finalPaths);
-  checkLanceCommand(card, commandRows);
+  checkLanceCommand(card, commandRows, finalPaths[1]);
   checkLanceHeart(card, heartGroups, bondDescriptions);
   checkLanceForwardSection(card, forwardLinks);
   assert.deepEqual(card.children.map(node => node.tag), ['h3', 'p', 'p', 'p', 'p', 'p', 'p', 'h4', 'p', 'p', 'section', 'details', 'p', 'p','section','section','p','p','p','p','section', ...names.map(() => 'p'), 'p','p']);
@@ -792,7 +806,7 @@ async function checkPackagedLanceStartup(output, html, app, talent, skills, othe
     assert.equal(base.length,(hasNameAndVoice ? 10 : 8) + Number(Boolean(goldLines)) + Number(Boolean(bondComparison?.lines)) + (bondComparison?.finalPaths?.length ?? 0) + Number(Boolean(bondComparison?.commandRows)) + Number(Boolean(bondComparison?.heartGroups)) + (bondComparison?.bondDescriptions?.length ?? 0) + Number(Boolean(bondComparison?.forwardLinks)) + (bondComparison?.soldierNames?.length ?? 0) + (bondComparison?.firstBranches?.length ?? 0), 'Lance initial profile child count');
     assert.equal(base[hasNameAndVoice ? 9 : 7].textContent, expectedJobPath);
     checkLanceGold(card, goldLines, effectLines);
-    checkLanceCommand(card, bondComparison?.commandRows);
+    checkLanceCommand(card, bondComparison?.commandRows, bondComparison?.finalPaths?.[1]);
     checkLanceHeart(card, bondComparison?.heartGroups, bondComparison?.bondDescriptions);
     checkFinalPaths(card, bondComparison?.finalPaths);
     const panel = checkLanceBondPanel(card, bondComparison?.lines, false, bondComparison?.levelLines, bondComparison?.keys, bondComparison?.heartRows);
@@ -808,7 +822,7 @@ async function checkPackagedLanceStartup(output, html, app, talent, skills, othe
         }
         await settle();
         checkLanceBondPanel(card, bondComparison.lines, open, bondComparison.levelLines, bondComparison.keys, bondComparison.heartRows);
-        checkLanceCommand(card, bondComparison.commandRows);
+        checkLanceCommand(card, bondComparison.commandRows, bondComparison.finalPaths?.[1]);
         checkLanceHeart(card, bondComparison.heartGroups, bondComparison.bondDescriptions);
         checkFinalPaths(card, bondComparison.finalPaths);
         assert.deepEqual(snapshot(), before, 'Lance disclosure initiated a fetch');
@@ -816,9 +830,9 @@ async function checkPackagedLanceStartup(output, html, app, talent, skills, othe
       }
     }
     function checkNavigation() {
-      if (bondComparison?.forwardLinks) checkLanceSiblingChain(card, base, expectedJobPath, bondComparison.firstBranches, bondComparison.soldierNames);
+      if (bondComparison?.forwardLinks) checkLanceSiblingChain(card, base, expectedJobPath, bondComparison.finalPaths, bondComparison.firstBranches, bondComparison.soldierNames);
       checkLanceForwardSection(card, bondComparison?.forwardLinks);
-      checkLanceCommand(card, bondComparison?.commandRows);
+      checkLanceCommand(card, bondComparison?.commandRows, bondComparison?.finalPaths?.[1]);
       checkLanceHeart(card, bondComparison?.heartGroups, bondComparison?.bondDescriptions);
       checkFinalPaths(card, bondComparison?.finalPaths);
       checkLanceBondPanel(card, bondComparison?.lines, true, bondComparison?.levelLines, bondComparison?.keys, bondComparison?.heartRows);
@@ -1026,13 +1040,13 @@ function checkLanceHeart(card, groups, bondDescriptions) {
   }
 }
 
-function checkLanceCommand(card, rows) {
+function checkLanceCommand(card, rows, secondPathText) {
   const label = '병사 지휘 보정';
   const sections = card.children.filter(node => node.children[0]?.textContent === label);
   assert.deepEqual(textLines(card,text => text === label),rows ? [label] : [], 'Lance command heading occurrences');
   assert.equal(sections.length,Number(Boolean(rows)), 'Lance command section count');
   if (!rows) return;
-  const secondPath = card.children.find(node => node.tag === 'p' && [finalJobText[1], finalMovementText[1]].includes(node.textContent));
+  const secondPath = card.children.find(node => node.tag === 'p' && node.textContent === secondPathText);
   assert.ok(secondPath, 'Lance final job paragraph attribution');
   assert.ok(secondPath.nextElementSibling === sections[0], 'Lance command must immediately follow second final job paragraph');
   validateCommandTable(sections[0], rows);
@@ -1239,6 +1253,9 @@ validateFinalMovementEvidence(movementEvidence);
 const movementDecision = await readJson(finalMovementDecision);
 const movementPaths = finalJobMovementLines(successors, movementEvidence.jobs.records, movementEvidence.movement.records, movementDecision);
 const branchRanks = validateBranchRankEvidence(await readJson(branchRankEvidence));
+const finalRanks = validateFinalRankEvidence(await readJson(finalRankEvidence));
+const rankedFinalPaths = finalJobRankLines(jobEdges.finals, [branchRanks[0], rankRows[1]], finalRanks, movementPaths,
+  await readLevelDecision(finalRankDecision));
 const firstBranches = firstJobBranchLines(jobEdges.branches, heroJobRelations, jobLocalization, await readJson(firstBranchesDecision),
   rankRows[0], branchRanks, await readLevelDecision(branchRankDecision));
 assert.equal(selectTalentSkill({TalentSkill_IDs:[9999,3277,3278,3279,3280,3281]}, 2), 3277, 'Lance two-star selector must use index 1');
@@ -1810,7 +1827,7 @@ try {
   assert.equal(createHash('sha256').update(newOrdinaryText).digest('hex'),'fec251ee8db49065e1405e8cb703cf73c81ae94494fdcabcb79ea559a44a3190','Merged v2 public bytes');
   assert.equal(createHash('sha256').update(skillsV4Text).digest('hex'),'52da81c3271b97a6f89c199cc0793289f6aebfedcbd9bf4a5a7fe09bf9caac3e','Merged v4 public bytes');
   const goldLines = await readLanceGoldDisplay(readJson);
-  checkPackagedHero16(lanceCard, packagedHero16MinimalDetail, lanceLines, lanceJobPath, goldLines, effectLines, bondTotals, movementPaths, commandRows, heartGroups, allBondDescriptions, levelLines, forwardLinks, firstBranches.ranked, lanceKeys, heartLevelLines);
+  checkPackagedHero16(lanceCard, packagedHero16MinimalDetail, lanceLines, lanceJobPath, goldLines, effectLines, bondTotals, rankedFinalPaths, commandRows, heartGroups, allBondDescriptions, levelLines, forwardLinks, firstBranches.ranked, lanceKeys, heartLevelLines);
   await Promise.all([
     validateHero15FetterInternal(), validateHero15FullDetailPublicationFromRoot(),
     validateHero15FetterMaterialRelations(), validateHero15FetterConditionTypeReferences(),
@@ -1837,7 +1854,7 @@ try {
   assert.equal(createHash('sha256').update(base350).digest('hex'),
     'ed85014ebe6f9c41eb4b9085fc95346ff0a492ae6bf15d6a873553832a7bd693', 'Merged #350 app digest');
   const candidateRequests = await checkPackagedLanceStartup(output, html, app, ...v5Args,
-    { ...forwardComparison, rankedJobPath:lanceJobPath, levelLines, keys:lanceKeys, heartRows:heartLevelLines, forwardLinks, soldierNames:lanceCard.names, firstBranches:firstBranches.ranked });
+    { ...forwardComparison, finalPaths: rankedFinalPaths, rankedJobPath:lanceJobPath, levelLines, keys:lanceKeys, heartRows:heartLevelLines, forwardLinks, soldierNames:lanceCard.names, firstBranches:firstBranches.ranked });
   const base350Requests = await checkPackagedLanceStartup(output, html, base350.toString('utf8'), ...v5Args, { ...forwardComparison, forwardLinks });
   assert.deepEqual(candidateRequests, base350Requests, 'Lance #350 complete fetch URLs and counts');
   const base351 = await readFile('tools/fixtures/hero-16-bond45-level-gold-base-351-app.js');

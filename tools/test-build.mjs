@@ -14,7 +14,7 @@ import { TRAINING_TECH_DECISION_RECORD_PATH } from './soldier-training-tech-pres
 import { EXCLUSIVE_EQUIPMENT_HERO_NAVIGATION_PATH, EXCLUSIVE_EQUIPMENT_HERO_PUBLICATION_PATH } from './exclusive-equipment-hero-navigation-contract.mjs';
 import { slotGoldDecisionPath, bondKeyDecisionPath, HERO_15_INTEGRATED_PUBLICATION_PATH, HERO_15_MINIMAL_DETAIL_PATH } from './hero-15-integrated-publication-contract.mjs';
 import { HERO_15_TALENT_PUBLIC_PATH } from './hero-15-talent-publication-contract.mjs';
-import { branchRankDecision, branchRankEvidence, hero16JobPathLine, jobPathRankDecision, jobPathRankEvidence, validateJobPathRankEvidence, splitJobAdvancements,
+import { finalRankDecision, finalRankEvidence, branchRankDecision, branchRankEvidence, hero16JobPathLine, jobPathRankDecision, jobPathRankEvidence, validateJobPathRankEvidence, splitJobAdvancements,
   lanceSoldierTextDecisionPath, lanceEffectFreeze, lanceEffectDecision, lanceGoldDecision, HERO_16_JOB_PATH_DECISION, HERO_16_PROFILE_DECISION, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH } from './hero-16-integrated-publication-contract.mjs';
 import { HERO_MINIMAL_DETAIL_BATCH_PATH, HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TEN_BATCH_PATH, HERO_MINIMAL_DETAIL_TEN_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-ten-batch-contract.mjs';
@@ -249,7 +249,23 @@ async function checkHeroDetailBuildFailures() {
   }
   const keyDecision = 'docs/decisions/hero-16-minimal-bond-key-icons-publication.v1.json';
   const branchRankArguments = 'rankRows[0], branchRanks, await readLevelDecision(branchRankDecision)';
+  const finalRankInputs = '[branchRanks[0], rankRows[1]], finalRanks, movementPaths';
   const cases = [
+    ...[[0, 405, '/195/Rank'], [1, 306, '/256/Rank']].map(([i, job, otherLocator]) => ({
+      name: 'final Rank excerpt locator ' + job, decisionPath: finalRankEvidence,
+      mutate: doc => { doc.rows[i].locator = otherLocator; }, error: () => 'Error: Lance Job Rank excerpt locator for Job ' + job,
+    })),
+    ...[
+      ['successor', 164, 405, 306, '[branchRanks[0], rankRows[1]], [finalRanks[1], finalRanks[1]], movementPaths'],
+      ['successor', 165, 306, 405, '[branchRanks[0], rankRows[1]], [finalRanks[0], finalRanks[0]], movementPaths'],
+      ['predecessor', 164, 403, 302, '[rankRows[1], rankRows[1]], finalRanks, movementPaths'],
+      ['predecessor', 165, 302, 403, '[branchRanks[0], branchRanks[0]], finalRanks, movementPaths'],
+    ].map(([role, connection, expected, actual, replacement]) =>
+      consumerMutation('final Rank ' + role + ' attribution ' + connection, 'build', finalRankInputs, replacement,
+        `Lance final ${connection} Rank ${role}: expected Job ${expected}, actual Job ${actual}`)),
+    { name: 'final Rank decision absent', decisionPath: finalRankDecision, error: () => 'Error: Lance final Rank decision missing' },
+    { name: 'final Rank decision pending', decisionPath: finalRankDecision,
+      mutate: doc => { doc.status = 'PENDING'; }, error: () => 'Error: Lance final Rank decision status' },
     { name: 'branch Rank excerpt moved locator', decisionPath: branchRankEvidence,
       mutate: doc => { doc.rows[0].locator = '/46/Rank'; }, error: () => 'Error: Lance Job Rank excerpt locator for Job 403' },
     ...[[0, 161, 403, 202], [1, 163, 202, 403]].map(([i, connection, expected, actual]) =>
@@ -1029,8 +1045,10 @@ function lianaFetterInput(path, union) {
   const bothGroups = approvedApp.toString('utf8').match(/    \['드래곤 마스터', 'Lv\.4[^\n]+\n    \['로열 나이트', 'Lv\.4[^\n]+/)[0];
   const windList = "renderMinimalDetailList('일반 스킬', labels)";
   const dragonPath = '전직 · 드래곤 나이트 → 드래곤 마스터';
-  const royalPath = '전직 · 하이랜더 → 로열 나이트';
-  const finalMovementRows = "'"+dragonPath+" · 기본 사거리 1 · 비행 · 이동력 5', '"+royalPath+" · 기본 사거리 1 · 기마 · 이동력 5'";
+  const rankedDragon = '전직 · T3 드래곤 나이트 → T4 드래곤 마스터';
+  const rankedRoyal = '전직 · T3 하이랜더 → T4 로열 나이트';
+  const finalRows = [rankedDragon + ' · 기본 사거리 1 · 비행 · 이동력 5', rankedRoyal + ' · 기본 사거리 1 · 기마 · 이동력 5'];
+  const finalMovementRows = finalRows.map(line => "'" + line + "'").join(', ');
   const afterBondPanel = '  const finalPaths = [';
   function moveListAfterNextTotal(index) {
     return `const nodes = [...bonds.children]; [nodes[${index}],nodes[${index+1}]] = [nodes[${index+1}],nodes[${index}]]; bonds.replaceChildren(...nodes);\n` + afterBondPanel;
@@ -1082,8 +1100,12 @@ function lianaFetterInput(path, union) {
       '    [20000, 30000, 45000, 68000,', '    [30000, 20000, 45000, 68000,'],
     ['Lance bond 5 list after Heart total', 'Lance bond 5 level list placement', afterBondPanel, moveListAfterNextTotal(13)],
     ['Lance bond 3 list after fourth total', 'Lance bond 3 level list placement', afterBondPanel, moveListAfterNextTotal(9)],
+    ['Lance final Rank exchanged', 'Lance final job Rank display: ' + dragonPath,
+      rankedDragon, '전직 · T4 드래곤 나이트 → T3 드래곤 마스터'],
+    ['Lance final paragraphs exchanged', 'Lance final job paragraph order',
+      finalMovementRows, [finalRows[1], finalRows[0]].map(line => "'" + line + "'").join(', ')],
     ['Lance displayed movement labels exchanged', 'Lance successor Job movement mismatch: ' + dragonPath,
-      finalMovementRows, finalMovementRows.replace('비행','기마').replace(royalPath+' · 기본 사거리 1 · 기마',royalPath+' · 기본 사거리 1 · 비행')],
+      finalMovementRows, finalMovementRows.replace('비행','기마').replace(rankedRoyal+' · 기본 사거리 1 · 기마',rankedRoyal+' · 기본 사거리 1 · 비행')],
     ['Lance obsolete first final job paragraph', 'Lance old final job paragraph occurrence: ' + dragonPath,
       'command, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches]);',
       "command, heart, ...bondDescriptions, soldiers, ...soldierNames, ...firstBranches, Object.assign(document.createElement('p'), {textContent: '" + dragonPath + "'})]);"],
@@ -1157,7 +1179,7 @@ function lianaFetterInput(path, union) {
        hero15MinimalDetailContainer.children[0].append(...moved);
        void loadHero16Talent(lanceCard);`],
     ['Lance final jobs interchanged', 'Lance final job paragraph attribution',
-      finalMovementRows, finalMovementRows.replace(dragonPath, '전직 · 드래곤 나이트 → 로열 나이트').replace(royalPath, '전직 · 하이랜더 → 드래곤 마스터')],
+      finalMovementRows, finalMovementRows.replace(rankedDragon, '전직 · T3 드래곤 나이트 → T4 로열 나이트').replace(rankedRoyal, '전직 · T3 하이랜더 → T4 드래곤 마스터')],
     ['Lance job path reversed', 'Packaged Hero 16 job path text or direction mismatch',
       '전직 · T2 호크 나이트 → T3 하이랜더', '전직 · T3 하이랜더 → T2 호크 나이트'],
     ['Lance factions 4 and 7 swapped', 'Packaged Hero 16 profile text or placement mismatch',
