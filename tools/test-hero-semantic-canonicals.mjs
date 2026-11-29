@@ -244,6 +244,14 @@ try {
   await mutateAndExpectFailure('canonical/hero-rarities.v1.json', doc => {
     doc.records.find(row => row.heroId === 58).provenance.rank = doc.records.find(row => row.heroId === 99167).provenance.rank;
   }, 'cross-batch source pointer', /Hero 58 rarity Owner rank attribution mismatch/, 'tools/validate.mjs');
+  await mutateAndExpectFailure('evidence/source/hero-rarity-99197-and-forty-batch.v1.json', doc => {
+    const a = doc.records.find(row => row.ID === 99197);
+    const b = doc.records.find(row => row.ID === 99225);
+    [a.Rank, b.Rank] = [b.Rank, a.Rank];
+  }, 'swapped Rank on two three-star Heroes', /Hero 99197 source Rank expected 4, actual 6/, 'tools/validate.mjs');
+  await mutateAndExpectFailure('canonical/hero-rarities.v1.json', doc => {
+    doc.records.find(row => row.heroId === 99225).provenance.label = doc.records.find(row => row.heroId === 99197).provenance.label;
+  }, 'LLR label provenance points to SSR', /Hero 99225 rarity Owner label attribution mismatch/, 'tools/validate.mjs');
   const factionRelationTests = spawnSync(process.execPath, ['tools/test-hero-faction-relations.mjs'], { cwd: repo, encoding: 'utf8' });
   assertExecution(factionRelationTests, 'Hero–Faction relation regression tests');
   if (factionRelationTests.status !== 0) throw new Error(`Hero–Faction relation regression tests failed:\n${factionRelationTests.stdout ?? ''}\n${factionRelationTests.stderr ?? ''}`);

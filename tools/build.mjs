@@ -1,3 +1,4 @@
+import { remainingRarityEvidencePath, remainingRarityDecisionPath, validateRemainingRarityOwner, validateRemainingRarityDecision, remainingRarityIds } from './hero-99197-and-forty-rarity-contract.mjs';
 import { subsetRarityEvidencePath, subsetRarityDecisionPath, validateSubsetRarityOwner, validateSubsetRarityDecision, subsetRarityIds } from './hero-twenty-and-thirty-one-subset-rarity-contract.mjs';
 import { validateLanceDirectRelations, readLanceDirectEvidence } from './validate-hero-soldier-relations.mjs';
 import { generateOrdinarySkills, ordinaryPublic, ordinaryPublicV2, ordinaryPublicV3, ordinaryPublicV4, ordinaryPublicV5, validateOrdinaryPublic } from './hero-16-ordinary-skills-publication-contract.mjs';
@@ -47,7 +48,7 @@ import { HERO_MINIMAL_DETAIL_TEN_BATCH, tenRarityEvidencePath, tenRarityDecision
 import { HERO_MINIMAL_DETAIL_TWENTY_BATCH, HERO_MINIMAL_DETAIL_TWENTY_BATCH_PATH, HERO_MINIMAL_DETAIL_TWENTY_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailTwentyBatchPublication, validateHeroMinimalDetailTwentyBatch } from './hero-minimal-detail-twenty-batch-contract.mjs';
 import { thirtyRarityDecisionPath, thirtyRarityEvidencePath, validateThirtyRarityOwner, validateThirtyRarityDecision, HERO_MINIMAL_DETAIL_THIRTY_BATCH, HERO_MINIMAL_DETAIL_THIRTY_BATCH_PATH, HERO_MINIMAL_DETAIL_THIRTY_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailThirtyBatchPublication, validateHeroMinimalDetailThirtyBatch } from './hero-minimal-detail-thirty-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH, HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH_PATH, HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailThirtyOneBatchPublication, validateHeroMinimalDetailThirtyOneBatch } from './hero-minimal-detail-thirty-one-batch-contract.mjs';
-import { HERO_MINIMAL_DETAIL_FORTY_BATCH_PATH, HERO_MINIMAL_DETAIL_FORTY_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailFortyBatchPublication, validateHeroMinimalDetailFortyBatch } from './hero-minimal-detail-forty-batch-contract.mjs';
+import { HERO_MINIMAL_DETAIL_FORTY_BATCH, HERO_MINIMAL_DETAIL_FORTY_BATCH_PATH, HERO_MINIMAL_DETAIL_FORTY_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailFortyBatchPublication, validateHeroMinimalDetailFortyBatch } from './hero-minimal-detail-forty-batch-contract.mjs';
 import { FULL_DETAIL_PORTRAIT_PROJECTION_CONTRACT } from './full-detail-portrait-projection-contract.mjs';
 import { projectApprovedFullDetailRecords, validateFullDetailPublicPopulation } from './full-detail-public-population-contract.mjs';
 import { HERO_15_TALENT_PUBLICATION_PATH, HERO_15_TALENT_PUBLIC_PATH, validateHero15TalentDecision, validateHero15TalentPublic } from './hero-15-talent-publication-contract.mjs';
@@ -682,7 +683,7 @@ function validatePackagedRarityRows(rows, approved) {
   }
 }
 
-const rarityProbes = new Map([17, 31, 38, ...HERO_MINIMAL_DETAIL_THIRTY_BATCH.map(row => row.heroId), ...subsetRarityIds]
+const rarityProbes = new Map([17, 31, 38, ...HERO_MINIMAL_DETAIL_THIRTY_BATCH.map(row => row.heroId), ...subsetRarityIds, ...remainingRarityIds]
   .map(heroId => [heroId, `R${heroId}_LABEL_PROBE`]));
 
 function checkBatchRarityDom(roots, walk, cards, approved, probe) {
@@ -701,6 +702,15 @@ function checkBatchRarityDom(roots, walk, cards, approved, probe) {
       continue;
     }
     const expected = probe && rarityProbes.has(heroId) ? rarityProbes.get(heroId) : labels.get(heroId);
+    if (probe && rarityProbes.has(heroId) && !lines.some(line => line.textContent === '등급 · ' + expected)) {
+      for (const other of cards) {
+        const article = roots.get(`hero-minimal-detail-${other.heroId}-content`)?.children[0];
+        const misplaced = article && walk(article, node => node.tag === 'p' && node.textContent === '등급 · ' + expected);
+        if (misplaced?.some(line => line.nextElementSibling?.textContent === `${other.equipmentNameKo} (Equipment ID ${other.equipmentId})`)) {
+          throw new Error(`Hero ${heroId} rarity marker before Hero ${other.heroId} equipment ${other.equipmentId}`);
+        }
+      }
+    }
     assert.ok(lines.length === 1 && lines[0].tag === 'p' && lines[0].children.length === 0
       && lines[0].textContent === '등급 · ' + expected, 'Batch rarity label for Hero ' + heroId);
     assert.ok(names[0].nextElementSibling === lines[0] && lines[0].nextElementSibling === headings[0],
@@ -708,31 +718,34 @@ function checkBatchRarityDom(roots, walk, cards, approved, probe) {
   }
 }
 
-export async function checkPackagedBatchRarity(output, html, app, firstRows, tenRows, thirtyRows, subsetRows, probe = false) {
+export async function checkPackagedBatchRarity(output, html, app, firstRows, tenRows, thirtyRows, subsetRows, remainingRows, probe = false) {
   let observed = app;
   const groups = [
     { variable: 'rarity', cards: HERO_MINIMAL_DETAIL_BATCH, rows: firstRows },
     { variable: 'tenRarity', cards: HERO_MINIMAL_DETAIL_TEN_BATCH, rows: tenRows },
-    { variable: 'twentyRarity', cards: HERO_MINIMAL_DETAIL_TWENTY_BATCH, rows: subsetRows[0], getter: 'twentyHeroBaseRarities' },
+    { variable: 'twentyRarity', cards: HERO_MINIMAL_DETAIL_TWENTY_BATCH, rows: subsetRows[0], indexed: true },
     { variable: 'thirtyRarity', cards: HERO_MINIMAL_DETAIL_THIRTY_BATCH, rows: thirtyRows },
-    { variable: 'subsetRarity', cards: HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH, rows: subsetRows[1], getter: 'thirtyOneSubsetBaseRarities' },
+    { variable: 'subsetRarity', cards: HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH, rows: [...subsetRows[1], ...(remainingRows?.[0] ?? [])], indexed: true },
+    ...(remainingRows ? [{ variable: 'fortyRarity', cards: HERO_MINIMAL_DETAIL_FORTY_BATCH, rows: remainingRows[1], indexed: true }] : []),
   ];
   const approved = groups.flatMap(({ variable, rows }) => rows.map(row => ({ variable, row })));
-  for (const { variable, getter } of groups) {
-    if (getter) {
-      const call = `indexBaseRarities(${getter}(), expected)`;
-      assert.equal(observed.split(call).length, 2, 'Unique unfiltered rarity inputs: ' + getter);
-      observed = observed.replace(call, `indexBaseRarities(inspectCandidates("${variable}", ${getter}()), expected)`);
-    }
+  // Check each actual loader argument on entry, before the index can drop or overwrite a candidate.
+  const indexEntry = 'function indexBaseRarities(rows, cards) {';
+  assert.equal(observed.split(indexEntry).length, 2, 'Unique rarity indexing boundary');
+  observed = observed.replace(indexEntry, indexEntry + '\n  inspectCandidates(rows);');
+  const indexed = groups.filter(group => group.indexed);
+  let indexCalls = 0;
+  for (const { variable } of groups) {
     const call = `formatBaseRarity(${variable})`;
     assert.equal(observed.split(call).length, 2, 'Unique batch rarity formatter input: ' + variable);
     observed = observed.replace(call, `formatBaseRarity(inspectRarity("${variable}", hero.heroId, ${variable}))`);
   }
   const consumed = [];
   const inspection = {
-    inspectCandidates(variable, rows) {
-      validatePackagedRarityRows(rows, groups.find(group => group.variable === variable).rows);
-      return rows;
+    inspectCandidates(rows) {
+      const group = indexed[indexCalls++];
+      assert.ok(group, 'Unexpected rarity loader');
+      validatePackagedRarityRows(rows, group.rows);
     },
     inspectRarity(variable, cardId, row) {
       const expected = approved[consumed.length];
@@ -743,11 +756,14 @@ export async function checkPackagedBatchRarity(output, html, app, firstRows, ten
       return probe && rarityProbes.has(cardId) ? { ...row, label: rarityProbes.get(cardId) } : row;
     },
     check(roots, walk) {
+      assert.equal(indexCalls, indexed.length, 'Rarity loader count');
       assert.deepEqual(consumed, approved.map(({ row }) => row.heroId), 'Batch rarity formatter order');
       for (const { cards, rows } of groups) checkBatchRarityDom(roots, walk, cards, rows, probe);
       if (probe) {
         const markers = [...roots.values()].flatMap(root => walk(root, node => node.textContent?.includes('_LABEL_PROBE')));
-        for (const label of rarityProbes.values()) {
+        for (const { row } of approved) {
+          if (!rarityProbes.has(row.heroId)) continue;
+          const label = rarityProbes.get(row.heroId);
           assert.equal(markers.filter(node => node.textContent.includes(label)).length, 1, 'Unique document marker ' + label);
         }
       }
@@ -858,7 +874,8 @@ async function checkPackagedLanceStartup(output, html, app, talent, skills, othe
       checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_TEN_BATCH, bondComparison?.tenRarities, false);
       checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_THIRTY_BATCH, bondComparison?.thirtyRarities, false);
       checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_TWENTY_BATCH, bondComparison?.subsetRows?.[0], false);
-      checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH, bondComparison?.subsetRows?.[1], false);
+      checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH, bondComparison?.thirtyOneRows, false);
+      checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_FORTY_BATCH, bondComparison?.fortyRows, false);
     }
     const resolveTalent=pending.get('./'+lanceTalentPublic);
     const resolveSkills=pending.get('./'+skillPath);
@@ -1803,7 +1820,11 @@ try {
   const thirtyOwnerRows = validateThirtyRarityOwner(await readJson(thirtyRarityEvidencePath), retainedRankInfo, heroIdentities, heroRarities);
   const thirtyRarities = validateThirtyRarityDecision(await readLevelDecision(thirtyRarityDecisionPath), thirtyOwnerRows);
   const subsetOwner = validateSubsetRarityOwner(await readJson(subsetRarityEvidencePath), retainedRankInfo, heroIdentities, heroRarities);
+  const remainingOwner = validateRemainingRarityOwner(await readJson(remainingRarityEvidencePath), retainedRankInfo, heroIdentities, heroRarities);
   const subsetRows = validateSubsetRarityDecision(await readLevelDecision(subsetRarityDecisionPath), subsetOwner);
+  const remainingRows = validateRemainingRarityDecision(await readLevelDecision(remainingRarityDecisionPath), remainingOwner);
+  checkBatchRarityCandidates(app, remainingRows[0], 'remainingThirtyOneBaseRarities');
+  checkBatchRarityCandidates(app, remainingRows[1], 'fortyHeroBaseRarities');
   checkBatchRarityCandidates(app, subsetRows[0], 'twentyHeroBaseRarities');
   checkBatchRarityCandidates(app, subsetRows[1], 'thirtyOneSubsetBaseRarities');
   checkBatchRarityCandidates(app, thirtyRarities, 'thirtyHeroBaseRarities');
@@ -1972,9 +1993,9 @@ try {
   const base350 = await readFile('tools/fixtures/hero-16-first-branches-base-350-app.js');
   assert.equal(createHash('sha256').update(base350).digest('hex'),
     'ed85014ebe6f9c41eb4b9085fc95346ff0a492ae6bf15d6a873553832a7bd693', 'Merged #350 app digest');
-  await checkPackagedBatchRarity(output, html, app, approvedRarities, tenRarities, thirtyRarities, subsetRows, true);
+  await checkPackagedBatchRarity(output, html, app, approvedRarities, tenRarities, thirtyRarities, subsetRows, remainingRows, true);
   const candidateRequests = await checkPackagedLanceStartup(output, html, app, ...v5Args,
-    { ...forwardComparison, baseRarities: approvedRarities, tenRarities, thirtyRarities, subsetRows, finalPaths: rankedFinalPaths, rankedJobPath:lanceJobPath, levelLines, keys:lanceKeys, heartRows:heartLevelLines, forwardLinks, soldierNames:lanceCard.names, firstBranches:firstBranches.ranked });
+    { ...forwardComparison, baseRarities: approvedRarities, tenRarities, thirtyRarities, subsetRows, thirtyOneRows: [...subsetRows[1], ...remainingRows[0]], fortyRows: remainingRows[1], finalPaths: rankedFinalPaths, rankedJobPath:lanceJobPath, levelLines, keys:lanceKeys, heartRows:heartLevelLines, forwardLinks, soldierNames:lanceCard.names, firstBranches:firstBranches.ranked });
   const base350Requests = await checkPackagedLanceStartup(output, html, base350.toString('utf8'), ...v5Args, { ...forwardComparison, forwardLinks });
   assert.deepEqual(candidateRequests, base350Requests, 'Lance #350 complete fetch URLs and counts');
   const base351 = await readFile('tools/fixtures/hero-16-bond45-level-gold-base-351-app.js');
