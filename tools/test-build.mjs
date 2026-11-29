@@ -9,12 +9,13 @@ import { createServer } from 'node:http';
 import { readFile, mkdtemp, mkdir, rm, cp, writeFile, symlink, copyFile, rename } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildSite, renderPackagedLanceSoldierText, publicSitePaths, validatePublicSiteDirectory } from './build.mjs';
+import { buildSite, checkPackagedJobPathText, renderPackagedLanceSoldierText, publicSitePaths, validatePublicSiteDirectory } from './build.mjs';
 import { TRAINING_TECH_DECISION_RECORD_PATH } from './soldier-training-tech-presentation-contract.mjs';
 import { EXCLUSIVE_EQUIPMENT_HERO_NAVIGATION_PATH, EXCLUSIVE_EQUIPMENT_HERO_PUBLICATION_PATH } from './exclusive-equipment-hero-navigation-contract.mjs';
 import { slotGoldDecisionPath, bondKeyDecisionPath, HERO_15_INTEGRATED_PUBLICATION_PATH, HERO_15_MINIMAL_DETAIL_PATH } from './hero-15-integrated-publication-contract.mjs';
 import { HERO_15_TALENT_PUBLIC_PATH } from './hero-15-talent-publication-contract.mjs';
-import { lanceSoldierTextDecisionPath, lanceEffectFreeze, lanceEffectDecision, lanceGoldDecision, HERO_16_JOB_PATH_DECISION, HERO_16_PROFILE_DECISION, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH } from './hero-16-integrated-publication-contract.mjs';
+import { hero16JobPathLine, jobPathRankDecision, jobPathRankEvidence, validateJobPathRankEvidence, splitJobAdvancements,
+  lanceSoldierTextDecisionPath, lanceEffectFreeze, lanceEffectDecision, lanceGoldDecision, HERO_16_JOB_PATH_DECISION, HERO_16_PROFILE_DECISION, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH } from './hero-16-integrated-publication-contract.mjs';
 import { HERO_MINIMAL_DETAIL_BATCH_PATH, HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TEN_BATCH_PATH, HERO_MINIMAL_DETAIL_TEN_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-ten-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TWENTY_BATCH_PATH, HERO_MINIMAL_DETAIL_TWENTY_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-twenty-batch-contract.mjs';
@@ -117,6 +118,29 @@ async function checkHeroDetailBuildFailures() {
   assert.deepEqual(checkText(original).names, ['상아 굴복자']);
   assert.throws(() => checkText(original, { ...owners, relations: owners.relations.filter(row =>
     !(row.heroId === 16 && row.soldierId === 340)) }), /Lance Soldier text: direct relation missing or duplicated/);
+  const authenticatedRanks = validateJobPathRankEvidence(await readJson(jobPathRankEvidence));
+  const firstPath = splitJobAdvancements(await readJson('canonical/hero-job-advancement-relations.v1.json')).first;
+  const pathInputs = [await readJson(HERO_16_JOB_PATH_DECISION), await readJson('canonical/hero-job-relations.v1.json'),
+    firstPath, await readJson('canonical/job-localizations-ko.v1.json')];
+  const rankPublication = await readJson(jobPathRankDecision);
+  const pathLine = rows => hero16JobPathLine(...pathInputs, rows, rankPublication);
+  const rankedLine = pathLine(authenticatedRanks);
+  const substituted = structuredClone(authenticatedRanks);
+  substituted[1] = { jobId: 403, locator: '/254/Rank', rank: 3 };
+  assert.throws(() => pathLine(substituted), /Lance Job Rank endpoint attribution: expected Job 302, actual Job 403/);
+
+  const packageApp = await readFile(join(normalPackage, 'app.js'), 'utf8');
+  const exchanged = packageApp.replace(rankedLine, '전직 · T3 호크 나이트 → T2 하이랜더');
+  assert.notEqual(exchanged, packageApp);
+  for (const app of [packageApp, exchanged]) {
+    const { card } = checkText(app);
+    const central = card.children.findIndex(node => node.children[0]?.textContent === '중앙율정');
+    const paragraph = card.children[central - 1];
+    assert.equal(paragraph.tag, 'p');
+    assert.equal(card.children[central - 2].textContent, detail.heroes[0].exclusiveEquipment.effectDescriptionKo);
+    if (app === packageApp) checkPackagedJobPathText(paragraph, rankedLine);
+    else assert.throws(() => checkPackagedJobPathText(paragraph, rankedLine), /Packaged Hero 16 Job Rank display mismatch/);
+  }
   const namePlacement = 'soldiers, ...soldierNames, ...firstBranches';
   for (const parent of ['soldiers.children[1]', 'soldiers']) {
     const moved = original.replace(namePlacement, `(${parent}.append(...soldierNames), soldiers), ...firstBranches`);
@@ -225,6 +249,11 @@ async function checkHeroDetailBuildFailures() {
   }
   const keyDecision = 'docs/decisions/hero-16-minimal-bond-key-icons-publication.v1.json';
   const cases = [
+    { name: 'Lance Rank excerpt wrong locator', decisionPath: jobPathRankEvidence,
+      mutate: evidence => { evidence.rows[1].locator = '/254/Rank'; }, error: () => 'Error: Lance Job Rank excerpt locator for Job 302' },
+    { name: 'Lance Rank decision absent', decisionPath: jobPathRankDecision, error: () => 'Error: Lance Job Rank publication decision missing' },
+    { name: 'Lance Rank decision pending', decisionPath: jobPathRankDecision,
+      mutate: decision => { decision.status = 'PENDING'; }, error: () => 'Error: Lance Job Rank publication decision status' },
     { name: 'Lance Soldier text decision absent', decisionPath: lanceSoldierTextDecisionPath,
       error: () => 'Error: Lance Soldier text: publication decision missing' },
     { name: 'Lance Soldier text decision pending', decisionPath: lanceSoldierTextDecisionPath,
@@ -1118,7 +1147,7 @@ function lianaFetterInput(path, union) {
     ['Lance final jobs interchanged', 'Lance final job paragraph attribution',
       finalMovementRows, finalMovementRows.replace(dragonPath, '전직 · 드래곤 나이트 → 로열 나이트').replace(royalPath, '전직 · 하이랜더 → 드래곤 마스터')],
     ['Lance job path reversed', 'Packaged Hero 16 job path text or direction mismatch',
-      '전직 · 호크 나이트 → 하이랜더', '전직 · 하이랜더 → 호크 나이트'],
+      '전직 · T2 호크 나이트 → T3 하이랜더', '전직 · T3 하이랜더 → T2 호크 나이트'],
     ['Lance factions 4 and 7 swapped', 'Packaged Hero 16 profile text or placement mismatch',
       '진영 · 빛의 군단 · 제국의 빛 · 전략의 대가', '진영 · 빛의 군단 · 전략의 대가 · 제국의 빛'],
     ['Weapon subtotal labels swapped', 'Packaged Central Discipline slot subtotal order or label',

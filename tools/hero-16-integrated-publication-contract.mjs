@@ -248,7 +248,31 @@ export function finalJobMovementLines(successors, jobs, definitions, decision) {
   });
 }
 
-export function hero16JobPathLine(decision, memberships, advancements, localizations) {
+export const jobPathRankEvidence = 'evidence/source/jobs/hero16-job-path-rank.v1.json';
+export const jobPathRankDecision = 'docs/decisions/hero-16-minimal-job-path-rank-publication.v1.json';
+
+const jobPathRanks = [
+  { jobId: 401, locator: '/252/Rank', rank: 2 },
+  { jobId: 302, locator: '/191/Rank', rank: 3 },
+];
+
+export function validateJobPathRankEvidence(evidence) {
+  if (evidence?.schemaVersion !== 1 || !isDeepStrictEqual(evidence.source, {
+    repository: 'LuceatLuxVestra42/langrisser-future-guide', commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
+    path: 'data/configdata/ConfigDataJobInfo.json', blobSha1: '4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133',
+    sha256: '2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf',
+  })) throw new Error('Lance Job Rank source metadata mismatch');
+  if (evidence.rows?.length !== jobPathRanks.length) throw new Error('Lance Job Rank excerpt length');
+  for (const [i, expected] of jobPathRanks.entries()) {
+    const row = evidence.rows[i];
+    if (row?.jobId !== expected.jobId) throw new Error('Lance Job Rank excerpt ID or order');
+    if (row.locator !== expected.locator) throw new Error('Lance Job Rank excerpt locator for Job ' + row.jobId);
+    if (!isDeepStrictEqual(row, expected)) throw new Error('Lance Job Rank excerpt value or fields for Job ' + row.jobId);
+  }
+  return evidence.rows;
+}
+
+export function hero16JobPathLine(decision, memberships, advancements, localizations, rankRows, publication) {
   const from = { connectionId: 160, jobId: 401 };
   const to = { connectionId: 162, jobId: 302 };
   if (decision?.schemaVersion !== 1 || decision.status !== 'APPROVED' || decision.surface !== HERO_16_MINIMAL_DETAIL_FRAGMENT
@@ -276,7 +300,29 @@ export function hero16JobPathLine(decision, memberships, advancements, localizat
   if (!isDeepStrictEqual(names, ['호크 나이트', '하이랜더'])) throw new Error('Hero 16 job path localization mismatch');
   const text = `전직 · ${names.join(' → ')}`;
   if (decision.textKo !== text) throw new Error('Hero 16 job path approved text mismatch');
-  return text;
+  if (!publication) throw new Error('Lance Job Rank publication decision missing');
+  if (publication.status !== 'APPROVED') throw new Error('Lance Job Rank publication decision status');
+  if (publication.schemaVersion !== 1 || publication.heroId !== decision.heroId || publication.surface !== decision.surface
+    || publication.placement !== 'paragraph-immediately-after-equipment-effect-before-central-discipline'
+    || publication.evidence !== jobPathRankEvidence || publication.nameDecision !== HERO_16_JOB_PATH_DECISION
+    || !publication.approval?.source?.trim() || !publication.approval?.basis?.trim()) throw new Error('Lance Job Rank publication scope');
+  const endpoints = [
+    { connectionId: edge.predecessorConnectionId, jobId: edge.predecessorJobId },
+    { connectionId: edge.successorConnectionId, jobId: edge.successorJobId },
+  ];
+  if (rankRows.length !== endpoints.length || publication.endpoints?.length !== endpoints.length) throw new Error('Lance Job Rank endpoint count');
+  const labels = endpoints.map(({ connectionId, jobId }, i) => {
+    const row = rankRows[i];
+    if (row?.jobId !== jobId) throw new Error(`Lance Job Rank endpoint attribution: expected Job ${jobId}, actual Job ${row?.jobId}`);
+    if (row.locator !== jobPathRanks[i].locator) throw new Error('Lance Job Rank consumer locator for Job ' + jobId);
+    if (row.rank !== jobPathRanks[i].rank || !isDeepStrictEqual(publication.endpoints[i], { connectionId, jobId, rank: row.rank })) {
+      throw new Error('Lance Job Rank approved endpoint or value for Job ' + jobId);
+    }
+    return 'T' + row.rank + ' ' + names[i];
+  });
+  const ranked = '전직 · ' + labels.join(' → ');
+  if (publication.textKo !== ranked) throw new Error('Lance Job Rank approved text');
+  return ranked;
 }
 
 const sourceSpecs = {

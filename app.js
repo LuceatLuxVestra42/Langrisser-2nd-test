@@ -608,7 +608,7 @@ function renderLanceSoldierName(row) {
 
 function renderHero16MinimalDetailView(data, container) {
   const jobPath = document.createElement('p');
-  jobPath.textContent = '전직 · 호크 나이트 → 하이랜더';
+  jobPath.textContent = '전직 · T2 호크 나이트 → T3 하이랜더';
   const discipline = document.createElement('section');
   const title = document.createElement('h4');
   title.textContent = '중앙율정';

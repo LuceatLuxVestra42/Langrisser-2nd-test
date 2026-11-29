@@ -40,7 +40,7 @@ import { expectedAdvancements, validateAdvancementUnion } from './validate-hero1
 import { validateFile as validateLianaJobTree } from './hero-15-job-tree-internal.mjs';
 import { loadInputs as commandBaseInputs, validateHero15SoldierCommandBase } from './validate-hero-15-soldier-command-base.mjs';
 import { loadInputs as commandBondInputs, validateHero15SoldierCommandBondContribution } from './validate-hero-15-soldier-command-bond-contribution.mjs';
-import { firstBranchesDecision, firstJobBranchLines, finalMovementEvidence, finalMovementDecision, validateFinalMovementEvidence, finalJobMovementLines, commandDecisionPath, lanceCommandRows, finalJobPathDecision, splitJobAdvancements, finalJobPathLines, readLanceFetterTotals, readLanceCentralEffect, readLanceGoldDisplay, HERO_16_JOB_PATH_DECISION, hero16JobPathLine, HERO_16_PROFILE_DECISION, hero16ProfileLines, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH, validateHero16IntegratedPublication, validateHero16MinimalDetail } from './hero-16-integrated-publication-contract.mjs';
+import { firstBranchesDecision, firstJobBranchLines, finalMovementEvidence, finalMovementDecision, validateFinalMovementEvidence, finalJobMovementLines, commandDecisionPath, lanceCommandRows, finalJobPathDecision, splitJobAdvancements, finalJobPathLines, readLanceFetterTotals, readLanceCentralEffect, readLanceGoldDisplay, HERO_16_JOB_PATH_DECISION, hero16JobPathLine, jobPathRankEvidence, jobPathRankDecision, validateJobPathRankEvidence, HERO_16_PROFILE_DECISION, hero16ProfileLines, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH, validateHero16IntegratedPublication, validateHero16MinimalDetail } from './hero-16-integrated-publication-contract.mjs';
 import { HERO_MINIMAL_DETAIL_BATCH_PATH, HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailBatchPublication, validateHeroMinimalDetailBatch } from './hero-minimal-detail-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TEN_BATCH_PATH, HERO_MINIMAL_DETAIL_TEN_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailBatchPublication as validateHeroMinimalDetailTenBatchPublication, validateHeroMinimalDetailBatch as validateHeroMinimalDetailTenBatch } from './hero-minimal-detail-ten-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TWENTY_BATCH_PATH, HERO_MINIMAL_DETAIL_TWENTY_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailTwentyBatchPublication, validateHeroMinimalDetailTwentyBatch } from './hero-minimal-detail-twenty-batch-contract.mjs';
@@ -540,12 +540,12 @@ function checkBranchParagraphs(card, approved, soldierNames = []) {
   }
 }
 
-function checkLanceSiblingChain(card, base, branches, soldierNames = []) {
+function checkLanceSiblingChain(card, base, jobPath, branches, soldierNames = []) {
   checkBranchParagraphs(card, branches, soldierNames);
   const optional = ['hero-talent', 'hero-ordinary-skills'].flatMap(className =>
     card.children.filter(node => node.className === className));
   const required = [
-    ['p', '전직 · 호크 나이트 → 하이랜더'], ['section', '중앙율정'], ['details', '유대 강화 골드'],
+    ['p', jobPath], ['section', '중앙율정'], ['details', '유대 강화 골드'],
     ...finalMovementText.map(line => ['p', line]), ['section', '병사 지휘 보정'], ['section', '마음의 유대'],
     ['p', '유대 2 · 레벨 30 달성'], ['p', '유대 3 · 란스를 출전시켜 시공의 균열 3-1[정예] 클리어'],
     ['p', '유대 4 · 나암과 함께 운명의문 4 클리어'], ['p', '유대 5 · 쉐리와 함께 운명의문 5 클리어'],
@@ -586,13 +586,19 @@ export function renderPackagedLanceSoldierText(app, detail, decision, owners) {
   return { root, card, names };
 }
 
+export function checkPackagedJobPathText(paragraph, expected) {
+  const namesOnly = text => text?.replace(/T[0-9]+ /g, '');
+  assert.equal(namesOnly(paragraph?.textContent), namesOnly(expected), 'Packaged Hero 16 job path text or direction mismatch');
+  assert.equal(paragraph.textContent, expected, 'Packaged Hero 16 Job Rank display mismatch');
+}
+
 function checkPackagedHero16({ root, card, names }, detail, profileLines, jobPath, goldLines, effectLines, bondTotals, finalPaths, commandRows, heartGroups, bondDescriptions, levelLines, forwardLinks, firstBranches, lanceKeys, heartRows) {
   const expected = ['란스', 'Hero ID 16', '프로젝트 검수 표시명 · 공식 한국 서버 Provenance 미확인',
     ...profileLines, '칼자스의 왕관 (Equipment ID 418)', detail.heroes[0].exclusiveEquipment.effectDescriptionKo];
   assert.equal(root.children.length, 1);
   assert.deepEqual(card.children.slice(0, expected.length).map(node => node.textContent), expected, 'Packaged Hero 16 profile text or placement mismatch');
   const path = card.children[expected.length];
-  assert.equal(path?.textContent, jobPath, 'Packaged Hero 16 job path text or direction mismatch');
+  checkPackagedJobPathText(path, jobPath);
   assert.deepEqual(textLines(card, text => text?.includes(jobPath)), [jobPath], 'Packaged Hero 16 job path occurrence mismatch');
   assert.equal(path.attributes.size, 0, 'Packaged Hero 16 job path must have no attributes');
   assert.deepEqual(Object.keys(path), Object.keys(element('p')), 'Packaged Hero 16 job path must have no additional properties');
@@ -770,10 +776,11 @@ async function checkPackagedLanceStartup(output, html, app, talent, skills, othe
         assert.deepEqual(snapshot(), before, 'NORMAL soldier link initiated a fetch');
       }
     }
+    const expectedJobPath = bondComparison?.rankedJobPath ?? '전직 · 호크 나이트 → 하이랜더';
     checkProfileAttribution();
     checkFinalPathText(card, bondComparison?.finalPaths);
     assert.equal(base.length,(hasNameAndVoice ? 10 : 8) + Number(Boolean(goldLines)) + Number(Boolean(bondComparison?.lines)) + (bondComparison?.finalPaths?.length ?? 0) + Number(Boolean(bondComparison?.commandRows)) + Number(Boolean(bondComparison?.heartGroups)) + (bondComparison?.bondDescriptions?.length ?? 0) + Number(Boolean(bondComparison?.forwardLinks)) + (bondComparison?.soldierNames?.length ?? 0) + (bondComparison?.firstBranches?.length ?? 0), 'Lance initial profile child count');
-    assert.equal(base[hasNameAndVoice ? 9 : 7].textContent,'전직 · 호크 나이트 → 하이랜더');
+    assert.equal(base[hasNameAndVoice ? 9 : 7].textContent, expectedJobPath);
     checkLanceGold(card, goldLines, effectLines);
     checkLanceCommand(card, bondComparison?.commandRows);
     checkLanceHeart(card, bondComparison?.heartGroups, bondComparison?.bondDescriptions);
@@ -799,14 +806,14 @@ async function checkPackagedLanceStartup(output, html, app, talent, skills, othe
       }
     }
     function checkNavigation() {
-      if (bondComparison?.forwardLinks) checkLanceSiblingChain(card, base, bondComparison.firstBranches, bondComparison.soldierNames);
+      if (bondComparison?.forwardLinks) checkLanceSiblingChain(card, base, expectedJobPath, bondComparison.firstBranches, bondComparison.soldierNames);
       checkLanceForwardSection(card, bondComparison?.forwardLinks);
       checkLanceCommand(card, bondComparison?.commandRows);
       checkLanceHeart(card, bondComparison?.heartGroups, bondComparison?.bondDescriptions);
       checkFinalPaths(card, bondComparison?.finalPaths);
       checkLanceBondPanel(card, bondComparison?.lines, true, bondComparison?.levelLines, bondComparison?.keys, bondComparison?.heartRows);
       checkLanceGold(card, goldLines, effectLines);
-      assert.equal(card.children[hasNameAndVoice ? 9 : 7].textContent,'전직 · 호크 나이트 → 하이랜더');
+      assert.equal(card.children[hasNameAndVoice ? 9 : 7].textContent, expectedJobPath);
       assert.deepEqual(card.children.slice(3,4+profile.length).map(n=>n.textContent),
         [...profile,'칼자스의 왕관 (Equipment ID 418)'],'Lance profile order while loading');
       checkProfileAttribution();
@@ -1122,8 +1129,9 @@ assert.deepEqual(jobEdges, expectedGroups, 'Lance consumer edge groups');
 const reordered = [165,163,162,164,161].map(id => advancement.records.find(row => row.heroId === 16 && row.successorConnectionId === id));
 assert.deepEqual(splitJobAdvancements({records:[...advancement.records.filter(row => row.heroId === 15), ...reordered]}),
   expectedGroups, 'Lance consumer groups from reordered input');
+const rankRows = validateJobPathRankEvidence(await readJson(jobPathRankEvidence));
 const lanceJobPath = hero16JobPathLine(await readJson(HERO_16_JOB_PATH_DECISION), heroJobRelations,
-  jobEdges.first, jobLocalization);
+  jobEdges.first, jobLocalization, rankRows, await readLevelDecision(jobPathRankDecision));
 await validateLianaJobTree();
 assert.equal(createHash('sha256').update(await readFile('generated/hero-15-job-tree-internal.v1.json')).digest('hex'),
   '571086f09825bfe3e1e10067772299d174e5ee16e1b997c93e919e8a5b93a0dd', 'Preserved Liana internal Job Tree bytes');
@@ -1817,7 +1825,7 @@ try {
   assert.equal(createHash('sha256').update(base350).digest('hex'),
     'ed85014ebe6f9c41eb4b9085fc95346ff0a492ae6bf15d6a873553832a7bd693', 'Merged #350 app digest');
   const candidateRequests = await checkPackagedLanceStartup(output, html, app, ...v5Args,
-    { ...forwardComparison, levelLines, keys:lanceKeys, heartRows:heartLevelLines, forwardLinks, soldierNames:lanceCard.names, firstBranches:firstBranchLines });
+    { ...forwardComparison, rankedJobPath:lanceJobPath, levelLines, keys:lanceKeys, heartRows:heartLevelLines, forwardLinks, soldierNames:lanceCard.names, firstBranches:firstBranchLines });
   const base350Requests = await checkPackagedLanceStartup(output, html, base350.toString('utf8'), ...v5Args, { ...forwardComparison, forwardLinks });
   assert.deepEqual(candidateRequests, base350Requests, 'Lance #350 complete fetch URLs and counts');
   const base351 = await readFile('tools/fixtures/hero-16-bond45-level-gold-base-351-app.js');

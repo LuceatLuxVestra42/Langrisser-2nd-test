@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataJobInfo.json",
+    "blobSha1": "4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133",
+    "sha256": "2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf"
+  },
+  "rows": [
+    {
+      "jobId": 401,
+      "locator": "/252/Rank",
+      "rank": 2
+    },
+    {
+      "jobId": 302,
+      "locator": "/191/Rank",
+      "rank": 3
+    }
+  ],
+  "scope": "Ordered ID and Rank fields for the two endpoints of the existing Hero 16 advancement from Connection 160 to 162."
+}
