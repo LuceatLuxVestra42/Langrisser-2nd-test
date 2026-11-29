@@ -44,7 +44,7 @@ import { finalRankDecision, finalRankEvidence, validateFinalRankEvidence, finalJ
 import { batchRarityEvidencePath, batchRarityDecisionPath, validateBatchRarityOwner, validateBatchRarityDecision, HERO_MINIMAL_DETAIL_BATCH, HERO_MINIMAL_DETAIL_BATCH_PATH, HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailBatchPublication, validateHeroMinimalDetailBatch } from './hero-minimal-detail-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TEN_BATCH, tenRarityEvidencePath, tenRarityDecisionPath, validateTenRarityOwner, validateTenRarityDecision, HERO_MINIMAL_DETAIL_TEN_BATCH_PATH, HERO_MINIMAL_DETAIL_TEN_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailBatchPublication as validateHeroMinimalDetailTenBatchPublication, validateHeroMinimalDetailBatch as validateHeroMinimalDetailTenBatch } from './hero-minimal-detail-ten-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TWENTY_BATCH_PATH, HERO_MINIMAL_DETAIL_TWENTY_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailTwentyBatchPublication, validateHeroMinimalDetailTwentyBatch } from './hero-minimal-detail-twenty-batch-contract.mjs';
-import { HERO_MINIMAL_DETAIL_THIRTY_BATCH_PATH, HERO_MINIMAL_DETAIL_THIRTY_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailThirtyBatchPublication, validateHeroMinimalDetailThirtyBatch } from './hero-minimal-detail-thirty-batch-contract.mjs';
+import { thirtyRarityDecisionPath, thirtyRarityEvidencePath, validateThirtyRarityOwner, validateThirtyRarityDecision, HERO_MINIMAL_DETAIL_THIRTY_BATCH, HERO_MINIMAL_DETAIL_THIRTY_BATCH_PATH, HERO_MINIMAL_DETAIL_THIRTY_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailThirtyBatchPublication, validateHeroMinimalDetailThirtyBatch } from './hero-minimal-detail-thirty-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH_PATH, HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailThirtyOneBatchPublication, validateHeroMinimalDetailThirtyOneBatch } from './hero-minimal-detail-thirty-one-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_FORTY_BATCH_PATH, HERO_MINIMAL_DETAIL_FORTY_BATCH_PUBLICATION_PATH, validateHeroMinimalDetailFortyBatchPublication, validateHeroMinimalDetailFortyBatch } from './hero-minimal-detail-forty-batch-contract.mjs';
 import { FULL_DETAIL_PORTRAIT_PROJECTION_CONTRACT } from './full-detail-portrait-projection-contract.mjs';
@@ -681,7 +681,8 @@ function validatePackagedRarityRows(rows, approved) {
   }
 }
 
-const rarityProbes = new Map([[17, 'R17_LABEL_PROBE'], [31, 'R31_LABEL_PROBE'], [38, 'R38_LABEL_PROBE']]);
+const rarityProbes = new Map([17, 31, 38, ...HERO_MINIMAL_DETAIL_THIRTY_BATCH.map(row => row.heroId)]
+  .map(heroId => [heroId, `R${heroId}_LABEL_PROBE`]));
 
 function checkBatchRarityDom(roots, walk, cards, approved, probe) {
   for (const [i, { heroId, equipmentId, equipmentNameKo }] of cards.entries()) {
@@ -703,31 +704,36 @@ function checkBatchRarityDom(roots, walk, cards, approved, probe) {
   }
 }
 
-export async function checkPackagedBatchRarity(output, html, app, firstRows, tenRows, probe = false) {
+export async function checkPackagedBatchRarity(output, html, app, firstRows, tenRows, thirtyRows, probe = false) {
   let observed = app;
-  const approved = [...firstRows, ...tenRows];
-  for (const variable of ['rarity', 'tenRarity']) {
+  const groups = [
+    { variable: 'rarity', cards: HERO_MINIMAL_DETAIL_BATCH, rows: firstRows },
+    { variable: 'tenRarity', cards: HERO_MINIMAL_DETAIL_TEN_BATCH, rows: tenRows },
+    { variable: 'thirtyRarity', cards: HERO_MINIMAL_DETAIL_THIRTY_BATCH, rows: thirtyRows },
+  ];
+  const approved = groups.flatMap(({ variable, rows }) => rows.map(row => ({ variable, row })));
+  for (const { variable } of groups) {
     const call = `formatBaseRarity(${variable})`;
     assert.equal(observed.split(call).length, 2, 'Unique batch rarity formatter input: ' + variable);
-    observed = observed.replace(call, `formatBaseRarity(inspectRarity(hero.heroId, ${variable}))`);
+    observed = observed.replace(call, `formatBaseRarity(inspectRarity("${variable}", hero.heroId, ${variable}))`);
   }
   const consumed = [];
   const inspection = {
-    inspectRarity(cardId, row) {
+    inspectRarity(variable, cardId, row) {
       const expected = approved[consumed.length];
-      assert.equal(cardId, expected?.heroId, 'Batch rarity actual formatter card');
-      validatePackagedRarityRows([row], [expected]);
+      assert.equal(variable, expected?.variable, 'Batch rarity actual formatter call site');
+      assert.equal(cardId, expected.row.heroId, 'Batch rarity actual formatter card');
+      validatePackagedRarityRows([row], [expected.row]);
       consumed.push(cardId);
       return probe && rarityProbes.has(cardId) ? { ...row, label: rarityProbes.get(cardId) } : row;
     },
     check(roots, walk) {
-      assert.deepEqual(consumed, approved.map(row => row.heroId), 'Batch rarity formatter order');
-      checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_BATCH, firstRows, probe);
-      checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_TEN_BATCH, tenRows, probe);
+      assert.deepEqual(consumed, approved.map(({ row }) => row.heroId), 'Batch rarity formatter order');
+      for (const { cards, rows } of groups) checkBatchRarityDom(roots, walk, cards, rows, probe);
       if (probe) {
+        const markers = [...roots.values()].flatMap(root => walk(root, node => node.textContent?.includes('_LABEL_PROBE')));
         for (const label of rarityProbes.values()) {
-          const markers = [...roots.values()].flatMap(root => walk(root, node => node.textContent?.includes(label)));
-          assert.equal(markers.length, 1, 'Unique document marker ' + label);
+          assert.equal(markers.filter(node => node.textContent.includes(label)).length, 1, 'Unique document marker ' + label);
         }
       }
     },
@@ -835,6 +841,7 @@ async function checkPackagedLanceStartup(output, html, app, talent, skills, othe
     if (first === 'skills' && outcome === 'success' && firstSucceeded) {
       checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_BATCH, bondComparison?.baseRarities, false);
       checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_TEN_BATCH, bondComparison?.tenRarities, false);
+      checkBatchRarityDom(roots, walk, HERO_MINIMAL_DETAIL_THIRTY_BATCH, bondComparison?.thirtyRarities, false);
     }
     const resolveTalent=pending.get('./'+lanceTalentPublic);
     const resolveSkills=pending.get('./'+skillPath);
@@ -1776,6 +1783,9 @@ try {
   const approvedRarities = validateBatchRarityDecision(await readLevelDecision(batchRarityDecisionPath), rarityOwnerRows);
   const tenOwnerRows = validateTenRarityOwner(await readJson(tenRarityEvidencePath), retainedRankInfo, heroIdentities, heroRarities);
   const tenRarities = validateTenRarityDecision(await readLevelDecision(tenRarityDecisionPath), tenOwnerRows);
+  const thirtyOwnerRows = validateThirtyRarityOwner(await readJson(thirtyRarityEvidencePath), retainedRankInfo, heroIdentities, heroRarities);
+  const thirtyRarities = validateThirtyRarityDecision(await readLevelDecision(thirtyRarityDecisionPath), thirtyOwnerRows);
+  checkBatchRarityCandidates(app, thirtyRarities, 'thirtyHeroBaseRarities');
   checkBatchRarityCandidates(app, approvedRarities);
   checkBatchRarityCandidates(app, tenRarities, 'tenHeroBaseRarities');
   const soldierTextDecision = await readLevelDecision(lanceSoldierTextDecisionPath);
@@ -1941,9 +1951,9 @@ try {
   const base350 = await readFile('tools/fixtures/hero-16-first-branches-base-350-app.js');
   assert.equal(createHash('sha256').update(base350).digest('hex'),
     'ed85014ebe6f9c41eb4b9085fc95346ff0a492ae6bf15d6a873553832a7bd693', 'Merged #350 app digest');
-  await checkPackagedBatchRarity(output, html, app, approvedRarities, tenRarities, true);
+  await checkPackagedBatchRarity(output, html, app, approvedRarities, tenRarities, thirtyRarities, true);
   const candidateRequests = await checkPackagedLanceStartup(output, html, app, ...v5Args,
-    { ...forwardComparison, baseRarities: approvedRarities, tenRarities, finalPaths: rankedFinalPaths, rankedJobPath:lanceJobPath, levelLines, keys:lanceKeys, heartRows:heartLevelLines, forwardLinks, soldierNames:lanceCard.names, firstBranches:firstBranches.ranked });
+    { ...forwardComparison, baseRarities: approvedRarities, tenRarities, thirtyRarities, finalPaths: rankedFinalPaths, rankedJobPath:lanceJobPath, levelLines, keys:lanceKeys, heartRows:heartLevelLines, forwardLinks, soldierNames:lanceCard.names, firstBranches:firstBranches.ranked });
   const base350Requests = await checkPackagedLanceStartup(output, html, base350.toString('utf8'), ...v5Args, { ...forwardComparison, forwardLinks });
   assert.deepEqual(candidateRequests, base350Requests, 'Lance #350 complete fetch URLs and counts');
   const base351 = await readFile('tools/fixtures/hero-16-bond45-level-gold-base-351-app.js');

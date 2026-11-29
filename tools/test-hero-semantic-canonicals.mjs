@@ -230,6 +230,12 @@ try {
     [a.Rank, b.Rank] = [b.Rank, a.Rank];
   }, 'swapped source Rank values', /Hero 34 source Rank expected 3, actual 4/, 'tools/validate.mjs');
 
+  await mutateAndExpectFailure('evidence/source/hero-rarity-thirty-batch.v1.json', doc => {
+    doc.records[0].Rank = 3;
+  }, 'Hero 101 wrong numeric source Rank', /Hero 101 source Rank expected 4, actual 3/, 'tools/validate.mjs');
+  await mutateAndExpectFailure('canonical/hero-rarities.v1.json', doc => {
+    doc.records.find(row => row.heroId === 101).provenance.rank = doc.records.find(row => row.heroId === 99161).provenance.rank;
+  }, 'cross-Hero excerpt pointer', /Hero 101 rarity Owner rank attribution mismatch/, 'tools/validate.mjs');
   const factionRelationTests = spawnSync(process.execPath, ['tools/test-hero-faction-relations.mjs'], { cwd: repo, encoding: 'utf8' });
   assertExecution(factionRelationTests, 'Hero–Faction relation regression tests');
   if (factionRelationTests.status !== 0) throw new Error(`Hero–Faction relation regression tests failed:\n${factionRelationTests.stdout ?? ''}\n${factionRelationTests.stderr ?? ''}`);
