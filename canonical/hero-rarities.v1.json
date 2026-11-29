@@ -280,6 +280,51 @@
         "rank": "evidence/source/hero-rarity-hero16.v1.json#/record/Rank",
         "label": "evidence/source/configdata/ConfigDataRankInfo.json#ID=3/Desc"
       }
+    },
+    {
+      "heroId": 17,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-17-18-20-21-30.v1.json#/records/0/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 18,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-17-18-20-21-30.v1.json#/records/1/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 20,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-17-18-20-21-30.v1.json#/records/2/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 21,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-17-18-20-21-30.v1.json#/records/3/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
+    },
+    {
+      "heroId": 30,
+      "rankId": 3,
+      "label": "SR",
+      "provenance": {
+        "rank": "evidence/source/hero-rarity-17-18-20-21-30.v1.json#/records/4/Rank",
+        "label": "evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc"
+      }
     }
   ]
 }

@@ -219,11 +219,17 @@ try {
     }
   }
 
+  await mutateAndExpectFailure('evidence/source/hero-rarity-17-18-20-21-30.v1.json', doc => {
+    doc.records[0].rankLocator = '#/17/Rank';
+  }, 'adjacent source locator', /Hero 17 base rarity source locator mismatch/, 'tools/validate.mjs');
+  await mutateAndExpectFailure('canonical/hero-rarities.v1.json', doc => {
+    doc.records.find(row => row.heroId === 17).provenance.rank = doc.records.find(row => row.heroId === 18).provenance.rank;
+  }, 'adjacent Owner provenance', /Hero 17 base rarity Owner attribution mismatch/, 'tools/validate.mjs');
   const factionRelationTests = spawnSync(process.execPath, ['tools/test-hero-faction-relations.mjs'], { cwd: repo, encoding: 'utf8' });
   assertExecution(factionRelationTests, 'Hero–Faction relation regression tests');
   if (factionRelationTests.status !== 0) throw new Error(`Hero–Faction relation regression tests failed:\n${factionRelationTests.stdout ?? ''}\n${factionRelationTests.stderr ?? ''}`);
 
-  process.stdout.write('Hero semantic canonical tests: PASS (playable identity source/canonical negatives, 31 Hero Rarity claims, 217 Hero→Job relations including the selected Hero 16 pair, 181-pair Full Detail parity, inherited evidence negatives, status-only Jobs, localization independence)\n');
+  process.stdout.write('Hero semantic canonical tests: PASS (playable identity source/canonical negatives, Hero Rarity sources and per-Hero provenance, 217 Hero→Job relations including the selected Hero 16 pair, 181-pair Full Detail parity, inherited evidence negatives, status-only Jobs, localization independence)\n');
 } finally {
   await rm(temp, { recursive: true, force: true });
 }

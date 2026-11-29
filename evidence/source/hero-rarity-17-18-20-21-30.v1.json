@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "sourceScope": "CN ConfigData snapshot 2026-09-02",
+  "repository": "LuceatLuxVestra42/langrisser-future-guide",
+  "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+  "heroInfo": {
+    "path": "data/configdata/ConfigDataHeroInfo.json",
+    "blobSha1": "728daab3370f0c7779449663ea02e638677944d4"
+  },
+  "records": [
+    {
+      "idLocator": "#/16/ID",
+      "ID": 17,
+      "rankLocator": "#/16/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/17/ID",
+      "ID": 18,
+      "rankLocator": "#/17/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/19/ID",
+      "ID": 20,
+      "rankLocator": "#/19/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/20/ID",
+      "ID": 21,
+      "rankLocator": "#/20/Rank",
+      "Rank": 3
+    },
+    {
+      "idLocator": "#/29/ID",
+      "ID": 30,
+      "rankLocator": "#/29/Rank",
+      "Rank": 3
+    }
+  ],
+  "rankInfo": {
+    "path": "data/configdata/ConfigDataRankInfo.json",
+    "blobSha1": "c8a5bb9ece5e3d2869075da68c98f5e3e88f3c0b",
+    "idLocator": "#/3/ID",
+    "ID": 3,
+    "labelLocator": "#/3/Desc",
+    "Desc": "SR"
+  },
+  "scope": "Base rarity only. HeroInfo.Rank selects RankInfo.ID and its source label Desc."
+}
