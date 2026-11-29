@@ -9,14 +9,14 @@ import { createServer } from 'node:http';
 import { readFile, mkdtemp, mkdir, rm, cp, writeFile, symlink, copyFile, rename } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildSite, checkPackagedJobPathText, renderPackagedLanceSoldierText, publicSitePaths, validatePublicSiteDirectory } from './build.mjs';
+import { checkBatchRarityCandidates, checkPackagedBatchRarity, buildSite, checkPackagedJobPathText, renderPackagedLanceSoldierText, publicSitePaths, validatePublicSiteDirectory } from './build.mjs';
 import { TRAINING_TECH_DECISION_RECORD_PATH } from './soldier-training-tech-presentation-contract.mjs';
 import { EXCLUSIVE_EQUIPMENT_HERO_NAVIGATION_PATH, EXCLUSIVE_EQUIPMENT_HERO_PUBLICATION_PATH } from './exclusive-equipment-hero-navigation-contract.mjs';
 import { slotGoldDecisionPath, bondKeyDecisionPath, HERO_15_INTEGRATED_PUBLICATION_PATH, HERO_15_MINIMAL_DETAIL_PATH } from './hero-15-integrated-publication-contract.mjs';
 import { HERO_15_TALENT_PUBLIC_PATH } from './hero-15-talent-publication-contract.mjs';
 import { finalRankDecision, finalRankEvidence, branchRankDecision, branchRankEvidence, hero16JobPathLine, jobPathRankDecision, jobPathRankEvidence, validateJobPathRankEvidence, splitJobAdvancements,
   lanceSoldierTextDecisionPath, lanceEffectFreeze, lanceEffectDecision, lanceGoldDecision, HERO_16_JOB_PATH_DECISION, HERO_16_PROFILE_DECISION, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH } from './hero-16-integrated-publication-contract.mjs';
-import { HERO_MINIMAL_DETAIL_BATCH_PATH, HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-batch-contract.mjs';
+import { batchRarityDecisionPath, batchRarityEvidencePath, validateBatchRarityOwner, validateBatchRarityDecision, HERO_MINIMAL_DETAIL_BATCH_PATH, HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TEN_BATCH_PATH, HERO_MINIMAL_DETAIL_TEN_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-ten-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TWENTY_BATCH_PATH, HERO_MINIMAL_DETAIL_TWENTY_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-twenty-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_THIRTY_BATCH_PATH, HERO_MINIMAL_DETAIL_THIRTY_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-thirty-batch-contract.mjs';
@@ -71,6 +71,34 @@ async function checkHeroDetailBuildFailures() {
   for (const mode of modes) {
     const result = run(process.cwd(), mode, normalPackage);
     assert.equal(result.status, 0, result.stderr);
+    const json = async path => JSON.parse(await readFile(path, 'utf8'));
+    const evidence = await json(batchRarityEvidencePath);
+    const rankInfo = await json('evidence/source/configdata/ConfigDataRankInfo.json');
+    const identities = await json('canonical/hero-identities.v1.json');
+    const owner = await json('canonical/hero-rarities.v1.json');
+    const decision = await json(batchRarityDecisionPath);
+    const rows = validateBatchRarityOwner(evidence, rankInfo, identities, owner);
+    const approved = validateBatchRarityDecision(decision, rows);
+    const badLocator = structuredClone(evidence);
+    badLocator.records[0].rankLocator = '#/17/Rank';
+    assert.throws(() => validateBatchRarityOwner(badLocator, rankInfo, identities, owner), /Hero 17 base rarity source locator mismatch/);
+    const badOwner = structuredClone(owner);
+    badOwner.records.find(row => row.heroId === 17).provenance.rank = owner.records.find(row => row.heroId === 18).provenance.rank;
+    assert.throws(() => validateBatchRarityOwner(evidence, rankInfo, identities, badOwner), /Hero 17 base rarity Owner attribution mismatch/);
+    assert.throws(() => validateBatchRarityDecision(undefined, rows), /publication decision missing/);
+    assert.throws(() => validateBatchRarityDecision({ ...decision, status: 'PENDING' }, rows), /publication status: PENDING/);
+    const html = await readFile(join(normalPackage, 'index.html'), 'utf8');
+    const app = await readFile(join(normalPackage, 'app.js'), 'utf8');
+    const swapped = app.replace('cardHeroId: 17, sourceHeroId: 17', 'cardHeroId: 17, sourceHeroId: 18')
+      .replace('cardHeroId: 18, sourceHeroId: 18', 'cardHeroId: 18, sourceHeroId: 17');
+    assert.notEqual(swapped, app);
+    assert.throws(() => checkBatchRarityCandidates(swapped, approved), /expected card 17, actual card 17 \/ source 18/);
+    const misplaced = app.replace('  for (const text of profileLines)', '  article.append(equipment, effect);\n  for (const text of profileLines)')
+      .replace('  article.append(equipment, effect);\n  if (talent)', '  if (talent)');
+    await assert.rejects(checkPackagedBatchRarity(normalPackage, html, misplaced, approved), /paragraph position for Hero 17/);
+    const hardcoded = app.replace('등급 · ${row.label}', '등급 · SR');
+    await assert.rejects(checkPackagedBatchRarity(normalPackage, html, hardcoded, approved, true), /rarity label for Hero 17/);
+    console.log(`Five-Hero rarity ${mode}: locator, Owner, missing/PENDING decision, source swap, DOM position and formatter label probe PASS`);
   }
   assert.deepEqual(await readFile(join(normalPackage, 'app.js')), approvedApp);
 

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "decisionType": "FIVE_HERO_MINIMAL_BASE_RARITY",
+  "status": "APPROVED",
+  "approval": {
+    "role": "USER",
+    "quote": "배치 확대 수용 및 공개작업을 직접 승인해"
+  },
+  "surface": "HERO_MINIMAL_DETAIL",
+  "position": "AFTER_REVIEWED_NAME_BEFORE_OWN_EXCLUSIVE_EQUIPMENT",
+  "sourceScope": "CN ConfigData snapshot 2026-09-02",
+  "heroes": [
+    {
+      "heroId": 17,
+      "rankId": 3,
+      "label": "SR"
+    },
+    {
+      "heroId": 18,
+      "rankId": 3,
+      "label": "SR"
+    },
+    {
+      "heroId": 20,
+      "rankId": 3,
+      "label": "SR"
+    },
+    {
+      "heroId": 21,
+      "rankId": 3,
+      "label": "SR"
+    },
+    {
+      "heroId": 30,
+      "rankId": 3,
+      "label": "SR"
+    }
+  ]
+}

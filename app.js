@@ -189,6 +189,20 @@ function renderHeroIndexSearch({ heroes, detailHeroIds, minimalDetailHeroIds = n
   return { showAll, showTarget, update };
 }
 
+function fiveHeroBaseRarities() {
+  return [
+    { cardHeroId: 17, sourceHeroId: 17, rankId: 3, label: 'SR' },
+    { cardHeroId: 18, sourceHeroId: 18, rankId: 3, label: 'SR' },
+    { cardHeroId: 20, sourceHeroId: 20, rankId: 3, label: 'SR' },
+    { cardHeroId: 21, sourceHeroId: 21, rankId: 3, label: 'SR' },
+    { cardHeroId: 30, sourceHeroId: 30, rankId: 3, label: 'SR' },
+  ];
+}
+
+function formatBaseRarity(row) {
+  return `등급 · ${row.label}`;
+}
+
 function renderHeroMinimalDetailView(data, container, { heroId, nameKo, equipmentId, equipmentNameKo, profileLines = [] }, talent = null, profile = null, extraSections = []) {
   const expectedHeroId = heroId;
   if (data?.schemaVersion !== 1 || !Array.isArray(data.heroes) || data.heroes.length !== 1) {
@@ -1526,14 +1540,20 @@ try {
     [20, ['소니아', 281, '검은 서광']], [21, ['발가스', 441, '염룡의 휘광']], [30, ['리파니', 286, '요정의 날개']],
   ]);
   if (data?.schemaVersion !== 1 || !Array.isArray(data.heroes) || data.heroes.length !== expected.size) throw new Error('Unsupported Minimal Detail batch publication scope');
+  const rarityRows = fiveHeroBaseRarities();
+  if (rarityRows.length !== data.heroes.length || rarityRows.some((row, i) =>
+    row.cardHeroId !== data.heroes[i].heroId || row.sourceHeroId !== row.cardHeroId)) throw new Error('Minimal Detail batch rarity attribution mismatch');
   heroMinimalDetailBatchNavigation = new Map();
-  for (const hero of data.heroes) {
+  for (const [i, hero] of data.heroes.entries()) {
+    const rarity = rarityRows[i];
     const [nameKo, equipmentId, equipmentNameKo] = expected.get(hero.heroId) ?? [];
     if (!nameKo || hero.nameKo !== nameKo || hero.exclusiveEquipment?.equipmentId !== equipmentId || hero.exclusiveEquipment?.nameKo !== equipmentNameKo
       || Object.keys(hero).sort().join(',') !== 'exclusiveEquipment,heroId,nameKo'
       || Object.keys(hero.exclusiveEquipment ?? {}).sort().join(',') !== 'effectDescriptionKo,equipmentId,nameKo'
       || !hero.exclusiveEquipment.effectDescriptionKo?.trim() || heroMinimalDetailBatchNavigation.has(hero.heroId)) throw new Error('Malformed or out-of-scope Minimal Detail batch record');
-    const target = renderHeroMinimalDetailView({ schemaVersion: 1, heroes: [hero] }, heroMinimalDetailBatchContainers.get(hero.heroId), { heroId: hero.heroId, nameKo, equipmentId, equipmentNameKo });
+    const target = renderHeroMinimalDetailView({ schemaVersion: 1, heroes: [hero] }, heroMinimalDetailBatchContainers.get(hero.heroId), {
+      heroId: hero.heroId, nameKo, equipmentId, equipmentNameKo, profileLines: [formatBaseRarity(rarity)],
+    });
     heroMinimalDetailBatchNavigation.set(hero.heroId, target);
   }
   heroMinimalDetailBatchIds = new Set(heroMinimalDetailBatchNavigation.keys());

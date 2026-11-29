@@ -104,3 +104,61 @@ export function validateHeroMinimalDetailBatch({ generatedText, inputs }) {
   }
   return data;
 }
+
+export const batchRarityEvidencePath = 'evidence/source/hero-rarity-17-18-20-21-30.v1.json';
+export const batchRarityDecisionPath = 'docs/decisions/hero-17-18-20-21-30-minimal-rarity-publication.v1.json';
+export const batchRarityHeroIds = [17, 18, 20, 21, 30];
+const heroPointers = ['#/16', '#/17', '#/19', '#/20', '#/29'];
+const rarityScope = 'CN ConfigData snapshot 2026-09-02';
+
+export function validateBatchRarityOwner(evidence, rankInfo, identities, owner) {
+  if (evidence.schemaVersion !== 1 || evidence.sourceScope !== rarityScope
+    || evidence.repository !== 'LuceatLuxVestra42/langrisser-future-guide'
+    || evidence.commit !== '6475e63ee23d18adf733756c26a14fa9e3ed662c'
+    || evidence.heroInfo.path !== 'data/configdata/ConfigDataHeroInfo.json'
+    || evidence.heroInfo.blobSha1 !== '728daab3370f0c7779449663ea02e638677944d4'
+    || evidence.rankInfo.path !== 'data/configdata/ConfigDataRankInfo.json'
+    || evidence.rankInfo.blobSha1 !== 'c8a5bb9ece5e3d2869075da68c98f5e3e88f3c0b'
+    || evidence.rankInfo.idLocator !== '#/3/ID' || evidence.rankInfo.labelLocator !== '#/3/Desc'
+    || evidence.rankInfo.ID !== 3 || evidence.rankInfo.Desc !== 'SR'
+    || rankInfo[3]?.ID !== evidence.rankInfo.ID || rankInfo[3]?.Desc !== evidence.rankInfo.Desc
+    || evidence.records.length !== batchRarityHeroIds.length || owner.sourceScope !== rarityScope) {
+    throw new Error('Five-Hero base rarity source scope or RankInfo definition mismatch');
+  }
+  return batchRarityHeroIds.map((heroId, i) => {
+    const source = evidence.records[i];
+    if (source.idLocator !== heroPointers[i] + '/ID' || source.rankLocator !== heroPointers[i] + '/Rank') {
+      throw new Error('Hero ' + heroId + ' base rarity source locator mismatch');
+    }
+    if (source.ID !== heroId || source.Rank !== rankInfo[3].ID || !identities.records.some(row => row.heroId === heroId)) {
+      throw new Error('Hero ' + heroId + ' base rarity source ID or Rank mismatch');
+    }
+    const matches = owner.records.filter(row => row.heroId === heroId);
+    const [row] = matches;
+    if (matches.length !== 1 || row.rankId !== source.Rank || row.label !== rankInfo[3].Desc
+      || row.provenance?.rank !== batchRarityEvidencePath + '#/records/' + i + '/Rank'
+      || row.provenance?.label !== 'evidence/source/configdata/ConfigDataRankInfo.json#/3/Desc') {
+      throw new Error('Hero ' + heroId + ' base rarity Owner attribution mismatch');
+    }
+    return row;
+  });
+}
+
+export function validateBatchRarityDecision(decision, ownerRows) {
+  if (!decision) throw new Error('Five-Hero rarity publication decision missing');
+  if (decision.status !== 'APPROVED') throw new Error('Five-Hero rarity publication status: ' + decision.status);
+  exactKeys(decision, ['schemaVersion','decisionType','status','approval','surface','position','sourceScope','heroes'], 'Five-Hero rarity decision');
+  if (decision.schemaVersion !== 1 || decision.decisionType !== 'FIVE_HERO_MINIMAL_BASE_RARITY'
+    || decision.approval?.role !== 'USER' || !decision.approval.quote?.trim()
+    || decision.surface !== 'HERO_MINIMAL_DETAIL' || decision.sourceScope !== rarityScope
+    || decision.position !== 'AFTER_REVIEWED_NAME_BEFORE_OWN_EXCLUSIVE_EQUIPMENT'
+    || decision.heroes.length !== batchRarityHeroIds.length) throw new Error('Five-Hero rarity approval scope mismatch');
+  for (const [i, row] of decision.heroes.entries()) {
+    exactKeys(row, ['heroId','rankId','label'], 'Approved Hero rarity');
+    const owner = ownerRows[i];
+    if (row.heroId !== batchRarityHeroIds[i] || row.heroId !== owner.heroId || row.rankId !== owner.rankId || row.label !== owner.label) {
+      throw new Error('Five-Hero rarity approval differs from Owner');
+    }
+  }
+  return decision.heroes;
+}
