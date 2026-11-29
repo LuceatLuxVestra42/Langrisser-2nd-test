@@ -65,7 +65,7 @@ for (const [appPath, lines] of [
   const [card] = container.children;
   const existing = appPath === 'app.js' ? card.children.slice(0, -3) : card.children;
   if (appPath === 'app.js') assert.deepEqual(card.children.slice(-3).map(node => [node.tag, node.textContent]),
-    [['p','상아 굴복자'], ['p','전직 · 호크 나이트 → 드래곤 나이트'], ['p','전직 · 호크 나이트 → 소드맨']]);
+    [['p','상아 굴복자'], ['p','전직 · T2 호크 나이트 → T3 드래곤 나이트'], ['p','전직 · T2 호크 나이트 → T3 소드맨']]);
   const profile = appPath === 'app.js' ? existing.slice(0, -11) : existing;
   if (appPath === 'app.js') {
     const soldierSection = existing.at(-1);

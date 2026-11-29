@@ -14,7 +14,7 @@ import { TRAINING_TECH_DECISION_RECORD_PATH } from './soldier-training-tech-pres
 import { EXCLUSIVE_EQUIPMENT_HERO_NAVIGATION_PATH, EXCLUSIVE_EQUIPMENT_HERO_PUBLICATION_PATH } from './exclusive-equipment-hero-navigation-contract.mjs';
 import { slotGoldDecisionPath, bondKeyDecisionPath, HERO_15_INTEGRATED_PUBLICATION_PATH, HERO_15_MINIMAL_DETAIL_PATH } from './hero-15-integrated-publication-contract.mjs';
 import { HERO_15_TALENT_PUBLIC_PATH } from './hero-15-talent-publication-contract.mjs';
-import { hero16JobPathLine, jobPathRankDecision, jobPathRankEvidence, validateJobPathRankEvidence, splitJobAdvancements,
+import { branchRankDecision, branchRankEvidence, hero16JobPathLine, jobPathRankDecision, jobPathRankEvidence, validateJobPathRankEvidence, splitJobAdvancements,
   lanceSoldierTextDecisionPath, lanceEffectFreeze, lanceEffectDecision, lanceGoldDecision, HERO_16_JOB_PATH_DECISION, HERO_16_PROFILE_DECISION, HERO_16_INTEGRATED_PUBLICATION_PATH, HERO_16_MINIMAL_DETAIL_PATH } from './hero-16-integrated-publication-contract.mjs';
 import { HERO_MINIMAL_DETAIL_BATCH_PATH, HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_TEN_BATCH_PATH, HERO_MINIMAL_DETAIL_TEN_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-ten-batch-contract.mjs';
@@ -240,7 +240,7 @@ async function checkHeroDetailBuildFailures() {
   const forwardCall = 'const forwardLinks = lanceSoldierForwardLinks(forwardInputs);';
   const branchSource = 'evidence/source/jobs/hero16-first-job-branches-direct.v1.json';
   const branchDecision = 'docs/decisions/hero-16-minimal-first-job-branches-publication.v1.json';
-  const branchCall = 'firstJobBranchLines(jobEdges.branches, heroJobRelations, jobLocalization, await readJson(firstBranchesDecision))';
+  const branchCall = 'firstJobBranchLines(jobEdges.branches, heroJobRelations, jobLocalization, await readJson(firstBranchesDecision),';
   const keyDisplayCall = 'readLanceKeyDisplay(lanceKeyInputs, bondKeyAssets)';
   function keyInputMutation(name, change, reason) {
     const replacement = '(() => { const k = structuredClone(lanceKeyInputs); ' + change +
@@ -248,7 +248,17 @@ async function checkHeroDetailBuildFailures() {
     return { ...consumerMutation(name, 'build', keyDisplayCall, replacement, reason), error:talentError(reason) };
   }
   const keyDecision = 'docs/decisions/hero-16-minimal-bond-key-icons-publication.v1.json';
+  const branchRankArguments = 'rankRows[0], branchRanks, await readLevelDecision(branchRankDecision)';
   const cases = [
+    { name: 'branch Rank excerpt moved locator', decisionPath: branchRankEvidence,
+      mutate: doc => { doc.rows[0].locator = '/46/Rank'; }, error: () => 'Error: Lance Job Rank excerpt locator for Job 403' },
+    ...[[0, 161, 403, 202], [1, 163, 202, 403]].map(([i, connection, expected, actual]) =>
+      consumerMutation('branch Rank consumer attribution ' + connection, 'build', branchRankArguments,
+        branchRankArguments.replace('branchRanks', i === 0 ? '[branchRanks[1], branchRanks[1]]' : '[branchRanks[0], branchRanks[0]]'),
+        `Lance branch ${connection} Rank attribution: expected Job ${expected}, actual Job ${actual}`)),
+    { name: 'branch Rank decision absent', decisionPath: branchRankDecision, error: () => 'Error: Lance branch Rank decision missing' },
+    { name: 'branch Rank decision pending', decisionPath: branchRankDecision,
+      mutate: doc => { doc.status = 'PENDING'; }, error: () => 'Error: Lance branch Rank decision status' },
     { name: 'Lance Rank excerpt wrong locator', decisionPath: jobPathRankEvidence,
       mutate: evidence => { evidence.rows[1].locator = '/254/Rank'; }, error: () => 'Error: Lance Job Rank excerpt locator for Job 302' },
     { name: 'Lance Rank decision absent', decisionPath: jobPathRankDecision, error: () => 'Error: Lance Job Rank publication decision missing' },
@@ -1046,7 +1056,9 @@ function lianaFetterInput(path, union) {
     ['Lance bond 1 subtotal moved to bond 2', 'Lance bond 1 subtotal group placement', afterBondPanel,
       'const nodes=[...bonds.children]; const subtotal=nodes.splice(2,1)[0]; nodes.splice(5,0,subtotal); bonds.replaceChildren(...nodes);\n'+afterBondPanel],
 
-    ['first branch paragraphs reversed', 'Lance first branch paragraph placement', branchLayout,
+    ['first branch tiers exchanged', 'Lance first branch Rank display',
+      '전직 · T2 호크 나이트 → T3 드래곤 나이트', '전직 · T3 호크 나이트 → T2 드래곤 나이트'],
+    ['first branch paragraphs reversed', 'Lance first branch paragraph order', branchLayout,
       branchLayout.replace('...firstBranches', '...firstBranches.reverse()')],
     ...['discipline', '...finalPaths'].map(before => ['first branch moved before ' + before, 'Lance first branch paragraph placement',
       branchLayout, branchLayout.replace('...firstBranches', 'firstBranches[1]').replace(before, 'firstBranches[0], ' + before)]),
