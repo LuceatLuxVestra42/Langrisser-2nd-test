@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Explicit CN ConfigData Hero-to-Faction memberships for the original presentation slice, the independent Hero 15 and 16 claims, and the explicitly admitted internal memberships of existing Minimal Detail Heroes, including the selected Heroes from the ten-, thirty-one- and forty-card groups. Internal Index-only membership is also admitted for Heroes 19, 22, 23, 24, 41, 42, 43, 44, 45, 47, 48, 99232, 99237, 99242, 99248, 99251, 99260, 99261, 99262, 99263, 99265, 99266, 99270, 99271, 99272, 99274, 99275, 99282 and 99283. Publication eligibility is determined separately.",
+  "scope": "Explicit CN ConfigData Hero-to-Faction memberships for the original presentation slice, the independent Hero 15 and 16 claims, and the explicitly admitted internal memberships of existing Minimal Detail Heroes, including the selected Heroes from the ten-, thirty-one- and forty-card groups. Internal Index-only membership is also admitted for Heroes 19, 22, 23, 24, 41, 42, 43, 44, 45, 47, 48, 99232, 99237, 99242, 99248, 99251, 99260, 99261, 99262, 99263, 99265, 99266, 99270, 99271, 99272, 99274, 99275, 99282 and 99283. Internal memberships are also admitted for Heroes 69, 110, 132, 99197 and 99264. Publication eligibility is determined separately.",
   "sourceEvidence": "evidence/source/hero-faction.v1.json",
   "membershipField": "RelatedHeros_ID",
   "records": [
@@ -2158,6 +2158,81 @@
       "heroId": 99283,
       "factionId": 11,
       "provenance": "evidence/source/hero-faction.v1.json#ID=11/RelatedHeros_ID&contains=99283"
+    },
+    {
+      "heroId": 69,
+      "factionId": 1,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=1/RelatedHeros_ID&contains=69"
+    },
+    {
+      "heroId": 69,
+      "factionId": 2,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=2/RelatedHeros_ID&contains=69"
+    },
+    {
+      "heroId": 69,
+      "factionId": 10,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=10/RelatedHeros_ID&contains=69"
+    },
+    {
+      "heroId": 110,
+      "factionId": 1,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=1/RelatedHeros_ID&contains=110"
+    },
+    {
+      "heroId": 110,
+      "factionId": 4,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=4/RelatedHeros_ID&contains=110"
+    },
+    {
+      "heroId": 110,
+      "factionId": 12,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=12/RelatedHeros_ID&contains=110"
+    },
+    {
+      "heroId": 132,
+      "factionId": 10,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=10/RelatedHeros_ID&contains=132"
+    },
+    {
+      "heroId": 132,
+      "factionId": 11,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=11/RelatedHeros_ID&contains=132"
+    },
+    {
+      "heroId": 132,
+      "factionId": 12,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=12/RelatedHeros_ID&contains=132"
+    },
+    {
+      "heroId": 99197,
+      "factionId": 5,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=5/RelatedHeros_ID&contains=99197"
+    },
+    {
+      "heroId": 99197,
+      "factionId": 10,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=10/RelatedHeros_ID&contains=99197"
+    },
+    {
+      "heroId": 99197,
+      "factionId": 11,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=11/RelatedHeros_ID&contains=99197"
+    },
+    {
+      "heroId": 99264,
+      "factionId": 2,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=2/RelatedHeros_ID&contains=99264"
+    },
+    {
+      "heroId": 99264,
+      "factionId": 5,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=5/RelatedHeros_ID&contains=99264"
+    },
+    {
+      "heroId": 99264,
+      "factionId": 12,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=12/RelatedHeros_ID&contains=99264"
     }
   ],
   "additionalSourceEvidence": "evidence/source/hero-faction-hero15.v1.json"
