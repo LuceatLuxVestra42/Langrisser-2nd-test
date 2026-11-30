@@ -31,6 +31,51 @@
         "cvNameRaw": "evidence/source/configdata/ConfigDataCharImageInfo.record-hero-16-cv-name.v1.json#/records/0/CVName",
         "heroToCharImageRelation": "evidence/source/configdata/ConfigDataHeroInfo.record-hero-16-name-eng.v1.json#/records/0/CharImage_ID"
       }
+    },
+    {
+      "heroId": 17,
+      "charImageId": 17,
+      "cvNameRaw": "下山吉光",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/0/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/0/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 18,
+      "charImageId": 18,
+      "cvNameRaw": "高粱碧",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/1/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/1/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 20,
+      "charImageId": 20,
+      "cvNameRaw": "佐藤美由希",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/2/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/2/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 21,
+      "charImageId": 21,
+      "cvNameRaw": "最上嗣生",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/3/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/3/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 30,
+      "charImageId": 30,
+      "cvNameRaw": "佐藤美由希",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/4/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/4/heroInfo/fields/CharImage_ID"
+      }
     }
   ]
 }

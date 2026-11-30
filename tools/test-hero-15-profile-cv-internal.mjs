@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { BATCH_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
 
 const read = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const baseline = {
+  batchEvidence: await read(BATCH_EVIDENCE),
   evidence: await read('evidence/source/configdata/ConfigDataCharImageInfo.record-hero-15-cv-name.v1.json'),
   canonical: await read('canonical/hero-profile-cv-names.v1.json'),
   identities: await read('canonical/hero-identities.v1.json'),
@@ -38,3 +41,53 @@ for (const [label, mutate] of cases) {
   assert.throws(() => validateHero15ProfileCvInternal(fixture), undefined, label);
 }
 process.stdout.write(`Hero 15 profile CV internal negative tests: PASS (${cases.length} cases)\n`);
+
+const batchCases = [
+  [/Hero 20 endpoint expected 20, actual 30/, ({ batchEvidence }) => {
+    batchEvidence.records[2].charImageInfo = structuredClone(batchEvidence.records[4].charImageInfo);
+  }],
+  [/HeroInfo #\/16\/CharImage_ID expected 17, actual 18/, ({ batchEvidence }) => {
+    batchEvidence.records[0].heroInfo.fields.CharImage_ID = 18;
+  }],
+  [/Hero 18 raw locator mismatch for CVName/, ({ batchEvidence }) => {
+    batchEvidence.records[1].charImageInfo.fieldLocators.CVName = '#/17/CVName';
+  }],
+  [/Hero 21 canonical provenance mismatch/, ({ canonical }) => {
+    canonical.records.find(row => row.heroId === 21).provenance = canonical.records.find(row => row.heroId === 16).provenance;
+  }],
+  [/duplicate, missing or unadmitted Hero ID/, ({ canonical }) => {
+    canonical.records[2] = structuredClone(canonical.records[3]);
+  }],
+  [/Hero 18 canonical value mismatch/, ({ canonical }) => {
+    canonical.records.find(row => row.heroId === 18).cvNameRaw = '高梁碧';
+  }],
+];
+for (const [diagnostic, mutate] of batchCases) {
+  const fixture = structuredClone(baseline);
+  mutate(fixture);
+  assert.throws(() => validateHero15ProfileCvInternal(fixture), diagnostic);
+}
+
+const root = await mkdtemp(join(tmpdir(), 'cv-source-pin-'));
+try {
+  const paths = [
+    BATCH_EVIDENCE, 'canonical/hero-profile-cv-names.v1.json', 'canonical/hero-identities.v1.json',
+    'evidence/source/configdata/ConfigDataCharImageInfo.record-hero-15-cv-name.v1.json',
+    'evidence/source/portraits/hero-portrait-hero15.v1.json', 'docs/decisions/hero-15-full-detail-publication.v1.json',
+    'generated/hero-15-profile-cv-internal.v1.json',
+  ];
+  for (const path of paths) {
+    const target = join(root, path);
+    await mkdir(dirname(target), { recursive: true });
+    await copyFile(path, target);
+  }
+  await validateFromRoot(root);
+  const evidencePath = join(root, BATCH_EVIDENCE);
+  const changed = await read(evidencePath);
+  changed.sources.HeroInfo.sha256 = '0'.repeat(64);
+  await writeFile(evidencePath, JSON.stringify(changed));
+  await assert.rejects(validateFromRoot(root), /HeroInfo source pin: sha256 mismatch/);
+} finally {
+  await rm(root, { recursive: true, force: true });
+}
+process.stdout.write('Five source-native CVName claims: PASS (attribution, locators, owner, on-disk source pin)\n');
