@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
@@ -6,7 +7,12 @@ const evidencePath = 'evidence/source/hero-faction.v1.json';
 const canonicalPath = 'canonical/faction-identities.v1.json';
 const expected = new Map([
   [1, '主角光环'], [2, '光辉军团'], [3, '光之起源'], [4, '帝国之辉'], [5, '黑暗轮回'], [6, '公主联盟'],
-  [7, '战略大师'], [8, '流星直击'], [9, '传说彼端'], [11, '超凡领域'],
+  [7, '战略大师'], [8, '流星直击'], [9, '传说彼端'], [10, '时空枢纽'], [11, '超凡领域'], [12, '梦幻转生'],
+]);
+// SHA-256 of JSON.stringify(RelatedHeros_ID) from the two pinned CN rows.
+const definitionMembershipDigests = new Map([
+  [10, '6a5248b15bea802b8aea4f31f9f208c4055240b677bb5b877a538e9543413bda'],
+  [12, 'ddf15eed9477f8201796770d1a27fddb6f3e80b41ca7669008f54686d5cbd105'],
 ]);
 const fail = (message) => { throw new Error(`Faction identity validation failed: ${message}`); };
 const check = (condition, message) => { if (!condition) fail(message); };
@@ -70,13 +76,17 @@ export async function validateFactionIdentities(root = process.cwd()) {
     check(Array.isArray(record.RelatedHeros_ID)
       && record.RelatedHeros_ID.every(Number.isSafeInteger)
       && new Set(record.RelatedHeros_ID).size === record.RelatedHeros_ID.length, `invalid RelatedHeros_ID for faction ${record.ID}`);
+    if (definitionMembershipDigests.has(record.ID)) {
+      const digest = createHash('sha256').update(JSON.stringify(record.RelatedHeros_ID)).digest('hex');
+      check(digest === definitionMembershipDigests.get(record.ID), `RelatedHeros_ID digest mismatch for faction ${record.ID}`);
+    }
     evidenceById.set(record.ID, record);
   }
-  check(isDeepStrictEqual([...evidenceById.keys()].sort((a, b) => a - b), [...expected.keys()]), 'evidence IDs are not the exact admitted set');
+  check(isDeepStrictEqual([...evidenceById.keys()], [...expected.keys()]), 'evidence faction ID set/order drift');
 
   exactKeys(canonical, ['schemaVersion', 'scope', 'sourceEvidence', 'records'], 'canonical owner');
   check(canonical.schemaVersion === 1
-    && canonical.scope === 'Faction identities referenced by the admitted Hero–Faction relation scope; source-backed CN names only.'
+    && canonical.scope === 'Source-backed CN definitions of factions referenced by admitted Hero–Faction relations and internal definitions of Factions 10 and 12.'
     && canonical.sourceEvidence === evidencePath, 'canonical scope or evidence pointer drift');
   check(Array.isArray(canonical.records) && canonical.records.length === expected.size, 'canonical record count drift');
   check(isDeepStrictEqual(canonical.records.map((record) => record.factionId), [...expected.keys()]), 'canonical identity order drift');
@@ -90,7 +100,7 @@ export async function validateFactionIdentities(root = process.cwd()) {
     canonicalIds.add(record.factionId);
   }
   check(isDeepStrictEqual([...canonicalIds].sort((a, b) => a - b), [...expected.keys()]), 'canonical IDs are not the exact admitted set');
-  process.stdout.write('Faction identity owner: PASS (10 exact IDs and source-backed names)\n');
+  process.stdout.write(`Faction identity owner: PASS (${canonicalIds.size} exact IDs and source-backed names)\n`);
 }
 
 await validateFactionIdentities();

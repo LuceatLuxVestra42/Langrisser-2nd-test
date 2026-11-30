@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Faction identities referenced by the admitted Hero–Faction relation scope; source-backed CN names only.",
+  "scope": "Source-backed CN definitions of factions referenced by admitted Hero–Faction relations and internal definitions of Factions 10 and 12.",
   "sourceEvidence": "evidence/source/hero-faction.v1.json",
   "records": [
     {
@@ -49,9 +49,19 @@
       "provenance": "evidence/source/hero-faction.v1.json#ID=9/Name"
     },
     {
+      "factionId": 10,
+      "nameCn": "时空枢纽",
+      "provenance": "evidence/source/hero-faction.v1.json#ID=10/Name"
+    },
+    {
       "factionId": 11,
       "nameCn": "超凡领域",
       "provenance": "evidence/source/hero-faction.v1.json#ID=11/Name"
+    },
+    {
+      "factionId": 12,
+      "nameCn": "梦幻转生",
+      "provenance": "evidence/source/hero-faction.v1.json#ID=12/Name"
     }
   ]
 }
