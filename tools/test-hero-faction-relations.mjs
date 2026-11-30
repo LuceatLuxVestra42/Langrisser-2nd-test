@@ -61,8 +61,8 @@ try {
     'Generator rejects missing Faction endpoint', /unknown Faction 999999/);
   await mutateAndRun(canonicalPath, (doc) => { doc.records.push({ ...doc.records[0] }); }, relationValidator,
     'duplicate Canonical pair', /relation count must be exactly/);
-  await mutateAndRun(canonicalPath, (doc) => { doc.records.pop(); doc.records.push({ heroId: 22, factionId: 3, provenance: 'evidence/source/hero-faction.v1.json#ID=3/RelatedHeros_ID&contains=22' }); }, relationValidator,
-    'unadmitted Hero 22 is present in the Faction 3 source only', /Hero endpoint 22 is out of scope/);
+  await mutateAndRun(canonicalPath, (doc) => { doc.records.pop(); doc.records.push({ heroId: 42, factionId: 3, provenance: 'evidence/source/hero-faction.v1.json#ID=3/RelatedHeros_ID&contains=42' }); }, relationValidator,
+    'unadmitted Hero 42 is present in the Faction 3 source only', /Hero endpoint 42 is out of scope/);
   await mutateAndRun(canonicalPath, (doc) => { doc.records = doc.records.filter((row) => !(row.heroId === 40 && row.factionId === 3)); }, relationValidator,
     'Hero 40 admitted relation cannot be removed', /relation count must be exactly/);
   await mutateAndRun('canonical/hero-identities.v1.json', (doc) => { doc.records = doc.records.filter((row) => row.heroId !== 40); }, relationValidator,
@@ -206,6 +206,27 @@ try {
     const row = doc.records.find(row => row.heroId === 31 && row.factionId === 3);
     row.provenance = doc.records.find(row => row.heroId === 38 && row.factionId === 3).provenance;
   }, relationValidator, 'neighboring Hero locator on 31:3', /relation source locator drift for 31:3/);
+
+  await mutateAndRun(canonicalPath, (doc) => {
+    const first = doc.records.findIndex(row => row.heroId === 19 && row.factionId === 2);
+    const second = doc.records.findIndex(row => row.heroId === 19 && row.factionId === 8);
+    [doc.records[first], doc.records[second]] = [doc.records[second], doc.records[first]];
+  }, relationValidator, 'Index-only pilot rows exchanged', /relation suffix index 279: expected 19:2, actual 19:8/);
+  await mutateAndRun(evidencePath, (doc) => {
+    const members = doc.records.find(row => row.ID === 11).RelatedHeros_ID;
+    [members[3], members[4]] = [members[4], members[3]];
+  }, relationValidator, 'Faction 11 membership offsets exchanged', /Faction 11 source position \/10\/RelatedHeros_ID\/3 must contain Hero 22, actual 28/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    doc.records = doc.records.filter(row => !(row.heroId === 19 && row.factionId === 8));
+  }, relationValidator, 'missing 19:8 reduces the relation count', /relation count must be exactly/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    const i = doc.records.findIndex(row => row.heroId === 19 && row.factionId === 8);
+    doc.records[i] = { ...doc.records.find(row => row.heroId === 19 && row.factionId === 2) };
+  }, relationValidator, 'duplicate 19:2 replaces 19:8', /unexpected or duplicate relation 19:2/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    const row = doc.records.find(row => row.heroId === 22 && row.factionId === 3);
+    row.provenance = doc.records.find(row => row.heroId === 41 && row.factionId === 3).provenance;
+  }, relationValidator, 'neighboring Hero locator on 22:3', /relation source locator drift for 22:3/);
 
   process.stdout.write('Hero–Faction relation regression tests: PASS (ordered internal admissions including Heroes 15 and 16, approved Faction 3 edges, rejected unapproved membership, endpoint/provenance negatives, 29-Hero Presentation parity, and deterministic generation)\n');
 } finally {
