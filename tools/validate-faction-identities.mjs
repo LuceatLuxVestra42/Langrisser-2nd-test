@@ -37,6 +37,7 @@ export async function validateFactionIdentities(root = process.cwd()) {
     99241, 99243, 99244, 99249, 99250, 99252, 99253, 99254, 99255, 99259,
     31, 38, 39, 49, 51, 54, 57,
     19, 22, 23, 24, 41,
+    42, 43, 44, 45, 47, 48, 99232, 99237, 99242, 99248,
   ]), 'evidence Hero source-coverage scope drift');
   check(evidence.source.repository === 'LuceatLuxVestra42/langrisser-future-guide'
     && evidence.source.predecessorHead === '57fb1b1262f475d24a3ddd8dc0d5883c2eabe4ff'
