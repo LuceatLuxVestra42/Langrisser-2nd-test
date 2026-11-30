@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "scope": "Internal source-native CVName for the five explicitly related Hero records.",
+  "transformation": "Select HeroInfo by ID, resolve CharImage_ID against a unique CharImageInfo.ID and copy CVName verbatim.",
+  "sources": {
+    "HeroInfo": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataHeroInfo.json",
+      "bytes": 16894185,
+      "gitBlobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+    },
+    "CharImageInfo": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataCharImageInfo.json",
+      "bytes": 1593018,
+      "gitBlobSha1": "397afb3e76c0fe4f3e424c04ba68459ff48d74c5",
+      "sha256": "3a412fa72f8e4626bc5a723b8bede6a5b0f9032711bc3922f4234ea322b8582a"
+    }
+  },
+  "records": [
+    {
+      "heroInfo": {
+        "recordIndex": 16,
+        "fields": {
+          "ID": 17,
+          "CharImage_ID": 17
+        },
+        "fieldLocators": {
+          "ID": "#/16/ID",
+          "CharImage_ID": "#/16/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 15,
+        "fields": {
+          "ID": 17,
+          "CVName": "下山吉光"
+        },
+        "fieldLocators": {
+          "ID": "#/15/ID",
+          "CVName": "#/15/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 17,
+        "fields": {
+          "ID": 18,
+          "CharImage_ID": 18
+        },
+        "fieldLocators": {
+          "ID": "#/17/ID",
+          "CharImage_ID": "#/17/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 16,
+        "fields": {
+          "ID": 18,
+          "CVName": "高粱碧"
+        },
+        "fieldLocators": {
+          "ID": "#/16/ID",
+          "CVName": "#/16/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 19,
+        "fields": {
+          "ID": 20,
+          "CharImage_ID": 20
+        },
+        "fieldLocators": {
+          "ID": "#/19/ID",
+          "CharImage_ID": "#/19/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 18,
+        "fields": {
+          "ID": 20,
+          "CVName": "佐藤美由希"
+        },
+        "fieldLocators": {
+          "ID": "#/18/ID",
+          "CVName": "#/18/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 20,
+        "fields": {
+          "ID": 21,
+          "CharImage_ID": 21
+        },
+        "fieldLocators": {
+          "ID": "#/20/ID",
+          "CharImage_ID": "#/20/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 19,
+        "fields": {
+          "ID": 21,
+          "CVName": "最上嗣生"
+        },
+        "fieldLocators": {
+          "ID": "#/19/ID",
+          "CVName": "#/19/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 29,
+        "fields": {
+          "ID": 30,
+          "CharImage_ID": 30
+        },
+        "fieldLocators": {
+          "ID": "#/29/ID",
+          "CharImage_ID": "#/29/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 28,
+        "fields": {
+          "ID": 30,
+          "CVName": "佐藤美由希"
+        },
+        "fieldLocators": {
+          "ID": "#/28/ID",
+          "CVName": "#/28/CVName"
+        }
+      }
+    }
+  ]
+}

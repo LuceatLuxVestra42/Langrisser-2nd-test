@@ -1,4 +1,3 @@
-import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { CANONICAL, OUTPUT, renderHero15ProfileCvInternal, SCOPE } from './hero-15-profile-cv-internal.mjs';
@@ -17,7 +16,59 @@ const fail = (message) => { throw new Error(`Hero 15 profile CV internal validat
 const check = (condition, message) => { if (!condition) fail(message); };
 const readJson = async (root, path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
 
-export function validateHero15ProfileCvInternal({ evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText }) {
+export const BATCH_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json';
+const expectedClaims = [
+  // Hero ID, HeroInfo row, CharImage_ID, CharImageInfo row, source-native CVName.
+  [17, 16, 17, 15, '下山吉光'],
+  [18, 17, 18, 16, '高粱碧'],
+  [20, 19, 20, 18, '佐藤美由希'],
+  [21, 20, 21, 19, '最上嗣生'],
+  [30, 29, 30, 28, '佐藤美由希'],
+];
+
+function validateSourcePin(sources, name, bytes, gitBlobSha1, sha256) {
+  const expected = {
+    repository: SOURCE.repository, commit: SOURCE.commit,
+    path: `data/configdata/ConfigData${name}.json`, bytes, gitBlobSha1, sha256,
+  };
+  for (const [field, value] of Object.entries(expected)) {
+    check(sources?.[name]?.[field] === value, `${name} source pin: ${field} mismatch`);
+  }
+}
+
+function validateBatch(batchEvidence, canonical, identities) {
+  check(batchEvidence.schemaVersion === 1, 'Batch evidence schema');
+  validateSourcePin(batchEvidence.sources, 'HeroInfo', 16894185, SOURCE.heroBlob, SOURCE.heroSha256);
+  validateSourcePin(batchEvidence.sources, 'CharImageInfo', 1593018, SOURCE.blob, SOURCE.sha256);
+  check(batchEvidence.records.length === expectedClaims.length, 'Batch evidence population');
+  const admittedIds = new Set([15, 16, ...expectedClaims.map(([heroId]) => heroId)]);
+  const owners = new Map(canonical.records.map(row => [row.heroId, row]));
+  check(owners.size === canonical.records.length && owners.size === admittedIds.size
+    && [...admittedIds].every(id => owners.has(id)), 'Canonical owner has duplicate, missing or unadmitted Hero ID');
+
+  for (const [index, [heroId, heroRow, fk, imageRow, cvName]] of expectedClaims.entries()) {
+    const { heroInfo, charImageInfo } = batchEvidence.records[index];
+    check(identities.records.filter(row => row.heroId === heroId).length === 1, `Hero ${heroId} identity`);
+    check(heroInfo.recordIndex === heroRow && heroInfo.fields.ID === heroId, `HeroInfo #/${heroRow}/ID expected ${heroId}`);
+    check(heroInfo.fields.CharImage_ID === fk, `HeroInfo #/${heroRow}/CharImage_ID expected ${fk}, actual ${heroInfo.fields.CharImage_ID}`);
+    check(charImageInfo.fields.ID === heroInfo.fields.CharImage_ID,
+      `Hero ${heroId} endpoint expected ${fk}, actual ${charImageInfo.fields.ID}`);
+    check(charImageInfo.recordIndex === imageRow, `Hero ${heroId} endpoint row expected ${imageRow}`);
+    for (const [excerpt, row, fields] of [[heroInfo, heroRow, ['ID', 'CharImage_ID']], [charImageInfo, imageRow, ['ID', 'CVName']]]) {
+      for (const field of fields) {
+        check(excerpt.fieldLocators?.[field] === `#/${row}/${field}`, `Hero ${heroId} raw locator mismatch for ${field}`);
+      }
+    }
+    check(charImageInfo.fields.CVName === cvName, `Hero ${heroId} source CVName mismatch`);
+    const owner = owners.get(heroId);
+    check(owner.charImageId === fk && owner.cvNameRaw === cvName, `Hero ${heroId} canonical value mismatch`);
+    const ref = `${BATCH_EVIDENCE}#/records/${index}`;
+    check(owner.provenance?.cvNameRaw === `${ref}/charImageInfo/fields/CVName`
+      && owner.provenance?.heroToCharImageRelation === `${ref}/heroInfo/fields/CharImage_ID`, `Hero ${heroId} canonical provenance mismatch`);
+  }
+}
+
+export function validateHero15ProfileCvInternal({ evidence, batchEvidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText }) {
   check(evidence.schemaVersion === 1 && evidence.evidenceType === 'CONFIGDATA_FIELD_CLAIM'
     && evidence.admissionScope === 'HERO_15_SOURCE_NATIVE_CVNAME_FIELD_ONLY', 'Evidence identity/scope');
   const src = evidence.source;
@@ -41,8 +92,8 @@ export function validateHero15ProfileCvInternal({ evidence, canonical, identitie
   check(portraitEvidence.source.heroInfo.fields.ID === 15 && portraitRelation === 15
     && portraitEvidence.source.charImageInfo.fields.ID === 15, 'Existing explicit HeroInfo to CharImageInfo relation');
   check(canonical.schemaVersion === 1 && canonical.responsibility === 'hero-profile-source-cv-name'
-    && Array.isArray(canonical.records) && canonical.records.length === 2
-    && [15,16].every(id => canonical.records.filter(row => row.heroId === id).length === 1), 'Canonical owner scope/population');
+    && Array.isArray(canonical.records), 'Canonical owner scope/population');
+  validateBatch(batchEvidence, canonical, identities);
   const record = canonical.records.find(row => row.heroId === 15);
   check(record.heroId === 15 && record.charImageId === 15 && record.cvNameRaw === '小清水亚美'
     && record.provenance?.cvNameRaw === `${EVIDENCE}#claim/CVName`
@@ -65,13 +116,13 @@ export function validateHero15ProfileCvInternal({ evidence, canonical, identitie
 }
 
 export async function validateFromRoot(root = process.cwd()) {
-  const [evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText] = await Promise.all([
-    readJson(root, EVIDENCE), readJson(root, CANONICAL), readJson(root, 'canonical/hero-identities.v1.json'),
+  const [evidence, batchEvidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText] = await Promise.all([
+    readJson(root, EVIDENCE), readJson(root, BATCH_EVIDENCE), readJson(root, CANONICAL), readJson(root, 'canonical/hero-identities.v1.json'),
     readJson(root, 'evidence/source/portraits/hero-portrait-hero15.v1.json'),
     readJson(root, 'docs/decisions/hero-15-full-detail-publication.v1.json'),
     readFile(resolve(root, OUTPUT), 'utf8'),
   ]);
-  validateHero15ProfileCvInternal({ evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText });
+  validateHero15ProfileCvInternal({ evidence, batchEvidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText });
   process.stdout.write('Hero 15 profile CV internal: PASS (source-native field, explicit endpoint, internal-only; Full Detail withheld)\n');
 }
 if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-hero-15-profile-cv-internal.mjs')) await validateFromRoot();
