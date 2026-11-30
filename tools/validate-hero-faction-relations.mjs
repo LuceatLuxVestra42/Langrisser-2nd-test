@@ -85,6 +85,8 @@ const expectedEvidenceByHero = new Map([
   [99266, [2, 8, 9]], [99270, [1, 2, 8]], [99271, [1, 3, 6]],
   [99272, [5, 7, 8]], [99274, [2, 3, 7]], [99275, [3, 8, 11]],
   [99282, [7, 8, 9]], [99283, [6, 7, 11]],
+  [69, [1, 2, 10]], [110, [1, 4, 12]], [132, [10, 11, 12]],
+  [99197, [5, 10, 11]], [99264, [2, 5, 12]],
 ]);
 // Hero ID, Faction ID, HeroTagInfo row, RelatedHeros_ID offset in the pinned CN source.
 const batchMemberships = [
@@ -219,6 +221,11 @@ const batchMemberships = [
   [99275, 3, 2, 46], [99275, 8, 7, 70], [99275, 11, 10, 61],
   [99282, 7, 6, 64], [99282, 8, 7, 74], [99282, 9, 8, 75],
   [99283, 6, 5, 59], [99283, 7, 6, 65], [99283, 11, 10, 62],
+  [69, 1, 0, 10], [69, 2, 1, 15], [69, 10, 9, 0],
+  [110, 1, 0, 16], [110, 4, 3, 24], [110, 12, 11, 0],
+  [132, 10, 9, 20], [132, 11, 10, 16], [132, 12, 11, 4],
+  [99197, 5, 4, 37], [99197, 10, 9, 40], [99197, 11, 10, 38],
+  [99264, 2, 1, 62], [99264, 5, 4, 50], [99264, 12, 11, 34],
 ];
 const EXPECTED_FACTION_3_MEMBERSHIP = [29, 26, 27, 30, 31, 33, 34, 36, 22, 40, 41, 42, 37, 38, 72, 88, 83, 92, 94, 77, 75, 113, 112, 99161, 99174, 99175, 99178, 99179, 99180, 99189, 99192, 99198, 99205, 99219, 99237, 99238, 99239, 99240, 99248, 99249, 99250, 99261, 99263, 99265, 99271, 99274, 99275];
 const pairKey = (heroId, factionId) => `${heroId}:${factionId}`;
@@ -239,7 +246,7 @@ export async function validateHeroFactionRelations(root = process.cwd()) {
     && evidence.semantics?.excludedField?.name === 'SuperHero_ID', 'membership source must be RelatedHeros_ID; SuperHero_ID is excluded');
   exactKeys(canonical, ['schemaVersion', 'scope', 'sourceEvidence', 'additionalSourceEvidence', 'membershipField', 'records'], 'relation canonical');
   check(canonical.schemaVersion === 1
-    && canonical.scope === 'Explicit CN ConfigData Hero-to-Faction memberships for the original presentation slice, the independent Hero 15 and 16 claims, and the explicitly admitted internal memberships of existing Minimal Detail Heroes, including the selected Heroes from the ten-, thirty-one- and forty-card groups. Internal Index-only membership is also admitted for Heroes 19, 22, 23, 24, 41, 42, 43, 44, 45, 47, 48, 99232, 99237, 99242, 99248, 99251, 99260, 99261, 99262, 99263, 99265, 99266, 99270, 99271, 99272, 99274, 99275, 99282 and 99283. Publication eligibility is determined separately.'
+    && canonical.scope === 'Explicit CN ConfigData Hero-to-Faction memberships for the original presentation slice, the independent Hero 15 and 16 claims, and the explicitly admitted internal memberships of existing Minimal Detail Heroes, including the selected Heroes from the ten-, thirty-one- and forty-card groups. Internal Index-only membership is also admitted for Heroes 19, 22, 23, 24, 41, 42, 43, 44, 45, 47, 48, 99232, 99237, 99242, 99248, 99251, 99260, 99261, 99262, 99263, 99265, 99266, 99270, 99271, 99272, 99274, 99275, 99282 and 99283. Internal memberships are also admitted for Heroes 69, 110, 132, 99197 and 99264. Publication eligibility is determined separately.'
     && canonical.sourceEvidence === evidencePath
     && canonical.additionalSourceEvidence === hero15EvidencePath
     && canonical.membershipField === 'RelatedHeros_ID', 'canonical scope or provenance pointer drift');
