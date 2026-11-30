@@ -48,6 +48,16 @@ const expectedEvidenceByHero = new Map([
   [17, [4, 5, 7]], [18, [4, 7]], [20, [4, 5, 6]], [21, [4, 7]], [30, [3, 6]],
   [58, [7, 9]], [59, [5, 11]], [61, [1, 9, 11]], [62, [8, 9]], [63, [7, 9, 11]],
   [64, [8, 9]], [65, [8, 9]], [66, [6, 8, 9]], [87, [2, 4, 5]], [88, [2, 3, 7]],
+  [91, [4, 6]], [92, [2, 3, 11]], [93, [7, 9]],
+  [94, [2, 3, 11]], [95, [2, 8, 9]], [96, [2, 6, 9]],
+  [97, [2, 7]], [98, [4, 5, 8]], [99, [4, 7]],
+  [100, [4, 6, 11]], [101, [2, 4]], [102, [9, 11]],
+  [103, [8, 11]], [104, [4, 5]], [105, [9, 11]],
+  [106, [5, 8, 9]], [108, [5, 11]], [109, [2, 6]],
+  [99161, [3, 5, 11]], [99163, [5, 9, 11]], [99164, [2, 8, 9]],
+  [99165, [6, 9, 11]], [99166, [1, 5, 11]], [99167, [1, 8, 9]],
+  [99171, [1, 6, 11]], [99172, [7, 9, 11]], [99173, [4, 7, 9]],
+  [99174, [3, 7, 11]], [99175, [3, 9, 11]], [99176, [2, 4, 7]],
 ]);
 // Hero ID, Faction ID, HeroTagInfo row, RelatedHeros_ID offset in the pinned CN source.
 const batchMemberships = [
@@ -66,6 +76,36 @@ const batchMemberships = [
   [66, 6, 5, 18], [66, 8, 7, 15], [66, 9, 8, 12],
   [87, 2, 1, 21], [87, 4, 3, 22], [87, 5, 4, 14],
   [88, 2, 1, 17], [88, 3, 2, 15], [88, 7, 6, 16],
+  [91, 4, 3, 23], [91, 6, 5, 20],
+  [92, 2, 1, 22], [92, 3, 2, 17], [92, 11, 10, 12],
+  [93, 7, 6, 19], [93, 9, 8, 16],
+  [94, 2, 1, 23], [94, 3, 2, 18], [94, 11, 10, 13],
+  [95, 2, 1, 24], [95, 8, 7, 22], [95, 9, 8, 19],
+  [96, 2, 1, 29], [96, 6, 5, 24], [96, 9, 8, 21],
+  [97, 2, 1, 25], [97, 7, 6, 21],
+  [98, 4, 3, 33], [98, 5, 4, 22], [98, 8, 7, 29],
+  [99, 4, 3, 30], [99, 7, 6, 23],
+  [100, 4, 3, 29], [100, 6, 5, 25], [100, 11, 10, 18],
+  [101, 2, 1, 28], [101, 4, 3, 27],
+  [102, 9, 8, 20], [102, 11, 10, 17],
+  [103, 8, 7, 24], [103, 11, 10, 14],
+  [104, 4, 3, 37], [104, 5, 4, 28],
+  [105, 9, 8, 26], [105, 11, 10, 22],
+  [106, 5, 4, 27], [106, 8, 7, 30], [106, 9, 8, 27],
+  [108, 5, 4, 23], [108, 11, 10, 19],
+  [109, 2, 1, 32], [109, 6, 5, 26],
+  [99161, 3, 2, 23], [99161, 5, 4, 25], [99161, 11, 10, 20],
+  [99163, 5, 4, 29], [99163, 9, 8, 28], [99163, 11, 10, 23],
+  [99164, 2, 1, 33], [99164, 8, 7, 32], [99164, 9, 8, 29],
+  [99165, 6, 5, 29], [99165, 9, 8, 30], [99165, 11, 10, 24],
+  [99166, 1, 0, 20], [99166, 5, 4, 30], [99166, 11, 10, 25],
+  [99167, 1, 0, 24], [99167, 8, 7, 33], [99167, 9, 8, 31],
+  [99171, 1, 0, 23], [99171, 6, 5, 30], [99171, 11, 10, 26],
+  [99172, 7, 6, 28], [99172, 9, 8, 32], [99172, 11, 10, 28],
+  [99173, 4, 3, 38], [99173, 7, 6, 29], [99173, 9, 8, 33],
+  [99174, 3, 2, 24], [99174, 7, 6, 32], [99174, 11, 10, 30],
+  [99175, 3, 2, 25], [99175, 9, 8, 34], [99175, 11, 10, 31],
+  [99176, 2, 1, 36], [99176, 4, 3, 40], [99176, 7, 6, 33],
 ];
 const EXPECTED_FACTION_3_MEMBERSHIP = [29, 26, 27, 30, 31, 33, 34, 36, 22, 40, 41, 42, 37, 38, 72, 88, 83, 92, 94, 77, 75, 113, 112, 99161, 99174, 99175, 99178, 99179, 99180, 99189, 99192, 99198, 99205, 99219, 99237, 99238, 99239, 99240, 99248, 99249, 99250, 99261, 99263, 99265, 99271, 99274, 99275];
 const pairKey = (heroId, factionId) => `${heroId}:${factionId}`;
@@ -86,7 +126,7 @@ export async function validateHeroFactionRelations(root = process.cwd()) {
     && evidence.semantics?.excludedField?.name === 'SuperHero_ID', 'membership source must be RelatedHeros_ID; SuperHero_ID is excluded');
   exactKeys(canonical, ['schemaVersion', 'scope', 'sourceEvidence', 'additionalSourceEvidence', 'membershipField', 'records'], 'relation canonical');
   check(canonical.schemaVersion === 1
-    && canonical.scope === 'Explicit CN ConfigData Hero-to-Faction memberships for the original presentation slice and independently admitted Heroes 15, 16, 17, 18, 20, 21, 30, 58, 59, 61, 62, 63, 64, 65, 66, 87 and 88. Publication eligibility is determined separately.'
+    && canonical.scope === 'Explicit CN ConfigData Hero-to-Faction memberships for the original presentation slice, the independent Hero 15 and 16 claims, and the admitted internal batches of existing Minimal Detail Heroes. Publication eligibility is determined separately.'
     && canonical.sourceEvidence === evidencePath
     && canonical.additionalSourceEvidence === hero15EvidencePath
     && canonical.membershipField === 'RelatedHeros_ID', 'canonical scope or provenance pointer drift');

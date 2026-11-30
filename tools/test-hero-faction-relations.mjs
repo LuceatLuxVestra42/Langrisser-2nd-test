@@ -144,6 +144,27 @@ try {
     row.provenance = doc.records.find(row => row.heroId === 61 && row.factionId === 11).provenance;
   }, relationValidator, 'neighboring Hero locator on 59:11', /relation source locator drift for 59:11/);
 
+  await mutateAndRun(canonicalPath, (doc) => {
+    const first = doc.records.findIndex(row => row.heroId === 91 && row.factionId === 4);
+    const second = doc.records.findIndex(row => row.heroId === 91 && row.factionId === 6);
+    [doc.records[first], doc.records[second]] = [doc.records[second], doc.records[first]];
+  }, relationValidator, 'thirty-Hero batch rows exchanged', /relation suffix index 37: expected 91:4, actual 91:6/);
+  await mutateAndRun(evidencePath, (doc) => {
+    const members = doc.records.find(row => row.ID === 11).RelatedHeros_ID;
+    [members[12], members[13]] = [members[13], members[12]];
+  }, relationValidator, 'Faction 11 membership offsets exchanged', /Faction 11 source position \/10\/RelatedHeros_ID\/12 must contain Hero 92, actual 94/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    doc.records = doc.records.filter(row => !(row.heroId === 91 && row.factionId === 6));
+  }, relationValidator, 'missing 91:6 reduces the relation count', /relation count must be exactly/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    const i = doc.records.findIndex(row => row.heroId === 91 && row.factionId === 6);
+    doc.records[i] = { ...doc.records.find(row => row.heroId === 91 && row.factionId === 4) };
+  }, relationValidator, 'duplicate 91:4 replaces 91:6', /unexpected or duplicate relation 91:4/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    const row = doc.records.find(row => row.heroId === 92 && row.factionId === 11);
+    row.provenance = doc.records.find(row => row.heroId === 94 && row.factionId === 11).provenance;
+  }, relationValidator, 'neighboring Hero locator on 92:11', /relation source locator drift for 92:11/);
+
   process.stdout.write('Hero–Faction relation regression tests: PASS (ordered internal admissions including Heroes 15 and 16, approved Faction 3 edges, rejected unapproved membership, endpoint/provenance negatives, 29-Hero Presentation parity, and deterministic generation)\n');
 } finally {
   await rm(temp, { recursive: true, force: true });
