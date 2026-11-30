@@ -41,6 +41,8 @@ const canonicalPath = 'canonical/hero-faction-relations.v1.json';
 const evidencePath = 'evidence/source/hero-faction.v1.json';
 const hero15EvidencePath = 'evidence/source/hero-faction-hero15.v1.json';
 const relationValidator = 'tools/validate-hero-faction-relations.mjs';
+const identityValidator = 'tools/validate-faction-identities.mjs';
+const identityPath = 'canonical/faction-identities.v1.json';
 try {
   expectSuccess(run(relationValidator), 'Faction relation baseline', /Hero–Faction relation owner: PASS/);
 
@@ -62,7 +64,28 @@ try {
   await mutateAndRun(canonicalPath, (doc) => { doc.records.push({ ...doc.records[0] }); }, relationValidator,
     'duplicate Canonical pair', /relation count must be exactly/);
   await mutateAndRun(canonicalPath, (doc) => { doc.records.pop(); doc.records.push({ heroId: 35, factionId: 2, provenance: 'evidence/source/hero-faction.v1.json#ID=2/RelatedHeros_ID&contains=35' }); }, relationValidator,
-    'unadmitted Hero 35 is present in the Faction 2 source but also requires unadmitted Faction 10', /Hero endpoint 35 is out of scope/);
+    'Hero 35 occurs in the Faction 2 source but is outside the admitted relation scope', /Hero endpoint 35 is out of scope/);
+  await mutateAndRun(identityPath, (doc) => {
+    doc.records.find((row) => row.factionId === 10).nameCn = '梦幻转生';
+  }, identityValidator, 'Faction 10 CN name belongs to its own source row', /canonical Name differs from source for faction 10/);
+  await mutateAndRun(identityPath, (doc) => {
+    doc.records.find((row) => row.factionId === 12).provenance = `${evidencePath}#ID=10/Name`;
+  }, identityValidator, 'Faction 12 source locator identifies its own name', /canonical source locator drift for faction 12/);
+  for (const factionId of [10, 12]) {
+    await mutateAndRun(evidencePath, (doc) => {
+      const members = doc.records.find((row) => row.ID === factionId).RelatedHeros_ID;
+      [members[0], members[1]] = [members[1], members[0]];
+    }, identityValidator, `Faction ${factionId} source member order`, new RegExp(`RelatedHeros_ID digest mismatch for faction ${factionId}`));
+    const replaceRelation = (doc) => {
+      const row = doc.records.find((entry) => entry.heroId === 5 && entry.factionId === 1);
+      row.factionId = factionId;
+      row.provenance = `${evidencePath}#ID=${factionId}/RelatedHeros_ID&contains=5`;
+    };
+    await mutateAndRun(canonicalPath, replaceRelation, relationValidator,
+      `Unapproved relation 5:${factionId}`, new RegExp(`unexpected or duplicate relation 5:${factionId}`));
+    await mutateAndRun(canonicalPath, replaceRelation, 'tools/generate.mjs',
+      `Public renderer rejects Faction ${factionId}`, new RegExp(`Faction ${factionId} has no admitted Korean localization or explicit untranslated status`));
+  }
   await mutateAndRun(canonicalPath, (doc) => { doc.records = doc.records.filter((row) => !(row.heroId === 40 && row.factionId === 3)); }, relationValidator,
     'Hero 40 admitted relation cannot be removed', /relation count must be exactly/);
   await mutateAndRun('canonical/hero-identities.v1.json', (doc) => { doc.records = doc.records.filter((row) => row.heroId !== 40); }, relationValidator,

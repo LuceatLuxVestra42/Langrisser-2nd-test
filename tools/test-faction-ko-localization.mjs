@@ -9,6 +9,19 @@ assert.deepEqual(result.outOfScopeIds, []);
 assert.equal(result.relationCount, 55);
 
 const clone = () => structuredClone(input);
+for (const [factionId, nameCn] of [[10, '时空枢纽'], [12, '梦幻转生']]) {
+  assert.equal(input.identities.records.find((row) => row.factionId === factionId)?.nameCn, nameCn);
+  const translated = clone();
+  translated.localization.records[0] = {
+    factionId, nameKo: '임의 명칭', evidenceClass: 'A',
+    provenance: `evidence/localization/faction-names-ko.v1.json#FactionID=${factionId}`,
+  };
+  assert.throws(() => validateFactionKoLocalization(translated),
+    new RegExp(`canonical localization/provenance mismatch for Faction ${factionId}`));
+  const untranslated = clone();
+  untranslated.localization.untranslatedFactionIds.push(factionId);
+  assert.throws(() => validateFactionKoLocalization(untranslated), /all supplied current Canonical Faction IDs must be localized/);
+}
 for (const [label, mutate] of [
   ['duplicate localization', (x) => x.localization.records.push(x.localization.records[0])],
   ['unauthorized Faction 10 localization', (x) => x.localization.records.push({ factionId: 10, nameKo: '임의 명칭', evidenceClass: 'A', provenance: 'test' })],

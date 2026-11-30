@@ -19,7 +19,8 @@ const exactKeys = (value, fields, label) => check(
 export function validateFactionKoLocalization({ identities, relations, evidence, localization }) {
   check(identities.schemaVersion === 1 && Array.isArray(identities.records), 'Faction identity owner schema mismatch');
   const identityIds = identities.records.map(({ factionId }) => factionId);
-  check(isDeepStrictEqual(identityIds, EXPECTED_FACTION_IDS), 'current Faction identity set/order changed; reassess this task scope');
+  const localizedIdentityIds = identityIds.filter((id) => EXPECTED_NAMES.has(id));
+  check(isDeepStrictEqual(localizedIdentityIds, EXPECTED_FACTION_IDS), 'approved localization target IDs or order changed');
   check(relations.schemaVersion === 1 && Array.isArray(relations.records), 'Hero–Faction relation owner schema mismatch');
   const presentationRelations = relations.records.filter((relation) => PRESENTATION_HERO_IDS.has(relation.heroId));
   check(presentationRelations.length === 55,
