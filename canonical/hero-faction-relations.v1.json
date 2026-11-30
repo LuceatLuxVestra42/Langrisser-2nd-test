@@ -1708,6 +1708,81 @@
       "heroId": 99259,
       "factionId": 9,
       "provenance": "evidence/source/hero-faction.v1.json#ID=9/RelatedHeros_ID&contains=99259"
+    },
+    {
+      "heroId": 31,
+      "factionId": 3,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=3/RelatedHeros_ID&contains=31"
+    },
+    {
+      "heroId": 31,
+      "factionId": 6,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=6/RelatedHeros_ID&contains=31"
+    },
+    {
+      "heroId": 31,
+      "factionId": 11,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=11/RelatedHeros_ID&contains=31"
+    },
+    {
+      "heroId": 38,
+      "factionId": 3,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=3/RelatedHeros_ID&contains=38"
+    },
+    {
+      "heroId": 38,
+      "factionId": 7,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=7/RelatedHeros_ID&contains=38"
+    },
+    {
+      "heroId": 39,
+      "factionId": 5,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=5/RelatedHeros_ID&contains=39"
+    },
+    {
+      "heroId": 39,
+      "factionId": 8,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=8/RelatedHeros_ID&contains=39"
+    },
+    {
+      "heroId": 49,
+      "factionId": 4,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=4/RelatedHeros_ID&contains=49"
+    },
+    {
+      "heroId": 49,
+      "factionId": 5,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=5/RelatedHeros_ID&contains=49"
+    },
+    {
+      "heroId": 51,
+      "factionId": 6,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=6/RelatedHeros_ID&contains=51"
+    },
+    {
+      "heroId": 51,
+      "factionId": 9,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=9/RelatedHeros_ID&contains=51"
+    },
+    {
+      "heroId": 54,
+      "factionId": 5,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=5/RelatedHeros_ID&contains=54"
+    },
+    {
+      "heroId": 54,
+      "factionId": 9,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=9/RelatedHeros_ID&contains=54"
+    },
+    {
+      "heroId": 57,
+      "factionId": 7,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=7/RelatedHeros_ID&contains=57"
+    },
+    {
+      "heroId": 57,
+      "factionId": 9,
+      "provenance": "evidence/source/hero-faction.v1.json#ID=9/RelatedHeros_ID&contains=57"
     }
   ],
   "additionalSourceEvidence": "evidence/source/hero-faction-hero15.v1.json"
