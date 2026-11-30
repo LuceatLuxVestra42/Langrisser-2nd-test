@@ -46,6 +46,8 @@ const expectedEvidenceByHero = new Map([
   [67, [5, 8]],
   [89, [2, 6, 11]],
   [17, [4, 5, 7]], [18, [4, 7]], [20, [4, 5, 6]], [21, [4, 7]], [30, [3, 6]],
+  [58, [7, 9]], [59, [5, 11]], [61, [1, 9, 11]], [62, [8, 9]], [63, [7, 9, 11]],
+  [64, [8, 9]], [65, [8, 9]], [66, [6, 8, 9]], [87, [2, 4, 5]], [88, [2, 3, 7]],
 ]);
 // Hero ID, Faction ID, HeroTagInfo row, RelatedHeros_ID offset in the pinned CN source.
 const batchMemberships = [
@@ -54,6 +56,16 @@ const batchMemberships = [
   [20, 4, 3, 14], [20, 5, 4, 5], [20, 6, 5, 10],
   [21, 4, 3, 8], [21, 7, 6, 7],
   [30, 3, 2, 3], [30, 6, 5, 9],
+  [58, 7, 6, 15], [58, 9, 8, 11],
+  [59, 5, 4, 11], [59, 11, 10, 7],
+  [61, 1, 0, 12], [61, 9, 8, 9], [61, 11, 10, 6],
+  [62, 8, 7, 19], [62, 9, 8, 14],
+  [63, 7, 6, 18], [63, 9, 8, 15], [63, 11, 10, 11],
+  [64, 8, 7, 21], [64, 9, 8, 18],
+  [65, 8, 7, 20], [65, 9, 8, 17],
+  [66, 6, 5, 18], [66, 8, 7, 15], [66, 9, 8, 12],
+  [87, 2, 1, 21], [87, 4, 3, 22], [87, 5, 4, 14],
+  [88, 2, 1, 17], [88, 3, 2, 15], [88, 7, 6, 16],
 ];
 const EXPECTED_FACTION_3_MEMBERSHIP = [29, 26, 27, 30, 31, 33, 34, 36, 22, 40, 41, 42, 37, 38, 72, 88, 83, 92, 94, 77, 75, 113, 112, 99161, 99174, 99175, 99178, 99179, 99180, 99189, 99192, 99198, 99205, 99219, 99237, 99238, 99239, 99240, 99248, 99249, 99250, 99261, 99263, 99265, 99271, 99274, 99275];
 const pairKey = (heroId, factionId) => `${heroId}:${factionId}`;
@@ -74,7 +86,7 @@ export async function validateHeroFactionRelations(root = process.cwd()) {
     && evidence.semantics?.excludedField?.name === 'SuperHero_ID', 'membership source must be RelatedHeros_ID; SuperHero_ID is excluded');
   exactKeys(canonical, ['schemaVersion', 'scope', 'sourceEvidence', 'additionalSourceEvidence', 'membershipField', 'records'], 'relation canonical');
   check(canonical.schemaVersion === 1
-    && canonical.scope === 'Explicit CN ConfigData Hero-to-Faction memberships for the original presentation slice and independently admitted Heroes 15, 16, 17, 18, 20, 21 and 30. Publication eligibility is determined separately.'
+    && canonical.scope === 'Explicit CN ConfigData Hero-to-Faction memberships for the original presentation slice and independently admitted Heroes 15, 16, 17, 18, 20, 21, 30, 58, 59, 61, 62, 63, 64, 65, 66, 87 and 88. Publication eligibility is determined separately.'
     && canonical.sourceEvidence === evidencePath
     && canonical.additionalSourceEvidence === hero15EvidencePath
     && canonical.membershipField === 'RelatedHeros_ID', 'canonical scope or provenance pointer drift');
@@ -139,9 +151,10 @@ export async function validateHeroFactionRelations(root = process.cwd()) {
     hero16Pairs.add(pairKey(16, factionId));
   }
   for (const [heroId, factionId, rowIndex, offset] of batchMemberships) {
-    const row = evidence.records[rowIndex];
-    check(row?.ID === factionId && row.RelatedHeros_ID[offset] === heroId,
-      `Faction ${factionId} source position /${rowIndex}/RelatedHeros_ID/${offset} must contain Hero ${heroId}`);
+    // The projection omits some raw rows. Resolve its already-validated unique ID.
+    const actual = sourceByFaction.get(factionId)?.RelatedHeros_ID[offset];
+    check(actual === heroId,
+      `Faction ${factionId} source position /${rowIndex}/RelatedHeros_ID/${offset} must contain Hero ${heroId}, actual ${actual}`);
   }
   const admittedPairs = new Set([...expectedEvidencePairs, ...hero15SourcePairs, ...hero16Pairs]);
   const expectedPairs = new Set([...expectedByHero].flatMap(([heroId, factionIdsForHero]) => factionIdsForHero.map((factionId) => pairKey(heroId, factionId))));
