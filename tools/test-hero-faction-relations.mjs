@@ -63,8 +63,9 @@ try {
     'Generator rejects missing Faction endpoint', /unknown Faction 999999/);
   await mutateAndRun(canonicalPath, (doc) => { doc.records.push({ ...doc.records[0] }); }, relationValidator,
     'duplicate Canonical pair', /relation count must be exactly/);
-  await mutateAndRun(canonicalPath, (doc) => { doc.records.pop(); doc.records.push({ heroId: 35, factionId: 2, provenance: 'evidence/source/hero-faction.v1.json#ID=2/RelatedHeros_ID&contains=35' }); }, relationValidator,
-    'Hero 35 occurs in the Faction 2 source but is outside the admitted relation scope', /Hero endpoint 35 is out of scope/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    doc.records[0] = { heroId: 999999, factionId: 2, provenance: `${evidencePath}#ID=2/RelatedHeros_ID&contains=999999` };
+  }, relationValidator, 'Hero outside the admitted relation scope', /Hero endpoint 999999 is out of scope/);
   await mutateAndRun(identityPath, (doc) => {
     doc.records.find((row) => row.factionId === 10).nameCn = '梦幻转生';
   }, identityValidator, 'Faction 10 CN name belongs to its own source row', /canonical Name differs from source for faction 10/);
@@ -336,6 +337,28 @@ try {
     const second = doc.records.findIndex((row) => row.heroId === 70 && row.factionId === 8);
     [doc.records[first], doc.records[second]] = [doc.records[second], doc.records[first]];
   }, relationValidator, 'ordered Index-only relations exchanged', /relation suffix index 369: expected 70:6, actual 70:8/);
+
+  await mutateAndRun(evidencePath, (doc) => {
+    const members = doc.records.find((row) => row.ID === 12).RelatedHeros_ID;
+    [members[1], members[2]] = [members[2], members[1]];
+  }, relationValidator, 'Faction 12 offsets for Heroes 111 and 125 exchanged', /Faction 12 source position \/11\/RelatedHeros_ID\/1 must contain Hero 111, actual 125/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    doc.records = doc.records.filter((row) => !(row.heroId === 99287 && row.factionId === 12));
+  }, relationValidator, 'missing 99287:12 reduces the relation count', /relation count must be exactly/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    const first = doc.records.find((row) => row.heroId === 35 && row.factionId === 2);
+    const second = doc.records.findIndex((row) => row.heroId === 35 && row.factionId === 10);
+    doc.records[second] = { ...first };
+  }, relationValidator, 'duplicate 35:2 replaces 35:10', /unexpected or duplicate relation 35:2/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    const row = doc.records.find((entry) => entry.heroId === 111 && entry.factionId === 12);
+    row.provenance = row.provenance.replace('contains=111', 'contains=125');
+  }, relationValidator, 'wrong Hero in 111:12 locator', /relation source locator drift for 111:12/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    const first = doc.records.findIndex((row) => row.heroId === 35 && row.factionId === 2);
+    const second = doc.records.findIndex((row) => row.heroId === 35 && row.factionId === 10);
+    [doc.records[first], doc.records[second]] = [doc.records[second], doc.records[first]];
+  }, relationValidator, 'ordered final batch relations exchanged', /relation suffix index 515: expected 35:2, actual 35:10/);
 
   process.stdout.write('Hero–Faction relation regression tests: PASS (ordered internal admissions including Heroes 15 and 16, approved Faction 3 edges, rejected unapproved membership, endpoint/provenance negatives, 29-Hero Presentation parity, and deterministic generation)\n');
 } finally {
