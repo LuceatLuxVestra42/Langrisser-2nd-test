@@ -315,6 +315,28 @@ try {
     [doc.records[first], doc.records[second]] = [doc.records[second], doc.records[first]];
   }, relationValidator, 'ordered pilot relations exchanged', /relation suffix index 354: expected 69:1, actual 69:2/);
 
+  await mutateAndRun(evidencePath, (doc) => {
+    const members = doc.records.find((row) => row.ID === 12).RelatedHeros_ID;
+    [members[9], members[10]] = [members[10], members[9]];
+  }, relationValidator, 'Faction 12 source offsets exchanged', /Faction 12 source position \/11\/RelatedHeros_ID\/10 must contain Hero 134, actual 135/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    doc.records = doc.records.filter((row) => !(row.heroId === 99246 && row.factionId === 11));
+  }, relationValidator, 'missing 99246:11 reduces the relation count', /relation count must be exactly/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    const first = doc.records.find((row) => row.heroId === 70 && row.factionId === 6);
+    const second = doc.records.findIndex((row) => row.heroId === 70 && row.factionId === 8);
+    doc.records[second] = { ...first };
+  }, relationValidator, 'duplicate 70:6 replaces 70:8', /unexpected or duplicate relation 70:6/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    const row = doc.records.find((entry) => entry.heroId === 134 && entry.factionId === 12);
+    row.provenance = row.provenance.replace('contains=134', 'contains=135');
+  }, relationValidator, 'wrong Hero in 134:12 locator', /relation source locator drift for 134:12/);
+  await mutateAndRun(canonicalPath, (doc) => {
+    const first = doc.records.findIndex((row) => row.heroId === 70 && row.factionId === 6);
+    const second = doc.records.findIndex((row) => row.heroId === 70 && row.factionId === 8);
+    [doc.records[first], doc.records[second]] = [doc.records[second], doc.records[first]];
+  }, relationValidator, 'ordered Index-only relations exchanged', /relation suffix index 369: expected 70:6, actual 70:8/);
+
   process.stdout.write('Hero–Faction relation regression tests: PASS (ordered internal admissions including Heroes 15 and 16, approved Faction 3 edges, rejected unapproved membership, endpoint/provenance negatives, 29-Hero Presentation parity, and deterministic generation)\n');
 } finally {
   await rm(temp, { recursive: true, force: true });
