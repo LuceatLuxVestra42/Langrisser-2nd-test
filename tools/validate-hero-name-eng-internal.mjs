@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+
+const evidencePath = 'evidence/source/configdata/ConfigDataHeroInfo.records-hero-name-eng-pilot.v1.json';
+const ownerPath = 'canonical/hero-name-eng-internal.v1.json';
+const pilot = [
+  [17, 16, 'Eggbert'],
+  [18, 17, 'Imelda'],
+  [20, 19, 'Sonia'],
+  [21, 20, 'Vargas'],
+  [99201, 183, 'Sonia'],
+];
+const heroIds = pilot.map(([id]) => id);
+const source = {
+  repository: 'LuceatLuxVestra42/langrisser-future-guide',
+  commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
+  path: 'data/configdata/ConfigDataHeroInfo.json',
+  gitBlobSha1: '728daab3370f0c7779449663ea02e638677944d4',
+  sha256: '2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b',
+  byteLength: 16894185,
+  recordCount: 28789,
+};
+
+function parseCandidate(text, path) {
+  const document = JSON.parse(text);
+  // JSON.parse validates syntax but discards earlier members with the same key.
+  // Consume every string as one token so quoted braces and escaped keys are handled.
+  const objects = [];
+  for (const [token] of text.matchAll(/"(?:\\.|[^"\\])*"\s*:?|[{}]/g)) {
+    if (token === '{') objects.push(new Set());
+    else if (token === '}') objects.pop();
+    else if (token.endsWith(':')) {
+      const key = JSON.parse(token.slice(0, -1));
+      const seen = objects.at(-1);
+      assert(!seen.has(key), path + ' duplicate JSON key ' + key);
+      seen.add(key);
+    }
+  }
+  return document;
+}
+
+function excludeClaim(heroId, path) {
+  assert(!heroIds.includes(heroId), 'Hero ' + heroId + ' duplicate Name_Eng authority in ' + path);
+}
+
+async function checkExistingAuthorities(root, readJson) {
+  const full = 'canonical/heroes.v1.json';
+  for (const row of (await readJson(full)).records) {
+    if (Object.hasOwn(row, 'nameEng')) excludeClaim(row.id, full);
+  }
+
+  const decisions = 'docs/decisions/';
+  const publication = await readJson(decisions + 'hero-15-minimal-source-names-publication.v1.json');
+  if (Object.hasOwn(publication, 'nameEn')) excludeClaim(publication.heroId, decisions + 'hero-15-minimal-source-names-publication.v1.json');
+  const candidate = await readJson(decisions + 'hero-15-full-detail-record-field-candidate.v1.json');
+  if (Object.hasOwn(candidate.record, 'nameEng')) excludeClaim(candidate.record.id, decisions + 'hero-15-full-detail-record-field-candidate.v1.json');
+  const readiness = await readJson(decisions + 'hero-15-full-detail-migration-readiness.v1.json');
+  if (readiness.fieldAssessments.nameEng) excludeClaim(readiness.target.heroId, decisions + 'hero-15-full-detail-migration-readiness.v1.json');
+
+  // Only HeroInfo rows carry this claim. Other tables have independent ID namespaces.
+  const groups = [
+    ['evidence/source/configdata', 'ConfigDataHeroInfo.'],
+    ['evidence/source/jobs', 'hero-job-connection-presentation-'],
+    ['evidence/source/portraits', 'hero-portrait-'],
+  ];
+  for (const [directory, prefix] of groups) {
+    for (const name of await readdir(join(root, directory))) {
+      const path = directory + '/' + name;
+      if (path === evidencePath || !name.startsWith(prefix) || !name.endsWith('.json')) continue;
+      const doc = await readJson(path);
+      if (doc.claim?.field === 'Name_Eng') excludeClaim(doc.claim.heroId, path);
+      const rows = Array.isArray(doc) ? doc : (doc.inspectedSourceRows?.heroInfo ?? doc.records ?? []);
+      for (const row of rows) {
+        const fields = row.directSource?.heroInfo?.record ?? row.fields ?? row;
+        if (Object.hasOwn(fields, 'Name_Eng')) excludeClaim(fields.ID, path);
+        if (Object.hasOwn(row, 'nameEng')) excludeClaim(row.heroId, path);
+      }
+    }
+  }
+}
+
+export async function validateHeroNameEngInternal(root) {
+  const read = path => readFile(join(root, path), 'utf8');
+  const readJson = async path => JSON.parse(await read(path));
+  const evidence = parseCandidate(await read(evidencePath), evidencePath);
+  const owner = parseCandidate(await read(ownerPath), ownerPath);
+  const expectedEvidence = pilot.map(([ID, recordIndex, Name_Eng]) => ({
+    recordIndex, idPointer: '/' + recordIndex + '/ID', nameEngPointer: '/' + recordIndex + '/Name_Eng',
+    fields: { ID, Name_Eng },
+  }));
+  const expectedOwner = pilot.map(([heroId, , nameEngRaw], k) => ({
+    heroId, nameEngRaw, provenance: {
+      heroId: evidencePath + '#/records/' + k + '/fields/ID',
+      nameEngRaw: evidencePath + '#/records/' + k + '/fields/Name_Eng',
+    },
+  }));
+  assert.deepEqual(evidence, { schemaVersion: 1, source, heroIds, records: expectedEvidence }, evidencePath);
+  assert.deepEqual(owner, {
+    schemaVersion: 1, responsibility: 'hero-info-name-eng-internal', heroIds, records: expectedOwner,
+  }, ownerPath);
+
+  const identities = await readJson('canonical/hero-identities.v1.json');
+  for (const row of owner.records) {
+    assert.equal(identities.records.filter(identity => identity.heroId === row.heroId).length, 1,
+      'Hero ' + row.heroId + ' identity registration');
+    for (const [field, locator] of Object.entries(row.provenance)) {
+      const [path, pointer] = locator.split('#/');
+      assert.equal(path, evidencePath);
+      const value = pointer.split('/').reduce((object, key) => object[key], evidence);
+      assert.equal(value, row[field], locator);
+    }
+  }
+  await checkExistingAuthorities(root, readJson);
+}
