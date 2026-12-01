@@ -3,11 +3,12 @@ import { createHash } from 'node:crypto';
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, AFTER_386_EVIDENCE, AFTER_388_EVIDENCE, AFTER_389_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
+import { BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, AFTER_386_EVIDENCE, AFTER_388_EVIDENCE, AFTER_389_EVIDENCE, AFTER_390_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
 
 const read = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const ownerPath = 'canonical/hero-profile-cv-names.v1.json';
 const baseline = {
+  after390Evidence: await read(AFTER_390_EVIDENCE),
   after389Evidence: await read(AFTER_389_EVIDENCE),
   after388Evidence: await read(AFTER_388_EVIDENCE),
   after386Evidence: await read(AFTER_386_EVIDENCE),
@@ -166,7 +167,7 @@ for (const [diagnostic, mutate] of batchCases) {
 const root = await mkdtemp(join(tmpdir(), 'cv-source-pin-'));
 try {
   const paths = [
-    BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, AFTER_386_EVIDENCE, AFTER_388_EVIDENCE, AFTER_389_EVIDENCE, ownerPath, 'canonical/hero-identities.v1.json',
+    BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, AFTER_386_EVIDENCE, AFTER_388_EVIDENCE, AFTER_389_EVIDENCE, AFTER_390_EVIDENCE, ownerPath, 'canonical/hero-identities.v1.json',
     'evidence/source/configdata/ConfigDataCharImageInfo.record-hero-15-cv-name.v1.json',
     'evidence/source/portraits/hero-portrait-hero15.v1.json', 'docs/decisions/hero-15-full-detail-publication.v1.json',
     'generated/hero-15-profile-cv-internal.v1.json',
@@ -325,6 +326,88 @@ try {
   }, /Batch evidence missing Hero 99269 at index 49/);
   await test389(owners => { owners[0].extra = true; }, /Ordered #389 owner prefix or metadata changed/);
   await test389((owners, records, canonical) => { canonical.extra = true; }, /Ordered #389 owner prefix or metadata changed/);
+
+  const test390 = (mutate, diagnostic) => diskCase(mutate, diagnostic, AFTER_390_EVIDENCE);
+  const left = baseline.canonical.records.findIndex(row => row.heroId === 99278);
+  const right = baseline.canonical.records.findIndex(row => row.heroId === 99284);
+  const heroIdMismatch = /HeroInfo #\/260\/ID expected 99278/;
+  await test390(owners => swap(owners, left, right), /Owner order at batch index 7: expected 99278, actual 99284/);
+  await test390((owners, records) => swap(records, 7, 13), heroIdMismatch);
+  await test390((owners, records) => {
+    swap(owners, left, right);
+    swap(records, 7, 13);
+    [owners[left].provenance, owners[right].provenance] = [owners[right].provenance, owners[left].provenance];
+  }, heroIdMismatch);
+  await test390((owners, records) => { records[7].charImageInfo = records[13].charImageInfo; },
+    /Hero 99278 endpoint expected 99278, actual 99284/);
+  await test390((owners, records) => { records[7].charImageInfo.fields.CVName = '森川智之'; },
+    /Hero 99278 source CVName mismatch at #\/260\/CVName/);
+  await test390((owners, records) => { owners.pop(); records.pop(); }, /Batch evidence missing Hero 99287 at index 16/);
+  for (const [id, row] of [[99235, 217], [99236, 218], [99276, 258]]) {
+    await test390((owners, records) => {
+      Object.assign(owners[left], { heroId: id, charImageId: id, cvNameRaw: '■■■■' });
+      for (const [part, fields] of [['heroInfo', { ID: id, CharImage_ID: id }], ['charImageInfo', { ID: id, CVName: '■■■■' }]]) {
+        records[7][part] = { recordIndex: row, fields, fieldLocators: Object.fromEntries(Object.keys(fields).map(k => [k, `#/${row}/${k}`])) };
+      }
+    }, heroIdMismatch);
+  }
+  for (const [part, key, wrong, diagnostic] of [
+    ['heroInfo', 'recordIndex', 266, heroIdMismatch], ['heroInfo', 'ID', 99284, heroIdMismatch],
+    ['heroInfo', 'CharImage_ID', 99284, /#\/260\/CharImage_ID expected 99278, actual 99284/],
+    ['charImageInfo', 'recordIndex', 266, /Hero 99278 endpoint row expected 260/],
+    ['charImageInfo', 'ID', 99284, /Hero 99278 endpoint expected 99278, actual 99284/],
+  ]) {
+    await test390((owners, records) => {
+      const row = records[7][part];
+      (key === 'recordIndex' ? row : row.fields)[key] = wrong;
+    }, diagnostic);
+  }
+  for (const [part, fields] of [['heroInfo', ['ID', 'CharImage_ID']], ['charImageInfo', ['ID', 'CVName']]]) {
+    for (const field of fields) {
+      await test390((owners, records) => { records[7][part].fieldLocators[field] = `#/266/${field}`; },
+        new RegExp(`Hero 99278 raw locator mismatch for ${field}`));
+    }
+  }
+  for (const field of ['cvNameRaw', 'heroToCharImageRelation']) {
+    await test390(owners => { owners[left].provenance[field] = owners[right].provenance[field]; },
+      new RegExp(`Hero 99278 canonical provenance mismatch for ${field}`));
+  }
+  for (const source of ['HeroInfo', 'CharImageInfo']) {
+    for (const key of ['repository', 'commit', 'path', 'bytes', 'gitBlobSha1', 'sha256']) {
+      await test390((owners, records, canonical, evidence) => { evidence.sources[source][key] = null; },
+        new RegExp(`${source} source pin: ${key} mismatch`));
+    }
+  }
+  const evidenceShapes = [
+    [[], 'sources', 'after #390 evidence'], [['sources'], 'HeroInfo', 'after #390 sources'],
+    [['records', 7], 'heroInfo', 'evidence record 7'],
+  ];
+  for (const source of ['HeroInfo', 'CharImageInfo']) {
+    evidenceShapes.push([['sources', source], 'commit', `${source} source pin`]);
+  }
+  for (const part of ['heroInfo', 'charImageInfo']) {
+    evidenceShapes.push([['records', 7, part], 'recordIndex', `evidence record 7 ${part}`]);
+    for (const child of ['fields', 'fieldLocators']) {
+      evidenceShapes.push([['records', 7, part, child], 'ID', `evidence record 7 ${part} ${child}`]);
+    }
+  }
+  for (const [path, required, label] of evidenceShapes) {
+    for (const remove of [false, true]) {
+      await test390((owners, records, canonical, evidence) => {
+        const object = path.reduce((node, key) => node[key], evidence);
+        if (remove) delete object[required];
+        else object.extra = true;
+      }, new RegExp(`Unexpected or missing keys in ${label}`));
+    }
+  }
+  for (const field of ['scope', 'transformation']) {
+    await test390((owners, records, canonical, evidence) => { evidence[field] = ''; }, /After #390 evidence scope or transformation/);
+  }
+  await test390(owners => { owners[left].extra = true; }, { code: 'ERR_ASSERTION', message: /extra/ });
+  await test390(owners => { owners[left].provenance.extra = true; }, { code: 'ERR_ASSERTION', message: /extra/ });
+  await test390(owners => { delete owners[left].cvNameRaw; }, /Hero 99278 canonical value mismatch/);
+  await test390(owners => { delete owners[left].provenance.cvNameRaw; }, /Hero 99278 canonical provenance mismatch for cvNameRaw/);
+  await test390(owners => { owners.find(row => row.heroId === 99269).extra = true; }, { code: 'ERR_ASSERTION', message: /extra/ });
 } finally {
   await rm(root, { recursive: true, force: true });
 }

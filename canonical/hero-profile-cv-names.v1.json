@@ -2236,6 +2236,159 @@
         "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-fifty-after-389.v1.json#/records/49/charImageInfo/fields/CVName",
         "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-fifty-after-389.v1.json#/records/49/heroInfo/fields/CharImage_ID"
       }
+    },
+    {
+      "heroId": 99270,
+      "charImageId": 99270,
+      "cvNameRaw": "井上麻里奈",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/0/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/0/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99271,
+      "charImageId": 99271,
+      "cvNameRaw": "优木加奈",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/1/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/1/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99272,
+      "charImageId": 99272,
+      "cvNameRaw": "户松遥",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/2/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/2/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99273,
+      "charImageId": 99273,
+      "cvNameRaw": "西田望见",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/3/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/3/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99274,
+      "charImageId": 99274,
+      "cvNameRaw": "若山诗音",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/4/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/4/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99275,
+      "charImageId": 99275,
+      "cvNameRaw": "钉宫理惠",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/5/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/5/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99277,
+      "charImageId": 99277,
+      "cvNameRaw": "森川智之",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/6/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/6/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99278,
+      "charImageId": 99278,
+      "cvNameRaw": "子安武人",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/7/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/7/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99279,
+      "charImageId": 99279,
+      "cvNameRaw": "伊藤美来",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/8/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/8/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99280,
+      "charImageId": 99280,
+      "cvNameRaw": "杉山纪彰",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/9/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/9/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99281,
+      "charImageId": 99281,
+      "cvNameRaw": "天海由梨奈",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/10/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/10/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99282,
+      "charImageId": 99282,
+      "cvNameRaw": "丰口惠美",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/11/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/11/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99283,
+      "charImageId": 99283,
+      "cvNameRaw": "高田忧希",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/12/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/12/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99284,
+      "charImageId": 99284,
+      "cvNameRaw": "子安武人",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/13/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/13/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99285,
+      "charImageId": 99285,
+      "cvNameRaw": "关俊彦",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/14/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/14/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99286,
+      "charImageId": 99286,
+      "cvNameRaw": "井上和彦",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/15/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/15/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99287,
+      "charImageId": 99287,
+      "cvNameRaw": "羊宫妃那",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/16/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json#/records/16/heroInfo/fields/CharImage_ID"
+      }
     }
   ]
 }

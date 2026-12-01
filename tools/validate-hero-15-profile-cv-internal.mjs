@@ -25,6 +25,7 @@ export const FIFTY_HERO_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-n
 export const AFTER_386_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-fifty-after-386.v1.json';
 export const AFTER_388_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-fifty-after-388.v1.json';
 export const AFTER_389_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-fifty-after-389.v1.json';
+export const AFTER_390_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-seventeen-after-390.v1.json';
 const fiveHeroClaims = [
   // Hero ID, HeroInfo row, CharImage_ID, CharImageInfo row, source-native CVName.
   [17, 16, 17, 15, '下山吉光'],
@@ -292,6 +293,26 @@ const after389Claims = [
   [99269, 251, 99269, 251, '大和田仁美'],
 ];
 
+const after390Claims = [
+  [99270, 252, 99270, 252, '井上麻里奈'],
+  [99271, 253, 99271, 253, '优木加奈'],
+  [99272, 254, 99272, 254, '户松遥'],
+  [99273, 255, 99273, 255, '西田望见'],
+  [99274, 256, 99274, 256, '若山诗音'],
+  [99275, 257, 99275, 257, '钉宫理惠'],
+  [99277, 259, 99277, 259, '森川智之'],
+  [99278, 260, 99278, 260, '子安武人'],
+  [99279, 261, 99279, 261, '伊藤美来'],
+  [99280, 262, 99280, 262, '杉山纪彰'],
+  [99281, 263, 99281, 263, '天海由梨奈'],
+  [99282, 264, 99282, 264, '丰口惠美'],
+  [99283, 265, 99283, 265, '高田忧希'],
+  [99284, 266, 99284, 266, '子安武人'],
+  [99285, 267, 99285, 267, '关俊彦'],
+  [99286, 268, 99286, 268, '井上和彦'],
+  [99287, 269, 99287, 269, '羊宫妃那'],
+];
+
 function validateSourcePin(sources, name, bytes, gitBlobSha1, sha256) {
   const expected = {
     repository: SOURCE.repository, commit: SOURCE.commit,
@@ -325,6 +346,34 @@ function validateBatchEvidence(batchEvidence, expectedClaims, identities) {
   check(batchEvidence.records.length === expectedClaims.length, 'Batch evidence population');
 }
 
+function requireKeys(value, keys, label) {
+  check(value && typeof value === 'object' && !Array.isArray(value)
+    && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)),
+  `Unexpected or missing keys in ${label}`);
+}
+
+function validateAfter390Evidence(evidence, identities) {
+  requireKeys(evidence, ['schemaVersion', 'scope', 'transformation', 'sources', 'records'], 'after #390 evidence');
+  check(evidence.scope === 'Internal source-native CVName for the seventeen explicitly related Hero records.'
+    && evidence.transformation === 'Select HeroInfo by ID, resolve CharImage_ID against a unique CharImageInfo.ID and copy CVName verbatim.',
+  'After #390 evidence scope or transformation');
+  requireKeys(evidence.sources, ['HeroInfo', 'CharImageInfo'], 'after #390 sources');
+  for (const [name, pin] of Object.entries(evidence.sources)) {
+    requireKeys(pin, ['repository', 'commit', 'path', 'bytes', 'gitBlobSha1', 'sha256'], `${name} source pin`);
+  }
+  check(Array.isArray(evidence.records), 'After #390 evidence records');
+  for (const [index, record] of evidence.records.entries()) {
+    requireKeys(record, ['heroInfo', 'charImageInfo'], `evidence record ${index}`);
+    for (const [part, fields] of [['heroInfo', ['ID', 'CharImage_ID']], ['charImageInfo', ['ID', 'CVName']]]) {
+      const label = `evidence record ${index} ${part}`;
+      requireKeys(record[part], ['recordIndex', 'fields', 'fieldLocators'], label);
+      requireKeys(record[part].fields, fields, `${label} fields`);
+      requireKeys(record[part].fieldLocators, fields, `${label} fieldLocators`);
+    }
+  }
+  validateBatchEvidence(evidence, after390Claims, identities);
+}
+
 function validateBatchOwners(owners, expectedClaims, evidencePath) {
   for (const [index, [heroId, , fk, , cvName]] of expectedClaims.entries()) {
     const owner = owners.get(heroId);
@@ -336,7 +385,7 @@ function validateBatchOwners(owners, expectedClaims, evidencePath) {
   }
 }
 
-export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, after388Evidence, after389Evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText }) {
+export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, after388Evidence, after389Evidence, after390Evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText }) {
   check(evidence.schemaVersion === 1 && evidence.evidenceType === 'CONFIGDATA_FIELD_CLAIM'
     && evidence.admissionScope === 'HERO_15_SOURCE_NATIVE_CVNAME_FIELD_ONLY', 'Evidence identity/scope');
   const src = evidence.source;
@@ -374,7 +423,9 @@ export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHe
     && after389Evidence.transformation === 'Select HeroInfo by ID, resolve CharImage_ID against a unique CharImageInfo.ID and copy CVName verbatim.',
   'After #389 evidence scope or transformation');
 
-  const expectedIds = [15, 16, ...[...fiveHeroClaims, ...tenHeroClaims, ...thirtyHeroClaims, ...fiftyHeroClaims, ...after386Claims, ...after388Claims, ...after389Claims].map(([id]) => id)];
+  validateAfter390Evidence(after390Evidence, identities);
+
+  const expectedIds = [15, 16, ...[...fiveHeroClaims, ...tenHeroClaims, ...thirtyHeroClaims, ...fiftyHeroClaims, ...after386Claims, ...after388Claims, ...after389Claims, ...after390Claims].map(([id]) => id)];
   const admittedIds = new Set(expectedIds);
   check(admittedIds.size === expectedIds.length, 'Overlapping Hero IDs in admitted CVName batches');
   const ownerIds = new Set(canonical.records.map(row => row.heroId));
@@ -389,6 +440,7 @@ export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHe
   validateBatchOwners(owners, after386Claims, AFTER_386_EVIDENCE);
   validateBatchOwners(owners, after388Claims, AFTER_388_EVIDENCE);
   validateBatchOwners(owners, after389Claims, AFTER_389_EVIDENCE);
+  validateBatchOwners(owners, after390Claims, AFTER_390_EVIDENCE);
   const record = canonical.records.find(row => row.heroId === 15);
   check(record.heroId === 15 && record.charImageId === 15 && record.cvNameRaw === '小清水亚美'
     && record.provenance?.cvNameRaw === `${EVIDENCE}#claim/CVName`
@@ -437,15 +489,15 @@ function validateOrderedOwners(suffix, claims, path, evidence) {
 }
 
 export async function validateFromRoot(root = process.cwd()) {
-  const [evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, after388Evidence, after389Evidence, ownerText, identities, portraitEvidence, fullDetailDecision, generatedText] = await Promise.all([
+  const [evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, after388Evidence, after389Evidence, after390Evidence, ownerText, identities, portraitEvidence, fullDetailDecision, generatedText] = await Promise.all([
     readJson(root, EVIDENCE), readJson(root, BATCH_EVIDENCE), readJson(root, TEN_HERO_EVIDENCE), readJson(root, THIRTY_HERO_EVIDENCE),
-    readJson(root, FIFTY_HERO_EVIDENCE), readJson(root, AFTER_386_EVIDENCE), readJson(root, AFTER_388_EVIDENCE), readJson(root, AFTER_389_EVIDENCE), readFile(resolve(root, CANONICAL), 'utf8'), readJson(root, 'canonical/hero-identities.v1.json'),
+    readJson(root, FIFTY_HERO_EVIDENCE), readJson(root, AFTER_386_EVIDENCE), readJson(root, AFTER_388_EVIDENCE), readJson(root, AFTER_389_EVIDENCE), readJson(root, AFTER_390_EVIDENCE), readFile(resolve(root, CANONICAL), 'utf8'), readJson(root, 'canonical/hero-identities.v1.json'),
     readJson(root, 'evidence/source/portraits/hero-portrait-hero15.v1.json'),
     readJson(root, 'docs/decisions/hero-15-full-detail-publication.v1.json'),
     readFile(resolve(root, OUTPUT), 'utf8'),
   ]);
   const canonical = JSON.parse(ownerText);
-  validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, after388Evidence, after389Evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText });
+  validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, after388Evidence, after389Evidence, after390Evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText });
   // This slice is the append position in the certified Base owner.
   // Keep the in-memory relation check order independent.
   const offset = 2 + fiveHeroClaims.length + tenHeroClaims.length + thirtyHeroClaims.length + fiftyHeroClaims.length;
@@ -465,12 +517,17 @@ export async function validateFromRoot(root = process.cwd()) {
   const after388Offset = offset + after386Claims.length;
   const after389Offset = after388Offset + after388Claims.length;
   validateOrderedOwners(canonical.records.slice(after388Offset, after389Offset), after388Claims, AFTER_388_EVIDENCE, after388Evidence);
-  validateOrderedOwners(canonical.records.slice(after389Offset), after389Claims, AFTER_389_EVIDENCE, after389Evidence);
+  const after390Offset = after389Offset + after389Claims.length;
+  validateOrderedOwners(canonical.records.slice(after390Offset), after390Claims, AFTER_390_EVIDENCE, after390Evidence);
+  validateOrderedOwners(canonical.records.slice(after389Offset, after390Offset), after389Claims, AFTER_389_EVIDENCE, after389Evidence);
 
   const prefix = { ...canonical, records: canonical.records.slice(0, after389Offset) };
   const serialize = (value) => JSON.stringify(value, null, 2) + '\n';
   check(createHash('sha256').update(serialize(prefix)).digest('hex') ===
     'abf246eb40c5db0fee99dc92a1acbcb0004a1972d449ccf5ccf0d5d05b27fd01', 'Ordered #389 owner prefix or metadata changed');
+  const baseOwner = { ...canonical, records: canonical.records.slice(0, after390Offset) };
+  check(createHash('sha256').update(serialize(baseOwner)).digest('hex') ===
+    '4848148d38f4445a3ad085283b050717c972d57c7fcc3907e7b4527e2ff4ab17', 'Ordered #390 owner prefix or metadata changed');
   check(ownerText === serialize(canonical), 'Canonical owner serialization changed');
   process.stdout.write('Hero 15 profile CV internal: PASS (source-native field, explicit endpoint, internal-only; Full Detail withheld)\n');
 }
