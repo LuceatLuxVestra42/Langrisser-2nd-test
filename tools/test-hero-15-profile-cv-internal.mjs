@@ -3,11 +3,12 @@ import { createHash } from 'node:crypto';
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, AFTER_386_EVIDENCE, AFTER_388_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
+import { BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, AFTER_386_EVIDENCE, AFTER_388_EVIDENCE, AFTER_389_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
 
 const read = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const ownerPath = 'canonical/hero-profile-cv-names.v1.json';
 const baseline = {
+  after389Evidence: await read(AFTER_389_EVIDENCE),
   after388Evidence: await read(AFTER_388_EVIDENCE),
   after386Evidence: await read(AFTER_386_EVIDENCE),
   fiftyHeroEvidence: await read(FIFTY_HERO_EVIDENCE),
@@ -165,7 +166,7 @@ for (const [diagnostic, mutate] of batchCases) {
 const root = await mkdtemp(join(tmpdir(), 'cv-source-pin-'));
 try {
   const paths = [
-    BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, AFTER_386_EVIDENCE, AFTER_388_EVIDENCE, ownerPath, 'canonical/hero-identities.v1.json',
+    BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, AFTER_386_EVIDENCE, AFTER_388_EVIDENCE, AFTER_389_EVIDENCE, ownerPath, 'canonical/hero-identities.v1.json',
     'evidence/source/configdata/ConfigDataCharImageInfo.record-hero-15-cv-name.v1.json',
     'evidence/source/portraits/hero-portrait-hero15.v1.json', 'docs/decisions/hero-15-full-detail-publication.v1.json',
     'generated/hero-15-profile-cv-internal.v1.json',
@@ -215,21 +216,21 @@ try {
   await copyFile(AFTER_386_EVIDENCE, join(root, AFTER_386_EVIDENCE));
   await validateFromRoot(root);
 
-  const diskCase = async (mutate, diagnostic) => {
+  const diskCase = async (mutate, diagnostic, evidencePath = AFTER_388_EVIDENCE) => {
     const owners = structuredClone(baseline.canonical);
-    const excerpts = structuredClone(baseline.after388Evidence);
-    mutate(owners.records, excerpts.records);
+    const excerpts = await read(evidencePath);
+    mutate(owners.records, excerpts.records, owners, excerpts);
     await writeFile(join(root, ownerPath), JSON.stringify(owners));
-    await writeFile(join(root, AFTER_388_EVIDENCE), JSON.stringify(excerpts));
+    await writeFile(join(root, evidencePath), JSON.stringify(excerpts));
     await assert.rejects(validateFromRoot(root), diagnostic);
     await copyFile(ownerPath, join(root, ownerPath));
-    await copyFile(AFTER_388_EVIDENCE, join(root, AFTER_388_EVIDENCE));
+    await copyFile(evidencePath, join(root, evidencePath));
     await validateFromRoot(root);
   };
   const swap = (records, a, b) => { [records[a], records[b]] = [records[b], records[a]]; };
   const first = baseline.canonical.records.findIndex(row => row.heroId === 99241);
   const second = baseline.canonical.records.findIndex(row => row.heroId === 99201);
-  await diskCase(owners => swap(owners, first, second), { code: 'ERR_ASSERTION', operator: 'deepStrictEqual' });
+  await diskCase(owners => swap(owners, first, second), /Owner order at batch index 30: expected 99241, actual 99201/);
   await diskCase((owners, excerpts) => swap(excerpts, 30, 42), /HeroInfo #\/223\/ID expected 99241/);
   await diskCase((owners, excerpts) => {
     swap(owners, first, second);
@@ -251,11 +252,79 @@ try {
     await diskCase(owners => { owners[first].provenance[field] = owners[second].provenance[field]; },
       new RegExp(`Hero 99241 canonical provenance mismatch for ${field}: expected .*#/records/30/${path}`));
   }
-  await diskCase(owners => { owners.at(-1).heroId = 99195; }, /duplicate, missing or unadmitted Hero ID/);
-  await diskCase(owners => { owners.at(-1).heroId = 99235; }, /duplicate, missing or unadmitted Hero ID/);
-  await diskCase(owners => owners.pop(), /duplicate, missing or unadmitted Hero ID/);
-  await diskCase((owners, excerpts) => excerpts.pop(), /Batch evidence missing Hero 99224 at index 49/);
-  await diskCase((owners, excerpts) => { owners.pop(); excerpts.pop(); }, /Batch evidence missing Hero 99224 at index 49/);
+  await diskCase(owners => { owners.find(row => row.heroId === 99224).heroId = 99195; }, /duplicate, missing or unadmitted Hero ID/);
+  await diskCase(owners => { owners.find(row => row.heroId === 99224).heroId = 99235; }, /duplicate, missing or unadmitted Hero ID/);
+  await diskCase(owners => owners.splice(owners.findIndex(row => row.heroId === 99224), 1), /duplicate, missing or unadmitted Hero ID/);
+  await diskCase((owners, excerpts) => excerpts.splice(excerpts.findIndex(row => row.heroInfo.fields.ID === 99224), 1), /Batch evidence missing Hero 99224 at index 49/);
+  await diskCase((owners, excerpts) => { owners.splice(owners.findIndex(row => row.heroId === 99224), 1); excerpts.splice(excerpts.findIndex(row => row.heroInfo.fields.ID === 99224), 1); }, /Batch evidence missing Hero 99224 at index 49/);
+
+  const test389 = (mutate, diagnostic) => diskCase(mutate, diagnostic, AFTER_389_EVIDENCE);
+  const start = baseline.canonical.records.findIndex(row => row.heroId === 1);
+  const other = baseline.canonical.records.findIndex(row => row.heroId === 99258);
+  // Selecting CharImageInfo by HeroInfo's row number silently selects Hero 3.
+  await test389((owners, records) => {
+    records[0].charImageInfo = structuredClone(records[1].charImageInfo);
+  }, /Hero 1 endpoint expected 1, actual 3 at #\/0\/ID/);
+  const swapOwners = owners => swap(owners, start, other);
+  const swapEvidence = records => swap(records, 0, 39);
+  await test389(swapOwners, /Owner order at batch index 0: expected 1, actual 99258/);
+  await test389((owners, records) => swapEvidence(records), /HeroInfo #\/1\/ID expected 1/);
+  for (const redirect of [false, true]) {
+    await test389((owners, records) => {
+      swapOwners(owners);
+      swapEvidence(records);
+      if (redirect) {
+        [owners[start].provenance, owners[other].provenance] = [owners[other].provenance, owners[start].provenance];
+      }
+    }, /HeroInfo #\/1\/ID expected 1/);
+  }
+  for (const source of ['HeroInfo', 'CharImageInfo']) {
+    for (const field of ['repository', 'commit', 'path', 'bytes', 'gitBlobSha1', 'sha256']) {
+      await test389((owners, records, canonical, evidence) => { evidence.sources[source][field] = null; },
+        new RegExp(`${source} source pin: ${field} mismatch`));
+    }
+  }
+  for (const [part, key, wrong, diagnostic] of [
+    ['heroInfo', 'recordIndex', 0, /HeroInfo #\/1\/ID expected 1/],
+    ['heroInfo', 'ID', 3, /HeroInfo #\/1\/ID expected 1/],
+    ['heroInfo', 'CharImage_ID', 3, /#\/1\/CharImage_ID expected 1, actual 3/],
+    ['charImageInfo', 'recordIndex', 1, /Hero 1 endpoint row expected 0/],
+    ['charImageInfo', 'ID', 3, /Hero 1 endpoint expected 1, actual 3 at #\/0\/ID/],
+    ['charImageInfo', 'CVName', '立花慎之介', /Hero 1 source CVName mismatch at #\/0\/CVName/],
+  ]) {
+    await test389((owners, records) => {
+      const row = records[0][part];
+      (key === 'recordIndex' ? row : row.fields)[key] = wrong;
+    }, diagnostic);
+  }
+  for (const [part, field, index] of [
+    ['heroInfo', 'ID', 1], ['heroInfo', 'CharImage_ID', 1],
+    ['charImageInfo', 'ID', 0], ['charImageInfo', 'CVName', 0],
+  ]) {
+    await test389((owners, records) => { records[0][part].fieldLocators[field] = `#/240/${field}`; },
+      new RegExp(`Hero 1 raw locator mismatch for ${field}: expected #/${index}/${field}`));
+  }
+  for (const field of ['cvNameRaw', 'heroToCharImageRelation']) {
+    await test389(owners => { owners[start].provenance[field] = owners[other].provenance[field]; },
+      new RegExp(`Hero 1 canonical provenance mismatch for ${field}: expected .*#/records/0/`));
+  }
+  for (const field of ['charImageId', 'cvNameRaw']) {
+    await test389(owners => { owners[start][field] = null; }, /Hero 1 canonical value mismatch/);
+  }
+  await test389(owners => { owners[start].cvNameKo = 'extra'; }, { code: 'ERR_ASSERTION', message: /cvNameKo/ });
+  await test389(owners => { owners[start].provenance.extraKey = 'extra'; }, { code: 'ERR_ASSERTION', message: /extraKey/ });
+  for (const id of [99258, 99235]) {
+    await test389(owners => { owners[start].heroId = id; }, /duplicate, missing or unadmitted Hero ID \(missing: 1\)/);
+    await test389((owners, records) => { records[0].heroInfo.fields.ID = id; }, /HeroInfo #\/1\/ID expected 1/);
+  }
+  await test389(owners => owners.splice(start, 1), /duplicate, missing or unadmitted Hero ID \(missing: 1\)/);
+  await test389((owners, records) => records.splice(49, 1), /Batch evidence missing Hero 99269 at index 49/);
+  await test389((owners, records) => {
+    owners.splice(start + 49, 1);
+    records.splice(49, 1);
+  }, /Batch evidence missing Hero 99269 at index 49/);
+  await test389(owners => { owners[0].extra = true; }, /Ordered #389 owner prefix or metadata changed/);
+  await test389((owners, records, canonical) => { canonical.extra = true; }, /Ordered #389 owner prefix or metadata changed/);
 } finally {
   await rm(root, { recursive: true, force: true });
 }
