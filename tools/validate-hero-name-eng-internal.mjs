@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 const evidencePath = 'evidence/source/configdata/ConfigDataHeroInfo.records-hero-name-eng-pilot.v1.json';
 const ownerPath = 'canonical/hero-name-eng-internal.v1.json';
-const pilot = [
+const approvedRows = [
   [17, 16, 'Eggbert'],
   [18, 17, 'Imelda'],
   [20, 19, 'Sonia'],
@@ -20,8 +20,38 @@ const pilot = [
   [49, 48, 'Fana'],
   [51, 50, 'Schelfaniel'],
   [99235, 217, 'Captain&Baby'],
+  [54, 53, 'Listell'],
+  [57, 56, 'Wiler'],
+  [58, 57, 'Serena'],
+  [59, 58, 'Gizlof'],
+  [61, 60, 'Lambda'],
+  [62, 61, 'Alfred'],
+  [63, 62, 'Lainforce'],
+  [64, 63, 'Brenda'],
+  [65, 64, 'Virash'],
+  [66, 65, 'Clarett'],
+  [87, 85, 'Betty'],
+  [88, 86, 'Alustriel'],
+  [91, 88, 'Emilia'],
+  [92, 89, 'Prime Jessica'],
+  [93, 90, 'MysteryKnight'],
+  [94, 91, 'Aka'],
+  [95, 92, 'Olivo'],
+  [96, 93, 'Meropeni'],
+  [97, 94, 'Elucia'],
+  [98, 95, 'Vincent'],
+  [99, 96, 'Clotaire'],
+  [100, 97, 'Rozenciel'],
+  [101, 98, 'Helena'],
+  [102, 99, 'MagusOfTheTree'],
+  [103, 100, 'Sirink'],
+  [104, 101, 'Alpha'],
+  [105, 102, 'Mu'],
+  [106, 103, 'Epsilon'],
+  [99206, 188, 'Iris'],
+  [81, 79, 'Iris'],
 ];
-const heroIds = pilot.map(([id]) => id);
+const heroIds = approvedRows.map(([id]) => id);
 const source = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide',
   commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
@@ -80,10 +110,11 @@ async function checkExistingAuthorities(root, readJson) {
       if (path === evidencePath || !name.startsWith(prefix) || !name.endsWith('.json')) continue;
       const doc = await readJson(path);
       if (doc.claim?.field === 'Name_Eng') excludeClaim(doc.claim.heroId, path);
-      const rows = Array.isArray(doc) ? doc : (doc.inspectedSourceRows?.heroInfo ?? doc.records ?? []);
+      const rows = Array.isArray(doc) ? doc : [...(doc.records ?? []), ...(doc.inspectedSourceRows?.heroInfo ?? [])];
       for (const row of rows) {
-        const fields = row.directSource?.heroInfo?.record ?? row.fields ?? row;
-        if (Object.hasOwn(fields, 'Name_Eng')) excludeClaim(fields.ID, path);
+        for (const fields of [row, row.fields, row.directSource?.heroInfo?.record]) {
+          if (fields && Object.hasOwn(fields, 'Name_Eng')) excludeClaim(fields.ID, path);
+        }
         if (Object.hasOwn(row, 'nameEng')) excludeClaim(row.heroId, path);
       }
     }
@@ -95,11 +126,11 @@ export async function validateHeroNameEngInternal(root) {
   const readJson = async path => JSON.parse(await read(path));
   const evidence = parseCandidate(await read(evidencePath), evidencePath);
   const owner = parseCandidate(await read(ownerPath), ownerPath);
-  const expectedEvidence = pilot.map(([ID, recordIndex, Name_Eng]) => ({
+  const expectedEvidence = approvedRows.map(([ID, recordIndex, Name_Eng]) => ({
     recordIndex, idPointer: '/' + recordIndex + '/ID', nameEngPointer: '/' + recordIndex + '/Name_Eng',
     fields: { ID, Name_Eng },
   }));
-  const expectedOwner = pilot.map(([heroId, , nameEngRaw], k) => ({
+  const expectedOwner = approvedRows.map(([heroId, , nameEngRaw], k) => ({
     heroId, nameEngRaw, provenance: {
       heroId: evidencePath + '#/records/' + k + '/fields/ID',
       nameEngRaw: evidencePath + '#/records/' + k + '/fields/Name_Eng',
