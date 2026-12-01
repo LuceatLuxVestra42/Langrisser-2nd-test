@@ -1,23 +1,30 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
+import { BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, AFTER_386_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
 
 const read = async (path) => JSON.parse(await readFile(path, 'utf8'));
+const ownerPath = 'canonical/hero-profile-cv-names.v1.json';
 const baseline = {
+  after386Evidence: await read(AFTER_386_EVIDENCE),
   fiftyHeroEvidence: await read(FIFTY_HERO_EVIDENCE),
   thirtyHeroEvidence: await read(THIRTY_HERO_EVIDENCE),
   tenHeroEvidence: await read(TEN_HERO_EVIDENCE),
   batchEvidence: await read(BATCH_EVIDENCE),
   evidence: await read('evidence/source/configdata/ConfigDataCharImageInfo.record-hero-15-cv-name.v1.json'),
-  canonical: await read('canonical/hero-profile-cv-names.v1.json'),
+  canonical: await read(ownerPath),
   identities: await read('canonical/hero-identities.v1.json'),
   portraitEvidence: await read('evidence/source/portraits/hero-portrait-hero15.v1.json'),
   fullDetailDecision: await read('docs/decisions/hero-15-full-detail-publication.v1.json'),
   generatedText: await readFile('generated/hero-15-profile-cv-internal.v1.json', 'utf8'),
 };
 assert.equal(validateHero15ProfileCvInternal(baseline), true);
+await validateFromRoot();
+const prefix = { ...baseline.canonical, records: baseline.canonical.records.slice(0, 97) };
+assert.equal(createHash('sha256').update(JSON.stringify(prefix, null, 2) + '\n').digest('hex'),
+  'd3eafd92ff54fce12ccd89e2c5dfc687da5e888be13559a4add136012ae5ef9a', 'Owner metadata and ordered Base prefix');
 const reordered = structuredClone(baseline);
 reordered.canonical.records.reverse();
 assert.equal(validateHero15ProfileCvInternal(reordered), true);
@@ -46,6 +53,35 @@ for (const [label, mutate] of cases) {
 process.stdout.write(`Hero 15 profile CV internal negative tests: PASS (${cases.length} cases)\n`);
 
 const batchCases = [
+  [/Hero 99191 endpoint expected 99191, actual 143/, ({ after386Evidence: { records } }) => {
+    records[27].charImageInfo = structuredClone(records[42].charImageInfo);
+  }],
+  [/HeroInfo #\/173\/CharImage_ID expected 99191, actual 143/, ({ after386Evidence: { records } }) => {
+    records[27].heroInfo.fields.CharImage_ID = 143;
+  }],
+  [/Hero 99191 endpoint row expected 173/, ({ after386Evidence: { records } }) => {
+    records[27].charImageInfo.recordIndex = 137;
+  }],
+  [/Hero 99191 raw locator mismatch for CVName/, ({ after386Evidence: { records } }) => {
+    records[27].charImageInfo.fieldLocators.CVName = '#/137/CVName';
+  }],
+  ...['cvNameRaw', 'heroToCharImageRelation'].map(field => [
+    /Hero 99191 canonical provenance mismatch/, ({ canonical: { records } }) => {
+      records.find(row => row.heroId === 99191).provenance[field] = records.find(row => row.heroId === 143).provenance[field];
+    },
+  ]),
+  [/Batch evidence missing Hero 99195 at index 49/, ({ after386Evidence, canonical }) => {
+    after386Evidence.records.pop();
+    canonical.records.pop();
+  }],
+  [/Batch evidence missing Hero 99195 at index 49/, ({ after386Evidence }) => { after386Evidence.records.pop(); }],
+  [/duplicate, missing or unadmitted Hero ID/, ({ canonical }) => { canonical.records.pop(); }],
+  [/duplicate, missing or unadmitted Hero ID/, ({ canonical }) => { canonical.records.at(-1).heroId = 99194; }],
+  [/duplicate, missing or unadmitted Hero ID/, ({ canonical }) => { canonical.records.at(-1).heroId = 99235; }],
+  [/Hero 99193 source CVName mismatch/, ({ after386Evidence }) => {
+    after386Evidence.records[29].charImageInfo.fields.CVName = '丰永利行＆久保百合花';
+  }],
+  [/Hero 99195 canonical value mismatch/, ({ canonical }) => { canonical.records.at(-1).cvNameRaw = 'changed'; }],
   [/Hero 113 endpoint expected 113, actual 71/, ({ fiftyHeroEvidence }) => {
     fiftyHeroEvidence.records[11].charImageInfo = structuredClone(fiftyHeroEvidence.records[33].charImageInfo);
   }],
@@ -125,7 +161,7 @@ for (const [diagnostic, mutate] of batchCases) {
 const root = await mkdtemp(join(tmpdir(), 'cv-source-pin-'));
 try {
   const paths = [
-    BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, 'canonical/hero-profile-cv-names.v1.json', 'canonical/hero-identities.v1.json',
+    BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, AFTER_386_EVIDENCE, ownerPath, 'canonical/hero-identities.v1.json',
     'evidence/source/configdata/ConfigDataCharImageInfo.record-hero-15-cv-name.v1.json',
     'evidence/source/portraits/hero-portrait-hero15.v1.json', 'docs/decisions/hero-15-full-detail-publication.v1.json',
     'generated/hero-15-profile-cv-internal.v1.json',
@@ -139,6 +175,7 @@ try {
   for (const [path, source] of [
     [BATCH_EVIDENCE, 'HeroInfo'], [TEN_HERO_EVIDENCE, 'HeroInfo'], [TEN_HERO_EVIDENCE, 'CharImageInfo'],
     [THIRTY_HERO_EVIDENCE, 'HeroInfo'], [THIRTY_HERO_EVIDENCE, 'CharImageInfo'],
+    [AFTER_386_EVIDENCE, 'HeroInfo'], [AFTER_386_EVIDENCE, 'CharImageInfo'],
     [FIFTY_HERO_EVIDENCE, 'HeroInfo'], [FIFTY_HERO_EVIDENCE, 'CharImageInfo'],
   ]) {
     const evidencePath = join(root, path);
@@ -147,7 +184,26 @@ try {
     await writeFile(evidencePath, JSON.stringify(changed));
     await assert.rejects(validateFromRoot(root), new RegExp(`${source} source pin: sha256 mismatch`));
     await copyFile(path, evidencePath);
+    await validateFromRoot(root);
   }
+
+  // The two Heroes share a CVName. Swap entire on-disk records so only
+  // the independently reviewed order and endpoint identity distinguish them.
+  const owner = structuredClone(baseline.canonical);
+  const evidence = structuredClone(baseline.after386Evidence);
+  const a = owner.records.findIndex(row => row.heroId === 99191);
+  const b = owner.records.findIndex(row => row.heroId === 143);
+  [owner.records[a], owner.records[b]] = [owner.records[b], owner.records[a]];
+  const writeOwner = () => writeFile(join(root, ownerPath), JSON.stringify(owner));
+  await writeOwner();
+  await assert.rejects(validateFromRoot(root), /Owner order at batch index 27: expected 99191, actual 143/);
+  await copyFile(ownerPath, join(root, ownerPath));
+  [evidence.records[27], evidence.records[42]] = [evidence.records[42], evidence.records[27]];
+  await writeFile(join(root, AFTER_386_EVIDENCE), JSON.stringify(evidence));
+  await assert.rejects(validateFromRoot(root), /HeroInfo #\/173\/ID expected 99191/);
+  [owner.records[a].provenance, owner.records[b].provenance] = [owner.records[b].provenance, owner.records[a].provenance];
+  await writeOwner();
+  await assert.rejects(validateFromRoot(root), /HeroInfo #\/173\/ID expected 99191/);
 } finally {
   await rm(root, { recursive: true, force: true });
 }
