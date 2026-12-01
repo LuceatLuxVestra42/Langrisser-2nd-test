@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataHeroInfo.json",
+    "byteLength": 16894185,
+    "gitBlobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+    "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+  },
+  "records": [
+    {
+      "recordIndex": 6,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/6",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=7",
+      "rawRecord": {
+        "ID": 7,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 7,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/7",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=8",
+      "rawRecord": {
+        "ID": 8,
+        "ATCmd_INI": 1500,
+        "MagicDFCmd_INI": 1500
+      },
+      "absentFields": [
+        "HPCmd_INI",
+        "DFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 8,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/8",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=9",
+      "rawRecord": {
+        "ID": 9,
+        "HPCmd_INI": 1500,
+        "MagicDFCmd_INI": 1500
+      },
+      "absentFields": [
+        "ATCmd_INI",
+        "DFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 9,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/9",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=10",
+      "rawRecord": {
+        "ID": 10,
+        "HPCmd_INI": 1000,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": [
+        "ATCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 10,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/10",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=11",
+      "rawRecord": {
+        "ID": 11,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 1000
+      },
+      "absentFields": [
+        "HPCmd_INI",
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 11,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/11",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=12",
+      "rawRecord": {
+        "ID": 12,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 12,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/12",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=13",
+      "rawRecord": {
+        "ID": 13,
+        "ATCmd_INI": 1500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": [
+        "HPCmd_INI",
+        "DFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 13,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/13",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=14",
+      "rawRecord": {
+        "ID": 14,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": [
+        "HPCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 16,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/16",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=17",
+      "rawRecord": {
+        "ID": 17,
+        "HPCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": [
+        "ATCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 17,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/17",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=18",
+      "rawRecord": {
+        "ID": 18,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 1500
+      },
+      "absentFields": [
+        "DFCmd_INI",
+        "MagicDFCmd_INI"
+      ]
+    }
+  ],
+  "transformation": {
+    "commit": "57fb1b1262f475d24a3ddd8dc0d5883c2eabe4ff",
+    "path": "data/contracts/hero-soldier-command-base.v1.json",
+    "gitBlobSha1": "e7f2546945db23d5cc23c7707645100acc10c52f",
+    "locator": "#projection/normalization",
+    "divisor": 100
+  }
+}
