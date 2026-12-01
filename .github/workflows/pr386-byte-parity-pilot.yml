@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = 26f8f904cfa688eadf2f92e9f0306b9c268fb092
-          node tools/build.mjs --output-dir "$RUNNER_TEMP/candidate-public" --manifest "$RUNNER_TEMP/candidate.json"
+          env GITHUB_SHA="$(git rev-parse HEAD)" node tools/build.mjs --output-dir "$RUNNER_TEMP/candidate-public" --manifest "$RUNNER_TEMP/candidate.json"
           test -z "$(git status --porcelain)"
       - name: Verify original ZIPs, live bytes, and candidate
         env:
