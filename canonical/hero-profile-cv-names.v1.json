@@ -166,6 +166,276 @@
         "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/9/charImageInfo/fields/CVName",
         "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/9/heroInfo/fields/CharImage_ID"
       }
+    },
+    {
+      "heroId": 58,
+      "charImageId": 58,
+      "cvNameRaw": "户松遥",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/0/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/0/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 59,
+      "charImageId": 59,
+      "cvNameRaw": "广田行生",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/1/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/1/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 61,
+      "charImageId": 61,
+      "cvNameRaw": "皆口裕子",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/2/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/2/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 62,
+      "charImageId": 62,
+      "cvNameRaw": "榎木淳弥",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/3/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/3/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 63,
+      "charImageId": 63,
+      "cvNameRaw": "速水奖",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/4/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/4/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 64,
+      "charImageId": 64,
+      "cvNameRaw": "大原沙耶香",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/5/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/5/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 65,
+      "charImageId": 65,
+      "cvNameRaw": "福山润",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/6/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/6/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 66,
+      "charImageId": 66,
+      "cvNameRaw": "悠木碧",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/7/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/7/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 87,
+      "charImageId": 87,
+      "cvNameRaw": "东城日沙子",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/8/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/8/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 88,
+      "charImageId": 88,
+      "cvNameRaw": "长妻树里",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/9/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/9/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 91,
+      "charImageId": 91,
+      "cvNameRaw": "钉宫理惠",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/10/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/10/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 92,
+      "charImageId": 92,
+      "cvNameRaw": "Lynn",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/11/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/11/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 93,
+      "charImageId": 93,
+      "cvNameRaw": "石川由依",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/12/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/12/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 94,
+      "charImageId": 94,
+      "cvNameRaw": "丰崎爱生",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/13/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/13/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 95,
+      "charImageId": 95,
+      "cvNameRaw": "冈本信彦",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/14/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/14/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 96,
+      "charImageId": 96,
+      "cvNameRaw": "日高里菜",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/15/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/15/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 97,
+      "charImageId": 97,
+      "cvNameRaw": "皆口裕子",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/16/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/16/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 98,
+      "charImageId": 98,
+      "cvNameRaw": "绿川光",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/17/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/17/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 99,
+      "charImageId": 99,
+      "cvNameRaw": "中村悠一",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/18/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/18/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 100,
+      "charImageId": 100,
+      "cvNameRaw": "田中理惠",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/19/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/19/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 19,
+      "charImageId": 19,
+      "cvNameRaw": "村上聪",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/20/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/20/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 22,
+      "charImageId": 22,
+      "cvNameRaw": "高粱碧",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/21/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/21/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 23,
+      "charImageId": 23,
+      "cvNameRaw": "高桥研二",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/22/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/22/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 24,
+      "charImageId": 24,
+      "cvNameRaw": "井上雄贵",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/23/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/23/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 41,
+      "charImageId": 41,
+      "cvNameRaw": "高桥孝治",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/24/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/24/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 42,
+      "charImageId": 42,
+      "cvNameRaw": "下山吉光",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/25/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/25/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 43,
+      "charImageId": 43,
+      "cvNameRaw": "樱庭有纱",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/26/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/26/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 44,
+      "charImageId": 44,
+      "cvNameRaw": "井上雄贵",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/27/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/27/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 45,
+      "charImageId": 45,
+      "cvNameRaw": "高桥研二",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/28/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/28/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 47,
+      "charImageId": 47,
+      "cvNameRaw": "松浦知惠",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/29/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json#/records/29/heroInfo/fields/CharImage_ID"
+      }
     }
   ]
 }
