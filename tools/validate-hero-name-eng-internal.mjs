@@ -10,6 +10,16 @@ const pilot = [
   [20, 19, 'Sonia'],
   [21, 20, 'Vargas'],
   [99201, 183, 'Sonia'],
+  [30, 29, 'Leafani'],
+  [31, 30, 'Sofia'],
+  [34, 33, 'Kirikaze'],
+  [35, 34, 'Angelica'],
+  [36, 35, 'SilverWolf'],
+  [38, 37, 'Jellioru&Lela'],
+  [39, 38, 'Flakia'],
+  [49, 48, 'Fana'],
+  [51, 50, 'Schelfaniel'],
+  [99235, 217, 'Captain&Baby'],
 ];
 const heroIds = pilot.map(([id]) => id);
 const source = {
