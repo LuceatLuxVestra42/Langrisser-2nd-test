@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
+import { BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
 
 const read = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const baseline = {
+  fiftyHeroEvidence: await read(FIFTY_HERO_EVIDENCE),
   thirtyHeroEvidence: await read(THIRTY_HERO_EVIDENCE),
   tenHeroEvidence: await read(TEN_HERO_EVIDENCE),
   batchEvidence: await read(BATCH_EVIDENCE),
@@ -45,6 +46,29 @@ for (const [label, mutate] of cases) {
 process.stdout.write(`Hero 15 profile CV internal negative tests: PASS (${cases.length} cases)\n`);
 
 const batchCases = [
+  [/Hero 113 endpoint expected 113, actual 71/, ({ fiftyHeroEvidence }) => {
+    fiftyHeroEvidence.records[11].charImageInfo = structuredClone(fiftyHeroEvidence.records[33].charImageInfo);
+  }],
+  [/HeroInfo #\/109\/CharImage_ID expected 113, actual 71/, ({ fiftyHeroEvidence }) => {
+    fiftyHeroEvidence.records[11].heroInfo.fields.CharImage_ID = 71;
+  }],
+  [/Hero 113 raw locator mismatch for CVName/, ({ fiftyHeroEvidence }) => {
+    fiftyHeroEvidence.records[11].charImageInfo.fieldLocators.CVName = '#/68/CVName';
+  }],
+  [/Hero 113 canonical provenance mismatch/, ({ canonical }) => {
+    canonical.records.find(row => row.heroId === 113).provenance.cvNameRaw =
+      `${FIFTY_HERO_EVIDENCE}#/records/33/charImageInfo/fields/CVName`;
+  }],
+  [/Batch evidence missing Hero 131 at index 49/, ({ fiftyHeroEvidence, canonical }) => {
+    fiftyHeroEvidence.records.pop();
+    canonical.records = canonical.records.filter(row => row.heroId !== 131);
+  }],
+  [/Batch evidence missing Hero 131 at index 49/, ({ fiftyHeroEvidence }) => {
+    fiftyHeroEvidence.records.pop();
+  }],
+  [/Canonical owner has duplicate, missing or unadmitted Hero ID/, ({ canonical }) => {
+    canonical.records = canonical.records.filter(row => row.heroId !== 131);
+  }],
   [/Batch evidence missing Hero 57 at index 9/, ({ tenHeroEvidence, canonical }) => {
     tenHeroEvidence.records.pop();
     canonical.records = canonical.records.filter(row => row.heroId !== 57);
@@ -101,7 +125,7 @@ for (const [diagnostic, mutate] of batchCases) {
 const root = await mkdtemp(join(tmpdir(), 'cv-source-pin-'));
 try {
   const paths = [
-    BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, 'canonical/hero-profile-cv-names.v1.json', 'canonical/hero-identities.v1.json',
+    BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, FIFTY_HERO_EVIDENCE, 'canonical/hero-profile-cv-names.v1.json', 'canonical/hero-identities.v1.json',
     'evidence/source/configdata/ConfigDataCharImageInfo.record-hero-15-cv-name.v1.json',
     'evidence/source/portraits/hero-portrait-hero15.v1.json', 'docs/decisions/hero-15-full-detail-publication.v1.json',
     'generated/hero-15-profile-cv-internal.v1.json',
@@ -115,6 +139,7 @@ try {
   for (const [path, source] of [
     [BATCH_EVIDENCE, 'HeroInfo'], [TEN_HERO_EVIDENCE, 'HeroInfo'], [TEN_HERO_EVIDENCE, 'CharImageInfo'],
     [THIRTY_HERO_EVIDENCE, 'HeroInfo'], [THIRTY_HERO_EVIDENCE, 'CharImageInfo'],
+    [FIFTY_HERO_EVIDENCE, 'HeroInfo'], [FIFTY_HERO_EVIDENCE, 'CharImageInfo'],
   ]) {
     const evidencePath = join(root, path);
     const changed = await read(path);
