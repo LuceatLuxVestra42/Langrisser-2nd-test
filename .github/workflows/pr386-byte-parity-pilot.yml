@@ -1,0 +1,115 @@
+name: PR 386 byte parity pilot
+on:
+  push:
+    branches: ['diagnostics/386-byte-parity-20261201']
+    paths: ['.github/workflows/pr386-byte-parity-pilot.yml']
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  deployments: read
+jobs:
+  compare-bytes:
+    if: github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.ref == 'refs/heads/diagnostics/386-byte-parity-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 26f8f904cfa688eadf2f92e9f0306b9c268fb092
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Build exact candidate without artifact credentials
+        working-directory: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 26f8f904cfa688eadf2f92e9f0306b9c268fb092
+          node tools/build.mjs --output-dir "$RUNNER_TEMP/candidate-public" --manifest "$RUNNER_TEMP/candidate.json"
+          test -z "$(git status --porcelain)"
+      - name: Verify original ZIPs, live bytes, and candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, tarfile, urllib.request, urllib.parse, zipfile
+          from concurrent.futures import ThreadPoolExecutor
+          from io import BytesIO
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          repo = "LuceatLuxVestra42/Langrisser-2nd-test"
+          base = "9df3187f58265f4f163e96092922204bcb25d1d9"
+          head = "26f8f904cfa688eadf2f92e9f0306b9c268fb092"
+          run = 46555644724
+          def gh(path):
+              return json.loads(subprocess.check_output(["gh", "api", "repos/"+repo+"/"+path]))
+          def refs():
+              pr = gh("pulls/386")
+              assert pr["state"] == "open" and pr["base"]["sha"] == base and pr["head"]["sha"] == head
+              assert gh("git/ref/heads/main")["object"]["sha"] == base
+              dep = gh("deployments?environment=github-pages&per_page=1")[0]
+              assert dep["sha"] == base and gh(f"deployments/{dep['id']}/statuses?per_page=1")[0]["state"] == "success"
+              return dep["id"]
+          deployment = refs()
+          assert gh(f"actions/runs/{run}")["head_sha"] == base
+          def sha(raw):
+              return hashlib.sha256(raw).hexdigest()
+          def archive(id, name, expected, member):
+              m = gh(f"actions/artifacts/{id}")
+              assert m["id"] == id and m["name"] == name and not m["expired"] and m["workflow_run"]["id"] == run
+              assert m["digest"] == "sha256:"+expected
+              cmd = ["gh", "api", f"repos/{repo}/actions/artifacts/{id}/zip"]
+              raw = subprocess.check_output(cmd)
+              assert len(raw) == m["size_in_bytes"] and sha(raw) == expected
+              with zipfile.ZipFile(BytesIO(raw)) as z:
+                  assert z.namelist() == [member] and z.testzip() is None
+                  return z.read(member)
+          def valid(p):
+              assert p and all(s not in ("", ".", "..") for s in p.split("/"))
+              return p
+          def manifest(m, expected):
+              assert m["schemaVersion"] == 1 and m["sourceSha"] == expected
+              rows = m["files"]
+              out = {valid(x["path"]):(x["bytes"], x["sha256"]) for x in rows}
+              assert out and len(out) == len(rows)
+              return out
+          official = manifest(json.loads(archive(15442978179, "pages-source-manifest-"+base, "c14628f1830411b4561e7144e6a4a75557bba7e3b984b69847ae2565b2bd6363", "public-site-manifest.json")), base)
+          with tarfile.open(fileobj=BytesIO(archive(15443112241, "github-pages", "b445d0e165086c9ba17d51c75b8f66b26d34f2067bedc0cb8d88236cc7112e52", "artifact.tar")), mode="r:") as t:
+              packed = {}
+              for x in t:
+                  if x.isdir(): continue
+                  assert x.isfile()
+                  p = valid(x.name.removeprefix("./"))
+                  assert p not in packed
+                  raw = t.extractfile(x).read()
+                  packed[p] = (len(raw), sha(raw))
+          assert packed == official, "official archive and manifest differ"
+          candidate = manifest(json.loads((root/"candidate.json").read_bytes()),head)
+          actual = {}
+          out = root/"candidate-public"
+          for p in out.rglob("*"):
+              assert not p.is_symlink()
+              if p.is_file():
+                  raw = p.read_bytes()
+                  actual[p.relative_to(out).as_posix()] = (len(raw),sha(raw))
+          assert actual == candidate == official, "candidate output differs from deployed baseline"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          def live(item):
+              p,expected = item
+              url = "https://luceatluxvestra42.github.io/Langrisser-2nd-test/"+urllib.parse.quote(p)
+              req = urllib.request.Request(url,headers={"Accept-Encoding":"identity","Cache-Control":"no-cache"})
+              with urllib.request.build_opener(NoRedirect).open(req,timeout=25) as f:
+                  assert f.status == 200 and (len(raw:=f.read(expected[0]+1)),sha(raw)) == expected, p
+          with ThreadPoolExecutor(max_workers=8) as pool:
+              list(pool.map(live,official.items()))
+          assert refs() == deployment, "deployed baseline or refs changed"
+          outcome = f"PASS: {len(official)} files match by exact path, size, and SHA-256 across official manifest, archive, exact PR build, and live HTTP. Base {base}; Head {head}; deployment {deployment}; Pages run {run}; artifacts 15443112241 and 15442978179."
+          print(outcome)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f: print(outcome,file=f)
+          PY
