@@ -1,3 +1,4 @@
+import { deepStrictEqual } from 'node:assert';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { CANONICAL, OUTPUT, renderHero15ProfileCvInternal, SCOPE } from './hero-15-profile-cv-internal.mjs';
@@ -21,6 +22,7 @@ export const TEN_HERO_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-nam
 export const THIRTY_HERO_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json';
 export const FIFTY_HERO_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-fifty-after-385.v1.json';
 export const AFTER_386_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-fifty-after-386.v1.json';
+export const AFTER_388_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-fifty-after-388.v1.json';
 const fiveHeroClaims = [
   // Hero ID, HeroInfo row, CharImage_ID, CharImageInfo row, source-native CVName.
   [17, 16, 17, 15, '下山吉光'],
@@ -182,6 +184,59 @@ const after386Claims = [
   [99195, 177, 99195, 177, '小野大辅'],
 ];
 
+const after388Claims = [
+  [99198, 180, 99198, 180, '三木真一郎'],
+  [99199, 181, 99199, 181, '福山润'],
+  [99203, 185, 99203, 185, '青山吉能'],
+  [99204, 186, 99204, 186, '大津爱理'],
+  [99205, 187, 99205, 187, '折笠富美子'],
+  [99206, 188, 99206, 188, '渡边明乃'],
+  [99207, 189, 99207, 189, 'KENN'],
+  [99208, 190, 99208, 190, '小泽亚李'],
+  [99212, 194, 99212, 194, '柿原彻也'],
+  [99213, 195, 99213, 195, '内山夕实'],
+  [99214, 196, 99214, 196, '松冈由贵'],
+  [99215, 197, 99215, 197, '鸟海浩辅'],
+  [99216, 198, 99216, 198, '沼仓爱美'],
+  [99217, 199, 99217, 199, '浪川大辅'],
+  [99218, 200, 99218, 200, '佐藤利奈'],
+  [99219, 201, 99219, 201, '水岛大宙'],
+  [99220, 202, 99220, 202, '宫村优子'],
+  [99221, 203, 99221, 203, '细谷佳正'],
+  [99225, 207, 99225, 207, '高粱碧'],
+  [99226, 208, 99226, 208, '池田秀一'],
+  [99227, 209, 99227, 209, '种崎敦美'],
+  [99228, 210, 99228, 210, '石田彰'],
+  [99229, 211, 99229, 211, '尤加奈'],
+  [99230, 212, 99230, 212, '原由实'],
+  [99231, 213, 99231, 213, '鬼头明里'],
+  [99233, 215, 99233, 215, '平川大辅'],
+  [99234, 216, 99234, 216, '嶋村侑'],
+  [99238, 220, 99238, 220, '富田美忧'],
+  [99239, 221, 99239, 221, '日笠阳子'],
+  [99240, 222, 99240, 222, '长绳麻理亚'],
+  [99241, 223, 99241, 223, '濑户麻沙美'],
+  [99243, 225, 99243, 225, '市之濑加那'],
+  [99244, 226, 99244, 226, '村田知沙'],
+  [99249, 231, 99249, 231, '石上静香'],
+  [99250, 232, 99250, 232, '细谷佳正'],
+  [99252, 234, 99252, 234, '东地宏树'],
+  [99253, 235, 99253, 235, '渡边明乃'],
+  [99254, 236, 99254, 236, '远藤绫'],
+  [99255, 237, 99255, 237, '伊东健人'],
+  [99259, 241, 99259, 241, '伊藤静'],
+  [99196, 178, 99196, 178, '伊藤美来'],
+  [99200, 182, 99200, 182, '早见沙织'],
+  [99201, 183, 99201, 183, '濑户麻沙美'],
+  [99202, 184, 99202, 184, '水树奈奈'],
+  [99209, 191, 99209, 191, '林原惠美'],
+  [99210, 192, 99210, 192, '绿川光'],
+  [99211, 193, 99211, 193, '松本保典'],
+  [99222, 204, 99222, 204, '松本保典'],
+  [99223, 205, 99223, 205, '野岛健儿'],
+  [99224, 206, 99224, 206, '小西克幸'],
+];
+
 function validateSourcePin(sources, name, bytes, gitBlobSha1, sha256) {
   const expected = {
     repository: SOURCE.repository, commit: SOURCE.commit,
@@ -203,14 +258,14 @@ function validateBatchEvidence(batchEvidence, expectedClaims, identities) {
     check(heroInfo.recordIndex === heroRow && heroInfo.fields.ID === heroId, `HeroInfo #/${heroRow}/ID expected ${heroId}`);
     check(heroInfo.fields.CharImage_ID === fk, `HeroInfo #/${heroRow}/CharImage_ID expected ${fk}, actual ${heroInfo.fields.CharImage_ID}`);
     check(charImageInfo.fields.ID === heroInfo.fields.CharImage_ID,
-      `Hero ${heroId} endpoint expected ${fk}, actual ${charImageInfo.fields.ID}`);
+      `Hero ${heroId} endpoint expected ${fk}, actual ${charImageInfo.fields.ID} at #/${imageRow}/ID`);
     check(charImageInfo.recordIndex === imageRow, `Hero ${heroId} endpoint row expected ${imageRow}`);
     for (const [excerpt, row, fields] of [[heroInfo, heroRow, ['ID', 'CharImage_ID']], [charImageInfo, imageRow, ['ID', 'CVName']]]) {
       for (const field of fields) {
-        check(excerpt.fieldLocators?.[field] === `#/${row}/${field}`, `Hero ${heroId} raw locator mismatch for ${field}`);
+        check(excerpt.fieldLocators?.[field] === `#/${row}/${field}`, `Hero ${heroId} raw locator mismatch for ${field}: expected #/${row}/${field}`);
       }
     }
-    check(charImageInfo.fields.CVName === cvName, `Hero ${heroId} source CVName mismatch`);
+    check(charImageInfo.fields.CVName === cvName, `Hero ${heroId} source CVName mismatch at #/${imageRow}/CVName`);
   }
   check(batchEvidence.records.length === expectedClaims.length, 'Batch evidence population');
 }
@@ -220,12 +275,13 @@ function validateBatchOwners(owners, expectedClaims, evidencePath) {
     const owner = owners.get(heroId);
     check(owner.charImageId === fk && owner.cvNameRaw === cvName, `Hero ${heroId} canonical value mismatch`);
     const ref = `${evidencePath}#/records/${index}`;
-    check(owner.provenance?.cvNameRaw === `${ref}/charImageInfo/fields/CVName`
-      && owner.provenance?.heroToCharImageRelation === `${ref}/heroInfo/fields/CharImage_ID`, `Hero ${heroId} canonical provenance mismatch`);
+    for (const [field, path] of [['cvNameRaw', 'charImageInfo/fields/CVName'], ['heroToCharImageRelation', 'heroInfo/fields/CharImage_ID']]) {
+      check(owner.provenance?.[field] === `${ref}/${path}`, `Hero ${heroId} canonical provenance mismatch for ${field}: expected ${ref}/${path}`);
+    }
   }
 }
 
-export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText }) {
+export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, after388Evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText }) {
   check(evidence.schemaVersion === 1 && evidence.evidenceType === 'CONFIGDATA_FIELD_CLAIM'
     && evidence.admissionScope === 'HERO_15_SOURCE_NATIVE_CVNAME_FIELD_ONLY', 'Evidence identity/scope');
   const src = evidence.source;
@@ -256,8 +312,9 @@ export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHe
   validateBatchEvidence(fiftyHeroEvidence, fiftyHeroClaims, identities);
 
   validateBatchEvidence(after386Evidence, after386Claims, identities);
+  validateBatchEvidence(after388Evidence, after388Claims, identities);
 
-  const expectedIds = [15, 16, ...[...fiveHeroClaims, ...tenHeroClaims, ...thirtyHeroClaims, ...fiftyHeroClaims, ...after386Claims].map(([id]) => id)];
+  const expectedIds = [15, 16, ...[...fiveHeroClaims, ...tenHeroClaims, ...thirtyHeroClaims, ...fiftyHeroClaims, ...after386Claims, ...after388Claims].map(([id]) => id)];
   const admittedIds = new Set(expectedIds);
   check(admittedIds.size === expectedIds.length, 'Overlapping Hero IDs in admitted CVName batches');
   const ownerIds = new Set(canonical.records.map(row => row.heroId));
@@ -269,6 +326,7 @@ export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHe
   validateBatchOwners(owners, thirtyHeroClaims, THIRTY_HERO_EVIDENCE);
   validateBatchOwners(owners, fiftyHeroClaims, FIFTY_HERO_EVIDENCE);
   validateBatchOwners(owners, after386Claims, AFTER_386_EVIDENCE);
+  validateBatchOwners(owners, after388Claims, AFTER_388_EVIDENCE);
   const record = canonical.records.find(row => row.heroId === 15);
   check(record.heroId === 15 && record.charImageId === 15 && record.cvNameRaw === '小清水亚美'
     && record.provenance?.cvNameRaw === `${EVIDENCE}#claim/CVName`
@@ -291,14 +349,14 @@ export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHe
 }
 
 export async function validateFromRoot(root = process.cwd()) {
-  const [evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText] = await Promise.all([
+  const [evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, after388Evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText] = await Promise.all([
     readJson(root, EVIDENCE), readJson(root, BATCH_EVIDENCE), readJson(root, TEN_HERO_EVIDENCE), readJson(root, THIRTY_HERO_EVIDENCE),
-    readJson(root, FIFTY_HERO_EVIDENCE), readJson(root, AFTER_386_EVIDENCE), readJson(root, CANONICAL), readJson(root, 'canonical/hero-identities.v1.json'),
+    readJson(root, FIFTY_HERO_EVIDENCE), readJson(root, AFTER_386_EVIDENCE), readJson(root, AFTER_388_EVIDENCE), readJson(root, CANONICAL), readJson(root, 'canonical/hero-identities.v1.json'),
     readJson(root, 'evidence/source/portraits/hero-portrait-hero15.v1.json'),
     readJson(root, 'docs/decisions/hero-15-full-detail-publication.v1.json'),
     readFile(resolve(root, OUTPUT), 'utf8'),
   ]);
-  validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText });
+  validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, fiftyHeroEvidence, after386Evidence, after388Evidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText });
   // This slice is the append position in the certified Base owner.
   // Keep the in-memory relation check order independent.
   const offset = 2 + fiveHeroClaims.length + tenHeroClaims.length + thirtyHeroClaims.length + fiftyHeroClaims.length;
@@ -313,6 +371,26 @@ export async function validateFromRoot(root = process.cwd()) {
       const fields = pointer.slice(AFTER_386_EVIDENCE.length + 2).split('/');
       const value = fields.reduce((record, key) => record[key], after386Evidence);
       check(value === expected, `Hero ${heroId} canonical pointer value mismatch`);
+    }
+  }
+  const suffix = canonical.records.slice(offset + after386Claims.length);
+  const expected = after388Claims.map(([heroId, , charImageId, , cvNameRaw], index) => {
+    const ref = `${AFTER_388_EVIDENCE}#/records/${index}`;
+    return {
+      heroId, charImageId, cvNameRaw,
+      provenance: {
+        cvNameRaw: `${ref}/charImageInfo/fields/CVName`,
+        heroToCharImageRelation: `${ref}/heroInfo/fields/CharImage_ID`,
+      },
+    };
+  });
+  deepStrictEqual(suffix, expected);
+  for (const [index, row] of suffix.entries()) {
+    for (const [field, value] of [['cvNameRaw', expected[index].cvNameRaw], ['heroToCharImageRelation', expected[index].charImageId]]) {
+      const pointer = row.provenance[field];
+      const keys = pointer.slice(AFTER_388_EVIDENCE.length + 2).split('/');
+      check(keys.reduce((node, key) => node[key], after388Evidence) === value,
+        `Hero ${row.heroId} ${field} pointer value mismatch at ${pointer}`);
     }
   }
   process.stdout.write('Hero 15 profile CV internal: PASS (source-native field, explicit endpoint, internal-only; Full Detail withheld)\n');

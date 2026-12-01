@@ -1,0 +1,1225 @@
+{
+  "schemaVersion": 1,
+  "scope": "Internal source-native CVName for the fifty explicitly related Hero records.",
+  "transformation": "Select HeroInfo by ID, resolve CharImage_ID against a unique CharImageInfo.ID and copy CVName verbatim.",
+  "sources": {
+    "HeroInfo": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataHeroInfo.json",
+      "bytes": 16894185,
+      "gitBlobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+    },
+    "CharImageInfo": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataCharImageInfo.json",
+      "bytes": 1593018,
+      "gitBlobSha1": "397afb3e76c0fe4f3e424c04ba68459ff48d74c5",
+      "sha256": "3a412fa72f8e4626bc5a723b8bede6a5b0f9032711bc3922f4234ea322b8582a"
+    }
+  },
+  "records": [
+    {
+      "heroInfo": {
+        "recordIndex": 180,
+        "fields": {
+          "ID": 99198,
+          "CharImage_ID": 99198
+        },
+        "fieldLocators": {
+          "ID": "#/180/ID",
+          "CharImage_ID": "#/180/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 180,
+        "fields": {
+          "ID": 99198,
+          "CVName": "三木真一郎"
+        },
+        "fieldLocators": {
+          "ID": "#/180/ID",
+          "CVName": "#/180/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 181,
+        "fields": {
+          "ID": 99199,
+          "CharImage_ID": 99199
+        },
+        "fieldLocators": {
+          "ID": "#/181/ID",
+          "CharImage_ID": "#/181/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 181,
+        "fields": {
+          "ID": 99199,
+          "CVName": "福山润"
+        },
+        "fieldLocators": {
+          "ID": "#/181/ID",
+          "CVName": "#/181/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 185,
+        "fields": {
+          "ID": 99203,
+          "CharImage_ID": 99203
+        },
+        "fieldLocators": {
+          "ID": "#/185/ID",
+          "CharImage_ID": "#/185/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 185,
+        "fields": {
+          "ID": 99203,
+          "CVName": "青山吉能"
+        },
+        "fieldLocators": {
+          "ID": "#/185/ID",
+          "CVName": "#/185/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 186,
+        "fields": {
+          "ID": 99204,
+          "CharImage_ID": 99204
+        },
+        "fieldLocators": {
+          "ID": "#/186/ID",
+          "CharImage_ID": "#/186/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 186,
+        "fields": {
+          "ID": 99204,
+          "CVName": "大津爱理"
+        },
+        "fieldLocators": {
+          "ID": "#/186/ID",
+          "CVName": "#/186/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 187,
+        "fields": {
+          "ID": 99205,
+          "CharImage_ID": 99205
+        },
+        "fieldLocators": {
+          "ID": "#/187/ID",
+          "CharImage_ID": "#/187/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 187,
+        "fields": {
+          "ID": 99205,
+          "CVName": "折笠富美子"
+        },
+        "fieldLocators": {
+          "ID": "#/187/ID",
+          "CVName": "#/187/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 188,
+        "fields": {
+          "ID": 99206,
+          "CharImage_ID": 99206
+        },
+        "fieldLocators": {
+          "ID": "#/188/ID",
+          "CharImage_ID": "#/188/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 188,
+        "fields": {
+          "ID": 99206,
+          "CVName": "渡边明乃"
+        },
+        "fieldLocators": {
+          "ID": "#/188/ID",
+          "CVName": "#/188/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 189,
+        "fields": {
+          "ID": 99207,
+          "CharImage_ID": 99207
+        },
+        "fieldLocators": {
+          "ID": "#/189/ID",
+          "CharImage_ID": "#/189/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 189,
+        "fields": {
+          "ID": 99207,
+          "CVName": "KENN"
+        },
+        "fieldLocators": {
+          "ID": "#/189/ID",
+          "CVName": "#/189/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 190,
+        "fields": {
+          "ID": 99208,
+          "CharImage_ID": 99208
+        },
+        "fieldLocators": {
+          "ID": "#/190/ID",
+          "CharImage_ID": "#/190/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 190,
+        "fields": {
+          "ID": 99208,
+          "CVName": "小泽亚李"
+        },
+        "fieldLocators": {
+          "ID": "#/190/ID",
+          "CVName": "#/190/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 194,
+        "fields": {
+          "ID": 99212,
+          "CharImage_ID": 99212
+        },
+        "fieldLocators": {
+          "ID": "#/194/ID",
+          "CharImage_ID": "#/194/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 194,
+        "fields": {
+          "ID": 99212,
+          "CVName": "柿原彻也"
+        },
+        "fieldLocators": {
+          "ID": "#/194/ID",
+          "CVName": "#/194/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 195,
+        "fields": {
+          "ID": 99213,
+          "CharImage_ID": 99213
+        },
+        "fieldLocators": {
+          "ID": "#/195/ID",
+          "CharImage_ID": "#/195/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 195,
+        "fields": {
+          "ID": 99213,
+          "CVName": "内山夕实"
+        },
+        "fieldLocators": {
+          "ID": "#/195/ID",
+          "CVName": "#/195/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 196,
+        "fields": {
+          "ID": 99214,
+          "CharImage_ID": 99214
+        },
+        "fieldLocators": {
+          "ID": "#/196/ID",
+          "CharImage_ID": "#/196/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 196,
+        "fields": {
+          "ID": 99214,
+          "CVName": "松冈由贵"
+        },
+        "fieldLocators": {
+          "ID": "#/196/ID",
+          "CVName": "#/196/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 197,
+        "fields": {
+          "ID": 99215,
+          "CharImage_ID": 99215
+        },
+        "fieldLocators": {
+          "ID": "#/197/ID",
+          "CharImage_ID": "#/197/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 197,
+        "fields": {
+          "ID": 99215,
+          "CVName": "鸟海浩辅"
+        },
+        "fieldLocators": {
+          "ID": "#/197/ID",
+          "CVName": "#/197/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 198,
+        "fields": {
+          "ID": 99216,
+          "CharImage_ID": 99216
+        },
+        "fieldLocators": {
+          "ID": "#/198/ID",
+          "CharImage_ID": "#/198/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 198,
+        "fields": {
+          "ID": 99216,
+          "CVName": "沼仓爱美"
+        },
+        "fieldLocators": {
+          "ID": "#/198/ID",
+          "CVName": "#/198/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 199,
+        "fields": {
+          "ID": 99217,
+          "CharImage_ID": 99217
+        },
+        "fieldLocators": {
+          "ID": "#/199/ID",
+          "CharImage_ID": "#/199/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 199,
+        "fields": {
+          "ID": 99217,
+          "CVName": "浪川大辅"
+        },
+        "fieldLocators": {
+          "ID": "#/199/ID",
+          "CVName": "#/199/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 200,
+        "fields": {
+          "ID": 99218,
+          "CharImage_ID": 99218
+        },
+        "fieldLocators": {
+          "ID": "#/200/ID",
+          "CharImage_ID": "#/200/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 200,
+        "fields": {
+          "ID": 99218,
+          "CVName": "佐藤利奈"
+        },
+        "fieldLocators": {
+          "ID": "#/200/ID",
+          "CVName": "#/200/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 201,
+        "fields": {
+          "ID": 99219,
+          "CharImage_ID": 99219
+        },
+        "fieldLocators": {
+          "ID": "#/201/ID",
+          "CharImage_ID": "#/201/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 201,
+        "fields": {
+          "ID": 99219,
+          "CVName": "水岛大宙"
+        },
+        "fieldLocators": {
+          "ID": "#/201/ID",
+          "CVName": "#/201/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 202,
+        "fields": {
+          "ID": 99220,
+          "CharImage_ID": 99220
+        },
+        "fieldLocators": {
+          "ID": "#/202/ID",
+          "CharImage_ID": "#/202/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 202,
+        "fields": {
+          "ID": 99220,
+          "CVName": "宫村优子"
+        },
+        "fieldLocators": {
+          "ID": "#/202/ID",
+          "CVName": "#/202/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 203,
+        "fields": {
+          "ID": 99221,
+          "CharImage_ID": 99221
+        },
+        "fieldLocators": {
+          "ID": "#/203/ID",
+          "CharImage_ID": "#/203/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 203,
+        "fields": {
+          "ID": 99221,
+          "CVName": "细谷佳正"
+        },
+        "fieldLocators": {
+          "ID": "#/203/ID",
+          "CVName": "#/203/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 207,
+        "fields": {
+          "ID": 99225,
+          "CharImage_ID": 99225
+        },
+        "fieldLocators": {
+          "ID": "#/207/ID",
+          "CharImage_ID": "#/207/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 207,
+        "fields": {
+          "ID": 99225,
+          "CVName": "高粱碧"
+        },
+        "fieldLocators": {
+          "ID": "#/207/ID",
+          "CVName": "#/207/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 208,
+        "fields": {
+          "ID": 99226,
+          "CharImage_ID": 99226
+        },
+        "fieldLocators": {
+          "ID": "#/208/ID",
+          "CharImage_ID": "#/208/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 208,
+        "fields": {
+          "ID": 99226,
+          "CVName": "池田秀一"
+        },
+        "fieldLocators": {
+          "ID": "#/208/ID",
+          "CVName": "#/208/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 209,
+        "fields": {
+          "ID": 99227,
+          "CharImage_ID": 99227
+        },
+        "fieldLocators": {
+          "ID": "#/209/ID",
+          "CharImage_ID": "#/209/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 209,
+        "fields": {
+          "ID": 99227,
+          "CVName": "种崎敦美"
+        },
+        "fieldLocators": {
+          "ID": "#/209/ID",
+          "CVName": "#/209/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 210,
+        "fields": {
+          "ID": 99228,
+          "CharImage_ID": 99228
+        },
+        "fieldLocators": {
+          "ID": "#/210/ID",
+          "CharImage_ID": "#/210/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 210,
+        "fields": {
+          "ID": 99228,
+          "CVName": "石田彰"
+        },
+        "fieldLocators": {
+          "ID": "#/210/ID",
+          "CVName": "#/210/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 211,
+        "fields": {
+          "ID": 99229,
+          "CharImage_ID": 99229
+        },
+        "fieldLocators": {
+          "ID": "#/211/ID",
+          "CharImage_ID": "#/211/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 211,
+        "fields": {
+          "ID": 99229,
+          "CVName": "尤加奈"
+        },
+        "fieldLocators": {
+          "ID": "#/211/ID",
+          "CVName": "#/211/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 212,
+        "fields": {
+          "ID": 99230,
+          "CharImage_ID": 99230
+        },
+        "fieldLocators": {
+          "ID": "#/212/ID",
+          "CharImage_ID": "#/212/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 212,
+        "fields": {
+          "ID": 99230,
+          "CVName": "原由实"
+        },
+        "fieldLocators": {
+          "ID": "#/212/ID",
+          "CVName": "#/212/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 213,
+        "fields": {
+          "ID": 99231,
+          "CharImage_ID": 99231
+        },
+        "fieldLocators": {
+          "ID": "#/213/ID",
+          "CharImage_ID": "#/213/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 213,
+        "fields": {
+          "ID": 99231,
+          "CVName": "鬼头明里"
+        },
+        "fieldLocators": {
+          "ID": "#/213/ID",
+          "CVName": "#/213/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 215,
+        "fields": {
+          "ID": 99233,
+          "CharImage_ID": 99233
+        },
+        "fieldLocators": {
+          "ID": "#/215/ID",
+          "CharImage_ID": "#/215/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 215,
+        "fields": {
+          "ID": 99233,
+          "CVName": "平川大辅"
+        },
+        "fieldLocators": {
+          "ID": "#/215/ID",
+          "CVName": "#/215/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 216,
+        "fields": {
+          "ID": 99234,
+          "CharImage_ID": 99234
+        },
+        "fieldLocators": {
+          "ID": "#/216/ID",
+          "CharImage_ID": "#/216/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 216,
+        "fields": {
+          "ID": 99234,
+          "CVName": "嶋村侑"
+        },
+        "fieldLocators": {
+          "ID": "#/216/ID",
+          "CVName": "#/216/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 220,
+        "fields": {
+          "ID": 99238,
+          "CharImage_ID": 99238
+        },
+        "fieldLocators": {
+          "ID": "#/220/ID",
+          "CharImage_ID": "#/220/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 220,
+        "fields": {
+          "ID": 99238,
+          "CVName": "富田美忧"
+        },
+        "fieldLocators": {
+          "ID": "#/220/ID",
+          "CVName": "#/220/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 221,
+        "fields": {
+          "ID": 99239,
+          "CharImage_ID": 99239
+        },
+        "fieldLocators": {
+          "ID": "#/221/ID",
+          "CharImage_ID": "#/221/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 221,
+        "fields": {
+          "ID": 99239,
+          "CVName": "日笠阳子"
+        },
+        "fieldLocators": {
+          "ID": "#/221/ID",
+          "CVName": "#/221/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 222,
+        "fields": {
+          "ID": 99240,
+          "CharImage_ID": 99240
+        },
+        "fieldLocators": {
+          "ID": "#/222/ID",
+          "CharImage_ID": "#/222/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 222,
+        "fields": {
+          "ID": 99240,
+          "CVName": "长绳麻理亚"
+        },
+        "fieldLocators": {
+          "ID": "#/222/ID",
+          "CVName": "#/222/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 223,
+        "fields": {
+          "ID": 99241,
+          "CharImage_ID": 99241
+        },
+        "fieldLocators": {
+          "ID": "#/223/ID",
+          "CharImage_ID": "#/223/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 223,
+        "fields": {
+          "ID": 99241,
+          "CVName": "濑户麻沙美"
+        },
+        "fieldLocators": {
+          "ID": "#/223/ID",
+          "CVName": "#/223/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 225,
+        "fields": {
+          "ID": 99243,
+          "CharImage_ID": 99243
+        },
+        "fieldLocators": {
+          "ID": "#/225/ID",
+          "CharImage_ID": "#/225/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 225,
+        "fields": {
+          "ID": 99243,
+          "CVName": "市之濑加那"
+        },
+        "fieldLocators": {
+          "ID": "#/225/ID",
+          "CVName": "#/225/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 226,
+        "fields": {
+          "ID": 99244,
+          "CharImage_ID": 99244
+        },
+        "fieldLocators": {
+          "ID": "#/226/ID",
+          "CharImage_ID": "#/226/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 226,
+        "fields": {
+          "ID": 99244,
+          "CVName": "村田知沙"
+        },
+        "fieldLocators": {
+          "ID": "#/226/ID",
+          "CVName": "#/226/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 231,
+        "fields": {
+          "ID": 99249,
+          "CharImage_ID": 99249
+        },
+        "fieldLocators": {
+          "ID": "#/231/ID",
+          "CharImage_ID": "#/231/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 231,
+        "fields": {
+          "ID": 99249,
+          "CVName": "石上静香"
+        },
+        "fieldLocators": {
+          "ID": "#/231/ID",
+          "CVName": "#/231/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 232,
+        "fields": {
+          "ID": 99250,
+          "CharImage_ID": 99250
+        },
+        "fieldLocators": {
+          "ID": "#/232/ID",
+          "CharImage_ID": "#/232/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 232,
+        "fields": {
+          "ID": 99250,
+          "CVName": "细谷佳正"
+        },
+        "fieldLocators": {
+          "ID": "#/232/ID",
+          "CVName": "#/232/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 234,
+        "fields": {
+          "ID": 99252,
+          "CharImage_ID": 99252
+        },
+        "fieldLocators": {
+          "ID": "#/234/ID",
+          "CharImage_ID": "#/234/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 234,
+        "fields": {
+          "ID": 99252,
+          "CVName": "东地宏树"
+        },
+        "fieldLocators": {
+          "ID": "#/234/ID",
+          "CVName": "#/234/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 235,
+        "fields": {
+          "ID": 99253,
+          "CharImage_ID": 99253
+        },
+        "fieldLocators": {
+          "ID": "#/235/ID",
+          "CharImage_ID": "#/235/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 235,
+        "fields": {
+          "ID": 99253,
+          "CVName": "渡边明乃"
+        },
+        "fieldLocators": {
+          "ID": "#/235/ID",
+          "CVName": "#/235/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 236,
+        "fields": {
+          "ID": 99254,
+          "CharImage_ID": 99254
+        },
+        "fieldLocators": {
+          "ID": "#/236/ID",
+          "CharImage_ID": "#/236/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 236,
+        "fields": {
+          "ID": 99254,
+          "CVName": "远藤绫"
+        },
+        "fieldLocators": {
+          "ID": "#/236/ID",
+          "CVName": "#/236/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 237,
+        "fields": {
+          "ID": 99255,
+          "CharImage_ID": 99255
+        },
+        "fieldLocators": {
+          "ID": "#/237/ID",
+          "CharImage_ID": "#/237/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 237,
+        "fields": {
+          "ID": 99255,
+          "CVName": "伊东健人"
+        },
+        "fieldLocators": {
+          "ID": "#/237/ID",
+          "CVName": "#/237/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 241,
+        "fields": {
+          "ID": 99259,
+          "CharImage_ID": 99259
+        },
+        "fieldLocators": {
+          "ID": "#/241/ID",
+          "CharImage_ID": "#/241/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 241,
+        "fields": {
+          "ID": 99259,
+          "CVName": "伊藤静"
+        },
+        "fieldLocators": {
+          "ID": "#/241/ID",
+          "CVName": "#/241/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 178,
+        "fields": {
+          "ID": 99196,
+          "CharImage_ID": 99196
+        },
+        "fieldLocators": {
+          "ID": "#/178/ID",
+          "CharImage_ID": "#/178/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 178,
+        "fields": {
+          "ID": 99196,
+          "CVName": "伊藤美来"
+        },
+        "fieldLocators": {
+          "ID": "#/178/ID",
+          "CVName": "#/178/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 182,
+        "fields": {
+          "ID": 99200,
+          "CharImage_ID": 99200
+        },
+        "fieldLocators": {
+          "ID": "#/182/ID",
+          "CharImage_ID": "#/182/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 182,
+        "fields": {
+          "ID": 99200,
+          "CVName": "早见沙织"
+        },
+        "fieldLocators": {
+          "ID": "#/182/ID",
+          "CVName": "#/182/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 183,
+        "fields": {
+          "ID": 99201,
+          "CharImage_ID": 99201
+        },
+        "fieldLocators": {
+          "ID": "#/183/ID",
+          "CharImage_ID": "#/183/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 183,
+        "fields": {
+          "ID": 99201,
+          "CVName": "濑户麻沙美"
+        },
+        "fieldLocators": {
+          "ID": "#/183/ID",
+          "CVName": "#/183/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 184,
+        "fields": {
+          "ID": 99202,
+          "CharImage_ID": 99202
+        },
+        "fieldLocators": {
+          "ID": "#/184/ID",
+          "CharImage_ID": "#/184/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 184,
+        "fields": {
+          "ID": 99202,
+          "CVName": "水树奈奈"
+        },
+        "fieldLocators": {
+          "ID": "#/184/ID",
+          "CVName": "#/184/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 191,
+        "fields": {
+          "ID": 99209,
+          "CharImage_ID": 99209
+        },
+        "fieldLocators": {
+          "ID": "#/191/ID",
+          "CharImage_ID": "#/191/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 191,
+        "fields": {
+          "ID": 99209,
+          "CVName": "林原惠美"
+        },
+        "fieldLocators": {
+          "ID": "#/191/ID",
+          "CVName": "#/191/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 192,
+        "fields": {
+          "ID": 99210,
+          "CharImage_ID": 99210
+        },
+        "fieldLocators": {
+          "ID": "#/192/ID",
+          "CharImage_ID": "#/192/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 192,
+        "fields": {
+          "ID": 99210,
+          "CVName": "绿川光"
+        },
+        "fieldLocators": {
+          "ID": "#/192/ID",
+          "CVName": "#/192/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 193,
+        "fields": {
+          "ID": 99211,
+          "CharImage_ID": 99211
+        },
+        "fieldLocators": {
+          "ID": "#/193/ID",
+          "CharImage_ID": "#/193/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 193,
+        "fields": {
+          "ID": 99211,
+          "CVName": "松本保典"
+        },
+        "fieldLocators": {
+          "ID": "#/193/ID",
+          "CVName": "#/193/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 204,
+        "fields": {
+          "ID": 99222,
+          "CharImage_ID": 99222
+        },
+        "fieldLocators": {
+          "ID": "#/204/ID",
+          "CharImage_ID": "#/204/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 204,
+        "fields": {
+          "ID": 99222,
+          "CVName": "松本保典"
+        },
+        "fieldLocators": {
+          "ID": "#/204/ID",
+          "CVName": "#/204/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 205,
+        "fields": {
+          "ID": 99223,
+          "CharImage_ID": 99223
+        },
+        "fieldLocators": {
+          "ID": "#/205/ID",
+          "CharImage_ID": "#/205/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 205,
+        "fields": {
+          "ID": 99223,
+          "CVName": "野岛健儿"
+        },
+        "fieldLocators": {
+          "ID": "#/205/ID",
+          "CVName": "#/205/CVName"
+        }
+      }
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 206,
+        "fields": {
+          "ID": 99224,
+          "CharImage_ID": 99224
+        },
+        "fieldLocators": {
+          "ID": "#/206/ID",
+          "CharImage_ID": "#/206/CharImage_ID"
+        }
+      },
+      "charImageInfo": {
+        "recordIndex": 206,
+        "fields": {
+          "ID": 99224,
+          "CVName": "小西克幸"
+        },
+        "fieldLocators": {
+          "ID": "#/206/ID",
+          "CVName": "#/206/CVName"
+        }
+      }
+    }
+  ]
+}
