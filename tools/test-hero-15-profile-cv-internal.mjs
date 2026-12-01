@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { BATCH_EVIDENCE, TEN_HERO_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
+import { BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, validateFromRoot, validateHero15ProfileCvInternal } from './validate-hero-15-profile-cv-internal.mjs';
 
 const read = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const baseline = {
+  thirtyHeroEvidence: await read(THIRTY_HERO_EVIDENCE),
   tenHeroEvidence: await read(TEN_HERO_EVIDENCE),
   batchEvidence: await read(BATCH_EVIDENCE),
   evidence: await read('evidence/source/configdata/ConfigDataCharImageInfo.record-hero-15-cv-name.v1.json'),
@@ -58,6 +59,20 @@ const batchCases = [
     canonical.records.find(row => row.heroId === 39).provenance.cvNameRaw =
       `${TEN_HERO_EVIDENCE}#/records/6/charImageInfo/fields/CVName`;
   }],
+  [/Batch evidence missing Hero 47 at index 29/, ({ thirtyHeroEvidence, canonical }) => {
+    thirtyHeroEvidence.records.pop();
+    canonical.records = canonical.records.filter(row => row.heroId !== 47);
+  }],
+  [/Canonical owner has duplicate, missing or unadmitted Hero ID/, ({ canonical }) => {
+    canonical.records = canonical.records.filter(row => row.heroId !== 47);
+  }],
+  [/Hero 61 endpoint expected 61, actual 97/, ({ thirtyHeroEvidence }) => {
+    thirtyHeroEvidence.records[2].charImageInfo = structuredClone(thirtyHeroEvidence.records[16].charImageInfo);
+  }],
+  [/Hero 61 canonical provenance mismatch/, ({ canonical }) => {
+    canonical.records.find(row => row.heroId === 61).provenance.cvNameRaw =
+      `${THIRTY_HERO_EVIDENCE}#/records/16/charImageInfo/fields/CVName`;
+  }],
   [/Hero 20 endpoint expected 20, actual 30/, ({ batchEvidence }) => {
     batchEvidence.records[2].charImageInfo = structuredClone(batchEvidence.records[4].charImageInfo);
   }],
@@ -86,7 +101,7 @@ for (const [diagnostic, mutate] of batchCases) {
 const root = await mkdtemp(join(tmpdir(), 'cv-source-pin-'));
 try {
   const paths = [
-    BATCH_EVIDENCE, TEN_HERO_EVIDENCE, 'canonical/hero-profile-cv-names.v1.json', 'canonical/hero-identities.v1.json',
+    BATCH_EVIDENCE, TEN_HERO_EVIDENCE, THIRTY_HERO_EVIDENCE, 'canonical/hero-profile-cv-names.v1.json', 'canonical/hero-identities.v1.json',
     'evidence/source/configdata/ConfigDataCharImageInfo.record-hero-15-cv-name.v1.json',
     'evidence/source/portraits/hero-portrait-hero15.v1.json', 'docs/decisions/hero-15-full-detail-publication.v1.json',
     'generated/hero-15-profile-cv-internal.v1.json',
@@ -99,6 +114,7 @@ try {
   await validateFromRoot(root);
   for (const [path, source] of [
     [BATCH_EVIDENCE, 'HeroInfo'], [TEN_HERO_EVIDENCE, 'HeroInfo'], [TEN_HERO_EVIDENCE, 'CharImageInfo'],
+    [THIRTY_HERO_EVIDENCE, 'HeroInfo'], [THIRTY_HERO_EVIDENCE, 'CharImageInfo'],
   ]) {
     const evidencePath = join(root, path);
     const changed = await read(path);

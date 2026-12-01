@@ -18,6 +18,7 @@ const readJson = async (root, path) => JSON.parse(await readFile(resolve(root, p
 
 export const BATCH_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json';
 export const TEN_HERO_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json';
+export const THIRTY_HERO_EVIDENCE = 'evidence/source/configdata/hero-profile-cv-names-thirty-after-384.v1.json';
 const fiveHeroClaims = [
   // Hero ID, HeroInfo row, CharImage_ID, CharImageInfo row, source-native CVName.
   [17, 16, 17, 15, '下山吉光'],
@@ -38,6 +39,39 @@ const tenHeroClaims = [
   [51, 50, 51, 49, '白城奈央'],
   [54, 53, 54, 52, '内山茉莉'],
   [57, 56, 57, 55, '铃村健一'],
+];
+
+const thirtyHeroClaims = [
+  [58, 57, 58, 56, '户松遥'],
+  [59, 58, 59, 57, '广田行生'],
+  [61, 60, 61, 59, '皆口裕子'],
+  [62, 61, 62, 60, '榎木淳弥'],
+  [63, 62, 63, 61, '速水奖'],
+  [64, 63, 64, 62, '大原沙耶香'],
+  [65, 64, 65, 63, '福山润'],
+  [66, 65, 66, 64, '悠木碧'],
+  [87, 85, 87, 84, '东城日沙子'],
+  [88, 86, 88, 85, '长妻树里'],
+  [91, 88, 91, 88, '钉宫理惠'],
+  [92, 89, 92, 89, 'Lynn'],
+  [93, 90, 93, 90, '石川由依'],
+  [94, 91, 94, 91, '丰崎爱生'],
+  [95, 92, 95, 92, '冈本信彦'],
+  [96, 93, 96, 93, '日高里菜'],
+  [97, 94, 97, 94, '皆口裕子'],
+  [98, 95, 98, 95, '绿川光'],
+  [99, 96, 99, 96, '中村悠一'],
+  [100, 97, 100, 97, '田中理惠'],
+  [19, 18, 19, 17, '村上聪'],
+  [22, 21, 22, 20, '高粱碧'],
+  [23, 22, 23, 21, '高桥研二'],
+  [24, 23, 24, 22, '井上雄贵'],
+  [41, 40, 41, 39, '高桥孝治'],
+  [42, 41, 42, 40, '下山吉光'],
+  [43, 42, 43, 41, '樱庭有纱'],
+  [44, 43, 44, 42, '井上雄贵'],
+  [45, 44, 45, 43, '高桥研二'],
+  [47, 46, 47, 45, '松浦知惠'],
 ];
 
 function validateSourcePin(sources, name, bytes, gitBlobSha1, sha256) {
@@ -83,7 +117,7 @@ function validateBatchOwners(owners, expectedClaims, evidencePath) {
   }
 }
 
-export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText }) {
+export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText }) {
   check(evidence.schemaVersion === 1 && evidence.evidenceType === 'CONFIGDATA_FIELD_CLAIM'
     && evidence.admissionScope === 'HERO_15_SOURCE_NATIVE_CVNAME_FIELD_ONLY', 'Evidence identity/scope');
   const src = evidence.source;
@@ -110,8 +144,9 @@ export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHe
     && Array.isArray(canonical.records), 'Canonical owner scope/population');
   validateBatchEvidence(batchEvidence, fiveHeroClaims, identities);
   validateBatchEvidence(tenHeroEvidence, tenHeroClaims, identities);
+  validateBatchEvidence(thirtyHeroEvidence, thirtyHeroClaims, identities);
 
-  const expectedIds = [15, 16, ...fiveHeroClaims.map(([id]) => id), ...tenHeroClaims.map(([id]) => id)];
+  const expectedIds = [15, 16, ...[...fiveHeroClaims, ...tenHeroClaims, ...thirtyHeroClaims].map(([id]) => id)];
   const admittedIds = new Set(expectedIds);
   check(admittedIds.size === expectedIds.length, 'Overlapping Hero IDs in admitted CVName batches');
   const ownerIds = new Set(canonical.records.map(row => row.heroId));
@@ -120,6 +155,7 @@ export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHe
   const owners = new Map(canonical.records.map(row => [row.heroId, row]));
   validateBatchOwners(owners, fiveHeroClaims, BATCH_EVIDENCE);
   validateBatchOwners(owners, tenHeroClaims, TEN_HERO_EVIDENCE);
+  validateBatchOwners(owners, thirtyHeroClaims, THIRTY_HERO_EVIDENCE);
   const record = canonical.records.find(row => row.heroId === 15);
   check(record.heroId === 15 && record.charImageId === 15 && record.cvNameRaw === '小清水亚美'
     && record.provenance?.cvNameRaw === `${EVIDENCE}#claim/CVName`
@@ -142,14 +178,14 @@ export function validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHe
 }
 
 export async function validateFromRoot(root = process.cwd()) {
-  const [evidence, batchEvidence, tenHeroEvidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText] = await Promise.all([
-    readJson(root, EVIDENCE), readJson(root, BATCH_EVIDENCE), readJson(root, TEN_HERO_EVIDENCE),
+  const [evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText] = await Promise.all([
+    readJson(root, EVIDENCE), readJson(root, BATCH_EVIDENCE), readJson(root, TEN_HERO_EVIDENCE), readJson(root, THIRTY_HERO_EVIDENCE),
     readJson(root, CANONICAL), readJson(root, 'canonical/hero-identities.v1.json'),
     readJson(root, 'evidence/source/portraits/hero-portrait-hero15.v1.json'),
     readJson(root, 'docs/decisions/hero-15-full-detail-publication.v1.json'),
     readFile(resolve(root, OUTPUT), 'utf8'),
   ]);
-  validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText });
+  validateHero15ProfileCvInternal({ evidence, batchEvidence, tenHeroEvidence, thirtyHeroEvidence, canonical, identities, portraitEvidence, fullDetailDecision, generatedText });
   process.stdout.write('Hero 15 profile CV internal: PASS (source-native field, explicit endpoint, internal-only; Full Detail withheld)\n');
 }
 if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-hero-15-profile-cv-internal.mjs')) await validateFromRoot();
