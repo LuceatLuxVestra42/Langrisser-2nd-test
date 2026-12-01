@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Heroes 15 and 16 only. Hero-owned troop base modifier metadata. Copy explicit HeroInfo integers and divide by 100 without rounding to express percentages. Absent fields have no admitted value.",
+  "scope": "Hero-owned troop base modifier metadata for Heroes 15, 16, 1, 3, 4, 5 and 6. Copy explicit HeroInfo integers and divide by 100 without rounding to express percentages. Absent fields have no admitted value.",
   "records": [
     {
       "heroId": 15,
@@ -41,6 +41,113 @@
         },
         "heroIdentity": "evidence/source/configdata/hero-16-soldier-command-base.v1.json#rawRecord/ID",
         "transformation": "evidence/source/configdata/hero-16-soldier-command-base.v1.json#transformation"
+      }
+    },
+    {
+      "heroId": 1,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 500,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 5,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/0/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/0/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/0/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/0/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/0/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 3,
+      "raw": {
+        "hp": 1000,
+        "at": 500,
+        "df": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 5,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/1/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/1/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/1/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/1/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 4,
+      "raw": {
+        "hp": 1000,
+        "df": 500,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 10,
+        "df": 5,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/2/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/2/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/2/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/2/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 5,
+      "raw": {
+        "df": 1000,
+        "magicDf": 1500
+      },
+      "base": {
+        "df": 10,
+        "magicDf": 15
+      },
+      "provenance": {
+        "raw": {
+          "df": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/3/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/3/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/3/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 6,
+      "raw": {
+        "hp": 1500,
+        "at": 1500
+      },
+      "base": {
+        "hp": 15,
+        "at": 15
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/4/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/4/rawRecord/ATCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/records/4/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json#/transformation"
       }
     }
   ]
