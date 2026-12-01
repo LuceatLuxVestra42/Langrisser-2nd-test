@@ -1,3 +1,4 @@
+import { validateHeroNameEngInternal } from './validate-hero-name-eng-internal.mjs';
 import { remainingRarityEvidencePath, remainingRarityIds, validateRemainingRarityOwner } from './hero-99197-and-forty-rarity-contract.mjs';
 import { subsetRarityEvidencePath, subsetRarityIds, validateSubsetRarityOwner } from './hero-twenty-and-thirty-one-subset-rarity-contract.mjs';
 import { thirtyRarityEvidencePath, thirtyRarityIds, validateThirtyRarityOwner } from './hero-minimal-detail-thirty-batch-contract.mjs';
@@ -43,6 +44,7 @@ import { FULL_DETAIL_PORTRAIT_PROJECTION_CONTRACT, validateFullDetailPortraitPro
 import { validateFullDetailPublicPopulation } from './full-detail-public-population-contract.mjs';
 
 const root = process.cwd();
+await validateHeroNameEngInternal(root);
 const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
 const exactKeys = (value, expected, label) => {
   const actual = Object.keys(value).sort();
