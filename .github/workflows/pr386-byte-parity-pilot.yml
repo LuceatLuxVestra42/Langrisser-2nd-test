@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 26f8f904cfa688eadf2f92e9f0306b9c268fb092
+          ref: 406288191ab7f71e74bf432f61268b5862389e14
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 26f8f904cfa688eadf2f92e9f0306b9c268fb092
+          test "$(git rev-parse HEAD)" = 406288191ab7f71e74bf432f61268b5862389e14
           env GITHUB_SHA="$(git rev-parse HEAD)" node tools/build.mjs --output-dir "$RUNNER_TEMP/candidate-public" --manifest "$RUNNER_TEMP/candidate.json"
           test -z "$(git status --porcelain)"
       - name: Verify original ZIPs, live bytes, and candidate
@@ -43,24 +43,26 @@ jobs:
           root = pathlib.Path(os.environ["RUNNER_TEMP"])
           repo = "LuceatLuxVestra42/Langrisser-2nd-test"
           base = "9df3187f58265f4f163e96092922204bcb25d1d9"
-          head = "26f8f904cfa688eadf2f92e9f0306b9c268fb092"
+          head = "406288191ab7f71e74bf432f61268b5862389e14"
           run = 46555644724
+          deployed_run = 46593154283
           def gh(path):
               return json.loads(subprocess.check_output(["gh", "api", "repos/"+repo+"/"+path]))
           def refs():
               pr = gh("pulls/386")
-              assert pr["state"] == "open" and pr["base"]["sha"] == base and pr["head"]["sha"] == head
-              assert gh("git/ref/heads/main")["object"]["sha"] == base
+              assert pr["state"] == "closed" and pr["merged"] and pr["merge_commit_sha"] == head and pr["head"]["sha"] == "26f8f904cfa688eadf2f92e9f0306b9c268fb092"
+              assert gh("git/ref/heads/main")["object"]["sha"] == head
               dep = gh("deployments?environment=github-pages&per_page=1")[0]
-              assert dep["sha"] == base and gh(f"deployments/{dep['id']}/statuses?per_page=1")[0]["state"] == "success"
+              assert dep["sha"] == head and gh(f"deployments/{dep['id']}/statuses?per_page=1")[0]["state"] == "success"
               return dep["id"]
           deployment = refs()
           assert gh(f"actions/runs/{run}")["head_sha"] == base
+          assert gh(f"actions/runs/{deployed_run}")["head_sha"] == head and gh(f"actions/runs/{deployed_run}")["conclusion"] == "success"
           def sha(raw):
               return hashlib.sha256(raw).hexdigest()
-          def archive(id, name, expected, member):
+          def archive(id, name, expected, member, expected_run=run):
               m = gh(f"actions/artifacts/{id}")
-              assert m["id"] == id and m["name"] == name and not m["expired"] and m["workflow_run"]["id"] == run
+              assert m["id"] == id and m["name"] == name and not m["expired"] and m["workflow_run"]["id"] == expected_run
               assert m["digest"] == "sha256:"+expected
               cmd = ["gh", "api", f"repos/{repo}/actions/artifacts/{id}/zip"]
               raw = subprocess.check_output(cmd)
@@ -88,6 +90,21 @@ jobs:
                   raw = t.extractfile(x).read()
                   packed[p] = (len(raw), sha(raw))
           assert packed == official, "official archive and manifest differ"
+          previous = official
+          new_manifest_zip = archive(15460411504, "pages-source-manifest-"+head, "23f14cdc18a90e2dc4e737b4aaf1eeed0507572ddb28c89273700f48ff885bb8", "public-site-manifest.json", deployed_run)
+          official = manifest(json.loads(new_manifest_zip), head)
+          assert official == previous, "new deployed manifest differs from authenticated baseline"
+          new_tar = archive(15459902472, "github-pages", "289f5c0eed1515a49b68605f0a91e445390f5731137a8a0382855da7ba001f26", "artifact.tar", deployed_run)
+          with tarfile.open(fileobj=BytesIO(new_tar), mode="r:") as t:
+              current = {}
+              for x in t:
+                  if x.isdir(): continue
+                  assert x.isfile()
+                  p = valid(x.name.removeprefix("./"))
+                  assert p not in current
+                  raw = t.extractfile(x).read()
+                  current[p] = (len(raw),sha(raw))
+          assert current == official, "new archive differs from its official manifest"
           candidate = manifest(json.loads((root/"candidate.json").read_bytes()),head)
           actual = {}
           out = root/"candidate-public"
@@ -109,7 +126,7 @@ jobs:
           with ThreadPoolExecutor(max_workers=8) as pool:
               list(pool.map(live,official.items()))
           assert refs() == deployment, "deployed baseline or refs changed"
-          outcome = f"PASS: {len(official)} files match by exact path, size, and SHA-256 across official manifest, archive, exact PR build, and live HTTP. Base {base}; Head {head}; deployment {deployment}; Pages run {run}; artifacts 15443112241 and 15442978179."
+          outcome = f"POSTDEPLOY PASS: {len(official)} files match by exact path, size, and SHA-256 across both original deployments, exact new Main build, and live HTTP. Previous {base}; Main {head}; deployment {deployment}; Pages run {deployed_run}; new artifacts 15459902472 and 15460411504."
           print(outcome)
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f: print(outcome,file=f)
           PY
