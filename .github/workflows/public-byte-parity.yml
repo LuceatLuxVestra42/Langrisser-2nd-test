@@ -1,0 +1,61 @@
+name: Public byte parity
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        options: [postdeploy, premerge]
+        required: true
+        description: Comparison phase
+      pr:
+        type: string
+        required: true
+        description: Pull request number
+      base:
+        type: string
+        required: true
+        description: Certified previous Main SHA
+      head:
+        type: string
+        required: true
+        description: Verified pull request Head SHA
+      merged:
+        type: string
+        description: Actual merged Main SHA (postdeploy only)
+      proof_run:
+        type: string
+        description: Prior postdeploy (premerge) or premerge (postdeploy) run ID. Empty only for initial adoption.
+      candidate:
+        type: string
+        description: Exact Cloud candidate manifest JSON (premerge only)
+
+permissions: {}
+
+jobs:
+  compare:
+    name: Compare public bytes
+    if: >-
+      github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' &&
+      github.repository_id == '1382541829' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.event.repository.default_branch == 'main' &&
+      github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify published bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_WORKFLOW_SHA"
+          python3 -I tools/verify-public-byte-parity.py compare
