@@ -76,6 +76,96 @@
         "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/4/charImageInfo/fields/CVName",
         "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-17-18-20-21-30.v1.json#/records/4/heroInfo/fields/CharImage_ID"
       }
+    },
+    {
+      "heroId": 31,
+      "charImageId": 31,
+      "cvNameRaw": "高粱碧",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/0/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/0/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 34,
+      "charImageId": 34,
+      "cvNameRaw": "下山吉光",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/1/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/1/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 35,
+      "charImageId": 35,
+      "cvNameRaw": "友永朱音",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/2/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/2/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 36,
+      "charImageId": 36,
+      "cvNameRaw": "志村知幸",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/3/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/3/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 38,
+      "charImageId": 38,
+      "cvNameRaw": "永塚拓马",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/4/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/4/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 39,
+      "charImageId": 39,
+      "cvNameRaw": "寺依沙织",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/5/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/5/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 49,
+      "charImageId": 49,
+      "cvNameRaw": "寺依沙织",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/6/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/6/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 51,
+      "charImageId": 51,
+      "cvNameRaw": "白城奈央",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/7/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/7/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 54,
+      "charImageId": 54,
+      "cvNameRaw": "内山茉莉",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/8/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/8/heroInfo/fields/CharImage_ID"
+      }
+    },
+    {
+      "heroId": 57,
+      "charImageId": 57,
+      "cvNameRaw": "铃村健一",
+      "provenance": {
+        "cvNameRaw": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/9/charImageInfo/fields/CVName",
+        "heroToCharImageRelation": "evidence/source/configdata/hero-profile-cv-names-31-34-35-36-38-39-49-51-54-57.v1.json#/records/9/heroInfo/fields/CharImage_ID"
+      }
     }
   ]
 }
