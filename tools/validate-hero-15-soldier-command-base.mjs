@@ -7,6 +7,7 @@ export const LANCE_EVIDENCE = 'evidence/source/configdata/hero-16-soldier-comman
 export const EVIDENCE = 'evidence/source/configdata/hero-15-soldier-command-base.v1.json';
 export const BATCH_EVIDENCE = 'evidence/source/configdata/hero-soldier-command-base-1-3-4-5-6.v1.json';
 export const NEXT_BATCH_EVIDENCE = 'evidence/source/configdata/hero-soldier-command-base-7-8-9-10-11-12-13-14-17-18.v1.json';
+export const DETAIL_BATCH_EVIDENCE = 'evidence/source/configdata/hero-soldier-command-base-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-47-48-49.v1.json';
 const SOURCE_PATH = 'data/configdata/ConfigDataHeroInfo.json';
 const HERO_IDENTITY = 'canonical/hero-identities.v1.json';
 const SOURCE_FIELDS = { hp: 'HPCmd_INI', magicDf: 'MagicDFCmd_INI' };
@@ -41,8 +42,52 @@ const NEXT_BATCH_RECORDS = [
   { index: 17, id: 18, raw: { hp: 1000, at: 1500 } },
 ];
 
+const DETAIL_BATCH_RECORDS = [
+  { index: 18, id: 19, raw: { hp: 1000, df: 1000 } },
+  { index: 19, id: 20, raw: { hp: 1000, at: 1500 } },
+  { index: 20, id: 21, raw: { hp: 1500, df: 1000 } },
+  { index: 21, id: 22, raw: { hp: 500, at: 500, df: 500, magicDf: 500 } },
+  { index: 22, id: 23, raw: { hp: 1000, at: 1000 } },
+  { index: 23, id: 24, raw: { hp: 500, at: 500, df: 1000 } },
+  { index: 24, id: 25, raw: { hp: 1500, at: 1500 } },
+  { index: 25, id: 26, raw: { at: 1500, magicDf: 1500 } },
+  { index: 26, id: 27, raw: { hp: 1000, at: 1000, df: 1000 } },
+  { index: 27, id: 28, raw: { at: 1500, magicDf: 1500 } },
+  { index: 28, id: 29, raw: { df: 1500, magicDf: 1500 } },
+  { index: 29, id: 30, raw: { at: 1500, magicDf: 1000 } },
+  { index: 30, id: 31, raw: { hp: 500, df: 1000, magicDf: 1000 } },
+  { index: 31, id: 32, raw: { hp: 1000, at: 500, df: 1000 } },
+  { index: 32, id: 33, raw: { hp: 1000, df: 1500 } },
+  { index: 33, id: 34, raw: { hp: 1000, at: 1500 } },
+  { index: 34, id: 35, raw: { hp: 1000, df: 1000, magicDf: 500 } },
+  { index: 35, id: 36, raw: { hp: 1500, at: 1000 } },
+  { index: 36, id: 37, raw: { hp: 1500, at: 500, df: 1000 } },
+  { index: 37, id: 38, raw: { hp: 500, at: 1000, df: 1000, magicDf: 500 } },
+  { index: 38, id: 39, raw: { hp: 1000, at: 500, magicDf: 1000 } },
+  { index: 39, id: 40, raw: { at: 1000, df: 500, magicDf: 500 } },
+  { index: 40, id: 41, raw: { hp: 1000, df: 1000 } },
+  { index: 41, id: 42, raw: { hp: 1000, at: 1000 } },
+  { index: 42, id: 43, raw: { df: 1000, magicDf: 1000 } },
+  { index: 43, id: 44, raw: { at: 1000, df: 1000 } },
+  { index: 44, id: 45, raw: { hp: 1000, df: 1000 } },
+  { index: 46, id: 47, raw: { at: 1000, magicDf: 1000 } },
+  { index: 47, id: 48, raw: { df: 1000, magicDf: 1000 } },
+  { index: 48, id: 49, raw: { hp: 500, at: 1000, df: 1000 } },
+];
+
+// The next eligible record is source-valid but lies outside this admission.
+const DETAIL_SOURCE_RECORDS = [...DETAIL_BATCH_RECORDS,
+  { index: 50, id: 51, raw: { hp: 1000, at: 1000, magicDf: 1000 } },
+];
+const SOURCE_ID_AT_INDEX = new Map([
+  ...[...BATCH_RECORDS, ...NEXT_BATCH_RECORDS, ...DETAIL_SOURCE_RECORDS].map(record => [record.index, record.id]),
+  [14, 15], [15, 16],
+  [45, 46], [49, 50],
+]);
+
 function exactKeys(object, keys, label) {
-  assert.deepEqual(Object.keys(object).sort(), [...keys].sort(), label);
+  const actual = Object.keys(object).sort();
+  assert.deepEqual(actual, [...keys].sort(), label + ': expected [' + keys + '], got [' + actual + ']');
 }
 
 function validateBatch(batch, canonicalRows, identities, transformation, expectedRecords, evidencePath) {
@@ -61,14 +106,16 @@ function validateBatch(batch, canonicalRows, identities, transformation, expecte
     const row = canonicalRows[position];
     const label = 'Hero ' + id + ' ';
     exactKeys(evidenceRow, ['recordIndex', 'recordLocator', 'heroIdentity', 'rawRecord', 'absentFields'], label + 'evidence schema');
-    assert.equal(evidenceRow.recordIndex, index, label + 'source index');
+    const actualIndex = evidenceRow.recordIndex;
+    assert.equal(actualIndex, index, label + 'source index: expected /' + index + '/ID=' + id +
+      ', got /' + actualIndex + '/ID=' + (SOURCE_ID_AT_INDEX.get(actualIndex) ?? 'unknown'));
     assert.equal(evidenceRow.recordLocator, SOURCE_PATH + '#/' + index, label + 'source locator');
     assert.equal(evidenceRow.heroIdentity, HERO_IDENTITY + '#heroId=' + id, label + 'registered locator');
     assert.equal(identities.records.filter(r => r.heroId === id).length, 1, label + 'registered endpoint');
 
     const stats = Object.keys(raw);
     const absent = Object.entries(BATCH_FIELDS).filter(([stat]) => !Object.hasOwn(raw, stat)).map(([, field]) => field);
-    assert.deepEqual(evidenceRow.absentFields, absent, label + 'absent fields');
+    assert.deepEqual(evidenceRow.absentFields, absent, label + 'absent fields: expected [' + absent + '], got [' + evidenceRow.absentFields + ']');
     exactKeys(evidenceRow.rawRecord, ['ID', ...stats.map(stat => BATCH_FIELDS[stat])], label + 'source field set');
     exactKeys(row, ['heroId', 'raw', 'base', 'provenance'], label + 'canonical schema');
     exactKeys(row.provenance, ['heroIdentity', 'raw', 'transformation'], label + 'provenance schema');
@@ -83,9 +130,9 @@ function validateBatch(batch, canonicalRows, identities, transformation, expecte
       const field = BATCH_FIELDS[stat];
       const value = evidenceRow.rawRecord[field];
       assert.ok(Number.isInteger(value), label + field + ' integer');
-      assert.equal(value, raw[stat], label + field + ' source value');
+      assert.equal(value, raw[stat], label + field + ' source value: /' + index + '/' + field + '=' + raw[stat]);
       assert.equal(row.raw[stat], value, label + stat + ' raw value');
-      assert.equal(row.base[stat], value / transformation.divisor, label + stat + ' normalized percentage');
+      assert.equal(row.base[stat], value / transformation.divisor, label + stat + ' normalized percentage: raw / ' + transformation.divisor);
       assert.equal(row.provenance.raw[stat], record + field,
         label + stat + ' expected ' + record + field + ', got ' + row.provenance.raw[stat]);
     }
@@ -94,13 +141,13 @@ function validateBatch(batch, canonicalRows, identities, transformation, expecte
 
 export async function loadInputs(root = process.cwd()) {
   const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [evidence, lanceEvidence, batchEvidence, nextBatchEvidence, canonical, identities] = await Promise.all(
-    [EVIDENCE, LANCE_EVIDENCE, BATCH_EVIDENCE, NEXT_BATCH_EVIDENCE, CANONICAL, HERO_IDENTITY].map(readJson),
+  const [evidence, lanceEvidence, batchEvidence, nextBatchEvidence, detailBatchEvidence, canonical, identities] = await Promise.all(
+    [EVIDENCE, LANCE_EVIDENCE, BATCH_EVIDENCE, NEXT_BATCH_EVIDENCE, DETAIL_BATCH_EVIDENCE, CANONICAL, HERO_IDENTITY].map(readJson),
   );
-  return { evidence, lanceEvidence, batchEvidence, nextBatchEvidence, canonical, identities };
+  return { evidence, lanceEvidence, batchEvidence, nextBatchEvidence, detailBatchEvidence, canonical, identities };
 }
 
-export function validateHero15SoldierCommandBase({ evidence, lanceEvidence, batchEvidence, nextBatchEvidence, canonical, identities }) {
+export function validateHero15SoldierCommandBase({ evidence, lanceEvidence, batchEvidence, nextBatchEvidence, detailBatchEvidence, canonical, identities }) {
   assert.equal(evidence.schemaVersion, 1);
   assert.deepEqual(evidence.source, {
     repository: 'LuceatLuxVestra42/langrisser-future-guide',
@@ -181,34 +228,55 @@ export function validateHero15SoldierCommandBase({ evidence, lanceEvidence, batc
     provenance:{raw:Object.fromEntries(fields.map(([stat,field]) => [stat,LANCE_EVIDENCE+'#rawRecord/'+field])),
       heroIdentity:LANCE_EVIDENCE+'#rawRecord/ID',transformation:LANCE_EVIDENCE+'#transformation'}};
   const ids = canonical.records.map(row => row.heroId);
-  const expectedIds = [heroId, lance.rawRecord.ID, ...BATCH_RECORDS.map(r => r.id), ...NEXT_BATCH_RECORDS.map(r => r.id)];
+  const groups = [
+    { name: '#399', records: BATCH_RECORDS },
+    { name: '#400', records: NEXT_BATCH_RECORDS },
+    { name: 'detail30', records: DETAIL_BATCH_RECORDS },
+  ];
+  const expectedIds = [heroId, lance.rawRecord.ID, ...groups.flatMap(group => group.records.map(row => row.id))];
   assert.equal(new Set(ids).size, ids.length, 'duplicate canonical heroId');
-  for (const { id } of BATCH_RECORDS) {
-    assert.ok(ids.includes(id), 'missing #399 canonical row for Hero ' + id);
-  }
-  const nextStart = 2 + BATCH_RECORDS.length;
-  for (const [index, expected] of expectedIds.entries()) {
-    const candidate = index >= nextStart ? ' (new candidate ' + (index - nextStart + 1) + ')' : '';
-    assert.equal(ids[index], expected,
-      'canonical records[' + index + '] expected heroId=' + expected + ', got heroId=' + ids[index] + candidate);
+  if (ids.length < expectedIds.length) {
+    for (const group of groups) {
+      for (const { id } of group.records) {
+        const index = expectedIds.indexOf(id);
+        assert.ok(ids.includes(id), 'missing ' + group.name + ' canonical row for Hero ' + id +
+          '; records[' + index + '] got heroId=' + ids[index]);
+      }
+    }
   }
   assert.equal(ids.length, expectedIds.length, 'canonical record count');
+  const nextStart = 2 + BATCH_RECORDS.length;
+  const detailStart = nextStart + NEXT_BATCH_RECORDS.length;
+  function checkOrder(index) {
+    assert.equal(ids[index], expectedIds[index], 'canonical records[' + index + '] expected heroId=' +
+      expectedIds[index] + ', got heroId=' + ids[index]);
+  }
+  for (let index = 0; index < detailStart; index++) checkOrder(index);
   const batchRows = canonical.records.slice(2, nextStart);
-  const nextRows = canonical.records.slice(nextStart);
+  const nextRows = canonical.records.slice(nextStart, detailStart);
+  const detailRows = canonical.records.slice(detailStart);
   validateBatch(batchEvidence, batchRows, identities, lance.transformation, BATCH_RECORDS, BATCH_EVIDENCE);
   validateBatch(nextBatchEvidence, nextRows, identities, lance.transformation, NEXT_BATCH_RECORDS, NEXT_BATCH_EVIDENCE);
+  // Verify source facts and physical pointers independently of the admission boundary.
+  const detailSourceRows = detailRows.map(({ heroId }) => {
+    const source = DETAIL_SOURCE_RECORDS.find(row => row.id === heroId);
+    assert.ok(source, 'unrecognized detail30 source Hero ' + heroId);
+    return source;
+  });
+  validateBatch(detailBatchEvidence, detailRows, identities, lance.transformation, detailSourceRows, DETAIL_BATCH_EVIDENCE);
+  for (let index = detailStart; index < ids.length; index++) checkOrder(index);
   assert.deepEqual(canonical, {
     schemaVersion: 1,
-    scope: 'Hero-owned troop base modifier metadata for Heroes 15, 16, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17 and 18. Copy explicit HeroInfo integers and divide by 100 without rounding to express percentages. Absent fields have no admitted value.',
+    scope: 'Hero-owned troop base modifier metadata for the admitted heroes. Copy explicit HeroInfo integers and divide by 100 without rounding to express percentages. Absent fields have no admitted value.',
     records: [{ heroId, raw, base, provenance: {
       raw: locators,
       heroIdentity: `${EVIDENCE}#rawRecord/ID`,
       transformation: `${EVIDENCE}#transformationEvidence`,
-    } }, lanceRow, ...batchRows, ...nextRows],
+    } }, lanceRow, ...batchRows, ...nextRows, ...detailRows],
   }, 'Canonical must preserve and normalize the original Hero 15 and 16 rows and owner schema');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-hero-15-soldier-command-base.mjs')) {
   validateHero15SoldierCommandBase(await loadInputs());
-  console.log('Hero Soldier Command base validation: PASS (17 heroes)');
+  console.log('Hero Soldier Command base validation: PASS (47 heroes)');
 }
