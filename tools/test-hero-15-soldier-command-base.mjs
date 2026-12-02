@@ -2,7 +2,17 @@ import assert from 'node:assert/strict';
 import { copyFile, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { buildSite } from './build.mjs';
+import { buildSite, validatePublicSiteDirectory } from './build.mjs';
+import { TRAINING_TECH_DECISION_RECORD_PATH } from './soldier-training-tech-presentation-contract.mjs';
+import { EXCLUSIVE_EQUIPMENT_HERO_PUBLICATION_PATH } from './exclusive-equipment-hero-navigation-contract.mjs';
+import { HERO_15_INTEGRATED_PUBLICATION_PATH } from './hero-15-integrated-publication-contract.mjs';
+import { HERO_16_INTEGRATED_PUBLICATION_PATH } from './hero-16-integrated-publication-contract.mjs';
+import { HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-batch-contract.mjs';
+import { HERO_MINIMAL_DETAIL_TEN_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-ten-batch-contract.mjs';
+import { HERO_MINIMAL_DETAIL_TWENTY_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-twenty-batch-contract.mjs';
+import { HERO_MINIMAL_DETAIL_THIRTY_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-thirty-batch-contract.mjs';
+import { HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-thirty-one-batch-contract.mjs';
+import { HERO_MINIMAL_DETAIL_FORTY_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-forty-batch-contract.mjs';
 import { BATCH_EVIDENCE, NEXT_BATCH_EVIDENCE, DETAIL_BATCH_EVIDENCE, DETAIL50_EVIDENCE, CANONICAL, EVIDENCE, LANCE_EVIDENCE, loadInputs, validateHero15SoldierCommandBase } from './validate-hero-15-soldier-command-base.mjs';
 
 const baseline = await loadInputs();
@@ -380,7 +390,25 @@ const packageRoot = await mkdtemp(join(tmpdir(), 'command-base-package-'));
 try {
   const output = join(packageRoot, 'baseline');
   await buildSite({ outputDir: output });
-  const verify = directory => buildSite({ verifyDir: directory });
+  // Exercise the same directory and source-byte check used by the full build.
+  // Its publication inputs are constant across these isolated output mutations.
+  const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
+  const [heroes, indexDecision, trainingDecision, ...detailDecisions] = await Promise.all([
+    'canonical/heroes.v1.json', 'docs/decisions/hero-index-publication.v1.json',
+    TRAINING_TECH_DECISION_RECORD_PATH,
+    EXCLUSIVE_EQUIPMENT_HERO_PUBLICATION_PATH,
+    HERO_15_INTEGRATED_PUBLICATION_PATH,
+    HERO_16_INTEGRATED_PUBLICATION_PATH,
+    HERO_MINIMAL_DETAIL_BATCH_PUBLICATION_PATH,
+    HERO_MINIMAL_DETAIL_TEN_BATCH_PUBLICATION_PATH,
+    HERO_MINIMAL_DETAIL_TWENTY_BATCH_PUBLICATION_PATH,
+    HERO_MINIMAL_DETAIL_THIRTY_BATCH_PUBLICATION_PATH,
+    HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH_PUBLICATION_PATH,
+    HERO_MINIMAL_DETAIL_FORTY_BATCH_PUBLICATION_PATH,
+  ].map(readJson));
+  const verify = directory => validatePublicSiteDirectory(
+    directory, heroes, indexDecision, trainingDecision, process.cwd(), ...detailDecisions,
+  );
   const packageCases = [
     ['same-length change', async dir => {
       const path = join(dir, 'skin-asset-publication-contract.mjs');
