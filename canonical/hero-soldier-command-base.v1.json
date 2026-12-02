@@ -969,6 +969,1115 @@
         "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-47-48-49.v1.json#/records/29/rawRecord/ID",
         "transformation": "evidence/source/configdata/hero-soldier-command-base-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-47-48-49.v1.json#/transformation"
       }
+    },
+    {
+      "heroId": 51,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/0/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/0/rawRecord/ATCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/0/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/0/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 52,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "df": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/1/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/1/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/1/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/1/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 53,
+      "raw": {
+        "hp": 1500,
+        "at": 1500
+      },
+      "base": {
+        "hp": 15,
+        "at": 15
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/2/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/2/rawRecord/ATCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/2/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 54,
+      "raw": {
+        "hp": 500,
+        "df": 1000,
+        "magicDf": 1500
+      },
+      "base": {
+        "hp": 5,
+        "df": 10,
+        "magicDf": 15
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/3/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/3/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/3/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/3/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 55,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "df": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/4/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/4/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/4/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/4/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 56,
+      "raw": {
+        "at": 500,
+        "df": 1000,
+        "magicDf": 1500
+      },
+      "base": {
+        "at": 5,
+        "df": 10,
+        "magicDf": 15
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/5/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/5/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/5/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/5/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 57,
+      "raw": {
+        "hp": 1500,
+        "at": 500,
+        "df": 1500,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 15,
+        "at": 5,
+        "df": 15,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/6/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/6/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/6/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/6/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/6/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 58,
+      "raw": {
+        "hp": 1000,
+        "at": 500,
+        "df": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 5,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/7/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/7/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/7/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/7/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 59,
+      "raw": {
+        "hp": 1000,
+        "df": 1000,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 10,
+        "df": 10,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/8/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/8/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/8/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/8/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 60,
+      "raw": {
+        "hp": 500,
+        "at": 1500,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 5,
+        "at": 15,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/9/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/9/rawRecord/ATCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/9/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/9/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 61,
+      "raw": {
+        "at": 500,
+        "df": 1000,
+        "magicDf": 1500
+      },
+      "base": {
+        "at": 5,
+        "df": 10,
+        "magicDf": 15
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/10/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/10/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/10/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/10/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 62,
+      "raw": {
+        "hp": 1000,
+        "at": 500,
+        "df": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 5,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/11/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/11/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/11/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/11/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 63,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "df": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/12/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/12/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/12/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/12/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 64,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/13/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/13/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/13/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/13/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/13/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 65,
+      "raw": {
+        "hp": 1000,
+        "at": 1500,
+        "df": 500
+      },
+      "base": {
+        "hp": 10,
+        "at": 15,
+        "df": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/14/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/14/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/14/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/14/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 66,
+      "raw": {
+        "at": 1500,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "at": 15,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/15/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/15/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/15/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/15/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 67,
+      "raw": {
+        "hp": 500,
+        "at": 1500,
+        "df": 1000
+      },
+      "base": {
+        "hp": 5,
+        "at": 15,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/16/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/16/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/16/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/16/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 69,
+      "raw": {
+        "hp": 1500,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 15,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/17/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/17/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/17/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/17/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 70,
+      "raw": {
+        "hp": 1000,
+        "at": 1500,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 10,
+        "at": 15,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/18/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/18/rawRecord/ATCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/18/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/18/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 71,
+      "raw": {
+        "at": 500,
+        "df": 1000,
+        "magicDf": 1500
+      },
+      "base": {
+        "at": 5,
+        "df": 10,
+        "magicDf": 15
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/19/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/19/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/19/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/19/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 72,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/20/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/20/rawRecord/ATCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/20/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/20/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 73,
+      "raw": {
+        "hp": 500,
+        "at": 500,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 5,
+        "at": 5,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/21/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/21/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/21/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/21/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/21/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 74,
+      "raw": {
+        "df": 1000,
+        "magicDf": 1500
+      },
+      "base": {
+        "df": 10,
+        "magicDf": 15
+      },
+      "provenance": {
+        "raw": {
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/22/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/22/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/22/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 75,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 500,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 5,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/23/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/23/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/23/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/23/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/23/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 76,
+      "raw": {
+        "hp": 1500,
+        "at": 1500
+      },
+      "base": {
+        "hp": 15,
+        "at": 15
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/24/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/24/rawRecord/ATCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/24/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 77,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 500,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 5,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/25/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/25/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/25/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/25/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/25/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 78,
+      "raw": {
+        "hp": 1000,
+        "at": 500,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 5,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/26/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/26/rawRecord/ATCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/26/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/26/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 79,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/27/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/27/rawRecord/ATCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/27/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/27/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 80,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "df": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/28/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/28/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/28/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/28/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 81,
+      "raw": {
+        "hp": 1000,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 10,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/29/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/29/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/29/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/29/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 82,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/30/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/30/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/30/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/30/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/30/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 83,
+      "raw": {
+        "hp": 1000,
+        "at": 2000
+      },
+      "base": {
+        "hp": 10,
+        "at": 20
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/31/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/31/rawRecord/ATCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/31/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 84,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "df": 500,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "df": 5,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/32/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/32/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/32/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/32/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/32/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 85,
+      "raw": {
+        "hp": 1500,
+        "at": 1500
+      },
+      "base": {
+        "hp": 15,
+        "at": 15
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/33/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/33/rawRecord/ATCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/33/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 86,
+      "raw": {
+        "hp": 1500,
+        "df": 1000
+      },
+      "base": {
+        "hp": 15,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/34/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/34/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/34/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 87,
+      "raw": {
+        "hp": 1000,
+        "df": 1000,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 10,
+        "df": 10,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/35/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/35/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/35/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/35/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 88,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "df": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/36/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/36/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/36/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/36/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 89,
+      "raw": {
+        "hp": 500,
+        "at": 1500,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 5,
+        "at": 15,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/37/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/37/rawRecord/ATCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/37/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/37/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 91,
+      "raw": {
+        "hp": 1500,
+        "df": 500,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 15,
+        "df": 5,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/38/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/38/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/38/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/38/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 92,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "df": 500,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "df": 5,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/39/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/39/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/39/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/39/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/39/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 93,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "df": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/40/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/40/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/40/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/40/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 94,
+      "raw": {
+        "hp": 1500,
+        "at": 1500
+      },
+      "base": {
+        "hp": 15,
+        "at": 15
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/41/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/41/rawRecord/ATCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/41/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 95,
+      "raw": {
+        "hp": 1000,
+        "at": 500,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 10,
+        "at": 5,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/42/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/42/rawRecord/ATCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/42/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/42/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 96,
+      "raw": {
+        "hp": 500,
+        "df": 1000,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 5,
+        "df": 10,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/43/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/43/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/43/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/43/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 97,
+      "raw": {
+        "hp": 1500,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 15,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/44/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/44/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/44/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/44/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 98,
+      "raw": {
+        "hp": 1000,
+        "df": 1000,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 10,
+        "df": 10,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/45/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/45/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/45/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/45/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/46/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/46/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/46/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/46/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/46/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 100,
+      "raw": {
+        "hp": 1000,
+        "df": 1000,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 10,
+        "df": 10,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/47/rawRecord/HPCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/47/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/47/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/47/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 101,
+      "raw": {
+        "hp": 1500,
+        "at": 1000,
+        "df": 500
+      },
+      "base": {
+        "hp": 15,
+        "at": 10,
+        "df": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/48/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/48/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/48/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/48/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 102,
+      "raw": {
+        "hp": 1000,
+        "at": 500,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 10,
+        "at": 5,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/49/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/49/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/49/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/49/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/records/49/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json#/transformation"
+      }
     }
   ]
 }
