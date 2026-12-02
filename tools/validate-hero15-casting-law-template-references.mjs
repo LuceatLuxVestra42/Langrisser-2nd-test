@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { fiftyHeroReferenceScope, thirtyHeroReferenceScope, tenHeroReferenceScope, batchReferenceScope, previousReferenceScope, lianaCastingInput } from './liana-casting-input.mjs';
+import { referenceScopeThrough99167, fiftyHeroReferenceScope, thirtyHeroReferenceScope, tenHeroReferenceScope, batchReferenceScope, previousReferenceScope, lianaCastingInput } from './liana-casting-input.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -198,6 +198,66 @@ const fiftyHeroEndpoints = [
   [46, 45], [50, 49],
 ];
 
+export const evidenceThrough99167Path = 'evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json';
+const referencesThrough99167 = [
+  [103, 100, [4, 6, 30, 33, 41]],
+  [104, 101, [3, 1, 29, 32, 41]],
+  [105, 102, [14, 12, 37, 40, 41]],
+  [106, 103, [3, 5, 29, 32, 41]],
+  [108, 104, [28, 37, 40, 41]],
+  [109, 105, [14, 12, 37, 40, 41]],
+  [110, 106, [3, 1, 30, 33, 41]],
+  [111, 107, [14, 12, 37, 40, 41]],
+  [112, 108, [3, 1, 29, 32, 41]],
+  [113, 109, [14, 12, 37, 40, 41]],
+  [114, 110, [19, 29, 32, 41]],
+  [115, 111, [3, 1, 29, 32, 41]],
+  [116, 112, [28, 37, 40, 41]],
+  [118, 113, [3, 4, 29, 32, 41]],
+  [119, 114, [14, 12, 37, 40, 41]],
+  [120, 115, [14, 12, 37, 40, 41]],
+  [121, 116, [4, 6, 30, 33, 41]],
+  [122, 117, [3, 1, 29, 32, 41]],
+  [123, 118, [3, 1, 29, 32, 41]],
+  [124, 119, [3, 1, 29, 32, 41]],
+  [125, 120, [14, 12, 37, 40, 41]],
+  [126, 121, [28, 36, 39, 41]],
+  [127, 122, [2, 5, 30, 33, 41]],
+  [129, 123, [14, 12, 37, 40, 41]],
+  [130, 124, [3, 1, 29, 32, 41]],
+  [131, 125, [28, 36, 39, 41]],
+  [132, 126, [1, 5, 29, 32, 41]],
+  [133, 127, [3, 4, 29, 32, 41]],
+  [134, 128, [28, 37, 40, 41]],
+  [135, 129, [3, 4, 29, 32, 41]],
+  [136, 130, [1, 2, 29, 32, 41]],
+  [137, 131, [3, 4, 29, 32, 41]],
+  [138, 132, [4, 6, 30, 33, 41]],
+  [139, 133, [3, 1, 29, 32, 41]],
+  [140, 134, [3, 4, 29, 32, 41]],
+  [141, 135, [14, 12, 36, 39, 41]],
+  [142, 136, [4, 6, 30, 33, 41]],
+  [143, 137, [3, 4, 29, 32, 41]],
+  [144, 138, [3, 1, 29, 32, 41]],
+  [145, 139, [3, 4, 29, 32, 41]],
+  [146, 140, [4, 6, 29, 32, 41]],
+  [147, 141, [4, 6, 30, 33, 41]],
+  [148, 142, [4, 6, 29, 32, 41]],
+  [99161, 143, [14, 12, 35, 38, 41]],
+  [99162, 144, [4, 6, 30, 33, 41]],
+  [99163, 145, [14, 12, 37, 40, 41]],
+  [99164, 146, [3, 4, 29, 32, 41]],
+  [99165, 147, [14, 12, 37, 40, 41]],
+  [99166, 148, [1, 2, 30, 33, 41]],
+  [99167, 149, [4, 6, 30, 33, 41]],
+];
+const endpointsThrough99167 = [
+  [1, 0], [2, 1], [3, 2], [4, 3], [5, 4], [6, 5],
+  [12, 11], [14, 13], [19, 18], [28, 27], [29, 28], [30, 29],
+  [32, 31], [33, 32], [35, 34], [36, 35], [37, 36], [38, 37],
+  [39, 38], [40, 39], [41, 40],
+];
+
 function validateBatchRows({ canonical, registry, evidence }, start, path, heroReferences, templateEndpoints) {
   const { heroRecords, templateRecords, ...header } = evidence;
   assert.deepEqual(header, {
@@ -304,15 +364,28 @@ export function validateFiftyHeroCastingReferences({ canonical, registry, fiftyH
   check(digest === 'ebfd7c0c1356482b6ce8c162cc849e416febeed2284a4a3b9d11093531fafa22', 'Casting Law preserved 230-row owner mismatch');
 }
 
+export function validateCastingReferencesThrough99167({ canonical, registry, evidenceThrough99167, ...priorEvidence }) {
+  check(canonical.scope === referenceScopeThrough99167, 'Casting Law batch scope mismatch');
+  const previousCount = 474;
+  const expectedHeroes = referencesThrough99167.flatMap(([id, , refs]) => refs.map(() => id));
+  assert.deepEqual(canonical.records.slice(previousCount).map(row => row.heroId), expectedHeroes, 'Casting Law closed owner population mismatch');
+  validateBatchRows({ canonical, registry, evidence: evidenceThrough99167 }, previousCount, evidenceThrough99167Path, referencesThrough99167, endpointsThrough99167);
+
+  const preserved = { ...canonical, scope: fiftyHeroReferenceScope, records: canonical.records.slice(0, previousCount) };
+  validateFiftyHeroCastingReferences({ canonical: preserved, registry, ...priorEvidence });
+  const digest = createHash('sha256').update(JSON.stringify(preserved)).digest('hex');
+  check(digest === 'b161d953880ce718b10b9ce97d2c39fd13ec86d6d34aecf3dcad2c9b0a760a0b', 'Casting Law preserved 474-row owner mismatch');
+}
+
 export async function validateHero15CastingLawTemplateReferences(root = process.cwd()) {
   const read = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [rawOwner, previousEvidence, batch, latestEvidence, fiftyHeroEvidence, registry, evidence] = await Promise.all(
-    [CANONICAL, batchEvidencePath, tenHeroEvidencePath, thirtyHeroEvidencePath, fiftyHeroEvidencePath, registryPath, EVIDENCE].map(read)
+  const [rawOwner, previousEvidence, batch, latestEvidence, fiftyHeroEvidence, evidenceThrough99167, registry, evidence] = await Promise.all(
+    [CANONICAL, batchEvidencePath, tenHeroEvidencePath, thirtyHeroEvidencePath, fiftyHeroEvidencePath, evidenceThrough99167Path, registryPath, EVIDENCE].map(read)
   );
-  validateFiftyHeroCastingReferences({ canonical: rawOwner, registry, evidence: batch, previousEvidence, latestEvidence, fiftyHeroEvidence });
+  validateCastingReferencesThrough99167({ canonical: rawOwner, registry, evidence: batch, previousEvidence, latestEvidence, fiftyHeroEvidence, evidenceThrough99167 });
   const canonical = lianaCastingInput(CANONICAL, rawOwner);
   const result = validateHero15CastingLawTemplateReferencesData({ evidence, canonical });
-  process.stdout.write('Casting Law batch: PASS (230 preserved references, 244 additional direct references across fifty heroes)\n');
+  process.stdout.write('Casting Law batch: PASS (474 preserved references, 244 additional direct references across fifty heroes)\n');
   process.stdout.write('Hero 15 Casting Law template references: PASS (5 direct ordered references; no costs, effects, or publication admitted)\n');
   return result;
 }
