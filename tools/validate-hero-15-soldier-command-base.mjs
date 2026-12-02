@@ -11,6 +11,7 @@ export const DETAIL_BATCH_EVIDENCE = 'evidence/source/configdata/hero-soldier-co
 export const DETAIL50_EVIDENCE = 'evidence/source/configdata/hero-soldier-command-base-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-91-92-93-94-95-96-97-98-99-100-101-102.v1.json';
 export const DETAIL50B_EVIDENCE = 'evidence/source/configdata/hero-soldier-command-base-103-104-105-106-108-109-110-111-112-113-114-115-116-118-119-120-121-122-123-124-125-126-127-129-130-131-132-133-134-135-136-137-138-139-140-141-142-143-144-145-146-147-148-99161-99162-99163-99164-99165-99166-99167.v1.json';
 export const DETAIL50C_EVIDENCE = 'evidence/source/configdata/hero-soldier-command-base-99168-through-99217.v1.json';
+export const DETAIL50D_EVIDENCE = 'evidence/source/configdata/hero-soldier-command-base-99218-through-99267.v1.json';
 const SOURCE_PATH = 'data/configdata/ConfigDataHeroInfo.json';
 const HERO_IDENTITY = 'canonical/hero-identities.v1.json';
 const SOURCE_FIELDS = { hp: 'HPCmd_INI', magicDf: 'MagicDFCmd_INI' };
@@ -237,9 +238,62 @@ const DETAIL50C_RECORDS = [
   { index: 199, id: 99217, raw: { hp: 1500, at: 1000, df: 500 } },
 ];
 
-// Keep the first excluded source record available for admission-boundary checks.
-const sourceRecords = [...BATCH_RECORDS, ...NEXT_BATCH_RECORDS, ...DETAIL_BATCH_RECORDS, ...DETAIL50_RECORDS, ...DETAIL50B_RECORDS, ...DETAIL50C_RECORDS,
+const DETAIL50D_RECORDS = [
   { index: 200, id: 99218, raw: { at: 1500, df: 1000, magicDf: 500 } },
+  { index: 201, id: 99219, raw: { hp: 1000, at: 1000, df: 500, magicDf: 500 } },
+  { index: 202, id: 99220, raw: { hp: 1000, df: 500, magicDf: 1500 } },
+  { index: 203, id: 99221, raw: { hp: 1500, at: 500, df: 500, magicDf: 500 } },
+  { index: 204, id: 99222, raw: { hp: 500, at: 1000, df: 1500 } },
+  { index: 205, id: 99223, raw: { hp: 500, at: 1500, df: 1000 } },
+  { index: 206, id: 99224, raw: { hp: 500, at: 500, df: 1000, magicDf: 1000 } },
+  { index: 207, id: 99225, raw: { hp: 1000, at: 1500, df: 1000, magicDf: 500 } },
+  { index: 208, id: 99226, raw: { hp: 500, at: 1000, df: 1000, magicDf: 1000 } },
+  { index: 209, id: 99227, raw: { hp: 500, at: 1500, df: 500, magicDf: 500 } },
+  { index: 210, id: 99228, raw: { hp: 500, at: 1000, df: 1000, magicDf: 1000 } },
+  { index: 211, id: 99229, raw: { hp: 500, at: 1500, df: 500, magicDf: 500 } },
+  { index: 212, id: 99230, raw: { hp: 1500, at: 1500 } },
+  { index: 213, id: 99231, raw: { hp: 1000, at: 1500, df: 500 } },
+  { index: 214, id: 99232, raw: { hp: 1000, at: 500, df: 1000, magicDf: 1500 } },
+  { index: 215, id: 99233, raw: { hp: 500, at: 1500, df: 500, magicDf: 1000 } },
+  { index: 216, id: 99234, raw: { hp: 1000, at: 1000, df: 500, magicDf: 500 } },
+  { index: 217, id: 99235, raw: { hp: 1500, df: 500, magicDf: 1000 } },
+  { index: 218, id: 99236, raw: { at: 1500, df: 1000, magicDf: 500 } },
+  { index: 219, id: 99237, raw: { hp: 1000, at: 1000, df: 500, magicDf: 500 } },
+  { index: 220, id: 99238, raw: { hp: 1500, at: 1000, df: 500 } },
+  { index: 221, id: 99239, raw: { hp: 1000, at: 1500, df: 500 } },
+  { index: 222, id: 99240, raw: { hp: 1000, at: 1500, df: 500 } },
+  { index: 223, id: 99241, raw: { hp: 500, at: 1000, df: 1500, magicDf: 500 } },
+  { index: 224, id: 99242, raw: { hp: 1500, at: 500, df: 2000 } },
+  { index: 225, id: 99243, raw: { hp: 1000, at: 1500, df: 500 } },
+  { index: 226, id: 99244, raw: { hp: 500, at: 500, magicDf: 2000 } },
+  { index: 227, id: 99245, raw: { hp: 500, at: 1500, df: 1000 } },
+  { index: 228, id: 99246, raw: { hp: 1000, at: 1500, df: 500 } },
+  { index: 229, id: 99247, raw: { at: 1000, df: 1000, magicDf: 1000 } },
+  { index: 230, id: 99248, raw: { hp: 500, at: 1500, df: 1000, magicDf: 500 } },
+  { index: 231, id: 99249, raw: { at: 1500, df: 500, magicDf: 1000 } },
+  { index: 232, id: 99250, raw: { hp: 500, at: 1000, df: 1000, magicDf: 500 } },
+  { index: 233, id: 99251, raw: { hp: 500, at: 1500, df: 1000, magicDf: 1000 } },
+  { index: 234, id: 99252, raw: { hp: 1000, at: 1000, magicDf: 1000 } },
+  { index: 235, id: 99253, raw: { hp: 500, at: 1000, df: 1000, magicDf: 500 } },
+  { index: 236, id: 99254, raw: { hp: 500, at: 500, df: 1000, magicDf: 1000 } },
+  { index: 237, id: 99255, raw: { at: 1500, magicDf: 1500 } },
+  { index: 238, id: 99256, raw: { hp: 500, at: 1000, df: 500, magicDf: 1000 } },
+  { index: 239, id: 99257, raw: { at: 1000, df: 500, magicDf: 1500 } },
+  { index: 240, id: 99258, raw: { hp: 500, at: 1000, df: 1500 } },
+  { index: 241, id: 99259, raw: { hp: 500, at: 1000, df: 1500 } },
+  { index: 242, id: 99260, raw: { hp: 1000, at: 1000, df: 500, magicDf: 500 } },
+  { index: 243, id: 99261, raw: { at: 1500, df: 1000, magicDf: 1000 } },
+  { index: 244, id: 99262, raw: { hp: 1500, at: 1000, df: 500 } },
+  { index: 245, id: 99263, raw: { at: 1500, df: 1000, magicDf: 500 } },
+  { index: 246, id: 99264, raw: { hp: 1000, at: 1500, df: 1000, magicDf: 500 } },
+  { index: 247, id: 99265, raw: { at: 1500, df: 1000, magicDf: 500 } },
+  { index: 248, id: 99266, raw: { hp: 500, at: 1000, df: 1000, magicDf: 500 } },
+  { index: 249, id: 99267, raw: { at: 1000, magicDf: 2000 } },
+];
+
+// Keep the first excluded source record available for admission-boundary checks.
+const sourceRecords = [...BATCH_RECORDS, ...NEXT_BATCH_RECORDS, ...DETAIL_BATCH_RECORDS, ...DETAIL50_RECORDS, ...DETAIL50B_RECORDS, ...DETAIL50C_RECORDS, ...DETAIL50D_RECORDS,
+  { index: 250, id: 99268, raw: { hp: 1000, at: 1500, df: 500 } },
 ];
 const SOURCE_BY_ID = new Map(sourceRecords.map(record => [record.id, record]));
 const SOURCE_ID_AT_INDEX = new Map([
@@ -304,13 +358,13 @@ function validateBatch(batch, canonicalRows, identities, transformation, expecte
 
 export async function loadInputs(root = process.cwd()) {
   const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [evidence, lanceEvidence, batchEvidence, nextBatchEvidence, detailBatchEvidence, detail50Evidence, detail50bEvidence, detail50cEvidence, canonical, identities] = await Promise.all(
-    [EVIDENCE, LANCE_EVIDENCE, BATCH_EVIDENCE, NEXT_BATCH_EVIDENCE, DETAIL_BATCH_EVIDENCE, DETAIL50_EVIDENCE, DETAIL50B_EVIDENCE, DETAIL50C_EVIDENCE, CANONICAL, HERO_IDENTITY].map(readJson),
+  const [evidence, lanceEvidence, batchEvidence, nextBatchEvidence, detailBatchEvidence, detail50Evidence, detail50bEvidence, detail50cEvidence, detail50dEvidence, canonical, identities] = await Promise.all(
+    [EVIDENCE, LANCE_EVIDENCE, BATCH_EVIDENCE, NEXT_BATCH_EVIDENCE, DETAIL_BATCH_EVIDENCE, DETAIL50_EVIDENCE, DETAIL50B_EVIDENCE, DETAIL50C_EVIDENCE, DETAIL50D_EVIDENCE, CANONICAL, HERO_IDENTITY].map(readJson),
   );
-  return { evidence, lanceEvidence, batchEvidence, nextBatchEvidence, detailBatchEvidence, detail50Evidence, detail50bEvidence, detail50cEvidence, canonical, identities };
+  return { evidence, lanceEvidence, batchEvidence, nextBatchEvidence, detailBatchEvidence, detail50Evidence, detail50bEvidence, detail50cEvidence, detail50dEvidence, canonical, identities };
 }
 
-export function validateHero15SoldierCommandBase({ evidence, lanceEvidence, batchEvidence, nextBatchEvidence, detailBatchEvidence, detail50Evidence, detail50bEvidence, detail50cEvidence, canonical, identities }) {
+export function validateHero15SoldierCommandBase({ evidence, lanceEvidence, batchEvidence, nextBatchEvidence, detailBatchEvidence, detail50Evidence, detail50bEvidence, detail50cEvidence, detail50dEvidence, canonical, identities }) {
   assert.equal(evidence.schemaVersion, 1);
   assert.deepEqual(evidence.source, {
     repository: 'LuceatLuxVestra42/langrisser-future-guide',
@@ -398,6 +452,7 @@ export function validateHero15SoldierCommandBase({ evidence, lanceEvidence, batc
     { name: 'detail50', records: DETAIL50_RECORDS },
     { name: 'detail50b', records: DETAIL50B_RECORDS },
     { name: 'detail50c', records: DETAIL50C_RECORDS },
+    { name: 'detail50d', records: DETAIL50D_RECORDS },
   ];
   const expectedIds = [heroId, lance.rawRecord.ID, ...groups.flatMap(group => group.records.map(row => row.id))];
   assert.equal(new Set(ids).size, ids.length, 'duplicate canonical heroId');
@@ -426,7 +481,9 @@ export function validateHero15SoldierCommandBase({ evidence, lanceEvidence, batc
   const detail50Rows = canonical.records.slice(detail50Start, detail50bStart);
   const detail50cStart = detail50bStart + DETAIL50B_RECORDS.length;
   const detail50bRows = canonical.records.slice(detail50bStart, detail50cStart);
-  const detail50cRows = canonical.records.slice(detail50cStart);
+  const detail50dStart = detail50cStart + DETAIL50C_RECORDS.length;
+  const detail50cRows = canonical.records.slice(detail50cStart, detail50dStart);
+  const detail50dRows = canonical.records.slice(detail50dStart);
   validateBatch(batchEvidence, batchRows, identities, lance.transformation, BATCH_RECORDS, BATCH_EVIDENCE);
   validateBatch(nextBatchEvidence, nextRows, identities, lance.transformation, NEXT_BATCH_RECORDS, NEXT_BATCH_EVIDENCE);
   // A canonical-only move crosses an evidence boundary. Report the first
@@ -436,6 +493,7 @@ export function validateHero15SoldierCommandBase({ evidence, lanceEvidence, batc
     [detail50Evidence, detail50Rows, DETAIL50_EVIDENCE, detail50Start],
     [detail50bEvidence, detail50bRows, DETAIL50B_EVIDENCE, detail50bStart],
     [detail50cEvidence, detail50cRows, DETAIL50C_EVIDENCE, detail50cStart],
+    [detail50dEvidence, detail50dRows, DETAIL50D_EVIDENCE, detail50dStart],
   ];
   for (const [batch, rows, path, start] of details) {
     const sources = rows.map(({ heroId }, position) => {
@@ -456,7 +514,7 @@ export function validateHero15SoldierCommandBase({ evidence, lanceEvidence, batc
       raw: locators,
       heroIdentity: `${EVIDENCE}#rawRecord/ID`,
       transformation: `${EVIDENCE}#transformationEvidence`,
-    } }, lanceRow, ...batchRows, ...nextRows, ...detailRows, ...detail50Rows, ...detail50bRows, ...detail50cRows],
+    } }, lanceRow, ...batchRows, ...nextRows, ...detailRows, ...detail50Rows, ...detail50bRows, ...detail50cRows, ...detail50dRows],
   }, 'Canonical must preserve and normalize the original Hero 15 and 16 rows and owner schema');
 }
 
