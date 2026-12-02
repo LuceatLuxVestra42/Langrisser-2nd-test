@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Heroes 15, 16, 17, 18, 20, 21, and 30 explicit ConfigDataHeroInfo.CastingLawTemplates_ID source references to ConfigDataCastingLawTemplateInfo.ID only; no cost, equipment, mastery, unlock, effect, or publication claims.",
+  "scope": "Heroes 15, 16, 17, 18, 20, 21, 30, 31, 34, 35, 36, 38, 39, 49, 51, 54, 57 explicit ConfigDataHeroInfo.CastingLawTemplates_ID source references to ConfigDataCastingLawTemplateInfo.ID only; no cost, equipment, mastery, unlock, effect, or publication claims.",
   "records": [
     {
       "heroId": 15,
@@ -298,6 +298,447 @@
       "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
       "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/3",
       "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json#/templateRecords/10/fields/ID"
+    },
+    {
+      "heroId": 31,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 0,
+      "templateId": 14,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/0",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/5/fields/ID"
+    },
+    {
+      "heroId": 31,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 12,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/4/fields/ID"
+    },
+    {
+      "heroId": 31,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 2,
+      "templateId": 37,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/2",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/11/fields/ID"
+    },
+    {
+      "heroId": 31,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 3,
+      "templateId": 40,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/3",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/13/fields/ID"
+    },
+    {
+      "heroId": 31,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 4,
+      "templateId": 41,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/4",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/14/fields/ID"
+    },
+    {
+      "heroId": 34,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 0,
+      "templateId": 4,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/0",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/2/fields/ID"
+    },
+    {
+      "heroId": 34,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 3,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/1/fields/ID"
+    },
+    {
+      "heroId": 34,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 2,
+      "templateId": 30,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/2",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/7/fields/ID"
+    },
+    {
+      "heroId": 34,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 3,
+      "templateId": 33,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/3",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/9/fields/ID"
+    },
+    {
+      "heroId": 34,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 4,
+      "templateId": 41,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/4",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/14/fields/ID"
+    },
+    {
+      "heroId": 35,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 0,
+      "templateId": 14,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/0",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/5/fields/ID"
+    },
+    {
+      "heroId": 35,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 12,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/4/fields/ID"
+    },
+    {
+      "heroId": 35,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 2,
+      "templateId": 37,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/2",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/11/fields/ID"
+    },
+    {
+      "heroId": 35,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 3,
+      "templateId": 40,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/3",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/13/fields/ID"
+    },
+    {
+      "heroId": 35,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 4,
+      "templateId": 41,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/4",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/14/fields/ID"
+    },
+    {
+      "heroId": 36,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 0,
+      "templateId": 4,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/0",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/2/fields/ID"
+    },
+    {
+      "heroId": 36,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 6,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/3/fields/ID"
+    },
+    {
+      "heroId": 36,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 2,
+      "templateId": 30,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/2",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/7/fields/ID"
+    },
+    {
+      "heroId": 36,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 3,
+      "templateId": 33,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/3",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/9/fields/ID"
+    },
+    {
+      "heroId": 36,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 4,
+      "templateId": 41,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/4",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/14/fields/ID"
+    },
+    {
+      "heroId": 38,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 0,
+      "templateId": 50,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/0",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/15/fields/ID"
+    },
+    {
+      "heroId": 38,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 29,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/6/fields/ID"
+    },
+    {
+      "heroId": 38,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 2,
+      "templateId": 32,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/2",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/8/fields/ID"
+    },
+    {
+      "heroId": 38,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 3,
+      "templateId": 41,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/3",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/14/fields/ID"
+    },
+    {
+      "heroId": 39,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 0,
+      "templateId": 4,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/0",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/2/fields/ID"
+    },
+    {
+      "heroId": 39,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 6,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/3/fields/ID"
+    },
+    {
+      "heroId": 39,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 2,
+      "templateId": 30,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/2",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/7/fields/ID"
+    },
+    {
+      "heroId": 39,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 3,
+      "templateId": 33,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/3",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/9/fields/ID"
+    },
+    {
+      "heroId": 39,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 4,
+      "templateId": 41,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/4",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/14/fields/ID"
+    },
+    {
+      "heroId": 49,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 0,
+      "templateId": 2,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/0",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/0/fields/ID"
+    },
+    {
+      "heroId": 49,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 4,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/2/fields/ID"
+    },
+    {
+      "heroId": 49,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 2,
+      "templateId": 30,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/2",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/7/fields/ID"
+    },
+    {
+      "heroId": 49,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 3,
+      "templateId": 33,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/3",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/9/fields/ID"
+    },
+    {
+      "heroId": 49,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 4,
+      "templateId": 41,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/4",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/14/fields/ID"
+    },
+    {
+      "heroId": 51,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 0,
+      "templateId": 14,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/0",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/5/fields/ID"
+    },
+    {
+      "heroId": 51,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 12,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/4/fields/ID"
+    },
+    {
+      "heroId": 51,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 2,
+      "templateId": 37,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/2",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/11/fields/ID"
+    },
+    {
+      "heroId": 51,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 3,
+      "templateId": 40,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/3",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/13/fields/ID"
+    },
+    {
+      "heroId": 51,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 4,
+      "templateId": 41,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/4",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/14/fields/ID"
+    },
+    {
+      "heroId": 54,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 0,
+      "templateId": 14,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/0",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/5/fields/ID"
+    },
+    {
+      "heroId": 54,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 12,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/4/fields/ID"
+    },
+    {
+      "heroId": 54,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 2,
+      "templateId": 36,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/2",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/10/fields/ID"
+    },
+    {
+      "heroId": 54,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 3,
+      "templateId": 39,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/3",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/12/fields/ID"
+    },
+    {
+      "heroId": 54,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 4,
+      "templateId": 41,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/4",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/14/fields/ID"
+    },
+    {
+      "heroId": 57,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 0,
+      "templateId": 14,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/9/fields/CastingLawTemplates_ID/0",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/5/fields/ID"
+    },
+    {
+      "heroId": 57,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 12,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/9/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/4/fields/ID"
+    },
+    {
+      "heroId": 57,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 2,
+      "templateId": 37,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/9/fields/CastingLawTemplates_ID/2",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/11/fields/ID"
+    },
+    {
+      "heroId": 57,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 3,
+      "templateId": 40,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/9/fields/CastingLawTemplates_ID/3",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/13/fields/ID"
+    },
+    {
+      "heroId": 57,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 4,
+      "templateId": 41,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/9/fields/CastingLawTemplates_ID/4",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/templateRecords/14/fields/ID"
     }
   ]
 }
