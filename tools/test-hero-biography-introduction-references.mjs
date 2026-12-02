@@ -31,4 +31,30 @@ assert.throws(() => validateBiographyReferences(wrongChapter), {
   message: 'Hero 1 biography Title discriminator mismatch',
 });
 validateBiographyReferences(baseline);
-console.log('Hero biography introduction reference tests: PASS (5 Heroes, alternate Information FK and chapter selection rejected)');
+
+const wrongJoin = structuredClone(baseline);
+const [hero7, hero8] = wrongJoin.nextEvidence.records;
+assert.deepEqual(hero7.heroInfo, { recordIndex: 6, fields: { ID: 7, HeroInformation_ID: 7 } });
+hero7.heroInfo.fields.HeroInformation_ID = 8;
+hero7.information = structuredClone(hero8.information);
+hero7.biographies = structuredClone(hero8.biographies);
+wrongJoin.owner.records[5].heroInformationId = 8;
+wrongJoin.owner.records[5].biographyId = 800;
+assert.throws(() => validateBiographyReferences(wrongJoin), {
+  message: 'Hero 7 HeroInformation_ID attribution mismatch',
+});
+
+for (const replacement of [15, 17]) {
+  const wrongBoundary = structuredClone(baseline);
+  assert.equal(wrongBoundary.owner.records.at(-1).heroId, 16);
+  wrongBoundary.owner.records.at(-1).heroId = replacement;
+  assert.throws(() => validateBiographyReferences(wrongBoundary), error =>
+    error.code === 'ERR_ASSERTION' && error.message.split('\n')[0] === 'Biography owner Hero order mismatch');
+}
+
+const wrongPilot = structuredClone(baseline);
+wrongPilot.evidence.records[4].heroInfo.fields.HeroInformation_ID = 7;
+assert.throws(() => validateBiographyReferences(wrongPilot), {
+  message: 'Hero 6 HeroInformation_ID attribution mismatch',
+});
+console.log('Hero biography introduction reference tests: PASS (15 Heroes, attribution, chapter and owner boundaries)');
