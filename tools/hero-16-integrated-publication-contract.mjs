@@ -545,7 +545,9 @@ export async function readLanceGoldSource(readJson) {
   requireGold(evidence.hero, { sourceArrayIndex:15, ID:16, CastingLawTemplates_ID:ids }, 'Hero source');
   const assignments = hero.records.filter(row => row.heroId === 16);
   requireGold(assignments.map(row => row.templateId), ids, 'Hero FK');
-  requireGold([hero.records.length,templates.records.length,references.records.length,costs.records.length,
+  // These five heroes have internal direct references only.
+  const sharedRows = hero.records.filter(row => ![17, 18, 20, 21, 30].includes(row.heroId));
+  requireGold([sharedRows.length,templates.records.length,references.records.length,costs.records.length,
     evidence.templates.length,evidence.levels.length], [10,9,90,90,4,40], 'shared population');
   const expectedSlots = [];
   for (const [i,[slot,labelKo,templateId,sourceArrayIndex,equipmentType,levelIds,positions]] of goldSlots.entries()) {

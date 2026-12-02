@@ -8,13 +8,18 @@ const levels = new Set([
   201, 202, 203, 204, 205, 10201, 10202, 10203, 10204, 10205,
 ]);
 
+const referenceBoundary = ' explicit ConfigDataHeroInfo.CastingLawTemplates_ID source references to ConfigDataCastingLawTemplateInfo.ID only; no cost, equipment, mastery, unlock, effect, or publication claims.';
+export const previousReferenceScope = 'Hero 15 and 16' + referenceBoundary;
+export const batchReferenceScope = 'Heroes 15, 16, 17, 18, 20, 21, and 30' + referenceBoundary;
+
 export function lianaCastingInput(path, document) {
   let records, sourceOrder;
   let scope = document.scope;
   switch (path) {
     case 'canonical/hero-casting-law-template-references.v1.json':
       records = document.records.filter(row => row.heroId === 15);
-      scope = scope.replace('Hero 15 and 16 explicit', 'Hero 15 explicit');
+      if (scope !== previousReferenceScope && scope !== batchReferenceScope) throw new Error('Casting Law reference owner scope mismatch');
+      scope = 'Hero 15' + referenceBoundary;
       break;
     case 'canonical/casting-law-template-raw-details.v1.json':
       records = document.records.filter(row => templates.includes(row.templateId));
