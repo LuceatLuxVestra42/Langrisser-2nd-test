@@ -12,13 +12,15 @@ const referenceBoundary = ' explicit ConfigDataHeroInfo.CastingLawTemplates_ID s
 export const previousReferenceScope = 'Hero 15 and 16' + referenceBoundary;
 export const batchReferenceScope = 'Heroes 15, 16, 17, 18, 20, 21, and 30' + referenceBoundary;
 
+export const tenHeroReferenceScope = 'Heroes 15, 16, 17, 18, 20, 21, 30, 31, 34, 35, 36, 38, 39, 49, 51, 54, 57' + referenceBoundary;
+
 export function lianaCastingInput(path, document) {
   let records, sourceOrder;
   let scope = document.scope;
   switch (path) {
     case 'canonical/hero-casting-law-template-references.v1.json':
       records = document.records.filter(row => row.heroId === 15);
-      if (scope !== previousReferenceScope && scope !== batchReferenceScope) throw new Error('Casting Law reference owner scope mismatch');
+      if (scope !== previousReferenceScope && scope !== batchReferenceScope && scope !== tenHeroReferenceScope) throw new Error('Casting Law reference owner scope mismatch');
       scope = 'Hero 15' + referenceBoundary;
       break;
     case 'canonical/casting-law-template-raw-details.v1.json':
