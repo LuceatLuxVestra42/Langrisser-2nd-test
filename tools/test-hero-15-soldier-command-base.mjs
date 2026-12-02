@@ -13,7 +13,7 @@ import { HERO_MINIMAL_DETAIL_TWENTY_BATCH_PUBLICATION_PATH } from './hero-minima
 import { HERO_MINIMAL_DETAIL_THIRTY_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-thirty-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-thirty-one-batch-contract.mjs';
 import { HERO_MINIMAL_DETAIL_FORTY_BATCH_PUBLICATION_PATH } from './hero-minimal-detail-forty-batch-contract.mjs';
-import { BATCH_EVIDENCE, NEXT_BATCH_EVIDENCE, DETAIL_BATCH_EVIDENCE, DETAIL50_EVIDENCE, CANONICAL, EVIDENCE, LANCE_EVIDENCE, loadInputs, validateHero15SoldierCommandBase } from './validate-hero-15-soldier-command-base.mjs';
+import { BATCH_EVIDENCE, NEXT_BATCH_EVIDENCE, DETAIL_BATCH_EVIDENCE, DETAIL50_EVIDENCE, DETAIL50B_EVIDENCE, CANONICAL, EVIDENCE, LANCE_EVIDENCE, loadInputs, validateHero15SoldierCommandBase } from './validate-hero-15-soldier-command-base.mjs';
 
 const baseline = await loadInputs();
 validateHero15SoldierCommandBase(baseline);
@@ -143,7 +143,7 @@ for (const [name, mutate, expected] of [...batchCases, ...newCases]) {
   assert.throws(() => validateHero15SoldierCommandBase(inputs), rejection(name, expected));
 }
 
-const inputPaths = [EVIDENCE, LANCE_EVIDENCE, BATCH_EVIDENCE, NEXT_BATCH_EVIDENCE, DETAIL_BATCH_EVIDENCE, DETAIL50_EVIDENCE, CANONICAL, 'canonical/hero-identities.v1.json'];
+const inputPaths = [EVIDENCE, LANCE_EVIDENCE, BATCH_EVIDENCE, NEXT_BATCH_EVIDENCE, DETAIL_BATCH_EVIDENCE, DETAIL50_EVIDENCE, DETAIL50B_EVIDENCE, CANONICAL, 'canonical/hero-identities.v1.json'];
 async function diskCase(name, paths, mutate, expected, checkEdited) {
   const root = await mkdtemp(join(tmpdir(), 'command-base-inputs-'));
   try {
@@ -159,7 +159,9 @@ async function diskCase(name, paths, mutate, expected, checkEdited) {
     const edits = originals.map(bytes => JSON.parse(bytes));
     mutate(...edits);
     for (const [index, target] of targets.entries()) {
+      assert.notDeepEqual(edits[index], JSON.parse(originals[index]), name);
       await writeFile(target, JSON.stringify(edits[index], null, 2) + '\n');
+      assert.deepEqual(JSON.parse(await readFile(target)), edits[index], name);
     }
     const changed = await loadInputs(root);
     if (checkEdited) checkEdited(changed);
@@ -171,12 +173,13 @@ async function diskCase(name, paths, mutate, expected, checkEdited) {
     const restored = await loadInputs(root);
     assert.deepEqual(restored, before);
     validateHero15SoldierCommandBase(restored);
-    assert.equal(restored.canonical.records.length, 97);
+    assert.equal(restored.canonical.records.length, 147);
     assert.equal(restored.canonical.records[46].heroId, 49);
     assert.equal(restored.detailBatchEvidence.records[29].rawRecord.ID, 49);
     assert.equal(restored.canonical.records[96].heroId, 102);
     assert.equal(restored.detail50Evidence.records[49].rawRecord.ID, 102);
-    console.log(name + ' restored input passed (97 heroes, final Hero 102)');
+    assert.equal(restored.canonical.records[146].heroId, 99167);
+    assert.equal(restored.detail50bEvidence.records[49].rawRecord.ID, 99167);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -208,6 +211,11 @@ const admittedIds = [
   67, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
   84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
   101, 102,
+  103, 104, 105, 106, 108, 109, 110, 111, 112, 113, 114, 115,
+  116, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129,
+  130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141,
+  142, 143, 144, 145, 146, 147, 148, 99161, 99162, 99163, 99164, 99165,
+  99166, 99167,
 ];
 assert.deepEqual(ids(originalRows), admittedIds);
 for (const [index, heroId, expected] of [
@@ -215,6 +223,7 @@ for (const [index, heroId, expected] of [
   [16, 18, /missing #400 canonical row for Hero 18; records\[16\] got heroId=19/],
   [46, 49, /missing #401 canonical row for Hero 49; records\[46\] got heroId=51/],
   [96, 102, /missing detail50 canonical row for Hero 102; records\[96\]/],
+  [97, 103, /missing detail50b canonical row for Hero 103; records\[97\] got heroId=104/],
 ]) {
   await diskCase('missing Hero ' + heroId, CANONICAL, ({ records }) => {
     assert.equal(records[index].heroId, heroId);
@@ -224,6 +233,7 @@ for (const [index, heroId, expected] of [
 }
 for (const [index, expected] of [
   [6, /canonical records\[6\] expected heroId=6, got heroId=7/],
+  [101, /canonical records\[101\] expected heroId=108, got heroId=109/],
   [46, /canonical records\[46\] expected heroId=49, got heroId=51/],
   [16, /canonical records\[16\] expected heroId=18, got heroId=19/],
 ]) {
@@ -233,7 +243,7 @@ for (const [index, expected] of [
       const original = position === index ? index + 1 : position === index + 1 ? index : position;
       assert.deepEqual(row, originalRows[original]);
     }
-    assert.equal(new Set(ids(records)).size, 97);
+    assert.equal(new Set(ids(records)).size, admittedIds.length);
   }, expected);
 }
 
@@ -253,34 +263,85 @@ await diskCase('exchange Heroes 49 and 51 across admissions', [DETAIL_BATCH_EVID
   }, /^canonical records\[46\] expected heroId=49, got heroId=51(?:\n|$)/, inputs => {
     assert.deepEqual(inputs.detailBatchEvidence.records[29], baseline.detail50Evidence.records[0]);
     assert.deepEqual(inputs.detail50Evidence.records[0], baseline.detailBatchEvidence.records[29]);
-    assert.equal(new Set(ids(inputs.canonical.records)).size, 97);
+    assert.equal(new Set(ids(inputs.canonical.records)).size, admittedIds.length);
   });
 
 const detail50Files = [DETAIL50_EVIDENCE, CANONICAL];
-const record49 = DETAIL50_EVIDENCE + '#/records/49/rawRecord/';
-const silinka = {
-  recordIndex: 100, recordLocator: 'data/configdata/ConfigDataHeroInfo.json#/100',
-  heroIdentity: registryPath + '#heroId=103',
-  rawRecord: { ID: 103, HPCmd_INI: 1500, ATCmd_INI: 1000, MagicDFCmd_INI: 500 },
-  absentFields: ['DFCmd_INI'],
+await diskCase('exchange Heroes 102 and 103 across admissions', [DETAIL50_EVIDENCE, DETAIL50B_EVIDENCE, CANONICAL],
+  (previous, current, canonical) => {
+    [previous.records[49], current.records[0]] = [current.records[0], previous.records[49]];
+    canonical.records[96] = ownerAt(originalRows[97], DETAIL50_EVIDENCE, 49);
+    canonical.records[97] = ownerAt(originalRows[96], DETAIL50B_EVIDENCE, 0);
+  }, /^canonical records\[96\] expected heroId=102, got heroId=103(?:\n|$)/, inputs => {
+    assert.deepEqual(inputs.detail50Evidence.records[49], baseline.detail50bEvidence.records[0]);
+    assert.deepEqual(inputs.detail50bEvidence.records[0], baseline.detail50Evidence.records[49]);
+    assert.equal(inputs.canonical.records.length, admittedIds.length);
+    assert.deepEqual(new Set(ids(inputs.canonical.records)), new Set(admittedIds));
+  });
+
+const detail50bFiles = [DETAIL50B_EVIDENCE, CANONICAL];
+const nextEligible = {
+  recordIndex: 150, recordLocator: 'data/configdata/ConfigDataHeroInfo.json#/150',
+  heroIdentity: registryPath + '#heroId=99168',
+  rawRecord: { ID: 99168, HPCmd_INI: 1000, DFCmd_INI: 500, MagicDFCmd_INI: 1500 },
+  absentFields: ['ATCmd_INI'],
 };
-const silinkaOwner = {
-  heroId: 103, raw: { hp: 1500, at: 1000, magicDf: 500 }, base: { hp: 15, at: 10, magicDf: 5 },
+const pointer = DETAIL50B_EVIDENCE + '#/records/49/rawRecord/';
+const nextOwner = {
+  heroId: 99168, raw: { hp: 1000, df: 500, magicDf: 1500 }, base: { hp: 10, df: 5, magicDf: 15 },
   provenance: {
-    raw: { hp: record49 + 'HPCmd_INI', at: record49 + 'ATCmd_INI', magicDf: record49 + 'MagicDFCmd_INI' },
-    heroIdentity: record49 + 'ID', transformation: DETAIL50_EVIDENCE + '#/transformation',
+    raw: { hp: pointer + 'HPCmd_INI', df: pointer + 'DFCmd_INI', magicDf: pointer + 'MagicDFCmd_INI' },
+    heroIdentity: pointer + 'ID', transformation: DETAIL50B_EVIDENCE + '#/transformation',
   },
 };
-await diskCase('next eligible Hero 103 replaces Hero 102', detail50Files, (evidence, canonical) => {
-  evidence.records[49] = silinka;
-  canonical.records[96] = silinkaOwner;
-}, /^canonical records\[96\] expected heroId=102, got heroId=103(?:\n|$)/, inputs => {
-  assert.deepEqual(inputs.detail50Evidence, { ...baseline.detail50Evidence,
-    records: [...baseline.detail50Evidence.records.slice(0, 49), silinka] });
-  assert.deepEqual(inputs.canonical, { ...baseline.canonical, records: [...originalRows.slice(0, 96), silinkaOwner] });
-  assert.equal(new Set(ids(inputs.canonical.records)).size, 97);
-  assert.equal(inputs.identities.records[97].heroId, 103);
+await diskCase('next eligible Hero 99168 replaces Hero 99167', detail50bFiles, (evidence, canonical) => {
+  evidence.records[49] = nextEligible;
+  canonical.records[146] = nextOwner;
+}, /^canonical records\[146\] expected heroId=99167, got heroId=99168(?:\n|$)/, inputs => {
+  assert.deepEqual(inputs.detail50bEvidence.records, [...baseline.detail50bEvidence.records.slice(0, 49), nextEligible]);
+  assert.deepEqual(inputs.canonical.records, [...originalRows.slice(0, 146), nextOwner]);
+  assert.equal(new Set(ids(inputs.canonical.records)).size, admittedIds.length);
+  assert.equal(inputs.identities.records.filter(row => row.heroId === 99168).length, 1);
 });
+
+await diskCase('duplicate Hero 103', CANONICAL, canonical => {
+  canonical.records[98] = canonical.records[97];
+}, /duplicate canonical heroId/);
+await diskCase('missing Hero 103 registry endpoint', registryPath, registry => {
+  registry.records = registry.records.filter(row => row.heroId !== 103);
+}, /Hero 103 registered endpoint/);
+await diskCase('detail50b source SHA-256', DETAIL50B_EVIDENCE, evidence => {
+  evidence.source.sha256 = '0'.repeat(64);
+}, /99166-99167\.v1\.json batch source pin sha256/);
+await diskCase('Hero 108 at equal-valued Hero 109 source position', DETAIL50B_EVIDENCE, ({ records }) => {
+  const row = records[4];
+  row.recordIndex = records[5].recordIndex;
+  row.recordLocator = records[5].recordLocator;
+}, /Hero 108 source index: expected \/104\/ID=108, got \/105\/ID=109/);
+await diskCase('Hero 108 HP attributed to equal-valued Hero 109', CANONICAL, ({ records }) => {
+  assert.deepEqual(records[101].raw, records[102].raw);
+  records[101].provenance.raw.hp = records[102].provenance.raw.hp;
+}, /Hero 108 hp expected .*records\/4\/rawRecord\/HPCmd_INI, got .*records\/5\/rawRecord\/HPCmd_INI/);
+await diskCase('Hero 103 coordinated HP edit', detail50bFiles, (evidence, canonical) => {
+  evidence.records[0].rawRecord.HPCmd_INI = 1000;
+  canonical.records[97].raw.hp = 1000;
+  canonical.records[97].base.hp = 10;
+}, /Hero 103 HPCmd_INI source value: \/100\/HPCmd_INI=1500/);
+await diskCase('Hero 103 string HP', DETAIL50B_EVIDENCE, ({ records }) => {
+  records[0].rawRecord.HPCmd_INI = '1500';
+}, /Hero 103 HPCmd_INI integer/);
+await diskCase('Hero 103 wrong normalization', CANONICAL, ({ records }) => {
+  records[97].base.hp = records[97].raw.hp / 10;
+}, /Hero 103 hp normalized percentage: raw \/ 100/);
+await diskCase('Hero 103 absent defense becomes zero', DETAIL50B_EVIDENCE, ({ records }) => {
+  records[0].rawRecord.DFCmd_INI = 0;
+}, /Hero 103 source field set[\s\S]*DFCmd_INI/);
+await diskCase('Hero 103 absent defense becomes null', CANONICAL, ({ records }) => {
+  records[97].raw.df = null;
+}, /Hero 103 raw keys[\s\S]*df/);
+await diskCase('Hero 103 defense absence omitted', DETAIL50B_EVIDENCE, ({ records }) => {
+  records[0].absentFields = [];
+}, /Hero 103 absent fields[\s\S]*DFCmd_INI/);
 
 await diskCase('detail30 SHA-256', DETAIL_BATCH_EVIDENCE, evidence => {
   evidence.source.sha256 = '0'.repeat(64);
@@ -417,26 +478,13 @@ try {
       await writeFile(path, bytes);
     }, /bytes differ.*skin-asset-publication-contract\.mjs/],
     ['renamed path', dir => rename(join(dir, 'skin-asset-publication-contract.mjs'), join(dir, 'renamed.js')), /allowlist mismatch/],
-    ['detail50 internal evidence added', async dir => {
-      const target = join(dir, DETAIL50_EVIDENCE);
-      await mkdir(dirname(target), { recursive: true });
-      await copyFile(DETAIL50_EVIDENCE, target);
-    }, /Unexpected public directory: evidence/],
-    ['detail30 internal evidence added', async dir => {
-      const target = join(dir, DETAIL_BATCH_EVIDENCE);
-      await mkdir(dirname(target), { recursive: true });
-      await copyFile(DETAIL_BATCH_EVIDENCE, target);
-    }, /Unexpected public directory: evidence/],
-    ['new internal evidence added', async dir => {
-      const target = join(dir, NEXT_BATCH_EVIDENCE);
-      await mkdir(dirname(target), { recursive: true });
-      await copyFile(NEXT_BATCH_EVIDENCE, target);
-    }, /Unexpected public directory: evidence/],
-    ['internal evidence added', async dir => {
-      const target = join(dir, BATCH_EVIDENCE);
-      await mkdir(dirname(target), { recursive: true });
-      await copyFile(BATCH_EVIDENCE, target);
-    }, /Unexpected public directory: evidence/],
+    ...[BATCH_EVIDENCE, NEXT_BATCH_EVIDENCE, DETAIL_BATCH_EVIDENCE, DETAIL50_EVIDENCE, DETAIL50B_EVIDENCE]
+      .map(path => [path.split('/').at(-1), async dir => {
+        const target = join(dir, path);
+        await mkdir(dirname(target), { recursive: true });
+        await copyFile(path, target);
+        assert.deepEqual(await readFile(target), await readFile(path));
+      }, /Unexpected public directory: evidence/]),
   ];
   for (const [name, mutate, expected] of packageCases) {
     const dir = join(packageRoot, name);
@@ -444,7 +492,9 @@ try {
     await verify(dir);
     await mutate(dir);
     await assert.rejects(() => verify(dir), rejection(name, expected));
-
+    await rm(dir, { recursive: true });
+    await cp(output, dir, { recursive: true });
+    await verify(dir);
   }
 } finally {
   await rm(packageRoot, { recursive: true, force: true });

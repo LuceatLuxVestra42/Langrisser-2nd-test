@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataHeroInfo.json",
+    "byteLength": 16894185,
+    "gitBlobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+    "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+  },
+  "records": [
+    {
+      "recordIndex": 100,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/100",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=103",
+      "rawRecord": {
+        "ID": 103,
+        "HPCmd_INI": 1500,
+        "ATCmd_INI": 1000,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": [
+        "DFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 101,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/101",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=104",
+      "rawRecord": {
+        "ID": 104,
+        "ATCmd_INI": 1500,
+        "MagicDFCmd_INI": 1500
+      },
+      "absentFields": [
+        "HPCmd_INI",
+        "DFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 102,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/102",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=105",
+      "rawRecord": {
+        "ID": 105,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 1500
+      },
+      "absentFields": [
+        "HPCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 103,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/103",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=106",
+      "rawRecord": {
+        "ID": 106,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 500,
+        "MagicDFCmd_INI": 1500
+      },
+      "absentFields": [
+        "DFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 104,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/104",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=108",
+      "rawRecord": {
+        "ID": 108,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 105,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/105",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=109",
+      "rawRecord": {
+        "ID": 109,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 106,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/106",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=110",
+      "rawRecord": {
+        "ID": 110,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 107,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/107",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=111",
+      "rawRecord": {
+        "ID": 111,
+        "HPCmd_INI": 1500,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 1000
+      },
+      "absentFields": [
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 108,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/108",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=112",
+      "rawRecord": {
+        "ID": 112,
+        "HPCmd_INI": 2000,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 1500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 109,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/109",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=113",
+      "rawRecord": {
+        "ID": 113,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": [
+        "HPCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 110,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/110",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=114",
+      "rawRecord": {
+        "ID": 114,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": [
+        "HPCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 111,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/111",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=115",
+      "rawRecord": {
+        "ID": 115,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 500
+      },
+      "absentFields": [
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 112,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/112",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=116",
+      "rawRecord": {
+        "ID": 116,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": [
+        "HPCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 113,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/113",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=118",
+      "rawRecord": {
+        "ID": 118,
+        "HPCmd_INI": 1500,
+        "DFCmd_INI": 1500
+      },
+      "absentFields": [
+        "ATCmd_INI",
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 114,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/114",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=119",
+      "rawRecord": {
+        "ID": 119,
+        "ATCmd_INI": 1500,
+        "MagicDFCmd_INI": 1500
+      },
+      "absentFields": [
+        "HPCmd_INI",
+        "DFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 115,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/115",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=120",
+      "rawRecord": {
+        "ID": 120,
+        "HPCmd_INI": 1500,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 116,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/116",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=121",
+      "rawRecord": {
+        "ID": 121,
+        "ATCmd_INI": 1500,
+        "MagicDFCmd_INI": 1500
+      },
+      "absentFields": [
+        "HPCmd_INI",
+        "DFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 117,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/117",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=122",
+      "rawRecord": {
+        "ID": 122,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 1500
+      },
+      "absentFields": [
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 118,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/118",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=123",
+      "rawRecord": {
+        "ID": 123,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 119,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/119",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=124",
+      "rawRecord": {
+        "ID": 124,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 120,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/120",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=125",
+      "rawRecord": {
+        "ID": 125,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 121,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/121",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=126",
+      "rawRecord": {
+        "ID": 126,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 122,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/122",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=127",
+      "rawRecord": {
+        "ID": 127,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 123,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/123",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=129",
+      "rawRecord": {
+        "ID": 129,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 124,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/124",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=130",
+      "rawRecord": {
+        "ID": 130,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 1500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": [
+        "HPCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 125,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/125",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=131",
+      "rawRecord": {
+        "ID": 131,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 126,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/126",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=132",
+      "rawRecord": {
+        "ID": 132,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 127,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/127",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=133",
+      "rawRecord": {
+        "ID": 133,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 128,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/128",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=134",
+      "rawRecord": {
+        "ID": 134,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 129,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/129",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=135",
+      "rawRecord": {
+        "ID": 135,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 130,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/130",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=136",
+      "rawRecord": {
+        "ID": 136,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 131,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/131",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=137",
+      "rawRecord": {
+        "ID": 137,
+        "HPCmd_INI": 1500,
+        "ATCmd_INI": 1500
+      },
+      "absentFields": [
+        "DFCmd_INI",
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 132,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/132",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=138",
+      "rawRecord": {
+        "ID": 138,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 1000
+      },
+      "absentFields": [
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 133,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/133",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=139",
+      "rawRecord": {
+        "ID": 139,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": [
+        "DFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 134,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/134",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=140",
+      "rawRecord": {
+        "ID": 140,
+        "HPCmd_INI": 1500,
+        "ATCmd_INI": 1500
+      },
+      "absentFields": [
+        "DFCmd_INI",
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 135,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/135",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=141",
+      "rawRecord": {
+        "ID": 141,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 136,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/136",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=142",
+      "rawRecord": {
+        "ID": 142,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 137,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/137",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=143",
+      "rawRecord": {
+        "ID": 143,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 138,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/138",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=144",
+      "rawRecord": {
+        "ID": 144,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 1500
+      },
+      "absentFields": [
+        "HPCmd_INI",
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 139,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/139",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=145",
+      "rawRecord": {
+        "ID": 145,
+        "HPCmd_INI": 500,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": [
+        "ATCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 140,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/140",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=146",
+      "rawRecord": {
+        "ID": 146,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 1500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": [
+        "HPCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 141,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/141",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=147",
+      "rawRecord": {
+        "ID": 147,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 1000,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 142,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/142",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=148",
+      "rawRecord": {
+        "ID": 148,
+        "HPCmd_INI": 1500,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 500
+      },
+      "absentFields": [
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 143,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/143",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=99161",
+      "rawRecord": {
+        "ID": 99161,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 1000
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 144,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/144",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=99162",
+      "rawRecord": {
+        "ID": 99162,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 500
+      },
+      "absentFields": [
+        "MagicDFCmd_INI"
+      ]
+    },
+    {
+      "recordIndex": 145,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/145",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=99163",
+      "rawRecord": {
+        "ID": 99163,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 146,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/146",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=99164",
+      "rawRecord": {
+        "ID": 99164,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 1500,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 147,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/147",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=99165",
+      "rawRecord": {
+        "ID": 99165,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 148,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/148",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=99166",
+      "rawRecord": {
+        "ID": 99166,
+        "HPCmd_INI": 1000,
+        "ATCmd_INI": 1000,
+        "DFCmd_INI": 500,
+        "MagicDFCmd_INI": 500
+      },
+      "absentFields": []
+    },
+    {
+      "recordIndex": 149,
+      "recordLocator": "data/configdata/ConfigDataHeroInfo.json#/149",
+      "heroIdentity": "canonical/hero-identities.v1.json#heroId=99167",
+      "rawRecord": {
+        "ID": 99167,
+        "HPCmd_INI": 500,
+        "ATCmd_INI": 500,
+        "DFCmd_INI": 1500
+      },
+      "absentFields": [
+        "MagicDFCmd_INI"
+      ]
+    }
+  ],
+  "transformation": {
+    "commit": "57fb1b1262f475d24a3ddd8dc0d5883c2eabe4ff",
+    "path": "data/contracts/hero-soldier-command-base.v1.json",
+    "gitBlobSha1": "e7f2546945db23d5cc23c7707645100acc10c52f",
+    "locator": "#projection/normalization",
+    "divisor": 100
+  }
+}
