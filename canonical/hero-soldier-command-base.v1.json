@@ -5537,6 +5537,464 @@
         "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99218-through-99267.v1.json#/records/49/rawRecord/ID",
         "transformation": "evidence/source/configdata/hero-soldier-command-base-99218-through-99267.v1.json#/transformation"
       }
+    },
+    {
+      "heroId": 99268,
+      "raw": {
+        "hp": 1000,
+        "at": 1500,
+        "df": 500
+      },
+      "base": {
+        "hp": 10,
+        "at": 15,
+        "df": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/0/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/0/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/0/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/0/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99269,
+      "raw": {
+        "at": 1000,
+        "df": 500,
+        "magicDf": 1500
+      },
+      "base": {
+        "at": 10,
+        "df": 5,
+        "magicDf": 15
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/1/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/1/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/1/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/1/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99270,
+      "raw": {
+        "at": 1500,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "at": 15,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/2/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/2/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/2/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/2/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99271,
+      "raw": {
+        "at": 500,
+        "df": 500,
+        "magicDf": 2000
+      },
+      "base": {
+        "at": 5,
+        "df": 5,
+        "magicDf": 20
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/3/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/3/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/3/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/3/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99272,
+      "raw": {
+        "at": 1500,
+        "df": 1500,
+        "magicDf": 500
+      },
+      "base": {
+        "at": 15,
+        "df": 15,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/4/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/4/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/4/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/4/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99273,
+      "raw": {
+        "hp": 1000,
+        "at": 1500,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 10,
+        "at": 15,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/5/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/5/rawRecord/ATCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/5/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/5/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99274,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "magicDf": 1500
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "magicDf": 15
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/6/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/6/rawRecord/ATCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/6/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/6/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99275,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/7/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/7/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/7/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/7/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/7/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99276,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 500,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 5,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/8/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/8/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/8/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/8/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/8/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99277,
+      "raw": {
+        "at": 1500,
+        "df": 500,
+        "magicDf": 1000
+      },
+      "base": {
+        "at": 15,
+        "df": 5,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/9/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/9/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/9/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/9/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99278,
+      "raw": {
+        "hp": 500,
+        "at": 1500,
+        "df": 1000
+      },
+      "base": {
+        "hp": 5,
+        "at": 15,
+        "df": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/10/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/10/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/10/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/10/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99279,
+      "raw": {
+        "at": 1000,
+        "df": 1000,
+        "magicDf": 1000
+      },
+      "base": {
+        "at": 10,
+        "df": 10,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/11/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/11/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/11/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/11/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99280,
+      "raw": {
+        "hp": 1000,
+        "at": 1500,
+        "df": 500
+      },
+      "base": {
+        "hp": 10,
+        "at": 15,
+        "df": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/12/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/12/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/12/rawRecord/DFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/12/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99281,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 500,
+        "magicDf": 2000
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 5,
+        "magicDf": 20
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/13/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/13/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/13/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/13/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/13/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99282,
+      "raw": {
+        "at": 1500,
+        "df": 500,
+        "magicDf": 1000
+      },
+      "base": {
+        "at": 15,
+        "df": 5,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/14/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/14/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/14/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/14/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99283,
+      "raw": {
+        "hp": 1000,
+        "at": 1000,
+        "df": 500,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 10,
+        "at": 10,
+        "df": 5,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/15/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/15/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/15/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/15/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/15/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99284,
+      "raw": {
+        "at": 1500,
+        "df": 500,
+        "magicDf": 1000
+      },
+      "base": {
+        "at": 15,
+        "df": 5,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/16/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/16/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/16/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/16/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99285,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 1000,
+        "magicDf": 500
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 10,
+        "magicDf": 5
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/17/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/17/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/17/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/17/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/17/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99286,
+      "raw": {
+        "hp": 500,
+        "at": 1000,
+        "df": 500,
+        "magicDf": 1000
+      },
+      "base": {
+        "hp": 5,
+        "at": 10,
+        "df": 5,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "hp": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/18/rawRecord/HPCmd_INI",
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/18/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/18/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/18/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/18/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
+    },
+    {
+      "heroId": 99287,
+      "raw": {
+        "at": 1500,
+        "df": 1000,
+        "magicDf": 1000
+      },
+      "base": {
+        "at": 15,
+        "df": 10,
+        "magicDf": 10
+      },
+      "provenance": {
+        "raw": {
+          "at": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/19/rawRecord/ATCmd_INI",
+          "df": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/19/rawRecord/DFCmd_INI",
+          "magicDf": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/19/rawRecord/MagicDFCmd_INI"
+        },
+        "heroIdentity": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/records/19/rawRecord/ID",
+        "transformation": "evidence/source/configdata/hero-soldier-command-base-99268-through-99287.v1.json#/transformation"
+      }
     }
   ]
 }
