@@ -532,6 +532,14 @@ function requireGold(actual, expected, claim) {
   if (!isDeepStrictEqual(actual, expected)) throw new Error('Lance gold ' + claim + ' mismatch');
 }
 
+// Only the internal direct-reference batches are excluded from the shared population.
+const internalReferenceHeroes = new Set([
+  17, 18, 20, 21, 30,
+  31, 34, 35, 36, 38, 39, 49, 51, 54, 57,
+  1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 19, 22,
+  23, 24, 25, 26, 27, 28, 29, 32, 33, 37, 40, 41, 42, 43, 44,
+]);
+
 export async function readLanceGoldSource(readJson) {
   const [hero, templates, references, costs, evidence] = await Promise.all([...goldInputs, goldEvidence].map(path => readJson(path)));
   requireGold(evidence.sourceBlobs, {
@@ -545,8 +553,7 @@ export async function readLanceGoldSource(readJson) {
   requireGold(evidence.hero, { sourceArrayIndex:15, ID:16, CastingLawTemplates_ID:ids }, 'Hero source');
   const assignments = hero.records.filter(row => row.heroId === 16);
   requireGold(assignments.map(row => row.templateId), ids, 'Hero FK');
-  // Both admitted batches have internal direct references only.
-  const sharedRows = hero.records.filter(row => ![17, 18, 20, 21, 30, 31, 34, 35, 36, 38, 39, 49, 51, 54, 57].includes(row.heroId));
+  const sharedRows = hero.records.filter(row => !internalReferenceHeroes.has(row.heroId));
   requireGold([sharedRows.length,templates.records.length,references.records.length,costs.records.length,
     evidence.templates.length,evidence.levels.length], [10,9,90,90,4,40], 'shared population');
   const expectedSlots = [];
