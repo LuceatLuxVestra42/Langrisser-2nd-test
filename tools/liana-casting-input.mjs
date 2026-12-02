@@ -20,7 +20,9 @@ const fiftyHeroPopulation = thirtyHeroPopulation + ', 45, 47, 48, 52, 53, 55, 56
 export const fiftyHeroReferenceScope = fiftyHeroPopulation + referenceBoundary;
 const populationThrough99167 = fiftyHeroPopulation + ', 103, 104, 105, 106, 108, 109, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 99161, 99162, 99163, 99164, 99165, 99166, 99167';
 export const referenceScopeThrough99167 = populationThrough99167 + referenceBoundary;
-export const referenceScopeThrough99217 = populationThrough99167 + ', 99168, 99169, 99170, 99171, 99172, 99173, 99174, 99175, 99176, 99177, 99178, 99179, 99180, 99181, 99182, 99183, 99184, 99185, 99186, 99187, 99188, 99189, 99190, 99191, 99192, 99193, 99194, 99195, 99196, 99197, 99198, 99199, 99200, 99201, 99202, 99203, 99204, 99205, 99206, 99207, 99208, 99209, 99210, 99211, 99212, 99213, 99214, 99215, 99216, 99217' + referenceBoundary;
+const populationThrough99217 = populationThrough99167 + ', 99168, 99169, 99170, 99171, 99172, 99173, 99174, 99175, 99176, 99177, 99178, 99179, 99180, 99181, 99182, 99183, 99184, 99185, 99186, 99187, 99188, 99189, 99190, 99191, 99192, 99193, 99194, 99195, 99196, 99197, 99198, 99199, 99200, 99201, 99202, 99203, 99204, 99205, 99206, 99207, 99208, 99209, 99210, 99211, 99212, 99213, 99214, 99215, 99216, 99217';
+export const referenceScopeThrough99217 = populationThrough99217 + referenceBoundary;
+export const referenceScopeThrough99267 = populationThrough99217 + ', 99218, 99219, 99220, 99221, 99222, 99223, 99224, 99225, 99226, 99227, 99228, 99229, 99230, 99231, 99232, 99233, 99234, 99235, 99236, 99237, 99238, 99239, 99240, 99241, 99242, 99243, 99244, 99245, 99246, 99247, 99248, 99249, 99250, 99251, 99252, 99253, 99254, 99255, 99256, 99257, 99258, 99259, 99260, 99261, 99262, 99263, 99264, 99265, 99266, 99267' + referenceBoundary;
 
 export function lianaCastingInput(path, document) {
   let records, sourceOrder;
@@ -28,7 +30,7 @@ export function lianaCastingInput(path, document) {
   switch (path) {
     case 'canonical/hero-casting-law-template-references.v1.json':
       records = document.records.filter(row => row.heroId === 15);
-      if (scope !== previousReferenceScope && scope !== batchReferenceScope && scope !== tenHeroReferenceScope && scope !== thirtyHeroReferenceScope && scope !== fiftyHeroReferenceScope && scope !== referenceScopeThrough99167 && scope !== referenceScopeThrough99217) throw new Error('Casting Law reference owner scope mismatch');
+      if (scope !== previousReferenceScope && scope !== batchReferenceScope && scope !== tenHeroReferenceScope && scope !== thirtyHeroReferenceScope && scope !== fiftyHeroReferenceScope && scope !== referenceScopeThrough99167 && scope !== referenceScopeThrough99217 && scope !== referenceScopeThrough99267) throw new Error('Casting Law reference owner scope mismatch');
       scope = 'Hero 15' + referenceBoundary;
       break;
     case 'canonical/casting-law-template-raw-details.v1.json':
