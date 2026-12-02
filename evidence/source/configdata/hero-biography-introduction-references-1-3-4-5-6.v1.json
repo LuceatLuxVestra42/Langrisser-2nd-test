@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "files": [
+      {
+        "path": "data/configdata/ConfigDataHeroInfo.json",
+        "recordCount": 28789,
+        "byteLength": 16894185,
+        "blobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+        "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+      },
+      {
+        "path": "data/configdata/ConfigDataHeroInformationInfo.json",
+        "recordCount": 291,
+        "byteLength": 313302,
+        "blobSha1": "49aef6be8ea1a65d5725c16a05dab94fffa73f92",
+        "sha256": "ee9f81f161f79939e771b16db97329bfaa45872edad0ecbf9dd9285587ebad7e"
+      },
+      {
+        "path": "data/configdata/ConfigDataHeroBiographyInfo.json",
+        "recordCount": 1633,
+        "byteLength": 928674,
+        "blobSha1": "e11623eaa9a1cbe089520e7c50c6516213fdbf00",
+        "sha256": "cdcc59260b199f36b1a6b96dfe9e767b597f721779100d204e160fe23f8024a0"
+      }
+    ]
+  },
+  "records": [
+    {
+      "heroInfo": {
+        "recordIndex": 1,
+        "fields": {
+          "ID": 1,
+          "HeroInformation_ID": 1
+        }
+      },
+      "information": {
+        "recordIndex": 0,
+        "fields": {
+          "ID": 1,
+          "HeroBiographies_ID": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106
+          ]
+        }
+      },
+      "biographies": [
+        {
+          "recordIndex": 0,
+          "fields": {
+            "ID": 100,
+            "Title": "英雄简介"
+          }
+        },
+        {
+          "recordIndex": 1,
+          "fields": {
+            "ID": 101,
+            "Title": "英雄传记·一"
+          }
+        },
+        {
+          "recordIndex": 2,
+          "fields": {
+            "ID": 102,
+            "Title": "英雄传记·二"
+          }
+        },
+        {
+          "recordIndex": 3,
+          "fields": {
+            "ID": 103,
+            "Title": "英雄传记·三"
+          }
+        },
+        {
+          "recordIndex": 4,
+          "fields": {
+            "ID": 104,
+            "Title": "英雄传记·四"
+          }
+        },
+        {
+          "recordIndex": 5,
+          "fields": {
+            "ID": 105,
+            "Title": "英雄传记·五"
+          }
+        },
+        {
+          "recordIndex": 6,
+          "fields": {
+            "ID": 106,
+            "Title": "英雄传记·六"
+          }
+        }
+      ]
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 2,
+        "fields": {
+          "ID": 3,
+          "HeroInformation_ID": 3
+        }
+      },
+      "information": {
+        "recordIndex": 2,
+        "fields": {
+          "ID": 3,
+          "HeroBiographies_ID": [
+            300,
+            301,
+            302,
+            303,
+            304,
+            305,
+            306
+          ]
+        }
+      },
+      "biographies": [
+        {
+          "recordIndex": 7,
+          "fields": {
+            "ID": 300,
+            "Title": "英雄简介"
+          }
+        },
+        {
+          "recordIndex": 8,
+          "fields": {
+            "ID": 301,
+            "Title": "英雄传记·一"
+          }
+        },
+        {
+          "recordIndex": 9,
+          "fields": {
+            "ID": 302,
+            "Title": "英雄传记·二"
+          }
+        },
+        {
+          "recordIndex": 10,
+          "fields": {
+            "ID": 303,
+            "Title": "英雄传记·三"
+          }
+        },
+        {
+          "recordIndex": 11,
+          "fields": {
+            "ID": 304,
+            "Title": "英雄传记·四"
+          }
+        },
+        {
+          "recordIndex": 12,
+          "fields": {
+            "ID": 305,
+            "Title": "英雄传记·五"
+          }
+        },
+        {
+          "recordIndex": 13,
+          "fields": {
+            "ID": 306,
+            "Title": "英雄传记·六"
+          }
+        }
+      ]
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 3,
+        "fields": {
+          "ID": 4,
+          "HeroInformation_ID": 4
+        }
+      },
+      "information": {
+        "recordIndex": 3,
+        "fields": {
+          "ID": 4,
+          "HeroBiographies_ID": [
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406
+          ]
+        }
+      },
+      "biographies": [
+        {
+          "recordIndex": 14,
+          "fields": {
+            "ID": 400,
+            "Title": "英雄简介"
+          }
+        },
+        {
+          "recordIndex": 15,
+          "fields": {
+            "ID": 401,
+            "Title": "英雄传记·一"
+          }
+        },
+        {
+          "recordIndex": 16,
+          "fields": {
+            "ID": 402,
+            "Title": "英雄传记·二"
+          }
+        },
+        {
+          "recordIndex": 17,
+          "fields": {
+            "ID": 403,
+            "Title": "英雄传记·三"
+          }
+        },
+        {
+          "recordIndex": 18,
+          "fields": {
+            "ID": 404,
+            "Title": "英雄传记·四"
+          }
+        },
+        {
+          "recordIndex": 19,
+          "fields": {
+            "ID": 405,
+            "Title": "英雄传记·五"
+          }
+        },
+        {
+          "recordIndex": 20,
+          "fields": {
+            "ID": 406,
+            "Title": "英雄传记·六"
+          }
+        }
+      ]
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 4,
+        "fields": {
+          "ID": 5,
+          "HeroInformation_ID": 5
+        }
+      },
+      "information": {
+        "recordIndex": 4,
+        "fields": {
+          "ID": 5,
+          "HeroBiographies_ID": [
+            500,
+            501,
+            502,
+            503,
+            504,
+            505
+          ]
+        }
+      },
+      "biographies": [
+        {
+          "recordIndex": 21,
+          "fields": {
+            "ID": 500,
+            "Title": "英雄简介"
+          }
+        },
+        {
+          "recordIndex": 22,
+          "fields": {
+            "ID": 501,
+            "Title": "英雄传记·一"
+          }
+        },
+        {
+          "recordIndex": 23,
+          "fields": {
+            "ID": 502,
+            "Title": "英雄传记·二"
+          }
+        },
+        {
+          "recordIndex": 24,
+          "fields": {
+            "ID": 503,
+            "Title": "英雄传记·三"
+          }
+        },
+        {
+          "recordIndex": 25,
+          "fields": {
+            "ID": 504,
+            "Title": "英雄传记·四"
+          }
+        },
+        {
+          "recordIndex": 26,
+          "fields": {
+            "ID": 505,
+            "Title": "英雄传记·五"
+          }
+        }
+      ]
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 5,
+        "fields": {
+          "ID": 6,
+          "HeroInformation_ID": 6
+        }
+      },
+      "information": {
+        "recordIndex": 5,
+        "fields": {
+          "ID": 6,
+          "HeroBiographies_ID": [
+            600,
+            601,
+            602,
+            603,
+            604,
+            605,
+            606
+          ]
+        }
+      },
+      "biographies": [
+        {
+          "recordIndex": 27,
+          "fields": {
+            "ID": 600,
+            "Title": "英雄简介"
+          }
+        },
+        {
+          "recordIndex": 28,
+          "fields": {
+            "ID": 601,
+            "Title": "英雄传记·一"
+          }
+        },
+        {
+          "recordIndex": 29,
+          "fields": {
+            "ID": 602,
+            "Title": "英雄传记·二"
+          }
+        },
+        {
+          "recordIndex": 30,
+          "fields": {
+            "ID": 603,
+            "Title": "英雄传记·三"
+          }
+        },
+        {
+          "recordIndex": 31,
+          "fields": {
+            "ID": 604,
+            "Title": "英雄传记·四"
+          }
+        },
+        {
+          "recordIndex": 32,
+          "fields": {
+            "ID": 605,
+            "Title": "英雄传记·五"
+          }
+        },
+        {
+          "recordIndex": 33,
+          "fields": {
+            "ID": 606,
+            "Title": "英雄传记·六"
+          }
+        }
+      ]
+    }
+  ]
+}

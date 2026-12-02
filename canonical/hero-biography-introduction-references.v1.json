@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "scope": "Hero 1, 3, 4, 5, and 6 source introduction biography ID references only.",
+  "records": [
+    {
+      "heroId": 1,
+      "heroInformationId": 1,
+      "biographySourceArrayIndex": 0,
+      "biographyId": 100,
+      "provenance": {
+        "heroId": "canonical/hero-identities.v1.json#/records/0/heroId",
+        "heroInformationId": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/0/heroInfo/fields/HeroInformation_ID",
+        "biographyArrayElement": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/0/information/fields/HeroBiographies_ID/0",
+        "biographyId": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/0/biographies/0/fields/ID",
+        "title": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/0/biographies/0/fields/Title"
+      }
+    },
+    {
+      "heroId": 3,
+      "heroInformationId": 3,
+      "biographySourceArrayIndex": 0,
+      "biographyId": 300,
+      "provenance": {
+        "heroId": "canonical/hero-identities.v1.json#/records/1/heroId",
+        "heroInformationId": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/1/heroInfo/fields/HeroInformation_ID",
+        "biographyArrayElement": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/1/information/fields/HeroBiographies_ID/0",
+        "biographyId": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/1/biographies/0/fields/ID",
+        "title": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/1/biographies/0/fields/Title"
+      }
+    },
+    {
+      "heroId": 4,
+      "heroInformationId": 4,
+      "biographySourceArrayIndex": 0,
+      "biographyId": 400,
+      "provenance": {
+        "heroId": "canonical/hero-identities.v1.json#/records/2/heroId",
+        "heroInformationId": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/2/heroInfo/fields/HeroInformation_ID",
+        "biographyArrayElement": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/2/information/fields/HeroBiographies_ID/0",
+        "biographyId": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/2/biographies/0/fields/ID",
+        "title": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/2/biographies/0/fields/Title"
+      }
+    },
+    {
+      "heroId": 5,
+      "heroInformationId": 5,
+      "biographySourceArrayIndex": 0,
+      "biographyId": 500,
+      "provenance": {
+        "heroId": "canonical/hero-identities.v1.json#/records/3/heroId",
+        "heroInformationId": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/3/heroInfo/fields/HeroInformation_ID",
+        "biographyArrayElement": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/3/information/fields/HeroBiographies_ID/0",
+        "biographyId": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/3/biographies/0/fields/ID",
+        "title": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/3/biographies/0/fields/Title"
+      }
+    },
+    {
+      "heroId": 6,
+      "heroInformationId": 6,
+      "biographySourceArrayIndex": 0,
+      "biographyId": 600,
+      "provenance": {
+        "heroId": "canonical/hero-identities.v1.json#/records/4/heroId",
+        "heroInformationId": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/4/heroInfo/fields/HeroInformation_ID",
+        "biographyArrayElement": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/4/information/fields/HeroBiographies_ID/0",
+        "biographyId": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/4/biographies/0/fields/ID",
+        "title": "evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json#/records/4/biographies/0/fields/Title"
+      }
+    }
+  ]
+}

@@ -296,3 +296,5 @@ try {
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
+
+await import('./test-hero-biography-introduction-references.mjs');
