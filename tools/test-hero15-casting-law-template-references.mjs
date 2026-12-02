@@ -1,15 +1,15 @@
 import { createHash } from 'node:crypto';
 import { readLanceGoldSource } from './hero-16-integrated-publication-contract.mjs';
-import { referenceScopeThrough99167, fiftyHeroReferenceScope, thirtyHeroReferenceScope, tenHeroReferenceScope, batchReferenceScope, previousReferenceScope, lianaCastingInput } from './liana-casting-input.mjs';
+import { referenceScopeThrough99217, referenceScopeThrough99167, fiftyHeroReferenceScope, thirtyHeroReferenceScope, tenHeroReferenceScope, batchReferenceScope, previousReferenceScope, lianaCastingInput } from './liana-casting-input.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { evidenceThrough99217Path, validateCastingReferencesThrough99217, evidenceThrough99167Path, validateCastingReferencesThrough99167, batchEvidencePath, tenHeroEvidencePath, thirtyHeroEvidencePath, fiftyHeroEvidencePath, validateFiftyHeroCastingReferences, validateThirtyHeroCastingReferences, validateHero15CastingLawTemplateReferencesData } from './validate-hero15-casting-law-template-references.mjs';
+import { evidenceThrough99267Path, validateCastingReferencesThrough99267, evidenceThrough99217Path, validateCastingReferencesThrough99217, evidenceThrough99167Path, validateCastingReferencesThrough99167, batchEvidencePath, tenHeroEvidencePath, thirtyHeroEvidencePath, fiftyHeroEvidencePath, validateFiftyHeroCastingReferences, validateThirtyHeroCastingReferences, validateHero15CastingLawTemplateReferencesData } from './validate-hero15-casting-law-template-references.mjs';
 
 const ownerPath = 'canonical/hero-casting-law-template-references.v1.json';
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
-const [evidence, rawOwner, previousEvidence, batch, latestEvidence, fiftyHeroEvidence, evidenceThrough99167, evidenceThrough99217, registry] = await Promise.all([
+const [evidence, rawOwner, previousEvidence, batch, latestEvidence, fiftyHeroEvidence, evidenceThrough99167, evidenceThrough99217, evidenceThrough99267, registry] = await Promise.all([
   'evidence/source/jobs/hero15-casting-law-template-references.v1.json', ownerPath,
-  batchEvidencePath, tenHeroEvidencePath, thirtyHeroEvidencePath, fiftyHeroEvidencePath, evidenceThrough99167Path, evidenceThrough99217Path, 'canonical/hero-identities.v1.json',
+  batchEvidencePath, tenHeroEvidencePath, thirtyHeroEvidencePath, fiftyHeroEvidencePath, evidenceThrough99167Path, evidenceThrough99217Path, evidenceThrough99267Path, 'canonical/hero-identities.v1.json',
 ].map(read));
 const canonical = lianaCastingInput(ownerPath, rawOwner);
 const fresh = () => ({ evidence: structuredClone(evidence), canonical: structuredClone(canonical) });
@@ -51,7 +51,10 @@ for (const [mutate, label] of cases) {
 }
 console.log(`Hero 15 Casting Law template-reference negative controls: PASS (${cases.length})`);
 
-const expanded = { canonical: rawOwner, evidence: batch, registry, previousEvidence, latestEvidence, fiftyHeroEvidence, evidenceThrough99167, evidenceThrough99217 };
+const batchThrough99267 = { canonical: rawOwner, evidence: batch, registry, previousEvidence, latestEvidence, fiftyHeroEvidence, evidenceThrough99167, evidenceThrough99217, evidenceThrough99267 };
+validateCastingReferencesThrough99267(batchThrough99267);
+const expanded = { ...batchThrough99267, canonical: { ...rawOwner, scope: referenceScopeThrough99217, records: rawOwner.records.slice(0, 963) } };
+assert.deepEqual(lianaCastingInput(ownerPath, expanded.canonical), canonical);
 validateCastingReferencesThrough99217(expanded);
 const current = { ...expanded, canonical: { ...rawOwner, scope: referenceScopeThrough99167, records: rawOwner.records.slice(0, 718) } };
 assert.deepEqual(lianaCastingInput(ownerPath, current.canonical), canonical);
@@ -73,7 +76,39 @@ assert.throws(() => lianaCastingInput(ownerPath, { ...rawOwner, scope: broadened
   { message: 'Casting Law reference owner scope mismatch' });
 
 const first = (data, id) => data.canonical.records.find(row => row.heroId === id);
-function cutoffControls(evidenceKey, evidencePath, lastId, nextId, nextIndex, ids) {
+function replaceLastHero(data, evidenceKey, evidencePath, lastId, replacementId, physicalIndex, ids) {
+  const { heroRecords, templateRecords } = data[evidenceKey];
+  const slot = heroRecords.length - 1;
+  const source = heroRecords[slot];
+  assert.equal(source.fields.ID, lastId);
+  const registryIndex = data.registry.records.findIndex(row => row.heroId === replacementId);
+  assert.ok(registryIndex >= 0);
+  const records = data.canonical.records;
+  const oldCount = source.fields.CastingLawTemplates_ID.length;
+  const start = records.length - oldCount;
+  assert.deepEqual(records.slice(start).map(row => row.templateId), source.fields.CastingLawTemplates_ID);
+  for (const [i, row] of records.slice(start).entries()) {
+    assert.equal(row.heroId, lastId);
+    assert.equal(row.evidenceProvenance, `${evidencePath}#/heroRecords/${slot}/fields/CastingLawTemplates_ID/${i}`);
+  }
+  const replacement = ids.map((templateId, sourceArrayIndex) => {
+    const endpoint = templateRecords.findIndex(record => record.fields.ID === templateId);
+    assert.ok(endpoint >= 0);
+    return {
+      ...records[start], heroId: replacementId, sourceArrayIndex, templateId,
+      evidenceProvenance: `${evidencePath}#/heroRecords/${slot}/fields/CastingLawTemplates_ID/${sourceArrayIndex}`,
+      endpointProvenance: `${evidencePath}#/templateRecords/${endpoint}/fields/ID`,
+    };
+  });
+  heroRecords[slot] = {
+    sourceArrayIndex: physicalIndex, registryEndpoint: `canonical/hero-identities.v1.json#/records/${registryIndex}/heroId`,
+    fields: { ID: replacementId, CastingLawTemplates_ID: ids },
+  };
+  records.splice(start, oldCount, ...replacement);
+  assert.equal(records.length, start + ids.length);
+}
+
+function cutoffControls(evidenceKey, evidencePath, lastId, nextId, nextIndex, ids, duplicateId = lastId) {
   return [
     [d => {
       const source = d[evidenceKey].heroRecords.at(-1);
@@ -83,30 +118,12 @@ function cutoffControls(evidenceKey, evidencePath, lastId, nextId, nextIndex, id
       assert.equal(source.fields.CastingLawTemplates_ID.pop(), removed.templateId);
     }, 'Casting Law closed owner population mismatch'],
     [d => {
-      const slot = d.canonical.records.indexOf(first(d, lastId));
+      const slot = d.canonical.records.indexOf(first(d, duplicateId));
       assert.equal(d.canonical.records[slot + 1].sourceArrayIndex, 1);
       d.canonical.records[slot + 1] = structuredClone(d.canonical.records[slot]);
-    }, `Hero ${lastId} sourceArrayIndex=1 evidenceProvenance mismatch`],
+    }, `Hero ${duplicateId} sourceArrayIndex=1 evidenceProvenance mismatch`],
     [d => {
-      const heroSlot = d[evidenceKey].heroRecords.length - 1;
-      const source = d[evidenceKey].heroRecords[heroSlot];
-      const registrySlot = d.registry.records.findIndex(row => row.heroId === nextId);
-      assert.ok(registrySlot >= 0);
-      assert.equal(source.fields.ID, lastId);
-      d[evidenceKey].heroRecords[heroSlot] = {
-        sourceArrayIndex: nextIndex, registryEndpoint: `canonical/hero-identities.v1.json#/records/${registrySlot}/heroId`,
-        fields: { ID: nextId, CastingLawTemplates_ID: ids },
-      };
-      const lastRows = d.canonical.records.filter(row => row.heroId === lastId);
-      assert.equal(lastRows.length, ids.length);
-      for (const [i, row] of lastRows.entries()) {
-        const endpoint = d[evidenceKey].templateRecords.findIndex(record => record.fields.ID === ids[i]);
-        assert.ok(endpoint >= 0);
-        assert.equal(row.evidenceProvenance, `${evidencePath}#/heroRecords/${heroSlot}/fields/CastingLawTemplates_ID/${i}`);
-        row.heroId = nextId;
-        row.templateId = ids[i];
-        row.endpointProvenance = `${evidencePath}#/templateRecords/${endpoint}/fields/ID`;
-      }
+      replaceLastHero(d, evidenceKey, evidencePath, lastId, nextId, nextIndex, ids);
     }, 'Casting Law closed owner population mismatch'],
   ];
 }
@@ -311,6 +328,51 @@ const controlsThrough99217 = [
   ...cutoffControls('evidenceThrough99217', evidenceThrough99217Path, 99217, 99218, 200, [3, 2, 29, 32, 41]),
 ];
 
+const controlsThrough99267 = [
+  [d => { d.canonical.scope = broadenedScope; }, 'Casting Law batch scope mismatch'],
+  [d => { d.canonical = structuredClone(canonical); }, 'Casting Law batch scope mismatch'],
+  [d => { first(d, 99217).templateId = -1; }, 'Hero 99217 sourceArrayIndex=0 reference mismatch'],
+  [d => {
+    const source = d.evidenceThrough99267.heroRecords[0];
+    assert.equal(source.fields.ID, 99218);
+    const ids = source.fields.CastingLawTemplates_ID;
+    assert.deepEqual(ids.slice(0, 2), [3, 2]);
+    const [a, b] = d.canonical.records.filter(row => row.heroId === 99218);
+    [ids[0], ids[1]] = [ids[1], ids[0]];
+    [a.templateId, b.templateId] = [b.templateId, a.templateId];
+    [a.endpointProvenance, b.endpointProvenance] = [b.endpointProvenance, a.endpointProvenance];
+  }, 'Hero 99218 source order mismatch'],
+  [d => {
+    const [a, b] = d.evidenceThrough99267.heroRecords.slice(1, 3);
+    assert.deepEqual([a.fields.ID, a.sourceArrayIndex, b.fields.ID, b.sourceArrayIndex], [99219, 201, 99220, 202]);
+    assert.deepEqual(a.fields.CastingLawTemplates_ID, b.fields.CastingLawTemplates_ID);
+    a.sourceArrayIndex = b.sourceArrayIndex;
+  }, 'Hero 99219 source position mismatch'],
+  [d => {
+    const a = first(d, 99219), b = first(d, 99220);
+    assert.deepEqual([a.templateId, b.templateId], [28, 28]);
+    assert.equal(a.evidenceProvenance, evidenceThrough99267Path + '#/heroRecords/1/fields/CastingLawTemplates_ID/0');
+    assert.equal(b.evidenceProvenance, evidenceThrough99267Path + '#/heroRecords/2/fields/CastingLawTemplates_ID/0');
+    a.evidenceProvenance = b.evidenceProvenance;
+  }, 'Hero 99219 sourceArrayIndex=0 evidenceProvenance mismatch'],
+  [d => {
+    const endpoint = d.evidenceThrough99267.templateRecords.find(record => record.fields.ID === 28);
+    assert.equal(endpoint.sourceArrayIndex, 27);
+    endpoint.sourceArrayIndex = 26;
+  }, 'Casting Law template endpoint position mismatch'],
+  [d => {
+    const [a, b] = d.canonical.records.filter(row => row.heroId === 99267);
+    assert.deepEqual([a.templateId, b.templateId], [28, 37]);
+    a.endpointProvenance = b.endpointProvenance;
+  }, 'Hero 99267 sourceArrayIndex=0 endpointProvenance mismatch'],
+  ...cutoffControls('evidenceThrough99267', evidenceThrough99267Path, 99267, 99268, 250, [4, 6, 30, 33, 41], 99218),
+  [d => {
+    const ids = [28, 37, 40, 41];
+    assert.deepEqual(d.evidenceThrough99267.heroRecords.at(-1).fields.CastingLawTemplates_ID, ids);
+    replaceLastHero(d, 'evidenceThrough99267', evidenceThrough99267Path, 99267, 99287, 269, ids);
+  }, 'Casting Law closed owner population mismatch'],
+];
+
 function checkControls(validate, baseline, controls) {
   for (const [alter, firstError] of controls) {
     const copy = structuredClone(baseline);
@@ -325,12 +387,13 @@ checkControls(validateThirtyHeroCastingReferences, original, controls);
 checkControls(validateFiftyHeroCastingReferences, full, fiftyControls);
 checkControls(validateCastingReferencesThrough99167, current, controlsThrough99167);
 checkControls(validateCastingReferencesThrough99217, expanded, controlsThrough99217);
+checkControls(validateCastingReferencesThrough99267, batchThrough99267, controlsThrough99267);
 const lance = await readLanceGoldSource(read);
 assert.equal(lance.length, 5);
 await assert.rejects(() => readLanceGoldSource(async path => {
   const data = await read(path);
-  if (path === ownerPath) data.records.push({ ...data.records.at(-1), heroId: 99218 });
+  if (path === ownerPath) data.records.push({ ...data.records.at(-1), heroId: 99268 });
   return data;
 }), { message: 'Lance gold shared population mismatch' });
 assert.deepEqual(await readLanceGoldSource(read), lance);
-console.log(`Casting Law batch and publication boundaries: PASS (${controls.length + fiftyControls.length + controlsThrough99167.length + controlsThrough99217.length} batch mutations, Liana projection digest, Lance shared population)`);
+console.log(`Casting Law batch and publication boundaries: PASS (${controls.length + fiftyControls.length + controlsThrough99167.length + controlsThrough99217.length + controlsThrough99267.length} batch mutations, Liana projection digest, Lance shared population)`);

@@ -1,0 +1,816 @@
+{
+  "schemaVersion": 1,
+  "sourceSnapshot": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a"
+  },
+  "heroSource": {
+    "path": "data/configdata/ConfigDataHeroInfo.json",
+    "byteLength": 16894185,
+    "blobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+    "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b",
+    "recordCount": 28789
+  },
+  "templateSource": {
+    "path": "data/configdata/ConfigDataCastingLawTemplateInfo.json",
+    "byteLength": 14036,
+    "blobSha1": "3d3f403120324a258cc1e1d03dd4af3cf56ad10e",
+    "sha256": "8e26a550cfb55757daa5221a674281eebea1a71e0993e30b136b98fcc98c459d",
+    "recordCount": 50
+  },
+  "heroRecords": [
+    {
+      "sourceArrayIndex": 200,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/197/heroId",
+      "fields": {
+        "ID": 99218,
+        "CastingLawTemplates_ID": [
+          3,
+          2,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 201,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/198/heroId",
+      "fields": {
+        "ID": 99219,
+        "CastingLawTemplates_ID": [
+          28,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 202,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/199/heroId",
+      "fields": {
+        "ID": 99220,
+        "CastingLawTemplates_ID": [
+          28,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 203,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/200/heroId",
+      "fields": {
+        "ID": 99221,
+        "CastingLawTemplates_ID": [
+          3,
+          5,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 204,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/201/heroId",
+      "fields": {
+        "ID": 99222,
+        "CastingLawTemplates_ID": [
+          28,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 205,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/202/heroId",
+      "fields": {
+        "ID": 99223,
+        "CastingLawTemplates_ID": [
+          3,
+          4,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 206,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/203/heroId",
+      "fields": {
+        "ID": 99224,
+        "CastingLawTemplates_ID": [
+          3,
+          4,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 207,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/204/heroId",
+      "fields": {
+        "ID": 99225,
+        "CastingLawTemplates_ID": [
+          14,
+          12,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 208,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/205/heroId",
+      "fields": {
+        "ID": 99226,
+        "CastingLawTemplates_ID": [
+          3,
+          2,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 209,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/206/heroId",
+      "fields": {
+        "ID": 99227,
+        "CastingLawTemplates_ID": [
+          1,
+          2,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 210,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/207/heroId",
+      "fields": {
+        "ID": 99228,
+        "CastingLawTemplates_ID": [
+          3,
+          4,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 211,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/208/heroId",
+      "fields": {
+        "ID": 99229,
+        "CastingLawTemplates_ID": [
+          14,
+          12,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 212,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/209/heroId",
+      "fields": {
+        "ID": 99230,
+        "CastingLawTemplates_ID": [
+          3,
+          4,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 213,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/210/heroId",
+      "fields": {
+        "ID": 99231,
+        "CastingLawTemplates_ID": [
+          28,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 214,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/211/heroId",
+      "fields": {
+        "ID": 99232,
+        "CastingLawTemplates_ID": [
+          14,
+          12,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 215,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/212/heroId",
+      "fields": {
+        "ID": 99233,
+        "CastingLawTemplates_ID": [
+          3,
+          1,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 216,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/213/heroId",
+      "fields": {
+        "ID": 99234,
+        "CastingLawTemplates_ID": [
+          1,
+          4,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 217,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/214/heroId",
+      "fields": {
+        "ID": 99235,
+        "CastingLawTemplates_ID": [
+          3,
+          4,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 218,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/215/heroId",
+      "fields": {
+        "ID": 99236,
+        "CastingLawTemplates_ID": [
+          6,
+          4,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 219,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/216/heroId",
+      "fields": {
+        "ID": 99237,
+        "CastingLawTemplates_ID": [
+          14,
+          12,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 220,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/217/heroId",
+      "fields": {
+        "ID": 99238,
+        "CastingLawTemplates_ID": [
+          14,
+          12,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 221,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/218/heroId",
+      "fields": {
+        "ID": 99239,
+        "CastingLawTemplates_ID": [
+          14,
+          12,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 222,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/219/heroId",
+      "fields": {
+        "ID": 99240,
+        "CastingLawTemplates_ID": [
+          14,
+          12,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 223,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/220/heroId",
+      "fields": {
+        "ID": 99241,
+        "CastingLawTemplates_ID": [
+          2,
+          5,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 224,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/221/heroId",
+      "fields": {
+        "ID": 99242,
+        "CastingLawTemplates_ID": [
+          1,
+          2,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 225,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/222/heroId",
+      "fields": {
+        "ID": 99243,
+        "CastingLawTemplates_ID": [
+          6,
+          4,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 226,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/223/heroId",
+      "fields": {
+        "ID": 99244,
+        "CastingLawTemplates_ID": [
+          14,
+          12,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 227,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/224/heroId",
+      "fields": {
+        "ID": 99245,
+        "CastingLawTemplates_ID": [
+          3,
+          4,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 228,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/225/heroId",
+      "fields": {
+        "ID": 99246,
+        "CastingLawTemplates_ID": [
+          1,
+          2,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 229,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/226/heroId",
+      "fields": {
+        "ID": 99247,
+        "CastingLawTemplates_ID": [
+          6,
+          4,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 230,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/227/heroId",
+      "fields": {
+        "ID": 99248,
+        "CastingLawTemplates_ID": [
+          14,
+          12,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 231,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/228/heroId",
+      "fields": {
+        "ID": 99249,
+        "CastingLawTemplates_ID": [
+          6,
+          4,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 232,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/229/heroId",
+      "fields": {
+        "ID": 99250,
+        "CastingLawTemplates_ID": [
+          3,
+          4,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 233,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/230/heroId",
+      "fields": {
+        "ID": 99251,
+        "CastingLawTemplates_ID": [
+          6,
+          4,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 234,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/231/heroId",
+      "fields": {
+        "ID": 99252,
+        "CastingLawTemplates_ID": [
+          3,
+          1,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 235,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/232/heroId",
+      "fields": {
+        "ID": 99253,
+        "CastingLawTemplates_ID": [
+          3,
+          4,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 236,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/233/heroId",
+      "fields": {
+        "ID": 99254,
+        "CastingLawTemplates_ID": [
+          3,
+          1,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 237,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/234/heroId",
+      "fields": {
+        "ID": 99255,
+        "CastingLawTemplates_ID": [
+          1,
+          2,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 238,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/235/heroId",
+      "fields": {
+        "ID": 99256,
+        "CastingLawTemplates_ID": [
+          3,
+          4,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 239,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/236/heroId",
+      "fields": {
+        "ID": 99257,
+        "CastingLawTemplates_ID": [
+          28,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 240,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/237/heroId",
+      "fields": {
+        "ID": 99258,
+        "CastingLawTemplates_ID": [
+          3,
+          2,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 241,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/238/heroId",
+      "fields": {
+        "ID": 99259,
+        "CastingLawTemplates_ID": [
+          3,
+          1,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 242,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/239/heroId",
+      "fields": {
+        "ID": 99260,
+        "CastingLawTemplates_ID": [
+          6,
+          4,
+          30,
+          33,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 243,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/240/heroId",
+      "fields": {
+        "ID": 99261,
+        "CastingLawTemplates_ID": [
+          14,
+          12,
+          37,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 244,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/241/heroId",
+      "fields": {
+        "ID": 99262,
+        "CastingLawTemplates_ID": [
+          1,
+          3,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 245,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/242/heroId",
+      "fields": {
+        "ID": 99263,
+        "CastingLawTemplates_ID": [
+          1,
+          3,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 246,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/243/heroId",
+      "fields": {
+        "ID": 99264,
+        "CastingLawTemplates_ID": [
+          1,
+          3,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 247,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/244/heroId",
+      "fields": {
+        "ID": 99265,
+        "CastingLawTemplates_ID": [
+          2,
+          5,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 248,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/245/heroId",
+      "fields": {
+        "ID": 99266,
+        "CastingLawTemplates_ID": [
+          3,
+          5,
+          29,
+          32,
+          41
+        ]
+      }
+    },
+    {
+      "sourceArrayIndex": 249,
+      "registryEndpoint": "canonical/hero-identities.v1.json#/records/246/heroId",
+      "fields": {
+        "ID": 99267,
+        "CastingLawTemplates_ID": [
+          28,
+          37,
+          40,
+          41
+        ]
+      }
+    }
+  ],
+  "templateRecords": [
+    {
+      "sourceArrayIndex": 0,
+      "fields": {
+        "ID": 1
+      }
+    },
+    {
+      "sourceArrayIndex": 1,
+      "fields": {
+        "ID": 2
+      }
+    },
+    {
+      "sourceArrayIndex": 2,
+      "fields": {
+        "ID": 3
+      }
+    },
+    {
+      "sourceArrayIndex": 3,
+      "fields": {
+        "ID": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 4,
+      "fields": {
+        "ID": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 5,
+      "fields": {
+        "ID": 6
+      }
+    },
+    {
+      "sourceArrayIndex": 11,
+      "fields": {
+        "ID": 12
+      }
+    },
+    {
+      "sourceArrayIndex": 13,
+      "fields": {
+        "ID": 14
+      }
+    },
+    {
+      "sourceArrayIndex": 27,
+      "fields": {
+        "ID": 28
+      }
+    },
+    {
+      "sourceArrayIndex": 28,
+      "fields": {
+        "ID": 29
+      }
+    },
+    {
+      "sourceArrayIndex": 29,
+      "fields": {
+        "ID": 30
+      }
+    },
+    {
+      "sourceArrayIndex": 31,
+      "fields": {
+        "ID": 32
+      }
+    },
+    {
+      "sourceArrayIndex": 32,
+      "fields": {
+        "ID": 33
+      }
+    },
+    {
+      "sourceArrayIndex": 36,
+      "fields": {
+        "ID": 37
+      }
+    },
+    {
+      "sourceArrayIndex": 39,
+      "fields": {
+        "ID": 40
+      }
+    },
+    {
+      "sourceArrayIndex": 40,
+      "fields": {
+        "ID": 41
+      }
+    }
+  ]
+}
