@@ -591,6 +591,23 @@ def accept_recovery(args):
     print(output.getvalue(), end="")
 
 
+def dispatch_request(api, run, spec):
+    """Classify only trusted job output for this exact run/attempt and Main."""
+    job = exact_one((j for j in jobs(api, run) if j["name"] == JOB), "unresolved dispatch job")
+    need(job["run_id"] == run["id"] and job["run_attempt"] == run["run_attempt"]
+         and job["head_sha"] == spec["M"], "unresolved dispatch job attribution")
+    log = api.logs(job["id"])
+    line = exact_one(re.findall(r"(?m)^\S+ Comparison request (\{.*\})\r?$", log), "unresolved dispatch request")
+    request = parse(line)
+    expected = dict(**spec, run=run["id"], attempt=run["run_attempt"])
+    need(request.keys() == expected.keys() and all(request[k] == expected[k] for k in ("W", "run", "attempt")),
+         "unresolved dispatch request attribution")
+    if compact(request) != compact(expected):
+        return None  # A different PR/phase/Base/Head was actually requested.
+    return hex_digest(exact_one(re.findall(r"(?m)^\S+ Recovery input SHA-256 ([0-9a-f]{64})\r?$", log),
+                                "unresolved recovery input digest"))
+
+
 def recovery_result(args):
     """Read-only reconciliation of the designated operator's serial dispatch ledger."""
     api = CloudGitHub(args.job_logs)
@@ -615,25 +632,37 @@ def recovery_result(args):
         accept_recovery(args)
         return
     need(run["conclusion"] in ("failure", "cancelled", "timed_out"), "unresolved first dispatch")
-    job = exact_one((j for j in jobs(api, run) if j["name"] == JOB), "first dispatch job")
-    log = api.logs(job["id"])
-    request = dict(**spec, run=first, attempt=1)
-    need(job["run_id"] == first and job["run_attempt"] == 1 and job["head_sha"] == spec["M"]
-         and re.findall(r"(?m)^\S+ Comparison request (\{.*\})\r?$", log) == [compact(request)]
-         and re.findall(r"(?m)^\S+ Recovery input SHA-256 ([0-9a-f]{64})\r?$", log) == [digest(raw)]
-         and not re.search(r"(?m)^\S+ " + RECEIPT, log), "unresolved first dispatch")
-    # A missing, pending or ambiguous request is never a reason to send another.
-    candidates = api.get(f"/actions/workflows/{RECOVERY_WORKFLOW}/runs?head_sha={spec['M']}"
-                         "&event=workflow_dispatch&branch=main&per_page=100")
-    known = {first, current}
-    need(candidates["total_count"] == len(candidates["workflow_runs"]) and
-         {r["id"] for r in candidates["workflow_runs"] if r["id"] >= first} == known,
-         "reconcile other same-M dispatches before retry")
+    # Only a completed successful run can authenticate a receipt. A failed
+    # run can legitimately have printed one before its summary or cleanup failed.
+    need(dispatch_request(api, run, spec) == digest(raw), "unresolved first dispatch")
     if current != first:
         finished(dispatch(current), "second dispatch consumed or pending")
-        from argparse import Namespace
-        accept_recovery(Namespace(**{**vars(args), "run": current}))
+        output = io.StringIO()
+        from contextlib import redirect_stdout
+        with redirect_stdout(output):
+            accept_recovery(argparse.Namespace(**{**vars(args), "run": current}))
+        print("Authenticated recovery dispatches " + compact(dict(first=first, second=current, input_sha256=digest(raw))))
+        print(output.getvalue(), end="")
         return
+    # Discover an unrecorded second request before authorizing one. Unreadable
+    # or ambiguous requests by this actor fail closed. Other actors cannot
+    # execute this branch. A known successful second ID was handled above.
+    path = (f"/actions/workflows/{RECOVERY_WORKFLOW}/runs?head_sha={spec['M']}"
+            "&event=workflow_dispatch&branch=main&per_page=100")
+    listed = api.get(path)
+    candidates = list(listed["workflow_runs"])
+    for page in range(2, (listed["total_count"] + 99) // 100 + 1):
+        candidates.extend(api.get(f"{path}&page={page}")["workflow_runs"])
+    ids = {r["id"] for r in candidates}
+    need(first in ids and len(ids) == len(candidates) == listed["total_count"], "incomplete same-M dispatch listing")
+    for other in candidates:
+        if other["id"] <= first:
+            continue
+        run_identity(other, WORKFLOW, spec["M"], {"workflow_dispatch"})
+        need(other["workflow_id"] == RECOVERY_WORKFLOW, "unresolved dispatch workflow")
+        if number(other["actor"]["id"]) != RECORDER:
+            continue
+        need(dispatch_request(api, other, spec) != digest(raw), "reconcile matching recovery dispatch before retry")
     pin = recovery_prior(api)
     recovery_checkpoint(api, spec, envelope, pin, datetime.now(timezone.utc))
     state = recovery_state(api, spec, pin)
@@ -794,9 +823,14 @@ def test_recovery():
     for receipt_id, phase, original_pr in ((POST_415, "postdeploy", 415), (PRE_416, "premerge", 416)):
         workflow(receipt_id["run"], receipt_id["job"], JOB, BASE_415)
         original = dict(repo=REPO_ID, run=receipt_id["run"], attempt=1, phase=phase, pr=original_pr,
-                        W=BASE_415, M=BASE_415 if original_pr == 415 else "", B=BASE_415, H=HEAD_416,
-                        ref="refs/heads/main", prior=POST_415, differences=0, files=78, http200=78,
+                        W=BASE_415, ref="refs/heads/main", differences=0, files=78, http200=78,
                         end=dict(active=baseline))
+        if original_pr == 415:
+            original.update(M=BASE_415, B="36aa4c2a558cadde239c9fa254e4341ec6ed7cc9",
+                            H="c6783e94ea19ccbbd20443db6a867b68a4b4d82b",
+                            prior=dict(run=46919865901, attempt=1, job=143598011152))
+        else:
+            original.update(M="", B=BASE_415, H=HEAD_416, prior=POST_415)
         log[receipt_id["job"]] = "time " + RECEIPT + compact(original)
     ci_run, ci_job = workflow(10, 20, "validate", head, ".github/workflows/ci.yml", "pull_request")
     ci_run.update(head_branch="feature", pull_requests=[])
@@ -902,6 +936,9 @@ def test_recovery():
             try:
                 with redirect_stdout(out):
                     v.compare()
+            except IsADirectoryError:
+                assert Path(os.environ["GITHUB_STEP_SUMMARY"]) == root and RECEIPT in out.getvalue()
+                raise
             except Exception:
                 assert RECEIPT not in out.getvalue()
                 raise
@@ -916,13 +953,38 @@ def test_recovery():
         with redirect_stdout(retry):
             v.recovery_result(args)
         assert "One identical new dispatch is eligible" in retry.getvalue()
-        listing.update(total_count=2, workflow_runs=[second, first])
-        rejected(lambda: v.recovery_result(args), "reconcile other same-M dispatches")
+        # The receipt is printed before the GitHub step summary write fails.
+        first.update(status="in_progress", conclusion=None)
+        with patch.dict(os.environ, GITHUB_STEP_SUMMARY=str(root)):
+            try:
+                compare_run(60)
+            except IsADirectoryError:
+                first.update(status="completed", conclusion="failure")
+            else:
+                raise AssertionError("summary write should have failed")
+        assert RECEIPT in log[70]
+        rejected(lambda: v.pass_record(api, 60, "postdeploy", merged), "comparison run conclusion")
+        outsider, _ = workflow(62, 72, JOB, merged)
+        outsider.update(actor=dict(id=99), triggering_actor=dict(id=99), conclusion="failure")
+        different, _ = workflow(63, 73, JOB, merged)
+        with patch.dict(data, candidate=json.dumps(envelope)):
+            compare_run(63)
+        listing.update(total_count=3, workflow_runs=[different, outsider, first])
+        with redirect_stdout(retry):
+            v.recovery_result(args)
+        assert retry.getvalue().count("One identical new dispatch is eligible") == 2
+        with patch.dict(log, {73: "time job has no attributable request"}):
+            rejected(lambda: v.recovery_result(args), "unresolved dispatch request")
+        with patch.dict(log, {70: log[73]}):
+            rejected(lambda: v.recovery_result(args), "unresolved dispatch request attribution")
         compare_run()
+        listing.update(total_count=4, workflow_runs=[different, outsider, second, first])
+        rejected(lambda: v.recovery_result(args), "reconcile matching recovery dispatch")
         args.second_run = 61
         handoff = io.StringIO()
         with redirect_stdout(handoff):
             v.recovery_result(args)
+        assert compact(dict(first=60, second=61, input_sha256=digest(raw.encode()))) in handoff.getvalue()
         receipt = parse(handoff.getvalue().splitlines()[-1])
         assert receipt["prior"] == PRE_416 and receipt["recovery"]["input_sha256"] == digest(before.read_bytes())
         assert receipt["end"]["active"] == active and receipt["files"] == receipt["http200"] == 78
