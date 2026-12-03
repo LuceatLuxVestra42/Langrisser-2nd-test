@@ -73,13 +73,104 @@ const newJobRows = [
   { recordIndex: 382, ID: 708, Name: '黑暗统帅', Rank: 4 },
  ];
 
-function validateNormalRelations(evidence, identities, jobIds, endpointSources) {
+const nextNormalPath = 'evidence/source/jobs/hero-job-connection-normal-22-24-30-31-34-36-38-39.v1.json';
+const nextNormalConnections = [
+  [22, 20, 21, [
+    [220, 139, 701, 375, 2],
+    [221, 140, 803, 491, 3],
+    [222, 141, 806, 494, 3],
+    [223, 142, 702, 376, 3],
+    [224, 143, 704, 378, 4],
+  ]],
+  [23, 21, 22, [
+    [230, 144, 1101, 738, 2],
+    [231, 145, 203, 47, 3],
+    [232, 146, 1103, 740, 3],
+    [233, 147, 102, 1, 3],
+    [234, 148, 1105, 742, 4],
+  ]],
+  [24, 22, 23, [
+    [240, 149, 301, 190, 2],
+    [241, 150, 303, 192, 3],
+    [242, 151, 302, 191, 3],
+    [243, 152, 103, 2, 3],
+    [244, 153, 304, 193, 4],
+  ]],
+  [30, 28, 29, [
+    [300, 188, 701, 375, 2],
+    [301, 189, 702, 376, 3],
+    [302, 190, 703, 377, 3],
+    [303, 191, 602, 325, 3],
+    [304, 192, 707, 381, 4],
+    [305, 193, 704, 378, 4],
+  ]],
+  [31, 29, 30, [
+    [310, 194, 802, 490, 2],
+    [311, 195, 803, 491, 3],
+    [312, 196, 806, 494, 3],
+    [313, 197, 805, 493, 3],
+    [314, 198, 811, 499, 4],
+    [315, 199, 810, 498, 4],
+  ]],
+  [34, 32, 33, [
+    [340, 213, 201, 45, 2],
+    [341, 214, 1102, 739, 3],
+    [342, 215, 202, 46, 3],
+    [343, 216, 602, 325, 3],
+    [344, 217, 207, 51, 4],
+    [345, 218, 1104, 741, 4],
+  ]],
+  [35, 33, 34, [
+    [350, 219, 701, 375, 2],
+    [351, 220, 803, 491, 3],
+    [352, 221, 710, 384, 3],
+    [353, 222, 602, 325, 3],
+    [354, 223, 808, 496, 4],
+    [355, 224, 709, 383, 4],
+  ]],
+  [36, 34, 35, [
+    [360, 225, 1101, 738, 2],
+    [361, 226, 202, 46, 3],
+    [362, 227, 1102, 739, 3],
+    [363, 228, 602, 325, 3],
+    [364, 229, 1104, 741, 4],
+    [365, 230, 604, 327, 4],
+  ]],
+  [38, 36, 37, [
+    [380, 239, 301, 190, 2],
+    [381, 240, 302, 191, 3],
+    [382, 241, 816, 504, 3],
+    [383, 242, 353, 200, 4],
+    [384, 243, 819, 507, 4],
+  ]],
+  [39, 37, 38, [
+    [390, 244, 1008, 626, 2],
+    [391, 245, 1102, 739, 3],
+    [392, 246, 1009, 627, 3],
+    [393, 247, 702, 376, 3],
+    [394, 248, 1108, 745, 4],
+    [395, 249, 1010, 628, 4],
+  ]],
+];
+const nextJobRows = [
+  { recordIndex: 200, ID: 353, Name: '黑骑士', Rank: 4 },
+  { recordIndex: 383, ID: 709, Name: '创造家', Rank: 4 },
+  { recordIndex: 384, ID: 710, Name: '发明家', Rank: 3 },
+  { recordIndex: 504, ID: 816, Name: '传令官', Rank: 3 },
+  { recordIndex: 507, ID: 819, Name: '皇家特使', Rank: 4 },
+  { recordIndex: 626, ID: 1008, Name: '变化使', Rank: 2 },
+  { recordIndex: 627, ID: 1009, Name: '变化姬', Rank: 3 },
+  { recordIndex: 628, ID: 1010, Name: '幻影魔姬', Rank: 4 },
+  { recordIndex: 745, ID: 1108, Name: '漆黑魅影', Rank: 4 },
+];
+
+function validateNormalRelations(evidence, identities, jobIds, endpointSources, path, expectedHeroes, expectedNewJobs) {
   const { heroInfo, records, jobEndpoints, jobInfo, ...header } = evidence;
   check(isDeepStrictEqual(header, { schemaVersion: 1, source: normalSource }), 'Normal relation source pins mismatch');
-  check(heroInfo.length === normalHeroConnections.length, 'Normal relation Hero population mismatch');
+  check(heroInfo.length === expectedHeroes.length, 'Normal relation Hero population mismatch');
   const appended = [];
   const endpoints = new Map();
-  for (const [i, [heroId, registryIndex, recordIndex, connections]] of normalHeroConnections.entries()) {
+  for (const [i, [heroId, registryIndex, recordIndex, connections]] of expectedHeroes.entries()) {
     const hero = heroInfo[i];
     const ids = connections.map(([id]) => id);
     check(identities.records[registryIndex]?.heroId === heroId, 'Normal relation registry position mismatch');
@@ -93,18 +184,18 @@ function validateNormalRelations(evidence, identities, jobIds, endpointSources) 
       if (!root) expected.sourceArrayIndex = slot;
       check(isDeepStrictEqual(records[appended.length], expected), `Hero ${heroId} connection ${connectionId} source mismatch`);
       endpoints.set(jobId, { recordIndex: jobRow, rank });
-      appended.push({ heroId, jobId, provenance: normalRelationPath + `#heroId=${heroId}&connectionId=${connectionId}` });
+      appended.push({ heroId, jobId, provenance: path + `#heroId=${heroId}&connectionId=${connectionId}` });
     }
     check(isDeepStrictEqual(hero, { heroId, registryIndex, recordIndex, JobConnection_ID: ids[0],
       UseableJobConnections_ID: ids.slice(1) }), `Hero ${heroId} normal relation HeroInfo mismatch`);
   }
   check(records.length === appended.length, 'Normal relation connection population mismatch');
-  for (const row of newJobRows) {
+  for (const row of expectedNewJobs) {
     check(!jobIds.has(row.ID), `Job ${row.ID} already has preserved endpoint evidence`);
     check(jobInfo.some(job => job.ID === row.ID), `Job ${row.ID} physical excerpt missing`);
   }
-  check(isDeepStrictEqual(jobInfo, newJobRows), 'Normal relation new JobInfo excerpts mismatch');
-  endpointSources.push([normalRelationPath + '#/jobInfo', jobInfo]);
+  check(isDeepStrictEqual(jobInfo, expectedNewJobs), 'Normal relation new JobInfo excerpts mismatch');
+  endpointSources.push([path + '#/jobInfo', jobInfo]);
   const expectedEndpoints = [...endpoints.keys()].sort((a, b) => a - b).map(jobId => {
     const sources = endpointSources.find(([, rows]) => rows.some(row => row.ID === jobId));
     check(sources, `Normal relation Job ${jobId} has no endpoint source`);
@@ -740,15 +831,23 @@ export async function validateHeroSemanticCanonicals(root = process.cwd()) {
   check(new Set(hero15JobIds).size === 6 && JSON.stringify([...hero15JobIds].sort((a, b) => a - b)) === '[703,707,802,803,806,811]',
     'Hero 15 JobInfo evidence must cover its exact six distinct endpoint IDs');
   const jobIds = new Set([...classicJobs, ...expansionJobs, ...spJobs, ...presentationJobs, ...batch2Evidence.inspectedSourceRows.jobInfo, ...hero13Evidence.inspectedSourceRows.jobInfo, ...batch3Evidence.inspectedSourceRows.jobInfo, ...batch4Evidence.inspectedSourceRows.jobInfo, ...hero11Evidence.inspectedSourceRows.jobInfo, ...hero7Evidence.inspectedSourceRows.jobInfo, ...hero26Evidence.inspectedSourceRows.jobInfo, ...hero60Evidence.inspectedSourceRows.jobInfo, ...hero4Evidence.inspectedSourceRows.jobInfo, ...batch5Evidence.inspectedSourceRows.jobInfo].map((row) => row.ID).concat(hero15JobIds, lance.jobs.map(row => row.ID), talentSource.jobs.map(row => row.ID)));
-  const appended = validateNormalRelations(await readJson(normalRelationPath), identities, jobIds, [
+  const endpointSources = [
     ['evidence/source/configdata/ConfigDataJobInfo.records-hero-5-6-8.json#', classicJobs],
     [expansionJobPath + '#', expansionJobs],
     ['evidence/source/configdata/ConfigDataJobInfo.records-presentation-1-3-10-25.v1.json#', presentationJobs],
     [batch5EvidencePath + '#/inspectedSourceRows/jobInfo', batch5Evidence.inspectedSourceRows.jobInfo],
     [hero7EvidencePath + '#/inspectedSourceRows/jobInfo', hero7Evidence.inspectedSourceRows.jobInfo],
     [hero15JobEvidencePath + '#/jobInfoRecordIdsInspected', hero15JobEvidence.jobInfoRecordIdsInspected],
-  ]);
+  ];
+  const appended = validateNormalRelations(await readJson(normalRelationPath), identities, jobIds,
+    endpointSources, normalRelationPath, normalHeroConnections, newJobRows);
   for (const row of appended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'normal Hero 17–21 connections');
+  const nextAppended = validateNormalRelations(await readJson(nextNormalPath), identities, jobIds, [
+    ...endpointSources,
+    [hero13EvidencePath + '#/inspectedSourceRows/jobInfo', hero13Evidence.inspectedSourceRows.jobInfo],
+    [batch3EvidencePath + '#/inspectedSourceRows/jobInfo', batch3Evidence.inspectedSourceRows.jobInfo],
+  ], nextNormalPath, nextNormalConnections, nextJobRows);
+  for (const row of nextAppended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'new normal Hero connections');
   const relationByPair = new Map();
   for (const row of relations.records) {
     exactKeys(row, ['heroId', 'jobId', 'provenance'], `Hero→Job relation ${row.heroId}:${row.jobId}`);
@@ -767,9 +866,13 @@ export async function validateHeroSemanticCanonicals(root = process.cwd()) {
     check(relationByPair.has(key), `evidence relation ${key} is missing from the general owner`);
   }
 
-  check(isDeepStrictEqual(relations.records.slice(217), appended), 'Normal relation appended root/slot order mismatch');
+  check(isDeepStrictEqual(relations.records.slice(217, 246), appended), 'Normal relation appended root/slot order mismatch');
   const prefix = createHash('sha256').update(JSON.stringify(relations.records.slice(0, 217))).digest('hex');
   check(prefix === 'c93d12779ee22fdf749111ed2fd82a7fbfd8418b568c2797880cd87049de06f5', 'Preserved 217 Hero→Job relation rows or order mismatch');
+
+  check(isDeepStrictEqual(relations.records.slice(246), nextAppended), 'New normal relation appended root/slot order mismatch');
+  const previousUnion = createHash('sha256').update(JSON.stringify(relations.records.slice(0, 246))).digest('hex');
+  check(previousUnion === '303ce3faa359a6bf9a240f04b434d2e5b6cea6f91faad574eb4f4208a33cfb79', 'Preserved 246 Hero→Job relation rows or order mismatch');
 
   const publication = await readJson('docs/decisions/hero-index-publication.v1.json');
   const publicRecords = projectApprovedFullDetailRecords(selected, publication);
