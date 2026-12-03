@@ -298,3 +298,5 @@ try {
 }
 
 await import('./test-hero-biography-introduction-references.mjs');
+
+await import('./test-hero-final-job-base-mobility.mjs');
