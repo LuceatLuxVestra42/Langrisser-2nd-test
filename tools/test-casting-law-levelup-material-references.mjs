@@ -10,7 +10,7 @@ const full = {
   canonical: await parse(materialPath),
   templateLevelReferences: await parse(relationPath),
 };
-const { template1Upper, template1Lower, template2Upper, template2Lower, template30Upper, ...evidence } = full.evidence;
+const { template1Upper, template1Lower, template2Upper, template2Lower, template30Upper, template30Lower, ...evidence } = full.evidence;
 const base = {
   evidence,
   canonical: lianaCastingInput(materialPath, full.canonical),
@@ -219,3 +219,36 @@ rejectsChange('template30Upper', '10147 canonical material slot duplicated', 'T3
   rows[2].sourceArrayIndex = 0;
 });
 process.stdout.write('Template 30 upper material references: PASS (5 levels, 11 rows, 6 rejection cases)\n');
+
+const lower30 = full.evidence.template30Lower;
+assert.equal(lower30.levelRecords.length, 5);
+assert.equal(full.canonical.template30Lower.records.length, 12);
+assert.equal(lower30.itemEndpoints.length, 3);
+rejectsChange('template30Lower', 'missing Template 30 lower sections', 'T30_LOWER_EXTENSION', sample => {
+  delete sample.evidence.template30Lower;
+  delete sample.canonical.template30Lower;
+});
+rejectsChange('template30Lower', 'upper level 10146 in the first lower slot', 'T30_LOWER_SCOPE', (sample, levels, rows) => {
+  const upper = sample.evidence.template30Upper.levelRecords[0];
+  Object.assign(levels[0], { templateSourceArrayIndex: upper.templateSourceArrayIndex, levelUpInfoId: upper.levelUpInfoId,
+    sourceArrayIndex: upper.sourceArrayIndex, recordLocator: upper.recordLocator });
+  Object.assign(rows[0], { levelUpInfoId: upper.levelUpInfoId, levelUpSourceArrayIndex: upper.sourceArrayIndex,
+    levelUpRecordLocator: upper.recordLocator });
+});
+rejectsChange('template30Lower', 'forged field on level 146', 'T30_LOWER_LEVEL_FIELD', (_, levels) => {
+  levels[0].field = 'LevelUpGoldCost';
+});
+rejectsChange('template30Lower', 'level 146 points to the physical row and locator for 147', 'T30_LOWER_LEVEL_LOCATOR', (_, levels, rows) => {
+  levels[0].sourceArrayIndex = rows[0].levelUpSourceArrayIndex = levels[1].sourceArrayIndex;
+  levels[0].recordLocator = rows[0].levelUpRecordLocator = levels[1].recordLocator;
+});
+rejectsChange('template30Lower', 'level 147 raw and canonical order reversed', 'T30_LOWER_SOURCE_PROJECTION', (_, levels, rows) => {
+  levels[1].rawValue.reverse();
+  [rows[1], rows[2]] = [rows[2], rows[1]];
+  rows[1].sourceArrayIndex = 0;
+  rows[2].sourceArrayIndex = 1;
+});
+rejectsChange('template30Lower', 'Item 3269 attributed to row 474', 'T30_LOWER_ITEM_ENDPOINT', sample => {
+  sample.evidence.template30Lower.itemEndpoints[0].sourceArrayIndex = 474;
+});
+process.stdout.write('Template 30 lower material references: PASS (5 levels, 12 rows, 3 endpoints, 6 rejection cases)\n');
