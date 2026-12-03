@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { lianaCastingInput } from './liana-casting-input.mjs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -32,7 +33,7 @@ const LEVEL_SOURCE_INDEX = {
 };
 const check = (ok, code, message) => { if (!ok) throw new Error(`Casting Law Template Level-reference validation failed [${code}]: ${message}`); };
 const exactKeys = (v, keys, label) => check(v && typeof v === 'object' && !Array.isArray(v) && isDeepStrictEqual(Object.keys(v).sort(), [...keys].sort()), 'SCHEMA', `${label} keys drift`);
-const readJson = async (root, path) => lianaCastingInput(path, JSON.parse(await readFile(resolve(root, path), 'utf8')));
+const readJson = async (root, path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
 
 export function validateCastingLawTemplateLevelReferencesData({ evidence, canonical, templateEvidence, templateCanonical }) {
   check(evidence.schemaVersion === 1 && evidence.claimType === 'casting-law-template-level-references' && evidence.owner === 'shared-casting-law-template-level-reference', 'EVIDENCE', 'owner/schema identity drift');
@@ -67,11 +68,57 @@ export function validateCastingLawTemplateLevelReferencesData({ evidence, canoni
   check(canonical.records.every(r => !Object.hasOwn(r,'heroId') && !Object.hasOwn(r,'jobId') && !Object.hasOwn(r,'level') && !Object.hasOwn(r,'materials') && !Object.hasOwn(r,'runtimeRule')), 'BOUNDARY', 'Hero membership, level semantics, material detail, or runtime meaning mixed into relation');
   return { templateCount: 5, relationCount: 50 };
 }
+const template29LevelIds = [141, 142, 143, 144, 145, 10141, 10142, 10143, 10144, 10145];
+const template29LevelRows = [140, 141, 142, 143, 144, 390, 391, 392, 393, 394];
+const template29SourceField = 'ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList';
+const template29References = template29LevelIds.map((levelUpInfoId, sourceArrayIndex) => ({
+  templateId: 29, sourceField: template29SourceField, sourceArrayIndex, levelUpInfoId,
+  levelUpEndpointNamespace: 'ConfigDataCastingLawLevelUpInfo.ID',
+  levelUpSourceArrayIndex: template29LevelRows[sourceArrayIndex],
+  levelUpRecordLocator: 'ConfigDataCastingLawLevelUpInfo#ID=' + levelUpInfoId,
+}));
+const documentDigest = document => createHash('sha256').update(JSON.stringify(document)).digest('hex');
+
+export function historicalLanceLevelReferences(canonical) {
+  return { ...canonical, sourceOrder: canonical.sourceOrder.slice(0, 9), records: canonical.records.slice(0, 90) };
+}
+
+export function validateTemplate29Canonical(canonical) {
+  exactKeys(canonical, ['schemaVersion', 'scope', 'sourceOrder', 'records'], 'Canonical');
+  check(canonical.sourceOrder.length === 10 && canonical.sourceOrder[9] === 29 && canonical.records.length === 100,
+    'T29_SCOPE', 'expected Template 29 after the nine historical templates with ten additional references');
+  check(documentDigest(historicalLanceLevelReferences(canonical)) === 'b47f7cd0932f99d8cc51368ed33c1c507f4c37f17cfbb586a767f06c8c09d28c',
+    'T29_SCOPE', 'historical relation owner changed');
+  check(isDeepStrictEqual(canonical.records.slice(90), template29References),
+    'T29_CANONICAL', 'Template 29 canonical references differ from the ordered source slots');
+}
+
+export function validateFullTemplateLevelReferences({ evidence, canonical, templateEvidence, templateCanonical }) {
+  const { template29, ...historicalEvidence } = evidence;
+  validateCastingLawTemplateLevelReferencesData({
+    evidence: historicalEvidence, canonical: lianaCastingInput(CANONICAL, canonical),
+    templateEvidence, templateCanonical: lianaCastingInput(TEMPLATE_CANONICAL, templateCanonical),
+  });
+  check(documentDigest(historicalEvidence) === 'ad726abce1140a2bb14cd17c71a63e4a7d3b134dcadf8efd767ca2c2b36b38a7',
+    'T29_SCOPE', 'historical relation evidence changed');
+  check(template29?.templateId === 29 && template29.templateSourceArrayIndex === 28
+    && template29.templateRecordLocator === 'ConfigDataCastingLawTemplateInfo#ID=29'
+    && template29.sourceField === template29SourceField && Array.isArray(template29.references)
+    && template29.references.length === 10, 'T29_SCOPE', 'missing or invalid Template 29 evidence');
+  exactKeys(template29, ['templateId', 'templateSourceArrayIndex', 'templateRecordLocator', 'sourceField', 'rawLevelUpInfoIds', 'references'], 'Template 29');
+  check(isDeepStrictEqual(template29.rawLevelUpInfoIds, template29LevelIds),
+    'T29_SOURCE_ORDER', 'Template 29 source level order changed');
+  check(isDeepStrictEqual(template29.references, template29References),
+    'T29_LEVEL_LOCATOR', 'Template 29 source references or physical locators changed');
+  validateTemplate29Canonical(canonical);
+  return { templateCount: canonical.sourceOrder.length, relationCount: canonical.records.length };
+}
+
 export async function validateCastingLawTemplateLevelReferences(root = process.cwd()) {
   const [evidence, canonical, templateEvidence, templateCanonical] = await Promise.all([
     readJson(root,EVIDENCE),readJson(root,CANONICAL),readJson(root,TEMPLATE_EVIDENCE),readJson(root,TEMPLATE_CANONICAL),
   ]);
-  const result = validateCastingLawTemplateLevelReferencesData({ evidence, canonical, templateEvidence, templateCanonical });
+  const result = validateFullTemplateLevelReferences({ evidence, canonical, templateEvidence, templateCanonical });
   process.stdout.write(`Casting Law Template-LevelUp references: PASS (templates=${result.templateCount}; ordered relations=${result.relationCount}; no runtime or material meaning)\n`);
   return result;
 }

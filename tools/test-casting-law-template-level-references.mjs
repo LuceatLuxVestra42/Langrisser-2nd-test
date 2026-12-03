@@ -1,13 +1,22 @@
+import assert from 'node:assert/strict';
+import { readLanceGoldDisplay, readLanceGoldSource } from './hero-16-integrated-publication-contract.mjs';
 import { lianaCastingInput } from './liana-casting-input.mjs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { validateCastingLawTemplateLevelReferencesData } from './validate-casting-law-template-level-references.mjs';
-const parse = async p => lianaCastingInput(p, JSON.parse(await readFile(resolve(p),'utf8')));
+import { validateCastingLawTemplateLevelReferencesData, validateFullTemplateLevelReferences } from './validate-casting-law-template-level-references.mjs';
+const relationsPath = 'canonical/casting-law-template-level-references.v1.json';
+const templatePath = 'canonical/casting-law-template-raw-details.v1.json';
+const parse = async path => JSON.parse(await readFile(resolve(path), 'utf8'));
+const full = {
+  evidence: await parse('evidence/source/jobs/casting-law-template-level-references.v1.json'),
+  canonical: await parse(relationsPath),
+  templateEvidence: await parse('evidence/source/jobs/casting-law-template-raw-details.v1.json'),
+  templateCanonical: await parse(templatePath),
+};
+const { template29, ...historicalEvidence } = full.evidence;
 const base = {
- evidence: await parse('evidence/source/jobs/casting-law-template-level-references.v1.json'),
- canonical: await parse('canonical/casting-law-template-level-references.v1.json'),
- templateEvidence: await parse('evidence/source/jobs/casting-law-template-raw-details.v1.json'),
- templateCanonical: await parse('canonical/casting-law-template-raw-details.v1.json'),
+  ...full, evidence: historicalEvidence, canonical: lianaCastingInput(relationsPath, full.canonical),
+  templateCanonical: lianaCastingInput(templatePath, full.templateCanonical),
 };
 const clone = x => structuredClone(x);
 const tests = [
@@ -33,3 +42,48 @@ const tests = [
 for(const [name,mutate] of tests){const sample=clone(base);mutate(sample);let rejected=false;try{validateCastingLawTemplateLevelReferencesData(sample);}catch{rejected=true;}if(!rejected)throw new Error(`negative control failed: ${name}`);}
 validateCastingLawTemplateLevelReferencesData(base);
 process.stdout.write(`Casting Law Template-LevelUp negative controls: PASS (${tests.length})\n`);
+
+const readerFor = sample => path => path === relationsPath ? sample.canonical : parse(path);
+assert.deepEqual(validateFullTemplateLevelReferences(full), { templateCount: 10, relationCount: 100 });
+const productionSlots = await readLanceGoldSource(readerFor(full));
+const display = await readLanceGoldDisplay(readerFor(full));
+assert.equal(productionSlots.length, 5);
+assert.equal(display.length, 6);
+
+const missing = clone(full);
+missing.canonical.sourceOrder.pop();
+missing.canonical.records.splice(90);
+delete missing.evidence.template29;
+const historicalReader = readerFor(missing);
+assert.throws(() => validateFullTemplateLevelReferences(missing), /\[T29_SCOPE\]/);
+await assert.rejects(() => readLanceGoldDisplay(historicalReader), /\[T29_SCOPE\]/);
+await assert.rejects(() => readLanceGoldSource(historicalReader), /\[T29_SCOPE\]/);
+assert.deepEqual(await readLanceGoldSource(historicalReader, 'historical'), productionSlots);
+
+const damagedHistory = clone(missing);
+damagedHistory.canonical.records.find(row => row.templateId === 1 && row.sourceArrayIndex === 0).levelUpSourceArrayIndex++;
+await assert.rejects(() => readLanceGoldDisplay(readerFor(damagedHistory)), { message: 'Lance gold level locator mismatch' });
+
+const reversed = clone(full);
+const excerpt = reversed.evidence.template29;
+[excerpt.rawLevelUpInfoIds[0], excerpt.rawLevelUpInfoIds[1]] = [excerpt.rawLevelUpInfoIds[1], excerpt.rawLevelUpInfoIds[0]];
+for (const [rows, start] of [[excerpt.references, 0], [reversed.canonical.records, 90]]) {
+  [rows[start], rows[start + 1]] = [rows[start + 1], rows[start]];
+  rows[start].sourceArrayIndex = 0;
+  rows[start + 1].sourceArrayIndex = 1;
+}
+assert.throws(() => validateFullTemplateLevelReferences(reversed), /\[T29_SOURCE_ORDER\]/);
+
+const wrongLocator = clone(full);
+const second = wrongLocator.evidence.template29.references[1];
+for (const row of [wrongLocator.evidence.template29.references[0], wrongLocator.canonical.records[90]]) {
+  row.levelUpSourceArrayIndex = second.levelUpSourceArrayIndex;
+  row.levelUpRecordLocator = second.levelUpRecordLocator;
+}
+assert.throws(() => validateFullTemplateLevelReferences(wrongLocator), /\[T29_LEVEL_LOCATOR\]/);
+
+const duplicate = clone(full);
+duplicate.canonical.records[99].sourceArrayIndex = 8;
+assert.throws(() => validateFullTemplateLevelReferences(duplicate), /\[T29_CANONICAL\]/);
+await assert.rejects(() => readLanceGoldDisplay(readerFor(duplicate)), /\[T29_CANONICAL\]/);
+console.log('Template 29 LevelUp references: PASS (10 ordered slots, full owner and production display)');
