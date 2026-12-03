@@ -95,8 +95,8 @@ async function mutateAndExpectFailure(path, change, label, expectedDiagnostic, s
 
 try {
   const baseline = run();
-  expectSuccess(baseline, 'Hero semantic canonical baseline', /267 playable identities; 302 relations; 181 selected-slice parity pairs/);
-  if (!baseline.stdout.includes('267 playable identities; 302 relations; 181 selected-slice parity pairs')) throw new Error('baseline must retain 267 identities, 302 evidence-backed relations, and 181 Full Detail parity pairs');
+  expectSuccess(baseline, 'Hero semantic canonical baseline', /267 playable identities; 464 relations; 181 selected-slice parity pairs/);
+  if (!baseline.stdout.includes('267 playable identities; 464 relations; 181 selected-slice parity pairs')) throw new Error('baseline must retain 267 identities, 464 evidence-backed relations, and 181 Full Detail parity pairs');
   await mutateAndExpectFailure('evidence/source/jobs/hero16-job-advancement-direct.v1.json',
     doc => { doc.connections[1].PreJobConnectionList = [161]; }, 'Hero 16 prerequisite source mismatch',
     /Hero 16 Job source fields or locators mismatch/);
@@ -150,6 +150,21 @@ try {
     const slot = owner.records.findIndex(row => row.heroId === 30 && row.jobId === 702);
     [owner.records[root], owner.records[slot]] = [owner.records[slot], owner.records[root]];
   }, 'Hero 30 root and slot zero exchanged', /New normal relation appended root\/slot order mismatch/);
+
+  const trialNormalRelations = 'evidence/source/jobs/hero-job-connection-normal-41-79.v1.json';
+  await withJsonMutation(trialNormalRelations, evidence => {
+    evidence.heroInfo[0].UseableJobConnections_ID[1] = 421;
+    const other = evidence.records.find(row => row.heroId === 42 && row.connectionId === 421);
+    Object.assign(evidence.records[2], { connectionId: other.connectionId, recordIndex: other.recordIndex });
+  }, () => mutateAndExpectFailure(relationPath, owner => {
+    owner.records[304].provenance = trialNormalRelations + '#heroId=41&connectionId=421';
+  }, 'shared Job 502 attributed to the wrong Hero connection', /Hero 41 slot 1 connection attribution mismatch/));
+  await mutateAndExpectFailure(relationPath, owner => {
+    [owner.records[302], owner.records[303]] = [owner.records[303], owner.records[302]];
+  }, 'Hero 41 root and slot zero exchanged', /Trial normal relation appended root\/slot order mismatch/);
+  await mutateAndExpectFailure(trialNormalRelations, evidence => {
+    evidence.jobInfo = evidence.jobInfo.filter(row => row.ID !== 606);
+  }, 'missing root Job 606 physical excerpt', /Job 606 physical excerpt missing/);
 
   await mutateAndExpectFailure(identityEvidencePath, (doc) => { doc.records = doc.records.filter((row) => row.ID !== 1); }, 'playable identity source missing', /playable Hero identity manifest\/source pin drift/);
   await mutateAndExpectFailure(identityPath, (doc) => { doc.records.push({ heroId: 999999, provenance: identityEvidencePath + '#ID=999999' }); }, 'unexpected extra Hero ID', /Hero 999999 identity evidence locator\/value mismatch/);
@@ -330,7 +345,7 @@ try {
   assertExecution(factionRelationTests, 'Hero–Faction relation regression tests');
   if (factionRelationTests.status !== 0) throw new Error(`Hero–Faction relation regression tests failed:\n${factionRelationTests.stdout ?? ''}\n${factionRelationTests.stderr ?? ''}`);
 
-  process.stdout.write('Hero semantic canonical tests: PASS (playable identity source/canonical negatives, Hero Rarity sources and per-Hero provenance, 302 Hero→Job relations including the selected Hero 16 pair, 181-pair Full Detail parity, inherited evidence negatives, status-only Jobs, localization independence)\n');
+  process.stdout.write('Hero semantic canonical tests: PASS (playable identity source/canonical negatives, Hero Rarity sources and per-Hero provenance, 464 Hero→Job relations including the selected Hero 16 pair, 181-pair Full Detail parity, inherited evidence negatives, status-only Jobs, localization independence)\n');
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
