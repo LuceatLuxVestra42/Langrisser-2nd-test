@@ -1,3 +1,4 @@
+import { historicalLanceLevelReferences, validateTemplate29Canonical } from './validate-casting-law-template-level-references.mjs';
 import { heartSkills, heartSourcePath, requireHeart } from './lance-heart-fetter.mjs';
 import { readLanceFetterSource, lanceFetterDecision } from './lance-fetter-gold.mjs';
 import { lanceCentralEvidence, lanceCentralSource, lanceDescDigest } from './validate-hero15-skill-references.mjs';
@@ -562,8 +563,10 @@ const internalReferenceHeroes = new Set([
   99278, 99279, 99280, 99281, 99282, 99283, 99284, 99285, 99286, 99287,
 ]);
 
-export async function readLanceGoldSource(readJson) {
-  const [hero, templates, references, costs, evidence] = await Promise.all([...goldInputs, goldEvidence].map(path => readJson(path)));
+export async function readLanceGoldSource(readJson, mode = 'production') {
+  const [hero, templates, fullReferences, costs, evidence] = await Promise.all([...goldInputs, goldEvidence].map(path => readJson(path)));
+  if (mode !== 'production' && mode !== 'historical') throw new Error('Unknown Lance gold source mode');
+  const references = mode === 'historical' ? fullReferences : historicalLanceLevelReferences(fullReferences);
   requireGold(evidence.sourceBlobs, {
     ConfigDataHeroInfo:'728daab3370f0c7779449663ea02e638677944d4',
     ConfigDataCastingLawTemplateInfo:'3d3f403120324a258cc1e1d03dd4af3cf56ad10e',
@@ -634,11 +637,12 @@ export async function readLanceGoldSource(readJson) {
     const digest = createHash('sha256').update(JSON.stringify(subset)).digest('hex');
     requireGold(digest, lianaDigests[i], 'preserved Hero 15 owner');
   }
+  if (mode === 'production') validateTemplate29Canonical(fullReferences);
   return expectedSlots;
 }
 
 export async function readLanceGoldDisplay(readJson) {
-  const slots = await readLanceGoldSource(readJson);
+  const slots = await readLanceGoldSource(readJson, 'production');
   const decision = await readJson(lanceGoldDecision);
   requireGold([decision.schemaVersion,decision.status,decision.heroId,decision.surface,decision.unit,decision.levels,decision.placement,decision.slots],
     [1,'APPROVED',16,'hero-minimal-detail-16','gold',[1,10],'directly after the job path',slots], 'publication scope');
