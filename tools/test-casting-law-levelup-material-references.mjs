@@ -10,7 +10,7 @@ const full = {
   canonical: await parse(materialPath),
   templateLevelReferences: await parse(relationPath),
 };
-const { template1Upper, template1Lower, ...evidence } = full.evidence;
+const { template1Upper, template1Lower, template2Upper, ...evidence } = full.evidence;
 const base = {
   evidence,
   canonical: lianaCastingInput(materialPath, full.canonical),
@@ -121,3 +121,34 @@ rejectsChange('template1Lower', 'Item 3261 attributed to row 466', 'T1_LOWER_ITE
   sample.evidence.template1Lower.itemEndpoints[0].sourceArrayIndex = 466;
 });
 process.stdout.write('Template 1 lower material references: PASS (5 levels, 12 rows, 3 endpoints, 6 rejection cases)\n');
+
+rejectsChange('template2Upper', 'missing Template 2 upper sections', 'T2_EXTENSION', sample => {
+  delete sample.evidence.template2Upper;
+  delete sample.canonical.template2Upper;
+});
+rejectsChange('template2Upper', '10006 attributed to Template 1 level 10001', 'T2_SCOPE', (sample, levels, rows) => {
+  const other = sample.evidence.template1Upper.levelRecords[0];
+  assert.deepEqual(levels[0].rawValue, other.rawValue);
+  Object.assign(levels[0], { templateId: other.templateId, templateSourceArrayIndex: other.templateSourceArrayIndex,
+    levelUpInfoId: other.levelUpInfoId, sourceArrayIndex: other.sourceArrayIndex, recordLocator: other.recordLocator });
+  Object.assign(rows[0], { levelUpInfoId: other.levelUpInfoId, levelUpSourceArrayIndex: other.sourceArrayIndex,
+    levelUpRecordLocator: other.recordLocator });
+});
+rejectsChange('template2Upper', 'forged field on 10006', 'T2_LEVEL_FIELD', (_, levels) => {
+  levels[0].field = 'LevelUpGoldCost';
+});
+rejectsChange('template2Upper', '10006 points to the physical row and locator for 10001', 'T2_LEVEL_LOCATOR', (sample, levels, rows) => {
+  const other = sample.evidence.template1Upper.levelRecords[0];
+  levels[0].sourceArrayIndex = rows[0].levelUpSourceArrayIndex = other.sourceArrayIndex;
+  levels[0].recordLocator = rows[0].levelUpRecordLocator = other.recordLocator;
+});
+rejectsChange('template2Upper', '10007 raw and canonical order reversed', 'T2_SOURCE_PROJECTION', (_, levels, rows) => {
+  levels[1].rawValue.reverse();
+  [rows[1], rows[2]] = [rows[2], rows[1]];
+  rows[1].sourceArrayIndex = 0;
+  rows[2].sourceArrayIndex = 1;
+});
+rejectsChange('template2Upper', '10007 canonical material slot duplicated', 'T2_CANONICAL', (_, levels, rows) => {
+  rows[2].sourceArrayIndex = 0;
+});
+process.stdout.write('Template 2 upper material references: PASS (5 levels, 11 rows, 6 rejection cases)\n');
