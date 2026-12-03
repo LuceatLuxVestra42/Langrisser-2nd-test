@@ -68,9 +68,19 @@ const template2UpperRange = {
   levels: [[5, 10006, 255], [6, 10007, 256], [7, 10008, 257], [8, 10009, 258], [9, 10010, 259]],
   digest: '60c63dde398e0e09fe7aad059608e022cdc3805d1261c579f5b06cc1c44ba4d5',
 };
-const lowerItemEndpoints = [[3261, 452], [3275, 466], [3289, 480]].map(([itemId, sourceArrayIndex]) => ({
-  itemId, sourceArrayIndex, recordLocator: 'ConfigDataItemInfo#ID=' + itemId, fields: { ID: itemId },
-}));
+const template2LowerRange = {
+  templateId: 2, name: 'lower', code: 'T2_LOWER',
+  levels: [[0, 6, 5], [1, 7, 6], [2, 8, 7], [3, 9, 8], [4, 10, 9]],
+  digest: 'a53b1d7e5c8cbea053861e56a15efff43b14b3e5e5340506620250cfc1509c99',
+};
+
+function itemExcerpts(positions) {
+  return positions.map(([itemId, sourceArrayIndex]) => ({
+    itemId, sourceArrayIndex, recordLocator: 'ConfigDataItemInfo#ID=' + itemId, fields: { ID: itemId },
+  }));
+}
+const lowerItemEndpoints = itemExcerpts([[3261, 452], [3275, 466], [3289, 480]]);
+const template2LowerItemEndpoints = itemExcerpts([[3262, 453], [3276, 467], [3290, 481]]);
 
 function hasOnlyKeys(record, keys) {
   return record != null && isDeepStrictEqual(Object.keys(record).sort(), [...keys].sort());
@@ -127,29 +137,31 @@ function validateUpperMaterials(range, levels, materials, relations, otherLevels
     range.code + '_CANONICAL', 'upper material references differ from the ordered source transformation');
 }
 
-function validateTemplate1Lower(evidence, canonical, relations, otherLevels) {
+function validateLowerMaterials(range, expectedEndpoints, evidence, canonical, relations, otherLevels) {
   check(hasOnlyKeys(evidence, ['levelRecords', 'itemEndpoints']) && Array.isArray(evidence.levelRecords)
     && Array.isArray(evidence.itemEndpoints) && hasOnlyKeys(canonical, ['records']) && Array.isArray(canonical.records),
-  'T1_LOWER_EXTENSION', 'full material documents must include their Template 1 lower sections');
+  range.code + '_EXTENSION', 'full material documents must include their Template ' + range.templateId + ' lower sections');
 
-  const parents = relations.records.filter(row => row.templateId === 1 && row.sourceArrayIndex < 5);
-  validateTemplateLevels(lowerRange, evidence.levelRecords, parents, otherLevels);
-  check(isDeepStrictEqual(evidence.itemEndpoints, lowerItemEndpoints),
-    'T1_LOWER_ITEM_ENDPOINT', 'lower ItemInfo excerpts differ from their pinned physical rows');
+  const parents = relations.records.filter(row => row.templateId === range.templateId && row.sourceArrayIndex < 5);
+  validateTemplateLevels(range, evidence.levelRecords, parents, otherLevels);
+  check(isDeepStrictEqual(evidence.itemEndpoints, expectedEndpoints),
+    range.code + '_ITEM_ENDPOINT', 'lower ItemInfo excerpts differ from their pinned physical rows');
 
   const itemIds = new Set(evidence.itemEndpoints.map(row => row.itemId));
   const expected = evidence.levelRecords.flatMap(level => level.rawValue.map((material, slot) => {
     check(material.GoodsType === 6 && Number.isSafeInteger(material.Id) && Number.isSafeInteger(material.Count)
-      && itemIds.has(material.Id), 'T1_LOWER_ITEM_JOIN', 'unexpected material or missing lower ItemInfo endpoint');
+      && itemIds.has(material.Id), range.code + '_ITEM_JOIN', 'unexpected material or missing lower ItemInfo endpoint');
     return materialReference(level, slot);
   }));
   check(expected.length === 12 && isDeepStrictEqual(canonical.records, expected),
-    'T1_LOWER_CANONICAL', 'lower material references differ from the ordered source transformation');
+    range.code + '_CANONICAL', 'lower material references differ from the ordered source transformation');
 }
 
 export function validateFullMaterialReferences({ evidence, canonical, templateLevelReferences }) {
-  const { template2Upper, ...throughTemplate1Evidence } = evidence;
-  const { template2Upper: template2Canonical, ...throughTemplate1Canonical } = canonical;
+  const { template2Lower: template2LowerEvidence, ...throughTemplate2UpperEvidence } = evidence;
+  const { template2Lower: template2LowerCanonical, ...throughTemplate2UpperCanonical } = canonical;
+  const { template2Upper, ...throughTemplate1Evidence } = throughTemplate2UpperEvidence;
+  const { template2Upper: template2Canonical, ...throughTemplate1Canonical } = throughTemplate2UpperCanonical;
   const { template1Lower: lowerEvidence, ...priorEvidence } = throughTemplate1Evidence;
   const { template1Lower: lowerCanonical, ...priorCanonical } = throughTemplate1Canonical;
   const { template1Upper: upperEvidence, ...originalEvidence } = priorEvidence;
@@ -169,7 +181,7 @@ export function validateFullMaterialReferences({ evidence, canonical, templateLe
   check(projectionDigest(priorCanonical) === 'c1a759930eb144122faf20475fabdb3aa8514d9c200dc6fbba2ed4e2bab07ca1'
     && projectionDigest(priorEvidence) === 'd31b38b172cc3db4c159c5f919e6126dfc383129a92950b990a2928323ed8ca9',
   'PRIOR_DOCUMENTS', 'material documents through the upper section changed');
-  validateTemplate1Lower(lowerEvidence, lowerCanonical, templateLevelReferences,
+  validateLowerMaterials(lowerRange, lowerItemEndpoints, lowerEvidence, lowerCanonical, templateLevelReferences,
     [...originalEvidence.levelRecords, ...upperEvidence.levelRecords]);
   check(projectionDigest(throughTemplate1Canonical) === 'ccfe5f2eb7ef240f90bd5f40b70300001b509abcf3b1755f6b8e21c3eae8826a'
     && projectionDigest(throughTemplate1Evidence) === '43d671ec6ee6dd6a6ad7d655b12edff6b30b550882099cabd692835b659b4baf',
@@ -177,6 +189,12 @@ export function validateFullMaterialReferences({ evidence, canonical, templateLe
   checkUpperShape(template2UpperRange, template2Upper, template2Canonical);
   validateUpperMaterials(template2UpperRange, template2Upper.levelRecords, template2Canonical.records, templateLevelReferences,
     [...originalEvidence.levelRecords, ...upperEvidence.levelRecords, ...lowerEvidence.levelRecords], originalEvidence.itemEndpoints);
+  check(projectionDigest(throughTemplate2UpperCanonical) === 'c7a7969c66a38aa3531c89b2e495f989debb0e909f54cc63db45bd4a23f0fc30'
+    && projectionDigest(throughTemplate2UpperEvidence) === 'c653c7daed1725f3b4a2ff8ced63f3058957dac26239c59e64f4faa0fbeb2fc0',
+  'TEMPLATE2_UPPER_DOCUMENTS', 'material documents through Template 2 upper changed');
+  validateLowerMaterials(template2LowerRange, template2LowerItemEndpoints, template2LowerEvidence, template2LowerCanonical,
+    templateLevelReferences, [...originalEvidence.levelRecords, ...upperEvidence.levelRecords,
+      ...lowerEvidence.levelRecords, ...template2Upper.levelRecords]);
   return original;
 }
 
