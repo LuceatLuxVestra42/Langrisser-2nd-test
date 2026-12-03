@@ -300,3 +300,8 @@ try {
 await import('./test-hero-biography-introduction-references.mjs');
 
 await import('./test-hero-final-job-base-mobility.mjs');
+
+const recovery = spawnSync('python3', ['-I', '-B', 'tools/verify-public-byte-parity.py', 'test-recovery'],
+  { cwd: source, encoding: 'utf8' });
+expectSuccess(recovery, 'Public byte recovery integration', /Recovery 417 integration: PASS/);
+process.stdout.write(recovery.stdout);
