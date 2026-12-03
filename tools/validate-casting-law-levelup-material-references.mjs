@@ -53,45 +53,58 @@ export function validateCastingLawLevelUpMaterialReferencesData({evidence,canoni
  return {levelRecords:50,materialRows:115,itemEndpoints:18,materialConsumption:'NOT_ADMITTED',goldDeduction:'NOT_ADMITTED'};
 }
 // [Template slot, LevelUp ID, physical LevelUp row] in the pinned ConfigData snapshot.
-const template1UpperLevels = [
-  [5, 10001, 250], [6, 10002, 251], [7, 10003, 252], [8, 10004, 253], [9, 10005, 254],
-];
-const upperProjectionDigest = 'd46c66b51597f2e1e903041919441906ca9d7bc5f6a6c2ec162999d96a9dd675';
+const upperRange = {
+  name: 'upper', code: 'T1',
+  levels: [[5, 10001, 250], [6, 10002, 251], [7, 10003, 252], [8, 10004, 253], [9, 10005, 254]],
+  digest: 'd46c66b51597f2e1e903041919441906ca9d7bc5f6a6c2ec162999d96a9dd675',
+};
+const lowerRange = {
+  name: 'lower', code: 'T1_LOWER',
+  levels: [[0, 1, 0], [1, 2, 1], [2, 3, 2], [3, 4, 3], [4, 5, 4]],
+  digest: 'ed89e59c83c38c9b36f66d289b8e72ddf412ebd4ea0ad82c7f6b51b433d5d759',
+};
+const lowerItemEndpoints = [[3261, 452], [3275, 466], [3289, 480]].map(([itemId, sourceArrayIndex]) => ({
+  itemId, sourceArrayIndex, recordLocator: 'ConfigDataItemInfo#ID=' + itemId, fields: { ID: itemId },
+}));
 
 function hasOnlyKeys(record, keys) {
   return record != null && isDeepStrictEqual(Object.keys(record).sort(), [...keys].sort());
 }
 
-function validateTemplate1Upper(levels, materials, relations, originalEvidence) {
-  const parents = relations.records.filter(row => row.templateId === 1 && row.sourceArrayIndex >= 5);
-  const originalIds = new Set(originalEvidence.levelRecords.map(row => row.levelUpInfoId));
-  check(levels.length === template1UpperLevels.length && parents.length === levels.length,
-    'T1_SCOPE', 'expected five upper Template 1 levels');
-  for (const [i, [slot, id]] of template1UpperLevels.entries()) {
+function validateTemplate1Levels(range, levels, parents, otherLevels) {
+  const originalIds = new Set(otherLevels.map(row => row.levelUpInfoId));
+  check(levels.length === range.levels.length && parents.length === levels.length,
+    range.code + '_SCOPE', 'expected five ' + range.name + ' Template 1 levels');
+  for (const [i, [slot, id]] of range.levels.entries()) {
     const parent = parents[i];
     const level = levels[i];
     check(level?.templateId === 1 && level.templateSourceArrayIndex === slot && level.levelUpInfoId === id
       && !originalIds.has(id) && parent.sourceArrayIndex === slot && parent.levelUpInfoId === id
       && parent.sourceField === 'ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList'
       && parent.levelUpEndpointNamespace === 'ConfigDataCastingLawLevelUpInfo.ID',
-    'T1_SCOPE', 'unexpected level or parent slot for Template 1 slot ' + slot);
+    range.code + '_SCOPE', 'unexpected level or parent slot for Template 1 slot ' + slot);
   }
 
   check(levels.every(level => level.field === 'LevelupMaterialsCost'),
-    'T1_LEVEL_FIELD', 'expected LevelupMaterialsCost on every upper level');
-  for (const [i, [, id, physicalRow]] of template1UpperLevels.entries()) {
+    range.code + '_LEVEL_FIELD', 'expected LevelupMaterialsCost on every ' + range.name + ' level');
+  for (const [i, [, id, physicalRow]] of range.levels.entries()) {
     const level = levels[i];
     const parent = parents[i];
     const locator = 'ConfigDataCastingLawLevelUpInfo#ID=' + id;
     check(hasOnlyKeys(level, ['templateId', 'templateSourceArrayIndex', 'levelUpInfoId', 'sourceArrayIndex', 'recordLocator', 'field', 'rawValue'])
       && level.sourceArrayIndex === physicalRow && level.recordLocator === locator
       && parent.levelUpSourceArrayIndex === physicalRow && parent.levelUpRecordLocator === locator,
-    'T1_LEVEL_LOCATOR', 'unexpected LevelUp excerpt or parent locator for ' + id);
+    range.code + '_LEVEL_LOCATOR', 'unexpected LevelUp excerpt or parent locator for ' + id);
   }
 
   const projection = levels.map(level => ({ ID: level.levelUpInfoId, LevelupMaterialsCost: level.rawValue }));
-  check(projectionDigest(projection) === upperProjectionDigest,
-    'T1_SOURCE_PROJECTION', 'upper material arrays differ from the pinned source');
+  check(projectionDigest(projection) === range.digest,
+    range.code + '_SOURCE_PROJECTION', range.name + ' material arrays differ from the pinned source');
+}
+
+function validateTemplate1Upper(levels, materials, relations, originalEvidence) {
+  const parents = relations.records.filter(row => row.templateId === 1 && row.sourceArrayIndex >= 5);
+  validateTemplate1Levels(upperRange, levels, parents, originalEvidence.levelRecords);
   const itemIds = new Set(originalEvidence.itemEndpoints.map(row => row.itemId));
   const expected = levels.flatMap(level => level.rawValue.map((material, slot) => {
     check(material.GoodsType === 6 && Number.isSafeInteger(material.Id) && Number.isSafeInteger(material.Count)
@@ -103,9 +116,31 @@ function validateTemplate1Upper(levels, materials, relations, originalEvidence) 
     'T1_CANONICAL', 'upper material references differ from the ordered source transformation');
 }
 
+function validateTemplate1Lower(evidence, canonical, relations, otherLevels) {
+  check(hasOnlyKeys(evidence, ['levelRecords', 'itemEndpoints']) && Array.isArray(evidence.levelRecords)
+    && Array.isArray(evidence.itemEndpoints) && hasOnlyKeys(canonical, ['records']) && Array.isArray(canonical.records),
+  'T1_LOWER_EXTENSION', 'full material documents must include their Template 1 lower sections');
+
+  const parents = relations.records.filter(row => row.templateId === 1 && row.sourceArrayIndex < 5);
+  validateTemplate1Levels(lowerRange, evidence.levelRecords, parents, otherLevels);
+  check(isDeepStrictEqual(evidence.itemEndpoints, lowerItemEndpoints),
+    'T1_LOWER_ITEM_ENDPOINT', 'lower ItemInfo excerpts differ from their pinned physical rows');
+
+  const itemIds = new Set(evidence.itemEndpoints.map(row => row.itemId));
+  const expected = evidence.levelRecords.flatMap(level => level.rawValue.map((material, slot) => {
+    check(material.GoodsType === 6 && Number.isSafeInteger(material.Id) && Number.isSafeInteger(material.Count)
+      && itemIds.has(material.Id), 'T1_LOWER_ITEM_JOIN', 'unexpected material or missing lower ItemInfo endpoint');
+    return materialReference(level, slot);
+  }));
+  check(expected.length === 12 && isDeepStrictEqual(canonical.records, expected),
+    'T1_LOWER_CANONICAL', 'lower material references differ from the ordered source transformation');
+}
+
 export function validateFullMaterialReferences({ evidence, canonical, templateLevelReferences }) {
-  const { template1Upper: upperEvidence, ...originalEvidence } = evidence;
-  const { template1Upper: upperCanonical, ...originalCanonical } = canonical;
+  const { template1Lower: lowerEvidence, ...priorEvidence } = evidence;
+  const { template1Lower: lowerCanonical, ...priorCanonical } = canonical;
+  const { template1Upper: upperEvidence, ...originalEvidence } = priorEvidence;
+  const { template1Upper: upperCanonical, ...originalCanonical } = priorCanonical;
   check(hasOnlyKeys(upperEvidence, ['levelRecords']) && Array.isArray(upperEvidence.levelRecords)
     && hasOnlyKeys(upperCanonical, ['records']) && Array.isArray(upperCanonical.records),
   'T1_EXTENSION', 'full material documents must include their Template 1 upper sections');
@@ -119,12 +154,17 @@ export function validateFullMaterialReferences({ evidence, canonical, templateLe
     && projectionDigest(originalEvidence) === '6f03eac22a41d667094f14e8a3d1fd7d6938625b7d0eee7d683083e69ea9ccd3',
   'ORIGINAL_DOCUMENTS', 'original material documents changed');
   validateTemplate1Upper(upperEvidence.levelRecords, upperCanonical.records, templateLevelReferences, originalEvidence);
+  check(projectionDigest(priorCanonical) === 'c1a759930eb144122faf20475fabdb3aa8514d9c200dc6fbba2ed4e2bab07ca1'
+    && projectionDigest(priorEvidence) === 'd31b38b172cc3db4c159c5f919e6126dfc383129a92950b990a2928323ed8ca9',
+  'PRIOR_DOCUMENTS', 'material documents through the upper section changed');
+  validateTemplate1Lower(lowerEvidence, lowerCanonical, templateLevelReferences,
+    [...originalEvidence.levelRecords, ...upperEvidence.levelRecords]);
   return original;
 }
 
 export async function validateCastingLawLevelUpMaterialReferences(root=process.cwd()){
  const [evidence,canonical,templateLevelReferences]=await Promise.all([read(root,E),read(root,C),read(root,REL)]);
  const out=validateFullMaterialReferences({evidence,canonical,templateLevelReferences});
- process.stdout.write(`Casting Law LevelUp material references: PASS (levels=${out.levelRecords}; rows=${out.materialRows}; ItemInfo endpoints=${out.itemEndpoints}; Template 1 upper=5 levels/11 rows; no payment or consumption semantics)\n`);return out;
+ process.stdout.write(`Casting Law LevelUp material references: PASS (levels=${out.levelRecords}; rows=${out.materialRows}; ItemInfo endpoints=${out.itemEndpoints}; Template 1 upper=5 levels/11 rows; lower=5 levels/12 rows/3 endpoints; no payment or consumption semantics)\n`);return out;
 }
 if(process.argv[1]&&resolve(process.argv[1])===resolve('tools/validate-casting-law-levelup-material-references.mjs'))await validateCastingLawLevelUpMaterialReferences();
