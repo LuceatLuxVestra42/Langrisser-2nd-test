@@ -95,8 +95,8 @@ async function mutateAndExpectFailure(path, change, label, expectedDiagnostic, s
 
 try {
   const baseline = run();
-  expectSuccess(baseline, 'Hero semantic canonical baseline', /267 playable identities; 464 relations; 181 selected-slice parity pairs/);
-  if (!baseline.stdout.includes('267 playable identities; 464 relations; 181 selected-slice parity pairs')) throw new Error('baseline must retain 267 identities, 464 evidence-backed relations, and 181 Full Detail parity pairs');
+  expectSuccess(baseline, 'Hero semantic canonical baseline', /267 playable identities; 736 relations; 181 selected-slice parity pairs/);
+  if (!baseline.stdout.includes('267 playable identities; 736 relations; 181 selected-slice parity pairs')) throw new Error('baseline must retain 267 identities, 736 evidence-backed relations, and 181 Full Detail parity pairs');
   await mutateAndExpectFailure('evidence/source/jobs/hero16-job-advancement-direct.v1.json',
     doc => { doc.connections[1].PreJobConnectionList = [161]; }, 'Hero 16 prerequisite source mismatch',
     /Hero 16 Job source fields or locators mismatch/);
@@ -165,6 +165,24 @@ try {
   await mutateAndExpectFailure(trialNormalRelations, evidence => {
     evidence.jobInfo = evidence.jobInfo.filter(row => row.ID !== 606);
   }, 'missing root Job 606 physical excerpt', /Job 606 physical excerpt missing/);
+
+  const expandedNormalRelations = 'evidence/source/jobs/hero-job-connection-normal-80-134.v1.json';
+  await withJsonMutation(expandedNormalRelations, evidence => {
+    const hero = evidence.heroInfo.find(row => row.heroId === 106);
+    hero.UseableJobConnections_ID[0] = 1303;
+    const original = evidence.records.find(row => row.heroId === 106 && row.connectionId === 1061);
+    const other = evidence.records.find(row => row.heroId === 130 && row.connectionId === 1303);
+    Object.assign(original, { connectionId: other.connectionId, recordIndex: other.recordIndex });
+  }, () => mutateAndExpectFailure(relationPath, owner => {
+    const row = owner.records.find(row => row.heroId === 106 && row.jobId === 213);
+    row.provenance = expandedNormalRelations + '#heroId=106&connectionId=1303';
+  }, 'shared Job 213 attributed to the wrong Hero connection', /Hero 106 slot 0 connection attribution mismatch/));
+  await mutateAndExpectFailure(relationPath, owner => {
+    [owner.records[464], owner.records[465]] = [owner.records[465], owner.records[464]];
+  }, 'Hero 80 root and slot zero exchanged', /Next normal relation appended root\/slot order mismatch/);
+  await mutateAndExpectFailure(expandedNormalRelations, evidence => {
+    evidence.jobInfo = evidence.jobInfo.filter(row => row.ID !== 109);
+  }, 'missing Job 109 physical excerpt', /Job 109 physical excerpt missing/);
 
   await mutateAndExpectFailure(identityEvidencePath, (doc) => { doc.records = doc.records.filter((row) => row.ID !== 1); }, 'playable identity source missing', /playable Hero identity manifest\/source pin drift/);
   await mutateAndExpectFailure(identityPath, (doc) => { doc.records.push({ heroId: 999999, provenance: identityEvidencePath + '#ID=999999' }); }, 'unexpected extra Hero ID', /Hero 999999 identity evidence locator\/value mismatch/);
@@ -345,7 +363,7 @@ try {
   assertExecution(factionRelationTests, 'Hero–Faction relation regression tests');
   if (factionRelationTests.status !== 0) throw new Error(`Hero–Faction relation regression tests failed:\n${factionRelationTests.stdout ?? ''}\n${factionRelationTests.stderr ?? ''}`);
 
-  process.stdout.write('Hero semantic canonical tests: PASS (playable identity source/canonical negatives, Hero Rarity sources and per-Hero provenance, 464 Hero→Job relations including the selected Hero 16 pair, 181-pair Full Detail parity, inherited evidence negatives, status-only Jobs, localization independence)\n');
+  process.stdout.write('Hero semantic canonical tests: PASS (playable identity source/canonical negatives, Hero Rarity sources and per-Hero provenance, 736 Hero→Job relations including the selected Hero 16 pair, 181-pair Full Detail parity, inherited evidence negatives, status-only Jobs, localization independence)\n');
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
