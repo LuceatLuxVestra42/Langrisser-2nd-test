@@ -1,0 +1,2899 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "files": [
+      {
+        "path": "data/configdata/ConfigDataHeroInfo.json",
+        "bytes": 16894185,
+        "blob": "728daab3370f0c7779449663ea02e638677944d4",
+        "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b",
+        "records": 28789
+      },
+      {
+        "path": "data/configdata/ConfigDataJobConnectionInfo.json",
+        "bytes": 11498868,
+        "blob": "cdad8d6fda6edd30c92fbcda53e0f63af1903139",
+        "sha256": "990009e6d751920173a7ec5aea47a8c89954aa7dacb7ef13c9ab40bbc6b6bb3a",
+        "records": 30066
+      },
+      {
+        "path": "data/configdata/ConfigDataJobInfo.json",
+        "bytes": 2424034,
+        "blob": "4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133",
+        "sha256": "2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf",
+        "records": 3295
+      }
+    ]
+  },
+  "display": {
+    "commit": "f80ba567a418298ce5727b655448a37cae26dd81",
+    "deployment": 6569516056,
+    "status": 18626584143,
+    "renderer": {
+      "path": "assets/heroes_._heroId-BIcWeId-.js",
+      "blob": "37f6607b18a5eb0e1368bb524cc977254ff344d2",
+      "sha256": "e0de90914c447869a79a0e3f0ce2b574980c78e35e3cb80680ef963a05774f5d"
+    },
+    "layouts": [
+      "wide",
+      "medium",
+      "narrow"
+    ],
+    "pages": [
+      {
+        "heroId": 80,
+        "path": "heroes/80/index.html",
+        "blob": "2a26af3261e8faa343ba5e63fd1210385edd9a33",
+        "sha256": "f2078af5660570ad21c4a90c69b1538139d0affa3cdf84766de4de276f2b6557",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "스미레 전용 광무",
+            "attributes": {
+              "data-job-connection-id": "803",
+              "data-job-id": "357",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "4"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "봉황의 춤",
+            "attributes": {
+              "data-job-connection-id": "804",
+              "data-job-id": "110",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 81,
+        "path": "heroes/81/index.html",
+        "blob": "8655cdf2007ec3107b674fbb7a884ae41acd4ed0",
+        "sha256": "985cda43012846d249359478b0b2a20f97bd098446b96126412a8b1f04c88cd6",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "초능력 소녀",
+            "attributes": {
+              "data-job-connection-id": "813",
+              "data-job-id": "828",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "아이리스 전용 광무",
+            "attributes": {
+              "data-job-connection-id": "814",
+              "data-job-id": "359",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "4"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 82,
+        "path": "heroes/82/index.html",
+        "blob": "d83add1a32b66779326e26d33a4774665f25f660",
+        "sha256": "326a192408ea62ad7dbb3b8eb3ab6b97d1927b758382fa8ae2a26e7ba0b14a64",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "영계탐정",
+            "attributes": {
+              "data-job-connection-id": "823",
+              "data-job-id": "832",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "마족의 왕",
+            "attributes": {
+              "data-job-connection-id": "824",
+              "data-job-id": "1019",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 83,
+        "path": "heroes/83/index.html",
+        "blob": "5e12564b1adb1611831548d38989a8904ea4536f",
+        "sha256": "0130e21ec24e61b7598a7b4fd3f9819ee6c030016d09e0223b178a20d8ab66b0",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "사안사",
+            "attributes": {
+              "data-job-connection-id": "833",
+              "data-job-id": "1111",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "사왕염살",
+            "attributes": {
+              "data-job-connection-id": "834",
+              "data-job-id": "1021",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 84,
+        "path": "heroes/84/index.html",
+        "blob": "20b359aa63c5f511680aa5c2d1ddd45c2cca44c0",
+        "sha256": "bbbf68392bf33c6e5fc443c19f194452961b258047e01b3936491321aac0d2e8",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "전생의 힘",
+            "attributes": {
+              "data-job-connection-id": "843",
+              "data-job-id": "1024",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "마계의 장미",
+            "attributes": {
+              "data-job-connection-id": "844",
+              "data-job-id": "718",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "4",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 85,
+        "path": "heroes/85/index.html",
+        "blob": "ef317f8e9d699f26587fcd59293b6cc58d81955b",
+        "sha256": "ef27975a09389b8f13fa29b43bfe154b65d4925842ed54963faa662e98b88ae8",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "파워 100%",
+            "attributes": {
+              "data-job-connection-id": "853",
+              "data-job-id": "1026",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "1",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "무기 형태 · 검",
+            "attributes": {
+              "data-job-connection-id": "854",
+              "data-job-id": "362",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "1",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 86,
+        "path": "heroes/86/index.html",
+        "blob": "7f7e17f3500cc3a7e1aaeffce6a616a8d6da9560",
+        "sha256": "de95ffa2da64d095f1c89a71fbc98c8860ebf2b4307c07261fc4227ff028d5d9",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "차원도 각성자",
+            "attributes": {
+              "data-job-connection-id": "863",
+              "data-job-id": "224",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "불굴의 파이터",
+            "attributes": {
+              "data-job-connection-id": "864",
+              "data-job-id": "112",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 87,
+        "path": "heroes/87/index.html",
+        "blob": "db97c133b027dd77d7a28dc99cdf2e24c1eafeb7",
+        "sha256": "f8f389606d90eb2086e5821a2b2589a991036ec74448d3521be7c60adee90ed5",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "엠프리스",
+            "attributes": {
+              "data-job-connection-id": "874",
+              "data-job-id": "226",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "소드 마스터",
+            "attributes": {
+              "data-job-connection-id": "875",
+              "data-job-id": "204",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 88,
+        "path": "heroes/88/index.html",
+        "blob": "5ac683a3a479d857f8bac73f113f4196b5ef6235",
+        "sha256": "a8cb58d7fb3b119c0929d5e420d7c106c1d2b3f59d154c3ebab8e8c6085ddfbd",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "울프 마스터",
+            "attributes": {
+              "data-job-connection-id": "883",
+              "data-job-id": "613",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "1",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "레인저",
+            "attributes": {
+              "data-job-connection-id": "884",
+              "data-job-id": "604",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 91,
+        "path": "heroes/91/index.html",
+        "blob": "a46d927bec89d370138ad70871d3f9a250c71290",
+        "sha256": "89b4c2e65409302b0b9f9b4f6a9ba66bacfb55cefdb9199fa86a8d810f94f47a",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "할버드 마스터",
+            "attributes": {
+              "data-job-connection-id": "914",
+              "data-job-id": "115",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "템플러",
+            "attributes": {
+              "data-job-connection-id": "915",
+              "data-job-id": "809",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 92,
+        "path": "heroes/92/index.html",
+        "blob": "f2dae05b67f2fab829fe038cb03ae42beeeafb78",
+        "sha256": "02e6c0193401f048ff863ebbac57b4eb17a19957bcd2b7bf6b716663ed885539",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "세인트",
+            "attributes": {
+              "data-job-connection-id": "924",
+              "data-job-id": "810",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "위저드",
+            "attributes": {
+              "data-job-connection-id": "925",
+              "data-job-id": "704",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 93,
+        "path": "heroes/93/index.html",
+        "blob": "24303883d04f3c48e6c7de414eaf5f839ec7176a",
+        "sha256": "4516f2a75262b097bb5f0c72008ef6f25ffb3f29fde182a9b400375caf16e2dd",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "위저드 나이트 마스터",
+            "attributes": {
+              "data-job-connection-id": "933",
+              "data-job-id": "365",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "1",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "유니콘 마스터",
+            "attributes": {
+              "data-job-connection-id": "934",
+              "data-job-id": "352",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "1",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 94,
+        "path": "heroes/94/index.html",
+        "blob": "b96dd77822d264df22c421383373ad19ce74357a",
+        "sha256": "86ce3f29e7fd6937334e53a50845947dbb53d5ed76b76584207e59f018e9073c",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "시카의 초혼사",
+            "attributes": {
+              "data-job-connection-id": "943",
+              "data-job-id": "722",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "시카의 성녀",
+            "attributes": {
+              "data-job-connection-id": "944",
+              "data-job-id": "367",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "1",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 95,
+        "path": "heroes/95/index.html",
+        "blob": "cdee5c42f580e3d6b89611875cd6d92070b76b77",
+        "sha256": "064d5f0d990d4d79f513738ab549b229f39bc13cb9fd014a861f74096e711a75",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "하이 마스터",
+            "attributes": {
+              "data-job-connection-id": "953",
+              "data-job-id": "1105",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "쉐도우 나이트 마스터",
+            "attributes": {
+              "data-job-connection-id": "954",
+              "data-job-id": "1116",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "1",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 96,
+        "path": "heroes/96/index.html",
+        "blob": "a475c2fde77f17955973473b32681ff64a30117f",
+        "sha256": "ae51e6347e7189c0f529ef5d0f71cb60e6c7d39f9d60b884a3f7fb0870bb7dc3",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "위저드",
+            "attributes": {
+              "data-job-connection-id": "963",
+              "data-job-id": "704",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "프린세스",
+            "attributes": {
+              "data-job-connection-id": "964",
+              "data-job-id": "813",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 97,
+        "path": "heroes/97/index.html",
+        "blob": "d0fb8bf999bd0999a1e9e42add9091629da1efe2",
+        "sha256": "c879c25601218f3a2fc827f7d0e099b56b95fc01694c2e2d800636a23c62cce6",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "로열 가디언",
+            "attributes": {
+              "data-job-connection-id": "973",
+              "data-job-id": "105",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "서펜트 마스터",
+            "attributes": {
+              "data-job-connection-id": "974",
+              "data-job-id": "503",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "3",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 98,
+        "path": "heroes/98/index.html",
+        "blob": "ffbbed14cd287483d6ac31f1c14bce0c0a17410d",
+        "sha256": "e7b7103011dad9163d0b031cdd988d73c914cd93b8abb22b5f7fc48d0c131144",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "사신의 날개",
+            "attributes": {
+              "data-job-connection-id": "983",
+              "data-job-id": "1037",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "4",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "비취 수정 기사단장",
+            "attributes": {
+              "data-job-connection-id": "984",
+              "data-job-id": "411",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "4",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 99,
+        "path": "heroes/99/index.html",
+        "blob": "f04b9a97dadbe9cc018dfd69e1f854e592ce7c04",
+        "sha256": "295204aa56d50b690f13b3e5b9e30b913772bb8e6b881909e3621ea01be09982",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "염검의 사령관",
+            "attributes": {
+              "data-job-connection-id": "993",
+              "data-job-id": "236",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "화염수정 마법사",
+            "attributes": {
+              "data-job-connection-id": "994",
+              "data-job-id": "719",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 100,
+        "path": "heroes/100/index.html",
+        "blob": "975cba55fd79123d8b5cb3b5d0031c9abcaaa785",
+        "sha256": "d3944c719f9102aeb5ef4def07e9cb6b6aa62ce9b43e63fda53003035b55a49e",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "영광의 성녀",
+            "attributes": {
+              "data-job-connection-id": "1003",
+              "data-job-id": "843",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "4",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "수정 여왕",
+            "attributes": {
+              "data-job-connection-id": "1004",
+              "data-job-id": "735",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "4",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 101,
+        "path": "heroes/101/index.html",
+        "blob": "657fc24de2ff45c8eba7e774f6139e9362a3e352",
+        "sha256": "072b9e20340b40c26091dd8b8718a411c711b9561a2aa58624077261bcec39e4",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "스트라이크 마스터",
+            "attributes": {
+              "data-job-connection-id": "1013",
+              "data-job-id": "307",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "1",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "로열 나이트",
+            "attributes": {
+              "data-job-connection-id": "1014",
+              "data-job-id": "306",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "1",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 102,
+        "path": "heroes/102/index.html",
+        "blob": "648da1f0510f65d319a455f30d7466b8889d8d93",
+        "sha256": "e9a035ee50bcdc8f4e85cab0a2e7e5c5b8bcc0da612d85eab611fbdabcee1af3",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "위저드",
+            "attributes": {
+              "data-job-connection-id": "1023",
+              "data-job-id": "704",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "대현자",
+            "attributes": {
+              "data-job-connection-id": "1024",
+              "data-job-id": "840",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 103,
+        "path": "heroes/103/index.html",
+        "blob": "9538588d13a232b994d87a7d494268bd443eb2d3",
+        "sha256": "e940859264cfd8d718a7c539296a761a7ac285522f8e029d67c7fc5628aaf6ee",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "파멸의 날개",
+            "attributes": {
+              "data-job-connection-id": "1033",
+              "data-job-id": "615",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "4",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "검성",
+            "attributes": {
+              "data-job-connection-id": "1034",
+              "data-job-id": "207",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 104,
+        "path": "heroes/104/index.html",
+        "blob": "47a8ca4f7759bfeb1f9a37a374dfcd480b990128",
+        "sha256": "4ef1b84eb87db2573e7357a0a3b0154bb73acbe988069d652c68748e942a794e",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "소드 마스터",
+            "attributes": {
+              "data-job-connection-id": "1043",
+              "data-job-id": "204",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "에머시스트 마스터",
+            "attributes": {
+              "data-job-connection-id": "1044",
+              "data-job-id": "123",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 105,
+        "path": "heroes/105/index.html",
+        "blob": "26270bbc2ed771c8a6166ff8499bd7082bed0649",
+        "sha256": "1767a63773e5081c7fd5899ba89027f1bb2157869ff7aa780a23421abea558c8",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "아바탈",
+            "attributes": {
+              "data-job-connection-id": "1053",
+              "data-job-id": "823",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "위저드",
+            "attributes": {
+              "data-job-connection-id": "1054",
+              "data-job-id": "704",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 106,
+        "path": "heroes/106/index.html",
+        "blob": "3673426d40753ae36592a5d32b93337cbf3e0fcf",
+        "sha256": "f0273ee08798b193c22b900d63019c033b6a38be14001cea3da28fd6691f1ba7",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "배틀 마스터",
+            "attributes": {
+              "data-job-connection-id": "1063",
+              "data-job-id": "214",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "궁극의 클론",
+            "attributes": {
+              "data-job-connection-id": "1064",
+              "data-job-id": "1046",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "4",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 108,
+        "path": "heroes/108/index.html",
+        "blob": "8ad1c542fee2a8627ed17f562f82490b3378f533",
+        "sha256": "cb636fd0932f2a1966b117ae8913cf833b01336153838985d848da05957491c7",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "디스페어 메이지",
+            "attributes": {
+              "data-job-connection-id": "1083",
+              "data-job-id": "743",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "4",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "사신",
+            "attributes": {
+              "data-job-connection-id": "1084",
+              "data-job-id": "1040",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "4",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 109,
+        "path": "heroes/109/index.html",
+        "blob": "000f6701b9590bd95c2e668b72b93fa62748562d",
+        "sha256": "4863d60cfaa69a11d4ffdd0b3f5964758acd081b3af4b1952a3d360bf8002e25",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "군사",
+            "attributes": {
+              "data-job-connection-id": "1093",
+              "data-job-id": "826",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "허미트",
+            "attributes": {
+              "data-job-connection-id": "1094",
+              "data-job-id": "707",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 110,
+        "path": "heroes/110/index.html",
+        "blob": "92f5466e8ef23211f406e24a48009d57c9de0e82",
+        "sha256": "121e88fdd0a1fdc91176c51890551de2db88e2eebd26e70f7663706ea5e71bac",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "드래곤 마스터",
+            "attributes": {
+              "data-job-connection-id": "1104",
+              "data-job-id": "405",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "4",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "엠퍼러",
+            "attributes": {
+              "data-job-connection-id": "1105",
+              "data-job-id": "205",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 111,
+        "path": "heroes/111/index.html",
+        "blob": "ef2afe2b85f2d69254e4bfe16b981d33464a7096",
+        "sha256": "84891f3d7b0f34498db376a806af67ce4c7637a4d6883674331f880d7cc72e1a",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "세인트",
+            "attributes": {
+              "data-job-connection-id": "1114",
+              "data-job-id": "810",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "로열 메이드",
+            "attributes": {
+              "data-job-connection-id": "1115",
+              "data-job-id": "727",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "2",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      },
+      {
+        "heroId": 112,
+        "path": "heroes/112/index.html",
+        "blob": "57e7734ca62d4c7715be05aff74659b04556d15e",
+        "sha256": "e1eaed610c50f513731c0eb1aa41683e4b52912f95c48f90b0c4a11eab7db8dd",
+        "mode": "normal",
+        "cards": [
+          {
+            "name": "방랑 군사",
+            "attributes": {
+              "data-job-connection-id": "1124",
+              "data-job-id": "240",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "2",
+              "data-move-point": "3"
+            },
+            "mobilityBlock": true
+          },
+          {
+            "name": "홀리 페가수스 나이트",
+            "attributes": {
+              "data-job-connection-id": "1125",
+              "data-job-id": "412",
+              "data-job-rank": "4",
+              "data-basic-attack-range": "1",
+              "data-move-type": "4",
+              "data-move-point": "5"
+            },
+            "mobilityBlock": true
+          }
+        ]
+      }
+    ]
+  },
+  "records": [
+    {
+      "hero": {
+        "index": 78,
+        "ID": 80,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 803
+        }
+      },
+      "connection": {
+        "index": 470,
+        "fields": {
+          "ID": 803,
+          "Job_ID": 357,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 204,
+        "fields": {
+          "ID": 357,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 4
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/75/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/467",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=80&connectionId=803"
+    },
+    {
+      "hero": {
+        "index": 78,
+        "ID": 80,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 804
+        }
+      },
+      "connection": {
+        "index": 471,
+        "fields": {
+          "ID": 804,
+          "Job_ID": 110,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 9,
+        "fields": {
+          "ID": 110,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/75/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/468",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=80&connectionId=804"
+    },
+    {
+      "hero": {
+        "index": 79,
+        "ID": 81,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 813
+        }
+      },
+      "connection": {
+        "index": 475,
+        "fields": {
+          "ID": 813,
+          "Job_ID": 828,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 516,
+        "fields": {
+          "ID": 828,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/76/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/472",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=81&connectionId=813"
+    },
+    {
+      "hero": {
+        "index": 79,
+        "ID": 81,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 814
+        }
+      },
+      "connection": {
+        "index": 476,
+        "fields": {
+          "ID": 814,
+          "Job_ID": 359,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 206,
+        "fields": {
+          "ID": 359,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 4
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/76/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/473",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=81&connectionId=814"
+    },
+    {
+      "hero": {
+        "index": 80,
+        "ID": 82,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 823
+        }
+      },
+      "connection": {
+        "index": 480,
+        "fields": {
+          "ID": 823,
+          "Job_ID": 832,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 520,
+        "fields": {
+          "ID": 832,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/77/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/477",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=82&connectionId=823"
+    },
+    {
+      "hero": {
+        "index": 80,
+        "ID": 82,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 824
+        }
+      },
+      "connection": {
+        "index": 481,
+        "fields": {
+          "ID": 824,
+          "Job_ID": 1019,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 637,
+        "fields": {
+          "ID": 1019,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/77/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/478",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=82&connectionId=824"
+    },
+    {
+      "hero": {
+        "index": 81,
+        "ID": 83,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 833
+        }
+      },
+      "connection": {
+        "index": 485,
+        "fields": {
+          "ID": 833,
+          "Job_ID": 1111,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 748,
+        "fields": {
+          "ID": 1111,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/78/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/482",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=83&connectionId=833"
+    },
+    {
+      "hero": {
+        "index": 81,
+        "ID": 83,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 834
+        }
+      },
+      "connection": {
+        "index": 486,
+        "fields": {
+          "ID": 834,
+          "Job_ID": 1021,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 639,
+        "fields": {
+          "ID": 1021,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/78/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/483",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=83&connectionId=834"
+    },
+    {
+      "hero": {
+        "index": 82,
+        "ID": 84,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 843
+        }
+      },
+      "connection": {
+        "index": 490,
+        "fields": {
+          "ID": 843,
+          "Job_ID": 1024,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 642,
+        "fields": {
+          "ID": 1024,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/79/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/487",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=84&connectionId=843"
+    },
+    {
+      "hero": {
+        "index": 82,
+        "ID": 84,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 844
+        }
+      },
+      "connection": {
+        "index": 491,
+        "fields": {
+          "ID": 844,
+          "Job_ID": 718,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 392,
+        "fields": {
+          "ID": 718,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 4,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/79/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/488",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=84&connectionId=844"
+    },
+    {
+      "hero": {
+        "index": 83,
+        "ID": 85,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 853
+        }
+      },
+      "connection": {
+        "index": 495,
+        "fields": {
+          "ID": 853,
+          "Job_ID": 1026,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 644,
+        "fields": {
+          "ID": 1026,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 1,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/80/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/492",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=85&connectionId=853"
+    },
+    {
+      "hero": {
+        "index": 83,
+        "ID": 85,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 854
+        }
+      },
+      "connection": {
+        "index": 496,
+        "fields": {
+          "ID": 854,
+          "Job_ID": 362,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 209,
+        "fields": {
+          "ID": 362,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 1,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/80/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/493",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=85&connectionId=854"
+    },
+    {
+      "hero": {
+        "index": 84,
+        "ID": 86,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 863
+        }
+      },
+      "connection": {
+        "index": 500,
+        "fields": {
+          "ID": 863,
+          "Job_ID": 224,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 68,
+        "fields": {
+          "ID": 224,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/81/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/497",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=86&connectionId=863"
+    },
+    {
+      "hero": {
+        "index": 84,
+        "ID": 86,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 864
+        }
+      },
+      "connection": {
+        "index": 501,
+        "fields": {
+          "ID": 864,
+          "Job_ID": 112,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 11,
+        "fields": {
+          "ID": 112,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/81/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/498",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=86&connectionId=864"
+    },
+    {
+      "hero": {
+        "index": 85,
+        "ID": 87,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 874
+        }
+      },
+      "connection": {
+        "index": 506,
+        "fields": {
+          "ID": 874,
+          "Job_ID": 226,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 70,
+        "fields": {
+          "ID": 226,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/82/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/503",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=87&connectionId=874"
+    },
+    {
+      "hero": {
+        "index": 85,
+        "ID": 87,
+        "UseableJobConnections_ID": {
+          "slot": 4,
+          "value": 875
+        }
+      },
+      "connection": {
+        "index": 507,
+        "fields": {
+          "ID": 875,
+          "Job_ID": 204,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 48,
+        "fields": {
+          "ID": 204,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/82/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/504",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=87&connectionId=875"
+    },
+    {
+      "hero": {
+        "index": 86,
+        "ID": 88,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 883
+        }
+      },
+      "connection": {
+        "index": 511,
+        "fields": {
+          "ID": 883,
+          "Job_ID": 613,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 336,
+        "fields": {
+          "ID": 613,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 1,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/83/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/508",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=88&connectionId=883"
+    },
+    {
+      "hero": {
+        "index": 86,
+        "ID": 88,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 884
+        }
+      },
+      "connection": {
+        "index": 512,
+        "fields": {
+          "ID": 884,
+          "Job_ID": 604,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 327,
+        "fields": {
+          "ID": 604,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/83/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/509",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=88&connectionId=884"
+    },
+    {
+      "hero": {
+        "index": 88,
+        "ID": 91,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 914
+        }
+      },
+      "connection": {
+        "index": 523,
+        "fields": {
+          "ID": 914,
+          "Job_ID": 115,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 14,
+        "fields": {
+          "ID": 115,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/85/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/514",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=91&connectionId=914"
+    },
+    {
+      "hero": {
+        "index": 88,
+        "ID": 91,
+        "UseableJobConnections_ID": {
+          "slot": 4,
+          "value": 915
+        }
+      },
+      "connection": {
+        "index": 524,
+        "fields": {
+          "ID": 915,
+          "Job_ID": 809,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 497,
+        "fields": {
+          "ID": 809,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/85/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/515",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=91&connectionId=915"
+    },
+    {
+      "hero": {
+        "index": 89,
+        "ID": 92,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 924
+        }
+      },
+      "connection": {
+        "index": 529,
+        "fields": {
+          "ID": 924,
+          "Job_ID": 810,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 498,
+        "fields": {
+          "ID": 810,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/86/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/520",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=92&connectionId=924"
+    },
+    {
+      "hero": {
+        "index": 89,
+        "ID": 92,
+        "UseableJobConnections_ID": {
+          "slot": 4,
+          "value": 925
+        }
+      },
+      "connection": {
+        "index": 530,
+        "fields": {
+          "ID": 925,
+          "Job_ID": 704,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 378,
+        "fields": {
+          "ID": 704,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/86/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/521",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=92&connectionId=925"
+    },
+    {
+      "hero": {
+        "index": 90,
+        "ID": 93,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 933
+        }
+      },
+      "connection": {
+        "index": 534,
+        "fields": {
+          "ID": 933,
+          "Job_ID": 365,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 212,
+        "fields": {
+          "ID": 365,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 1,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/87/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/525",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=93&connectionId=933"
+    },
+    {
+      "hero": {
+        "index": 90,
+        "ID": 93,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 934
+        }
+      },
+      "connection": {
+        "index": 535,
+        "fields": {
+          "ID": 934,
+          "Job_ID": 352,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 199,
+        "fields": {
+          "ID": 352,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 1,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/87/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/526",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=93&connectionId=934"
+    },
+    {
+      "hero": {
+        "index": 91,
+        "ID": 94,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 943
+        }
+      },
+      "connection": {
+        "index": 539,
+        "fields": {
+          "ID": 943,
+          "Job_ID": 722,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 396,
+        "fields": {
+          "ID": 722,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/88/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/530",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=94&connectionId=943"
+    },
+    {
+      "hero": {
+        "index": 91,
+        "ID": 94,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 944
+        }
+      },
+      "connection": {
+        "index": 540,
+        "fields": {
+          "ID": 944,
+          "Job_ID": 367,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 214,
+        "fields": {
+          "ID": 367,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 1,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/88/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/531",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=94&connectionId=944"
+    },
+    {
+      "hero": {
+        "index": 92,
+        "ID": 95,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 953
+        }
+      },
+      "connection": {
+        "index": 544,
+        "fields": {
+          "ID": 953,
+          "Job_ID": 1105,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 742,
+        "fields": {
+          "ID": 1105,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/89/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/535",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=95&connectionId=953"
+    },
+    {
+      "hero": {
+        "index": 92,
+        "ID": 95,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 954
+        }
+      },
+      "connection": {
+        "index": 545,
+        "fields": {
+          "ID": 954,
+          "Job_ID": 1116,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 753,
+        "fields": {
+          "ID": 1116,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 1,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/89/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/536",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=95&connectionId=954"
+    },
+    {
+      "hero": {
+        "index": 93,
+        "ID": 96,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 963
+        }
+      },
+      "connection": {
+        "index": 549,
+        "fields": {
+          "ID": 963,
+          "Job_ID": 704,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 378,
+        "fields": {
+          "ID": 704,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/90/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/540",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=96&connectionId=963"
+    },
+    {
+      "hero": {
+        "index": 93,
+        "ID": 96,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 964
+        }
+      },
+      "connection": {
+        "index": 550,
+        "fields": {
+          "ID": 964,
+          "Job_ID": 813,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 501,
+        "fields": {
+          "ID": 813,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/90/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/541",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=96&connectionId=964"
+    },
+    {
+      "hero": {
+        "index": 94,
+        "ID": 97,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 973
+        }
+      },
+      "connection": {
+        "index": 554,
+        "fields": {
+          "ID": 973,
+          "Job_ID": 105,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 4,
+        "fields": {
+          "ID": 105,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/91/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/545",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=97&connectionId=973"
+    },
+    {
+      "hero": {
+        "index": 94,
+        "ID": 97,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 974
+        }
+      },
+      "connection": {
+        "index": 555,
+        "fields": {
+          "ID": 974,
+          "Job_ID": 503,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 305,
+        "fields": {
+          "ID": 503,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 3,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/91/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/546",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=97&connectionId=974"
+    },
+    {
+      "hero": {
+        "index": 95,
+        "ID": 98,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 983
+        }
+      },
+      "connection": {
+        "index": 559,
+        "fields": {
+          "ID": 983,
+          "Job_ID": 1037,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 655,
+        "fields": {
+          "ID": 1037,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 4,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/92/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/550",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=98&connectionId=983"
+    },
+    {
+      "hero": {
+        "index": 95,
+        "ID": 98,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 984
+        }
+      },
+      "connection": {
+        "index": 560,
+        "fields": {
+          "ID": 984,
+          "Job_ID": 411,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 262,
+        "fields": {
+          "ID": 411,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 4,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/92/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/551",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=98&connectionId=984"
+    },
+    {
+      "hero": {
+        "index": 96,
+        "ID": 99,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 993
+        }
+      },
+      "connection": {
+        "index": 564,
+        "fields": {
+          "ID": 993,
+          "Job_ID": 236,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 80,
+        "fields": {
+          "ID": 236,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/93/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/555",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=99&connectionId=993"
+    },
+    {
+      "hero": {
+        "index": 96,
+        "ID": 99,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 994
+        }
+      },
+      "connection": {
+        "index": 565,
+        "fields": {
+          "ID": 994,
+          "Job_ID": 719,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 393,
+        "fields": {
+          "ID": 719,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/93/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/556",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=99&connectionId=994"
+    },
+    {
+      "hero": {
+        "index": 97,
+        "ID": 100,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 1003
+        }
+      },
+      "connection": {
+        "index": 569,
+        "fields": {
+          "ID": 1003,
+          "Job_ID": 843,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 531,
+        "fields": {
+          "ID": 843,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 4,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/94/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/560",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=100&connectionId=1003"
+    },
+    {
+      "hero": {
+        "index": 97,
+        "ID": 100,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1004
+        }
+      },
+      "connection": {
+        "index": 570,
+        "fields": {
+          "ID": 1004,
+          "Job_ID": 735,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 409,
+        "fields": {
+          "ID": 735,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 4,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/94/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/561",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=100&connectionId=1004"
+    },
+    {
+      "hero": {
+        "index": 98,
+        "ID": 101,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 1013
+        }
+      },
+      "connection": {
+        "index": 574,
+        "fields": {
+          "ID": 1013,
+          "Job_ID": 307,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 196,
+        "fields": {
+          "ID": 307,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 1,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/95/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/565",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=101&connectionId=1013"
+    },
+    {
+      "hero": {
+        "index": 98,
+        "ID": 101,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1014
+        }
+      },
+      "connection": {
+        "index": 575,
+        "fields": {
+          "ID": 1014,
+          "Job_ID": 306,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 195,
+        "fields": {
+          "ID": 306,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 1,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/95/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/566",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=101&connectionId=1014"
+    },
+    {
+      "hero": {
+        "index": 99,
+        "ID": 102,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 1023
+        }
+      },
+      "connection": {
+        "index": 579,
+        "fields": {
+          "ID": 1023,
+          "Job_ID": 704,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 378,
+        "fields": {
+          "ID": 704,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/96/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/570",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=102&connectionId=1023"
+    },
+    {
+      "hero": {
+        "index": 99,
+        "ID": 102,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1024
+        }
+      },
+      "connection": {
+        "index": 580,
+        "fields": {
+          "ID": 1024,
+          "Job_ID": 840,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 528,
+        "fields": {
+          "ID": 840,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/96/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/571",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=102&connectionId=1024"
+    },
+    {
+      "hero": {
+        "index": 100,
+        "ID": 103,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 1033
+        }
+      },
+      "connection": {
+        "index": 584,
+        "fields": {
+          "ID": 1033,
+          "Job_ID": 615,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 338,
+        "fields": {
+          "ID": 615,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 4,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/97/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/575",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=103&connectionId=1033"
+    },
+    {
+      "hero": {
+        "index": 100,
+        "ID": 103,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1034
+        }
+      },
+      "connection": {
+        "index": 585,
+        "fields": {
+          "ID": 1034,
+          "Job_ID": 207,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 51,
+        "fields": {
+          "ID": 207,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/97/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/576",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=103&connectionId=1034"
+    },
+    {
+      "hero": {
+        "index": 101,
+        "ID": 104,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 1043
+        }
+      },
+      "connection": {
+        "index": 589,
+        "fields": {
+          "ID": 1043,
+          "Job_ID": 204,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 48,
+        "fields": {
+          "ID": 204,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/98/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/580",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=104&connectionId=1043"
+    },
+    {
+      "hero": {
+        "index": 101,
+        "ID": 104,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1044
+        }
+      },
+      "connection": {
+        "index": 590,
+        "fields": {
+          "ID": 1044,
+          "Job_ID": 123,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 22,
+        "fields": {
+          "ID": 123,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/98/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/581",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=104&connectionId=1044"
+    },
+    {
+      "hero": {
+        "index": 102,
+        "ID": 105,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 1053
+        }
+      },
+      "connection": {
+        "index": 594,
+        "fields": {
+          "ID": 1053,
+          "Job_ID": 823,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 511,
+        "fields": {
+          "ID": 823,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/99/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/585",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=105&connectionId=1053"
+    },
+    {
+      "hero": {
+        "index": 102,
+        "ID": 105,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1054
+        }
+      },
+      "connection": {
+        "index": 595,
+        "fields": {
+          "ID": 1054,
+          "Job_ID": 704,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 378,
+        "fields": {
+          "ID": 704,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/99/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/586",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=105&connectionId=1054"
+    },
+    {
+      "hero": {
+        "index": 103,
+        "ID": 106,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 1063
+        }
+      },
+      "connection": {
+        "index": 599,
+        "fields": {
+          "ID": 1063,
+          "Job_ID": 214,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 58,
+        "fields": {
+          "ID": 214,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/100/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/590",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=106&connectionId=1063"
+    },
+    {
+      "hero": {
+        "index": 103,
+        "ID": 106,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1064
+        }
+      },
+      "connection": {
+        "index": 600,
+        "fields": {
+          "ID": 1064,
+          "Job_ID": 1046,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 664,
+        "fields": {
+          "ID": 1046,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 4,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/100/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/591",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=106&connectionId=1064"
+    },
+    {
+      "hero": {
+        "index": 104,
+        "ID": 108,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 1083
+        }
+      },
+      "connection": {
+        "index": 604,
+        "fields": {
+          "ID": 1083,
+          "Job_ID": 743,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 417,
+        "fields": {
+          "ID": 743,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 4,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/101/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/595",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=108&connectionId=1083"
+    },
+    {
+      "hero": {
+        "index": 104,
+        "ID": 108,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1084
+        }
+      },
+      "connection": {
+        "index": 605,
+        "fields": {
+          "ID": 1084,
+          "Job_ID": 1040,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 658,
+        "fields": {
+          "ID": 1040,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 4,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/101/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/596",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=108&connectionId=1084"
+    },
+    {
+      "hero": {
+        "index": 105,
+        "ID": 109,
+        "UseableJobConnections_ID": {
+          "slot": 2,
+          "value": 1093
+        }
+      },
+      "connection": {
+        "index": 609,
+        "fields": {
+          "ID": 1093,
+          "Job_ID": 826,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 514,
+        "fields": {
+          "ID": 826,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/102/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/600",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=109&connectionId=1093"
+    },
+    {
+      "hero": {
+        "index": 105,
+        "ID": 109,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1094
+        }
+      },
+      "connection": {
+        "index": 610,
+        "fields": {
+          "ID": 1094,
+          "Job_ID": 707,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 381,
+        "fields": {
+          "ID": 707,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/102/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/601",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=109&connectionId=1094"
+    },
+    {
+      "hero": {
+        "index": 106,
+        "ID": 110,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1104
+        }
+      },
+      "connection": {
+        "index": 615,
+        "fields": {
+          "ID": 1104,
+          "Job_ID": 405,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 256,
+        "fields": {
+          "ID": 405,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 4,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/103/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/606",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=110&connectionId=1104"
+    },
+    {
+      "hero": {
+        "index": 106,
+        "ID": 110,
+        "UseableJobConnections_ID": {
+          "slot": 4,
+          "value": 1105
+        }
+      },
+      "connection": {
+        "index": 616,
+        "fields": {
+          "ID": 1105,
+          "Job_ID": 205,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 49,
+        "fields": {
+          "ID": 205,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/103/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/607",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=110&connectionId=1105"
+    },
+    {
+      "hero": {
+        "index": 107,
+        "ID": 111,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1114
+        }
+      },
+      "connection": {
+        "index": 621,
+        "fields": {
+          "ID": 1114,
+          "Job_ID": 810,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 498,
+        "fields": {
+          "ID": 810,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/104/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/612",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=111&connectionId=1114"
+    },
+    {
+      "hero": {
+        "index": 107,
+        "ID": 111,
+        "UseableJobConnections_ID": {
+          "slot": 4,
+          "value": 1115
+        }
+      },
+      "connection": {
+        "index": 622,
+        "fields": {
+          "ID": 1115,
+          "Job_ID": 727,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 401,
+        "fields": {
+          "ID": 727,
+          "Rank": 4,
+          "BF_AttackDistance": 2,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/104/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/613",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=111&connectionId=1115"
+    },
+    {
+      "hero": {
+        "index": 108,
+        "ID": 112,
+        "UseableJobConnections_ID": {
+          "slot": 3,
+          "value": 1124
+        }
+      },
+      "connection": {
+        "index": 627,
+        "fields": {
+          "ID": 1124,
+          "Job_ID": 240,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 84,
+        "fields": {
+          "ID": 240,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 2,
+          "BF_MovePoint": 3
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/105/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/618",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=112&connectionId=1124"
+    },
+    {
+      "hero": {
+        "index": 108,
+        "ID": 112,
+        "UseableJobConnections_ID": {
+          "slot": 4,
+          "value": 1125
+        }
+      },
+      "connection": {
+        "index": 628,
+        "fields": {
+          "ID": 1125,
+          "Job_ID": 412,
+          "IsJobOpen": true
+        }
+      },
+      "job": {
+        "index": 263,
+        "fields": {
+          "ID": 412,
+          "Rank": 4,
+          "BF_AttackDistance": 1,
+          "MoveType": 4,
+          "BF_MovePoint": 5
+        }
+      },
+      "registry": "canonical/hero-identities.v1.json#/records/105/heroId",
+      "relation": "canonical/hero-job-relations.v1.json#/records/619",
+      "relationProvenance": "evidence/source/jobs/hero-job-connection-normal-80-112.v1.json#heroId=112&connectionId=1125"
+    }
+  ]
+}

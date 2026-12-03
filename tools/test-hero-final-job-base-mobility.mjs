@@ -9,6 +9,7 @@ const finalEvidencePath = 'evidence/source/jobs/hero-final-job-base-mobility-28-
 const normalEvidencePath = 'evidence/source/jobs/hero-final-job-base-mobility-17-21.v1.json';
 const expandedEvidencePath = 'evidence/source/jobs/hero-final-job-base-mobility-22-24-30-31-34-36-38-39.v1.json';
 const trialEvidencePath = 'evidence/source/jobs/hero-final-job-base-mobility-41-79.v1.json';
+const followingEvidencePath = 'evidence/source/jobs/hero-final-job-base-mobility-80-112.v1.json';
 const registryPath = 'canonical/hero-identities.v1.json';
 const relationsPath = 'canonical/hero-job-relations.v1.json';
 const lianaPath = 'canonical/hero-15-final-job-movement.v1.json';
@@ -169,6 +170,69 @@ const trialSourceRows = [
   [78, 76, 3, 784, 461, 1118, 755, 2, 2, 3, 73, 458],
   [79, 77, 2, 793, 465, 355, 202, 1, 2, 4, 74, 462],
   [79, 77, 3, 794, 466, 217, 61, 1, 2, 3, 74, 463],
+];
+
+const followingSourceRows = [
+  [80, 78, 2, 803, 470, 357, 204, 1, 2, 4, 75, 467],
+  [80, 78, 3, 804, 471, 110, 9, 1, 2, 3, 75, 468],
+  [81, 79, 2, 813, 475, 828, 516, 2, 2, 3, 76, 472],
+  [81, 79, 3, 814, 476, 359, 206, 2, 2, 4, 76, 473],
+  [82, 80, 2, 823, 480, 832, 520, 1, 2, 3, 77, 477],
+  [82, 80, 3, 824, 481, 1019, 637, 1, 2, 3, 77, 478],
+  [83, 81, 2, 833, 485, 1111, 748, 2, 2, 3, 78, 482],
+  [83, 81, 3, 834, 486, 1021, 639, 2, 2, 3, 78, 483],
+  [84, 82, 2, 843, 490, 1024, 642, 2, 2, 3, 79, 487],
+  [84, 82, 3, 844, 491, 718, 392, 2, 4, 3, 79, 488],
+  [85, 83, 2, 853, 495, 1026, 644, 1, 1, 5, 80, 492],
+  [85, 83, 3, 854, 496, 362, 209, 1, 1, 5, 80, 493],
+  [86, 84, 2, 863, 500, 224, 68, 1, 2, 3, 81, 497],
+  [86, 84, 3, 864, 501, 112, 11, 1, 2, 3, 81, 498],
+  [87, 85, 3, 874, 506, 226, 70, 1, 2, 3, 82, 503],
+  [87, 85, 4, 875, 507, 204, 48, 1, 2, 3, 82, 504],
+  [88, 86, 2, 883, 511, 613, 336, 2, 1, 5, 83, 508],
+  [88, 86, 3, 884, 512, 604, 327, 2, 2, 3, 83, 509],
+  [91, 88, 3, 914, 523, 115, 14, 1, 2, 3, 85, 514],
+  [91, 88, 4, 915, 524, 809, 497, 1, 2, 3, 85, 515],
+  [92, 89, 3, 924, 529, 810, 498, 2, 2, 3, 86, 520],
+  [92, 89, 4, 925, 530, 704, 378, 2, 2, 3, 86, 521],
+  [93, 90, 2, 933, 534, 365, 212, 1, 1, 5, 87, 525],
+  [93, 90, 3, 934, 535, 352, 199, 2, 1, 5, 87, 526],
+  [94, 91, 2, 943, 539, 722, 396, 2, 2, 3, 88, 530],
+  [94, 91, 3, 944, 540, 367, 214, 1, 1, 5, 88, 531],
+  [95, 92, 2, 953, 544, 1105, 742, 2, 2, 3, 89, 535],
+  [95, 92, 3, 954, 545, 1116, 753, 2, 1, 5, 89, 536],
+  [96, 93, 2, 963, 549, 704, 378, 2, 2, 3, 90, 540],
+  [96, 93, 3, 964, 550, 813, 501, 2, 2, 3, 90, 541],
+  [97, 94, 2, 973, 554, 105, 4, 1, 2, 3, 91, 545],
+  [97, 94, 3, 974, 555, 503, 305, 1, 3, 3, 91, 546],
+  [98, 95, 2, 983, 559, 1037, 655, 1, 4, 5, 92, 550],
+  [98, 95, 3, 984, 560, 411, 262, 1, 4, 5, 92, 551],
+  [99, 96, 2, 993, 564, 236, 80, 1, 2, 3, 93, 555],
+  [99, 96, 3, 994, 565, 719, 393, 1, 2, 3, 93, 556],
+  [100, 97, 2, 1003, 569, 843, 531, 2, 4, 3, 94, 560],
+  [100, 97, 3, 1004, 570, 735, 409, 2, 4, 3, 94, 561],
+  [101, 98, 2, 1013, 574, 307, 196, 1, 1, 5, 95, 565],
+  [101, 98, 3, 1014, 575, 306, 195, 1, 1, 5, 95, 566],
+  [102, 99, 2, 1023, 579, 704, 378, 2, 2, 3, 96, 570],
+  [102, 99, 3, 1024, 580, 840, 528, 2, 2, 3, 96, 571],
+  [103, 100, 2, 1033, 584, 615, 338, 2, 4, 3, 97, 575],
+  [103, 100, 3, 1034, 585, 207, 51, 1, 2, 3, 97, 576],
+  [104, 101, 2, 1043, 589, 204, 48, 1, 2, 3, 98, 580],
+  [104, 101, 3, 1044, 590, 123, 22, 1, 2, 3, 98, 581],
+  [105, 102, 2, 1053, 594, 823, 511, 2, 2, 3, 99, 585],
+  [105, 102, 3, 1054, 595, 704, 378, 2, 2, 3, 99, 586],
+  [106, 103, 2, 1063, 599, 214, 58, 1, 2, 3, 100, 590],
+  [106, 103, 3, 1064, 600, 1046, 664, 1, 4, 3, 100, 591],
+  [108, 104, 2, 1083, 604, 743, 417, 2, 4, 3, 101, 595],
+  [108, 104, 3, 1084, 605, 1040, 658, 2, 4, 3, 101, 596],
+  [109, 105, 2, 1093, 609, 826, 514, 2, 2, 3, 102, 600],
+  [109, 105, 3, 1094, 610, 707, 381, 2, 2, 3, 102, 601],
+  [110, 106, 3, 1104, 615, 405, 256, 1, 4, 5, 103, 606],
+  [110, 106, 4, 1105, 616, 205, 49, 1, 2, 3, 103, 607],
+  [111, 107, 3, 1114, 621, 810, 498, 2, 2, 3, 104, 612],
+  [111, 107, 4, 1115, 622, 727, 401, 2, 2, 3, 104, 613],
+  [112, 108, 3, 1124, 627, 240, 84, 1, 2, 3, 105, 618],
+  [112, 108, 4, 1125, 628, 412, 263, 1, 4, 5, 105, 619],
 ];
 
 // Deployed card order is independent of the ConfigData array order.
@@ -410,6 +474,99 @@ const trialDisplayPages = [
     cards: [[793, 355, "사쿠라 전용 광무", 1, 2, 4], [794, 217, "파사의 혈통", 1, 2, 3]] },
 ];
 
+const followingDisplayPages = [
+  { heroId: 80, blob: '2a26af3261e8faa343ba5e63fd1210385edd9a33',
+    sha256: 'f2078af5660570ad21c4a90c69b1538139d0affa3cdf84766de4de276f2b6557',
+    cards: [[803, 357, "스미레 전용 광무", 1, 2, 4], [804, 110, "봉황의 춤", 1, 2, 3]] },
+  { heroId: 81, blob: '8655cdf2007ec3107b674fbb7a884ae41acd4ed0',
+    sha256: '985cda43012846d249359478b0b2a20f97bd098446b96126412a8b1f04c88cd6',
+    cards: [[813, 828, "초능력 소녀", 2, 2, 3], [814, 359, "아이리스 전용 광무", 2, 2, 4]] },
+  { heroId: 82, blob: 'd83add1a32b66779326e26d33a4774665f25f660',
+    sha256: '326a192408ea62ad7dbb3b8eb3ab6b97d1927b758382fa8ae2a26e7ba0b14a64',
+    cards: [[823, 832, "영계탐정", 1, 2, 3], [824, 1019, "마족의 왕", 1, 2, 3]] },
+  { heroId: 83, blob: '5e12564b1adb1611831548d38989a8904ea4536f',
+    sha256: '0130e21ec24e61b7598a7b4fd3f9819ee6c030016d09e0223b178a20d8ab66b0',
+    cards: [[833, 1111, "사안사", 2, 2, 3], [834, 1021, "사왕염살", 2, 2, 3]] },
+  { heroId: 84, blob: '20b359aa63c5f511680aa5c2d1ddd45c2cca44c0',
+    sha256: 'bbbf68392bf33c6e5fc443c19f194452961b258047e01b3936491321aac0d2e8',
+    cards: [[843, 1024, "전생의 힘", 2, 2, 3], [844, 718, "마계의 장미", 2, 4, 3]] },
+  { heroId: 85, blob: 'ef317f8e9d699f26587fcd59293b6cc58d81955b',
+    sha256: 'ef27975a09389b8f13fa29b43bfe154b65d4925842ed54963faa662e98b88ae8',
+    cards: [[853, 1026, "파워 100%", 1, 1, 5], [854, 362, "무기 형태 · 검", 1, 1, 5]] },
+  { heroId: 86, blob: '7f7e17f3500cc3a7e1aaeffce6a616a8d6da9560',
+    sha256: 'de95ffa2da64d095f1c89a71fbc98c8860ebf2b4307c07261fc4227ff028d5d9',
+    cards: [[863, 224, "차원도 각성자", 1, 2, 3], [864, 112, "불굴의 파이터", 1, 2, 3]] },
+  { heroId: 87, blob: 'db97c133b027dd77d7a28dc99cdf2e24c1eafeb7',
+    sha256: 'f8f389606d90eb2086e5821a2b2589a991036ec74448d3521be7c60adee90ed5',
+    cards: [[874, 226, "엠프리스", 1, 2, 3], [875, 204, "소드 마스터", 1, 2, 3]] },
+  { heroId: 88, blob: '5ac683a3a479d857f8bac73f113f4196b5ef6235',
+    sha256: 'a8cb58d7fb3b119c0929d5e420d7c106c1d2b3f59d154c3ebab8e8c6085ddfbd',
+    cards: [[883, 613, "울프 마스터", 2, 1, 5], [884, 604, "레인저", 2, 2, 3]] },
+  { heroId: 91, blob: 'a46d927bec89d370138ad70871d3f9a250c71290',
+    sha256: '89b4c2e65409302b0b9f9b4f6a9ba66bacfb55cefdb9199fa86a8d810f94f47a',
+    cards: [[914, 115, "할버드 마스터", 1, 2, 3], [915, 809, "템플러", 1, 2, 3]] },
+  { heroId: 92, blob: 'f2dae05b67f2fab829fe038cb03ae42beeeafb78',
+    sha256: '02e6c0193401f048ff863ebbac57b4eb17a19957bcd2b7bf6b716663ed885539',
+    cards: [[924, 810, "세인트", 2, 2, 3], [925, 704, "위저드", 2, 2, 3]] },
+  { heroId: 93, blob: '24303883d04f3c48e6c7de414eaf5f839ec7176a',
+    sha256: '4516f2a75262b097bb5f0c72008ef6f25ffb3f29fde182a9b400375caf16e2dd',
+    cards: [[933, 365, "위저드 나이트 마스터", 1, 1, 5], [934, 352, "유니콘 마스터", 2, 1, 5]] },
+  { heroId: 94, blob: 'b96dd77822d264df22c421383373ad19ce74357a',
+    sha256: '86ce3f29e7fd6937334e53a50845947dbb53d5ed76b76584207e59f018e9073c',
+    cards: [[943, 722, "시카의 초혼사", 2, 2, 3], [944, 367, "시카의 성녀", 1, 1, 5]] },
+  { heroId: 95, blob: 'cdee5c42f580e3d6b89611875cd6d92070b76b77',
+    sha256: '064d5f0d990d4d79f513738ab549b229f39bc13cb9fd014a861f74096e711a75',
+    cards: [[953, 1105, "하이 마스터", 2, 2, 3], [954, 1116, "쉐도우 나이트 마스터", 2, 1, 5]] },
+  { heroId: 96, blob: 'a475c2fde77f17955973473b32681ff64a30117f',
+    sha256: 'ae51e6347e7189c0f529ef5d0f71cb60e6c7d39f9d60b884a3f7fb0870bb7dc3',
+    cards: [[963, 704, "위저드", 2, 2, 3], [964, 813, "프린세스", 2, 2, 3]] },
+  { heroId: 97, blob: 'd0fb8bf999bd0999a1e9e42add9091629da1efe2',
+    sha256: 'c879c25601218f3a2fc827f7d0e099b56b95fc01694c2e2d800636a23c62cce6',
+    cards: [[973, 105, "로열 가디언", 1, 2, 3], [974, 503, "서펜트 마스터", 1, 3, 3]] },
+  { heroId: 98, blob: 'ffbbed14cd287483d6ac31f1c14bce0c0a17410d',
+    sha256: 'e7b7103011dad9163d0b031cdd988d73c914cd93b8abb22b5f7fc48d0c131144',
+    cards: [[983, 1037, "사신의 날개", 1, 4, 5], [984, 411, "비취 수정 기사단장", 1, 4, 5]] },
+  { heroId: 99, blob: 'f04b9a97dadbe9cc018dfd69e1f854e592ce7c04',
+    sha256: '295204aa56d50b690f13b3e5b9e30b913772bb8e6b881909e3621ea01be09982',
+    cards: [[993, 236, "염검의 사령관", 1, 2, 3], [994, 719, "화염수정 마법사", 1, 2, 3]] },
+  { heroId: 100, blob: '975cba55fd79123d8b5cb3b5d0031c9abcaaa785',
+    sha256: 'd3944c719f9102aeb5ef4def07e9cb6b6aa62ce9b43e63fda53003035b55a49e',
+    cards: [[1003, 843, "영광의 성녀", 2, 4, 3], [1004, 735, "수정 여왕", 2, 4, 3]] },
+  { heroId: 101, blob: '657fc24de2ff45c8eba7e774f6139e9362a3e352',
+    sha256: '072b9e20340b40c26091dd8b8718a411c711b9561a2aa58624077261bcec39e4',
+    cards: [[1013, 307, "스트라이크 마스터", 1, 1, 5], [1014, 306, "로열 나이트", 1, 1, 5]] },
+  { heroId: 102, blob: '648da1f0510f65d319a455f30d7466b8889d8d93',
+    sha256: 'e9a035ee50bcdc8f4e85cab0a2e7e5c5b8bcc0da612d85eab611fbdabcee1af3',
+    cards: [[1023, 704, "위저드", 2, 2, 3], [1024, 840, "대현자", 2, 2, 3]] },
+  { heroId: 103, blob: '9538588d13a232b994d87a7d494268bd443eb2d3',
+    sha256: 'e940859264cfd8d718a7c539296a761a7ac285522f8e029d67c7fc5628aaf6ee',
+    cards: [[1033, 615, "파멸의 날개", 2, 4, 3], [1034, 207, "검성", 1, 2, 3]] },
+  { heroId: 104, blob: '47a8ca4f7759bfeb1f9a37a374dfcd480b990128',
+    sha256: '4ef1b84eb87db2573e7357a0a3b0154bb73acbe988069d652c68748e942a794e',
+    cards: [[1043, 204, "소드 마스터", 1, 2, 3], [1044, 123, "에머시스트 마스터", 1, 2, 3]] },
+  { heroId: 105, blob: '26270bbc2ed771c8a6166ff8499bd7082bed0649',
+    sha256: '1767a63773e5081c7fd5899ba89027f1bb2157869ff7aa780a23421abea558c8',
+    cards: [[1053, 823, "아바탈", 2, 2, 3], [1054, 704, "위저드", 2, 2, 3]] },
+  { heroId: 106, blob: '3673426d40753ae36592a5d32b93337cbf3e0fcf',
+    sha256: 'f0273ee08798b193c22b900d63019c033b6a38be14001cea3da28fd6691f1ba7',
+    cards: [[1063, 214, "배틀 마스터", 1, 2, 3], [1064, 1046, "궁극의 클론", 1, 4, 3]] },
+  { heroId: 108, blob: '8ad1c542fee2a8627ed17f562f82490b3378f533',
+    sha256: 'cb636fd0932f2a1966b117ae8913cf833b01336153838985d848da05957491c7',
+    cards: [[1083, 743, "디스페어 메이지", 2, 4, 3], [1084, 1040, "사신", 2, 4, 3]] },
+  { heroId: 109, blob: '000f6701b9590bd95c2e668b72b93fa62748562d',
+    sha256: '4863d60cfaa69a11d4ffdd0b3f5964758acd081b3af4b1952a3d360bf8002e25',
+    cards: [[1093, 826, "군사", 2, 2, 3], [1094, 707, "허미트", 2, 2, 3]] },
+  { heroId: 110, blob: '92f5466e8ef23211f406e24a48009d57c9de0e82',
+    sha256: '121e88fdd0a1fdc91176c51890551de2db88e2eebd26e70f7663706ea5e71bac',
+    cards: [[1104, 405, "드래곤 마스터", 1, 4, 5], [1105, 205, "엠퍼러", 1, 2, 3]] },
+  { heroId: 111, blob: 'ef2afe2b85f2d69254e4bfe16b981d33464a7096',
+    sha256: '84891f3d7b0f34498db376a806af67ce4c7637a4d6883674331f880d7cc72e1a',
+    cards: [[1114, 810, "세인트", 2, 2, 3], [1115, 727, "로열 메이드", 2, 2, 3]] },
+  { heroId: 112, blob: '57e7734ca62d4c7715be05aff74659b04556d15e',
+    sha256: 'e1eaed610c50f513731c0eb1aa41683e4b52912f95c48f90b0c4a11eab7db8dd',
+    cards: [[1124, 240, "방랑 군사", 1, 2, 3], [1125, 412, "홀리 페가수스 나이트", 1, 4, 5]] },
+];
+
 const sourcePins = [
   { path: 'data/configdata/ConfigDataHeroInfo.json', bytes: 16894185, records: 28789,
     blob: '728daab3370f0c7779449663ea02e638677944d4', sha256: '2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b' },
@@ -451,10 +608,11 @@ const relationEvidence = new Map([
   [67, 'evidence/source/jobs/hero-job-connection-presentation-heroes-27-67.v1.json'],
   [89, 'evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json'],
   ...[41, 42, 43, 44, 45, 47, 48, 49, 51, 54, 57, 58, 59, 61, 62, 63, 64, 65, 66, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79].map(id => [id, 'evidence/source/jobs/hero-job-connection-normal-41-79.v1.json']),
+  ...[80, 81, 82, 83, 84, 85, 86, 87, 88, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112].map(id => [id, 'evidence/source/jobs/hero-job-connection-normal-80-112.v1.json']),
 ]);
 
-const [owner, evidence, nextEvidence, finalEvidence, normalEvidence, expandedEvidence, trialEvidence, registry, relations, liana, lance] = await Promise.all(
-  [ownerPath, evidencePath, nextEvidencePath, finalEvidencePath, normalEvidencePath, expandedEvidencePath, trialEvidencePath, registryPath, relationsPath, lianaPath, lancePath].map(read)
+const [owner, evidence, nextEvidence, finalEvidence, normalEvidence, expandedEvidence, trialEvidence, followingEvidence, registry, relations, liana, lance] = await Promise.all(
+  [ownerPath, evidencePath, nextEvidencePath, finalEvidencePath, normalEvidencePath, expandedEvidencePath, trialEvidencePath, followingEvidencePath, registryPath, relationsPath, lianaPath, lancePath].map(read)
 );
 const sharedKeys = new Set([
   ...liana.records.map(row => row.heroId + '/' + row.connectionId),
@@ -462,11 +620,11 @@ const sharedKeys = new Set([
 ]);
 assert.deepEqual([...sharedKeys].sort(), ['15/154', '15/155', '16/164', '16/165']);
 
-function validate(candidate, excerpts, nextExcerpts, finalExcerpts, normalExcerpts, expandedExcerpts, trialExcerpts) {
+function validate(candidate, excerpts, nextExcerpts, finalExcerpts, normalExcerpts, expandedExcerpts, trialExcerpts, followingExcerpts) {
   const { records, ...ownerHeader } = candidate;
   assert.deepEqual(ownerHeader, {
     schemaVersion: 1,
-    scope: 'Heroes 3–14, 17–45, 47–49, 51–67, 69–79, and 89 displayed normal final jobs: base attack distance, movement type and movement points only.',
+    scope: 'Heroes 3–14, 17–45, 47–49, 51–67, 69–89, 91–106, and 108–112 displayed normal final jobs: base attack distance, movement type and movement points only.',
   });
   validateBatch(records.slice(0, sourceRows.length), excerpts, evidencePath, sourceRows, displayPages);
   const finalStart = sourceRows.length + nextSourceRows.length;
@@ -477,7 +635,9 @@ function validate(candidate, excerpts, nextExcerpts, finalExcerpts, normalExcerp
   validateBatch(records.slice(normalStart, expandedStart), normalExcerpts, normalEvidencePath, normalSourceRows, normalDisplayPages);
   const trialStart = expandedStart + expandedSourceRows.length;
   validateBatch(records.slice(expandedStart, trialStart), expandedExcerpts, expandedEvidencePath, expandedSourceRows, expandedDisplayPages);
-  validateBatch(records.slice(trialStart), trialExcerpts, trialEvidencePath, trialSourceRows, trialDisplayPages);
+  const followingStart = trialStart + trialSourceRows.length;
+  validateBatch(records.slice(trialStart, followingStart), trialExcerpts, trialEvidencePath, trialSourceRows, trialDisplayPages);
+  validateBatch(records.slice(followingStart), followingExcerpts, followingEvidencePath, followingSourceRows, followingDisplayPages);
 }
 
 function validateBatch(records, excerpts, path, expectedRows, expectedPages) {
@@ -562,8 +722,9 @@ function rejects(change, matcher) {
   const normalExcerpts = structuredClone(normalEvidence);
   const expandedExcerpts = structuredClone(expandedEvidence);
   const trialExcerpts = structuredClone(trialEvidence);
-  change(candidate, excerpts, nextExcerpts, finalExcerpts, normalExcerpts, expandedExcerpts, trialExcerpts);
-  assert.throws(() => validate(candidate, excerpts, nextExcerpts, finalExcerpts, normalExcerpts, expandedExcerpts, trialExcerpts), error => {
+  const followingExcerpts = structuredClone(followingEvidence);
+  change(candidate, excerpts, nextExcerpts, finalExcerpts, normalExcerpts, expandedExcerpts, trialExcerpts, followingExcerpts);
+  assert.throws(() => validate(candidate, excerpts, nextExcerpts, finalExcerpts, normalExcerpts, expandedExcerpts, trialExcerpts, followingExcerpts), error => {
     const first = error.message.split('\n')[0];
     if (typeof matcher === 'function') {
       if (matcher(error) !== true) return false;
@@ -575,13 +736,15 @@ function rejects(change, matcher) {
   });
 }
 
-validate(owner, evidence, nextEvidence, finalEvidence, normalEvidence, expandedEvidence, trialEvidence);
+validate(owner, evidence, nextEvidence, finalEvidence, normalEvidence, expandedEvidence, trialEvidence, followingEvidence);
 assert.equal(expandedEvidence.records.length, 17);
 assert.equal(new Set(expandedEvidence.records.map(row => row.hero.ID)).size, 10);
 assert.equal(trialEvidence.records.length, 53);
 assert.equal(new Set(trialEvidence.records.map(row => row.hero.ID)).size, 30);
-assert.equal(owner.records.length, 135);
-assert.equal(new Set(owner.records.map(row => row.heroId)).size, 73);
+assert.equal(followingEvidence.records.length, 60);
+assert.equal(new Set(followingEvidence.records.map(row => row.hero.ID)).size, 30);
+assert.equal(owner.records.length, 195);
+assert.equal(new Set(owner.records.map(row => row.heroId)).size, 103);
 rejects((candidate, excerpts) => {
   // The open T3 connection is a genuine Hero 7 path with the same movement values.
   const i = candidate.records.findIndex(row => row.heroId === 7 && row.connectionId === 74);
@@ -688,4 +851,46 @@ rejects((_owner, _first, _second, _third, _fourth, _fifth, trial) => {
   [first[range], second[range]] = [second[range], first[range]];
 }, deepMismatch(card753('2'), card753('1')));
 
-process.stdout.write('Final-job base mobility: PASS (73 Heroes, 135 paths, 15 rejection cases)\n');
+const expectedCardOrder = followingDisplayPages.map(page =>
+  [page.heroId, page.cards.map(([connection]) => String(connection))]);
+const swappedCardOrder = expectedCardOrder.map(([heroId, ids]) =>
+  [heroId, heroId === 92 ? ['925', '924'] : ids]);
+rejects((...inputs) => {
+  const cards = inputs.at(-1).display.pages.find(page => page.heroId === 92).cards;
+  cards.reverse();
+}, error => error.message.split('\n')[0] === 'Normal final display key mismatch'
+  && deepMismatch(swappedCardOrder, expectedCardOrder)(error));
+
+rejects((...inputs) => {
+  const rows = inputs.at(-1).records;
+  const row = rows.find(row => row.hero.ID === 92 && row.connection.fields.ID === 925);
+  const other = rows.find(row => row.hero.ID === 96 && row.connection.fields.ID === 963);
+  row.relation = other.relation;
+  row.relationProvenance = other.relationProvenance;
+}, 'Target relation attribution mismatch');
+
+rejects((...inputs) => {
+  const row = inputs.at(-1).records.find(row => row.hero.ID === 80 && row.connection.fields.ID === 803);
+  row.job.fields.BF_MovePoint = 3;
+}, deepMismatch(
+  { index: 204, fields: { ID: 357, Rank: 4, BF_AttackDistance: 1, MoveType: 2, BF_MovePoint: 3 } },
+  { index: 204, fields: { ID: 357, Rank: 4, BF_AttackDistance: 1, MoveType: 2, BF_MovePoint: 4 } },
+));
+
+const card933 = range => ({
+  name: '위저드 나이트 마스터',
+  attributes: {
+    'data-job-connection-id': '933', 'data-job-id': '365', 'data-job-rank': '4',
+    'data-basic-attack-range': range, 'data-move-type': '1', 'data-move-point': '5',
+  },
+  mobilityBlock: true,
+});
+rejects((...inputs) => {
+  const cards = inputs.at(-1).display.pages.find(page => page.heroId === 93).cards;
+  assert.deepEqual(cards.map(card => card.attributes['data-job-connection-id']), ['933', '934']);
+  const [first, second] = cards.map(card => card.attributes);
+  const range = 'data-basic-attack-range';
+  [first[range], second[range]] = [second[range], first[range]];
+}, deepMismatch(card933('2'), card933('1')));
+
+process.stdout.write('Final-job base mobility: PASS (103 Heroes, 195 paths, 19 rejection cases)\n');
