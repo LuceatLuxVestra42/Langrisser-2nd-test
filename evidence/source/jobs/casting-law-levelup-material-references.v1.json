@@ -2820,5 +2820,114 @@
     "Raw source references and Count values only. No cost payment, consumption event, purchase, equip, progression, unlock, mastery, property application, combat effect, or publication claim.",
     "GoodsType=6 mapping is scoped to the cited Legacy relation contract and these selected pinned Source records.",
     "Count is preserved as the source field; its runtime deduction semantics are not admitted."
-  ]
+  ],
+  "template1Upper": {
+    "levelRecords": [
+      {
+        "templateId": 1,
+        "templateSourceArrayIndex": 5,
+        "levelUpInfoId": 10001,
+        "sourceArrayIndex": 250,
+        "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10001",
+        "field": "LevelupMaterialsCost",
+        "rawValue": [
+          {
+            "GoodsType": 6,
+            "Id": 3308,
+            "Count": 8
+          }
+        ]
+      },
+      {
+        "templateId": 1,
+        "templateSourceArrayIndex": 6,
+        "levelUpInfoId": 10002,
+        "sourceArrayIndex": 251,
+        "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10002",
+        "field": "LevelupMaterialsCost",
+        "rawValue": [
+          {
+            "GoodsType": 6,
+            "Id": 3309,
+            "Count": 4
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3308,
+            "Count": 10
+          }
+        ]
+      },
+      {
+        "templateId": 1,
+        "templateSourceArrayIndex": 7,
+        "levelUpInfoId": 10003,
+        "sourceArrayIndex": 252,
+        "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10003",
+        "field": "LevelupMaterialsCost",
+        "rawValue": [
+          {
+            "GoodsType": 6,
+            "Id": 3309,
+            "Count": 6
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3308,
+            "Count": 12
+          }
+        ]
+      },
+      {
+        "templateId": 1,
+        "templateSourceArrayIndex": 8,
+        "levelUpInfoId": 10004,
+        "sourceArrayIndex": 253,
+        "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10004",
+        "field": "LevelupMaterialsCost",
+        "rawValue": [
+          {
+            "GoodsType": 6,
+            "Id": 3310,
+            "Count": 4
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3309,
+            "Count": 8
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3308,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "templateId": 1,
+        "templateSourceArrayIndex": 9,
+        "levelUpInfoId": 10005,
+        "sourceArrayIndex": 254,
+        "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10005",
+        "field": "LevelupMaterialsCost",
+        "rawValue": [
+          {
+            "GoodsType": 6,
+            "Id": 3310,
+            "Count": 5
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3309,
+            "Count": 10
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3308,
+            "Count": 20
+          }
+        ]
+      }
+    ]
+  }
 }

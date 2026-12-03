@@ -42,6 +42,10 @@ export function lianaCastingInput(path, document) {
       records = document.records.filter(row => templates.includes(row.templateId));
       sourceOrder = document.sourceOrder.filter(id => templates.includes(id));
       break;
+    case 'canonical/casting-law-levelup-material-references.v1.json': {
+      const { template1Upper, ...original } = document;
+      return original;
+    }
     case 'canonical/casting-law-levelup-raw-details.v1.json':
       records = document.records.filter(row => levels.has(row.levelUpInfoId));
       sourceOrder = document.sourceOrder.filter(id => levels.has(id));
