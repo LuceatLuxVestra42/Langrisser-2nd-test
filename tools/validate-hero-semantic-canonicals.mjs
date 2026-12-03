@@ -445,6 +445,310 @@ const trialJobRows = [
   { recordIndex: 755, ID: 1118, Name: '黑妖刺客', Rank: 4 },
 ];
 
+const expandedNormalPath = 'evidence/source/jobs/hero-job-connection-normal-80-112.v1.json';
+const expandedNormalConnections = [
+  [80, 75, 78, [
+    [800, 467, 101, 0, 2],
+    [801, 468, 356, 203, 3],
+    [802, 469, 109, 8, 3],
+    [803, 470, 357, 204, 4],
+    [804, 471, 110, 9, 4],
+  ]],
+  [81, 76, 79, [
+    [810, 472, 802, 490, 2],
+    [811, 473, 827, 515, 3],
+    [812, 474, 358, 205, 3],
+    [813, 475, 828, 516, 4],
+    [814, 476, 359, 206, 4],
+  ]],
+  [82, 77, 80, [
+    [820, 477, 222, 66, 2],
+    [821, 478, 831, 519, 3],
+    [822, 479, 1018, 636, 3],
+    [823, 480, 832, 520, 4],
+    [824, 481, 1019, 637, 4],
+  ]],
+  [83, 78, 81, [
+    [830, 482, 1109, 746, 2],
+    [831, 483, 1110, 747, 3],
+    [832, 484, 1020, 638, 3],
+    [833, 485, 1111, 748, 4],
+    [834, 486, 1021, 639, 4],
+  ]],
+  [84, 79, 82, [
+    [840, 487, 1022, 640, 2],
+    [841, 488, 1023, 641, 3],
+    [842, 489, 717, 391, 3],
+    [843, 490, 1024, 642, 4],
+    [844, 491, 718, 392, 4],
+  ]],
+  [85, 80, 83, [
+    [850, 492, 360, 207, 2],
+    [851, 493, 1025, 643, 3],
+    [852, 494, 361, 208, 3],
+    [853, 495, 1026, 644, 4],
+    [854, 496, 362, 209, 4],
+  ]],
+  [86, 81, 84, [
+    [860, 497, 225, 69, 2],
+    [861, 498, 223, 67, 3],
+    [862, 499, 111, 10, 3],
+    [863, 500, 224, 68, 4],
+    [864, 501, 112, 11, 4],
+  ]],
+  [87, 82, 85, [
+    [870, 502, 201, 45, 2],
+    [871, 503, 203, 47, 3],
+    [872, 504, 202, 46, 3],
+    [873, 505, 302, 191, 3],
+    [874, 506, 226, 70, 4],
+    [875, 507, 204, 48, 4],
+  ]],
+  [88, 83, 86, [
+    [880, 508, 601, 324, 2],
+    [881, 509, 612, 335, 3],
+    [882, 510, 602, 325, 3],
+    [883, 511, 613, 336, 4],
+    [884, 512, 604, 327, 4],
+  ]],
+  [91, 85, 88, [
+    [910, 519, 113, 12, 2],
+    [911, 520, 114, 13, 3],
+    [912, 521, 804, 492, 3],
+    [913, 522, 1103, 740, 3],
+    [914, 523, 115, 14, 4],
+    [915, 524, 809, 497, 4],
+  ]],
+  [92, 86, 89, [
+    [920, 525, 701, 375, 2],
+    [921, 526, 803, 491, 3],
+    [922, 527, 805, 493, 3],
+    [923, 528, 702, 376, 3],
+    [924, 529, 810, 498, 4],
+    [925, 530, 704, 378, 4],
+  ]],
+  [93, 87, 90, [
+    [930, 531, 363, 210, 2],
+    [931, 532, 364, 211, 3],
+    [932, 533, 351, 198, 3],
+    [933, 534, 365, 212, 4],
+    [934, 535, 352, 199, 4],
+  ]],
+  [94, 88, 91, [
+    [940, 536, 720, 394, 2],
+    [941, 537, 721, 395, 3],
+    [942, 538, 366, 213, 3],
+    [943, 539, 722, 396, 4],
+    [944, 540, 367, 214, 4],
+  ]],
+  [95, 89, 92, [
+    [950, 541, 1101, 738, 2],
+    [951, 542, 1103, 740, 3],
+    [952, 543, 1115, 752, 3],
+    [953, 544, 1105, 742, 4],
+    [954, 545, 1116, 753, 4],
+  ]],
+  [96, 90, 93, [
+    [960, 546, 802, 490, 2],
+    [961, 547, 702, 376, 3],
+    [962, 548, 806, 494, 3],
+    [963, 549, 704, 378, 4],
+    [964, 550, 813, 501, 4],
+  ]],
+  [97, 91, 94, [
+    [970, 551, 506, 308, 2],
+    [971, 552, 103, 2, 3],
+    [972, 553, 502, 304, 3],
+    [973, 554, 105, 4, 4],
+    [974, 555, 503, 305, 4],
+  ]],
+  [98, 92, 95, [
+    [980, 556, 409, 260, 2],
+    [981, 557, 1036, 654, 3],
+    [982, 558, 410, 261, 3],
+    [983, 559, 1037, 655, 4],
+    [984, 560, 411, 262, 4],
+  ]],
+  [99, 93, 96, [
+    [990, 561, 736, 410, 2],
+    [991, 562, 235, 79, 3],
+    [992, 563, 737, 411, 3],
+    [993, 564, 236, 80, 4],
+    [994, 565, 719, 393, 4],
+  ]],
+  [100, 94, 97, [
+    [1000, 566, 738, 412, 2],
+    [1001, 567, 842, 530, 3],
+    [1002, 568, 734, 408, 3],
+    [1003, 569, 843, 531, 4],
+    [1004, 570, 735, 409, 4],
+  ]],
+  [101, 95, 98, [
+    [1010, 571, 301, 190, 2],
+    [1011, 572, 303, 192, 3],
+    [1012, 573, 302, 191, 3],
+    [1013, 574, 307, 196, 4],
+    [1014, 575, 306, 195, 4],
+  ]],
+  [102, 96, 99, [
+    [1020, 576, 701, 375, 2],
+    [1021, 577, 702, 376, 3],
+    [1022, 578, 805, 493, 3],
+    [1023, 579, 704, 378, 4],
+    [1024, 580, 840, 528, 4],
+  ]],
+  [103, 97, 100, [
+    [1030, 581, 201, 45, 2],
+    [1031, 582, 614, 337, 3],
+    [1032, 583, 202, 46, 3],
+    [1033, 584, 615, 338, 4],
+    [1034, 585, 207, 51, 4],
+  ]],
+  [104, 98, 101, [
+    [1040, 586, 101, 0, 2],
+    [1041, 587, 202, 46, 3],
+    [1042, 588, 116, 15, 3],
+    [1043, 589, 204, 48, 4],
+    [1044, 590, 123, 22, 4],
+  ]],
+  [105, 99, 102, [
+    [1050, 591, 701, 375, 2],
+    [1051, 592, 822, 510, 3],
+    [1052, 593, 702, 376, 3],
+    [1053, 594, 823, 511, 4],
+    [1054, 595, 704, 378, 4],
+  ]],
+  [106, 100, 103, [
+    [1060, 596, 1044, 662, 2],
+    [1061, 597, 213, 57, 3],
+    [1062, 598, 1045, 663, 3],
+    [1063, 599, 214, 58, 4],
+    [1064, 600, 1046, 664, 4],
+  ]],
+  [108, 101, 104, [
+    [1080, 601, 1038, 656, 2],
+    [1081, 602, 742, 416, 3],
+    [1082, 603, 1039, 657, 3],
+    [1083, 604, 743, 417, 4],
+    [1084, 605, 1040, 658, 4],
+  ]],
+  [109, 102, 105, [
+    [1090, 606, 824, 512, 2],
+    [1091, 607, 825, 513, 3],
+    [1092, 608, 703, 377, 3],
+    [1093, 609, 826, 514, 4],
+    [1094, 610, 707, 381, 4],
+  ]],
+  [110, 103, 106, [
+    [1100, 611, 201, 45, 2],
+    [1101, 612, 403, 254, 3],
+    [1102, 613, 202, 46, 3],
+    [1103, 614, 702, 376, 3],
+    [1104, 615, 405, 256, 4],
+    [1105, 616, 205, 49, 4],
+  ]],
+  [111, 104, 107, [
+    [1110, 617, 701, 375, 2],
+    [1111, 618, 805, 493, 3],
+    [1112, 619, 726, 400, 3],
+    [1113, 620, 1102, 739, 3],
+    [1114, 621, 810, 498, 4],
+    [1115, 622, 727, 401, 4],
+  ]],
+  [112, 105, 108, [
+    [1120, 623, 402, 253, 2],
+    [1121, 624, 239, 83, 3],
+    [1122, 625, 404, 255, 3],
+    [1123, 626, 403, 254, 3],
+    [1124, 627, 240, 84, 4],
+    [1125, 628, 412, 263, 4],
+  ]],
+];
+const expandedJobRows = [
+  { recordIndex: 8, ID: 109, Name: '蝴蝶之舞', Rank: 3 },
+  { recordIndex: 9, ID: 110, Name: '凤凰之舞', Rank: 4 },
+  { recordIndex: 10, ID: 111, Name: '灵枪使', Rank: 3 },
+  { recordIndex: 11, ID: 112, Name: '灵枪斗士', Rank: 4 },
+  { recordIndex: 12, ID: 113, Name: '圣枪使', Rank: 2 },
+  { recordIndex: 13, ID: 114, Name: '圣枪卫士', Rank: 3 },
+  { recordIndex: 14, ID: 115, Name: '圣枪统帅', Rank: 4 },
+  { recordIndex: 22, ID: 123, Name: '紫晶统帅', Rank: 4 },
+  { recordIndex: 66, ID: 222, Name: '不良少年', Rank: 2 },
+  { recordIndex: 67, ID: 223, Name: '灵剑使', Rank: 3 },
+  { recordIndex: 68, ID: 224, Name: '灵剑斗将', Rank: 4 },
+  { recordIndex: 69, ID: 225, Name: '不良少年', Rank: 2 },
+  { recordIndex: 70, ID: 226, Name: '皇后', Rank: 4 },
+  { recordIndex: 79, ID: 235, Name: '炎剑使', Rank: 3 },
+  { recordIndex: 80, ID: 236, Name: '炎剑统帅', Rank: 4 },
+  { recordIndex: 83, ID: 239, Name: '谜之旅人', Rank: 3 },
+  { recordIndex: 84, ID: 240, Name: '流浪剑客', Rank: 4 },
+  { recordIndex: 203, ID: 356, Name: '光武', Rank: 3 },
+  { recordIndex: 204, ID: 357, Name: '光武·改', Rank: 4 },
+  { recordIndex: 205, ID: 358, Name: '光武', Rank: 3 },
+  { recordIndex: 206, ID: 359, Name: '光武·改', Rank: 4 },
+  { recordIndex: 207, ID: 360, Name: '杀手兄弟', Rank: 2 },
+  { recordIndex: 208, ID: 361, Name: '武态·盾', Rank: 3 },
+  { recordIndex: 209, ID: 362, Name: '武态·剑', Rank: 4 },
+  { recordIndex: 210, ID: 363, Name: '法术骑士', Rank: 2 },
+  { recordIndex: 211, ID: 364, Name: '法术骑士长', Rank: 3 },
+  { recordIndex: 212, ID: 365, Name: '法骑统帅', Rank: 4 },
+  { recordIndex: 213, ID: 366, Name: '西卡战巫', Rank: 3 },
+  { recordIndex: 214, ID: 367, Name: '西卡圣女', Rank: 4 },
+  { recordIndex: 260, ID: 409, Name: '钢翼战士', Rank: 2 },
+  { recordIndex: 261, ID: 410, Name: '钢翼勇士', Rank: 3 },
+  { recordIndex: 262, ID: 411, Name: '翠晶统帅', Rank: 4 },
+  { recordIndex: 263, ID: 412, Name: '圣天马星骑', Rank: 4 },
+  { recordIndex: 308, ID: 506, Name: '水手', Rank: 2 },
+  { recordIndex: 335, ID: 612, Name: '狼骑士', Rank: 3 },
+  { recordIndex: 336, ID: 613, Name: '狼骑统帅', Rank: 4 },
+  { recordIndex: 337, ID: 614, Name: '复仇者', Rank: 3 },
+  { recordIndex: 338, ID: 615, Name: '破灭之翼', Rank: 4 },
+  { recordIndex: 391, ID: 717, Name: '蔷薇使者', Rank: 3 },
+  { recordIndex: 392, ID: 718, Name: '魔蔷薇之棘', Rank: 4 },
+  { recordIndex: 393, ID: 719, Name: '炎晶魔导师', Rank: 4 },
+  { recordIndex: 394, ID: 720, Name: '西卡侍女', Rank: 2 },
+  { recordIndex: 395, ID: 721, Name: '西卡通灵者', Rank: 3 },
+  { recordIndex: 396, ID: 722, Name: '西卡招魂师', Rank: 4 },
+  { recordIndex: 400, ID: 726, Name: '女仆长', Rank: 3 },
+  { recordIndex: 401, ID: 727, Name: '皇家女仆', Rank: 4 },
+  { recordIndex: 408, ID: 734, Name: '水晶魔使', Rank: 3 },
+  { recordIndex: 409, ID: 735, Name: '水晶女皇', Rank: 4 },
+  { recordIndex: 410, ID: 736, Name: '火焰使', Rank: 2 },
+  { recordIndex: 411, ID: 737, Name: '炎晶使徒', Rank: 3 },
+  { recordIndex: 412, ID: 738, Name: '秘术师', Rank: 2 },
+  { recordIndex: 416, ID: 742, Name: '暗谋法师', Rank: 3 },
+  { recordIndex: 417, ID: 743, Name: '裂心法师', Rank: 4 },
+  { recordIndex: 515, ID: 827, Name: '千金小姐', Rank: 3 },
+  { recordIndex: 516, ID: 828, Name: '梦幻之吻', Rank: 4 },
+  { recordIndex: 519, ID: 831, Name: '灵能者', Rank: 3 },
+  { recordIndex: 520, ID: 832, Name: '灵界侦探', Rank: 4 },
+  { recordIndex: 528, ID: 840, Name: '大贤者', Rank: 4 },
+  { recordIndex: 530, ID: 842, Name: '布道师', Rank: 3 },
+  { recordIndex: 531, ID: 843, Name: '灵光圣女', Rank: 4 },
+  { recordIndex: 636, ID: 1018, Name: '混血魔裔', Rank: 3 },
+  { recordIndex: 637, ID: 1019, Name: '魔界王选', Rank: 4 },
+  { recordIndex: 638, ID: 1020, Name: '魔界之焰', Rank: 3 },
+  { recordIndex: 639, ID: 1021, Name: '邪王炎杀', Rank: 4 },
+  { recordIndex: 640, ID: 1022, Name: '魔界盗贼', Rank: 2 },
+  { recordIndex: 641, ID: 1023, Name: '妖狐转生', Rank: 3 },
+  { recordIndex: 642, ID: 1024, Name: '前世之力', Rank: 4 },
+  { recordIndex: 643, ID: 1025, Name: '力·80%', Rank: 3 },
+  { recordIndex: 644, ID: 1026, Name: '力·100%', Rank: 4 },
+  { recordIndex: 654, ID: 1036, Name: '魔晶浪客', Rank: 3 },
+  { recordIndex: 655, ID: 1037, Name: '邪神之翼', Rank: 4 },
+  { recordIndex: 656, ID: 1038, Name: '邪术师', Rank: 2 },
+  { recordIndex: 657, ID: 1039, Name: '邪灵', Rank: 3 },
+  { recordIndex: 658, ID: 1040, Name: '邪神', Rank: 4 },
+  { recordIndex: 662, ID: 1044, Name: '魔剑使者', Rank: 2 },
+  { recordIndex: 663, ID: 1045, Name: '魔剑素体', Rank: 3 },
+  { recordIndex: 664, ID: 1046, Name: '终极素体', Rank: 4 },
+  { recordIndex: 746, ID: 1109, Name: '魔界忍者', Rank: 2 },
+  { recordIndex: 747, ID: 1110, Name: '冰河忌子', Rank: 3 },
+  { recordIndex: 748, ID: 1111, Name: '邪眼师', Rank: 4 },
+  { recordIndex: 752, ID: 1115, Name: '闪击骑士', Rank: 3 },
+  { recordIndex: 753, ID: 1116, Name: '闪击统帅', Rank: 4 },
+];
+
 function validateNormalRelations(evidence, identities, jobIds, endpointSources, path, expectedHeroes, expectedNewJobs) {
   const { heroInfo, records, jobEndpoints, jobInfo, ...header } = evidence;
   check(isDeepStrictEqual(header, { schemaVersion: 1, source: normalSource }), 'Normal relation source pins mismatch');
@@ -1131,11 +1435,18 @@ export async function validateHeroSemanticCanonicals(root = process.cwd()) {
   const nextAppended = validateNormalRelations(await readJson(nextNormalPath), identities, jobIds,
     nextEndpointSources, nextNormalPath, nextNormalConnections, nextJobRows);
   for (const row of nextAppended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'new normal Hero connections');
-  const trialAppended = validateNormalRelations(await readJson(trialNormalPath), identities, jobIds, [
+  const trialEndpointSources = [
     ...nextEndpointSources,
     [hero11EvidencePath + '#/inspectedSourceRows/jobInfo', hero11Evidence.inspectedSourceRows.jobInfo],
-  ], trialNormalPath, trialNormalConnections, trialJobRows);
+  ];
+  const trialAppended = validateNormalRelations(await readJson(trialNormalPath), identities, jobIds,
+    trialEndpointSources, trialNormalPath, trialNormalConnections, trialJobRows);
   for (const row of trialAppended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'normal Hero 41–79 connections');
+  const expandedAppended = validateNormalRelations(await readJson(expandedNormalPath), identities, jobIds, [
+    ...trialEndpointSources,
+    [hero60EvidencePath + '#/inspectedSourceRows/jobInfo', hero60Evidence.inspectedSourceRows.jobInfo],
+  ], expandedNormalPath, expandedNormalConnections, expandedJobRows);
+  for (const row of expandedAppended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'normal Hero 80–112 connections');
   const relationByPair = new Map();
   for (const row of relations.records) {
     exactKeys(row, ['heroId', 'jobId', 'provenance'], `Hero→Job relation ${row.heroId}:${row.jobId}`);
@@ -1162,9 +1473,13 @@ export async function validateHeroSemanticCanonicals(root = process.cwd()) {
   const previousUnion = createHash('sha256').update(JSON.stringify(relations.records.slice(0, 246))).digest('hex');
   check(previousUnion === '303ce3faa359a6bf9a240f04b434d2e5b6cea6f91faad574eb4f4208a33cfb79', 'Preserved 246 Hero→Job relation rows or order mismatch');
 
-  check(isDeepStrictEqual(relations.records.slice(302), trialAppended), 'Trial normal relation appended root/slot order mismatch');
+  check(isDeepStrictEqual(relations.records.slice(302, 464), trialAppended), 'Trial normal relation appended root/slot order mismatch');
   const trialPrefix = createHash('sha256').update(JSON.stringify(relations.records.slice(0, 302))).digest('hex');
   check(trialPrefix === '1f122e20974c456027f188f30c5caf120f34696fc7548db28bfc87bb4845189c', 'Preserved 302 Hero→Job relation rows or order mismatch');
+
+  const expandedPrefix = createHash('sha256').update(JSON.stringify(relations.records.slice(0, 464))).digest('hex');
+  check(expandedPrefix === '2ebd8273505e35852d5a9faf298d3f2546ad046fe045100240d047274d79a812', 'Preserved 464 Hero→Job relation rows or order mismatch');
+  check(isDeepStrictEqual(relations.records.slice(464), expandedAppended), 'Next normal relation appended root/slot order mismatch');
 
   const publication = await readJson('docs/decisions/hero-index-publication.v1.json');
   const publicRecords = projectApprovedFullDetailRecords(selected, publication);
