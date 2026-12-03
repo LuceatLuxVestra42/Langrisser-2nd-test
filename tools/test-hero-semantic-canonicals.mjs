@@ -73,24 +73,30 @@ function testExpectFailureIntegrity() {
 testExpectFailureIntegrity();
 
 
-async function mutateAndExpectFailure(path, change, label, expectedDiagnostic, script = 'tools/validate-hero-semantic-canonicals.mjs') {
+async function withJsonMutation(path, change, runTest) {
   const fullPath = join(repo, path);
   const original = await readFile(fullPath, 'utf8');
   try {
     const value = JSON.parse(original);
     change(value);
-    await writeFile(fullPath, `${JSON.stringify(value, null, 2)}\n`);
-    const result = spawnSync(process.execPath, [script], { cwd: repo, encoding: 'utf8' });
-    expectFailure(result, label, expectedDiagnostic);
+    await writeFile(fullPath, JSON.stringify(value, null, 2) + '\n');
+    await runTest();
   } finally {
     await writeFile(fullPath, original);
   }
 }
 
+async function mutateAndExpectFailure(path, change, label, expectedDiagnostic, script = 'tools/validate-hero-semantic-canonicals.mjs') {
+  await withJsonMutation(path, change, () => {
+    const result = spawnSync(process.execPath, [script], { cwd: repo, encoding: 'utf8' });
+    expectFailure(result, label, expectedDiagnostic);
+  });
+}
+
 try {
   const baseline = run();
-  expectSuccess(baseline, 'Hero semantic canonical baseline', /267 playable identities; 217 relations; 181 selected-slice parity pairs/);
-  if (!baseline.stdout.includes('267 playable identities; 217 relations; 181 selected-slice parity pairs')) throw new Error('baseline must retain 267 identities, 217 evidence-backed relations, and 181 Full Detail parity pairs');
+  expectSuccess(baseline, 'Hero semantic canonical baseline', /267 playable identities; 246 relations; 181 selected-slice parity pairs/);
+  if (!baseline.stdout.includes('267 playable identities; 246 relations; 181 selected-slice parity pairs')) throw new Error('baseline must retain 267 identities, 246 evidence-backed relations, and 181 Full Detail parity pairs');
   await mutateAndExpectFailure('evidence/source/jobs/hero16-job-advancement-direct.v1.json',
     doc => { doc.connections[1].PreJobConnectionList = [161]; }, 'Hero 16 prerequisite source mismatch',
     /Hero 16 Job source fields or locators mismatch/);
@@ -112,6 +118,21 @@ try {
   const expansionHeroPath = 'evidence/source/configdata/ConfigDataHeroInfo.records-hero-expansion.v1.json';
   const expansionConnectionPath = 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-expansion.v1.json';
   const expansionEvidencePath = 'evidence/source/jobs/hero-job-connection-expansion.v1.json';
+
+  const normalRelations = 'evidence/source/jobs/hero-job-connection-normal-17-21.v1.json';
+  await withJsonMutation(normalRelations, evidence => {
+    evidence.heroInfo[0].UseableJobConnections_ID[0] = 182;
+    const other = evidence.records.find(row => row.heroId === 18 && row.connectionId === 182);
+    Object.assign(evidence.records[1], { connectionId: other.connectionId, recordIndex: other.recordIndex });
+  }, () => mutateAndExpectFailure(relationPath, owner => {
+    owner.records[218].provenance = normalRelations + '#heroId=17&connectionId=182';
+  }, 'shared Job 702 attributed to the wrong Hero connection', /Hero 17 slot 0 connection attribution mismatch/));
+  await mutateAndExpectFailure(normalRelations, evidence => {
+    evidence.jobInfo = evidence.jobInfo.filter(row => row.ID !== 501);
+  }, 'missing root Job 501 physical excerpt', /Job 501 physical excerpt missing/);
+  await mutateAndExpectFailure(relationPath, owner => {
+    [owner.records[217], owner.records[218]] = [owner.records[218], owner.records[217]];
+  }, 'intact root and slot zero exchanged', /Normal relation appended root\/slot order mismatch/);
 
   await mutateAndExpectFailure(identityEvidencePath, (doc) => { doc.records = doc.records.filter((row) => row.ID !== 1); }, 'playable identity source missing', /playable Hero identity manifest\/source pin drift/);
   await mutateAndExpectFailure(identityPath, (doc) => { doc.records.push({ heroId: 999999, provenance: identityEvidencePath + '#ID=999999' }); }, 'unexpected extra Hero ID', /Hero 999999 identity evidence locator\/value mismatch/);
@@ -292,7 +313,7 @@ try {
   assertExecution(factionRelationTests, 'Hero–Faction relation regression tests');
   if (factionRelationTests.status !== 0) throw new Error(`Hero–Faction relation regression tests failed:\n${factionRelationTests.stdout ?? ''}\n${factionRelationTests.stderr ?? ''}`);
 
-  process.stdout.write('Hero semantic canonical tests: PASS (playable identity source/canonical negatives, Hero Rarity sources and per-Hero provenance, 217 Hero→Job relations including the selected Hero 16 pair, 181-pair Full Detail parity, inherited evidence negatives, status-only Jobs, localization independence)\n');
+  process.stdout.write('Hero semantic canonical tests: PASS (playable identity source/canonical negatives, Hero Rarity sources and per-Hero provenance, 246 Hero→Job relations including the selected Hero 16 pair, 181-pair Full Detail parity, inherited evidence negatives, status-only Jobs, localization independence)\n');
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
