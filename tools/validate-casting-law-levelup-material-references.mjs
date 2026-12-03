@@ -12,8 +12,19 @@ const ITEM={path:'data/configdata/ConfigDataItemInfo.json',blobSha1:'fd34c0a83bd
 const LEGACY={repository:'LuceatLuxVestra42/langrisser-future-guide',refCommit:'57fb1b1262f475d24a3ddd8dc0d5883c2eabe4ff',path:'data/contracts/hero-casting-law-materials.v1.json',blobSha1:'9a3b29dec4f594923b5fe6dd8508ae757a6d69f7',relationRule:'LevelupMaterialsCost[].GoodsType == 6: Id -> ConfigDataItemInfo.ID by explicit numeric equality',use:'Transformation precedent only; does not transfer Legacy status or admission.'};
 const ITEM_ENDPOINTS=[[3267,458],[3281,472],[3295,486],[3308,499],[3309,500],[3310,501],[3265,456],[3279,470],[3293,484],[3270,461],[3284,475],[3298,489],[3273,464],[3287,478],[3301,492],[3274,465],[3288,479],[3302,493]].map(([itemId,sourceArrayIndex])=>({itemId,sourceArrayIndex,recordLocator:`ConfigDataItemInfo#ID=${itemId}`,fields:{ID:itemId}}));
 const check=(x,c,m)=>{if(!x)throw new Error(`Casting Law LevelUp material reference validation failed [${c}]: ${m}`);};
-const read=async(root,p)=>lianaCastingInput(p, JSON.parse(await readFile(resolve(root,p),'utf8')));
+const read=async(root,p)=>JSON.parse(await readFile(resolve(root,p),'utf8'));
 const projectionDigest=rows=>createHash('sha256').update(JSON.stringify(rows)).digest('hex');
+function materialReference(level, materialSlot) {
+  return {
+    levelUpInfoId: level.levelUpInfoId,
+    levelUpSourceArrayIndex: level.sourceArrayIndex,
+    levelUpRecordLocator: level.recordLocator,
+    sourceField: 'ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost',
+    sourceArrayIndex: materialSlot,
+    rawMaterial: level.rawValue[materialSlot],
+    goodsEndpointNamespace: 'ConfigDataItemInfo.ID',
+  };
+}
 export function validateCastingLawLevelUpMaterialReferencesData({evidence,canonical,templateLevelReferences}){
  check(evidence.schemaVersion===1&&evidence.claimType==='casting-law-template-levelup-material-references'&&evidence.owner==='casting-law-levelup-material-reference','EVIDENCE','owner/schema drift');
  check(isDeepStrictEqual(evidence.sourceSnapshot,PIN)&&isDeepStrictEqual(evidence.levelUpSource,LEVEL)&&isDeepStrictEqual(evidence.itemSource,ITEM)&&isDeepStrictEqual(evidence.legacyContract,LEGACY),'SOURCE_PIN','Source or precedent pin drift');
@@ -30,7 +41,7 @@ export function validateCastingLawLevelUpMaterialReferencesData({evidence,canoni
   check(Array.isArray(r.rawValue),'MATERIAL_TYPE','LevelupMaterialsCost is not an array');
   for(let i=0;i<r.rawValue.length;i++){
    const row=r.rawValue[i];check(row.GoodsType===6&&Number.isSafeInteger(row.Id)&&Number.isSafeInteger(row.Count),'MATERIAL_ROW','malformed raw GoodsType/Id/Count row');
-   expected.push({levelUpInfoId:r.levelUpInfoId,levelUpSourceArrayIndex:r.sourceArrayIndex,levelUpRecordLocator:r.recordLocator,sourceField:'ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost',sourceArrayIndex:i,rawMaterial:row,goodsEndpointNamespace:'ConfigDataItemInfo.ID'});
+   expected.push(materialReference(r, i));
   }
  }
  check(isDeepStrictEqual(evidence.materialRecords,expected),'TRANSFORMATION','material rows differ from source arrays/order');
@@ -41,9 +52,79 @@ export function validateCastingLawLevelUpMaterialReferencesData({evidence,canoni
  check(canonical.records.every(r=>!Object.hasOwn(r,'heroId')&&!Object.hasOwn(r,'jobId')&&!Object.hasOwn(r,'paid')&&!Object.hasOwn(r,'consumed')&&!Object.hasOwn(r,'unlockCondition')&&!Object.hasOwn(r,'runtimeEffect')),'BOUNDARY','Hero relation or runtime/payment meaning mixed into raw reference');
  return {levelRecords:50,materialRows:115,itemEndpoints:18,materialConsumption:'NOT_ADMITTED',goldDeduction:'NOT_ADMITTED'};
 }
+// [Template slot, LevelUp ID, physical LevelUp row] in the pinned ConfigData snapshot.
+const template1UpperLevels = [
+  [5, 10001, 250], [6, 10002, 251], [7, 10003, 252], [8, 10004, 253], [9, 10005, 254],
+];
+const upperProjectionDigest = 'd46c66b51597f2e1e903041919441906ca9d7bc5f6a6c2ec162999d96a9dd675';
+
+function hasOnlyKeys(record, keys) {
+  return record != null && isDeepStrictEqual(Object.keys(record).sort(), [...keys].sort());
+}
+
+function validateTemplate1Upper(levels, materials, relations, originalEvidence) {
+  const parents = relations.records.filter(row => row.templateId === 1 && row.sourceArrayIndex >= 5);
+  const originalIds = new Set(originalEvidence.levelRecords.map(row => row.levelUpInfoId));
+  check(levels.length === template1UpperLevels.length && parents.length === levels.length,
+    'T1_SCOPE', 'expected five upper Template 1 levels');
+  for (const [i, [slot, id]] of template1UpperLevels.entries()) {
+    const parent = parents[i];
+    const level = levels[i];
+    check(level?.templateId === 1 && level.templateSourceArrayIndex === slot && level.levelUpInfoId === id
+      && !originalIds.has(id) && parent.sourceArrayIndex === slot && parent.levelUpInfoId === id
+      && parent.sourceField === 'ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList'
+      && parent.levelUpEndpointNamespace === 'ConfigDataCastingLawLevelUpInfo.ID',
+    'T1_SCOPE', 'unexpected level or parent slot for Template 1 slot ' + slot);
+  }
+
+  check(levels.every(level => level.field === 'LevelupMaterialsCost'),
+    'T1_LEVEL_FIELD', 'expected LevelupMaterialsCost on every upper level');
+  for (const [i, [, id, physicalRow]] of template1UpperLevels.entries()) {
+    const level = levels[i];
+    const parent = parents[i];
+    const locator = 'ConfigDataCastingLawLevelUpInfo#ID=' + id;
+    check(hasOnlyKeys(level, ['templateId', 'templateSourceArrayIndex', 'levelUpInfoId', 'sourceArrayIndex', 'recordLocator', 'field', 'rawValue'])
+      && level.sourceArrayIndex === physicalRow && level.recordLocator === locator
+      && parent.levelUpSourceArrayIndex === physicalRow && parent.levelUpRecordLocator === locator,
+    'T1_LEVEL_LOCATOR', 'unexpected LevelUp excerpt or parent locator for ' + id);
+  }
+
+  const projection = levels.map(level => ({ ID: level.levelUpInfoId, LevelupMaterialsCost: level.rawValue }));
+  check(projectionDigest(projection) === upperProjectionDigest,
+    'T1_SOURCE_PROJECTION', 'upper material arrays differ from the pinned source');
+  const itemIds = new Set(originalEvidence.itemEndpoints.map(row => row.itemId));
+  const expected = levels.flatMap(level => level.rawValue.map((material, slot) => {
+    check(material.GoodsType === 6 && Number.isSafeInteger(material.Id) && Number.isSafeInteger(material.Count)
+      && [3308, 3309, 3310].includes(material.Id) && itemIds.has(material.Id),
+    'T1_ITEM_JOIN', 'unexpected material or missing ItemInfo endpoint');
+    return materialReference(level, slot);
+  }));
+  check(expected.length === 11 && isDeepStrictEqual(materials, expected),
+    'T1_CANONICAL', 'upper material references differ from the ordered source transformation');
+}
+
+export function validateFullMaterialReferences({ evidence, canonical, templateLevelReferences }) {
+  const { template1Upper: upperEvidence, ...originalEvidence } = evidence;
+  const { template1Upper: upperCanonical, ...originalCanonical } = canonical;
+  check(hasOnlyKeys(upperEvidence, ['levelRecords']) && Array.isArray(upperEvidence.levelRecords)
+    && hasOnlyKeys(upperCanonical, ['records']) && Array.isArray(upperCanonical.records),
+  'T1_EXTENSION', 'full material documents must include their Template 1 upper sections');
+
+  const original = validateCastingLawLevelUpMaterialReferencesData({
+    evidence: originalEvidence,
+    canonical: originalCanonical,
+    templateLevelReferences: lianaCastingInput(REL, templateLevelReferences),
+  });
+  check(projectionDigest(originalCanonical) === 'aa9ad14fb1440c3f057a3d43b66a3d2fd10edb39545d0b3e8abfef8e66ab7213'
+    && projectionDigest(originalEvidence) === '6f03eac22a41d667094f14e8a3d1fd7d6938625b7d0eee7d683083e69ea9ccd3',
+  'ORIGINAL_DOCUMENTS', 'original material documents changed');
+  validateTemplate1Upper(upperEvidence.levelRecords, upperCanonical.records, templateLevelReferences, originalEvidence);
+  return original;
+}
+
 export async function validateCastingLawLevelUpMaterialReferences(root=process.cwd()){
  const [evidence,canonical,templateLevelReferences]=await Promise.all([read(root,E),read(root,C),read(root,REL)]);
- const out=validateCastingLawLevelUpMaterialReferencesData({evidence,canonical,templateLevelReferences});
- process.stdout.write(`Casting Law LevelUp material references: PASS (levels=${out.levelRecords}; rows=${out.materialRows}; ItemInfo endpoints=${out.itemEndpoints}; no payment or consumption semantics)\n`);return out;
+ const out=validateFullMaterialReferences({evidence,canonical,templateLevelReferences});
+ process.stdout.write(`Casting Law LevelUp material references: PASS (levels=${out.levelRecords}; rows=${out.materialRows}; ItemInfo endpoints=${out.itemEndpoints}; Template 1 upper=5 levels/11 rows; no payment or consumption semantics)\n`);return out;
 }
 if(process.argv[1]&&resolve(process.argv[1])===resolve('tools/validate-casting-law-levelup-material-references.mjs'))await validateCastingLawLevelUpMaterialReferences();
