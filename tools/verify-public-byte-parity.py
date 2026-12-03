@@ -296,6 +296,10 @@ def compare_packages(api, state, candidate):
     baseline = package(api, state["baseline"])
     active = state["active"]
     current = baseline if active == state["baseline"] else package(api, active)
+    return compare_files(baseline, current, candidate)
+
+
+def compare_files(baseline, current, candidate):
     need(current == baseline, "certified baseline/archive paths or bytes")
     if candidate is not None:
         need(candidate == fingerprint(baseline), "certified baseline/candidate paths or bytes")
@@ -373,6 +377,302 @@ def same_state(start, end):
     need(start == end, "PR/Main, deployment, CI, Pages attempt or artifacts changed")
 
 
+# The original #416 PRE remains evidence for its original PR. These pins expire
+# with the #415 archive. H, its blobs and its test merge come from the checkpoint.
+BASE_415 = "f2749831ac64cc619f6ee825a2f153b6def583b2"
+HEAD_416 = "85e99d0c9e777fdeb94fff51d30929bc79070213"
+MERGE_416 = "28c1e8c753fc83cfe5771d0819231587dc96258d"
+POST_415 = dict(run=46922725018, attempt=1, job=143608600050)
+PRE_416 = dict(run=46930750554, attempt=1, job=143638379117)
+PIN_415_DIGEST = "47fedb308348de9aa497a3836f129aa172caa7bb7e66f4dee7814d8a64685745"
+TABLE_415_DIGEST = "3462dba42ff041f704f8f0df6c63578033d4386799c84f537e3c999001e34a82"
+ARCHIVE_EXPIRY = "2026-12-03T16:06:26Z"
+MERGE_CUTOFF = "2026-12-03T15:06:26Z"
+RECORDER = 306511590
+RECORDER_APP = 1144995  # chatgpt-codex-connector
+RECOVERY_WORKFLOW = 436648932
+RECOVERY_MARK = "416-continuity-v2.1"
+RECOVERY_DIFF = {
+    "canonical/hero-final-job-base-mobility.v1.json": "added",
+    "evidence/source/jobs/hero-final-job-base-mobility-3-4-5-6-7.v1.json": "added",
+    "tools/test-hero-final-job-base-mobility.mjs": "added",
+    "tools/test-hero-semantic-canonicals.mjs": "modified",
+    "tools/verify-public-byte-parity.py": "modified",
+}
+
+
+def document_digest(obj):
+    return digest(compact(obj).encode("utf-8"))
+
+
+def hex_digest(value):
+    need(isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value), "recovery SHA-256")
+    return value
+
+
+def recovery_input(raw):
+    need(0 < len(raw) <= 1024, "recovery input size")
+    data = parse(raw.decode("utf-8"))
+    need(isinstance(data, dict) and set(data) == {"recovery", "comment", "body_sha256", "state_sha256"}
+         and data["recovery"] == RECOVERY_MARK and type(data["comment"]) is int, "recovery input schema")
+    number(data["comment"])
+    hex_digest(data["body_sha256"])
+    hex_digest(data["state_sha256"])
+    return data
+
+
+def recovery_prior(api):
+    parents = api.get("/git/commits/" + MERGE_416)["parents"]
+    need([p["sha"] for p in parents] == [BASE_415, HEAD_416], "original #416 parents")
+    pre, pre_job = pass_record(api, PRE_416["run"], "premerge", BASE_415)
+    post, post_job = pass_record(api, POST_415["run"], "postdeploy", BASE_415)
+    pin = post["end"]["active"]
+    need((pre["pr"], pre["B"], pre["H"], pre["M"], pre["attempt"], pre_job) ==
+         (416, BASE_415, HEAD_416, "", 1, PRE_416["job"])
+         and (post["pr"], post["M"], post["attempt"], post_job) == (415, BASE_415, 1, POST_415["job"])
+         and pre["prior"] == POST_415 and pre["end"]["active"] == pin
+         and pre["files"] == post["files"] == 78 and document_digest(pin) == PIN_415_DIGEST,
+         "recovery prior receipts or #415 deployment")
+    return pin
+
+
+def recovery_diff(api, head, tree):
+    comparison = api.get(f"/compare/{MERGE_416}...{head}")
+    files = comparison["files"]
+    need(comparison["status"] == "ahead" and comparison["merge_base_commit"]["sha"] == MERGE_416
+         and len(files) == len(RECOVERY_DIFF)
+         and {f["filename"]: f["status"] for f in files} == RECOVERY_DIFF, "recovery diff")
+    data = api.get(f"/git/trees/{tree}?recursive=1")
+    need(data["sha"] == tree and data["truncated"] is False, "recovery tree")
+    blobs = {e["path"]: e["sha"] for e in data["tree"] if e["type"] == "blob" and e["mode"] == "100644"}
+    manifest = []
+    for f in sorted(files, key=lambda row: row["filename"]):
+        path = f["filename"]
+        need(blobs.get(path) == sha(f["sha"]), "recovery file blob/mode")
+        manifest.append(dict(path=path, operation=f["status"], mode="100644", blob=f["sha"]))
+    return manifest
+
+
+def recovery_pr_ci(api, pr, run_id, created):
+    head = pr["head"]["sha"]
+    run = api.get(f"/actions/runs/{number(run_id)}")
+    # GitHub can drop pull_requests after a merged branch is deleted. The
+    # immutable job log must still prove refs/remotes/pull/417/merge below.
+    if run["pull_requests"]:
+        link = exact_one(run["pull_requests"], "recovery PR run association")
+        need(link["number"] == 417 and link["base"]["sha"] == MERGE_416 and link["head"]["sha"] == head
+             and link["head"]["repo"]["id"] == link["base"]["repo"]["id"] == REPO_ID, "recovery PR run link")
+    need(run["id"] == run_id and run["repository"]["id"] == run["head_repository"]["id"] == REPO_ID
+         and run["path"] == ".github/workflows/ci.yml" and run["event"] == "pull_request"
+         and run["head_sha"] == head and run["head_branch"] == pr["head"]["ref"] and pr["number"] == 417
+         and pr["head"]["repo"]["id"] == pr["base"]["repo"]["id"] == REPO_ID
+         and pr["base"]["ref"] == "main" and pr["base"]["sha"] == MERGE_416, "recovery native PR CI")
+    finished(run, "recovery PR CI conclusion")
+    job = successful_job(jobs(api, run), run, "validate")
+    need(datetime.fromisoformat(job["completed_at"]) <= created, "checkpoint precedes PR validate")
+    check_id = number(job["check_run_url"].removeprefix(API + "/check-runs/"))
+    # The existing workflow has no Checks permission. Use only the public endpoint.
+    check = parse(read_ok(f"{API}/check-runs/{check_id}", {}, "public PR validate check"))
+    finished(check, "required validate conclusion")
+    need(check["id"] == check_id and check["name"] == "validate" and check["app"]["id"] == 15368
+         and check["head_sha"] == head and check["details_url"] == f"{WEB}/actions/runs/{run_id}/job/{job['id']}",
+         "required validate integration/job")
+    # Only the checkout action's own output, before any project step executes.
+    log = api.logs(job["id"])
+    checkout, separator, _ = log.partition("##[group]Run actions/setup-node@")
+    need(separator and "##[group]Run actions/checkout@" in checkout, "PR checkout step boundary")
+    pattern = r"(?m)^\S+ \[command\]/usr/bin/git log -1 --format=%H\r?\n\S+ ([0-9a-f]{40})\r?$"
+    tested = exact_one(re.findall(pattern, checkout), "PR checkout revision")
+    need(f"+{tested}:refs/remotes/pull/417/merge" in checkout, "PR checkout merge ref")
+    return dict(run=run_id, attempt=run["run_attempt"], job=job["id"], check=check_id,
+                integration=15368, checkout=tested)
+
+
+def recovery_checkpoint(api, spec, envelope, pin, now):
+    pr = api.get("/pulls/417")
+    comment = api.get(f"/issues/comments/{envelope['comment']}")
+    app = comment.get("performed_via_github_app")
+    need(comment["id"] == envelope["comment"] and comment["issue_url"] == API + "/issues/417"
+         and comment["user"]["type"] == "User" and comment["user"]["id"] == RECORDER
+         and isinstance(app, dict) and app.get("id") == RECORDER_APP, "recovery checkpoint provenance")
+    raw = comment["body"].encode("utf-8")
+    need(len(raw) <= 16384 and digest(raw) == envelope["body_sha256"], "recovery checkpoint body")
+    doc = parse(raw)
+    merged = datetime.fromisoformat(pr["merged_at"])
+    need(datetime.fromisoformat(comment["created_at"]) <= datetime.fromisoformat(comment["updated_at"]) < merged
+         and merged <= datetime.fromisoformat(MERGE_CUTOFF) and now < datetime.fromisoformat(ARCHIVE_EXPIRY),
+         "recovery checkpoint timing")
+    old_ci = api.get(f"/actions/workflows/ci.yml/runs?head_sha={MERGE_416}&event=push&branch=main&per_page=100")
+    need(old_ci["total_count"] == len(old_ci["workflow_runs"]) and
+         all(datetime.fromisoformat(r["created_at"]) > merged for r in old_ci["workflow_runs"]),
+         "original #416 native CI existed before recovery merge")
+    head = spec["H"]
+    ci = recovery_pr_ci(api, pr, doc["pr_ci"]["run"], datetime.fromisoformat(comment["created_at"]))
+    tested, actual = (api.get("/git/commits/" + revision) for revision in (ci["checkout"], spec["M"]))
+    tree = sha(tested["tree"]["sha"])
+    for revision, commit in ((ci["checkout"], tested), (spec["M"], actual)):
+        need(commit["sha"] == revision and [p["sha"] for p in commit["parents"]] == [MERGE_416, head]
+             and commit["tree"]["sha"] == tree, "recovery merge parents/tree")
+    rules = api.get("/rules/branches/main")
+    strict = exact_one((r["parameters"] for r in rules if r["type"] == "required_status_checks"), "recovery main checks")
+    need(strict["strict_required_status_checks_policy"] is True and
+         dict(context="validate", integration_id=15368) in strict["required_status_checks"], "strict native validate")
+    # At adoption the repository requires zero reviews. Fail closed if that changes.
+    need(not any(r["type"] == "pull_request" and r["parameters"]["required_approving_review_count"]
+                 for r in rules), "changed required review policy")
+    expected = dict(recovery=RECOVERY_MARK, repo=REPO_ID, pr=417, base=MERGE_416, head=head,
+                    files=recovery_diff(api, head, tree), tree=tree, pr_ci=ci, required_reviews=[],
+                    review_sha256=hex_digest(doc["review_sha256"]), recorder=RECORDER, dispatcher=RECORDER,
+                    author_type="User", recorder_app=RECORDER_APP, expires_at=ARCHIVE_EXPIRY, post415=POST_415, pre416=PRE_416, baseline=pin,
+                    candidate_sha256=hex_digest(doc["candidate_sha256"]), table_sha256=TABLE_415_DIGEST,
+                    public=dict(files=78, http200=78, differences=0))
+    need(compact(doc) == compact(expected), "recovery checkpoint schema or evidence")
+    return doc
+
+
+def recovery_state(api, spec, pin):
+    return dict(refs=refs(api, spec), baseline=deployment(api, BASE_415, pin),
+                active=deployment(api, spec["M"]), core=verify_core(api, spec["M"]))
+
+
+def recovery_run(api, spec, data, run, raw):
+    need(spec["phase"] == "postdeploy" and spec["pr"] == 417 and spec["B"] == MERGE_416
+         and data.get("proof_run") == str(PRE_416["run"]) and run["workflow_id"] == RECOVERY_WORKFLOW
+         and run["run_attempt"] == 1 and run["actor"]["id"] == run["triggering_actor"]["id"] == RECORDER,
+         "recovery dispatch identity")
+    envelope = recovery_input(raw)
+    print("Recovery input SHA-256 " + digest(raw), flush=True)
+    pin = recovery_prior(api)
+
+    def observe():
+        doc = recovery_checkpoint(api, spec, envelope, pin, datetime.now(timezone.utc))
+        state = recovery_state(api, spec, pin)
+        need(document_digest({k: state[k] for k in ("core", "active")}) == envelope["state_sha256"],
+             "recovery merged CI/deployment pin")
+        return doc, state
+
+    doc, start = observe()
+    print("Starting evidence " + compact(start), flush=True)
+    baseline = package(api, start["baseline"])
+    current = package(api, start["active"])
+    rows = fingerprint(baseline)
+    need(len(rows) == 78 and document_digest(rows) == doc["table_sha256"]
+         and digest(candidate_bytes(spec["H"], rows)) == doc["candidate_sha256"], "recovery 78-file candidate")
+    count = compare_files(baseline, current, rows)
+    end_doc, end = observe()
+    same_state(start, end)
+    expiries = [end[side][kind]["expires_at"] for side in ("baseline", "active") for kind in ("archive", "manifest")]
+    need(end_doc == doc and count == 78 and datetime.now(timezone.utc) <
+         min(datetime.fromisoformat(value) for value in [doc["expires_at"], *expiries]), "recovery final checkpoint")
+    recovery = dict(input_sha256=digest(raw), comment=envelope["comment"], body_sha256=envelope["body_sha256"],
+                    state_sha256=envelope["state_sha256"], original_pre=dict(pr=416, B=BASE_415, H=HEAD_416),
+                    missing_416=["push CI", "postdeploy"])
+    return end, PRE_416, count, recovery
+
+
+def accepted_recovery(record, raw):
+    envelope = recovery_input(raw)
+    need(record["phase"] == "postdeploy" and record["pr"] == 417 and record["B"] == MERGE_416
+         and record["W"] == record["M"] == record["end"]["active"]["sha"] and record["attempt"] == 1
+         and record["prior"] == PRE_416 and record["files"] == record["http200"] == 78 and record["differences"] == 0
+         and document_digest(record["end"]["baseline"]) == PIN_415_DIGEST, "recovery handoff lineage")
+    binding = record["recovery"]
+    need(binding["input_sha256"] == digest(raw) and all(binding[k] == envelope[k] for k in
+         ("comment", "body_sha256", "state_sha256")) and document_digest({k: record["end"][k] for k in
+         ("core", "active")}) == envelope["state_sha256"], "recovery handoff exact input")
+
+
+def accept_recovery(args):
+    # Consume the ordinary accept output before emitting an authenticated handoff.
+    from contextlib import redirect_stdout
+    output = io.StringIO()
+    with redirect_stdout(output):
+        accept(args)
+    record = parse(output.getvalue().splitlines()[-1])
+    accepted_recovery(record, args.candidate.read_bytes())
+    print(output.getvalue(), end="")
+
+
+def dispatch_request(api, run, spec):
+    """Classify only trusted job output for this exact run/attempt and Main."""
+    job = exact_one((j for j in jobs(api, run) if j["name"] == JOB), "unresolved dispatch job")
+    need(job["run_id"] == run["id"] and job["run_attempt"] == run["run_attempt"]
+         and job["head_sha"] == spec["M"], "unresolved dispatch job attribution")
+    log = api.logs(job["id"])
+    line = exact_one(re.findall(r"(?m)^\S+ Comparison request (\{.*\})\r?$", log), "unresolved dispatch request")
+    request = parse(line)
+    expected = dict(**spec, run=run["id"], attempt=run["run_attempt"])
+    need(request.keys() == expected.keys() and all(request[k] == expected[k] for k in ("W", "run", "attempt")),
+         "unresolved dispatch request attribution")
+    if compact(request) != compact(expected):
+        return None  # A different PR/phase/Base/Head was actually requested.
+    return hex_digest(exact_one(re.findall(r"(?m)^\S+ Recovery input SHA-256 ([0-9a-f]{64})\r?$", log),
+                                "unresolved recovery input digest"))
+
+
+def recovery_result(args):
+    """Read-only reconciliation of the designated operator's serial dispatch ledger."""
+    api = CloudGitHub(args.job_logs)
+    spec = inputs(vars(args))
+    raw = args.candidate.read_bytes()
+    envelope = recovery_input(raw)
+    first = number(args.run)
+    current = number(args.second_run) if args.second_run else first
+    need(not args.second_run or current > first, "second dispatch identity")
+
+    def dispatch(ident):
+        run = api.get(f"/actions/runs/{ident}")
+        run_identity(run, WORKFLOW, spec["M"], {"workflow_dispatch"})
+        need(run["id"] == ident and run["workflow_id"] == RECOVERY_WORKFLOW and run["run_attempt"] == 1
+             and run["actor"]["id"] == run["triggering_actor"]["id"] == RECORDER, "handoff dispatch identity")
+        return run
+
+    run = dispatch(first)
+    need(run["status"] == "completed", "dispatch still pending")
+    if run["conclusion"] == "success":
+        need(current == first, "successful first dispatch already consumed")
+        accept_recovery(args)
+        return
+    need(run["conclusion"] in ("failure", "cancelled", "timed_out"), "unresolved first dispatch")
+    # Only a completed successful run can authenticate a receipt. A failed
+    # run can legitimately have printed one before its summary or cleanup failed.
+    need(dispatch_request(api, run, spec) == digest(raw), "unresolved first dispatch")
+    if current != first:
+        finished(dispatch(current), "second dispatch consumed or pending")
+        output = io.StringIO()
+        from contextlib import redirect_stdout
+        with redirect_stdout(output):
+            accept_recovery(argparse.Namespace(**{**vars(args), "run": current}))
+        print("Authenticated recovery dispatches " + compact(dict(first=first, second=current, input_sha256=digest(raw))))
+        print(output.getvalue(), end="")
+        return
+    # Discover an unrecorded second request before authorizing one. Unreadable
+    # or ambiguous requests by this actor fail closed. Other actors cannot
+    # execute this branch. A known successful second ID was handled above.
+    path = (f"/actions/workflows/{RECOVERY_WORKFLOW}/runs?head_sha={spec['M']}"
+            "&event=workflow_dispatch&branch=main&per_page=100")
+    listed = api.get(path)
+    candidates = list(listed["workflow_runs"])
+    for page in range(2, (listed["total_count"] + 99) // 100 + 1):
+        candidates.extend(api.get(f"{path}&page={page}")["workflow_runs"])
+    ids = {r["id"] for r in candidates}
+    need(first in ids and len(ids) == len(candidates) == listed["total_count"], "incomplete same-M dispatch listing")
+    for other in candidates:
+        if other["id"] <= first:
+            continue
+        run_identity(other, WORKFLOW, spec["M"], {"workflow_dispatch"})
+        need(other["workflow_id"] == RECOVERY_WORKFLOW, "unresolved dispatch workflow")
+        if number(other["actor"]["id"]) != RECORDER:
+            continue
+        need(dispatch_request(api, other, spec) != digest(raw), "reconcile matching recovery dispatch before retry")
+    pin = recovery_prior(api)
+    recovery_checkpoint(api, spec, envelope, pin, datetime.now(timezone.utc))
+    state = recovery_state(api, spec, pin)
+    need(document_digest({k: state[k] for k in ("core", "active")}) == envelope["state_sha256"],
+         "changed merged evidence before retry")
+    print("First dispatch resolved without PASS. One identical new dispatch is eligible.")
+
+
 def compare():
     env = os.environ
     event = parse(Path(env["GITHUB_EVENT_PATH"]).read_bytes())
@@ -387,24 +687,36 @@ def compare():
     run = api.get(f"/actions/runs/{number(env['GITHUB_RUN_ID'])}")
     run_identity(run, WORKFLOW, spec["W"], {"workflow_dispatch"})
     need(run["run_attempt"] == number(env["GITHUB_RUN_ATTEMPT"]), "execution attempt")
-    raw = data.get("candidate", "").encode()
+    raw = data.get("candidate", "").encode("utf-8")
     pre = spec["phase"] == "premerge"
-    need(not data.get("merged") if pre else not raw, "unexpected phase input")
-    candidate = table(raw, spec["H"]) if pre else None
     print("Comparison request " + compact(dict(**spec, run=run["id"], attempt=run["run_attempt"])), flush=True)
-    pin, prior = prior_pin(api, spec, data.get("proof_run"))
-    start = snapshot(api, spec, pin)
-    print("Starting evidence " + compact(start), flush=True)
-    count = compare_packages(api, start, candidate)
-    end = snapshot(api, spec, pin)
-    same_state(start, end)
+    recovery = None
+    if not pre and raw and spec["pr"] == 417 and spec["B"] == MERGE_416:
+        end, prior, count, recovery = recovery_run(api, spec, data, run, raw)
+    else:
+        need(not data.get("merged") if pre else not raw, "unexpected phase input")
+        candidate = table(raw, spec["H"]) if pre else None
+        pin, prior = prior_pin(api, spec, data.get("proof_run"))
+        start = snapshot(api, spec, pin)
+        print("Starting evidence " + compact(start), flush=True)
+        count = compare_packages(api, start, candidate)
+        end = snapshot(api, spec, pin)
+        same_state(start, end)
     result = dict(**spec, repo=REPO_ID, ref=env["GITHUB_REF"], run=run["id"], attempt=run["run_attempt"],
                   prior=prior, candidate_sha256=digest(raw) if pre else None, end=end, files=count,
                   http200=count, differences=0, completed_utc=datetime.now(timezone.utc).isoformat())
+    if recovery is not None:
+        result["recovery"] = recovery
     print(RECEIPT + compact(result))
     with open(env["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
         print(f"## {spec['phase']} PASS\n\n{count} files matched. {count} live HTTP 200. Zero differences.\n",
               "```json", json.dumps(result, indent=2), "```", sep="\n", file=summary)
+
+
+def candidate_bytes(head, actual):
+    return compact(dict(schemaVersion=1, sourceSha=head, files=[
+        dict(path=p, bytes=size, sha256=h) for p, (size, h) in sorted(actual.items())
+    ])).encode()
 
 
 def candidate_input(args):
@@ -425,9 +737,7 @@ def candidate_input(args):
         raw = path.read_bytes()
         actual[path_name(path.relative_to(args.directory).as_posix())] = (len(raw), digest(raw))
     need(actual == rows, "candidate disk contents")
-    raw = compact(dict(schemaVersion=1, sourceSha=head, files=[
-        dict(path=p, bytes=size, sha256=h) for p, (size, h) in sorted(actual.items())
-    ])).encode()
+    raw = candidate_bytes(head, actual)
     need(len(raw) < 65535, "candidate exceeds dispatch limit")
     with args.output.open("xb") as f:
         f.write(raw)
@@ -464,9 +774,289 @@ def accept(args):
     print(compact(record))
 
 
+def test_recovery():
+    """Exercise the production CLI paths using local API, ZIP, job-log and HTTP fixtures."""
+    import runpy
+    from contextlib import ExitStack, redirect_stdout
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+
+    fixtures = runpy.run_path(str(Path(__file__).with_name("test-verify-public-byte-parity.py")))
+    v = fixtures["v"]
+    api = fixtures["Fixture"]()
+    response = fixtures["Response"]
+    head, merged, tested, tree = (c * 40 for c in "abcd")
+    files = {f"file-{i}": str(i).encode() for i in range(78)}
+    baseline, active = api.pair(BASE_415, files), api.pair(merged, files)
+    api_docs, log = {}, {}
+    api.get, api.logs = api_docs.__getitem__, log.__getitem__
+    main = dict(protected=True, commit=dict(sha=merged))
+    pr = dict(number=417, state="closed", merged=True, merge_commit_sha=merged, merged_at="2026-12-03T11:00:00Z",
+              base=dict(ref="main", sha=MERGE_416, repo=dict(id=REPO_ID)),
+              head=dict(ref="feature", sha=head, repo=dict(id=REPO_ID)))
+    api_docs.update({"": dict(id=REPO_ID, full_name=REPO, default_branch="main"), "/branches/main": main,
+                     "/pulls/417": pr, "/rules/branches/main": [
+                         dict(type="required_status_checks", parameters=dict(strict_required_status_checks_policy=True,
+                              required_status_checks=[dict(context="validate", integration_id=15368)]))]})
+    for revision in (tested, merged, MERGE_416):
+        parents = [BASE_415, HEAD_416] if revision == MERGE_416 else [MERGE_416, head]
+        commit = dict(sha=revision, tree=dict(sha=tree), parents=[dict(sha=p) for p in parents])
+        api_docs["/git/commits/" + revision] = api_docs["/commits/" + revision] = commit
+    diff = [dict(filename=p, status=op, sha=hashlib.sha1(p.encode()).hexdigest()) for p, op in RECOVERY_DIFF.items()]
+    api_docs[f"/compare/{MERGE_416}...{head}"] = dict(status="ahead", merge_base_commit=dict(sha=MERGE_416), files=diff)
+    api_docs["/git/trees/" + tree + "?recursive=1"] = dict(sha=tree, truncated=False, tree=[
+        dict(type="blob", path=f["filename"], mode="100644", sha=f["sha"]) for f in diff])
+
+    def workflow(run_id, job_id, job_name, revision, path=WORKFLOW, event="workflow_dispatch"):
+        repo = dict(id=REPO_ID)
+        actor = dict(id=RECORDER)
+        run = dict(id=run_id, run_attempt=1, name=job_name, path=path, head_sha=revision, head_branch="main",
+                   status="completed", conclusion="success", repository=repo, head_repository=repo, event=event,
+                   workflow_id=RECOVERY_WORKFLOW, actor=actor, triggering_actor=actor)
+        job = dict(id=job_id, run_id=run_id, run_attempt=1, name=job_name, head_sha=revision,
+                   status="completed", conclusion="success", completed_at="2026-12-03T09:00:00Z",
+                   steps=[dict(name=STEP, status="completed", conclusion="success")])
+        api_docs[f"/actions/runs/{run_id}"] = run
+        api_docs[f"/actions/runs/{run_id}/attempts/1/jobs?per_page=100"] = dict(total_count=1, jobs=[job])
+        return run, job
+
+    old_ci_path = f"/actions/workflows/ci.yml/runs?head_sha={MERGE_416}&event=push&branch=main&per_page=100"
+    api_docs[old_ci_path] = dict(total_count=0, workflow_runs=[])
+    for receipt_id, phase, original_pr in ((POST_415, "postdeploy", 415), (PRE_416, "premerge", 416)):
+        workflow(receipt_id["run"], receipt_id["job"], JOB, BASE_415)
+        original = dict(repo=REPO_ID, run=receipt_id["run"], attempt=1, phase=phase, pr=original_pr,
+                        W=BASE_415, ref="refs/heads/main", differences=0, files=78, http200=78,
+                        end=dict(active=baseline))
+        if original_pr == 415:
+            original.update(M=BASE_415, B="36aa4c2a558cadde239c9fa254e4341ec6ed7cc9",
+                            H="c6783e94ea19ccbbd20443db6a867b68a4b4d82b",
+                            prior=dict(run=46919865901, attempt=1, job=143598011152))
+        else:
+            original.update(M="", B=BASE_415, H=HEAD_416, prior=POST_415)
+        log[receipt_id["job"]] = "time " + RECEIPT + compact(original)
+    ci_run, ci_job = workflow(10, 20, "validate", head, ".github/workflows/ci.yml", "pull_request")
+    ci_run.update(head_branch="feature", pull_requests=[])
+    ci_job["check_run_url"] = API + "/check-runs/20"
+    check = dict(id=20, name="validate", app=dict(id=15368), head_sha=head, status="completed", conclusion="success",
+                 details_url=WEB + "/actions/runs/10/job/20")
+    log[20] = ("time ##[group]Run actions/checkout@v4\ntime fetch +" + tested + ":refs/remotes/pull/417/merge\n"
+               "time [command]/usr/bin/git log -1 --format=%H\ntime " + tested + "\ntime ##[group]Run actions/setup-node@v4")
+    core_run, _ = workflow(11, 21, "validate", merged, ".github/workflows/ci.yml", "push")
+    api_docs[f"/actions/workflows/ci.yml/runs?head_sha={merged}&event=push&branch=main&per_page=1"] = dict(workflow_runs=[core_run])
+    core = dict(run=11, attempt=1, validate=21)
+    for pair, dep, pages in ((baseline, 30, 40), (active, 31, 41)):
+        rev = pair["sha"]
+        deploy = dict(id=dep, sha=rev, ref="main", environment="github-pages", performed_via_github_app=dict(id=15368))
+        status = dict(id=dep+100, state="success", environment_url=SITE, log_url=f"{WEB}/actions/runs/{pages}/job/{pages+200}")
+        api_docs[f"/deployments/{dep}"] = deploy
+        api_docs[f"/deployments/{dep}/statuses/{dep+100}"] = status
+        if pair is active:
+            api_docs["/deployments?environment=github-pages&per_page=1"] = [deploy]
+            api_docs[f"/deployments/{dep}/statuses?per_page=1"] = [status]
+        run, build = workflow(pages, pages+100, "build", rev, ".github/workflows/pages.yml", "workflow_run")
+        j = api_docs[f"/actions/runs/{pages}/attempts/1/jobs?per_page=100"]
+        j.update(total_count=2, jobs=[build, {**build, "name": "deploy", "id": pages+200}])
+        pair.update(deployment=dep, status=status["id"], pages=pages, attempt=1, build=pages+100, deploy=pages+200)
+        log[pages+100] = ""
+        for key, name in (("archive", "github-pages"), ("manifest", "pages-source-manifest-" + rev)):
+            meta = pair[key]
+            meta.update(name=name, expired=False, expires_at=ARCHIVE_EXPIRY, run=pages)
+            api_docs[f"/actions/artifacts/{meta['id']}"] = {**meta, "size_in_bytes": meta["size"], "workflow_run":
+                dict(id=pages, head_sha=rev, head_branch="main", repository_id=REPO_ID, head_repository_id=REPO_ID)}
+            log[pages+100] += f"time Artifact {name}.zip successfully finalized. Artifact ID {meta['id']}\n"
+        log[pages+200] = f'time "artifact_id": {pair["archive"]["id"]},'
+    # The archived synthetic receipts must contain the complete deployment objects.
+    for item in (POST_415, PRE_416):
+        obj = parse(log[item["job"]].split(RECEIPT)[1])
+        obj["end"]["active"] = baseline
+        log[item["job"]] = "time " + RECEIPT + compact(obj)
+    rows = fingerprint(files)
+    doc = dict(recovery=RECOVERY_MARK, repo=REPO_ID, pr=417, base=MERGE_416, head=head,
+               files=[dict(path=f["filename"], operation=f["status"], mode="100644", blob=f["sha"])
+                      for f in sorted(diff, key=lambda f: f["filename"])], tree=tree,
+               pr_ci=dict(run=10, attempt=1, job=20, check=20, integration=15368, checkout=tested),
+               required_reviews=[], review_sha256="1"*64, recorder=RECORDER, dispatcher=RECORDER,
+               author_type="User", recorder_app=1144995, expires_at=ARCHIVE_EXPIRY, post415=POST_415, pre416=PRE_416, baseline=baseline,
+               candidate_sha256=digest(candidate_bytes(head, rows)), table_sha256=document_digest(rows),
+               public=dict(files=78, http200=78, differences=0))
+    comment = dict(id=50, issue_url=API + "/issues/417", user=dict(id=306511590, type="User"), body=compact(doc),
+                   performed_via_github_app=dict(id=1144995, slug="chatgpt-codex-connector"),
+                   created_at="2026-12-03T10:00:00Z", updated_at="2026-12-03T10:00:00Z")
+    api_docs["/issues/comments/50"] = comment
+    envelope = dict(recovery=RECOVERY_MARK, comment=50, body_sha256=digest(comment["body"].encode()),
+                    state_sha256=document_digest(dict(core=core, active=active)))
+    raw = compact(envelope)
+    data = dict(phase="postdeploy", pr="417", base=MERGE_416, head=head, merged=merged,
+                proof_run=str(PRE_416["run"]), candidate=raw)
+    first, _ = workflow(60, 70, JOB, merged)
+    second, _ = workflow(61, 71, JOB, merged)
+    listing = dict(total_count=1, workflow_runs=[first])
+    api_docs[f"/actions/workflows/{RECOVERY_WORKFLOW}/runs?head_sha={merged}&event=workflow_dispatch&branch=main&per_page=100"] = listing
+    now = [datetime.fromisoformat("2026-12-03T12:00:00Z")]
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now[0]
+
+    live = dict(files)
+    status_code = [200]
+    def http_fixture(url, headers):
+        if url == API + "/check-runs/20":
+            assert headers == {}
+            return response(compact(check).encode(), 200)
+        assert url.startswith(SITE)
+        return response(live[url.removeprefix(SITE)], status_code[0])
+
+    def rejected(call, reason):
+        try:
+            call()
+        except v.Failure as exc:
+            assert reason in str(exc), (reason, str(exc))
+        else:
+            raise AssertionError("missing recovery rejection: " + reason)
+
+    with ExitStack() as stack, TemporaryDirectory() as tmp:
+        for name, value in (("GitHub", lambda: api), ("CloudGitHub", lambda _: api), ("datetime", Clock),
+                            ("http", http_fixture), ("PIN_415_DIGEST", document_digest(baseline)),
+                            ("TABLE_415_DIGEST", document_digest(rows))):
+            stack.enter_context(patch.object(v, name, value))
+        root = Path(tmp)
+        event = root / "event"
+        before = root / "saved-input"
+        before.write_bytes(raw.encode())
+        args = argparse.Namespace(phase="postdeploy", pr=417, base=MERGE_416, head=head, merged=merged,
+                                  run=60, second_run=None, candidate=before, job_logs=None)
+        stack.enter_context(patch.dict(os.environ, dict(GITHUB_REPOSITORY=REPO, GITHUB_REPOSITORY_ID=str(REPO_ID),
+            GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_REF="refs/heads/main", GITHUB_REF_PROTECTED="true",
+            GITHUB_WORKFLOW_REF=f"{REPO}/{WORKFLOW}@refs/heads/main", GITHUB_WORKFLOW_SHA=merged, GITHUB_SHA=merged,
+            GITHUB_RUN_ATTEMPT="1", GITHUB_EVENT_PATH=str(event), GITHUB_STEP_SUMMARY=str(root/"summary"))))
+
+        def compare_run(run_id=61):
+            event.write_text(compact(dict(repository=dict(default_branch="main"), ref="main", inputs=data)))
+            os.environ["GITHUB_RUN_ID"] = str(run_id)
+            out = io.StringIO()
+            try:
+                with redirect_stdout(out):
+                    v.compare()
+            except IsADirectoryError:
+                assert Path(os.environ["GITHUB_STEP_SUMMARY"]) == root and RECEIPT in out.getvalue()
+                raise
+            except Exception:
+                assert RECEIPT not in out.getvalue()
+                raise
+            finally:
+                log[run_id+10] = "\n".join("time " + line for line in out.getvalue().splitlines())
+
+        status_code[0] = 503
+        rejected(lambda: compare_run(60), "HTTP 503")
+        first["conclusion"] = "failure"
+        status_code[0] = 200
+        retry = io.StringIO()
+        with redirect_stdout(retry):
+            v.recovery_result(args)
+        assert "One identical new dispatch is eligible" in retry.getvalue()
+        # The receipt is printed before the GitHub step summary write fails.
+        first.update(status="in_progress", conclusion=None)
+        with patch.dict(os.environ, GITHUB_STEP_SUMMARY=str(root)):
+            try:
+                compare_run(60)
+            except IsADirectoryError:
+                first.update(status="completed", conclusion="failure")
+            else:
+                raise AssertionError("summary write should have failed")
+        assert RECEIPT in log[70]
+        rejected(lambda: v.pass_record(api, 60, "postdeploy", merged), "comparison run conclusion")
+        outsider, _ = workflow(62, 72, JOB, merged)
+        outsider.update(actor=dict(id=99), triggering_actor=dict(id=99), conclusion="failure")
+        different, _ = workflow(63, 73, JOB, merged)
+        with patch.dict(data, candidate=json.dumps(envelope)):
+            compare_run(63)
+        listing.update(total_count=3, workflow_runs=[different, outsider, first])
+        with redirect_stdout(retry):
+            v.recovery_result(args)
+        assert retry.getvalue().count("One identical new dispatch is eligible") == 2
+        with patch.dict(log, {73: "time job has no attributable request"}):
+            rejected(lambda: v.recovery_result(args), "unresolved dispatch request")
+        with patch.dict(log, {70: log[73]}):
+            rejected(lambda: v.recovery_result(args), "unresolved dispatch request attribution")
+        compare_run()
+        listing.update(total_count=4, workflow_runs=[different, outsider, second, first])
+        rejected(lambda: v.recovery_result(args), "reconcile matching recovery dispatch")
+        args.second_run = 61
+        handoff = io.StringIO()
+        with redirect_stdout(handoff):
+            v.recovery_result(args)
+        assert compact(dict(first=60, second=61, input_sha256=digest(raw.encode()))) in handoff.getvalue()
+        receipt = parse(handoff.getvalue().splitlines()[-1])
+        assert receipt["prior"] == PRE_416 and receipt["recovery"]["input_sha256"] == digest(before.read_bytes())
+        assert receipt["end"]["active"] == active and receipt["files"] == receipt["http200"] == 78
+        assert "eligible" not in handoff.getvalue()
+        next_pin, prior = v.prior_pin(api, dict(phase="premerge", B=merged), 61)
+        assert next_pin == active and prior == dict(run=61, job=71, attempt=1)
+
+        # A successful initial request is reused without offering a retry.
+        compare_run(60)
+        with patch.dict(first, conclusion="success"), patch.object(args, "second_run", None):
+            first_handoff = io.StringIO()
+            with redirect_stdout(first_handoff):
+                v.recovery_result(args)
+            assert parse(first_handoff.getvalue().splitlines()[-1])["run"] == 60 and "eligible" not in first_handoff.getvalue()
+        status_code[0] = 503
+        rejected(lambda: compare_run(60), "HTTP 503")
+        status_code[0] = 200
+        with patch.dict(second, conclusion="failure"):
+            rejected(lambda: v.recovery_result(args), "second dispatch consumed")
+        with patch.dict(envelope, comment=51):
+            wrong = compact(envelope)
+        with patch.dict(data, candidate=wrong), patch.dict(api_docs, {"/issues/comments/51": comment}):
+            rejected(compare_run, "checkpoint provenance")
+
+        # Same JSON values, different original dispatch bytes.
+        alt = json.dumps(dict(reversed(list(envelope.items()))))
+        assert parse(alt) == parse(raw) and alt != raw
+        with patch.dict(data, candidate=alt):
+            compare_run()
+        rejected(lambda: v.recovery_result(args), "exact input")
+        with patch.dict(data, proof_run="1"):
+            rejected(compare_run, "dispatch identity")
+        for target, changes, label in (
+            (api_docs[old_ci_path], dict(total_count=1, workflow_runs=[dict(created_at=pr["merged_at"])]), "original #416"),
+            (main, {"commit": dict(sha=head)}, "Main protection"),
+            (pr["head"], {"sha": tested}, "PR CI"),
+            (api_docs["/git/commits/"+merged], {"tree": dict(sha=merged)}, "parents/tree"),
+            (check["app"], {"id": 1}, "validate integration"),
+            (comment, {"body": comment["body"]+" "}, "checkpoint body"),
+            (comment, {"issue_url": API+"/issues/416"}, "checkpoint provenance"),
+            (comment["performed_via_github_app"], {"id": 15368}, "checkpoint provenance"),
+            (comment["user"], {"id": 99}, "checkpoint provenance"),
+            (comment["user"], {"type": "Bot"}, "checkpoint provenance"),
+            (comment, {"performed_via_github_app": None}, "checkpoint provenance"),
+            (second, {"actor": dict(id=1)}, "dispatch identity"),
+            (second, {"run_attempt": 2}, "execution attempt"),
+            (api_docs["/actions/artifacts/1"], {"expired": True}, "expiry"),
+            (api_docs["/actions/artifacts/1"], {"digest": "sha256:"+"0"*64}, "deployment changed"),
+            (api_docs["/deployments/31/statuses?per_page=1"][0], {"id": 1000}, "deployment pin"),
+            (data, {"candidate": compact({**envelope, "state_sha256": "0"*64})}, "deployment pin"),
+        ):
+            with patch.dict(target, changes):
+                rejected(compare_run, label)
+        now[0] = datetime.fromisoformat(ARCHIVE_EXPIRY)
+        rejected(compare_run, "checkpoint timing")
+        now[0] = datetime.fromisoformat("2026-12-03T12:00:00Z")
+        with patch.dict(live, {"file-0": b"changed"}):
+            rejected(compare_run, "live bytes")
+        # Even when both packages contain the identical 77/79-file set.
+        for invalid in (dict(list(files.items())[1:]), {**files, "extra": b"x"}):
+            with patch.object(v, "package", return_value=invalid):
+                rejected(compare_run, "78-file candidate")
+    print("Recovery 417 integration: PASS (interruption, identical retry, POST accept, next PRE, negative cases)")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="cmd", required=True)
+    commands.add_parser("test-recovery", help="offline #417 recovery integration regression")
     commands.add_parser("compare", help="trusted workflow_dispatch comparison")
     c = commands.add_parser("candidate", help="serialize independently enumerated clean Head output")
     for name in ("checkout", "directory", "build-manifest", "verify-manifest", "output"):
@@ -479,9 +1069,20 @@ def main():
     a.add_argument("--merged", default="")
     a.add_argument("--candidate", type=Path)
     a.add_argument("--job-logs", type=Path, help="trusted GitHub connector logs, named JOB_ID.log")
+    r = commands.add_parser("recovery-result", help="authenticate/reuse a POST or reconcile a resolved first failure")
+    r.set_defaults(phase="postdeploy", pr="417", base=MERGE_416)
+    for name in ("head", "merged", "run"):
+        r.add_argument("--" + name, required=True)
+    r.add_argument("--second-run", help="actual second dispatch ID if consumed; never permits another request")
+    r.add_argument("--candidate", required=True, type=Path, help="exact input saved before the first dispatch")
+    r.add_argument("--job-logs", type=Path)
     args = cli.parse_args()
-    if args.cmd == "candidate":
+    if args.cmd == "test-recovery":
+        test_recovery()
+    elif args.cmd == "candidate":
         candidate_input(args)
+    elif args.cmd == "recovery-result":
+        recovery_result(args)
     elif args.cmd == "accept":
         accept(args)
     else:
