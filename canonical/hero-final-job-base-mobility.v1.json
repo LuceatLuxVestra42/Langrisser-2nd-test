@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Heroes 3, 4, 5, 6, and 7 displayed normal final jobs: base attack distance, movement type and movement points only.",
+  "scope": "Heroes 3–14 and 25–27 displayed normal final jobs: base attack distance, movement type and movement points only.",
   "records": [
     {
       "heroId": 3,
@@ -91,6 +91,186 @@
       "MoveType": 2,
       "BF_MovePoint": 3,
       "provenance": "evidence/source/jobs/hero-final-job-base-mobility-3-4-5-6-7.v1.json#/records/9"
+    },
+    {
+      "heroId": 8,
+      "connectionId": 84,
+      "jobId": 810,
+      "BF_AttackDistance": 2,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/0"
+    },
+    {
+      "heroId": 8,
+      "connectionId": 85,
+      "jobId": 706,
+      "BF_AttackDistance": 2,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/1"
+    },
+    {
+      "heroId": 9,
+      "connectionId": 94,
+      "jobId": 903,
+      "BF_AttackDistance": 2,
+      "MoveType": 4,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/2"
+    },
+    {
+      "heroId": 9,
+      "connectionId": 95,
+      "jobId": 1003,
+      "BF_AttackDistance": 2,
+      "MoveType": 4,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/3"
+    },
+    {
+      "heroId": 10,
+      "connectionId": 104,
+      "jobId": 209,
+      "BF_AttackDistance": 1,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/4"
+    },
+    {
+      "heroId": 10,
+      "connectionId": 105,
+      "jobId": 809,
+      "BF_AttackDistance": 1,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/5"
+    },
+    {
+      "heroId": 11,
+      "connectionId": 114,
+      "jobId": 604,
+      "BF_AttackDistance": 2,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/6"
+    },
+    {
+      "heroId": 11,
+      "connectionId": 115,
+      "jobId": 406,
+      "BF_AttackDistance": 1,
+      "MoveType": 4,
+      "BF_MovePoint": 5,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/7"
+    },
+    {
+      "heroId": 12,
+      "connectionId": 124,
+      "jobId": 206,
+      "BF_AttackDistance": 1,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/8"
+    },
+    {
+      "heroId": 12,
+      "connectionId": 125,
+      "jobId": 104,
+      "BF_AttackDistance": 1,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/9"
+    },
+    {
+      "heroId": 13,
+      "connectionId": 134,
+      "jobId": 704,
+      "BF_AttackDistance": 2,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/10"
+    },
+    {
+      "heroId": 13,
+      "connectionId": 135,
+      "jobId": 810,
+      "BF_AttackDistance": 2,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/11"
+    },
+    {
+      "heroId": 14,
+      "connectionId": 144,
+      "jobId": 405,
+      "BF_AttackDistance": 1,
+      "MoveType": 4,
+      "BF_MovePoint": 5,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/12"
+    },
+    {
+      "heroId": 14,
+      "connectionId": 145,
+      "jobId": 1105,
+      "BF_AttackDistance": 2,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/13"
+    },
+    {
+      "heroId": 25,
+      "connectionId": 254,
+      "jobId": 405,
+      "BF_AttackDistance": 1,
+      "MoveType": 4,
+      "BF_MovePoint": 5,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/14"
+    },
+    {
+      "heroId": 25,
+      "connectionId": 255,
+      "jobId": 104,
+      "BF_AttackDistance": 1,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/15"
+    },
+    {
+      "heroId": 26,
+      "connectionId": 264,
+      "jobId": 605,
+      "BF_AttackDistance": 2,
+      "MoveType": 1,
+      "BF_MovePoint": 5,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/16"
+    },
+    {
+      "heroId": 26,
+      "connectionId": 265,
+      "jobId": 406,
+      "BF_AttackDistance": 1,
+      "MoveType": 4,
+      "BF_MovePoint": 5,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/17"
+    },
+    {
+      "heroId": 27,
+      "connectionId": 274,
+      "jobId": 306,
+      "BF_AttackDistance": 1,
+      "MoveType": 1,
+      "BF_MovePoint": 5,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/18"
+    },
+    {
+      "heroId": 27,
+      "connectionId": 275,
+      "jobId": 1105,
+      "BF_AttackDistance": 2,
+      "MoveType": 2,
+      "BF_MovePoint": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-base-mobility-8-14-25-27.v1.json#/records/19"
     }
   ]
 }
