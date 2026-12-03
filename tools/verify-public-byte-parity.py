@@ -389,6 +389,7 @@ TABLE_415_DIGEST = "3462dba42ff041f704f8f0df6c63578033d4386799c84f537e3c999001e3
 ARCHIVE_EXPIRY = "2026-12-03T16:06:26Z"
 MERGE_CUTOFF = "2026-12-03T15:06:26Z"
 RECORDER = 306511590
+RECORDER_APP = 1144995  # chatgpt-codex-connector
 RECOVERY_WORKFLOW = 436648932
 RECOVERY_MARK = "416-continuity-v2.1"
 RECOVERY_DIFF = {
@@ -490,9 +491,10 @@ def recovery_pr_ci(api, pr, run_id, created):
 def recovery_checkpoint(api, spec, envelope, pin, now):
     pr = api.get("/pulls/417")
     comment = api.get(f"/issues/comments/{envelope['comment']}")
+    app = comment.get("performed_via_github_app")
     need(comment["id"] == envelope["comment"] and comment["issue_url"] == API + "/issues/417"
          and comment["user"]["type"] == "User" and comment["user"]["id"] == RECORDER
-         and comment.get("performed_via_github_app") is None, "recovery checkpoint provenance")
+         and isinstance(app, dict) and app.get("id") == RECORDER_APP, "recovery checkpoint provenance")
     raw = comment["body"].encode("utf-8")
     need(len(raw) <= 16384 and digest(raw) == envelope["body_sha256"], "recovery checkpoint body")
     doc = parse(raw)
@@ -521,7 +523,7 @@ def recovery_checkpoint(api, spec, envelope, pin, now):
     expected = dict(recovery=RECOVERY_MARK, repo=REPO_ID, pr=417, base=MERGE_416, head=head,
                     files=recovery_diff(api, head, tree), tree=tree, pr_ci=ci, required_reviews=[],
                     review_sha256=hex_digest(doc["review_sha256"]), recorder=RECORDER, dispatcher=RECORDER,
-                    author_type="User", expires_at=ARCHIVE_EXPIRY, post415=POST_415, pre416=PRE_416, baseline=pin,
+                    author_type="User", recorder_app=RECORDER_APP, expires_at=ARCHIVE_EXPIRY, post415=POST_415, pre416=PRE_416, baseline=pin,
                     candidate_sha256=hex_digest(doc["candidate_sha256"]), table_sha256=TABLE_415_DIGEST,
                     public=dict(files=78, http200=78, differences=0))
     need(compact(doc) == compact(expected), "recovery checkpoint schema or evidence")
@@ -874,10 +876,11 @@ def test_recovery():
                       for f in sorted(diff, key=lambda f: f["filename"])], tree=tree,
                pr_ci=dict(run=10, attempt=1, job=20, check=20, integration=15368, checkout=tested),
                required_reviews=[], review_sha256="1"*64, recorder=RECORDER, dispatcher=RECORDER,
-               author_type="User", expires_at=ARCHIVE_EXPIRY, post415=POST_415, pre416=PRE_416, baseline=baseline,
+               author_type="User", recorder_app=1144995, expires_at=ARCHIVE_EXPIRY, post415=POST_415, pre416=PRE_416, baseline=baseline,
                candidate_sha256=digest(candidate_bytes(head, rows)), table_sha256=document_digest(rows),
                public=dict(files=78, http200=78, differences=0))
-    comment = dict(id=50, issue_url=API + "/issues/417", user=dict(id=RECORDER, type="User"), body=compact(doc),
+    comment = dict(id=50, issue_url=API + "/issues/417", user=dict(id=306511590, type="User"), body=compact(doc),
+                   performed_via_github_app=dict(id=1144995, slug="chatgpt-codex-connector"),
                    created_at="2026-12-03T10:00:00Z", updated_at="2026-12-03T10:00:00Z")
     api_docs["/issues/comments/50"] = comment
     envelope = dict(recovery=RECOVERY_MARK, comment=50, body_sha256=digest(comment["body"].encode()),
@@ -1025,6 +1028,10 @@ def test_recovery():
             (check["app"], {"id": 1}, "validate integration"),
             (comment, {"body": comment["body"]+" "}, "checkpoint body"),
             (comment, {"issue_url": API+"/issues/416"}, "checkpoint provenance"),
+            (comment["performed_via_github_app"], {"id": 15368}, "checkpoint provenance"),
+            (comment["user"], {"id": 99}, "checkpoint provenance"),
+            (comment["user"], {"type": "Bot"}, "checkpoint provenance"),
+            (comment, {"performed_via_github_app": None}, "checkpoint provenance"),
             (second, {"actor": dict(id=1)}, "dispatch identity"),
             (second, {"run_attempt": 2}, "execution attempt"),
             (api_docs["/actions/artifacts/1"], {"expired": True}, "expiry"),
