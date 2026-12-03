@@ -10,7 +10,7 @@ const full = {
   canonical: await parse(materialPath),
   templateLevelReferences: await parse(relationPath),
 };
-const { template1Upper, ...evidence } = full.evidence;
+const { template1Upper, template1Lower, ...evidence } = full.evidence;
 const base = {
   evidence,
   canonical: lianaCastingInput(materialPath, full.canonical),
@@ -50,34 +50,34 @@ assert.throws(() => validateCastingLawLevelUpMaterialReferencesData(replacement)
 
 assert.deepEqual(validateFullMaterialReferences(full), validateCastingLawLevelUpMaterialReferencesData(base));
 
-function rejectsUpperChange(label, code, mutate) {
+function rejectsChange(section, label, code, mutate) {
   const sample = clone(full);
-  mutate(sample, sample.evidence.template1Upper.levelRecords, sample.canonical.template1Upper.records);
+  mutate(sample, sample.evidence[section].levelRecords, sample.canonical[section].records);
   assert.throws(() => validateFullMaterialReferences(sample),
     error => error.message.startsWith('Casting Law LevelUp material reference validation failed [' + code + ']:'),
     label);
 }
 
-rejectsUpperChange('forged field on 10001', 'T1_LEVEL_FIELD', (_, levels) => {
+rejectsChange('template1Upper', 'forged field on 10001', 'T1_LEVEL_FIELD', (_, levels) => {
   levels[0].field = 'LevelUpGoldCost';
 });
-rejectsUpperChange('10001 attributed to an identical material array on 10066', 'T1_LEVEL_LOCATOR', (sample, levels, rows) => {
+rejectsChange('template1Upper', '10001 attributed to an identical material array on 10066', 'T1_LEVEL_LOCATOR', (sample, levels, rows) => {
   const other = sample.evidence.levelRecords.find(row => row.levelUpInfoId === 10066);
   assert.deepEqual(levels[0].rawValue, other.rawValue);
   levels[0].sourceArrayIndex = rows[0].levelUpSourceArrayIndex = other.sourceArrayIndex;
   levels[0].recordLocator = rows[0].levelUpRecordLocator = other.recordLocator;
 });
-rejectsUpperChange('10002 material and canonical order reversed', 'T1_SOURCE_PROJECTION', (_, levels, rows) => {
+rejectsChange('template1Upper', '10002 material and canonical order reversed', 'T1_SOURCE_PROJECTION', (_, levels, rows) => {
   levels[1].rawValue.reverse();
   [rows[1], rows[2]] = [rows[2], rows[1]];
   rows[1].sourceArrayIndex = 0;
   rows[2].sourceArrayIndex = 1;
 });
-rejectsUpperChange('substitution of another verified ItemInfo endpoint', 'T1_SOURCE_PROJECTION', (_, levels, rows) => {
+rejectsChange('template1Upper', 'substitution of another verified ItemInfo endpoint', 'T1_SOURCE_PROJECTION', (_, levels, rows) => {
   Object.assign(levels[0].rawValue[0], { Id: 3309, Count: 9 });
   Object.assign(rows[0].rawMaterial, { Id: 3309, Count: 9 });
 });
-rejectsUpperChange('lower Template 1 level in the last upper slot', 'T1_SCOPE', (sample, levels, rows) => {
+rejectsChange('template1Upper', 'lower Template 1 level in the last upper slot', 'T1_SCOPE', (sample, levels, rows) => {
   const lower = sample.templateLevelReferences.records.find(row => row.templateId === 1 && row.sourceArrayIndex === 4);
   Object.assign(levels[4], { templateSourceArrayIndex: lower.sourceArrayIndex, levelUpInfoId: lower.levelUpInfoId,
     sourceArrayIndex: lower.levelUpSourceArrayIndex, recordLocator: lower.levelUpRecordLocator });
@@ -86,7 +86,38 @@ rejectsUpperChange('lower Template 1 level in the last upper slot', 'T1_SCOPE', 
       levelUpRecordLocator: lower.levelUpRecordLocator });
   }
 });
-rejectsUpperChange('projected material canonical in the full validator', 'T1_EXTENSION', sample => {
+rejectsChange('template1Upper', 'projected material canonical in the full validator', 'T1_EXTENSION', sample => {
   sample.canonical = lianaCastingInput(materialPath, sample.canonical);
 });
 process.stdout.write('Template 1 upper material references: PASS (5 levels, 11 rows, 6 rejection cases)\n');
+
+rejectsChange('template1Lower', 'prior documents without the lower sections', 'T1_LOWER_EXTENSION', sample => {
+  delete sample.evidence.template1Lower;
+  delete sample.canonical.template1Lower;
+});
+rejectsChange('template1Lower', 'upper level in the last lower slot', 'T1_LOWER_SCOPE', (sample, levels, rows) => {
+  const upper = sample.evidence.template1Upper.levelRecords[4];
+  Object.assign(levels[4], { templateSourceArrayIndex: upper.templateSourceArrayIndex, levelUpInfoId: upper.levelUpInfoId,
+    sourceArrayIndex: upper.sourceArrayIndex, recordLocator: upper.recordLocator });
+  for (const row of rows.filter(row => row.levelUpInfoId === 5)) {
+    Object.assign(row, { levelUpInfoId: upper.levelUpInfoId, levelUpSourceArrayIndex: upper.sourceArrayIndex,
+      levelUpRecordLocator: upper.recordLocator });
+  }
+});
+rejectsChange('template1Lower', 'forged field on level 1', 'T1_LOWER_LEVEL_FIELD', (_, levels) => {
+  levels[0].field = 'LevelUpGoldCost';
+});
+rejectsChange('template1Lower', 'first level points at the second physical row', 'T1_LOWER_LEVEL_LOCATOR', (_, levels, rows) => {
+  levels[0].sourceArrayIndex = 1;
+  rows[0].levelUpSourceArrayIndex = 1;
+});
+rejectsChange('template1Lower', 'level 2 raw and canonical order reversed', 'T1_LOWER_SOURCE_PROJECTION', (_, levels, rows) => {
+  levels[1].rawValue.reverse();
+  [rows[1], rows[2]] = [rows[2], rows[1]];
+  rows[1].sourceArrayIndex = 0;
+  rows[2].sourceArrayIndex = 1;
+});
+rejectsChange('template1Lower', 'Item 3261 attributed to row 466', 'T1_LOWER_ITEM_ENDPOINT', sample => {
+  sample.evidence.template1Lower.itemEndpoints[0].sourceArrayIndex = 466;
+});
+process.stdout.write('Template 1 lower material references: PASS (5 levels, 12 rows, 3 endpoints, 6 rejection cases)\n');
