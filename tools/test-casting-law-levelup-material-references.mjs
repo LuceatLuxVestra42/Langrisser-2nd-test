@@ -10,12 +10,14 @@ const full = {
   canonical: await parse(materialPath),
   templateLevelReferences: await parse(relationPath),
 };
-const { template33Lower, ...throughTemplate33UpperEvidence } = full.evidence;
+const { template29Upper, ...throughTemplate33Evidence } = full.evidence;
+const { template29Upper: template29Canonical, ...throughTemplate33Canonical } = full.canonical;
+const { template33Lower, ...throughTemplate33UpperEvidence } = throughTemplate33Evidence;
 const { template33Upper, ...throughTemplate30Evidence } = throughTemplate33UpperEvidence;
 const { template1Upper, template1Lower, template2Upper, template2Lower, template30Upper, template30Lower, ...evidence } = throughTemplate30Evidence;
 const base = {
   evidence,
-  canonical: lianaCastingInput(materialPath, full.canonical),
+  canonical: lianaCastingInput(materialPath, throughTemplate33Canonical),
   templateLevelReferences: lianaCastingInput(relationPath, full.templateLevelReferences),
 };
 const clone=x=>structuredClone(x);
@@ -329,3 +331,37 @@ rejectsChange('template33Lower', 'level 162 canonical material slot duplicated',
   row.sourceArrayIndex = 0;
 });
 process.stdout.write('Template 33 lower material references: PASS (5 levels, 12 rows, 3 endpoints, 7 rejection cases)\n');
+
+assert.deepEqual(Object.keys(full.evidence.template29Upper), ['levelRecords']);
+assert.equal(full.evidence.template29Upper.levelRecords.length, 5);
+assert.equal(full.canonical.template29Upper.records.length, 11);
+rejectsChange('template29Upper', 'missing Template 29 upper sections', 'T29_EXTENSION', sample => {
+  delete sample.evidence.template29Upper;
+  delete sample.canonical.template29Upper;
+});
+rejectsChange('template29Upper', '10141 attributed to Template 33 level 10161', 'T29_SCOPE', (sample, levels, rows) => {
+  const other = sample.evidence.template33Upper.levelRecords[0];
+  assert.deepEqual(levels[0].rawValue, other.rawValue);
+  Object.assign(levels[0], { templateId: other.templateId, templateSourceArrayIndex: other.templateSourceArrayIndex,
+    levelUpInfoId: other.levelUpInfoId, sourceArrayIndex: other.sourceArrayIndex, recordLocator: other.recordLocator });
+  Object.assign(rows[0], { levelUpInfoId: other.levelUpInfoId, levelUpSourceArrayIndex: other.sourceArrayIndex,
+    levelUpRecordLocator: other.recordLocator });
+});
+rejectsChange('template29Upper', 'forged field on 10141', 'T29_LEVEL_FIELD', (_, levels) => {
+  levels[0].field = 'LevelUpGoldCost';
+});
+rejectsChange('template29Upper', '10141 points to the physical row and locator for 10161', 'T29_LEVEL_LOCATOR', (sample, levels, rows) => {
+  const other = sample.evidence.template33Upper.levelRecords[0];
+  levels[0].sourceArrayIndex = rows[0].levelUpSourceArrayIndex = other.sourceArrayIndex;
+  levels[0].recordLocator = rows[0].levelUpRecordLocator = other.recordLocator;
+});
+rejectsChange('template29Upper', '10142 raw and canonical order reversed', 'T29_SOURCE_PROJECTION', (_, levels, rows) => {
+  levels[1].rawValue.reverse();
+  [rows[1], rows[2]] = [rows[2], rows[1]];
+  rows[1].sourceArrayIndex = 0;
+  rows[2].sourceArrayIndex = 1;
+});
+rejectsChange('template29Upper', '10142 canonical material slot duplicated', 'T29_CANONICAL', (_, levels, rows) => {
+  rows[2].sourceArrayIndex = 0;
+});
+process.stdout.write('Template 29 upper material references: PASS (5 levels, 11 rows, 6 rejection cases)\n');
