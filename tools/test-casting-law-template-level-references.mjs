@@ -13,7 +13,8 @@ const full = {
   templateEvidence: await parse('evidence/source/jobs/casting-law-template-raw-details.v1.json'),
   templateCanonical: await parse(templatePath),
 };
-const { template3, ...through32Evidence } = full.evidence;
+const { template4, ...through3Evidence } = full.evidence;
+const { template3, ...through32Evidence } = through3Evidence;
 const { template32, ...through29Evidence } = through32Evidence;
 const { template29, ...historicalEvidence } = through29Evidence;
 const base = {
@@ -46,7 +47,8 @@ validateCastingLawTemplateLevelReferencesData(base);
 process.stdout.write(`Casting Law Template-LevelUp negative controls: PASS (${tests.length})\n`);
 
 const readerFor = sample => path => path === relationsPath ? sample.canonical : parse(path);
-assert.deepEqual(validateFullTemplateLevelReferences(full), { templateCount: 12, relationCount: 120 });
+assert.deepEqual(validateFullTemplateLevelReferences(full), { templateCount: 13, relationCount: 130 });
+assert.deepEqual(full.canonical.sourceOrder, [14, 12, 37, 40, 41, 1, 2, 30, 33, 29, 32, 3, 4]);
 const productionSlots = await readLanceGoldSource(readerFor(full));
 const display = await readLanceGoldDisplay(readerFor(full));
 assert.equal(productionSlots.length, 5);
@@ -66,6 +68,7 @@ assert.deepEqual(await readLanceGoldSource(historicalReader, 'historical'), prod
 const damagedHistory = clone(missing);
 damagedHistory.canonical.records.find(row => row.templateId === 1 && row.sourceArrayIndex === 0).levelUpSourceArrayIndex++;
 await assert.rejects(() => readLanceGoldDisplay(readerFor(damagedHistory)), { message: 'Lance gold level locator mismatch' });
+await assert.rejects(() => readLanceGoldSource(readerFor(damagedHistory), 'historical'), { message: 'Lance gold level locator mismatch' });
 
 const reversed = clone(full);
 const excerpt = reversed.evidence.template29;
@@ -160,3 +163,38 @@ duplicate3.canonical.records[111] = clone(duplicate3.canonical.records[110]);
 assert.throws(() => validateFullTemplateLevelReferences(duplicate3), /\[T3_CANONICAL\]/);
 await assert.rejects(() => readLanceGoldDisplay(readerFor(duplicate3)), /\[T3_CANONICAL\]/);
 console.log('Template 3 LevelUp references: PASS (10 ordered slots, full owner and production display)');
+
+const missing4 = clone(full);
+missing4.canonical.sourceOrder.splice(12);
+missing4.canonical.records.splice(120);
+delete missing4.evidence.template4;
+assert.throws(() => validateFullTemplateLevelReferences(missing4), /\[T4_SCOPE\]/);
+await assert.rejects(() => readLanceGoldDisplay(readerFor(missing4)), /\[T4_SCOPE\]/);
+
+const wrongTemplate4 = clone(full);
+wrongTemplate4.canonical.sourceOrder[12] = 6;
+assert.throws(() => validateFullTemplateLevelReferences(wrongTemplate4), /\[T4_SCOPE\]/);
+await assert.rejects(() => readLanceGoldSource(readerFor(wrongTemplate4)), /\[T4_SCOPE\]/);
+
+const reversed4 = clone(full);
+const excerpt4 = reversed4.evidence.template4;
+[excerpt4.rawLevelUpInfoIds[0], excerpt4.rawLevelUpInfoIds[1]] = [excerpt4.rawLevelUpInfoIds[1], excerpt4.rawLevelUpInfoIds[0]];
+for (const [rows, start] of [[excerpt4.references, 0], [reversed4.canonical.records, 120]]) {
+  [rows[start], rows[start + 1]] = [rows[start + 1], rows[start]];
+  rows[start].sourceArrayIndex = 0;
+  rows[start + 1].sourceArrayIndex = 1;
+}
+assert.throws(() => validateFullTemplateLevelReferences(reversed4), /\[T4_SOURCE_ORDER\]/);
+
+const wrongLocator4 = clone(full);
+for (const row of [wrongLocator4.evidence.template4.references[0], wrongLocator4.canonical.records[120]]) {
+  row.levelUpSourceArrayIndex = 16;
+  row.levelUpRecordLocator = 'ConfigDataCastingLawLevelUpInfo#ID=17';
+}
+assert.throws(() => validateFullTemplateLevelReferences(wrongLocator4), /\[T4_LEVEL_LOCATOR\]/);
+
+const duplicate4 = clone(full);
+duplicate4.canonical.records[121] = clone(duplicate4.canonical.records[120]);
+assert.throws(() => validateFullTemplateLevelReferences(duplicate4), /\[T4_CANONICAL\]/);
+await assert.rejects(() => readLanceGoldDisplay(readerFor(duplicate4)), /\[T4_CANONICAL\]/);
+console.log('Template 4 LevelUp references: PASS (10 ordered slots, full owner and production display)');
