@@ -1,4 +1,4 @@
-import { historicalLanceLevelReferences, validateTemplate29Canonical } from './validate-casting-law-template-level-references.mjs';
+import { historicalLanceLevelReferences, validateProductionLevelReferences } from './validate-casting-law-template-level-references.mjs';
 import { heartSkills, heartSourcePath, requireHeart } from './lance-heart-fetter.mjs';
 import { readLanceFetterSource, lanceFetterDecision } from './lance-fetter-gold.mjs';
 import { lanceCentralEvidence, lanceCentralSource, lanceDescDigest } from './validate-hero15-skill-references.mjs';
@@ -637,7 +637,7 @@ export async function readLanceGoldSource(readJson, mode = 'production') {
     const digest = createHash('sha256').update(JSON.stringify(subset)).digest('hex');
     requireGold(digest, lianaDigests[i], 'preserved Hero 15 owner');
   }
-  if (mode === 'production') validateTemplate29Canonical(fullReferences);
+  if (mode === 'production') validateProductionLevelReferences(fullReferences);
   return expectedSlots;
 }
 
