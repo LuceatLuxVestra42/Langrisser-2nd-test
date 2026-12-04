@@ -10,8 +10,10 @@ const full = {
   canonical: await parse(materialPath),
   templateLevelReferences: await parse(relationPath),
 };
-const { template5Upper, ...throughTemplate4Evidence } = full.evidence;
-const { template5Upper: template5Canonical, ...throughTemplate4Canonical } = full.canonical;
+const { template5Lower, ...throughTemplate5UpperEvidence } = full.evidence;
+const { template5Lower: template5LowerCanonical, ...throughTemplate5UpperCanonical } = full.canonical;
+const { template5Upper, ...throughTemplate4Evidence } = throughTemplate5UpperEvidence;
+const { template5Upper: template5Canonical, ...throughTemplate4Canonical } = throughTemplate5UpperCanonical;
 const { template4Lower, ...throughTemplate4UpperEvidence } = throughTemplate4Evidence;
 const { template4Lower: template4LowerCanonical, ...throughTemplate4UpperCanonical } = throughTemplate4Canonical;
 const { template4Upper, ...throughTemplate3Evidence } = throughTemplate4UpperEvidence;
@@ -69,6 +71,11 @@ assert.equal(replacement.templateLevelReferences.records.length, 50);
 assert.throws(() => validateCastingLawLevelUpMaterialReferencesData(replacement), /LEVEL_ROWS/);
 
 assert.deepEqual(validateFullMaterialReferences(full), validateCastingLawLevelUpMaterialReferencesData(base));
+assert.equal(full.evidence.template5Lower.levelRecords.length, 5);
+assert.equal(full.canonical.template5Lower.records.length, 12);
+assert.deepEqual(Object.keys(full.evidence.template5Lower), ['levelRecords']);
+assert.deepEqual(Object.keys(full.canonical.template5Lower), ['records']);
+assert.equal(base.templateLevelReferences.records.length, 50);
 assert.equal(full.evidence.template4Lower.levelRecords.length, 5);
 assert.equal(full.canonical.template4Lower.records.length, 12);
 assert.equal(full.evidence.template4Lower.itemEndpoints.length, 3);
@@ -676,3 +683,34 @@ rejectsChange('template5Upper', '10022 canonical material slot duplicated', 'T5_
   row.sourceArrayIndex = 0;
 });
 process.stdout.write('Template 5 upper material references: PASS (5 levels, 11 rows, 6 rejection cases)\n');
+
+rejectsChange('template5Lower', 'missing Template 5 lower sections', 'T5_LOWER_EXTENSION', sample => {
+  delete sample.evidence.template5Lower;
+  delete sample.canonical.template5Lower;
+});
+rejectsChange('template5Lower', 'first parent points to Template 4 level 16', 'T5_LOWER_SCOPE', sample => {
+  const parent = sample.templateLevelReferences.records.find(row => row.templateId === 5 && row.sourceArrayIndex === 0);
+  Object.assign(parent, { levelUpInfoId: 16, levelUpSourceArrayIndex: 15, levelUpRecordLocator: 'ConfigDataCastingLawLevelUpInfo#ID=16' });
+});
+rejectsChange('template5Lower', 'wrong field for level 21', 'T5_LOWER_LEVEL_FIELD', (_, levels) => {
+  levels[0].field = 'LevelUpGoldCost';
+});
+rejectsChange('template5Lower', 'level 21 points to level 22', 'T5_LOWER_LEVEL_LOCATOR', (_, levels) => {
+  levels[0].sourceArrayIndex = 21;
+  levels[0].recordLocator = 'ConfigDataCastingLawLevelUpInfo#ID=22';
+});
+rejectsChange('template5Lower', 'coordinated material reorder for level 22', 'T5_LOWER_SOURCE_PROJECTION', (_, levels, rows) => {
+  levels[1].rawValue.reverse();
+  [rows[1], rows[2]] = [rows[2], rows[1]];
+  rows[1].sourceArrayIndex = 0;
+  rows[2].sourceArrayIndex = 1;
+});
+rejectsChange('template5Lower', 'missing historical ItemInfo 3265', 'ITEM_ENDPOINT', sample => {
+  sample.evidence.itemEndpoints = sample.evidence.itemEndpoints.filter(row => row.itemId !== 3265);
+});
+rejectsChange('template5Lower', 'duplicate material slot for level 22', 'T5_LOWER_CANONICAL', (_, levels, rows) => {
+  const row = rows.find(row => row.levelUpInfoId === 22 && row.sourceArrayIndex === 1);
+  assert.deepEqual(row.rawMaterial, { GoodsType: 6, Id: 3265, Count: 25 });
+  row.sourceArrayIndex = 0;
+});
+process.stdout.write('Template 5 lower material references: PASS (5 levels, 12 rows, 3 reused endpoints, 7 rejection cases)\n');
