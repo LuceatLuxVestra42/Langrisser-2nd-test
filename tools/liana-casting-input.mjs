@@ -43,7 +43,7 @@ export function lianaCastingInput(path, document) {
       sourceOrder = document.sourceOrder.filter(id => templates.includes(id));
       break;
     case 'canonical/casting-law-levelup-material-references.v1.json': {
-      const { template1Upper, template1Lower, template2Upper, template2Lower, template30Upper, template30Lower, template33Upper, template33Lower, template29Upper, template29Lower, template32Upper, template32Lower, template3Upper, template3Lower, template4Upper, ...original } = document;
+      const { template1Upper, template1Lower, template2Upper, template2Lower, template30Upper, template30Lower, template33Upper, template33Lower, template29Upper, template29Lower, template32Upper, template32Lower, template3Upper, template3Lower, template4Upper, template4Lower, ...original } = document;
       return original;
     }
     case 'canonical/casting-law-levelup-raw-details.v1.json':
