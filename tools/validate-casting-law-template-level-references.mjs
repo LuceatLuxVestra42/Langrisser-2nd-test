@@ -85,6 +85,14 @@ const template32References = template32LevelIds.map((levelUpInfoId, sourceArrayI
   levelUpSourceArrayIndex: template32LevelRows[sourceArrayIndex],
   levelUpRecordLocator: 'ConfigDataCastingLawLevelUpInfo#ID=' + levelUpInfoId,
 }));
+const template3LevelIds = [11, 12, 13, 14, 15, 10011, 10012, 10013, 10014, 10015];
+const template3LevelRows = [10, 11, 12, 13, 14, 260, 261, 262, 263, 264];
+const template3References = template3LevelIds.map((levelUpInfoId, sourceArrayIndex) => ({
+  templateId: 3, sourceField: levelReferenceSourceField, sourceArrayIndex, levelUpInfoId,
+  levelUpEndpointNamespace: 'ConfigDataCastingLawLevelUpInfo.ID',
+  levelUpSourceArrayIndex: template3LevelRows[sourceArrayIndex],
+  levelUpRecordLocator: 'ConfigDataCastingLawLevelUpInfo#ID=' + levelUpInfoId,
+}));
 const documentDigest = document => createHash('sha256').update(JSON.stringify(document)).digest('hex');
 
 export function historicalLanceLevelReferences(canonical) {
@@ -118,13 +126,35 @@ function validateTemplate32Canonical(canonical) {
     'T32_CANONICAL', 'Template 32 references overlap historical slots or endpoints');
 }
 
+function throughTemplate32(canonical) {
+  return { ...canonical, sourceOrder: canonical.sourceOrder.slice(0, 11), records: canonical.records.slice(0, 110) };
+}
+
+function validateTemplate3Canonical(canonical) {
+  check(canonical.sourceOrder.length === 12 && canonical.sourceOrder[11] === 3 && canonical.records.length === 120,
+    'T3_SCOPE', 'expected Template 3 after Template 32 with ten additional references');
+  check(isDeepStrictEqual(canonical.records.slice(110, 120), template3References),
+    'T3_CANONICAL', 'Template 3 canonical references differ from the ordered source slots');
+  check(canonical.records.slice(0, 110).every(row => row.templateId !== 3 && !template3LevelIds.includes(row.levelUpInfoId)),
+    'T3_CANONICAL', 'Template 3 references overlap prior slots or endpoints');
+}
+
+function checkThroughTemplate32Digest(prior) {
+  check(documentDigest(prior) === '58ff70ecb69beb9ec1fb09e96dd9e36a9a026362991ca43ee92fd2b27d30677a',
+    'T3_SCOPE', 'relation owner through Template 32 changed');
+}
+
 export function validateProductionLevelReferences(canonical) {
-  validateThroughTemplate29(canonical);
-  validateTemplate32Canonical(canonical);
+  const prior = throughTemplate32(canonical);
+  validateThroughTemplate29(prior);
+  validateTemplate32Canonical(prior);
+  checkThroughTemplate32Digest(prior);
+  validateTemplate3Canonical(canonical);
 }
 
 export function validateFullTemplateLevelReferences({ evidence, canonical, templateEvidence, templateCanonical }) {
-  const { template32, ...through29Evidence } = evidence;
+  const { template3, ...through32Evidence } = evidence;
+  const { template32, ...through29Evidence } = through32Evidence;
   const { template29, ...historicalEvidence } = through29Evidence;
   validateCastingLawTemplateLevelReferencesData({
     evidence: historicalEvidence, canonical: lianaCastingInput(CANONICAL, canonical),
@@ -141,7 +171,8 @@ export function validateFullTemplateLevelReferences({ evidence, canonical, templ
     'T29_SOURCE_ORDER', 'Template 29 source level order changed');
   check(isDeepStrictEqual(template29.references, template29References),
     'T29_LEVEL_LOCATOR', 'Template 29 source references or physical locators changed');
-  validateThroughTemplate29(canonical);
+  const prior = throughTemplate32(canonical);
+  validateThroughTemplate29(prior);
   check(documentDigest(through29Evidence) === '8d8c3edaf14cf250b19aaebd27bd527069e1928f9bbe60dbf2e1fe4424fb192f',
     'T32_SCOPE', 'relation evidence through Template 29 changed');
   check(template32?.templateId === 32 && template32.templateSourceArrayIndex === 31
@@ -151,7 +182,18 @@ export function validateFullTemplateLevelReferences({ evidence, canonical, templ
   exactKeys(template32, ['templateId', 'templateSourceArrayIndex', 'templateRecordLocator', 'sourceField', 'rawLevelUpInfoIds', 'references'], 'Template 32');
   check(isDeepStrictEqual(template32.rawLevelUpInfoIds, template32LevelIds), 'T32_SOURCE_ORDER', 'Template 32 source level order changed');
   check(isDeepStrictEqual(template32.references, template32References), 'T32_LEVEL_LOCATOR', 'Template 32 source references or physical locators changed');
-  validateTemplate32Canonical(canonical);
+  validateTemplate32Canonical(prior);
+  checkThroughTemplate32Digest(prior);
+  check(documentDigest(through32Evidence) === 'd33363ed2d9cb79210d1eb27ce4476620c05a3e483f930ff96e2eed8085c1a2e',
+    'T3_SCOPE', 'relation evidence through Template 32 changed');
+  check(template3?.templateId === 3 && template3.templateSourceArrayIndex === 2
+    && template3.templateRecordLocator === 'ConfigDataCastingLawTemplateInfo#ID=3'
+    && template3.sourceField === levelReferenceSourceField && Array.isArray(template3.references)
+    && template3.references.length === 10, 'T3_SCOPE', 'missing or invalid Template 3 evidence');
+  exactKeys(template3, ['templateId', 'templateSourceArrayIndex', 'templateRecordLocator', 'sourceField', 'rawLevelUpInfoIds', 'references'], 'Template 3');
+  check(isDeepStrictEqual(template3.rawLevelUpInfoIds, template3LevelIds), 'T3_SOURCE_ORDER', 'Template 3 source level order changed');
+  check(isDeepStrictEqual(template3.references, template3References), 'T3_LEVEL_LOCATOR', 'Template 3 source references or physical locators changed');
+  validateTemplate3Canonical(canonical);
   return { templateCount: canonical.sourceOrder.length, relationCount: canonical.records.length };
 }
 
