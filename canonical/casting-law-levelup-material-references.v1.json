@@ -4099,5 +4099,152 @@
         "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
       }
     ]
+  },
+  "template5Upper": {
+    "records": [
+      {
+        "levelUpInfoId": 10021,
+        "levelUpSourceArrayIndex": 270,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10021",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 0,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3308,
+          "Count": 8
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      },
+      {
+        "levelUpInfoId": 10022,
+        "levelUpSourceArrayIndex": 271,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10022",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 0,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3309,
+          "Count": 4
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      },
+      {
+        "levelUpInfoId": 10022,
+        "levelUpSourceArrayIndex": 271,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10022",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 1,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3308,
+          "Count": 10
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      },
+      {
+        "levelUpInfoId": 10023,
+        "levelUpSourceArrayIndex": 272,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10023",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 0,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3309,
+          "Count": 6
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      },
+      {
+        "levelUpInfoId": 10023,
+        "levelUpSourceArrayIndex": 272,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10023",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 1,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3308,
+          "Count": 12
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      },
+      {
+        "levelUpInfoId": 10024,
+        "levelUpSourceArrayIndex": 273,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10024",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 0,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3310,
+          "Count": 4
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      },
+      {
+        "levelUpInfoId": 10024,
+        "levelUpSourceArrayIndex": 273,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10024",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 1,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3309,
+          "Count": 8
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      },
+      {
+        "levelUpInfoId": 10024,
+        "levelUpSourceArrayIndex": 273,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10024",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 2,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3308,
+          "Count": 15
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      },
+      {
+        "levelUpInfoId": 10025,
+        "levelUpSourceArrayIndex": 274,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10025",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 0,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3310,
+          "Count": 5
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      },
+      {
+        "levelUpInfoId": 10025,
+        "levelUpSourceArrayIndex": 274,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10025",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 1,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3309,
+          "Count": 10
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      },
+      {
+        "levelUpInfoId": 10025,
+        "levelUpSourceArrayIndex": 274,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10025",
+        "sourceField": "ConfigDataCastingLawLevelUpInfo.LevelupMaterialsCost",
+        "sourceArrayIndex": 2,
+        "rawMaterial": {
+          "GoodsType": 6,
+          "Id": 3308,
+          "Count": 20
+        },
+        "goodsEndpointNamespace": "ConfigDataItemInfo.ID"
+      }
+    ]
   }
 }
