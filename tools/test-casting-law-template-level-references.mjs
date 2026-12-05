@@ -13,7 +13,8 @@ const full = {
   templateEvidence: await parse('evidence/source/jobs/casting-law-template-raw-details.v1.json'),
   templateCanonical: await parse(templatePath),
 };
-const { template50, ...through10Evidence } = full.evidence;
+const { template46, template9, ...through50Evidence } = full.evidence;
+const { template50, ...through10Evidence } = through50Evidence;
 const { template10, ...through19Evidence } = through10Evidence;
 const { template19, ...through38Evidence } = through19Evidence;
 const { template38, ...through35Evidence } = through38Evidence;
@@ -57,8 +58,8 @@ validateCastingLawTemplateLevelReferencesData(base);
 process.stdout.write(`Casting Law Template-LevelUp negative controls: PASS (${tests.length})\n`);
 
 const readerFor = sample => path => path === relationsPath ? sample.canonical : parse(path);
-assert.deepEqual(validateFullTemplateLevelReferences(full), { templateCount: 23, relationCount: 230 });
-assert.deepEqual(full.canonical.sourceOrder, [14, 12, 37, 40, 41, 1, 2, 30, 33, 29, 32, 3, 4, 5, 6, 28, 36, 39, 35, 38, 19, 10, 50]);
+assert.deepEqual(validateFullTemplateLevelReferences(full), { templateCount: 25, relationCount: 250 });
+assert.deepEqual(full.canonical.sourceOrder, [14, 12, 37, 40, 41, 1, 2, 30, 33, 29, 32, 3, 4, 5, 6, 28, 36, 39, 35, 38, 19, 10, 50, 9, 46]);
 const productionSlots = await readLanceGoldSource(readerFor(full));
 const display = await readLanceGoldDisplay(readerFor(full));
 assert.equal(productionSlots.length, 5);
@@ -695,3 +696,48 @@ duplicate50.canonical.records[221] = clone(duplicate50.canonical.records[220]);
 assert.throws(() => validateFullTemplateLevelReferences(duplicate50), /\[T50_CANONICAL\]/);
 await assert.rejects(() => readLanceGoldDisplay(readerFor(duplicate50)), /\[T50_CANONICAL\]/);
 console.log('Template 50 LevelUp references: PASS (10 ordered slots, full owner and production display)');
+
+const missingBoth = clone(full);
+missingBoth.canonical.sourceOrder.splice(23);
+missingBoth.canonical.records.splice(230);
+delete missingBoth.evidence.template9;
+delete missingBoth.evidence.template46;
+assert.throws(() => validateFullTemplateLevelReferences(missingBoth), /\[T9_SCOPE\]/);
+await assert.rejects(() => readLanceGoldDisplay(readerFor(missingBoth)), /\[T9_SCOPE\]/);
+
+const missing46 = clone(full);
+missing46.canonical.sourceOrder.splice(24);
+missing46.canonical.records.splice(240);
+delete missing46.evidence.template46;
+assert.throws(() => validateFullTemplateLevelReferences(missing46), /\[T46_SCOPE\]/);
+await assert.rejects(() => readLanceGoldDisplay(readerFor(missing46)), /\[T46_SCOPE\]/);
+
+const swappedChildren = clone(full);
+for (const [first, second] of [[swappedChildren.evidence.template9.references[0], swappedChildren.evidence.template46.references[0]],
+  [swappedChildren.canonical.records[230], swappedChildren.canonical.records[240]]]) {
+  for (const key of ['levelUpInfoId', 'levelUpSourceArrayIndex', 'levelUpRecordLocator']) [first[key], second[key]] = [second[key], first[key]];
+}
+assert.throws(() => validateFullTemplateLevelReferences(swappedChildren), /\[T9_LEVEL_LOCATOR\]/);
+await assert.rejects(() => readLanceGoldDisplay(readerFor(swappedChildren)), /\[T9_CANONICAL\]/);
+
+const wrongLocator46 = clone(full);
+for (const row of [wrongLocator46.evidence.template46.references[0], wrongLocator46.canonical.records[240]]) row.levelUpSourceArrayIndex = 40;
+assert.throws(() => validateFullTemplateLevelReferences(wrongLocator46), /\[T46_LEVEL_LOCATOR\]/);
+await assert.rejects(() => readLanceGoldDisplay(readerFor(wrongLocator46)), /\[T46_CANONICAL\]/);
+
+const reversed46 = clone(full);
+const excerpt46 = reversed46.evidence.template46;
+[excerpt46.rawLevelUpInfoIds[0], excerpt46.rawLevelUpInfoIds[1]] = [excerpt46.rawLevelUpInfoIds[1], excerpt46.rawLevelUpInfoIds[0]];
+for (const [rows, start] of [[excerpt46.references, 0], [reversed46.canonical.records, 240]]) {
+  [rows[start], rows[start + 1]] = [rows[start + 1], rows[start]];
+  rows[start].sourceArrayIndex = 0;
+  rows[start + 1].sourceArrayIndex = 1;
+}
+assert.throws(() => validateFullTemplateLevelReferences(reversed46), /\[T46_SOURCE_ORDER\]/);
+await assert.rejects(() => readLanceGoldDisplay(readerFor(reversed46)), /\[T46_CANONICAL\]/);
+
+const duplicate46 = clone(full);
+duplicate46.canonical.records[241] = clone(duplicate46.canonical.records[240]);
+assert.throws(() => validateFullTemplateLevelReferences(duplicate46), /\[T46_CANONICAL\]/);
+await assert.rejects(() => readLanceGoldDisplay(readerFor(duplicate46)), /\[T46_CANONICAL\]/);
+console.log('Templates 9 and 46 LevelUp references: PASS (20 ordered slots, full owner and production display)');

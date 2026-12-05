@@ -181,6 +181,22 @@ const template50References = template50LevelIds.map((levelUpInfoId, sourceArrayI
   levelUpSourceArrayIndex: template50LevelRows[sourceArrayIndex],
   levelUpRecordLocator: 'ConfigDataCastingLawLevelUpInfo#ID=' + levelUpInfoId,
 }));
+const template9LevelIds = [41, 42, 43, 44, 45, 10041, 10042, 10043, 10044, 10045];
+const template9LevelRows = [40, 41, 42, 43, 44, 290, 291, 292, 293, 294];
+const template9References = template9LevelIds.map((levelUpInfoId, sourceArrayIndex) => ({
+  templateId: 9, sourceField: levelReferenceSourceField, sourceArrayIndex, levelUpInfoId,
+  levelUpEndpointNamespace: 'ConfigDataCastingLawLevelUpInfo.ID',
+  levelUpSourceArrayIndex: template9LevelRows[sourceArrayIndex],
+  levelUpRecordLocator: 'ConfigDataCastingLawLevelUpInfo#ID=' + levelUpInfoId,
+}));
+const template46LevelIds = [226, 227, 228, 229, 230, 10226, 10227, 10228, 10229, 10230];
+const template46LevelRows = [225, 226, 227, 228, 229, 475, 476, 477, 478, 479];
+const template46References = template46LevelIds.map((levelUpInfoId, sourceArrayIndex) => ({
+  templateId: 46, sourceField: levelReferenceSourceField, sourceArrayIndex, levelUpInfoId,
+  levelUpEndpointNamespace: 'ConfigDataCastingLawLevelUpInfo.ID',
+  levelUpSourceArrayIndex: template46LevelRows[sourceArrayIndex],
+  levelUpRecordLocator: 'ConfigDataCastingLawLevelUpInfo#ID=' + levelUpInfoId,
+}));
 const documentDigest = document => createHash('sha256').update(JSON.stringify(document)).digest('hex');
 
 export function historicalLanceLevelReferences(canonical) {
@@ -408,6 +424,36 @@ function validateTemplate50Canonical(canonical) {
     'T50_CANONICAL', 'Template 50 references overlap prior slots or endpoints');
 }
 
+function validateThroughTemplate50(canonical) {
+  const through50 = { ...canonical, sourceOrder: canonical.sourceOrder.slice(0, 23), records: canonical.records.slice(0, 230) };
+  validateTemplate50Canonical(through50);
+  check(documentDigest(through50) === '41065d70bdb2d6ede9b5d27527da485556e383d17cad31551b8df8a3d67a9363',
+    'THROUGH_T50_DOCUMENTS', 'relation owner through Template 50 changed');
+}
+
+function validateTemplate9Canonical(canonical) {
+  check(canonical.sourceOrder.length === 24 && canonical.sourceOrder[23] === 9 && canonical.records.length === 240,
+    'T9_SCOPE', 'expected Template 9 after Template 50 with ten additional references');
+  check(isDeepStrictEqual(canonical.records.slice(230, 240), template9References),
+    'T9_CANONICAL', 'Template 9 canonical references differ from the ordered source slots');
+  check(canonical.records.slice(0, 230).every(row => row.templateId !== 9 && !template9LevelIds.includes(row.levelUpInfoId)),
+    'T9_CANONICAL', 'Template 9 references overlap prior slots or endpoints');
+}
+
+function validateTemplate46Canonical(canonical) {
+  check(canonical.sourceOrder.length === 25 && canonical.sourceOrder[24] === 46 && canonical.records.length === 250,
+    'T46_SCOPE', 'expected Template 46 after Template 9 with ten additional references');
+  check(isDeepStrictEqual(canonical.records.slice(240, 250), template46References),
+    'T46_CANONICAL', 'Template 46 canonical references differ from the ordered source slots');
+  check(canonical.records.slice(0, 240).every(row => row.templateId !== 46 && !template46LevelIds.includes(row.levelUpInfoId)),
+    'T46_CANONICAL', 'Template 46 references overlap prior slots or endpoints');
+}
+
+function validateNewTemplate9(canonical) {
+  const through9 = { ...canonical, sourceOrder: canonical.sourceOrder.slice(0, 24), records: canonical.records.slice(0, 240) };
+  validateTemplate9Canonical(through9);
+}
+
 export function validateProductionLevelReferences(canonical) {
   const prior = throughTemplate32(canonical);
   validateThroughTemplate29(prior);
@@ -424,11 +470,14 @@ export function validateProductionLevelReferences(canonical) {
   validateThroughTemplate38(canonical);
   validateThroughTemplate19(canonical);
   validateThroughTemplate10(canonical);
-  validateTemplate50Canonical(canonical);
+  validateThroughTemplate50(canonical);
+  validateNewTemplate9(canonical);
+  validateTemplate46Canonical(canonical);
 }
 
 export function validateFullTemplateLevelReferences({ evidence, canonical, templateEvidence, templateCanonical }) {
-  const { template50, ...through10Evidence } = evidence;
+  const { template46, template9, ...through50Evidence } = evidence;
+  const { template50, ...through10Evidence } = through50Evidence;
   const { template10, ...through19Evidence } = through10Evidence;
   const { template19, ...through38Evidence } = through19Evidence;
   const { template38, ...through35Evidence } = through38Evidence;
@@ -589,7 +638,25 @@ export function validateFullTemplateLevelReferences({ evidence, canonical, templ
   exactKeys(template50, ['templateId', 'templateSourceArrayIndex', 'templateRecordLocator', 'sourceField', 'rawLevelUpInfoIds', 'references'], 'Template 50');
   check(isDeepStrictEqual(template50.rawLevelUpInfoIds, template50LevelIds), 'T50_SOURCE_ORDER', 'Template 50 source level order changed');
   check(isDeepStrictEqual(template50.references, template50References), 'T50_LEVEL_LOCATOR', 'Template 50 source references or physical locators changed');
-  validateTemplate50Canonical(canonical);
+  validateThroughTemplate50(canonical);
+  check(documentDigest(through50Evidence) === '320554c00bf7ed3d557b5840e07c5d18a24c866790d98a13cbd0def6ffda7cce',
+    'THROUGH_T50_DOCUMENTS', 'relation evidence through Template 50 changed');
+  check(template9?.templateId === 9 && template9.templateSourceArrayIndex === 8
+    && template9.templateRecordLocator === 'ConfigDataCastingLawTemplateInfo#ID=9'
+    && template9.sourceField === levelReferenceSourceField && Array.isArray(template9.references)
+    && template9.references.length === 10, 'T9_SCOPE', 'missing or invalid Template 9 evidence');
+  exactKeys(template9, ['templateId', 'templateSourceArrayIndex', 'templateRecordLocator', 'sourceField', 'rawLevelUpInfoIds', 'references'], 'Template 9');
+  check(isDeepStrictEqual(template9.rawLevelUpInfoIds, template9LevelIds), 'T9_SOURCE_ORDER', 'Template 9 source level order changed');
+  check(isDeepStrictEqual(template9.references, template9References), 'T9_LEVEL_LOCATOR', 'Template 9 source references or physical locators changed');
+  validateNewTemplate9(canonical);
+  check(template46?.templateId === 46 && template46.templateSourceArrayIndex === 45
+    && template46.templateRecordLocator === 'ConfigDataCastingLawTemplateInfo#ID=46'
+    && template46.sourceField === levelReferenceSourceField && Array.isArray(template46.references)
+    && template46.references.length === 10, 'T46_SCOPE', 'missing or invalid Template 46 evidence');
+  exactKeys(template46, ['templateId', 'templateSourceArrayIndex', 'templateRecordLocator', 'sourceField', 'rawLevelUpInfoIds', 'references'], 'Template 46');
+  check(isDeepStrictEqual(template46.rawLevelUpInfoIds, template46LevelIds), 'T46_SOURCE_ORDER', 'Template 46 source level order changed');
+  check(isDeepStrictEqual(template46.references, template46References), 'T46_LEVEL_LOCATOR', 'Template 46 source references or physical locators changed');
+  validateTemplate46Canonical(canonical);
   return { templateCount: canonical.sourceOrder.length, relationCount: canonical.records.length };
 }
 
