@@ -10,9 +10,11 @@ const full = {
   canonical: await parse(materialPath),
   templateLevelReferences: await parse(relationPath),
 };
-const { template19Upper, ...throughTemplate38Evidence } = full.evidence;
+const { template19Lower, ...throughTemplate19UpperEvidence } = full.evidence;
+const { template19Upper, ...throughTemplate38Evidence } = throughTemplate19UpperEvidence;
 const { template38Lower, ...throughTemplate38UpperEvidence } = throughTemplate38Evidence;
-const { template19Upper: template19Canonical, ...throughTemplate38Canonical } = full.canonical;
+const { template19Lower: template19LowerCanonical, ...throughTemplate19UpperCanonical } = full.canonical;
+const { template19Upper: template19Canonical, ...throughTemplate38Canonical } = throughTemplate19UpperCanonical;
 const { template38Lower: template38LowerCanonical, ...throughTemplate38UpperCanonical } = throughTemplate38Canonical;
 const { template38Upper, ...throughTemplate35Evidence } = throughTemplate38UpperEvidence;
 const { template38Upper: template38Canonical, ...throughTemplate35Canonical } = throughTemplate38UpperCanonical;
@@ -917,7 +919,7 @@ assert.equal(full.evidence.itemEndpoints.length, 18);
 const materialRowCount = Object.entries(full.canonical)
   .filter(([key]) => key.startsWith('template'))
   .reduce((total, [, section]) => total + section.records.length, full.canonical.records.length);
-assert.equal(materialRowCount, 471);
+assert.equal(materialRowCount, 483);
 const template36UpperParents = full.templateLevelReferences.records.filter(row => row.templateId === 36 && row.sourceArrayIndex >= 5);
 assert.deepEqual(template36UpperParents.map(row => [row.sourceArrayIndex, row.levelUpInfoId, row.levelUpSourceArrayIndex]),
   [[5, 10176, 425], [6, 10177, 426], [7, 10178, 427], [8, 10179, 428], [9, 10180, 429]]);
@@ -1236,3 +1238,38 @@ rejectsChange('template19Upper', 'duplicate material slot', 'T19_CANONICAL', (_,
   rows.find(row => row.levelUpInfoId === 10092 && row.sourceArrayIndex === 1).sourceArrayIndex = 0;
 });
 process.stdout.write('Template 19 upper material references: PASS (5 levels, 11 rows, 7 rejection cases)\n');
+
+assert.deepEqual(Object.keys(template19Lower), ['levelRecords']);
+assert.deepEqual(Object.keys(template19LowerCanonical), ['records']);
+assert.equal(template19Lower.levelRecords.length, 5);
+assert.equal(template19LowerCanonical.records.length, 12);
+rejectsChange('template19Lower', 'missing sections', 'T19_LOWER_EXTENSION', sample => {
+  delete sample.evidence.template19Lower;
+  delete sample.canonical.template19Lower;
+});
+rejectsChange('template19Lower', 'parent points to pinned Template 26 child', 'T19_LOWER_SCOPE', sample => {
+  const parent = sample.templateLevelReferences.records.find(row => row.templateId === 19 && row.sourceArrayIndex === 0);
+  Object.assign(parent, { levelUpInfoId: 126, levelUpSourceArrayIndex: 125,
+    levelUpRecordLocator: 'ConfigDataCastingLawLevelUpInfo#ID=126' });
+});
+rejectsChange('template19Lower', 'wrong parent physical row', 'T19_LOWER_LEVEL_LOCATOR', sample => {
+  sample.templateLevelReferences.records.find(row => row.templateId === 19 && row.sourceArrayIndex === 0).levelUpSourceArrayIndex = 125;
+});
+rejectsChange('template19Lower', 'wrong source field', 'T19_LOWER_LEVEL_FIELD', (_, levels) => {
+  levels[0].field = 'LevelUpGoldCost';
+});
+rejectsChange('template19Lower', 'Template 5 quantity', 'T19_LOWER_SOURCE_PROJECTION', (_, levels, rows) => {
+  assert.equal(levels[0].rawValue[0].Count, 40);
+  levels[0].rawValue[0].Count = 20;
+  rows[0].rawMaterial.Count = 20;
+});
+rejectsChange('template19Lower', 'reversed material order', 'T19_LOWER_SOURCE_PROJECTION', (_, levels, rows) => {
+  levels[1].rawValue.reverse();
+  [rows[1], rows[2]] = [rows[2], rows[1]];
+  rows[1].sourceArrayIndex = 0;
+  rows[2].sourceArrayIndex = 1;
+});
+rejectsChange('template19Lower', 'duplicate material slot', 'T19_LOWER_CANONICAL', (_, levels, rows) => {
+  rows.find(row => row.levelUpInfoId === 92 && row.sourceArrayIndex === 1).sourceArrayIndex = 0;
+});
+process.stdout.write('Template 19 lower material references: PASS (5 levels, 12 rows, 7 rejection cases)\n');
