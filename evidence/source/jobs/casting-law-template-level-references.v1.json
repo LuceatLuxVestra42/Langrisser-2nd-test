@@ -1915,5 +1915,115 @@
         "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10095"
       }
     ]
+  },
+  "template10": {
+    "templateId": 10,
+    "templateSourceArrayIndex": 9,
+    "templateRecordLocator": "ConfigDataCastingLawTemplateInfo#ID=10",
+    "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+    "rawLevelUpInfoIds": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      10046,
+      10047,
+      10048,
+      10049,
+      10050
+    ],
+    "references": [
+      {
+        "templateId": 10,
+        "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+        "sourceArrayIndex": 0,
+        "levelUpInfoId": 46,
+        "levelUpEndpointNamespace": "ConfigDataCastingLawLevelUpInfo.ID",
+        "levelUpSourceArrayIndex": 45,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=46"
+      },
+      {
+        "templateId": 10,
+        "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+        "sourceArrayIndex": 1,
+        "levelUpInfoId": 47,
+        "levelUpEndpointNamespace": "ConfigDataCastingLawLevelUpInfo.ID",
+        "levelUpSourceArrayIndex": 46,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=47"
+      },
+      {
+        "templateId": 10,
+        "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+        "sourceArrayIndex": 2,
+        "levelUpInfoId": 48,
+        "levelUpEndpointNamespace": "ConfigDataCastingLawLevelUpInfo.ID",
+        "levelUpSourceArrayIndex": 47,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=48"
+      },
+      {
+        "templateId": 10,
+        "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+        "sourceArrayIndex": 3,
+        "levelUpInfoId": 49,
+        "levelUpEndpointNamespace": "ConfigDataCastingLawLevelUpInfo.ID",
+        "levelUpSourceArrayIndex": 48,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=49"
+      },
+      {
+        "templateId": 10,
+        "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+        "sourceArrayIndex": 4,
+        "levelUpInfoId": 50,
+        "levelUpEndpointNamespace": "ConfigDataCastingLawLevelUpInfo.ID",
+        "levelUpSourceArrayIndex": 49,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=50"
+      },
+      {
+        "templateId": 10,
+        "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+        "sourceArrayIndex": 5,
+        "levelUpInfoId": 10046,
+        "levelUpEndpointNamespace": "ConfigDataCastingLawLevelUpInfo.ID",
+        "levelUpSourceArrayIndex": 295,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10046"
+      },
+      {
+        "templateId": 10,
+        "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+        "sourceArrayIndex": 6,
+        "levelUpInfoId": 10047,
+        "levelUpEndpointNamespace": "ConfigDataCastingLawLevelUpInfo.ID",
+        "levelUpSourceArrayIndex": 296,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10047"
+      },
+      {
+        "templateId": 10,
+        "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+        "sourceArrayIndex": 7,
+        "levelUpInfoId": 10048,
+        "levelUpEndpointNamespace": "ConfigDataCastingLawLevelUpInfo.ID",
+        "levelUpSourceArrayIndex": 297,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10048"
+      },
+      {
+        "templateId": 10,
+        "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+        "sourceArrayIndex": 8,
+        "levelUpInfoId": 10049,
+        "levelUpEndpointNamespace": "ConfigDataCastingLawLevelUpInfo.ID",
+        "levelUpSourceArrayIndex": 298,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10049"
+      },
+      {
+        "templateId": 10,
+        "sourceField": "ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList",
+        "sourceArrayIndex": 9,
+        "levelUpInfoId": 10050,
+        "levelUpEndpointNamespace": "ConfigDataCastingLawLevelUpInfo.ID",
+        "levelUpSourceArrayIndex": 299,
+        "levelUpRecordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10050"
+      }
+    ]
   }
 }
