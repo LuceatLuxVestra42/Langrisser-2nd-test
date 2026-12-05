@@ -6841,6 +6841,231 @@
       "heroId": 99276,
       "jobId": 1177,
       "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#heroId=99276&connectionId=992762"
+    },
+    {
+      "heroId": 99277,
+      "jobId": 20239,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99277&connectionId=992770"
+    },
+    {
+      "heroId": 99277,
+      "jobId": 444,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99277&connectionId=992771"
+    },
+    {
+      "heroId": 99277,
+      "jobId": 445,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99277&connectionId=992772"
+    },
+    {
+      "heroId": 99278,
+      "jobId": 201012,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99278&connectionId=992780"
+    },
+    {
+      "heroId": 99278,
+      "jobId": 201013,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99278&connectionId=992781"
+    },
+    {
+      "heroId": 99278,
+      "jobId": 201014,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99278&connectionId=992782"
+    },
+    {
+      "heroId": 99279,
+      "jobId": 20240,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99279&connectionId=992790"
+    },
+    {
+      "heroId": 99279,
+      "jobId": 20241,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99279&connectionId=992791"
+    },
+    {
+      "heroId": 99279,
+      "jobId": 201015,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99279&connectionId=992792"
+    },
+    {
+      "heroId": 99279,
+      "jobId": 20242,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99279&connectionId=992793"
+    },
+    {
+      "heroId": 99279,
+      "jobId": 201016,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99279&connectionId=992794"
+    },
+    {
+      "heroId": 99280,
+      "jobId": 20710,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99280&connectionId=992800"
+    },
+    {
+      "heroId": 99280,
+      "jobId": 20711,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99280&connectionId=992801"
+    },
+    {
+      "heroId": 99280,
+      "jobId": 201017,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99280&connectionId=992802"
+    },
+    {
+      "heroId": 99280,
+      "jobId": 20712,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99280&connectionId=992803"
+    },
+    {
+      "heroId": 99280,
+      "jobId": 201018,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99280&connectionId=992804"
+    },
+    {
+      "heroId": 99281,
+      "jobId": 519,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99281&connectionId=992810"
+    },
+    {
+      "heroId": 99281,
+      "jobId": 520,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99281&connectionId=992811"
+    },
+    {
+      "heroId": 99281,
+      "jobId": 446,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99281&connectionId=992812"
+    },
+    {
+      "heroId": 99281,
+      "jobId": 521,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99281&connectionId=992813"
+    },
+    {
+      "heroId": 99281,
+      "jobId": 447,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99281&connectionId=992814"
+    },
+    {
+      "heroId": 99282,
+      "jobId": 448,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99282&connectionId=992820"
+    },
+    {
+      "heroId": 99282,
+      "jobId": 449,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99282&connectionId=992821"
+    },
+    {
+      "heroId": 99282,
+      "jobId": 144,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99282&connectionId=992822"
+    },
+    {
+      "heroId": 99282,
+      "jobId": 450,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99282&connectionId=992823"
+    },
+    {
+      "heroId": 99282,
+      "jobId": 145,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99282&connectionId=992824"
+    },
+    {
+      "heroId": 99283,
+      "jobId": 20825,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99283&connectionId=992830"
+    },
+    {
+      "heroId": 99283,
+      "jobId": 20826,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99283&connectionId=992831"
+    },
+    {
+      "heroId": 99283,
+      "jobId": 20713,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99283&connectionId=992832"
+    },
+    {
+      "heroId": 99283,
+      "jobId": 20827,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99283&connectionId=992833"
+    },
+    {
+      "heroId": 99283,
+      "jobId": 20714,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99283&connectionId=992834"
+    },
+    {
+      "heroId": 99284,
+      "jobId": 20244,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99284&connectionId=992840"
+    },
+    {
+      "heroId": 99284,
+      "jobId": 20245,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99284&connectionId=992841"
+    },
+    {
+      "heroId": 99284,
+      "jobId": 20246,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99284&connectionId=992842"
+    },
+    {
+      "heroId": 99285,
+      "jobId": 20828,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99285&connectionId=992850"
+    },
+    {
+      "heroId": 99285,
+      "jobId": 20829,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99285&connectionId=992851"
+    },
+    {
+      "heroId": 99285,
+      "jobId": 20830,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99285&connectionId=992852"
+    },
+    {
+      "heroId": 99286,
+      "jobId": 20247,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99286&connectionId=992860"
+    },
+    {
+      "heroId": 99286,
+      "jobId": 451,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99286&connectionId=992861"
+    },
+    {
+      "heroId": 99286,
+      "jobId": 452,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99286&connectionId=992862"
+    },
+    {
+      "heroId": 99287,
+      "jobId": 20715,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99287&connectionId=992870"
+    },
+    {
+      "heroId": 99287,
+      "jobId": 20716,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99287&connectionId=992871"
+    },
+    {
+      "heroId": 99287,
+      "jobId": 201019,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99287&connectionId=992872"
+    },
+    {
+      "heroId": 99287,
+      "jobId": 20717,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99287&connectionId=992873"
+    },
+    {
+      "heroId": 99287,
+      "jobId": 201020,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json#heroId=99287&connectionId=992874"
     }
   ]
 }

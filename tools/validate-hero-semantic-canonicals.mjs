@@ -10215,6 +10215,674 @@ const jobRel30FJobRows = [
   }
 ];
 
+const jobNormal11GPath = 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json';
+const jobNormal11GConnections = [
+  [
+    99277,
+    256,
+    259,
+    [
+      [
+        992770,
+        1377,
+        20239,
+        180,
+        2
+      ],
+      [
+        992771,
+        1378,
+        444,
+        294,
+        3
+      ],
+      [
+        992772,
+        1379,
+        445,
+        295,
+        4
+      ]
+    ]
+  ],
+  [
+    99278,
+    257,
+    260,
+    [
+      [
+        992780,
+        1380,
+        201012,
+        729,
+        2
+      ],
+      [
+        992781,
+        1381,
+        201013,
+        730,
+        3
+      ],
+      [
+        992782,
+        1382,
+        201014,
+        731,
+        4
+      ]
+    ]
+  ],
+  [
+    99279,
+    258,
+    261,
+    [
+      [
+        992790,
+        1383,
+        20240,
+        181,
+        2
+      ],
+      [
+        992791,
+        1384,
+        20241,
+        182,
+        3
+      ],
+      [
+        992792,
+        1385,
+        201015,
+        732,
+        3
+      ],
+      [
+        992793,
+        1386,
+        20242,
+        183,
+        4
+      ],
+      [
+        992794,
+        1387,
+        201016,
+        733,
+        4
+      ]
+    ]
+  ],
+  [
+    99280,
+    259,
+    262,
+    [
+      [
+        992800,
+        1388,
+        20710,
+        481,
+        2
+      ],
+      [
+        992801,
+        1389,
+        20711,
+        482,
+        3
+      ],
+      [
+        992802,
+        1390,
+        201017,
+        734,
+        3
+      ],
+      [
+        992803,
+        1391,
+        20712,
+        483,
+        4
+      ],
+      [
+        992804,
+        1392,
+        201018,
+        735,
+        4
+      ]
+    ]
+  ],
+  [
+    99281,
+    260,
+    263,
+    [
+      [
+        992810,
+        1393,
+        519,
+        321,
+        2
+      ],
+      [
+        992811,
+        1394,
+        520,
+        322,
+        3
+      ],
+      [
+        992812,
+        1395,
+        446,
+        296,
+        3
+      ],
+      [
+        992813,
+        1396,
+        521,
+        323,
+        4
+      ],
+      [
+        992814,
+        1397,
+        447,
+        297,
+        4
+      ]
+    ]
+  ],
+  [
+    99282,
+    261,
+    264,
+    [
+      [
+        992820,
+        1398,
+        448,
+        298,
+        2
+      ],
+      [
+        992821,
+        1399,
+        449,
+        299,
+        3
+      ],
+      [
+        992822,
+        1400,
+        144,
+        42,
+        3
+      ],
+      [
+        992823,
+        1401,
+        450,
+        300,
+        4
+      ],
+      [
+        992824,
+        1402,
+        145,
+        43,
+        4
+      ]
+    ]
+  ],
+  [
+    99283,
+    262,
+    265,
+    [
+      [
+        992830,
+        1403,
+        20825,
+        611,
+        2
+      ],
+      [
+        992831,
+        1404,
+        20826,
+        612,
+        3
+      ],
+      [
+        992832,
+        1405,
+        20713,
+        484,
+        3
+      ],
+      [
+        992833,
+        1406,
+        20827,
+        613,
+        4
+      ],
+      [
+        992834,
+        1407,
+        20714,
+        485,
+        4
+      ]
+    ]
+  ],
+  [
+    99284,
+    263,
+    266,
+    [
+      [
+        992840,
+        1408,
+        20244,
+        185,
+        2
+      ],
+      [
+        992841,
+        1409,
+        20245,
+        186,
+        3
+      ],
+      [
+        992842,
+        1410,
+        20246,
+        187,
+        4
+      ]
+    ]
+  ],
+  [
+    99285,
+    264,
+    267,
+    [
+      [
+        992850,
+        1411,
+        20828,
+        614,
+        2
+      ],
+      [
+        992851,
+        1412,
+        20829,
+        615,
+        3
+      ],
+      [
+        992852,
+        1413,
+        20830,
+        616,
+        4
+      ]
+    ]
+  ],
+  [
+    99286,
+    265,
+    268,
+    [
+      [
+        992860,
+        1414,
+        20247,
+        188,
+        2
+      ],
+      [
+        992861,
+        1415,
+        451,
+        301,
+        3
+      ],
+      [
+        992862,
+        1416,
+        452,
+        302,
+        4
+      ]
+    ]
+  ],
+  [
+    99287,
+    266,
+    269,
+    [
+      [
+        992870,
+        1417,
+        20715,
+        486,
+        2
+      ],
+      [
+        992871,
+        1418,
+        20716,
+        487,
+        3
+      ],
+      [
+        992872,
+        1419,
+        201019,
+        736,
+        3
+      ],
+      [
+        992873,
+        1420,
+        20717,
+        488,
+        4
+      ],
+      [
+        992874,
+        1421,
+        201020,
+        737,
+        4
+      ]
+    ]
+  ]
+];
+const jobNormal11GJobRows = [
+  {
+    "recordIndex": 42,
+    "ID": 144,
+    "Name": "肃杀猎手",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 43,
+    "ID": 145,
+    "Name": "终啼之枪",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 180,
+    "ID": 20239,
+    "Name": "独行利刃",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 181,
+    "ID": 20240,
+    "Name": "圣园学员",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 182,
+    "ID": 20241,
+    "Name": "逆命剑姬",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 183,
+    "ID": 20242,
+    "Name": "绝命天使",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 185,
+    "ID": 20244,
+    "Name": "天空界神族",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 186,
+    "ID": 20245,
+    "Name": "阿修罗神军",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 187,
+    "ID": 20246,
+    "Name": "夜叉王",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 188,
+    "ID": 20247,
+    "Name": "天空界神族",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 294,
+    "ID": 444,
+    "Name": "宇宙骑士",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 295,
+    "ID": 445,
+    "Name": "救世孤星",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 296,
+    "ID": 446,
+    "Name": "驭虹之翼",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 297,
+    "ID": 447,
+    "Name": "灿虹之星",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 298,
+    "ID": 448,
+    "Name": "啼眼末裔",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 299,
+    "ID": 449,
+    "Name": "引魂使者",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 300,
+    "ID": 450,
+    "Name": "渡魂天翼",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 301,
+    "ID": 451,
+    "Name": "八部众神将",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 302,
+    "ID": 452,
+    "Name": "迦楼罗王",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 321,
+    "ID": 519,
+    "Name": "骁浪者",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 322,
+    "ID": 520,
+    "Name": "海潮之守",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 323,
+    "ID": 521,
+    "Name": "海平之望",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 481,
+    "ID": 20710,
+    "Name": "见习学者",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 482,
+    "ID": 20711,
+    "Name": "资深学者",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 483,
+    "ID": 20712,
+    "Name": "比拉德大导师",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 484,
+    "ID": 20713,
+    "Name": "金牌销售",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 485,
+    "ID": 20714,
+    "Name": "理财传说",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 486,
+    "ID": 20715,
+    "Name": "魔剑容器",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 487,
+    "ID": 20716,
+    "Name": "魔剑使者",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 488,
+    "ID": 20717,
+    "Name": "魔剑主宰",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 611,
+    "ID": 20825,
+    "Name": "投资新手",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 612,
+    "ID": 20826,
+    "Name": "操盘达人",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 613,
+    "ID": 20827,
+    "Name": "天使投资人",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 614,
+    "ID": 20828,
+    "Name": "天空界神族",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 615,
+    "ID": 20829,
+    "Name": "修罗王",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 616,
+    "ID": 20830,
+    "Name": "梵天继承者",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 729,
+    "ID": 201012,
+    "Name": "赤色战栗",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 730,
+    "ID": 201013,
+    "Name": "暗怖骑士",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 731,
+    "ID": 201014,
+    "Name": "绝末魔神",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 732,
+    "ID": 201015,
+    "Name": "颂暗使徒",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 733,
+    "ID": 201016,
+    "Name": "黑暗天使",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 734,
+    "ID": 201017,
+    "Name": "暗之神剑士",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 735,
+    "ID": 201018,
+    "Name": "混沌帝王",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 736,
+    "ID": 201019,
+    "Name": "唤魔剑使",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 737,
+    "ID": 201020,
+    "Name": "堕夜剑魔",
+    "Rank": 4
+  }
+];
+
 function validateNormalRelations(evidence, identities, jobIds, endpointSources, path, expectedHeroes, expectedNewJobs) {
   const { heroInfo, records, jobEndpoints, jobInfo, ...header } = evidence;
   check(isDeepStrictEqual(header, { schemaVersion: 1, source: normalSource }), 'Normal relation source pins mismatch');
@@ -10931,9 +11599,13 @@ export async function validateHeroSemanticCanonicals(root = process.cwd()) {
   const jobRel30EAppended = validateNormalRelations(await readJson(jobRel30EPath), identities, jobIds,
     jobRel30EEndpointSources, jobRel30EPath, jobRel30EConnections, jobRel30EJobRows);
   for (const row of jobRel30EAppended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'normal Hero 99217–99246 connections');
+  const jobRel30FEndpointSources = [...jobRel30EEndpointSources];
   const jobRel30FAppended = validateNormalRelations(await readJson(jobRel30FPath), identities, jobIds,
-    [...jobRel30EEndpointSources], jobRel30FPath, jobRel30FConnections, jobRel30FJobRows);
+    jobRel30FEndpointSources, jobRel30FPath, jobRel30FConnections, jobRel30FJobRows);
   for (const row of jobRel30FAppended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'normal Hero 99247–99276 connections');
+  const jobNormal11GAppended = validateNormalRelations(await readJson(jobNormal11GPath), identities, jobIds,
+    [...jobRel30FEndpointSources], jobNormal11GPath, jobNormal11GConnections, jobNormal11GJobRows);
+  for (const row of jobNormal11GAppended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'normal Hero 99277–99287 connections');
   const relationByPair = new Map();
   for (const row of relations.records) {
     exactKeys(row, ['heroId', 'jobId', 'provenance'], `Hero→Job relation ${row.heroId}:${row.jobId}`);
@@ -10981,7 +11653,10 @@ export async function validateHeroSemanticCanonicals(root = process.cwd()) {
   check(isDeepStrictEqual(relations.records.slice(1094, 1234), jobRel30EAppended), 'Normal 99217–99246 relation appended root/slot order mismatch');
   const jobRel30FPrefix = createHash('sha256').update(JSON.stringify(relations.records.slice(0, 1234))).digest('hex');
   check(jobRel30FPrefix === '16763306a2b31a7c308e6c753a9ca49ea6fd4c6d0d88c26422bc0032d72d2f23', 'Preserved 1234 Hero→Job relation rows or order mismatch');
-  check(isDeepStrictEqual(relations.records.slice(1234), jobRel30FAppended), 'Normal 99247–99276 relation appended root/slot order mismatch');
+  check(isDeepStrictEqual(relations.records.slice(1234, 1368), jobRel30FAppended), 'Normal 99247–99276 relation appended root/slot order mismatch');
+  const jobNormal11GPrefix = createHash('sha256').update(JSON.stringify(relations.records.slice(0, 1368))).digest('hex');
+  check(jobNormal11GPrefix === '4f4af868e7c64d9bbec5d2fb72c7d7b47494e96731e4aa40ea38e921623cf53f', 'Preserved 1368 Hero→Job relation rows or order mismatch');
+  check(isDeepStrictEqual(relations.records.slice(1368), jobNormal11GAppended), 'Normal 99277–99287 relation appended root/slot order mismatch');
 
   const publication = await readJson('docs/decisions/hero-index-publication.v1.json');
   const publicRecords = projectApprovedFullDetailRecords(selected, publication);
