@@ -271,6 +271,12 @@ const template10LowerRange = {
   digest: '6138b32ae5e0bc9c7c70d744c0dc0010293ddb27b8c2ddae493731b45d8fe167',
 };
 
+const template50UpperRange = {
+  templateId: 50, name: 'upper', code: 'T50',
+  levels: [[5, 10246, 495], [6, 10247, 496], [7, 10248, 497], [8, 10249, 498], [9, 10250, 499]],
+  digest: 'acc5a61802867b90cbe7bce2e126e80846b04c80b7ded063c5a199e6f249e3f0',
+};
+
 function hasOnlyKeys(record, keys) {
   return record != null && isDeepStrictEqual(Object.keys(record).sort(), [...keys].sort());
 }
@@ -352,12 +358,14 @@ function validateLowerMaterials(range, expectedEndpoints, evidence, canonical, r
 }
 
 export function validateFullMaterialReferences({ evidence, canonical, templateLevelReferences }) {
-  const { template10Lower: template10LowerEvidence, ...throughTemplate10UpperEvidence } = evidence;
+  const { template50Upper: template50Evidence, ...throughTemplate10Evidence } = evidence;
+  const { template10Lower: template10LowerEvidence, ...throughTemplate10UpperEvidence } = throughTemplate10Evidence;
   const { template10Upper: template10Evidence, ...throughTemplate19Evidence } = throughTemplate10UpperEvidence;
   const { template19Lower: template19LowerEvidence, ...throughTemplate19UpperEvidence } = throughTemplate19Evidence;
   const { template19Upper: template19Evidence, ...throughTemplate38Evidence } = throughTemplate19UpperEvidence;
   const { template38Lower: template38LowerEvidence, ...throughTemplate38UpperEvidence } = throughTemplate38Evidence;
-  const { template10Lower: template10LowerCanonical, ...throughTemplate10UpperCanonical } = canonical;
+  const { template50Upper: template50Canonical, ...throughTemplate10Canonical } = canonical;
+  const { template10Lower: template10LowerCanonical, ...throughTemplate10UpperCanonical } = throughTemplate10Canonical;
   const { template10Upper: template10Canonical, ...throughTemplate19Canonical } = throughTemplate10UpperCanonical;
   const { template19Lower: template19LowerCanonical, ...throughTemplate19UpperCanonical } = throughTemplate19Canonical;
   const { template19Upper: template19Canonical, ...throughTemplate38Canonical } = throughTemplate19UpperCanonical;
@@ -794,6 +802,24 @@ export function validateFullMaterialReferences({ evidence, canonical, templateLe
       ...template35Evidence.levelRecords, ...template35LowerEvidence.levelRecords, ...template38Evidence.levelRecords,
       ...template38LowerEvidence.levelRecords, ...template19Evidence.levelRecords, ...template19LowerEvidence.levelRecords,
       ...template10Evidence.levelRecords], template3LowerEvidence.itemEndpoints);
+  check(projectionDigest(throughTemplate10Canonical) === '7714e264a2082db3267b4868d29e3cd856de5dc7372311989a73a9b14801e1a2'
+    && projectionDigest(throughTemplate10Evidence) === 'da51aad6e8bd688e7b6d48e33f04395ac7212141a9ffc88aa72ea97321df04d5',
+  'TEMPLATE10_DOCUMENTS', 'material documents through Template 10 changed');
+  checkUpperShape(template50UpperRange, template50Evidence, template50Canonical);
+  validateUpperMaterials(template50UpperRange, template50Evidence.levelRecords, template50Canonical.records, templateLevelReferences,
+    [...originalEvidence.levelRecords, ...upperEvidence.levelRecords, ...lowerEvidence.levelRecords,
+      ...template2Upper.levelRecords, ...template2LowerEvidence.levelRecords, ...template30Evidence.levelRecords,
+      ...template30LowerEvidence.levelRecords, ...template33Evidence.levelRecords, ...template33LowerEvidence.levelRecords,
+      ...template29Evidence.levelRecords, ...template29LowerEvidence.levelRecords, ...template32Evidence.levelRecords,
+      ...template32LowerEvidence.levelRecords, ...template3Evidence.levelRecords, ...template3LowerEvidence.levelRecords,
+      ...template4Evidence.levelRecords, ...template4LowerEvidence.levelRecords, ...template5Evidence.levelRecords,
+      ...template5LowerEvidence.levelRecords, ...template6Evidence.levelRecords, ...template6LowerEvidence.levelRecords,
+      ...template28Evidence.levelRecords, ...template28LowerEvidence.levelRecords, ...template36Evidence.levelRecords,
+      ...template36LowerEvidence.levelRecords, ...template39Evidence.levelRecords, ...template39LowerEvidence.levelRecords,
+      ...template35Evidence.levelRecords, ...template35LowerEvidence.levelRecords, ...template38Evidence.levelRecords,
+      ...template38LowerEvidence.levelRecords, ...template19Evidence.levelRecords,
+      ...template19LowerEvidence.levelRecords, ...template10Evidence.levelRecords,
+      ...template10LowerEvidence.levelRecords], originalEvidence.itemEndpoints);
   return original;
 }
 
