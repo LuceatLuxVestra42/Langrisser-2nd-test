@@ -1,0 +1,3148 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "files": [
+      {
+        "path": "data/configdata/ConfigDataHeroInfo.json",
+        "bytes": 16894185,
+        "blob": "728daab3370f0c7779449663ea02e638677944d4",
+        "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b",
+        "records": 28789
+      },
+      {
+        "path": "data/configdata/ConfigDataJobConnectionInfo.json",
+        "bytes": 11498868,
+        "blob": "cdad8d6fda6edd30c92fbcda53e0f63af1903139",
+        "sha256": "990009e6d751920173a7ec5aea47a8c89954aa7dacb7ef13c9ab40bbc6b6bb3a",
+        "records": 30066
+      },
+      {
+        "path": "data/configdata/ConfigDataJobInfo.json",
+        "bytes": 2424034,
+        "blob": "4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133",
+        "sha256": "2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf",
+        "records": 3295
+      }
+    ]
+  },
+  "heroInfo": [
+    {
+      "heroId": 99247,
+      "registryIndex": 226,
+      "recordIndex": 229,
+      "JobConnection_ID": 992470,
+      "UseableJobConnections_ID": [
+        992471,
+        992472
+      ]
+    },
+    {
+      "heroId": 99248,
+      "registryIndex": 227,
+      "recordIndex": 230,
+      "JobConnection_ID": 992480,
+      "UseableJobConnections_ID": [
+        992481,
+        992482,
+        992483,
+        992484
+      ]
+    },
+    {
+      "heroId": 99249,
+      "registryIndex": 228,
+      "recordIndex": 231,
+      "JobConnection_ID": 992490,
+      "UseableJobConnections_ID": [
+        992491,
+        992492,
+        992493,
+        992494
+      ]
+    },
+    {
+      "heroId": 99250,
+      "registryIndex": 229,
+      "recordIndex": 232,
+      "JobConnection_ID": 992500,
+      "UseableJobConnections_ID": [
+        992501,
+        992502,
+        992503,
+        992504
+      ]
+    },
+    {
+      "heroId": 99251,
+      "registryIndex": 230,
+      "recordIndex": 233,
+      "JobConnection_ID": 992510,
+      "UseableJobConnections_ID": [
+        992511,
+        992512,
+        992513,
+        992514
+      ]
+    },
+    {
+      "heroId": 99252,
+      "registryIndex": 231,
+      "recordIndex": 234,
+      "JobConnection_ID": 992520,
+      "UseableJobConnections_ID": [
+        992521,
+        992522,
+        992523,
+        992524
+      ]
+    },
+    {
+      "heroId": 99253,
+      "registryIndex": 232,
+      "recordIndex": 235,
+      "JobConnection_ID": 992530,
+      "UseableJobConnections_ID": [
+        992531,
+        992532,
+        992533,
+        992534
+      ]
+    },
+    {
+      "heroId": 99254,
+      "registryIndex": 233,
+      "recordIndex": 236,
+      "JobConnection_ID": 992540,
+      "UseableJobConnections_ID": [
+        992541,
+        992542,
+        992543,
+        992544
+      ]
+    },
+    {
+      "heroId": 99255,
+      "registryIndex": 234,
+      "recordIndex": 237,
+      "JobConnection_ID": 992550,
+      "UseableJobConnections_ID": [
+        992551,
+        992552,
+        992553,
+        992554
+      ]
+    },
+    {
+      "heroId": 99256,
+      "registryIndex": 235,
+      "recordIndex": 238,
+      "JobConnection_ID": 992560,
+      "UseableJobConnections_ID": [
+        992561,
+        992562
+      ]
+    },
+    {
+      "heroId": 99257,
+      "registryIndex": 236,
+      "recordIndex": 239,
+      "JobConnection_ID": 992570,
+      "UseableJobConnections_ID": [
+        992571,
+        992572
+      ]
+    },
+    {
+      "heroId": 99258,
+      "registryIndex": 237,
+      "recordIndex": 240,
+      "JobConnection_ID": 992580,
+      "UseableJobConnections_ID": [
+        992581,
+        992582
+      ]
+    },
+    {
+      "heroId": 99259,
+      "registryIndex": 238,
+      "recordIndex": 241,
+      "JobConnection_ID": 992590,
+      "UseableJobConnections_ID": [
+        992591,
+        992592,
+        992593,
+        992594
+      ]
+    },
+    {
+      "heroId": 99260,
+      "registryIndex": 239,
+      "recordIndex": 242,
+      "JobConnection_ID": 992600,
+      "UseableJobConnections_ID": [
+        992601,
+        992602,
+        992603,
+        992604
+      ]
+    },
+    {
+      "heroId": 99261,
+      "registryIndex": 240,
+      "recordIndex": 243,
+      "JobConnection_ID": 992610,
+      "UseableJobConnections_ID": [
+        992611,
+        992612,
+        992613,
+        992614
+      ]
+    },
+    {
+      "heroId": 99262,
+      "registryIndex": 241,
+      "recordIndex": 244,
+      "JobConnection_ID": 992620,
+      "UseableJobConnections_ID": [
+        992621,
+        992622,
+        992623,
+        992624
+      ]
+    },
+    {
+      "heroId": 99263,
+      "registryIndex": 242,
+      "recordIndex": 245,
+      "JobConnection_ID": 992630,
+      "UseableJobConnections_ID": [
+        992631,
+        992632,
+        992633,
+        992634
+      ]
+    },
+    {
+      "heroId": 99264,
+      "registryIndex": 243,
+      "recordIndex": 246,
+      "JobConnection_ID": 992640,
+      "UseableJobConnections_ID": [
+        992641,
+        992642,
+        992643,
+        992644
+      ]
+    },
+    {
+      "heroId": 99265,
+      "registryIndex": 244,
+      "recordIndex": 247,
+      "JobConnection_ID": 992650,
+      "UseableJobConnections_ID": [
+        992651,
+        992652,
+        992653,
+        992654
+      ]
+    },
+    {
+      "heroId": 99266,
+      "registryIndex": 245,
+      "recordIndex": 248,
+      "JobConnection_ID": 992660,
+      "UseableJobConnections_ID": [
+        992661,
+        992662,
+        992663,
+        992664
+      ]
+    },
+    {
+      "heroId": 99267,
+      "registryIndex": 246,
+      "recordIndex": 249,
+      "JobConnection_ID": 992670,
+      "UseableJobConnections_ID": [
+        992671,
+        992672
+      ]
+    },
+    {
+      "heroId": 99268,
+      "registryIndex": 247,
+      "recordIndex": 250,
+      "JobConnection_ID": 992680,
+      "UseableJobConnections_ID": [
+        992681,
+        992682
+      ]
+    },
+    {
+      "heroId": 99269,
+      "registryIndex": 248,
+      "recordIndex": 251,
+      "JobConnection_ID": 992690,
+      "UseableJobConnections_ID": [
+        992691,
+        992692
+      ]
+    },
+    {
+      "heroId": 99270,
+      "registryIndex": 249,
+      "recordIndex": 252,
+      "JobConnection_ID": 992700,
+      "UseableJobConnections_ID": [
+        992701,
+        992702,
+        992703,
+        992704
+      ]
+    },
+    {
+      "heroId": 99271,
+      "registryIndex": 250,
+      "recordIndex": 253,
+      "JobConnection_ID": 992710,
+      "UseableJobConnections_ID": [
+        992711,
+        992712,
+        992713,
+        992714
+      ]
+    },
+    {
+      "heroId": 99272,
+      "registryIndex": 251,
+      "recordIndex": 254,
+      "JobConnection_ID": 992720,
+      "UseableJobConnections_ID": [
+        992721,
+        992722,
+        992723,
+        992724
+      ]
+    },
+    {
+      "heroId": 99273,
+      "registryIndex": 252,
+      "recordIndex": 255,
+      "JobConnection_ID": 992730,
+      "UseableJobConnections_ID": [
+        992731,
+        992732,
+        992733,
+        992734
+      ]
+    },
+    {
+      "heroId": 99274,
+      "registryIndex": 253,
+      "recordIndex": 256,
+      "JobConnection_ID": 992740,
+      "UseableJobConnections_ID": [
+        992741,
+        992742,
+        992743,
+        992744
+      ]
+    },
+    {
+      "heroId": 99275,
+      "registryIndex": 254,
+      "recordIndex": 257,
+      "JobConnection_ID": 992750,
+      "UseableJobConnections_ID": [
+        992751,
+        992752,
+        992753,
+        992754
+      ]
+    },
+    {
+      "heroId": 99276,
+      "registryIndex": 255,
+      "recordIndex": 258,
+      "JobConnection_ID": 992760,
+      "UseableJobConnections_ID": [
+        992761,
+        992762
+      ]
+    }
+  ],
+  "records": [
+    {
+      "heroId": 99247,
+      "connectionId": 992470,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1243,
+      "Job_ID": 1156,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99247,
+      "connectionId": 992471,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1244,
+      "Job_ID": 1157,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99247,
+      "connectionId": 992472,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1245,
+      "Job_ID": 1158,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99248,
+      "connectionId": 992480,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1246,
+      "Job_ID": 1084,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99248,
+      "connectionId": 992481,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1247,
+      "Job_ID": 1085,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99248,
+      "connectionId": 992482,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1248,
+      "Job_ID": 790,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99248,
+      "connectionId": 992483,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1249,
+      "Job_ID": 1086,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99248,
+      "connectionId": 992484,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1250,
+      "Job_ID": 791,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99249,
+      "connectionId": 992490,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1251,
+      "Job_ID": 1159,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99249,
+      "connectionId": 992491,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1252,
+      "Job_ID": 1160,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99249,
+      "connectionId": 992492,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1253,
+      "Job_ID": 20812,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99249,
+      "connectionId": 992493,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1254,
+      "Job_ID": 1161,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99249,
+      "connectionId": 992494,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1255,
+      "Job_ID": 20813,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99250,
+      "connectionId": 992500,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1256,
+      "Job_ID": 20212,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99250,
+      "connectionId": 992501,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1257,
+      "Job_ID": 20213,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99250,
+      "connectionId": 992502,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1258,
+      "Job_ID": 1087,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99250,
+      "connectionId": 992503,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1259,
+      "Job_ID": 20214,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99250,
+      "connectionId": 992504,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1260,
+      "Job_ID": 1088,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99251,
+      "connectionId": 992510,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1261,
+      "Job_ID": 1089,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99251,
+      "connectionId": 992511,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1262,
+      "Job_ID": 1090,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99251,
+      "connectionId": 992512,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1263,
+      "Job_ID": 1162,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99251,
+      "connectionId": 992513,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1264,
+      "Job_ID": 1091,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99251,
+      "connectionId": 992514,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1265,
+      "Job_ID": 1163,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99252,
+      "connectionId": 992520,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1266,
+      "Job_ID": 20215,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99252,
+      "connectionId": 992521,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1267,
+      "Job_ID": 20216,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99252,
+      "connectionId": 992522,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1268,
+      "Job_ID": 139,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99252,
+      "connectionId": 992523,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1269,
+      "Job_ID": 20217,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99252,
+      "connectionId": 992524,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1270,
+      "Job_ID": 140,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99253,
+      "connectionId": 992530,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1271,
+      "Job_ID": 201,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99253,
+      "connectionId": 992531,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1272,
+      "Job_ID": 213,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99253,
+      "connectionId": 992532,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1273,
+      "Job_ID": 1092,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99253,
+      "connectionId": 992533,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1274,
+      "Job_ID": 214,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99253,
+      "connectionId": 992534,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1275,
+      "Job_ID": 1093,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99254,
+      "connectionId": 992540,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1276,
+      "Job_ID": 438,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99254,
+      "connectionId": 992541,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1277,
+      "Job_ID": 439,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99254,
+      "connectionId": 992542,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1278,
+      "Job_ID": 20218,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99254,
+      "connectionId": 992543,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1279,
+      "Job_ID": 440,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99254,
+      "connectionId": 992544,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1280,
+      "Job_ID": 20219,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99255,
+      "connectionId": 992550,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1281,
+      "Job_ID": 1094,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99255,
+      "connectionId": 992551,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1282,
+      "Job_ID": 1095,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99255,
+      "connectionId": 992552,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1283,
+      "Job_ID": 441,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99255,
+      "connectionId": 992553,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1284,
+      "Job_ID": 1096,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99255,
+      "connectionId": 992554,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1285,
+      "Job_ID": 442,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99256,
+      "connectionId": 992560,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1286,
+      "Job_ID": 20220,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99256,
+      "connectionId": 992561,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1287,
+      "Job_ID": 20221,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99256,
+      "connectionId": 992562,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1288,
+      "Job_ID": 20222,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99257,
+      "connectionId": 992570,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1289,
+      "Job_ID": 792,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99257,
+      "connectionId": 992571,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1290,
+      "Job_ID": 793,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99257,
+      "connectionId": 992572,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1291,
+      "Job_ID": 794,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99258,
+      "connectionId": 992580,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1292,
+      "Job_ID": 20814,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99258,
+      "connectionId": 992581,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1293,
+      "Job_ID": 1218,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99258,
+      "connectionId": 992582,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1294,
+      "Job_ID": 1219,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99259,
+      "connectionId": 992590,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1295,
+      "Job_ID": 20223,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99259,
+      "connectionId": 992591,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1296,
+      "Job_ID": 20224,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99259,
+      "connectionId": 992592,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1297,
+      "Job_ID": 391,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99259,
+      "connectionId": 992593,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1298,
+      "Job_ID": 20225,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99259,
+      "connectionId": 992594,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1299,
+      "Job_ID": 392,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99260,
+      "connectionId": 992600,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1300,
+      "Job_ID": 1164,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99260,
+      "connectionId": 992601,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1301,
+      "Job_ID": 1165,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99260,
+      "connectionId": 992602,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1302,
+      "Job_ID": 393,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99260,
+      "connectionId": 992603,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1303,
+      "Job_ID": 1167,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99260,
+      "connectionId": 992604,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1304,
+      "Job_ID": 394,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99261,
+      "connectionId": 992610,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1305,
+      "Job_ID": 795,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99261,
+      "connectionId": 992611,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1306,
+      "Job_ID": 796,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99261,
+      "connectionId": 992612,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1307,
+      "Job_ID": 1098,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99261,
+      "connectionId": 992613,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1308,
+      "Job_ID": 797,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99261,
+      "connectionId": 992614,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1309,
+      "Job_ID": 1099,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99262,
+      "connectionId": 992620,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1310,
+      "Job_ID": 141,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99262,
+      "connectionId": 992621,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1311,
+      "Job_ID": 142,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99262,
+      "connectionId": 992622,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1312,
+      "Job_ID": 395,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99262,
+      "connectionId": 992623,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1313,
+      "Job_ID": 143,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99262,
+      "connectionId": 992624,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1314,
+      "Job_ID": 396,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99263,
+      "connectionId": 992630,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1315,
+      "Job_ID": 20226,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99263,
+      "connectionId": 992631,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1316,
+      "Job_ID": 20227,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99263,
+      "connectionId": 992632,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1317,
+      "Job_ID": 397,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99263,
+      "connectionId": 992633,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1318,
+      "Job_ID": 20228,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99263,
+      "connectionId": 992634,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1319,
+      "Job_ID": 398,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99264,
+      "connectionId": 992640,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1320,
+      "Job_ID": 201001,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99264,
+      "connectionId": 992641,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1321,
+      "Job_ID": 201002,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99264,
+      "connectionId": 992642,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1322,
+      "Job_ID": 20301,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99264,
+      "connectionId": 992643,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1323,
+      "Job_ID": 201003,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99264,
+      "connectionId": 992644,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1324,
+      "Job_ID": 20302,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99265,
+      "connectionId": 992650,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1325,
+      "Job_ID": 20815,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99265,
+      "connectionId": 992651,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1326,
+      "Job_ID": 20816,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99265,
+      "connectionId": 992652,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1327,
+      "Job_ID": 201004,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99265,
+      "connectionId": 992653,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1328,
+      "Job_ID": 20817,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99265,
+      "connectionId": 992654,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1329,
+      "Job_ID": 201005,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99266,
+      "connectionId": 992660,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1330,
+      "Job_ID": 201006,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99266,
+      "connectionId": 992661,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1331,
+      "Job_ID": 201007,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99266,
+      "connectionId": 992662,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1332,
+      "Job_ID": 20818,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99266,
+      "connectionId": 992663,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1333,
+      "Job_ID": 201008,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99266,
+      "connectionId": 992664,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1334,
+      "Job_ID": 20819,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99267,
+      "connectionId": 992670,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1335,
+      "Job_ID": 20701,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99267,
+      "connectionId": 992671,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1336,
+      "Job_ID": 20702,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99267,
+      "connectionId": 992672,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1337,
+      "Job_ID": 20703,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99268,
+      "connectionId": 992680,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1338,
+      "Job_ID": 1168,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99268,
+      "connectionId": 992681,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1339,
+      "Job_ID": 1169,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99268,
+      "connectionId": 992682,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1340,
+      "Job_ID": 1170,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99269,
+      "connectionId": 992690,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1341,
+      "Job_ID": 649,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99269,
+      "connectionId": 992691,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1342,
+      "Job_ID": 650,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99269,
+      "connectionId": 992692,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1343,
+      "Job_ID": 651,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99270,
+      "connectionId": 992700,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1344,
+      "Job_ID": 20230,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99270,
+      "connectionId": 992701,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1345,
+      "Job_ID": 20231,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99270,
+      "connectionId": 992702,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1346,
+      "Job_ID": 1171,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99270,
+      "connectionId": 992703,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1347,
+      "Job_ID": 20232,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99270,
+      "connectionId": 992704,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1348,
+      "Job_ID": 1172,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99271,
+      "connectionId": 992710,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1349,
+      "Job_ID": 20704,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99271,
+      "connectionId": 992711,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1350,
+      "Job_ID": 20705,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99271,
+      "connectionId": 992712,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1351,
+      "Job_ID": 20820,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99271,
+      "connectionId": 992713,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1352,
+      "Job_ID": 20706,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99271,
+      "connectionId": 992714,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1353,
+      "Job_ID": 20821,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99272,
+      "connectionId": 992720,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1354,
+      "Job_ID": 20233,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99272,
+      "connectionId": 992721,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1355,
+      "Job_ID": 20234,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99272,
+      "connectionId": 992722,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1356,
+      "Job_ID": 1173,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99272,
+      "connectionId": 992723,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1357,
+      "Job_ID": 20235,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99272,
+      "connectionId": 992724,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1358,
+      "Job_ID": 1174,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99273,
+      "connectionId": 992730,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1359,
+      "Job_ID": 20236,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99273,
+      "connectionId": 992731,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1360,
+      "Job_ID": 20237,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99273,
+      "connectionId": 992732,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1361,
+      "Job_ID": 20303,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99273,
+      "connectionId": 992733,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1362,
+      "Job_ID": 20238,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99273,
+      "connectionId": 992734,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1363,
+      "Job_ID": 20304,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99274,
+      "connectionId": 992740,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1364,
+      "Job_ID": 20822,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99274,
+      "connectionId": 992741,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1365,
+      "Job_ID": 20823,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99274,
+      "connectionId": 992742,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1366,
+      "Job_ID": 20708,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99274,
+      "connectionId": 992743,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1367,
+      "Job_ID": 20824,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99274,
+      "connectionId": 992744,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1368,
+      "Job_ID": 20709,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99275,
+      "connectionId": 992750,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1369,
+      "Job_ID": 201009,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99275,
+      "connectionId": 992751,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1370,
+      "Job_ID": 201010,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99275,
+      "connectionId": 992752,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1371,
+      "Job_ID": 20305,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    },
+    {
+      "heroId": 99275,
+      "connectionId": 992753,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1372,
+      "Job_ID": 201011,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 2
+    },
+    {
+      "heroId": 99275,
+      "connectionId": 992754,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1373,
+      "Job_ID": 20306,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 3
+    },
+    {
+      "heroId": 99276,
+      "connectionId": 992760,
+      "sourceField": "JobConnection_ID",
+      "recordIndex": 1374,
+      "Job_ID": 1175,
+      "IsJobOpen": true
+    },
+    {
+      "heroId": 99276,
+      "connectionId": 992761,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1375,
+      "Job_ID": 1176,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 0
+    },
+    {
+      "heroId": 99276,
+      "connectionId": 992762,
+      "sourceField": "UseableJobConnections_ID",
+      "recordIndex": 1376,
+      "Job_ID": 1177,
+      "IsJobOpen": true,
+      "sourceArrayIndex": 1
+    }
+  ],
+  "jobEndpoints": [
+    {
+      "jobId": 139,
+      "recordIndex": 37,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/0/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 140,
+      "recordIndex": 38,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/1/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 141,
+      "recordIndex": 39,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/2/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 142,
+      "recordIndex": 40,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/3/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 143,
+      "recordIndex": 41,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/4/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 201,
+      "recordIndex": 45,
+      "provenance": "evidence/source/configdata/ConfigDataJobInfo.records-presentation-1-3-10-25.v1.json#/4/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 213,
+      "recordIndex": 57,
+      "provenance": "evidence/source/jobs/hero-job-connection-presentation-hero-60.v1.json#/inspectedSourceRows/jobInfo/0/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 214,
+      "recordIndex": 58,
+      "provenance": "evidence/source/jobs/hero-job-connection-presentation-hero-60.v1.json#/inspectedSourceRows/jobInfo/1/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 391,
+      "recordIndex": 238,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/31/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 392,
+      "recordIndex": 239,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/32/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 393,
+      "recordIndex": 240,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/33/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 394,
+      "recordIndex": 241,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/34/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 395,
+      "recordIndex": 242,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/35/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 396,
+      "recordIndex": 243,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/36/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 397,
+      "recordIndex": 244,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/37/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 398,
+      "recordIndex": 245,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/38/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 438,
+      "recordIndex": 289,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/45/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 439,
+      "recordIndex": 290,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/46/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 440,
+      "recordIndex": 291,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/47/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 441,
+      "recordIndex": 292,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/48/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 442,
+      "recordIndex": 293,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/49/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 649,
+      "recordIndex": 372,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/50/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 650,
+      "recordIndex": 373,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/51/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 651,
+      "recordIndex": 374,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/52/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 790,
+      "recordIndex": 464,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/53/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 791,
+      "recordIndex": 465,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/54/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 792,
+      "recordIndex": 466,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/55/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 793,
+      "recordIndex": 467,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/56/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 794,
+      "recordIndex": 468,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/57/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 795,
+      "recordIndex": 469,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/58/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 796,
+      "recordIndex": 470,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/59/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 797,
+      "recordIndex": 471,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/60/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1084,
+      "recordIndex": 702,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/82/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 1085,
+      "recordIndex": 703,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/83/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1086,
+      "recordIndex": 704,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/84/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1087,
+      "recordIndex": 705,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/85/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1088,
+      "recordIndex": 706,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/86/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1089,
+      "recordIndex": 707,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/87/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 1090,
+      "recordIndex": 708,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/88/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1091,
+      "recordIndex": 709,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/89/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1092,
+      "recordIndex": 710,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/90/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1093,
+      "recordIndex": 711,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/91/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1094,
+      "recordIndex": 712,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/92/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 1095,
+      "recordIndex": 713,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/93/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1096,
+      "recordIndex": 714,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/94/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1098,
+      "recordIndex": 716,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/95/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1099,
+      "recordIndex": 717,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/96/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1156,
+      "recordIndex": 793,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/108/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 1157,
+      "recordIndex": 794,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/109/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1158,
+      "recordIndex": 795,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/110/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1159,
+      "recordIndex": 796,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/111/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 1160,
+      "recordIndex": 797,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/112/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1161,
+      "recordIndex": 798,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/113/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1162,
+      "recordIndex": 799,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/114/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1163,
+      "recordIndex": 800,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/115/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1164,
+      "recordIndex": 801,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/116/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 1165,
+      "recordIndex": 802,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/117/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1167,
+      "recordIndex": 803,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/118/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1168,
+      "recordIndex": 804,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/119/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 1169,
+      "recordIndex": 805,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/120/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1170,
+      "recordIndex": 806,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/121/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1171,
+      "recordIndex": 807,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/122/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1172,
+      "recordIndex": 808,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/123/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1173,
+      "recordIndex": 809,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/124/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1174,
+      "recordIndex": 810,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/125/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1175,
+      "recordIndex": 811,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/126/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 1176,
+      "recordIndex": 812,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/127/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1177,
+      "recordIndex": 813,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/128/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 1218,
+      "recordIndex": 831,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/129/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 1219,
+      "recordIndex": 832,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/130/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20212,
+      "recordIndex": 153,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/5/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20213,
+      "recordIndex": 154,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/6/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20214,
+      "recordIndex": 155,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/7/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20215,
+      "recordIndex": 156,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/8/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20216,
+      "recordIndex": 157,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/9/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20217,
+      "recordIndex": 158,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/10/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20218,
+      "recordIndex": 159,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/11/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20219,
+      "recordIndex": 160,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/12/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20220,
+      "recordIndex": 161,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/13/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20221,
+      "recordIndex": 162,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/14/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20222,
+      "recordIndex": 163,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/15/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20223,
+      "recordIndex": 164,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/16/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20224,
+      "recordIndex": 165,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/17/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20225,
+      "recordIndex": 166,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/18/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20226,
+      "recordIndex": 167,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/19/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20227,
+      "recordIndex": 168,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/20/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20228,
+      "recordIndex": 169,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/21/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20230,
+      "recordIndex": 171,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/22/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20231,
+      "recordIndex": 172,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/23/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20232,
+      "recordIndex": 173,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/24/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20233,
+      "recordIndex": 174,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/25/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20234,
+      "recordIndex": 175,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/26/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20235,
+      "recordIndex": 176,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/27/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20236,
+      "recordIndex": 177,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/28/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20237,
+      "recordIndex": 178,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/29/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20238,
+      "recordIndex": 179,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/30/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20301,
+      "recordIndex": 246,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/39/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20302,
+      "recordIndex": 247,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/40/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20303,
+      "recordIndex": 248,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/41/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20304,
+      "recordIndex": 249,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/42/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20305,
+      "recordIndex": 250,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/43/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20306,
+      "recordIndex": 251,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/44/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20701,
+      "recordIndex": 472,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/61/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20702,
+      "recordIndex": 473,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/62/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20703,
+      "recordIndex": 474,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/63/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20704,
+      "recordIndex": 475,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/64/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20705,
+      "recordIndex": 476,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/65/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20706,
+      "recordIndex": 477,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/66/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20708,
+      "recordIndex": 479,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/67/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20709,
+      "recordIndex": 480,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/68/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20812,
+      "recordIndex": 598,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/69/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20813,
+      "recordIndex": 599,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/70/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20814,
+      "recordIndex": 600,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/71/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20815,
+      "recordIndex": 601,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/72/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20816,
+      "recordIndex": 602,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/73/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20817,
+      "recordIndex": 603,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/74/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20818,
+      "recordIndex": 604,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/75/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20819,
+      "recordIndex": 605,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/76/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20820,
+      "recordIndex": 606,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/77/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20821,
+      "recordIndex": 607,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/78/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 20822,
+      "recordIndex": 608,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/79/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 20823,
+      "recordIndex": 609,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/80/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 20824,
+      "recordIndex": 610,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/81/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 201001,
+      "recordIndex": 718,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/97/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 201002,
+      "recordIndex": 719,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/98/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 201003,
+      "recordIndex": 720,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/99/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 201004,
+      "recordIndex": 721,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/100/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 201005,
+      "recordIndex": 722,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/101/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 201006,
+      "recordIndex": 723,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/102/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 201007,
+      "recordIndex": 724,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/103/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 201008,
+      "recordIndex": 725,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/104/ID",
+      "rank": 4
+    },
+    {
+      "jobId": 201009,
+      "recordIndex": 726,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/105/ID",
+      "rank": 2
+    },
+    {
+      "jobId": 201010,
+      "recordIndex": 727,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/106/ID",
+      "rank": 3
+    },
+    {
+      "jobId": 201011,
+      "recordIndex": 728,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json#/jobInfo/107/ID",
+      "rank": 4
+    }
+  ],
+  "jobInfo": [
+    {
+      "recordIndex": 37,
+      "ID": 139,
+      "Name": "守恒者",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 38,
+      "ID": 140,
+      "Name": "护世天秤",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 39,
+      "ID": 141,
+      "Name": "临阵新兵",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 40,
+      "ID": 142,
+      "Name": "炽鳞铁卫",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 41,
+      "ID": 143,
+      "Name": "龙火战将",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 153,
+      "ID": 20212,
+      "Name": "封锁者",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 154,
+      "ID": 20213,
+      "Name": "再起者",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 155,
+      "ID": 20214,
+      "Name": "复兴之剑",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 156,
+      "ID": 20215,
+      "Name": "剑术导师",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 157,
+      "ID": 20216,
+      "Name": "神剑士",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 158,
+      "ID": 20217,
+      "Name": "匡正之剑",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 159,
+      "ID": 20218,
+      "Name": "女王亲卫",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 160,
+      "ID": 20219,
+      "Name": "荣光宰相",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 161,
+      "ID": 20220,
+      "Name": "S级魔导士",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 162,
+      "ID": 20221,
+      "Name": "妖精女王",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 163,
+      "ID": 20222,
+      "Name": "第七任会长",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 164,
+      "ID": 20223,
+      "Name": "铁腕领主",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 165,
+      "ID": 20224,
+      "Name": "重刃皇女",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 166,
+      "ID": 20225,
+      "Name": "无冕帝皇",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 167,
+      "ID": 20226,
+      "Name": "兽语者",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 168,
+      "ID": 20227,
+      "Name": "驭龙鞭刃",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 169,
+      "ID": 20228,
+      "Name": "荒原兽主",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 171,
+      "ID": 20230,
+      "Name": "斗剑少年",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 172,
+      "ID": 20231,
+      "Name": "破枷勇者",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 173,
+      "ID": 20232,
+      "Name": "圣辉王子",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 174,
+      "ID": 20233,
+      "Name": "影子女士",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 175,
+      "ID": 20234,
+      "Name": "狩魂影刃",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 176,
+      "ID": 20235,
+      "Name": "寂夜影主",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 177,
+      "ID": 20236,
+      "Name": "异时剑客",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 178,
+      "ID": 20237,
+      "Name": "剑骸斗士",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 179,
+      "ID": 20238,
+      "Name": "剑骸使者",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 238,
+      "ID": 391,
+      "Name": "铁血骁骑",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 239,
+      "ID": 392,
+      "Name": "狂战统帅",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 240,
+      "ID": 393,
+      "Name": "绝锋影骑",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 241,
+      "ID": 394,
+      "Name": "敛命死神",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 242,
+      "ID": 395,
+      "Name": "烈火先锋",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 243,
+      "ID": 396,
+      "Name": "焰锋统帅",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 244,
+      "ID": 397,
+      "Name": "孤刃骑影",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 245,
+      "ID": 398,
+      "Name": "破阵骁将",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 246,
+      "ID": 20301,
+      "Name": "逆理者",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 247,
+      "ID": 20302,
+      "Name": "定衡者",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 248,
+      "ID": 20303,
+      "Name": "旅时魔骑",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 249,
+      "ID": 20304,
+      "Name": "掠界狂影",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 250,
+      "ID": 20305,
+      "Name": "岩铠战兽",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 251,
+      "ID": 20306,
+      "Name": "千峰怒神",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 289,
+      "ID": 438,
+      "Name": "执剑者",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 290,
+      "ID": 439,
+      "Name": "忠誓之羽",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 291,
+      "ID": 440,
+      "Name": "灿金辉翼",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 292,
+      "ID": 441,
+      "Name": "漆黑之影",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 293,
+      "ID": 442,
+      "Name": "罪渊黯翼",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 372,
+      "ID": 649,
+      "Name": "商会千金",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 373,
+      "ID": 650,
+      "Name": "干练的能人",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 374,
+      "ID": 651,
+      "Name": "大商人才媛",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 464,
+      "ID": 790,
+      "Name": "创梦者",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 465,
+      "ID": 791,
+      "Name": "遂梦之誓",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 466,
+      "ID": 792,
+      "Name": "公会新人",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 467,
+      "ID": 793,
+      "Name": "星灵魔导士",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 468,
+      "ID": 794,
+      "Name": "星灵衣之主",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 469,
+      "ID": 795,
+      "Name": "灾厄之源",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 470,
+      "ID": 796,
+      "Name": "逆命之蝶",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 471,
+      "ID": 797,
+      "Name": "庇灵之誓言",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 472,
+      "ID": 20701,
+      "Name": "年轻的炼金术士",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 473,
+      "ID": 20702,
+      "Name": "奇想炼金士",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 474,
+      "ID": 20703,
+      "Name": "大炼金术士",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 475,
+      "ID": 20704,
+      "Name": "圣园学员",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 476,
+      "ID": 20705,
+      "Name": "复兴使徒",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 477,
+      "ID": 20706,
+      "Name": "辉光天使",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 479,
+      "ID": 20708,
+      "Name": "风驭术士",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 480,
+      "ID": 20709,
+      "Name": "罡风御主",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 598,
+      "ID": 20812,
+      "Name": "星舞者",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 599,
+      "ID": 20813,
+      "Name": "幻梦舞姬",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 600,
+      "ID": 20814,
+      "Name": "灭龙魔导士",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 601,
+      "ID": 20815,
+      "Name": "武者",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 602,
+      "ID": 20816,
+      "Name": "疾影斗焰",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 603,
+      "ID": 20817,
+      "Name": "炽天之阳",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 604,
+      "ID": 20818,
+      "Name": "元素巫祭",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 605,
+      "ID": 20819,
+      "Name": "万灵使者",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 606,
+      "ID": 20820,
+      "Name": "天国术师",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 607,
+      "ID": 20821,
+      "Name": "弑神天使",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 608,
+      "ID": 20822,
+      "Name": "听风者",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 609,
+      "ID": 20823,
+      "Name": "祈风圣使",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 610,
+      "ID": 20824,
+      "Name": "山罡向导",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 702,
+      "ID": 1084,
+      "Name": "始祖妖精",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 703,
+      "ID": 1085,
+      "Name": "梦之统领",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 704,
+      "ID": 1086,
+      "Name": "梦之女王",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 705,
+      "ID": 1087,
+      "Name": "解放者",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 706,
+      "ID": 1088,
+      "Name": "碎刃战皇",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 707,
+      "ID": 1089,
+      "Name": "锥心者",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 708,
+      "ID": 1090,
+      "Name": "诡影邪姬",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 709,
+      "ID": 1091,
+      "Name": "攫命惑心者",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 710,
+      "ID": 1092,
+      "Name": "狂笑人偶",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 711,
+      "ID": 1093,
+      "Name": "灾厄神偶",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 712,
+      "ID": 1094,
+      "Name": "复仇者",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 713,
+      "ID": 1095,
+      "Name": "堕魂之刃",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 714,
+      "ID": 1096,
+      "Name": "永夜之王",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 716,
+      "ID": 1098,
+      "Name": "衰败祸根",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 717,
+      "ID": 1099,
+      "Name": "毁灭之具象",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 718,
+      "ID": 201001,
+      "Name": "临渊者",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 719,
+      "ID": 201002,
+      "Name": "魔渊统领",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 720,
+      "ID": 201003,
+      "Name": "魔渊主宰",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 721,
+      "ID": 201004,
+      "Name": "无厌之火",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 722,
+      "ID": 201005,
+      "Name": "噬界狂炎",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 723,
+      "ID": 201006,
+      "Name": "唤灵者",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 724,
+      "ID": 201007,
+      "Name": "战魄斗士",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 725,
+      "ID": 201008,
+      "Name": "凝魂萨满",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 726,
+      "ID": 201009,
+      "Name": "血手仔熊",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 727,
+      "ID": 201010,
+      "Name": "山林守望",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 728,
+      "ID": 201011,
+      "Name": "森罗霸主",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 793,
+      "ID": 1156,
+      "Name": "雾幻之刃",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 794,
+      "ID": 1157,
+      "Name": "复仇的叛忍",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 795,
+      "ID": 1158,
+      "Name": "断命之天神",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 796,
+      "ID": 1159,
+      "Name": "漂泊舞娘",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 797,
+      "ID": 1160,
+      "Name": "诡袭者",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 798,
+      "ID": 1161,
+      "Name": "寒光影姬",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 799,
+      "ID": 1162,
+      "Name": "媚视之刺",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 800,
+      "ID": 1163,
+      "Name": "幽视暗裁者",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 801,
+      "ID": 1164,
+      "Name": "丑角",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 802,
+      "ID": 1165,
+      "Name": "暗刃镰客",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 803,
+      "ID": 1167,
+      "Name": "惊魂假面",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 804,
+      "ID": 1168,
+      "Name": "流浪保镖",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 805,
+      "ID": 1169,
+      "Name": "异界的战士",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 806,
+      "ID": 1170,
+      "Name": "白牙斗将",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 807,
+      "ID": 1171,
+      "Name": "辉刃义贼",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 808,
+      "ID": 1172,
+      "Name": "圣辉游侠",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 809,
+      "ID": 1173,
+      "Name": "幻影秘盗",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 810,
+      "ID": 1174,
+      "Name": "万秘主宰",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 811,
+      "ID": 1175,
+      "Name": "残响之种",
+      "Rank": 2
+    },
+    {
+      "recordIndex": 812,
+      "ID": 1176,
+      "Name": "守护之蕾",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 813,
+      "ID": 1177,
+      "Name": "孤高之花",
+      "Rank": 4
+    },
+    {
+      "recordIndex": 831,
+      "ID": 1218,
+      "Name": "龙力继承者",
+      "Rank": 3
+    },
+    {
+      "recordIndex": 832,
+      "ID": 1219,
+      "Name": "炎龙王之裔",
+      "Rank": 4
+    }
+  ]
+}
