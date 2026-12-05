@@ -4508,6 +4508,1917 @@ const nextCohortJobRows = [
   }
 ];
 
+const jobRel30DPath = 'evidence/source/jobs/hero-job-connection-normal-99187-99216.v1.json';
+const jobRel30DConnections = [
+  [
+    99187,
+    166,
+    169,
+    [
+      [
+        991870,
+        950,
+        752,
+        426,
+        2
+      ],
+      [
+        991871,
+        951,
+        753,
+        427,
+        3
+      ],
+      [
+        991872,
+        952,
+        702,
+        376,
+        3
+      ],
+      [
+        991873,
+        953,
+        754,
+        428,
+        4
+      ],
+      [
+        991874,
+        954,
+        704,
+        378,
+        4
+      ]
+    ]
+  ],
+  [
+    99188,
+    167,
+    170,
+    [
+      [
+        991880,
+        955,
+        701,
+        375,
+        2
+      ],
+      [
+        991881,
+        956,
+        702,
+        376,
+        3
+      ],
+      [
+        991882,
+        957,
+        1061,
+        679,
+        3
+      ],
+      [
+        991883,
+        958,
+        704,
+        378,
+        4
+      ],
+      [
+        991884,
+        959,
+        1062,
+        680,
+        4
+      ]
+    ]
+  ],
+  [
+    99189,
+    168,
+    171,
+    [
+      [
+        991890,
+        960,
+        1101,
+        738,
+        2
+      ],
+      [
+        991891,
+        961,
+        1139,
+        776,
+        3
+      ],
+      [
+        991892,
+        962,
+        602,
+        325,
+        3
+      ],
+      [
+        991893,
+        963,
+        1140,
+        777,
+        4
+      ],
+      [
+        991894,
+        964,
+        634,
+        357,
+        4
+      ]
+    ]
+  ],
+  [
+    99190,
+    169,
+    172,
+    [
+      [
+        991900,
+        965,
+        101,
+        0,
+        2
+      ],
+      [
+        991901,
+        966,
+        116,
+        15,
+        3
+      ],
+      [
+        991902,
+        967,
+        882,
+        570,
+        3
+      ],
+      [
+        991903,
+        968,
+        202,
+        46,
+        3
+      ],
+      [
+        991904,
+        969,
+        117,
+        16,
+        4
+      ],
+      [
+        991905,
+        970,
+        883,
+        571,
+        4
+      ]
+    ]
+  ],
+  [
+    99191,
+    170,
+    173,
+    [
+      [
+        991910,
+        971,
+        801,
+        489,
+        2
+      ],
+      [
+        991911,
+        972,
+        803,
+        491,
+        3
+      ],
+      [
+        991912,
+        973,
+        703,
+        377,
+        3
+      ],
+      [
+        991913,
+        974,
+        825,
+        513,
+        3
+      ],
+      [
+        991914,
+        975,
+        810,
+        498,
+        4
+      ],
+      [
+        991915,
+        976,
+        707,
+        381,
+        4
+      ]
+    ]
+  ],
+  [
+    99192,
+    171,
+    174,
+    [
+      [
+        991920,
+        977,
+        263,
+        107,
+        2
+      ],
+      [
+        991921,
+        978,
+        264,
+        108,
+        3
+      ],
+      [
+        991922,
+        979,
+        410,
+        261,
+        3
+      ],
+      [
+        991923,
+        980,
+        265,
+        109,
+        4
+      ],
+      [
+        991924,
+        981,
+        417,
+        268,
+        4
+      ]
+    ]
+  ],
+  [
+    99193,
+    172,
+    175,
+    [
+      [
+        991930,
+        982,
+        635,
+        358,
+        2
+      ],
+      [
+        991931,
+        983,
+        636,
+        359,
+        3
+      ],
+      [
+        991932,
+        984,
+        620,
+        343,
+        3
+      ],
+      [
+        991933,
+        985,
+        1103,
+        740,
+        3
+      ],
+      [
+        991934,
+        986,
+        637,
+        360,
+        4
+      ],
+      [
+        991935,
+        987,
+        638,
+        361,
+        4
+      ]
+    ]
+  ],
+  [
+    99194,
+    173,
+    176,
+    [
+      [
+        991940,
+        988,
+        268,
+        112,
+        2
+      ],
+      [
+        991941,
+        989,
+        202,
+        46,
+        3
+      ],
+      [
+        991942,
+        990,
+        269,
+        113,
+        3
+      ],
+      [
+        991943,
+        991,
+        207,
+        51,
+        4
+      ],
+      [
+        991944,
+        992,
+        270,
+        114,
+        4
+      ]
+    ]
+  ],
+  [
+    99195,
+    174,
+    177,
+    [
+      [
+        991950,
+        993,
+        201,
+        45,
+        2
+      ],
+      [
+        991951,
+        994,
+        266,
+        110,
+        3
+      ],
+      [
+        991952,
+        995,
+        1063,
+        681,
+        3
+      ],
+      [
+        991953,
+        996,
+        267,
+        111,
+        4
+      ],
+      [
+        991954,
+        997,
+        1064,
+        682,
+        4
+      ]
+    ]
+  ],
+  [
+    99196,
+    175,
+    178,
+    [
+      [
+        991960,
+        998,
+        757,
+        431,
+        2
+      ],
+      [
+        991961,
+        999,
+        805,
+        493,
+        3
+      ],
+      [
+        991962,
+        1000,
+        755,
+        429,
+        3
+      ],
+      [
+        991963,
+        1001,
+        810,
+        498,
+        4
+      ],
+      [
+        991964,
+        1002,
+        756,
+        430,
+        4
+      ]
+    ]
+  ],
+  [
+    99197,
+    176,
+    179,
+    [
+      [
+        991970,
+        1003,
+        758,
+        432,
+        2
+      ],
+      [
+        991971,
+        1004,
+        759,
+        433,
+        3
+      ],
+      [
+        991972,
+        1005,
+        1065,
+        683,
+        3
+      ],
+      [
+        991973,
+        1006,
+        760,
+        434,
+        4
+      ],
+      [
+        991974,
+        1007,
+        1066,
+        684,
+        4
+      ]
+    ]
+  ],
+  [
+    99198,
+    177,
+    180,
+    [
+      [
+        991980,
+        1008,
+        378,
+        225,
+        2
+      ],
+      [
+        991981,
+        1009,
+        379,
+        226,
+        3
+      ],
+      [
+        991982,
+        1010,
+        381,
+        228,
+        3
+      ],
+      [
+        991983,
+        1011,
+        380,
+        227,
+        4
+      ],
+      [
+        991984,
+        1012,
+        382,
+        229,
+        4
+      ]
+    ]
+  ],
+  [
+    99199,
+    178,
+    181,
+    [
+      [
+        991990,
+        1013,
+        761,
+        435,
+        2
+      ],
+      [
+        991991,
+        1014,
+        762,
+        436,
+        3
+      ],
+      [
+        991992,
+        1015,
+        806,
+        494,
+        3
+      ],
+      [
+        991993,
+        1016,
+        763,
+        437,
+        4
+      ],
+      [
+        991994,
+        1017,
+        811,
+        499,
+        4
+      ]
+    ]
+  ],
+  [
+    99200,
+    179,
+    182,
+    [
+      [
+        992000,
+        1018,
+        639,
+        362,
+        2
+      ],
+      [
+        992001,
+        1019,
+        640,
+        363,
+        3
+      ],
+      [
+        992002,
+        1020,
+        642,
+        365,
+        3
+      ],
+      [
+        992003,
+        1021,
+        641,
+        364,
+        4
+      ],
+      [
+        992004,
+        1022,
+        643,
+        366,
+        4
+      ]
+    ]
+  ],
+  [
+    99201,
+    180,
+    183,
+    [
+      [
+        992010,
+        1023,
+        271,
+        115,
+        2
+      ],
+      [
+        992011,
+        1024,
+        272,
+        116,
+        3
+      ],
+      [
+        992012,
+        1025,
+        202,
+        46,
+        3
+      ],
+      [
+        992013,
+        1026,
+        273,
+        117,
+        4
+      ],
+      [
+        992014,
+        1027,
+        206,
+        50,
+        4
+      ]
+    ]
+  ],
+  [
+    99202,
+    181,
+    184,
+    [
+      [
+        992020,
+        1028,
+        132,
+        30,
+        2
+      ],
+      [
+        992021,
+        1029,
+        133,
+        31,
+        3
+      ],
+      [
+        992022,
+        1030,
+        418,
+        269,
+        3
+      ],
+      [
+        992023,
+        1031,
+        134,
+        32,
+        4
+      ],
+      [
+        992024,
+        1032,
+        419,
+        270,
+        4
+      ]
+    ]
+  ],
+  [
+    99203,
+    182,
+    185,
+    [
+      [
+        992030,
+        1033,
+        510,
+        312,
+        2
+      ],
+      [
+        992031,
+        1034,
+        511,
+        313,
+        3
+      ],
+      [
+        992032,
+        1035,
+        513,
+        315,
+        3
+      ],
+      [
+        992033,
+        1036,
+        512,
+        314,
+        4
+      ],
+      [
+        992034,
+        1037,
+        514,
+        316,
+        4
+      ]
+    ]
+  ],
+  [
+    99204,
+    183,
+    186,
+    [
+      [
+        992040,
+        1038,
+        1101,
+        738,
+        2
+      ],
+      [
+        992041,
+        1039,
+        1141,
+        778,
+        3
+      ],
+      [
+        992042,
+        1040,
+        1143,
+        780,
+        3
+      ],
+      [
+        992043,
+        1041,
+        1142,
+        779,
+        4
+      ],
+      [
+        992044,
+        1042,
+        1144,
+        781,
+        4
+      ]
+    ]
+  ],
+  [
+    99205,
+    184,
+    187,
+    [
+      [
+        992050,
+        1043,
+        764,
+        438,
+        2
+      ],
+      [
+        992051,
+        1044,
+        765,
+        439,
+        3
+      ],
+      [
+        992052,
+        1045,
+        884,
+        572,
+        3
+      ],
+      [
+        992053,
+        1046,
+        766,
+        440,
+        4
+      ],
+      [
+        992054,
+        1047,
+        885,
+        573,
+        4
+      ]
+    ]
+  ],
+  [
+    99206,
+    185,
+    188,
+    [
+      [
+        992060,
+        1048,
+        383,
+        230,
+        2
+      ],
+      [
+        992061,
+        1049,
+        384,
+        231,
+        3
+      ],
+      [
+        992062,
+        1050,
+        886,
+        574,
+        3
+      ],
+      [
+        992063,
+        1051,
+        385,
+        232,
+        4
+      ],
+      [
+        992064,
+        1052,
+        887,
+        575,
+        4
+      ]
+    ]
+  ],
+  [
+    99207,
+    186,
+    189,
+    [
+      [
+        992070,
+        1053,
+        888,
+        576,
+        2
+      ],
+      [
+        992071,
+        1054,
+        889,
+        577,
+        3
+      ],
+      [
+        992072,
+        1055,
+        703,
+        377,
+        3
+      ],
+      [
+        992073,
+        1056,
+        890,
+        578,
+        4
+      ],
+      [
+        992074,
+        1057,
+        707,
+        381,
+        4
+      ]
+    ]
+  ],
+  [
+    99208,
+    187,
+    190,
+    [
+      [
+        992080,
+        1058,
+        135,
+        33,
+        2
+      ],
+      [
+        992081,
+        1059,
+        116,
+        15,
+        3
+      ],
+      [
+        992082,
+        1060,
+        891,
+        579,
+        3
+      ],
+      [
+        992083,
+        1061,
+        117,
+        16,
+        4
+      ],
+      [
+        992084,
+        1062,
+        892,
+        580,
+        4
+      ]
+    ]
+  ],
+  [
+    99209,
+    188,
+    191,
+    [
+      [
+        992090,
+        1063,
+        701,
+        375,
+        2
+      ],
+      [
+        992091,
+        1064,
+        702,
+        376,
+        3
+      ],
+      [
+        992092,
+        1065,
+        274,
+        118,
+        3
+      ],
+      [
+        992093,
+        1066,
+        767,
+        441,
+        4
+      ],
+      [
+        992094,
+        1067,
+        275,
+        119,
+        4
+      ]
+    ]
+  ],
+  [
+    99210,
+    189,
+    192,
+    [
+      [
+        992100,
+        1068,
+        701,
+        375,
+        2
+      ],
+      [
+        992101,
+        1069,
+        702,
+        376,
+        3
+      ],
+      [
+        992102,
+        1070,
+        276,
+        120,
+        3
+      ],
+      [
+        992103,
+        1071,
+        768,
+        442,
+        4
+      ],
+      [
+        992104,
+        1072,
+        277,
+        121,
+        4
+      ]
+    ]
+  ],
+  [
+    99211,
+    190,
+    193,
+    [
+      [
+        992110,
+        1073,
+        278,
+        122,
+        2
+      ],
+      [
+        992111,
+        1074,
+        279,
+        123,
+        3
+      ],
+      [
+        992112,
+        1075,
+        202,
+        46,
+        3
+      ],
+      [
+        992113,
+        1076,
+        280,
+        124,
+        4
+      ],
+      [
+        992114,
+        1077,
+        206,
+        50,
+        4
+      ]
+    ]
+  ],
+  [
+    99212,
+    191,
+    194,
+    [
+      [
+        992120,
+        1078,
+        1067,
+        685,
+        2
+      ],
+      [
+        992121,
+        1079,
+        1068,
+        686,
+        3
+      ],
+      [
+        992122,
+        1080,
+        420,
+        271,
+        3
+      ],
+      [
+        992123,
+        1081,
+        1069,
+        687,
+        4
+      ],
+      [
+        992124,
+        1082,
+        421,
+        272,
+        4
+      ]
+    ]
+  ],
+  [
+    99213,
+    192,
+    195,
+    [
+      [
+        992130,
+        1083,
+        201,
+        45,
+        2
+      ],
+      [
+        992131,
+        1084,
+        213,
+        57,
+        3
+      ],
+      [
+        992132,
+        1085,
+        515,
+        317,
+        3
+      ],
+      [
+        992133,
+        1086,
+        214,
+        58,
+        4
+      ],
+      [
+        992134,
+        1087,
+        516,
+        318,
+        4
+      ]
+    ]
+  ],
+  [
+    99214,
+    193,
+    196,
+    [
+      [
+        992140,
+        1088,
+        601,
+        324,
+        2
+      ],
+      [
+        992141,
+        1089,
+        602,
+        325,
+        3
+      ],
+      [
+        992142,
+        1090,
+        644,
+        367,
+        3
+      ],
+      [
+        992143,
+        1091,
+        604,
+        327,
+        4
+      ],
+      [
+        992144,
+        1092,
+        645,
+        368,
+        4
+      ]
+    ]
+  ],
+  [
+    99215,
+    194,
+    197,
+    [
+      [
+        992150,
+        1093,
+        301,
+        190,
+        2
+      ],
+      [
+        992151,
+        1094,
+        303,
+        192,
+        3
+      ],
+      [
+        992152,
+        1095,
+        386,
+        233,
+        3
+      ],
+      [
+        992153,
+        1096,
+        307,
+        196,
+        4
+      ],
+      [
+        992154,
+        1097,
+        387,
+        234,
+        4
+      ]
+    ]
+  ],
+  [
+    99216,
+    195,
+    198,
+    [
+      [
+        992160,
+        1098,
+        281,
+        125,
+        2
+      ],
+      [
+        992161,
+        1099,
+        282,
+        126,
+        3
+      ],
+      [
+        992162,
+        1100,
+        422,
+        273,
+        3
+      ],
+      [
+        992163,
+        1101,
+        283,
+        127,
+        4
+      ],
+      [
+        992164,
+        1102,
+        423,
+        274,
+        4
+      ]
+    ]
+  ]
+];
+const jobRel30DJobRows = [
+  {
+    "recordIndex": 30,
+    "ID": 132,
+    "Name": "皇女",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 31,
+    "ID": 133,
+    "Name": "龙枪士",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 32,
+    "ID": 134,
+    "Name": "漆黑皇女",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 33,
+    "ID": 135,
+    "Name": "遗迹少女",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 107,
+    "ID": 263,
+    "Name": "翼剑士",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 108,
+    "ID": 264,
+    "Name": "翔空剑士",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 109,
+    "ID": 265,
+    "Name": "驭空之刃",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 110,
+    "ID": 266,
+    "Name": "击剑师",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 111,
+    "ID": 267,
+    "Name": "里万事屋之主",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 112,
+    "ID": 268,
+    "Name": "游击士",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 113,
+    "ID": 269,
+    "Name": "迅剑手",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 114,
+    "ID": 270,
+    "Name": "剑之少女",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 115,
+    "ID": 271,
+    "Name": "王国公主",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 116,
+    "ID": 272,
+    "Name": "闪电公主",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 117,
+    "ID": 273,
+    "Name": "黄金雷击姬",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 118,
+    "ID": 274,
+    "Name": "魔剑士",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 119,
+    "ID": 275,
+    "Name": "神灭魔剑士",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 120,
+    "ID": 276,
+    "Name": "魔剑士",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 121,
+    "ID": 277,
+    "Name": "精灵剑士",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 122,
+    "ID": 278,
+    "Name": "佣兵",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 123,
+    "ID": 279,
+    "Name": "传承者",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 124,
+    "ID": 280,
+    "Name": "光之剑",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 125,
+    "ID": 281,
+    "Name": "天马公主",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 126,
+    "ID": 282,
+    "Name": "灿金之剑",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 127,
+    "ID": 283,
+    "Name": "荣光仡刃",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 225,
+    "ID": 378,
+    "Name": "灵骑士",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 226,
+    "ID": 379,
+    "Name": "祖灵骑兵",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 227,
+    "ID": 380,
+    "Name": "圣灵骁骑",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 228,
+    "ID": 381,
+    "Name": "野性战骑",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 229,
+    "ID": 382,
+    "Name": "荒野骑将",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 230,
+    "ID": 383,
+    "Name": "夜骑士",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 231,
+    "ID": 384,
+    "Name": "守夜人",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 232,
+    "ID": 385,
+    "Name": "永夜之誓",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 233,
+    "ID": 386,
+    "Name": "地火龙骑",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 234,
+    "ID": 387,
+    "Name": "狱渊统帅",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 268,
+    "ID": 417,
+    "Name": "锋翼统帅",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 269,
+    "ID": 418,
+    "Name": "龙骑士姬",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 270,
+    "ID": 419,
+    "Name": "驭龙骑士",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 271,
+    "ID": 420,
+    "Name": "蔽空裂翼",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 272,
+    "ID": 421,
+    "Name": "堕临之灾厄",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 273,
+    "ID": 422,
+    "Name": "星虹冀羽",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 274,
+    "ID": 423,
+    "Name": "凛空皓翼",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 312,
+    "ID": 510,
+    "Name": "海畔歌者",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 313,
+    "ID": 511,
+    "Name": "哀泪颂唱者",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 314,
+    "ID": 512,
+    "Name": "深海的风铃",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 315,
+    "ID": 513,
+    "Name": "人鱼少女",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 316,
+    "ID": 514,
+    "Name": "幻逝谜伶",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 317,
+    "ID": 515,
+    "Name": "辉光领航喵",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 318,
+    "ID": 516,
+    "Name": "穹海纵横王",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 358,
+    "ID": 635,
+    "Name": "技术官",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 359,
+    "ID": 636,
+    "Name": "机工士",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 360,
+    "ID": 637,
+    "Name": "机工统帅",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 361,
+    "ID": 638,
+    "Name": "科技铳士",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 362,
+    "ID": 639,
+    "Name": "妖精少女",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 363,
+    "ID": 640,
+    "Name": "歌巫女",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 364,
+    "ID": 641,
+    "Name": "圣印歌巫女",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 365,
+    "ID": 642,
+    "Name": "精灵弓手",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 366,
+    "ID": 643,
+    "Name": "龙翼弓奏者",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 367,
+    "ID": 644,
+    "Name": "女王特使",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 368,
+    "ID": 645,
+    "Name": "妖精之望",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 426,
+    "ID": 752,
+    "Name": "人工智能",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 427,
+    "ID": 753,
+    "Name": "灵能傀儡",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 428,
+    "ID": 754,
+    "Name": "灵能破坏者",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 429,
+    "ID": 755,
+    "Name": "导力操纵者",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 430,
+    "ID": 756,
+    "Name": "导力传人",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 431,
+    "ID": 757,
+    "Name": "学生",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 432,
+    "ID": 758,
+    "Name": "次元行者",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 433,
+    "ID": 759,
+    "Name": "次元术师",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 434,
+    "ID": 760,
+    "Name": "异维法皇",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 435,
+    "ID": 761,
+    "Name": "研习者",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 436,
+    "ID": 762,
+    "Name": "求道者",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 437,
+    "ID": 763,
+    "Name": "致真者",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 438,
+    "ID": 764,
+    "Name": "观测者",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 439,
+    "ID": 765,
+    "Name": "行吟歌者",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 440,
+    "ID": 766,
+    "Name": "全视者",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 441,
+    "ID": 767,
+    "Name": "破龙魔导士",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 442,
+    "ID": 768,
+    "Name": "精灵魔导士",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 489,
+    "ID": 801,
+    "Name": "修士",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 570,
+    "ID": 882,
+    "Name": "先灵信徒",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 571,
+    "ID": 883,
+    "Name": "触灵行者",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 572,
+    "ID": 884,
+    "Name": "慈悲者",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 573,
+    "ID": 885,
+    "Name": "未世的祈颂",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 574,
+    "ID": 886,
+    "Name": "彼端异客",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 575,
+    "ID": 887,
+    "Name": "圣扉之钥",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 576,
+    "ID": 888,
+    "Name": "辉剑使",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 577,
+    "ID": 889,
+    "Name": "圣辉使徒",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 578,
+    "ID": 890,
+    "Name": "辉耀的圣裁",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 579,
+    "ID": 891,
+    "Name": "尘封者",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 580,
+    "ID": 892,
+    "Name": "贯时神珀",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 679,
+    "ID": 1061,
+    "Name": "死灵唤师",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 680,
+    "ID": 1062,
+    "Name": "死灵君王",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 681,
+    "ID": 1063,
+    "Name": "魔装鬼",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 682,
+    "ID": 1064,
+    "Name": "黎之魔王",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 683,
+    "ID": 1065,
+    "Name": "深渊使徒",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 684,
+    "ID": 1066,
+    "Name": "渊狱召现者",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 685,
+    "ID": 1067,
+    "Name": "深渊之影",
+    "Rank": 2
+  },
+  {
+    "recordIndex": 686,
+    "ID": 1068,
+    "Name": "黯蚀凶源",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 687,
+    "ID": 1069,
+    "Name": "终焉之神降",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 776,
+    "ID": 1139,
+    "Name": "精灵刺客",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 777,
+    "ID": 1140,
+    "Name": "暮影刺客",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 778,
+    "ID": 1141,
+    "Name": "恶念容器",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 779,
+    "ID": 1142,
+    "Name": "恶欲裁罚",
+    "Rank": 4
+  },
+  {
+    "recordIndex": 780,
+    "ID": 1143,
+    "Name": "希望之种",
+    "Rank": 3
+  },
+  {
+    "recordIndex": 781,
+    "ID": 1144,
+    "Name": "希望之花",
+    "Rank": 4
+  }
+];
+
 function validateNormalRelations(evidence, identities, jobIds, endpointSources, path, expectedHeroes, expectedNewJobs) {
   const { heroInfo, records, jobEndpoints, jobInfo, ...header } = evidence;
   check(isDeepStrictEqual(header, { schemaVersion: 1, source: normalSource }), 'Normal relation source pins mismatch');
@@ -5212,9 +7123,13 @@ export async function validateHeroSemanticCanonicals(root = process.cwd()) {
   const finalAppended = validateNormalRelations(await readJson(finalNormalPath), identities, jobIds,
     finalEndpointSources, finalNormalPath, finalNormalConnections, finalJobRows);
   for (const row of finalAppended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'normal Hero 113–144 connections');
+  const nextCohortEndpointSources = [...finalEndpointSources];
   const nextCohortAppended = validateNormalRelations(await readJson(nextCohortPath), identities, jobIds,
-    [...finalEndpointSources], nextCohortPath, nextCohortConnections, nextCohortJobRows);
+    nextCohortEndpointSources, nextCohortPath, nextCohortConnections, nextCohortJobRows);
   for (const row of nextCohortAppended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'normal Hero 145–99186 connections');
+  const jobRel30DAppended = validateNormalRelations(await readJson(jobRel30DPath), identities, jobIds,
+    [...nextCohortEndpointSources], jobRel30DPath, jobRel30DConnections, jobRel30DJobRows);
+  for (const row of jobRel30DAppended) addExpectedRelation(row.heroId, row.jobId, row.provenance, 'normal Hero 99187–99216 connections');
   const relationByPair = new Map();
   for (const row of relations.records) {
     exactKeys(row, ['heroId', 'jobId', 'provenance'], `Hero→Job relation ${row.heroId}:${row.jobId}`);
@@ -5253,7 +7168,10 @@ export async function validateHeroSemanticCanonicals(root = process.cwd()) {
   check(isDeepStrictEqual(relations.records.slice(620, 786), finalAppended), 'Normal 113–144 relation appended root/slot order mismatch');
   const nextCohortPrefix = createHash('sha256').update(JSON.stringify(relations.records.slice(0, 786))).digest('hex');
   check(nextCohortPrefix === '94d1eae06b7f16f71fc4d3926c8db1e727b418d57dba17a7f144d2d8a961e628', 'Preserved 786 Hero→Job relation rows or order mismatch');
-  check(isDeepStrictEqual(relations.records.slice(786), nextCohortAppended), 'Normal 145–99186 relation appended root/slot order mismatch');
+  check(isDeepStrictEqual(relations.records.slice(786, 941), nextCohortAppended), 'Normal 145–99186 relation appended root/slot order mismatch');
+  const jobRel30DPrefix = createHash('sha256').update(JSON.stringify(relations.records.slice(0, 941))).digest('hex');
+  check(jobRel30DPrefix === '490b366c94cc5bfa581cb609a984b42d906b1eaf6abdf685c5bf1f1c73d5330c', 'Preserved 941 Hero→Job relation rows or order mismatch');
+  check(isDeepStrictEqual(relations.records.slice(941), jobRel30DAppended), 'Normal 99187–99216 relation appended root/slot order mismatch');
 
   const publication = await readJson('docs/decisions/hero-index-publication.v1.json');
   const publicRecords = projectApprovedFullDetailRecords(selected, publication);

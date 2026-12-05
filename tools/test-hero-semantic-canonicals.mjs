@@ -95,8 +95,8 @@ async function mutateAndExpectFailure(path, change, label, expectedDiagnostic, s
 
 try {
   const baseline = run();
-  expectSuccess(baseline, 'Hero semantic canonical baseline', /267 playable identities; 941 relations; 181 selected-slice parity pairs/);
-  if (!baseline.stdout.includes('267 playable identities; 941 relations; 181 selected-slice parity pairs')) throw new Error('baseline must retain 267 identities, 941 evidence-backed relations, and 181 Full Detail parity pairs');
+  expectSuccess(baseline, 'Hero semantic canonical baseline', /267 playable identities; 1094 relations; 181 selected-slice parity pairs/);
+  if (!baseline.stdout.includes('267 playable identities; 1094 relations; 181 selected-slice parity pairs')) throw new Error('baseline must retain 267 identities, 1094 evidence-backed relations, and 181 Full Detail parity pairs');
   await mutateAndExpectFailure('evidence/source/jobs/hero16-job-advancement-direct.v1.json',
     doc => { doc.connections[1].PreJobConnectionList = [161]; }, 'Hero 16 prerequisite source mismatch',
     /Hero 16 Job source fields or locators mismatch/);
@@ -214,6 +214,24 @@ try {
     evidence.jobInfo = evidence.jobInfo.filter(row => row.ID !== 623);
   }, 'missing Job 623 physical excerpt', /Job 623 physical excerpt missing/);
   await mutateAndExpectFailure(nextCohortRelations, evidence => {
+    evidence.jobEndpoints.find(row => row.jobId === 1103).provenance = 'evidence/source/jobs/hero-job-connection-presentation-hero-60.v1.json#/inspectedSourceRows/jobInfo/5/ID';
+  }, 'Job 1103 later provider', /Normal relation Job endpoint position or provenance mismatch/);
+
+  const jobRel30DRelations = 'evidence/source/jobs/hero-job-connection-normal-99187-99216.v1.json';
+  await withJsonMutation(jobRel30DRelations, evidence => {
+    evidence.heroInfo.find(row => row.heroId === 99187).UseableJobConnections_ID[1] = 991881;
+    const row = evidence.records.find(row => row.heroId === 99187 && row.connectionId === 991872);
+    Object.assign(row, { connectionId: 991881, recordIndex: 956 });
+  }, () => mutateAndExpectFailure(relationPath, owner => {
+    owner.records.find(row => row.heroId === 99187 && row.jobId === 702).provenance = jobRel30DRelations + '#heroId=99187&connectionId=991881';
+  }, 'Hero 99187 shared Job 702 attribution', /Hero 99187 slot 1 connection attribution mismatch/));
+  await mutateAndExpectFailure(relationPath, owner => {
+    [owner.records[941], owner.records[942]] = [owner.records[942], owner.records[941]];
+  }, 'Hero 99187 root and slot exchanged', /Normal 99187–99216 relation appended root\/slot order mismatch/);
+  await mutateAndExpectFailure(jobRel30DRelations, evidence => {
+    evidence.jobInfo = evidence.jobInfo.filter(row => row.ID !== 752);
+  }, 'missing Job 752 physical excerpt', /Job 752 physical excerpt missing/);
+  await mutateAndExpectFailure(jobRel30DRelations, evidence => {
     evidence.jobEndpoints.find(row => row.jobId === 1103).provenance = 'evidence/source/jobs/hero-job-connection-presentation-hero-60.v1.json#/inspectedSourceRows/jobInfo/5/ID';
   }, 'Job 1103 later provider', /Normal relation Job endpoint position or provenance mismatch/);
 
@@ -396,7 +414,7 @@ try {
   assertExecution(factionRelationTests, 'Hero–Faction relation regression tests');
   if (factionRelationTests.status !== 0) throw new Error(`Hero–Faction relation regression tests failed:\n${factionRelationTests.stdout ?? ''}\n${factionRelationTests.stderr ?? ''}`);
 
-  process.stdout.write('Hero semantic canonical tests: PASS (playable identity source/canonical negatives, Hero Rarity sources and per-Hero provenance, 941 Hero→Job relations including the selected Hero 16 pair, 181-pair Full Detail parity, inherited evidence negatives, status-only Jobs, localization independence)\n');
+  process.stdout.write('Hero semantic canonical tests: PASS (playable identity source/canonical negatives, Hero Rarity sources and per-Hero provenance, 1094 Hero→Job relations including the selected Hero 16 pair, 181-pair Full Detail parity, inherited evidence negatives, status-only Jobs, localization independence)\n');
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
