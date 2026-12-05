@@ -10,13 +10,15 @@ const full = {
   canonical: await parse(materialPath),
   templateLevelReferences: await parse(relationPath),
 };
-const { template50Upper, ...throughTemplate10Evidence } = full.evidence;
+const { template50Lower, ...throughTemplate50UpperEvidence } = full.evidence;
+const { template50Upper, ...throughTemplate10Evidence } = throughTemplate50UpperEvidence;
 const { template10Lower, ...throughTemplate10UpperEvidence } = throughTemplate10Evidence;
 const { template10Upper, ...throughTemplate19Evidence } = throughTemplate10UpperEvidence;
 const { template19Lower, ...throughTemplate19UpperEvidence } = throughTemplate19Evidence;
 const { template19Upper, ...throughTemplate38Evidence } = throughTemplate19UpperEvidence;
 const { template38Lower, ...throughTemplate38UpperEvidence } = throughTemplate38Evidence;
-const { template50Upper: template50Canonical, ...throughTemplate10Canonical } = full.canonical;
+const { template50Lower: template50LowerCanonical, ...throughTemplate50UpperCanonical } = full.canonical;
+const { template50Upper: template50Canonical, ...throughTemplate10Canonical } = throughTemplate50UpperCanonical;
 const { template10Lower: template10LowerCanonical, ...throughTemplate10UpperCanonical } = throughTemplate10Canonical;
 const { template10Upper: template10Canonical, ...throughTemplate19Canonical } = throughTemplate10UpperCanonical;
 const { template19Lower: template19LowerCanonical, ...throughTemplate19UpperCanonical } = throughTemplate19Canonical;
@@ -925,7 +927,7 @@ assert.equal(full.evidence.itemEndpoints.length, 18);
 const materialRowCount = Object.entries(full.canonical)
   .filter(([key]) => key.startsWith('template'))
   .reduce((total, [, section]) => total + section.records.length, full.canonical.records.length);
-assert.equal(materialRowCount, 517);
+assert.equal(materialRowCount, 529);
 const template36UpperParents = full.templateLevelReferences.records.filter(row => row.templateId === 36 && row.sourceArrayIndex >= 5);
 assert.deepEqual(template36UpperParents.map(row => [row.sourceArrayIndex, row.levelUpInfoId, row.levelUpSourceArrayIndex]),
   [[5, 10176, 425], [6, 10177, 426], [7, 10178, 427], [8, 10179, 428], [9, 10180, 429]]);
@@ -1384,3 +1386,38 @@ rejectsChange('template50Upper', 'duplicate material slot', 'T50_CANONICAL', (_,
   rows.find(row => row.levelUpInfoId === 10247 && row.sourceArrayIndex === 1).sourceArrayIndex = 0;
 });
 process.stdout.write('Template 50 upper material references: PASS (5 levels, 11 rows, 7 rejection cases)\n');
+
+assert.deepEqual(Object.keys(template50Lower), ['levelRecords']);
+assert.deepEqual(Object.keys(template50LowerCanonical), ['records']);
+assert.equal(template50Lower.levelRecords.length, 5);
+assert.equal(template50LowerCanonical.records.length, 12);
+rejectsChange('template50Lower', 'missing sections', 'T50_LOWER_EXTENSION', sample => {
+  delete sample.evidence.template50Lower;
+  delete sample.canonical.template50Lower;
+});
+rejectsChange('template50Lower', 'parent points to pinned Template 28 child', 'T50_LOWER_SCOPE', sample => {
+  const parent = sample.templateLevelReferences.records.find(row => row.templateId === 50 && row.sourceArrayIndex === 0);
+  Object.assign(parent, { levelUpInfoId: 136, levelUpSourceArrayIndex: 135,
+    levelUpRecordLocator: 'ConfigDataCastingLawLevelUpInfo#ID=136' });
+});
+rejectsChange('template50Lower', 'wrong parent physical row', 'T50_LOWER_LEVEL_LOCATOR', sample => {
+  sample.templateLevelReferences.records.find(row => row.templateId === 50 && row.sourceArrayIndex === 0).levelUpSourceArrayIndex = 135;
+});
+rejectsChange('template50Lower', 'wrong source field', 'T50_LOWER_LEVEL_FIELD', (_, levels) => {
+  levels[0].field = 'LevelUpGoldCost';
+});
+rejectsChange('template50Lower', 'historical quantity', 'T50_LOWER_SOURCE_PROJECTION', (_, levels, rows) => {
+  assert.equal(levels[0].rawValue[0].Count, 40);
+  levels[0].rawValue[0].Count = 20;
+  rows[0].rawMaterial.Count = 20;
+});
+rejectsChange('template50Lower', 'reversed material order', 'T50_LOWER_SOURCE_PROJECTION', (_, levels, rows) => {
+  levels[1].rawValue.reverse();
+  [rows[1], rows[2]] = [rows[2], rows[1]];
+  rows[1].sourceArrayIndex = 0;
+  rows[2].sourceArrayIndex = 1;
+});
+rejectsChange('template50Lower', 'duplicate material slot', 'T50_LOWER_CANONICAL', (_, levels, rows) => {
+  rows.find(row => row.levelUpInfoId === 247 && row.sourceArrayIndex === 1).sourceArrayIndex = 0;
+});
+process.stdout.write('Template 50 lower material references: PASS (5 levels, 12 rows, 7 rejection cases)\n');
