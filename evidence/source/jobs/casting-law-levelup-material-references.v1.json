@@ -6622,5 +6622,114 @@
         ]
       }
     ]
+  },
+  "template10Upper": {
+    "levelRecords": [
+      {
+        "templateId": 10,
+        "templateSourceArrayIndex": 5,
+        "levelUpInfoId": 10046,
+        "sourceArrayIndex": 295,
+        "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10046",
+        "field": "LevelupMaterialsCost",
+        "rawValue": [
+          {
+            "GoodsType": 6,
+            "Id": 3308,
+            "Count": 8
+          }
+        ]
+      },
+      {
+        "templateId": 10,
+        "templateSourceArrayIndex": 6,
+        "levelUpInfoId": 10047,
+        "sourceArrayIndex": 296,
+        "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10047",
+        "field": "LevelupMaterialsCost",
+        "rawValue": [
+          {
+            "GoodsType": 6,
+            "Id": 3309,
+            "Count": 4
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3308,
+            "Count": 10
+          }
+        ]
+      },
+      {
+        "templateId": 10,
+        "templateSourceArrayIndex": 7,
+        "levelUpInfoId": 10048,
+        "sourceArrayIndex": 297,
+        "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10048",
+        "field": "LevelupMaterialsCost",
+        "rawValue": [
+          {
+            "GoodsType": 6,
+            "Id": 3309,
+            "Count": 6
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3308,
+            "Count": 12
+          }
+        ]
+      },
+      {
+        "templateId": 10,
+        "templateSourceArrayIndex": 8,
+        "levelUpInfoId": 10049,
+        "sourceArrayIndex": 298,
+        "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10049",
+        "field": "LevelupMaterialsCost",
+        "rawValue": [
+          {
+            "GoodsType": 6,
+            "Id": 3310,
+            "Count": 4
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3309,
+            "Count": 8
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3308,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "templateId": 10,
+        "templateSourceArrayIndex": 9,
+        "levelUpInfoId": 10050,
+        "sourceArrayIndex": 299,
+        "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10050",
+        "field": "LevelupMaterialsCost",
+        "rawValue": [
+          {
+            "GoodsType": 6,
+            "Id": 3310,
+            "Count": 5
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3309,
+            "Count": 10
+          },
+          {
+            "GoodsType": 6,
+            "Id": 3308,
+            "Count": 20
+          }
+        ]
+      }
+    ]
   }
 }
