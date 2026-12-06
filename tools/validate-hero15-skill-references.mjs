@@ -167,6 +167,7 @@ const acquisitionCanonical = 'canonical/hero-job-level-skill-acquisition-referen
 const acquisitionEvidence = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json';
 const internalStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json';
 const fourthStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-54-84.v1.json';
+const matthewStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-matthew.v1.json';
 const eighthStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-99251-99287.v1.json';
 const seventhStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-99201-99250.v1.json';
 const sixthStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-139-99200.v1.json';
@@ -175,7 +176,7 @@ const thirdStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-
 const nextStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-10-11-12-13-14-17-18-19-20-21.v1.json';
 const primaryStatsLevels = 'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-6-8-raw-stats.v1.json';
 const primaryStatsConnections = 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-5-6-8.json';
-const acquisitionScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287 to ConfigDataSkillInfo.ID.';
+const acquisitionScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 1, 3–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287 to ConfigDataSkillInfo.ID.';
 const acquisitionSource = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide',
   commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
@@ -794,7 +795,27 @@ const eighthPacket = {
   },
 };
 
-const acquisitionPackets = [pilotPacket, nextPacket, thirdPacket, fourthPacket, fifthPacket, sixthPacket, seventhPacket, eighthPacket];
+const matthewPacket = {
+  path: 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-matthew.v1.json',
+  heroes: [1],
+  positiveSlots: [
+    [112, 10204, 1824], [122, 10301, 1841], [132, 10305, 1846], [142, 10403, 1864],
+    [152, 11701, 1951], [162, 10601, 1884], [171, 10306, 1847], [173, 10309, 1850],
+    [181, 11800, 3277], [183, 10205, 1825], [191, 10405, 1866], [193, 10408, 1869],
+    [201, 11706, 1956], [203, 5028, 1791], [211, 10606, 1889], [213, 5012, 1776],
+  ],
+  hashes: {
+    heroInfo: '575b340bca74946bb70c902c4f76928d77a4fc6b4892b78bfe60ec55cde397a5',
+    connections: '889007424aacb8629259b271126aae533c0c80e682d5763aad18355e9902d1bf',
+    levelPositions: 'd4dd81cd6085f264dc468c6ec248ba6a7a3d7d8a89f668acbfde0aa97fd523c9',
+    levels: '817e8d7fd0ea6405af3518433b5275c029f4140fd8945723d9d70a855d67f439',
+    skills: 'b99eb8673caec3b54622413a4d5704dbb9835d76a11c793b2c102efe7a0a4751',
+    relations: 'b16994badc52be080b2b06b1bbb82268ed9ca0134f8e4062d3b6ff8173e268de',
+    records: '6ed354ef92b7ffef84e87bc0504b9f28f7ea0bd4e1f4a4c642557e19a84ecd61',
+  },
+};
+
+const acquisitionPackets = [pilotPacket, nextPacket, thirdPacket, fourthPacket, fifthPacket, sixthPacket, seventhPacket, eighthPacket, matthewPacket];
 const projectionHash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 function validateAcquisitionPacket(packet, evidence, registry, relations, statsSources) {
@@ -809,6 +830,7 @@ function validateAcquisitionPacket(packet, evidence, registry, relations, statsS
   check(projectionHash(heroInfo) === packet.hashes.heroInfo, 'ACQUISITION_HERO', 'Normal HeroInfo excerpts changed');
 
   const providers = new Map([
+    [1, 'hero-job-connection-presentation-1-3-10-25'],
     [3, 'hero-job-connection-presentation-1-3-10-25'], [4, 'hero-job-connection-presentation-hero-4'],
     [5, 'hero-job-connection-slice'], [6, 'hero-job-connection-slice'], [7, 'hero-job-connection-presentation-hero-7'],
     [8, 'hero-job-connection-slice'], [9, 'hero-job-connection-presentation-batch-5'], [10, 'hero-job-connection-presentation-1-3-10-25'],
@@ -1152,10 +1174,10 @@ function validateAcquisitionPacket(packet, evidence, registry, relations, statsS
 const sourceIndex = records => new Map(records.map((row, index) => [row.ID, { row, index }]));
 
 async function validateInternalAcquisitions(root) {
-  const [canonical, registry, relations, primary, internal, primaryLevels, primaryConnections, rawPilot, rawNext, rawThird, rawFourth, rawFifth, rawSixth, rawSeventh, rawEighth] =
+  const [canonical, registry, relations, primary, internal, primaryLevels, primaryConnections, rawPilot, rawNext, rawThird, rawFourth, rawFifth, rawSixth, rawSeventh, rawEighth, rawMatthew] =
     await Promise.all([acquisitionCanonical, 'canonical/hero-identities.v1.json', 'canonical/hero-job-relations.v1.json',
       'canonical/hero-job-level-raw-stats.v1.json', 'canonical/hero-job-level-raw-stats-internal.v1.json',
-      primaryStatsLevels, primaryStatsConnections, internalStatsEvidence, nextStatsEvidence, thirdStatsEvidence, fourthStatsEvidence, fifthStatsEvidence, sixthStatsEvidence, seventhStatsEvidence, eighthStatsEvidence].map(path => read(root, path)));
+      primaryStatsLevels, primaryStatsConnections, internalStatsEvidence, nextStatsEvidence, thirdStatsEvidence, fourthStatsEvidence, fifthStatsEvidence, sixthStatsEvidence, seventhStatsEvidence, eighthStatsEvidence, matthewStatsEvidence].map(path => read(root, path)));
   exact(canonical, ['schemaVersion', 'scope', 'records'], 'Internal acquisition canonical');
   check(canonical.schemaVersion === 1 && canonical.scope === acquisitionScope, 'ACQUISITION_SOURCE', 'Internal GotSkill scope mismatch');
 
@@ -1170,6 +1192,7 @@ async function validateInternalAcquisitions(root) {
     [[85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138], internal, fifthStatsEvidence, fifthStatsEvidence, rawFifth.connections, rawFifth.levels],
     [[139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 99161, 99162, 99163, 99164, 99165, 99166, 99167, 99168, 99169, 99170, 99171, 99172, 99173, 99174, 99175, 99176, 99177, 99178, 99179, 99180, 99181, 99182, 99183, 99184, 99185, 99186, 99187, 99188, 99189, 99190, 99191, 99192, 99193, 99194, 99195, 99196, 99197, 99198, 99199, 99200], internal, sixthStatsEvidence, sixthStatsEvidence, rawSixth.connections, rawSixth.levels],
     [[99201, 99202, 99203, 99204, 99205, 99206, 99207, 99208, 99209, 99210, 99211, 99212, 99213, 99214, 99215, 99216, 99217, 99218, 99219, 99220, 99221, 99222, 99223, 99224, 99225, 99226, 99227, 99228, 99229, 99230, 99231, 99232, 99233, 99234, 99235, 99236, 99237, 99238, 99239, 99240, 99241, 99242, 99243, 99244, 99245, 99246, 99247, 99248, 99249, 99250], internal, seventhStatsEvidence, seventhStatsEvidence, rawSeventh.connections, rawSeventh.levels],
+    [[1], internal, matthewStatsEvidence, matthewStatsEvidence, rawMatthew.connections, rawMatthew.levels],
     [[99251, 99252, 99253, 99254, 99255, 99256, 99257, 99258, 99259, 99260, 99261, 99262, 99263, 99264, 99265, 99266, 99267, 99268, 99269, 99270, 99271, 99272, 99273, 99274, 99275, 99276, 99277, 99278, 99279, 99280, 99281, 99282, 99283, 99284, 99285, 99286, 99287], internal, eighthStatsEvidence, eighthStatsEvidence, rawEighth.connections, rawEighth.levels],
   ]) {
     const inputs = { connectionPath, levelPath, connections: sourceIndex(connections), levels: sourceIndex(levels) };
