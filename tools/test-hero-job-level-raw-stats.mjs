@@ -6,6 +6,7 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadAndValidateInternalJobLevelRawStats, validateHero15JobLevelRawStats, validateHeroJobLevelRawStats } from './validate-hero-job-level-raw-stats.mjs';
+import { load as loadHero15JobLevels, render as renderHero15JobLevels, OUTPUT as hero15JobLevelOutput } from './hero-15-job-level-internal.mjs';
 import { projectHeroJobLevelSourceStats } from './generate.mjs';
 import { extractFunction } from './test-app-function-source.mjs';
 import { runInNewContext } from 'node:vm';
@@ -163,20 +164,40 @@ assert.ok(!uiFunction.includes('innerHTML'), 'raw source fields are rendered thr
 // The required CI step runs this test from the candidate checkout.
 const cli = execFileSync(process.execPath, ['tools/validate-hero-job-level-raw-stats.mjs'], { cwd: root, encoding: 'utf8' });
 assert.match(cli, /Hero JobLevel raw stats: PASS \(18 normal JobConnections, 75 JobLevel records/);
-assert.match(cli, /Internal Hero JobLevel raw stats: PASS \(32 normal JobConnections, 129 JobLevel records\)/);
+assert.match(cli, /Internal Hero JobLevel raw stats: PASS \(91 normal JobConnections, 374 JobLevel records\)/);
 process.stdout.write(cli);
 
 const internalCanonical = 'canonical/hero-job-level-raw-stats-internal.v1.json';
 const internalEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json';
+const nextEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-10-11-12-13-14-17-18-19-20-21.v1.json';
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+
+function assertInternalCoverage(records, summary) {
+  const paths = [...new Set(records.map(row => row.provenance.jobLevel.split('#')[0]))];
+  assert.deepEqual(paths, [internalEvidence, nextEvidence], 'Required internal evidence packets');
+  assert.deepEqual(summary, { connectionCount: 91, jobLevelCount: 374 });
+  const pilot = records.slice(0, 129);
+  const next = records.slice(129);
+  assert.deepEqual([pilot.length, next.length], [129, 245]);
+  assert.equal(digest(JSON.stringify(pilot)), '104fa5973d99d2c5fd4e83122e50a87e03b080d8fd4cfef173ae9c2d5276ef6b');
+  assert.equal(digest(JSON.stringify(next)), '634ce0cb6eae0a8ee943a37425a71e615bd6c6dc0fa1e828427827a747de7f60');
+  assert.equal(digest(JSON.stringify(records)), 'a7a28db604f993821ef0a7c52980811007ba9bb075b4fb14d5705e8be5db7563');
+}
+assertInternalCoverage((await json(internalCanonical)).records, await loadAndValidateInternalJobLevelRawStats(root));
+assert.equal(digest(await readFile('generated/hero-slice.v1.json')), '14eda57d80deea846e39c8d6de3ca5e4e8df0cd8412495f6e1ec8a8f4c4005cc');
+const hero15Bytes = renderHero15JobLevels(await loadHero15JobLevels(root));
+assert.equal(hero15Bytes, await readFile(hero15JobLevelOutput, 'utf8'));
+assert.equal(digest(hero15Bytes), '6a37f381de0f12c9a0a1a1bea15fe5127906e96441758f9885bce222369a9792');
+
 const scratch = await mkdtemp(join(tmpdir(), 'raw-joblevel-'));
 try {
-  for (const path of [internalCanonical, internalEvidence, 'canonical/hero-job-level-raw-stats.v1.json',
+  for (const path of [internalCanonical, internalEvidence, nextEvidence, 'canonical/hero-job-level-raw-stats.v1.json',
     'canonical/hero-identities.v1.json', 'canonical/hero-job-relations.v1.json']) {
     const target = resolve(scratch, path);
     await mkdir(dirname(target), { recursive: true });
     await copyFile(resolve(root, path), target);
   }
-  for (const path of [internalCanonical, internalEvidence]) {
+  for (const path of [internalCanonical, internalEvidence, nextEvidence]) {
     const target = resolve(scratch, path);
     await unlink(target);
     await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), { code: 'ENOENT', path: target });
@@ -210,6 +231,47 @@ try {
   excerpt.recordIndex = 194;
   await writeFile(resolve(scratch, internalEvidence), JSON.stringify(changedPosition));
   await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), /Internal physical JobLevel row mismatch for 312/);
+  rejected++;
+  await copyFile(resolve(root, internalEvidence), resolve(scratch, internalEvidence));
+
+  const nextSlots = await json(nextEvidence);
+  const connection101 = nextSlots.connections.find(row => row.ID === 101);
+  assert.deepEqual(connection101.JobLevels_ID, [1011, 1012, 1013, 1014]);
+  connection101.JobLevels_ID.splice(2, 2, 1014, 1013);
+  await writeFile(resolve(scratch, nextEvidence), JSON.stringify(nextSlots));
+  await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), /Internal JobLevels_ID slot mismatch for connection 101/);
+  rejected++;
+
+  const nextPosition = await json(nextEvidence);
+  const level1013 = nextPosition.levels.find(row => row.ID === 1013);
+  assert.equal(level1013.recordIndex, 420);
+  level1013.recordIndex = 421;
+  await writeFile(resolve(scratch, nextEvidence), JSON.stringify(nextPosition));
+  await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), /Internal physical JobLevel row mismatch for 1013/);
+  rejected++;
+  await copyFile(resolve(root, nextEvidence), resolve(scratch, nextEvidence));
+
+  const nextCanonical = await json(internalCanonical);
+  const changedStats = nextCanonical.records.find(row => row.jobLevelId === 1013).rawStats;
+  assert.equal(changedStats.HP_INI, 395);
+  changedStats.HP_INI = 396;
+  await writeFile(resolve(scratch, internalCanonical), JSON.stringify(nextCanonical));
+  await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), /Ordered internal canonical differs from exact JobLevel source rows/);
+  rejected++;
+
+  // A candidate could drop the second admission and its matching canonical tail together.
+  const moduleSource = await readFile(resolve(root, 'tools/validate-hero-job-level-raw-stats.mjs'), 'utf8');
+  const pilotOnlySource = moduleSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET];');
+  assert.notEqual(pilotOnlySource, moduleSource);
+  const pilotOnlyPath = resolve(scratch, 'pilot-only.mjs');
+  await writeFile(pilotOnlyPath, pilotOnlySource);
+  const pilotOnly = await import(pathToFileURL(pilotOnlyPath).href);
+  const shortened = await json(internalCanonical);
+  shortened.records = shortened.records.slice(0, 129);
+  await writeFile(resolve(scratch, internalCanonical), JSON.stringify(shortened));
+  const shortenedResult = await pilotOnly.loadAndValidateInternalJobLevelRawStats(scratch);
+  assert.deepEqual(shortenedResult, { connectionCount: 32, jobLevelCount: 129 });
+  assert.throws(() => assertInternalCoverage(shortened.records, shortenedResult), /Required internal evidence packets/);
   rejected++;
 } finally {
   await rm(scratch, { recursive: true, force: true });
