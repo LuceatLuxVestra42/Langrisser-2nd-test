@@ -125,6 +125,7 @@ try {
     ['evidence/source/jobs/hero-job-advancement-normal-132-148-99161-99173.v1.json', '06cf9a3eba4a26bfa78f89869583eeacd1088a3db97cb8e72b8fb09c981fc851'],
     ['evidence/source/jobs/hero-job-advancement-normal-99174-99203.v1.json', 'b556c46e00b84552e29adb94d71f9631f5772ba2f42d05fea456d01b4c1863e6'],
     ['evidence/source/jobs/hero-job-advancement-normal-99204-99233.v1.json', 'f5137d0f1303d1a243eb779c801d22d024581916356b100e4d66d24994ff8e9c'],
+    ['evidence/source/jobs/hero-job-advancement-normal-99234-99263.v1.json', '3a65953e7964245cbaa284921bee99ef47af74c64ce856eb789c4bc569d19ccd'],
   ]) {
     const advancementEvidence = JSON.parse(await readFile(join(repo, path), 'utf8'));
     const advancementConnections = new Map(advancementEvidence.connections.map(row => [row.ID, row]));
