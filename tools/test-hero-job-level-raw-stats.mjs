@@ -164,7 +164,7 @@ assert.ok(!uiFunction.includes('innerHTML'), 'raw source fields are rendered thr
 // The required CI step runs this test from the candidate checkout.
 const cli = execFileSync(process.execPath, ['tools/validate-hero-job-level-raw-stats.mjs'], { cwd: root, encoding: 'utf8' });
 assert.match(cli, /Hero JobLevel raw stats: PASS \(18 normal JobConnections, 75 JobLevel records/);
-assert.match(cli, /Internal Hero JobLevel raw stats: PASS \(1191 normal JobConnections, 4968 JobLevel records\)/);
+assert.match(cli, /Internal Hero JobLevel raw stats: PASS \(1352 normal JobConnections, 5637 JobLevel records\)/);
 process.stdout.write(cli);
 
 const internalCanonical = 'canonical/hero-job-level-raw-stats-internal.v1.json';
@@ -175,20 +175,22 @@ const fourthEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-norm
 const fifthEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-85-138.v1.json';
 const sixthEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-139-99200.v1.json';
 const seventhEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-99201-99250.v1.json';
+const eighthEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-99251-99287.v1.json';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function assertInternalCoverage(records, summary) {
   const paths = [...new Set(records.map(row => row.provenance.jobLevel.split('#')[0]))];
-  assert.deepEqual(paths, [internalEvidence, nextEvidence, thirtyEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence], 'Required internal evidence packets');
-  assert.deepEqual(summary, { connectionCount: 1191, jobLevelCount: 4968 });
+  assert.deepEqual(paths, [internalEvidence, nextEvidence, thirtyEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence, eighthEvidence], 'Required internal evidence packets');
+  assert.deepEqual(summary, { connectionCount: 1352, jobLevelCount: 5637 });
   const pilot = records.slice(0, 129);
   const next = records.slice(129, 374);
   const thirty = records.slice(374, 1066);
   const fourth = records.slice(1066, 1752);
   const fifth = records.slice(1752, 2890);
   const sixth = records.slice(2890, 3972);
-  const seventh = records.slice(3972);
-  assert.deepEqual([pilot.length, next.length, thirty.length, fourth.length, fifth.length, sixth.length, seventh.length], [129, 245, 692, 686, 1138, 1082, 996]);
+  const seventh = records.slice(3972, 4968);
+  const eighth = records.slice(4968);
+  assert.deepEqual([pilot.length, next.length, thirty.length, fourth.length, fifth.length, sixth.length, seventh.length, eighth.length], [129, 245, 692, 686, 1138, 1082, 996, 669]);
   assert.equal(digest(JSON.stringify(pilot)), '104fa5973d99d2c5fd4e83122e50a87e03b080d8fd4cfef173ae9c2d5276ef6b');
   assert.equal(digest(JSON.stringify(next)), '634ce0cb6eae0a8ee943a37425a71e615bd6c6dc0fa1e828427827a747de7f60');
   assert.equal(digest(JSON.stringify(records.slice(0, 374))), 'a7a28db604f993821ef0a7c52980811007ba9bb075b4fb14d5705e8be5db7563');
@@ -201,7 +203,9 @@ function assertInternalCoverage(records, summary) {
   assert.equal(digest(JSON.stringify(sixth)), '141a2986e064fd2ae2c30ece267874f5a1c1421beccd94b99914bae27cd4b923');
   assert.equal(digest(JSON.stringify(records.slice(0, 3972))), '2a631a508d3a0b4b4042aa9d891cdff2401331f9dde44642bcf9fad6144e163b');
   assert.equal(digest(JSON.stringify(seventh)), '0b8750d37b5fd435979fb47873ab80b167c7aac81ed929be1156e51a882dd496');
-  assert.equal(digest(JSON.stringify(records)), 'b5666efd13c61fe6deb586bda57ff373443ba684041529ae81c8636a7422c51a');
+  assert.equal(digest(JSON.stringify(records.slice(0, 4968))), 'b5666efd13c61fe6deb586bda57ff373443ba684041529ae81c8636a7422c51a');
+  assert.equal(digest(JSON.stringify(eighth)), 'adf2bb2447788101fc67753fc28d903e72d2b4e6003b8a50d4f0367a49dacd42');
+  assert.equal(digest(JSON.stringify(records)), 'fcddf4b546d9595d4a0d40178781f38fcd24b9983ee69ee276b6a597580d749a');
 }
 assertInternalCoverage((await json(internalCanonical)).records, await loadAndValidateInternalJobLevelRawStats(root));
 assert.equal(digest(await readFile('generated/hero-slice.v1.json')), '14eda57d80deea846e39c8d6de3ca5e4e8df0cd8412495f6e1ec8a8f4c4005cc');
@@ -211,13 +215,13 @@ assert.equal(digest(hero15Bytes), '6a37f381de0f12c9a0a1a1bea15fe5127906e96441758
 
 const scratch = await mkdtemp(join(tmpdir(), 'raw-joblevel-'));
 try {
-  for (const path of [internalCanonical, internalEvidence, nextEvidence, thirtyEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence, 'canonical/hero-job-level-raw-stats.v1.json',
+  for (const path of [internalCanonical, internalEvidence, nextEvidence, thirtyEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence, eighthEvidence, 'canonical/hero-job-level-raw-stats.v1.json',
     'canonical/hero-identities.v1.json', 'canonical/hero-job-relations.v1.json']) {
     const target = resolve(scratch, path);
     await mkdir(dirname(target), { recursive: true });
     await copyFile(resolve(root, path), target);
   }
-  for (const path of [internalCanonical, internalEvidence, nextEvidence, thirtyEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence]) {
+  for (const path of [internalCanonical, internalEvidence, nextEvidence, thirtyEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence, eighthEvidence]) {
     const target = resolve(scratch, path);
     await unlink(target);
     await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), { code: 'ENOENT', path: target });
@@ -302,7 +306,7 @@ try {
   rejected++;
 
   const source = await readFile(resolve(root, 'tools/validate-hero-job-level-raw-stats.mjs'), 'utf8');
-  const twoPacketSource = source.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET];');
+  const twoPacketSource = source.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET];');
   assert.notEqual(twoPacketSource, source);
   const twoPacketPath = resolve(scratch, 'two-packet.mjs');
   await writeFile(twoPacketPath, twoPacketSource);
@@ -338,7 +342,7 @@ try {
   rejected++;
 
   const fourthSource = await readFile(resolve(root, 'tools/validate-hero-job-level-raw-stats.mjs'), 'utf8');
-  const threePacketSource = fourthSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET];');
+  const threePacketSource = fourthSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET];');
   assert.notEqual(threePacketSource, fourthSource);
   const threePacketPath = resolve(scratch, 'three-packet.mjs');
   await writeFile(threePacketPath, threePacketSource);
@@ -374,7 +378,7 @@ try {
   rejected++;
 
   const fifthSource = await readFile(resolve(root, 'tools/validate-hero-job-level-raw-stats.mjs'), 'utf8');
-  const fourPacketSource = fifthSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET];');
+  const fourPacketSource = fifthSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET];');
   assert.notEqual(fourPacketSource, fifthSource);
   const fourPacketPath = resolve(scratch, 'four-packet.mjs');
   await writeFile(fourPacketPath, fourPacketSource);
@@ -410,7 +414,7 @@ try {
   rejected++;
 
   const sixthSource = await readFile(resolve(root, 'tools/validate-hero-job-level-raw-stats.mjs'), 'utf8');
-  const fivePacketSource = sixthSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET];');
+  const fivePacketSource = sixthSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET];');
   assert.notEqual(fivePacketSource, sixthSource);
   const fivePacketPath = resolve(scratch, 'five-packet.mjs');
   await writeFile(fivePacketPath, fivePacketSource);
@@ -446,7 +450,7 @@ try {
   rejected++;
 
   const seventhSource = await readFile(resolve(root, 'tools/validate-hero-job-level-raw-stats.mjs'), 'utf8');
-  const sixPacketSource = seventhSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET];');
+  const sixPacketSource = seventhSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET];');
   assert.notEqual(sixPacketSource, seventhSource);
   const sixPacketPath = resolve(scratch, 'six-packet.mjs');
   await writeFile(sixPacketPath, sixPacketSource);
@@ -459,9 +463,45 @@ try {
   assert.throws(() => assertInternalCoverage(withoutSeventh.records, sixPacketResult), /Required internal evidence packets/);
   rejected++;
 
+  await copyFile(resolve(root, internalCanonical), resolve(scratch, internalCanonical));
+  const eighthSlots = await json(eighthEvidence);
+  const connection992510 = eighthSlots.connections.find(row => row.ID === 992510).JobLevels_ID;
+  assert.deepEqual(connection992510, [9925101, 9925102, 9925103]);
+  connection992510[2] = 9925104;
+  await writeFile(resolve(scratch, eighthEvidence), JSON.stringify(eighthSlots));
+  await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), /Internal JobLevels_ID slot mismatch for connection 992510/);
+  rejected++;
+  const eighthPosition = await json(eighthEvidence);
+  assert.equal(eighthPosition.levels.find(row => row.ID === 9925103).recordIndex, 6333);
+  eighthPosition.levels.find(row => row.ID === 9925103).recordIndex = 6334;
+  await writeFile(resolve(scratch, eighthEvidence), JSON.stringify(eighthPosition));
+  await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), /Internal physical JobLevel row mismatch for 9925103/);
+  rejected++;
+  await copyFile(resolve(root, eighthEvidence), resolve(scratch, eighthEvidence));
+  const eighthCanonical = await json(internalCanonical);
+  assert.equal(eighthCanonical.records.find(row => row.jobLevelId === 9925103).rawStats.HP_INI, 292);
+  eighthCanonical.records.find(row => row.jobLevelId === 9925103).rawStats.HP_INI = 293;
+  await writeFile(resolve(scratch, internalCanonical), JSON.stringify(eighthCanonical));
+  await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), /Ordered internal canonical differs from exact JobLevel source rows/);
+  rejected++;
+
+  const eighthSource = await readFile(resolve(root, 'tools/validate-hero-job-level-raw-stats.mjs'), 'utf8');
+  const sevenPacketSource = eighthSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET];');
+  assert.notEqual(sevenPacketSource, eighthSource);
+  const sevenPacketPath = resolve(scratch, 'seven-packet.mjs');
+  await writeFile(sevenPacketPath, sevenPacketSource);
+  const sevenPacket = await import(pathToFileURL(sevenPacketPath).href);
+  const withoutEighth = await json(internalCanonical);
+  withoutEighth.records = withoutEighth.records.slice(0, 4968);
+  await writeFile(resolve(scratch, internalCanonical), JSON.stringify(withoutEighth));
+  const sevenPacketResult = await sevenPacket.loadAndValidateInternalJobLevelRawStats(scratch);
+  assert.deepEqual(sevenPacketResult, { connectionCount: 1191, jobLevelCount: 4968 });
+  assert.throws(() => assertInternalCoverage(withoutEighth.records, sevenPacketResult), /Required internal evidence packets/);
+  rejected++;
+
   // A candidate could drop the second admission and its matching canonical tail together.
   const moduleSource = await readFile(resolve(root, 'tools/validate-hero-job-level-raw-stats.mjs'), 'utf8');
-  const pilotOnlySource = moduleSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET];');
+  const pilotOnlySource = moduleSource.replace('const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET];', 'const INTERNAL_PACKETS = [PILOT_PACKET];');
   assert.notEqual(pilotOnlySource, moduleSource);
   const pilotOnlyPath = resolve(scratch, 'pilot-only.mjs');
   await writeFile(pilotOnlyPath, pilotOnlySource);
