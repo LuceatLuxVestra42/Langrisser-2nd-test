@@ -112,6 +112,32 @@ try {
     await mutateAndExpectFailure('canonical/hero-job-advancement-relations.v1.json', doc => mutate(doc.records),
       label, /Direct advancement union differs from source endpoints or locators/);
   }
+  const advancementSource = 'evidence/source/jobs/hero-job-advancement-normal-3-14-17-34.v1.json';
+  // Compare the admitted memberships after the normal semantic validator has checked each owner.
+  const [advancementEvidence, registry, memberships] = await Promise.all([
+    advancementSource, 'canonical/hero-identities.v1.json', 'canonical/hero-job-relations.v1.json',
+  ].map(path => readFile(join(repo, path), 'utf8').then(JSON.parse)));
+  const advancementConnections = new Map(advancementEvidence.connections.map(row => [row.ID, row]));
+  const membershipLocators = [];
+  for (const hero of advancementEvidence.heroInfo) {
+    assert.equal(registry.records[hero.registryIndex].heroId, hero.heroId, 'Advancement registry position mismatch');
+    for (const id of [hero.JobConnection_ID, ...hero.UseableJobConnections_ID]) {
+      const jobId = advancementConnections.get(id).Job_ID;
+      const matches = memberships.records.filter(row => row.heroId === hero.heroId && row.jobId === jobId);
+      assert.equal(matches.length, 1, 'Advancement Hero/Job relation mismatch');
+      assert.equal(matches[0].provenance.split('#')[1], 'heroId=' + hero.heroId + '&connectionId=' + id,
+        'Advancement Hero/Connection attribution mismatch');
+      membershipLocators.push(matches[0].provenance);
+    }
+  }
+  assert.equal(createHash('sha256').update(JSON.stringify(membershipLocators)).digest('hex'),
+    '67c3e91e902dcc5df73ec49997adeb6307ba8a593408cf1b65b42530d563808c', 'Advancement relation provenance');
+  await mutateAndExpectFailure(advancementSource,
+    doc => { doc.connections.find(row => row.ID === 35).PreJobConnectionList[0] = 123; },
+    'foreign predecessor with the same Job', /Advancement predecessor is outside Hero 3 membership: 35\[0\]=123/);
+  await mutateAndExpectFailure(advancementSource,
+    doc => { doc.connections.find(row => row.ID === 35).PreJobConnectionList[0] = 34; },
+    'wrong predecessor inside Hero membership', /Advancement source slot mismatch: Hero 3 connection 35\[0\] expected 33/);
   const relationPath = 'canonical/hero-job-relations.v1.json';
   const identityPath = 'canonical/hero-identities.v1.json';
   const identityEvidencePath = 'evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json';
