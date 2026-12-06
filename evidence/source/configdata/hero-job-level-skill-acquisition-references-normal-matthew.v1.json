@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "files": [
+      {
+        "path": "data/configdata/ConfigDataHeroInfo.json",
+        "blob": "728daab3370f0c7779449663ea02e638677944d4",
+        "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+      },
+      {
+        "path": "data/configdata/ConfigDataJobConnectionInfo.json",
+        "blob": "cdad8d6fda6edd30c92fbcda53e0f63af1903139",
+        "sha256": "990009e6d751920173a7ec5aea47a8c89954aa7dacb7ef13c9ab40bbc6b6bb3a"
+      },
+      {
+        "path": "data/configdata/ConfigDataJobLevelInfo.json",
+        "blob": "e9c978f78a96372db6e7b142512b69a8d0ab3182",
+        "sha256": "0f02531a2b4244683b6a56f7d7b8ce607bf454f324a45312f20569983d2ed948"
+      },
+      {
+        "path": "data/configdata/ConfigDataSkillInfo.json",
+        "blob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19",
+        "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741"
+      }
+    ]
+  },
+  "fieldContract": {
+    "path": "data/metadata/dump.cs",
+    "blob": "201bc8004792d13c52a26afc79f73e5ed8d1c2ac",
+    "sha256": "15f2030df8a0d3f9363adfe67113b01065eb70166c13a08f04a96d5e5edb2e31",
+    "field": "ConfigDataJobLevelInfo.GotSkill_ID",
+    "fieldNumber": 28,
+    "resolver": "m_gotSkillInfo",
+    "endpoint": "ConfigDataSkillInfo.ID",
+    "endpointFieldNumber": 2,
+    "meaningSource": {
+      "path": "data/hero-skill-acquisition-stage4-4.v1.json",
+      "blob": "afdabed9f82a401f50ed344e5ee4877bbc024f9c",
+      "status": "validated-review"
+    }
+  },
+  "heroInfo": [
+    {
+      "recordIndex": 1,
+      "ID": 1,
+      "Useable": true,
+      "JobConnection_ID": 10,
+      "UseableJobConnections_ID": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "recordIndex": 0,
+      "ID": 10,
+      "Job_ID": 299,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        101,
+        102
+      ]
+    },
+    {
+      "recordIndex": 1,
+      "ID": 11,
+      "Job_ID": 201,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        111,
+        112,
+        113
+      ]
+    },
+    {
+      "recordIndex": 2,
+      "ID": 12,
+      "Job_ID": 303,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        121,
+        122,
+        123,
+        124
+      ]
+    },
+    {
+      "recordIndex": 3,
+      "ID": 13,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        131,
+        132,
+        133,
+        134
+      ]
+    },
+    {
+      "recordIndex": 4,
+      "ID": 14,
+      "Job_ID": 403,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        141,
+        142,
+        143,
+        144
+      ]
+    },
+    {
+      "recordIndex": 5,
+      "ID": 15,
+      "Job_ID": 1102,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        151,
+        152,
+        153,
+        154
+      ]
+    },
+    {
+      "recordIndex": 6,
+      "ID": 16,
+      "Job_ID": 602,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        161,
+        162,
+        163,
+        164
+      ]
+    },
+    {
+      "recordIndex": 7,
+      "ID": 17,
+      "Job_ID": 307,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        171,
+        172,
+        173,
+        174,
+        175
+      ]
+    },
+    {
+      "recordIndex": 8,
+      "ID": 18,
+      "Job_ID": 206,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        181,
+        182,
+        183,
+        184,
+        185
+      ]
+    },
+    {
+      "recordIndex": 9,
+      "ID": 19,
+      "Job_ID": 405,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        191,
+        192,
+        193,
+        194,
+        195
+      ]
+    },
+    {
+      "recordIndex": 10,
+      "ID": 20,
+      "Job_ID": 1104,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        201,
+        202,
+        203,
+        204,
+        205
+      ]
+    },
+    {
+      "recordIndex": 11,
+      "ID": 21,
+      "Job_ID": 604,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        211,
+        212,
+        213,
+        214,
+        215
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "recordIndex": 126,
+      "ID": 101
+    },
+    {
+      "recordIndex": 127,
+      "ID": 102
+    },
+    {
+      "recordIndex": 131,
+      "ID": 111
+    },
+    {
+      "recordIndex": 132,
+      "ID": 112,
+      "GotSkill_ID": 10204
+    },
+    {
+      "recordIndex": 133,
+      "ID": 113
+    },
+    {
+      "recordIndex": 136,
+      "ID": 121
+    },
+    {
+      "recordIndex": 137,
+      "ID": 122,
+      "GotSkill_ID": 10301
+    },
+    {
+      "recordIndex": 138,
+      "ID": 123
+    },
+    {
+      "recordIndex": 139,
+      "ID": 124
+    },
+    {
+      "recordIndex": 141,
+      "ID": 131
+    },
+    {
+      "recordIndex": 142,
+      "ID": 132,
+      "GotSkill_ID": 10305
+    },
+    {
+      "recordIndex": 143,
+      "ID": 133
+    },
+    {
+      "recordIndex": 144,
+      "ID": 134
+    },
+    {
+      "recordIndex": 146,
+      "ID": 141
+    },
+    {
+      "recordIndex": 147,
+      "ID": 142,
+      "GotSkill_ID": 10403
+    },
+    {
+      "recordIndex": 148,
+      "ID": 143
+    },
+    {
+      "recordIndex": 149,
+      "ID": 144
+    },
+    {
+      "recordIndex": 151,
+      "ID": 151
+    },
+    {
+      "recordIndex": 152,
+      "ID": 152,
+      "GotSkill_ID": 11701
+    },
+    {
+      "recordIndex": 153,
+      "ID": 153
+    },
+    {
+      "recordIndex": 154,
+      "ID": 154
+    },
+    {
+      "recordIndex": 156,
+      "ID": 161
+    },
+    {
+      "recordIndex": 157,
+      "ID": 162,
+      "GotSkill_ID": 10601
+    },
+    {
+      "recordIndex": 158,
+      "ID": 163
+    },
+    {
+      "recordIndex": 159,
+      "ID": 164
+    },
+    {
+      "recordIndex": 161,
+      "ID": 171,
+      "GotSkill_ID": 10306
+    },
+    {
+      "recordIndex": 162,
+      "ID": 172
+    },
+    {
+      "recordIndex": 163,
+      "ID": 173,
+      "GotSkill_ID": 10309
+    },
+    {
+      "recordIndex": 164,
+      "ID": 174
+    },
+    {
+      "recordIndex": 165,
+      "ID": 175
+    },
+    {
+      "recordIndex": 166,
+      "ID": 181,
+      "GotSkill_ID": 11800
+    },
+    {
+      "recordIndex": 167,
+      "ID": 182
+    },
+    {
+      "recordIndex": 168,
+      "ID": 183,
+      "GotSkill_ID": 10205
+    },
+    {
+      "recordIndex": 169,
+      "ID": 184
+    },
+    {
+      "recordIndex": 170,
+      "ID": 185
+    },
+    {
+      "recordIndex": 171,
+      "ID": 191,
+      "GotSkill_ID": 10405
+    },
+    {
+      "recordIndex": 172,
+      "ID": 192
+    },
+    {
+      "recordIndex": 173,
+      "ID": 193,
+      "GotSkill_ID": 10408
+    },
+    {
+      "recordIndex": 174,
+      "ID": 194
+    },
+    {
+      "recordIndex": 175,
+      "ID": 195
+    },
+    {
+      "recordIndex": 176,
+      "ID": 201,
+      "GotSkill_ID": 11706
+    },
+    {
+      "recordIndex": 177,
+      "ID": 202
+    },
+    {
+      "recordIndex": 178,
+      "ID": 203,
+      "GotSkill_ID": 5028
+    },
+    {
+      "recordIndex": 179,
+      "ID": 204
+    },
+    {
+      "recordIndex": 180,
+      "ID": 205
+    },
+    {
+      "recordIndex": 181,
+      "ID": 211,
+      "GotSkill_ID": 10606
+    },
+    {
+      "recordIndex": 182,
+      "ID": 212
+    },
+    {
+      "recordIndex": 183,
+      "ID": 213,
+      "GotSkill_ID": 5012
+    },
+    {
+      "recordIndex": 184,
+      "ID": 214
+    },
+    {
+      "recordIndex": 185,
+      "ID": 215
+    }
+  ],
+  "skills": [
+    {
+      "recordIndex": 1776,
+      "ID": 5012
+    },
+    {
+      "recordIndex": 1791,
+      "ID": 5028
+    },
+    {
+      "recordIndex": 1824,
+      "ID": 10204
+    },
+    {
+      "recordIndex": 1825,
+      "ID": 10205
+    },
+    {
+      "recordIndex": 1841,
+      "ID": 10301
+    },
+    {
+      "recordIndex": 1846,
+      "ID": 10305
+    },
+    {
+      "recordIndex": 1847,
+      "ID": 10306
+    },
+    {
+      "recordIndex": 1850,
+      "ID": 10309
+    },
+    {
+      "recordIndex": 1864,
+      "ID": 10403
+    },
+    {
+      "recordIndex": 1866,
+      "ID": 10405
+    },
+    {
+      "recordIndex": 1869,
+      "ID": 10408
+    },
+    {
+      "recordIndex": 1884,
+      "ID": 10601
+    },
+    {
+      "recordIndex": 1889,
+      "ID": 10606
+    },
+    {
+      "recordIndex": 1951,
+      "ID": 11701
+    },
+    {
+      "recordIndex": 1956,
+      "ID": 11706
+    },
+    {
+      "recordIndex": 3277,
+      "ID": 11800
+    }
+  ]
+}
