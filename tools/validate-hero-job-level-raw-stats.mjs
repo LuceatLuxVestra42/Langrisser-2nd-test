@@ -291,55 +291,129 @@ export async function loadAndValidateHeroJobLevelRawStats(root = process.cwd()) 
 }
 
 const INTERNAL_CANONICAL = 'canonical/hero-job-level-raw-stats-internal.v1.json';
-const INTERNAL_EVIDENCE = 'evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json';
-const INTERNAL_SCOPE = 'Internal raw JobLevel source stats for the Normal JobConnections of Heroes 3, 4, 5, 7, and 9.';
+const INTERNAL_SCOPE = 'Internal raw JobLevel source stats for the Normal JobConnections of Heroes 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, and 21.';
 const INTERNAL_SOURCE_PINS = [
   { path: 'data/configdata/ConfigDataHeroInfo.json', bytes: 16894185, blob: '728daab3370f0c7779449663ea02e638677944d4', sha256: '2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b', count: 28789 },
   HERO_15_SOURCE_PINS.connection, HERO_15_SOURCE_PINS.job, HERO_15_SOURCE_PINS.level,
 ];
 // Connection ID -> ordered [JobLevel ID, physical JobLevelInfo row] pairs.
-const INTERNAL_LEVEL_SLOTS = new Map([
-  [30, [[301, 187], [302, 188]]],
-  [31, [[311, 192], [312, 193], [313, 194]]],
-  [32, [[321, 197], [322, 198], [323, 199], [324, 200]]],
-  [33, [[331, 202], [332, 203], [333, 204], [334, 205]]],
-  [34, [[341, 207], [342, 208], [343, 209], [344, 210]]],
-  [35, [[351, 212], [352, 213], [353, 214], [354, 215], [355, 216]]],
-  [36, [[361, 217], [362, 218], [363, 219], [364, 220], [365, 221]]],
-  [40, [[401, 223], [402, 224]]],
-  [41, [[411, 228], [412, 229], [413, 230]]],
-  [42, [[421, 233], [422, 234], [423, 235], [424, 236]]],
-  [43, [[431, 238], [432, 239], [433, 240], [434, 241]]],
-  [44, [[441, 243], [442, 244], [443, 245], [444, 246]]],
-  [45, [[451, 248], [452, 249], [453, 250], [454, 251], [455, 252]]],
-  [46, [[461, 253], [462, 254], [463, 255], [464, 256], [465, 257]]],
-  [50, [[501, 259], [502, 260], [503, 261]]],
-  [51, [[511, 264], [512, 265], [513, 266], [514, 267]]],
-  [52, [[521, 269], [522, 270], [523, 271], [524, 272]]],
-  [53, [[531, 274], [532, 275], [533, 276], [534, 277]]],
-  [54, [[541, 279], [542, 280], [543, 281], [544, 282], [545, 283]]],
-  [55, [[551, 284], [552, 285], [553, 286], [554, 287], [555, 288]]],
-  [70, [[701, 320], [702, 321], [703, 322]]],
-  [71, [[711, 325], [712, 326], [713, 327], [714, 328]]],
-  [72, [[721, 330], [722, 331], [723, 332], [724, 333]]],
-  [73, [[731, 335], [732, 336], [733, 337], [734, 338]]],
-  [74, [[741, 340], [742, 341], [743, 342], [744, 343], [745, 344]]],
-  [75, [[751, 345], [752, 346], [753, 347], [754, 348], [755, 349]]],
-  [90, [[901, 382], [902, 383], [903, 384]]],
-  [91, [[911, 387], [912, 388], [913, 389], [914, 390]]],
-  [92, [[921, 392], [922, 393], [923, 394], [924, 395]]],
-  [93, [[931, 397], [932, 398], [933, 399], [934, 400]]],
-  [94, [[941, 402], [942, 403], [943, 404], [944, 405], [945, 406]]],
-  [95, [[951, 407], [952, 408], [953, 409], [954, 410], [955, 411]]],
-]);
+const PILOT_PACKET = {
+  path: 'evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json',
+  heroesHash: '9d135b5b59de3759ef71275c24a134ee5c1f56a85e55c881d10214dc6d2a306e',
+  connectionsHash: '302d369de1b7d4401b1803f51b33c55c3ddbcc1b079a4e7eff5bfb53ffad9a30',
+  jobsHash: '60db17f67e63b24b3f76b19d119d5d8543576201e73fe185e63b74a0169518c0',
+  levelsHash: '466b787623309e6ffb1490c0308c10fea66007029544911b03bb9c7ffa3f02a0',
+  locatorsHash: '4115728d8b032e996eb3501da9a2dd280b34874a1786a4573217ee849b1763fc',
+  levelSlots: new Map([
+    [30, [[301, 187], [302, 188]]],
+    [31, [[311, 192], [312, 193], [313, 194]]],
+    [32, [[321, 197], [322, 198], [323, 199], [324, 200]]],
+    [33, [[331, 202], [332, 203], [333, 204], [334, 205]]],
+    [34, [[341, 207], [342, 208], [343, 209], [344, 210]]],
+    [35, [[351, 212], [352, 213], [353, 214], [354, 215], [355, 216]]],
+    [36, [[361, 217], [362, 218], [363, 219], [364, 220], [365, 221]]],
+    [40, [[401, 223], [402, 224]]],
+    [41, [[411, 228], [412, 229], [413, 230]]],
+    [42, [[421, 233], [422, 234], [423, 235], [424, 236]]],
+    [43, [[431, 238], [432, 239], [433, 240], [434, 241]]],
+    [44, [[441, 243], [442, 244], [443, 245], [444, 246]]],
+    [45, [[451, 248], [452, 249], [453, 250], [454, 251], [455, 252]]],
+    [46, [[461, 253], [462, 254], [463, 255], [464, 256], [465, 257]]],
+    [50, [[501, 259], [502, 260], [503, 261]]],
+    [51, [[511, 264], [512, 265], [513, 266], [514, 267]]],
+    [52, [[521, 269], [522, 270], [523, 271], [524, 272]]],
+    [53, [[531, 274], [532, 275], [533, 276], [534, 277]]],
+    [54, [[541, 279], [542, 280], [543, 281], [544, 282], [545, 283]]],
+    [55, [[551, 284], [552, 285], [553, 286], [554, 287], [555, 288]]],
+    [70, [[701, 320], [702, 321], [703, 322]]],
+    [71, [[711, 325], [712, 326], [713, 327], [714, 328]]],
+    [72, [[721, 330], [722, 331], [723, 332], [724, 333]]],
+    [73, [[731, 335], [732, 336], [733, 337], [734, 338]]],
+    [74, [[741, 340], [742, 341], [743, 342], [744, 343], [745, 344]]],
+    [75, [[751, 345], [752, 346], [753, 347], [754, 348], [755, 349]]],
+    [90, [[901, 382], [902, 383], [903, 384]]],
+    [91, [[911, 387], [912, 388], [913, 389], [914, 390]]],
+    [92, [[921, 392], [922, 393], [923, 394], [924, 395]]],
+    [93, [[931, 397], [932, 398], [933, 399], [934, 400]]],
+    [94, [[941, 402], [942, 403], [943, 404], [944, 405], [945, 406]]],
+    [95, [[951, 407], [952, 408], [953, 409], [954, 410], [955, 411]]],
+  ]),
+};
 
-export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd()) {
-  const json = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [canonical, evidence, primary, registry, relations] = await Promise.all([
-    INTERNAL_CANONICAL, INTERNAL_EVIDENCE, CANONICAL_PATH, 'canonical/hero-identities.v1.json', 'canonical/hero-job-relations.v1.json',
-  ].map(json));
-  exactKeys(canonical, ['schemaVersion', 'scope', 'records'], 'Internal canonical');
-  check(canonical.schemaVersion === 1 && canonical.scope === INTERNAL_SCOPE, 'Internal canonical scope mismatch');
+const NEXT_TEN_PACKET = {
+  path: 'evidence/source/configdata/hero-job-level-raw-stats-normal-10-11-12-13-14-17-18-19-20-21.v1.json',
+  heroesHash: '2f4d22660cf233c509847d4d39fb9183d0912eacbcda2ea16aff3b2a3854d3d1',
+  connectionsHash: '203bf88b1f97e3480778b71f0d1650169d357b267de459aa9d032bafc3740684',
+  jobsHash: 'ac8472ec02288f226ef45df337fa61d6d562570049a532fb027ec5f5d1648662',
+  levelsHash: '302350c7ddcc9b1b26848c430f68a645cdeb603cd5108609a6693ec0913884a4',
+  locatorsHash: '5ac9e566a0e5da23bc2c04b1a4a214a1c04f2de923ec0793d4bb2543087bb8d7',
+  levelSlots: new Map([
+    [100, [[1001, 413], [1002, 414], [1003, 415]]],
+    [101, [[1011, 418], [1012, 419], [1013, 420], [1014, 421]]],
+    [102, [[1021, 423], [1022, 424], [1023, 425], [1024, 426]]],
+    [103, [[1031, 428], [1032, 429], [1033, 430], [1034, 431]]],
+    [104, [[1041, 433], [1042, 434], [1043, 435], [1044, 436], [1045, 437]]],
+    [105, [[1051, 438], [1052, 439], [1053, 440], [1054, 441], [1055, 442]]],
+    [110, [[1101, 444], [1102, 445], [1103, 446]]],
+    [111, [[1111, 449], [1112, 450], [1113, 451], [1114, 452]]],
+    [112, [[1121, 454], [1122, 455], [1123, 456], [1124, 457]]],
+    [113, [[1131, 459], [1132, 460], [1133, 461], [1134, 462]]],
+    [114, [[1141, 464], [1142, 465], [1143, 466], [1144, 467], [1145, 468]]],
+    [115, [[1151, 469], [1152, 470], [1153, 471], [1154, 472], [1155, 473]]],
+    [120, [[1201, 475], [1202, 476], [1203, 477]]],
+    [121, [[1211, 480], [1212, 481], [1213, 482], [1214, 483]]],
+    [122, [[1221, 485], [1222, 486], [1223, 487], [1224, 488]]],
+    [123, [[1231, 490], [1232, 491], [1233, 492], [1234, 493]]],
+    [124, [[1241, 495], [1242, 496], [1243, 497], [1244, 498], [1245, 499]]],
+    [125, [[1251, 500], [1252, 501], [1253, 502], [1254, 503], [1255, 504]]],
+    [130, [[1301, 506], [1302, 507], [1303, 508]]],
+    [131, [[1311, 511], [1312, 512], [1313, 513], [1314, 514]]],
+    [132, [[1321, 516], [1322, 517], [1323, 518], [1324, 519]]],
+    [133, [[1331, 521], [1332, 522], [1333, 523], [1334, 524]]],
+    [134, [[1341, 526], [1342, 527], [1343, 528], [1344, 529], [1345, 530]]],
+    [135, [[1351, 531], [1352, 532], [1353, 533], [1354, 534], [1355, 535]]],
+    [140, [[1401, 537], [1402, 538], [1403, 539]]],
+    [141, [[1411, 542], [1412, 543], [1413, 544], [1414, 545]]],
+    [142, [[1421, 547], [1422, 548], [1423, 549], [1424, 550]]],
+    [143, [[1431, 552], [1432, 553], [1433, 554], [1434, 555]]],
+    [144, [[1441, 557], [1442, 558], [1443, 559], [1444, 560], [1445, 561]]],
+    [145, [[1451, 562], [1452, 563], [1453, 564], [1454, 565], [1455, 566]]],
+    [170, [[1701, 628], [1702, 629], [1703, 630]]],
+    [171, [[1711, 633], [1712, 634], [1713, 635], [1714, 636]]],
+    [172, [[1721, 638], [1722, 639], [1723, 640], [1724, 641]]],
+    [173, [[1731, 643], [1732, 644], [1733, 645], [1734, 646]]],
+    [174, [[1741, 648], [1742, 649], [1743, 650], [1744, 651], [1745, 652]]],
+    [175, [[1751, 653], [1752, 654], [1753, 655], [1754, 656], [1755, 657]]],
+    [180, [[1801, 658], [1802, 659], [1803, 660]]],
+    [181, [[1811, 663], [1812, 664], [1813, 665], [1814, 666]]],
+    [182, [[1821, 668], [1822, 669], [1823, 670], [1824, 671]]],
+    [183, [[1831, 673], [1832, 674], [1833, 675], [1834, 676]]],
+    [184, [[1841, 678], [1842, 679], [1843, 680], [1844, 681], [1845, 682]]],
+    [185, [[1851, 683], [1852, 684], [1853, 685], [1854, 686], [1855, 687]]],
+    [190, [[1901, 688], [1902, 689], [1903, 690]]],
+    [191, [[1911, 693], [1912, 694], [1913, 695], [1914, 696]]],
+    [192, [[1921, 698], [1922, 699], [1923, 700], [1924, 701]]],
+    [193, [[1931, 703], [1932, 704], [1933, 705], [1934, 706]]],
+    [194, [[1941, 708], [1942, 709], [1943, 710], [1944, 711], [1945, 712]]],
+    [200, [[2001, 713], [2002, 714], [2003, 715]]],
+    [201, [[2011, 718], [2012, 719], [2013, 720], [2014, 721]]],
+    [202, [[2021, 723], [2022, 724], [2023, 725], [2024, 726]]],
+    [203, [[2031, 728], [2032, 729], [2033, 730], [2034, 731]]],
+    [204, [[2041, 733], [2042, 734], [2043, 735], [2044, 736], [2045, 737]]],
+    [205, [[2051, 738], [2052, 739], [2053, 740], [2054, 741], [2055, 742]]],
+    [210, [[2101, 743], [2102, 744], [2103, 745]]],
+    [211, [[2111, 748], [2112, 749], [2113, 750], [2114, 751]]],
+    [212, [[2121, 753], [2122, 754], [2123, 755], [2124, 756]]],
+    [213, [[2131, 758], [2132, 759], [2133, 760], [2134, 761]]],
+    [214, [[2141, 763], [2142, 764], [2143, 765], [2144, 766], [2145, 767]]],
+    [215, [[2151, 768], [2152, 769], [2153, 770], [2154, 771], [2155, 772]]],
+  ]),
+};
+
+const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET];
+const digest = rows => sha256(JSON.stringify(rows));
+
+function validateInternalPacket(packet, evidence, registry, relations, usedLevelIds) {
   exactKeys(evidence, ['schemaVersion', 'source', 'heroInfo', 'connections', 'jobs', 'levels'], 'Internal evidence');
   const { source, heroInfo, connections, jobs, levels } = evidence;
   exactKeys(source, ['repository', 'commit', 'files'], 'Internal source');
@@ -352,9 +426,7 @@ export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd
       && file.sha256 === pin.sha256 && file.records === pin.count, 'Internal source pin mismatch for ' + pin.path);
   }
 
-  const digest = rows => sha256(JSON.stringify(rows));
-  check(digest(primary.records) === 'dbf82fbea4f336f6810967d996791ce67b5a4d5cc3cedab1b70392a6a2751a53', 'Primary 75 JobLevel rows changed');
-  check(digest(heroInfo) === '9d135b5b59de3759ef71275c24a134ee5c1f56a85e55c881d10214dc6d2a306e', 'Internal HeroInfo selection mismatch');
+  check(digest(heroInfo) === packet.heroesHash, 'Internal HeroInfo selection mismatch');
   const admittedConnections = [];
   const locators = [];
   for (const hero of heroInfo) {
@@ -370,24 +442,23 @@ export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd
       admittedConnections.push({ heroId: hero.heroId, connection, connectionIndex });
     }
   }
-  check(digest(locators) === '4115728d8b032e996eb3501da9a2dd280b34874a1786a4573217ee849b1763fc', 'Internal relation provenance mismatch');
+  check(digest(locators) === packet.locatorsHash, 'Internal relation provenance mismatch');
   for (const { connection } of admittedConnections) {
-    const slots = INTERNAL_LEVEL_SLOTS.get(connection.ID);
+    const slots = packet.levelSlots.get(connection.ID);
     check(same(connection.JobLevels_ID, slots.map(([id]) => id)), 'Internal JobLevels_ID slot mismatch for connection ' + connection.ID);
   }
-  check(digest(connections) === '302d369de1b7d4401b1803f51b33c55c3ddbcc1b079a4e7eff5bfb53ffad9a30', 'Internal JobConnection excerpts mismatch');
-  check(digest(jobs) === '60db17f67e63b24b3f76b19d119d5d8543576201e73fe185e63b74a0169518c0', 'Internal JobInfo excerpts mismatch');
+  check(digest(connections) === packet.connectionsHash, 'Internal JobConnection excerpts mismatch');
+  check(digest(jobs) === packet.jobsHash, 'Internal JobInfo excerpts mismatch');
 
-  const physicalRows = new Map([...INTERNAL_LEVEL_SLOTS.values()].flat());
+  const physicalRows = new Map([...packet.levelSlots.values()].flat());
   for (const level of levels) {
     check(physicalRows.has(level.ID) && level.recordIndex === physicalRows.get(level.ID), 'Internal physical JobLevel row mismatch for ' + level.ID);
     exactKeys(level, ['recordIndex', ...EVIDENCE_FIELDS], 'Internal JobLevel ' + level.ID);
     check(EVIDENCE_FIELDS.every(field => Number.isSafeInteger(level[field])), 'Internal JobLevel integer mismatch for ' + level.ID);
   }
-  check(digest(levels) === '466b787623309e6ffb1490c0308c10fea66007029544911b03bb9c7ffa3f02a0', 'Internal JobLevel excerpts mismatch');
+  check(digest(levels) === packet.levelsHash, 'Internal JobLevel excerpts mismatch');
   const jobIndexes = new Map(jobs.map((row, index) => [row.ID, index]));
   const levelIndexes = new Map(levels.map((row, index) => [row.ID, index]));
-  const usedLevelIds = new Set(primary.records.map(row => row.jobLevelId));
   const expected = [];
   for (const { heroId, connection, connectionIndex } of admittedConnections) {
     const jobIndex = jobIndexes.get(connection.Job_ID);
@@ -401,15 +472,35 @@ export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd
         jobLevelId, jobLevelUpHeroLevel: level.JobLevelUpHeroLevel, rankCode: level.rank_code,
         rawStats: Object.fromEntries(STAT_FIELDS.map(field => [field, level[field]])),
         provenance: {
-          jobLevel: INTERNAL_EVIDENCE + '#/levels/' + levelIndex,
-          jobConnection: INTERNAL_EVIDENCE + '#/connections/' + connectionIndex,
-          job: INTERNAL_EVIDENCE + '#/jobs/' + jobIndex,
+          jobLevel: packet.path + '#/levels/' + levelIndex,
+          jobConnection: packet.path + '#/connections/' + connectionIndex,
+          job: packet.path + '#/jobs/' + jobIndex,
         },
       });
     }
   }
+  return expected;
+}
+
+export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd()) {
+  const json = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
+  const [canonical, primary, registry, relations] = await Promise.all([
+    INTERNAL_CANONICAL, CANONICAL_PATH, 'canonical/hero-identities.v1.json', 'canonical/hero-job-relations.v1.json',
+  ].map(json));
+  exactKeys(canonical, ['schemaVersion', 'scope', 'records'], 'Internal canonical');
+  check(canonical.schemaVersion === 1 && canonical.scope === INTERNAL_SCOPE, 'Internal canonical scope mismatch');
+  check(digest(primary.records) === 'dbf82fbea4f336f6810967d996791ce67b5a4d5cc3cedab1b70392a6a2751a53', 'Primary 75 JobLevel rows changed');
+  const usedLevelIds = new Set(primary.records.map(row => row.jobLevelId));
+  const expected = [];
+  let connectionCount = 0;
+  for (const packet of INTERNAL_PACKETS) {
+    const evidence = await json(packet.path);
+    const rows = validateInternalPacket(packet, evidence, registry, relations, usedLevelIds);
+    expected.push(...rows);
+    connectionCount += evidence.connections.length;
+  }
   check(same(canonical.records, expected), 'Ordered internal canonical differs from exact JobLevel source rows');
-  return { connectionCount: admittedConnections.length, jobLevelCount: expected.length };
+  return { connectionCount, jobLevelCount: expected.length };
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
