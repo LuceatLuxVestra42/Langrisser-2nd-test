@@ -15,7 +15,10 @@ const thirdRaw = 'evidence/source/configdata/hero-job-level-raw-stats-normal-22-
 const fourthEvidence = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-52-103.v1.json';
 const fourthRaw = 'evidence/source/configdata/hero-job-level-raw-stats-normal-54-84.v1.json';
 const fifthRaw = 'evidence/source/configdata/hero-job-level-raw-stats-normal-85-138.v1.json';
+const fifthEvidence = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-104-99168.v1.json';
+const sixthRaw = 'evidence/source/configdata/hero-job-level-raw-stats-normal-139-99200.v1.json';
 const paths=[
+ fifthEvidence, sixthRaw,
  fourthEvidence, fourthRaw, fifthRaw,
  thirdEvidence, thirdRaw,
  nextEvidence, 'evidence/source/configdata/hero-job-level-raw-stats-normal-10-11-12-13-14-17-18-19-20-21.v1.json',
@@ -39,17 +42,19 @@ async function mutate(path,fn,label,pattern){const f=join(repo,path),original=aw
 function assertCoverage(result, records) {
   pass(result, 'candidate skill reference CLI');
   const providers = [...new Set(records.map(row => row.provenance.reference.split('#')[0]))];
-  assert.deepEqual(providers, [acquisitionEvidence, nextEvidence, thirdEvidence, fourthEvidence], 'Required acquisition evidence packets');
-  assert.match(result.stdout, /Internal GotSkill references: PASS \(Heroes=95, Connections=528, slots=2192, references=705\)/);
+  assert.deepEqual(providers, [acquisitionEvidence, nextEvidence, thirdEvidence, fourthEvidence, fifthEvidence], 'Required acquisition evidence packets');
+  assert.match(result.stdout, /Internal GotSkill references: PASS \(Heroes=145, Connections=799, slots=3326, references=1076\)/);
   const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-  assert.equal(records.length, 705);
+  assert.equal(records.length, 1076);
   assert.equal(digest(records.slice(0, 40)), '7fbe046d0ce274204f25822382b0f080db02bdadd65b49130a69f3ecf8b0edbd');
   assert.equal(digest(records.slice(40, 118)), 'e5a355d9f29d5bda0eb42b79c50499a83d75caa034bd212d7ca2f62eb85cbb0c');
   assert.equal(digest(records.slice(0, 118)), '5a646107ce8c4a0a079e536bb579c6937356f911d806b5959beea717776235b5');
   assert.equal(digest(records.slice(118, 336)), '6286966af4dec27850500e711e7a1a443498f6979dbf588f66d1fedcd2325d90');
   assert.equal(digest(records.slice(0, 336)), 'e906fe2567fd5c2e390f885eaa32bed695b1b6bc44644ec289e99bea0ffc68b5');
-  assert.equal(digest(records.slice(336)), 'fa65dd96567ff5dde3271c812d4e4f7e361e3a27918addd2d5da95e7bce61aa4');
-  assert.equal(digest(records), '1ad1048b5b3c76f1980403abecac0ae837c8016c974eab49843c33ca5027a7f9');
+  assert.equal(digest(records.slice(336, 705)), 'fa65dd96567ff5dde3271c812d4e4f7e361e3a27918addd2d5da95e7bce61aa4');
+  assert.equal(digest(records.slice(0, 705)), '1ad1048b5b3c76f1980403abecac0ae837c8016c974eab49843c33ca5027a7f9');
+  assert.equal(digest(records.slice(705)), 'c80453f10df69bbd94b99c1b9695b0f7d55bfc2d285ac898b1b36fe920d147a6');
+  assert.equal(digest(records), '60c4a7115a86bf641528bb6abfe0c3c6ed5338c7a33803bf31d86f8bf2b46a1d');
 }
 try{
  const checkedIn = JSON.parse(await readFile(join(source, acquisitionCanonical), 'utf8'));
@@ -89,7 +94,7 @@ try{
  await mutate(c,v=>{v.records.pop()},'missing Hero 16 reference',/\[CANONICAL\]/);
  console.log('Hero Skill reference tests: PASS (11 references, 29 negative controls)');
  assertCoverage(baseline, checkedIn.records);
- for (const path of [acquisitionCanonical, acquisitionEvidence, nextEvidence, thirdEvidence, thirdRaw, fourthEvidence, fourthRaw, fifthRaw]) {
+ for (const path of [acquisitionCanonical, acquisitionEvidence, nextEvidence, thirdEvidence, thirdRaw, fourthEvidence, fourthRaw, fifthRaw, fifthEvidence, sixthRaw]) {
    const target = join(repo, path);
    await rm(target);
    try {
@@ -184,12 +189,32 @@ try{
    const row = input.records.find(row => row.jobLevelId === 5202); assert.equal(row.skillId, 11730); row.skillId = 10504;
  }, 'Hero 52 canonical change', /\[ACQUISITION_CANONICAL\].*Ordered internal canonical differs/);
 
+ await mutate(jobs, input => {
+   const row = input.records.find(row => row.heroId === 99168 && row.jobId === 808);
+   row.provenance = row.provenance.replace('connectionId=991685', 'connectionId=991684');
+ }, 'Hero 99168 wrong attribution', /\[ACQUISITION_CONTEXT\].*Normal Job attribution differs for 991685/);
+ await mutate(fifthEvidence, input => {
+   const slots = input.connections.find(row => row.ID === 1040).JobLevels_ID;
+   [slots[1], slots[2]] = [slots[2], slots[1]];
+ }, 'Hero 104 reordered slots', /\[ACQUISITION_SLOTS\].*Source slots differ for 1040/);
+ await mutate(fifthEvidence, input => {
+   const a = input.levels.find(row => row.ID === 10402), b = input.levels.find(row => row.ID === 10403);
+   assert.equal(a.GotSkill_ID, 5024); assert.ok(!Object.hasOwn(b, 'GotSkill_ID'));
+   b.GotSkill_ID = a.GotSkill_ID; delete a.GotSkill_ID;
+ }, 'Hero 104 shifted reference', /\[ACQUISITION_FIELD\].*10402/);
+ await mutate(fifthEvidence, input => {
+   const row = input.skills.find(row => row.ID === 5024); assert.equal(row.recordIndex, 1787); row.recordIndex = 1838;
+ }, 'Hero 104 wrong endpoint', /\[ACQUISITION_ENDPOINT\].*5024/);
+ await mutate(acquisitionCanonical, input => {
+   const row = input.records.find(row => row.jobLevelId === 10402); assert.equal(row.skillId, 5024); row.skillId = 10223;
+ }, 'Hero 104 canonical change', /\[ACQUISITION_CANONICAL\].*Ordered internal canonical differs/);
+
  // A self-consistent pilot-only checkout must still fail independent admission coverage.
  const validator = join(repo, 'tools/validate-hero15-skill-references.mjs');
  const fullSource = await readFile(validator, 'utf8');
- const fullScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3–14, 17–45, 47–49, 51–67, 69–89, and 91–103 to ConfigDataSkillInfo.ID.';
+ const fullScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99168 to ConfigDataSkillInfo.ID.';
  const pilotScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3, 4, 5, 6, and 7 to ConfigDataSkillInfo.ID.';
- const packetDeclaration = 'const acquisitionPackets = [pilotPacket, nextPacket, thirdPacket, fourthPacket];';
+ const packetDeclaration = 'const acquisitionPackets = [pilotPacket, nextPacket, thirdPacket, fourthPacket, fifthPacket];';
  assert.ok(fullSource.includes(packetDeclaration) && fullSource.includes(fullScope));
  const pilotOnlySource = fullSource.replace(packetDeclaration, 'const acquisitionPackets = [pilotPacket];').replace(fullScope, pilotScope);
  const pilotOnlyCanonical = { ...checkedIn, scope: pilotScope, records: checkedIn.records.slice(0, 40) };
@@ -218,6 +243,16 @@ try{
  assert.match(thirdOnlyResult.stdout, /Internal GotSkill references: PASS \(Heroes=45, Connections=259, slots=1066, references=336\)/);
  assert.throws(() => assertCoverage(thirdOnlyResult, thirdOnlyCanonical.records), /Required acquisition evidence packets/);
 
+ const fourthOnlyScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3–14, 17–45, 47–49, 51–67, 69–89, and 91–103 to ConfigDataSkillInfo.ID.';
+ const fourthOnlySource = fullSource.replace(packetDeclaration, 'const acquisitionPackets = [pilotPacket, nextPacket, thirdPacket, fourthPacket];').replace(fullScope, fourthOnlyScope);
+ const fourthOnlyCanonical = { ...checkedIn, scope: fourthOnlyScope, records: checkedIn.records.slice(0, 705) };
+ await writeFile(validator, fourthOnlySource);
+ await writeFile(join(repo, acquisitionCanonical), JSON.stringify(fourthOnlyCanonical));
+ const fourthOnlyResult = run();
+ pass(fourthOnlyResult, 'four-packet validator and matching canonical');
+ assert.match(fourthOnlyResult.stdout, /Internal GotSkill references: PASS \(Heroes=95, Connections=528, slots=2192, references=705\)/);
+ assert.throws(() => assertCoverage(fourthOnlyResult, fourthOnlyCanonical.records), /Required acquisition evidence packets/);
+
  for (const [path, hash] of [
    [c, 'c2b09e575567f02e6a6dae9018ef56462867b0d8955f1e10b72894e864ef3c05'],
    [s, 'fa2c4d94b651673e0338fc843e9802943d09ec76849a0fa15b62964a695f4f8b'],
@@ -226,5 +261,5 @@ try{
  ]) {
    assert.equal(createHash('sha256').update(await readFile(join(source, path))).digest('hex'), hash, path);
  }
- console.log('Internal GotSkill reference tests: PASS (29 negative controls)');
+ console.log('Internal GotSkill reference tests: PASS (37 negative controls)');
 }finally{await rm(temp,{recursive:true,force:true})}
