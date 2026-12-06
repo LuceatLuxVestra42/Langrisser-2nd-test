@@ -291,7 +291,7 @@ export async function loadAndValidateHeroJobLevelRawStats(root = process.cwd()) 
 }
 
 const INTERNAL_CANONICAL = 'canonical/hero-job-level-raw-stats-internal.v1.json';
-const INTERNAL_SCOPE = 'Internal raw JobLevel source stats for the Normal JobConnections of Heroes 1, 3, 4, 5, 7, 9–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287.';
+const INTERNAL_SCOPE = 'Internal raw JobLevel source stats for the Normal JobConnections of Heroes 1, 3, 4, 5, 7, 9–14, 16–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287.';
 const INTERNAL_SOURCE_PINS = [
   { path: 'data/configdata/ConfigDataHeroInfo.json', bytes: 16894185, blob: '728daab3370f0c7779449663ea02e638677944d4', sha256: '2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b', count: 28789 },
   HERO_15_SOURCE_PINS.connection, HERO_15_SOURCE_PINS.job, HERO_15_SOURCE_PINS.level,
@@ -1760,10 +1760,79 @@ const MATTHEW_PACKET = {
   ]),
 };
 
-const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET, MATTHEW_PACKET];
+const LANCE_ADVANCEMENT = 'evidence/source/jobs/hero16-job-advancement-direct.v1.json';
+const LANCE_TALENT = 'evidence/source/configdata/hero-16-talent.v1.json';
+const LANCE_PACKET = {
+  path: 'evidence/source/configdata/hero-job-level-raw-stats-normal-lance.v1.json',
+  heroesHash: '3419c7e8a3f47d3673f16ed54d5bc69fe027b5059dbf897c8549777d2b57a1b1',
+  connectionsHash: 'ccb69b5cf48fb72b87794d08c68e2c087e2625bd2f189b3a5d0fafdb720677ea',
+  jobsHash: '96fa4c93febf047ef44c4f47e9ab2f3728e8c52e31fac98a4f272da02b2dabee',
+  levelsHash: '5beb110f86931f110d4610a151bf95fe81bbf94bfb3e1213762ef928310b4867',
+  locatorsHash: '7614758ad4c8624aab598f58c2893f6cce5d963fceaff9a1caa58a208def5cad',
+  levelSlots: new Map([
+    [160, [[1601, 598], [1602, 599], [1603, 600]]],
+    [161, [[1611, 603], [1612, 604], [1613, 605], [1614, 606]]],
+    [162, [[1621, 608], [1622, 609], [1623, 610], [1624, 611]]],
+    [163, [[1631, 613], [1632, 614], [1633, 615], [1634, 616]]],
+    [164, [[1641, 618], [1642, 619], [1643, 620], [1644, 621], [1645, 622]]],
+    [165, [[1651, 623], [1652, 624], [1653, 625], [1654, 626], [1655, 627]]],
+  ]),
+  relationPointers: new Map([
+    [160, [LANCE_ADVANCEMENT, 0]], [161, [LANCE_TALENT, 1]], [162, [LANCE_ADVANCEMENT, 1]],
+    [163, [LANCE_TALENT, 3]], [164, [LANCE_TALENT, 4]], [165, [LANCE_TALENT, 5]],
+  ]),
+};
+
+const LANCE_RELATION_HASHES = new Map([
+  [LANCE_ADVANCEMENT, '8c27fb148062c44e0ed1eaceac070cb8ad6e6d49c4f6f9bb1a81c5af09194cca'],
+  [LANCE_TALENT, '97e03748acffe3ffcdd52b44c488f421bb7e15ac49b2affb15029ebbdb393cb9'],
+]);
+
+async function loadLanceRelationEvidence(root) {
+  const documents = new Map();
+  for (const path of LANCE_RELATION_HASHES.keys()) {
+    const bytes = await readFile(resolve(root, path));
+    const doc = JSON.parse(bytes);
+    check(doc.repository === PIN.repository && doc.commit === PIN.commit, 'Lance relation source mismatch for ' + path);
+    check(doc.hero?.ID === 16 && doc.hero.recordIndex === 15 && doc.hero.JobConnection_ID === 160
+      && Array.isArray(doc.connections), 'Lance relation Hero mismatch for ' + path);
+    const fileKeys = ['Hero', 'JobConnection', 'Job'];
+    for (const [index, key] of fileKeys.entries()) {
+      const pin = INTERNAL_SOURCE_PINS[index];
+      if (path === LANCE_ADVANCEMENT) {
+        check(doc.sourceFiles?.[pin.path] === pin.blob, 'Lance advancement source pin mismatch for ' + key);
+      } else {
+        const file = doc.files?.[key];
+        check(file?.path === pin.path && file.gitBlobSha1 === pin.blob, 'Lance talent source pin mismatch for ' + key);
+      }
+    }
+    if (path === LANCE_ADVANCEMENT) {
+      check(doc.hero['UseableJobConnections_ID/1'] === 162, 'Lance advancement usable slot mismatch');
+    } else {
+      check(same(doc.hero.UseableJobConnections_ID, [161, 162, 163, 164, 165]), 'Lance talent usable slots mismatch');
+    }
+    documents.set(path, { bytes, connections: doc.connections });
+  }
+  return documents;
+}
+
+function validateLanceRelation(provenance, connection, documents) {
+  const [expectedPath, expectedIndex] = LANCE_PACKET.relationPointers.get(connection.ID);
+  const [path, pointer] = provenance.split('#');
+  check(path === expectedPath, 'Lance relation evidence path mismatch for ' + connection.ID);
+  const match = /^\/connections\/(0|[1-9][0-9]*)\/Job_ID$/.exec(pointer);
+  check(match && provenance === path + '#' + match[0], 'Lance relation pointer format mismatch for ' + connection.ID);
+  const index = Number(match[1]);
+  const row = documents.get(path).connections[index];
+  check(row?.ID === connection.ID && row.recordIndex === connection.recordIndex && row.Job_ID === connection.Job_ID,
+    'Lance relation parent row mismatch for ' + connection.ID);
+  check(index === expectedIndex, 'Lance relation pointer index mismatch for ' + connection.ID);
+}
+
+const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET, MATTHEW_PACKET, LANCE_PACKET];
 const digest = rows => sha256(JSON.stringify(rows));
 
-function validateInternalPacket(packet, evidence, registry, relations, usedLevelIds) {
+function validateInternalPacket(packet, evidence, registry, relations, usedLevelIds, lanceDocuments) {
   exactKeys(evidence, ['schemaVersion', 'source', 'heroInfo', 'connections', 'jobs', 'levels'], 'Internal evidence');
   const { source, heroInfo, connections, jobs, levels } = evidence;
   exactKeys(source, ['repository', 'commit', 'files'], 'Internal source');
@@ -1786,10 +1855,20 @@ function validateInternalPacket(packet, evidence, registry, relations, usedLevel
       const connection = connections[connectionIndex];
       check(connection?.ID === id && connection.IsJobOpen === true, 'Internal Normal connection mismatch for ' + id);
       const matches = relations.records.filter(row => row.heroId === hero.heroId && row.jobId === connection.Job_ID);
-      check(matches.length === 1 && matches[0].provenance.split('#')[1] === 'heroId=' + hero.heroId + '&connectionId=' + id,
-        'Internal Hero/Job relation mismatch for ' + id);
+      check(matches.length === 1, 'Internal Hero/Job relation mismatch for ' + id);
+      if (packet === LANCE_PACKET && hero.heroId === 16) {
+        validateLanceRelation(matches[0].provenance, connection, lanceDocuments);
+      } else {
+        check(matches[0].provenance.split('#')[1] === 'heroId=' + hero.heroId + '&connectionId=' + id,
+          'Internal Hero/Job relation mismatch for ' + id);
+      }
       locators.push(matches[0].provenance);
       admittedConnections.push({ heroId: hero.heroId, connection, connectionIndex });
+    }
+  }
+  if (packet === LANCE_PACKET) {
+    for (const [path, expectedHash] of LANCE_RELATION_HASHES) {
+      check(sha256(lanceDocuments.get(path).bytes) === expectedHash, 'Lance relation evidence bytes mismatch for ' + path);
     }
   }
   check(digest(locators) === packet.locatorsHash, 'Internal relation provenance mismatch');
@@ -1845,7 +1924,8 @@ export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd
   let connectionCount = 0;
   for (const packet of INTERNAL_PACKETS) {
     const evidence = await json(packet.path);
-    const rows = validateInternalPacket(packet, evidence, registry, relations, usedLevelIds);
+    const lanceDocuments = packet === LANCE_PACKET ? await loadLanceRelationEvidence(root) : undefined;
+    const rows = validateInternalPacket(packet, evidence, registry, relations, usedLevelIds, lanceDocuments);
     expected.push(...rows);
     connectionCount += evidence.connections.length;
   }
