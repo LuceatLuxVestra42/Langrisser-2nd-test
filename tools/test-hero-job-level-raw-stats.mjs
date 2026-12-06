@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { copyFile, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { validateHero15JobLevelRawStats, validateHeroJobLevelRawStats } from './validate-hero-job-level-raw-stats.mjs';
+import { loadAndValidateInternalJobLevelRawStats, validateHero15JobLevelRawStats, validateHeroJobLevelRawStats } from './validate-hero-job-level-raw-stats.mjs';
 import { projectHeroJobLevelSourceStats } from './generate.mjs';
 import { extractFunction } from './test-app-function-source.mjs';
 import { runInNewContext } from 'node:vm';
@@ -157,6 +159,61 @@ for (const heroId of [6, 8]) {
 }
 assert.equal(makePresentation(generatedHeroData.heroes.find((row) => row.id === 5)), null);
 assert.ok(!uiFunction.includes('innerHTML'), 'raw source fields are rendered through textContent only');
+
+// The required CI step runs this test from the candidate checkout.
+const cli = execFileSync(process.execPath, ['tools/validate-hero-job-level-raw-stats.mjs'], { cwd: root, encoding: 'utf8' });
+assert.match(cli, /Hero JobLevel raw stats: PASS \(18 normal JobConnections, 75 JobLevel records/);
+assert.match(cli, /Internal Hero JobLevel raw stats: PASS \(32 normal JobConnections, 129 JobLevel records\)/);
+process.stdout.write(cli);
+
+const internalCanonical = 'canonical/hero-job-level-raw-stats-internal.v1.json';
+const internalEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json';
+const scratch = await mkdtemp(join(tmpdir(), 'raw-joblevel-'));
+try {
+  for (const path of [internalCanonical, internalEvidence, 'canonical/hero-job-level-raw-stats.v1.json',
+    'canonical/hero-identities.v1.json', 'canonical/hero-job-relations.v1.json']) {
+    const target = resolve(scratch, path);
+    await mkdir(dirname(target), { recursive: true });
+    await copyFile(resolve(root, path), target);
+  }
+  for (const path of [internalCanonical, internalEvidence]) {
+    const target = resolve(scratch, path);
+    await unlink(target);
+    await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), { code: 'ENOENT', path: target });
+    await copyFile(resolve(root, path), target);
+    rejected++;
+  }
+
+  const checkedIn = await json(internalCanonical);
+  assert.throws(() => projectHeroJobLevelSourceStats(base.heroes, { ...base.canonical, records: [...base.canonical.records, ...checkedIn.records] }),
+    /Only the separately admitted Hero 15 raw JobLevel scope may remain outside the public Hero 6\/8 projection/);
+  rejected++;
+  const level312 = checkedIn.records.find(row => row.jobLevelId === 312);
+  assert.equal(level312.rawStats.HP_INI, 294);
+  level312.rawStats.HP_INI = 295;
+  await writeFile(resolve(scratch, internalCanonical), JSON.stringify(checkedIn));
+  await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), /Ordered internal canonical differs from exact JobLevel source rows/);
+  rejected++;
+  await copyFile(resolve(root, internalCanonical), resolve(scratch, internalCanonical));
+
+  const changedSlots = await json(internalEvidence);
+  const slots = changedSlots.connections.find(row => row.ID === 31).JobLevels_ID;
+  assert.deepEqual(slots, [311, 312, 313]);
+  [slots[1], slots[2]] = [slots[2], slots[1]];
+  await writeFile(resolve(scratch, internalEvidence), JSON.stringify(changedSlots));
+  await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), /Internal JobLevels_ID slot mismatch for connection 31/);
+  rejected++;
+
+  const changedPosition = await json(internalEvidence);
+  const excerpt = changedPosition.levels.find(row => row.ID === 312);
+  assert.equal(excerpt.recordIndex, 193);
+  excerpt.recordIndex = 194;
+  await writeFile(resolve(scratch, internalEvidence), JSON.stringify(changedPosition));
+  await assert.rejects(loadAndValidateInternalJobLevelRawStats(scratch), /Internal physical JobLevel row mismatch for 312/);
+  rejected++;
+} finally {
+  await rm(scratch, { recursive: true, force: true });
+}
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   process.stdout.write(`Hero JobLevel raw stats negative tests: PASS (${rejected} rejection controls)\n`);
