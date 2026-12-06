@@ -290,7 +290,131 @@ export async function loadAndValidateHeroJobLevelRawStats(root = process.cwd()) 
   return { ...legacyResult, heroIds: [6, 8, 15], totalJobLevelCount: canonical.records.length, heroCounts: { 6: 25, 8: 25, 15: 25 }, hero15: hero15Result };
 }
 
+const INTERNAL_CANONICAL = 'canonical/hero-job-level-raw-stats-internal.v1.json';
+const INTERNAL_EVIDENCE = 'evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json';
+const INTERNAL_SCOPE = 'Internal raw JobLevel source stats for the Normal JobConnections of Heroes 3, 4, 5, 7, and 9.';
+const INTERNAL_SOURCE_PINS = [
+  { path: 'data/configdata/ConfigDataHeroInfo.json', bytes: 16894185, blob: '728daab3370f0c7779449663ea02e638677944d4', sha256: '2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b', count: 28789 },
+  HERO_15_SOURCE_PINS.connection, HERO_15_SOURCE_PINS.job, HERO_15_SOURCE_PINS.level,
+];
+// Connection ID -> ordered [JobLevel ID, physical JobLevelInfo row] pairs.
+const INTERNAL_LEVEL_SLOTS = new Map([
+  [30, [[301, 187], [302, 188]]],
+  [31, [[311, 192], [312, 193], [313, 194]]],
+  [32, [[321, 197], [322, 198], [323, 199], [324, 200]]],
+  [33, [[331, 202], [332, 203], [333, 204], [334, 205]]],
+  [34, [[341, 207], [342, 208], [343, 209], [344, 210]]],
+  [35, [[351, 212], [352, 213], [353, 214], [354, 215], [355, 216]]],
+  [36, [[361, 217], [362, 218], [363, 219], [364, 220], [365, 221]]],
+  [40, [[401, 223], [402, 224]]],
+  [41, [[411, 228], [412, 229], [413, 230]]],
+  [42, [[421, 233], [422, 234], [423, 235], [424, 236]]],
+  [43, [[431, 238], [432, 239], [433, 240], [434, 241]]],
+  [44, [[441, 243], [442, 244], [443, 245], [444, 246]]],
+  [45, [[451, 248], [452, 249], [453, 250], [454, 251], [455, 252]]],
+  [46, [[461, 253], [462, 254], [463, 255], [464, 256], [465, 257]]],
+  [50, [[501, 259], [502, 260], [503, 261]]],
+  [51, [[511, 264], [512, 265], [513, 266], [514, 267]]],
+  [52, [[521, 269], [522, 270], [523, 271], [524, 272]]],
+  [53, [[531, 274], [532, 275], [533, 276], [534, 277]]],
+  [54, [[541, 279], [542, 280], [543, 281], [544, 282], [545, 283]]],
+  [55, [[551, 284], [552, 285], [553, 286], [554, 287], [555, 288]]],
+  [70, [[701, 320], [702, 321], [703, 322]]],
+  [71, [[711, 325], [712, 326], [713, 327], [714, 328]]],
+  [72, [[721, 330], [722, 331], [723, 332], [724, 333]]],
+  [73, [[731, 335], [732, 336], [733, 337], [734, 338]]],
+  [74, [[741, 340], [742, 341], [743, 342], [744, 343], [745, 344]]],
+  [75, [[751, 345], [752, 346], [753, 347], [754, 348], [755, 349]]],
+  [90, [[901, 382], [902, 383], [903, 384]]],
+  [91, [[911, 387], [912, 388], [913, 389], [914, 390]]],
+  [92, [[921, 392], [922, 393], [923, 394], [924, 395]]],
+  [93, [[931, 397], [932, 398], [933, 399], [934, 400]]],
+  [94, [[941, 402], [942, 403], [943, 404], [944, 405], [945, 406]]],
+  [95, [[951, 407], [952, 408], [953, 409], [954, 410], [955, 411]]],
+]);
+
+export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd()) {
+  const json = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
+  const [canonical, evidence, primary, registry, relations] = await Promise.all([
+    INTERNAL_CANONICAL, INTERNAL_EVIDENCE, CANONICAL_PATH, 'canonical/hero-identities.v1.json', 'canonical/hero-job-relations.v1.json',
+  ].map(json));
+  exactKeys(canonical, ['schemaVersion', 'scope', 'records'], 'Internal canonical');
+  check(canonical.schemaVersion === 1 && canonical.scope === INTERNAL_SCOPE, 'Internal canonical scope mismatch');
+  exactKeys(evidence, ['schemaVersion', 'source', 'heroInfo', 'connections', 'jobs', 'levels'], 'Internal evidence');
+  const { source, heroInfo, connections, jobs, levels } = evidence;
+  exactKeys(source, ['repository', 'commit', 'files'], 'Internal source');
+  check(evidence.schemaVersion === 1 && source.repository === PIN.repository && source.commit === PIN.commit
+    && source.files.length === INTERNAL_SOURCE_PINS.length, 'Internal evidence source mismatch');
+  for (const [index, pin] of INTERNAL_SOURCE_PINS.entries()) {
+    const file = source.files[index];
+    exactKeys(file, ['path', 'bytes', 'blob', 'sha256', 'records'], 'Internal source file');
+    check(file.path === pin.path && file.bytes === pin.bytes && file.blob === pin.blob
+      && file.sha256 === pin.sha256 && file.records === pin.count, 'Internal source pin mismatch for ' + pin.path);
+  }
+
+  const digest = rows => sha256(JSON.stringify(rows));
+  check(digest(primary.records) === 'dbf82fbea4f336f6810967d996791ce67b5a4d5cc3cedab1b70392a6a2751a53', 'Primary 75 JobLevel rows changed');
+  check(digest(heroInfo) === '9d135b5b59de3759ef71275c24a134ee5c1f56a85e55c881d10214dc6d2a306e', 'Internal HeroInfo selection mismatch');
+  const admittedConnections = [];
+  const locators = [];
+  for (const hero of heroInfo) {
+    check(registry.records[hero.registryIndex]?.heroId === hero.heroId, 'Internal Hero registry mismatch');
+    for (const id of [hero.JobConnection_ID, ...hero.UseableJobConnections_ID]) {
+      const connectionIndex = admittedConnections.length;
+      const connection = connections[connectionIndex];
+      check(connection?.ID === id && connection.IsJobOpen === true, 'Internal Normal connection mismatch for ' + id);
+      const matches = relations.records.filter(row => row.heroId === hero.heroId && row.jobId === connection.Job_ID);
+      check(matches.length === 1 && matches[0].provenance.split('#')[1] === 'heroId=' + hero.heroId + '&connectionId=' + id,
+        'Internal Hero/Job relation mismatch for ' + id);
+      locators.push(matches[0].provenance);
+      admittedConnections.push({ heroId: hero.heroId, connection, connectionIndex });
+    }
+  }
+  check(digest(locators) === '4115728d8b032e996eb3501da9a2dd280b34874a1786a4573217ee849b1763fc', 'Internal relation provenance mismatch');
+  for (const { connection } of admittedConnections) {
+    const slots = INTERNAL_LEVEL_SLOTS.get(connection.ID);
+    check(same(connection.JobLevels_ID, slots.map(([id]) => id)), 'Internal JobLevels_ID slot mismatch for connection ' + connection.ID);
+  }
+  check(digest(connections) === '302d369de1b7d4401b1803f51b33c55c3ddbcc1b079a4e7eff5bfb53ffad9a30', 'Internal JobConnection excerpts mismatch');
+  check(digest(jobs) === '60db17f67e63b24b3f76b19d119d5d8543576201e73fe185e63b74a0169518c0', 'Internal JobInfo excerpts mismatch');
+
+  const physicalRows = new Map([...INTERNAL_LEVEL_SLOTS.values()].flat());
+  for (const level of levels) {
+    check(physicalRows.has(level.ID) && level.recordIndex === physicalRows.get(level.ID), 'Internal physical JobLevel row mismatch for ' + level.ID);
+    exactKeys(level, ['recordIndex', ...EVIDENCE_FIELDS], 'Internal JobLevel ' + level.ID);
+    check(EVIDENCE_FIELDS.every(field => Number.isSafeInteger(level[field])), 'Internal JobLevel integer mismatch for ' + level.ID);
+  }
+  check(digest(levels) === '466b787623309e6ffb1490c0308c10fea66007029544911b03bb9c7ffa3f02a0', 'Internal JobLevel excerpts mismatch');
+  const jobIndexes = new Map(jobs.map((row, index) => [row.ID, index]));
+  const levelIndexes = new Map(levels.map((row, index) => [row.ID, index]));
+  const usedLevelIds = new Set(primary.records.map(row => row.jobLevelId));
+  const expected = [];
+  for (const { heroId, connection, connectionIndex } of admittedConnections) {
+    const jobIndex = jobIndexes.get(connection.Job_ID);
+    for (const jobLevelId of connection.JobLevels_ID) {
+      check(!usedLevelIds.has(jobLevelId), 'Duplicate JobLevel ID across admitted rows: ' + jobLevelId);
+      usedLevelIds.add(jobLevelId);
+      const levelIndex = levelIndexes.get(jobLevelId);
+      const level = levels[levelIndex];
+      expected.push({
+        heroId, jobConnectionId: connection.ID, jobId: connection.Job_ID, jobRank: jobs[jobIndex].Rank,
+        jobLevelId, jobLevelUpHeroLevel: level.JobLevelUpHeroLevel, rankCode: level.rank_code,
+        rawStats: Object.fromEntries(STAT_FIELDS.map(field => [field, level[field]])),
+        provenance: {
+          jobLevel: INTERNAL_EVIDENCE + '#/levels/' + levelIndex,
+          jobConnection: INTERNAL_EVIDENCE + '#/connections/' + connectionIndex,
+          job: INTERNAL_EVIDENCE + '#/jobs/' + jobIndex,
+        },
+      });
+    }
+  }
+  check(same(canonical.records, expected), 'Ordered internal canonical differs from exact JobLevel source rows');
+  return { connectionCount: admittedConnections.length, jobLevelCount: expected.length };
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const result = await loadAndValidateHeroJobLevelRawStats();
+  const internal = await loadAndValidateInternalJobLevelRawStats();
   process.stdout.write(`Hero JobLevel raw stats: PASS (${result.connectionCount + result.hero15.connectionCount} normal JobConnections, ${result.totalJobLevelCount} JobLevel records; public projection remains Heroes 6/8 only; no derived stats)\n`);
+  process.stdout.write(`Internal Hero JobLevel raw stats: PASS (${internal.connectionCount} normal JobConnections, ${internal.jobLevelCount} JobLevel records)\n`);
 }

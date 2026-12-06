@@ -1,0 +1,3489 @@
+{
+  "schemaVersion": 1,
+  "scope": "Internal raw JobLevel source stats for the Normal JobConnections of Heroes 3, 4, 5, 7, and 9.",
+  "records": [
+    {
+      "heroId": 3,
+      "jobConnectionId": 30,
+      "jobId": 199,
+      "jobRank": 1,
+      "jobLevelId": 301,
+      "jobLevelUpHeroLevel": 3,
+      "rankCode": 3,
+      "rawStats": {
+        "HP_INI": 240,
+        "HP_UP": 120,
+        "AT_INI": 29,
+        "AT_UP": 15,
+        "Magic_INI": 18,
+        "Magic_UP": 9,
+        "DF_INI": 19,
+        "DF_UP": 10,
+        "MagicDF_INI": 11,
+        "MagicDF_UP": 6,
+        "DEX_INI": 16
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/0",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/0",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/3"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 30,
+      "jobId": 199,
+      "jobRank": 1,
+      "jobLevelId": 302,
+      "jobLevelUpHeroLevel": 3,
+      "rankCode": 4,
+      "rawStats": {
+        "HP_INI": 257,
+        "HP_UP": 120,
+        "AT_INI": 31,
+        "AT_UP": 15,
+        "Magic_INI": 19,
+        "Magic_UP": 9,
+        "DF_INI": 20,
+        "DF_UP": 10,
+        "MagicDF_INI": 12,
+        "MagicDF_UP": 6,
+        "DEX_INI": 17
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/1",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/0",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/3"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 31,
+      "jobId": 101,
+      "jobRank": 2,
+      "jobLevelId": 311,
+      "jobLevelUpHeroLevel": 12,
+      "rankCode": 5,
+      "rawStats": {
+        "HP_INI": 274,
+        "HP_UP": 120,
+        "AT_INI": 33,
+        "AT_UP": 15,
+        "Magic_INI": 20,
+        "Magic_UP": 9,
+        "DF_INI": 21,
+        "DF_UP": 10,
+        "MagicDF_INI": 13,
+        "MagicDF_UP": 6,
+        "DEX_INI": 18
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/2",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/1",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/0"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 31,
+      "jobId": 101,
+      "jobRank": 2,
+      "jobLevelId": 312,
+      "jobLevelUpHeroLevel": 20,
+      "rankCode": 6,
+      "rawStats": {
+        "HP_INI": 294,
+        "HP_UP": 120,
+        "AT_INI": 35,
+        "AT_UP": 15,
+        "Magic_INI": 22,
+        "Magic_UP": 9,
+        "DF_INI": 23,
+        "DF_UP": 10,
+        "MagicDF_INI": 14,
+        "MagicDF_UP": 6,
+        "DEX_INI": 19
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/3",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/1",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/0"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 31,
+      "jobId": 101,
+      "jobRank": 2,
+      "jobLevelId": 313,
+      "jobLevelUpHeroLevel": 20,
+      "rankCode": 7,
+      "rawStats": {
+        "HP_INI": 317,
+        "HP_UP": 120,
+        "AT_INI": 38,
+        "AT_UP": 15,
+        "Magic_INI": 24,
+        "Magic_UP": 9,
+        "DF_INI": 25,
+        "DF_UP": 10,
+        "MagicDF_INI": 15,
+        "MagicDF_UP": 6,
+        "DEX_INI": 21
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/4",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/1",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/0"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 32,
+      "jobId": 302,
+      "jobRank": 3,
+      "jobLevelId": 321,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 283,
+        "HP_UP": 100,
+        "AT_INI": 44,
+        "AT_UP": 16,
+        "Magic_INI": 26,
+        "Magic_UP": 9,
+        "DF_INI": 23,
+        "DF_UP": 8,
+        "MagicDF_INI": 20,
+        "MagicDF_UP": 7,
+        "DEX_INI": 26
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/5",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/2",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/9"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 32,
+      "jobId": 302,
+      "jobRank": 3,
+      "jobLevelId": 322,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 305,
+        "HP_UP": 100,
+        "AT_INI": 47,
+        "AT_UP": 16,
+        "Magic_INI": 28,
+        "Magic_UP": 9,
+        "DF_INI": 25,
+        "DF_UP": 8,
+        "MagicDF_INI": 22,
+        "MagicDF_UP": 7,
+        "DEX_INI": 28
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/6",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/2",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/9"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 32,
+      "jobId": 302,
+      "jobRank": 3,
+      "jobLevelId": 323,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 329,
+        "HP_UP": 100,
+        "AT_INI": 51,
+        "AT_UP": 16,
+        "Magic_INI": 30,
+        "Magic_UP": 9,
+        "DF_INI": 27,
+        "DF_UP": 8,
+        "MagicDF_INI": 23,
+        "MagicDF_UP": 7,
+        "DEX_INI": 30
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/7",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/2",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/9"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 32,
+      "jobId": 302,
+      "jobRank": 3,
+      "jobLevelId": 324,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 356,
+        "HP_UP": 100,
+        "AT_INI": 55,
+        "AT_UP": 16,
+        "Magic_INI": 32,
+        "Magic_UP": 9,
+        "DF_INI": 29,
+        "DF_UP": 8,
+        "MagicDF_INI": 25,
+        "MagicDF_UP": 7,
+        "DEX_INI": 32
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/8",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/2",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/9"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 33,
+      "jobId": 102,
+      "jobRank": 3,
+      "jobLevelId": 331,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 340,
+        "HP_UP": 120,
+        "AT_INI": 41,
+        "AT_UP": 15,
+        "Magic_INI": 26,
+        "Magic_UP": 9,
+        "DF_INI": 26,
+        "DF_UP": 10,
+        "MagicDF_INI": 16,
+        "MagicDF_UP": 6,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/9",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/3",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/1"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 33,
+      "jobId": 102,
+      "jobRank": 3,
+      "jobLevelId": 332,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 366,
+        "HP_UP": 120,
+        "AT_INI": 44,
+        "AT_UP": 15,
+        "Magic_INI": 28,
+        "Magic_UP": 9,
+        "DF_INI": 28,
+        "DF_UP": 10,
+        "MagicDF_INI": 17,
+        "MagicDF_UP": 6,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/10",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/3",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/1"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 33,
+      "jobId": 102,
+      "jobRank": 3,
+      "jobLevelId": 333,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 395,
+        "HP_UP": 120,
+        "AT_INI": 48,
+        "AT_UP": 15,
+        "Magic_INI": 30,
+        "Magic_UP": 9,
+        "DF_INI": 31,
+        "DF_UP": 10,
+        "MagicDF_INI": 19,
+        "MagicDF_UP": 6,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/11",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/3",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/1"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 33,
+      "jobId": 102,
+      "jobRank": 3,
+      "jobLevelId": 334,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 427,
+        "HP_UP": 120,
+        "AT_INI": 52,
+        "AT_UP": 15,
+        "Magic_INI": 32,
+        "Magic_UP": 9,
+        "DF_INI": 33,
+        "DF_UP": 10,
+        "MagicDF_INI": 20,
+        "MagicDF_UP": 6,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/12",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/3",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/1"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 34,
+      "jobId": 603,
+      "jobRank": 3,
+      "jobLevelId": 341,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 257,
+        "HP_UP": 90,
+        "AT_INI": 41,
+        "AT_UP": 15,
+        "Magic_INI": 27,
+        "Magic_UP": 10,
+        "DF_INI": 19,
+        "DF_UP": 7,
+        "MagicDF_INI": 25,
+        "MagicDF_UP": 9,
+        "DEX_INI": 40
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/13",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/4",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/10"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 34,
+      "jobId": 603,
+      "jobRank": 3,
+      "jobLevelId": 342,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 277,
+        "HP_UP": 90,
+        "AT_INI": 44,
+        "AT_UP": 15,
+        "Magic_INI": 29,
+        "Magic_UP": 10,
+        "DF_INI": 20,
+        "DF_UP": 7,
+        "MagicDF_INI": 26,
+        "MagicDF_UP": 9,
+        "DEX_INI": 43
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/14",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/4",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/10"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 34,
+      "jobId": 603,
+      "jobRank": 3,
+      "jobLevelId": 343,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 299,
+        "HP_UP": 90,
+        "AT_INI": 48,
+        "AT_UP": 15,
+        "Magic_INI": 31,
+        "Magic_UP": 10,
+        "DF_INI": 22,
+        "DF_UP": 7,
+        "MagicDF_INI": 29,
+        "MagicDF_UP": 9,
+        "DEX_INI": 46
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/15",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/4",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/10"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 34,
+      "jobId": 603,
+      "jobRank": 3,
+      "jobLevelId": 344,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 323,
+        "HP_UP": 90,
+        "AT_INI": 52,
+        "AT_UP": 15,
+        "Magic_INI": 34,
+        "Magic_UP": 10,
+        "DF_INI": 23,
+        "DF_UP": 7,
+        "MagicDF_INI": 31,
+        "MagicDF_UP": 9,
+        "DEX_INI": 50
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/16",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/4",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/10"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 35,
+      "jobId": 104,
+      "jobRank": 4,
+      "jobLevelId": 351,
+      "jobLevelUpHeroLevel": 40,
+      "rankCode": 12,
+      "rawStats": {
+        "HP_INI": 459,
+        "HP_UP": 120,
+        "AT_INI": 56,
+        "AT_UP": 15,
+        "Magic_INI": 34,
+        "Magic_UP": 9,
+        "DF_INI": 35,
+        "DF_UP": 10,
+        "MagicDF_INI": 22,
+        "MagicDF_UP": 6,
+        "DEX_INI": 31
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/17",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/5",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/2"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 35,
+      "jobId": 104,
+      "jobRank": 4,
+      "jobLevelId": 352,
+      "jobLevelUpHeroLevel": 45,
+      "rankCode": 13,
+      "rawStats": {
+        "HP_INI": 530,
+        "HP_UP": 120,
+        "AT_INI": 65,
+        "AT_UP": 15,
+        "Magic_INI": 39,
+        "Magic_UP": 9,
+        "DF_INI": 41,
+        "DF_UP": 10,
+        "MagicDF_INI": 26,
+        "MagicDF_UP": 6,
+        "DEX_INI": 33
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/18",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/5",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/2"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 35,
+      "jobId": 104,
+      "jobRank": 4,
+      "jobLevelId": 353,
+      "jobLevelUpHeroLevel": 50,
+      "rankCode": 14,
+      "rawStats": {
+        "HP_INI": 607,
+        "HP_UP": 120,
+        "AT_INI": 74,
+        "AT_UP": 15,
+        "Magic_INI": 45,
+        "Magic_UP": 9,
+        "DF_INI": 47,
+        "DF_UP": 10,
+        "MagicDF_INI": 29,
+        "MagicDF_UP": 6,
+        "DEX_INI": 38
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/19",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/5",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/2"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 35,
+      "jobId": 104,
+      "jobRank": 4,
+      "jobLevelId": 354,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 15,
+      "rawStats": {
+        "HP_INI": 690,
+        "HP_UP": 120,
+        "AT_INI": 84,
+        "AT_UP": 15,
+        "Magic_INI": 51,
+        "Magic_UP": 9,
+        "DF_INI": 53,
+        "DF_UP": 10,
+        "MagicDF_INI": 34,
+        "MagicDF_UP": 6,
+        "DEX_INI": 44
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/20",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/5",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/2"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 35,
+      "jobId": 104,
+      "jobRank": 4,
+      "jobLevelId": 355,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 16,
+      "rawStats": {
+        "HP_INI": 779,
+        "HP_UP": 120,
+        "AT_INI": 95,
+        "AT_UP": 15,
+        "Magic_INI": 58,
+        "Magic_UP": 9,
+        "DF_INI": 60,
+        "DF_UP": 10,
+        "MagicDF_INI": 38,
+        "MagicDF_UP": 6,
+        "DEX_INI": 50
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/21",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/5",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/2"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 36,
+      "jobId": 605,
+      "jobRank": 4,
+      "jobLevelId": 361,
+      "jobLevelUpHeroLevel": 40,
+      "rankCode": 12,
+      "rawStats": {
+        "HP_INI": 347,
+        "HP_UP": 90,
+        "AT_INI": 56,
+        "AT_UP": 15,
+        "Magic_INI": 37,
+        "Magic_UP": 10,
+        "DF_INI": 25,
+        "DF_UP": 7,
+        "MagicDF_INI": 34,
+        "MagicDF_UP": 9,
+        "DEX_INI": 54
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/22",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/6",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/11"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 36,
+      "jobId": 605,
+      "jobRank": 4,
+      "jobLevelId": 362,
+      "jobLevelUpHeroLevel": 45,
+      "rankCode": 13,
+      "rawStats": {
+        "HP_INI": 400,
+        "HP_UP": 90,
+        "AT_INI": 65,
+        "AT_UP": 15,
+        "Magic_INI": 43,
+        "Magic_UP": 10,
+        "DF_INI": 29,
+        "DF_UP": 7,
+        "MagicDF_INI": 39,
+        "MagicDF_UP": 9,
+        "DEX_INI": 58
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/23",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/6",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/11"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 36,
+      "jobId": 605,
+      "jobRank": 4,
+      "jobLevelId": 363,
+      "jobLevelUpHeroLevel": 50,
+      "rankCode": 14,
+      "rawStats": {
+        "HP_INI": 458,
+        "HP_UP": 90,
+        "AT_INI": 74,
+        "AT_UP": 15,
+        "Magic_INI": 49,
+        "Magic_UP": 10,
+        "DF_INI": 33,
+        "DF_UP": 7,
+        "MagicDF_INI": 44,
+        "MagicDF_UP": 9,
+        "DEX_INI": 67
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/24",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/6",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/11"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 36,
+      "jobId": 605,
+      "jobRank": 4,
+      "jobLevelId": 364,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 15,
+      "rawStats": {
+        "HP_INI": 520,
+        "HP_UP": 90,
+        "AT_INI": 84,
+        "AT_UP": 15,
+        "Magic_INI": 56,
+        "Magic_UP": 10,
+        "DF_INI": 37,
+        "DF_UP": 7,
+        "MagicDF_INI": 50,
+        "MagicDF_UP": 9,
+        "DEX_INI": 77
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/25",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/6",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/11"
+      }
+    },
+    {
+      "heroId": 3,
+      "jobConnectionId": 36,
+      "jobId": 605,
+      "jobRank": 4,
+      "jobLevelId": 365,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 16,
+      "rawStats": {
+        "HP_INI": 587,
+        "HP_UP": 90,
+        "AT_INI": 95,
+        "AT_UP": 15,
+        "Magic_INI": 63,
+        "Magic_UP": 10,
+        "DF_INI": 42,
+        "DF_UP": 7,
+        "MagicDF_INI": 57,
+        "MagicDF_UP": 9,
+        "DEX_INI": 87
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/26",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/6",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/11"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 40,
+      "jobId": 899,
+      "jobRank": 1,
+      "jobLevelId": 401,
+      "jobLevelUpHeroLevel": 3,
+      "rankCode": 3,
+      "rawStats": {
+        "HP_INI": 170,
+        "HP_UP": 85,
+        "AT_INI": 23,
+        "AT_UP": 12,
+        "Magic_INI": 25,
+        "Magic_UP": 13,
+        "DF_INI": 14,
+        "DF_UP": 7,
+        "MagicDF_INI": 20,
+        "MagicDF_UP": 10,
+        "DEX_INI": 14
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/27",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/7",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/24"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 40,
+      "jobId": 899,
+      "jobRank": 1,
+      "jobLevelId": 402,
+      "jobLevelUpHeroLevel": 3,
+      "rankCode": 4,
+      "rawStats": {
+        "HP_INI": 182,
+        "HP_UP": 85,
+        "AT_INI": 25,
+        "AT_UP": 12,
+        "Magic_INI": 27,
+        "Magic_UP": 13,
+        "DF_INI": 15,
+        "DF_UP": 7,
+        "MagicDF_INI": 21,
+        "MagicDF_UP": 10,
+        "DEX_INI": 15
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/28",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/7",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/24"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 41,
+      "jobId": 802,
+      "jobRank": 2,
+      "jobLevelId": 411,
+      "jobLevelUpHeroLevel": 12,
+      "rankCode": 5,
+      "rawStats": {
+        "HP_INI": 194,
+        "HP_UP": 85,
+        "AT_INI": 27,
+        "AT_UP": 12,
+        "Magic_INI": 29,
+        "Magic_UP": 13,
+        "DF_INI": 16,
+        "DF_UP": 7,
+        "MagicDF_INI": 22,
+        "MagicDF_UP": 10,
+        "DEX_INI": 16
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/29",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/8",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/14"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 41,
+      "jobId": 802,
+      "jobRank": 2,
+      "jobLevelId": 412,
+      "jobLevelUpHeroLevel": 20,
+      "rankCode": 6,
+      "rawStats": {
+        "HP_INI": 208,
+        "HP_UP": 85,
+        "AT_INI": 29,
+        "AT_UP": 12,
+        "Magic_INI": 31,
+        "Magic_UP": 13,
+        "DF_INI": 17,
+        "DF_UP": 7,
+        "MagicDF_INI": 24,
+        "MagicDF_UP": 10,
+        "DEX_INI": 17
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/30",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/8",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/14"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 41,
+      "jobId": 802,
+      "jobRank": 2,
+      "jobLevelId": 413,
+      "jobLevelUpHeroLevel": 20,
+      "rankCode": 7,
+      "rawStats": {
+        "HP_INI": 224,
+        "HP_UP": 85,
+        "AT_INI": 31,
+        "AT_UP": 12,
+        "Magic_INI": 33,
+        "Magic_UP": 13,
+        "DF_INI": 19,
+        "DF_UP": 7,
+        "MagicDF_INI": 26,
+        "MagicDF_UP": 10,
+        "DEX_INI": 18
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/31",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/8",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/14"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 42,
+      "jobId": 803,
+      "jobRank": 3,
+      "jobLevelId": 421,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 240,
+        "HP_UP": 85,
+        "AT_INI": 33,
+        "AT_UP": 12,
+        "Magic_INI": 35,
+        "Magic_UP": 13,
+        "DF_INI": 20,
+        "DF_UP": 7,
+        "MagicDF_INI": 28,
+        "MagicDF_UP": 10,
+        "DEX_INI": 19
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/32",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/9",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/15"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 42,
+      "jobId": 803,
+      "jobRank": 3,
+      "jobLevelId": 422,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 259,
+        "HP_UP": 85,
+        "AT_INI": 36,
+        "AT_UP": 12,
+        "Magic_INI": 38,
+        "Magic_UP": 13,
+        "DF_INI": 22,
+        "DF_UP": 7,
+        "MagicDF_INI": 30,
+        "MagicDF_UP": 10,
+        "DEX_INI": 21
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/33",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/9",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/15"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 42,
+      "jobId": 803,
+      "jobRank": 3,
+      "jobLevelId": 423,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 280,
+        "HP_UP": 85,
+        "AT_INI": 39,
+        "AT_UP": 12,
+        "Magic_INI": 41,
+        "Magic_UP": 13,
+        "DF_INI": 23,
+        "DF_UP": 7,
+        "MagicDF_INI": 32,
+        "MagicDF_UP": 10,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/34",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/9",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/15"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 42,
+      "jobId": 803,
+      "jobRank": 3,
+      "jobLevelId": 424,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 303,
+        "HP_UP": 85,
+        "AT_INI": 42,
+        "AT_UP": 12,
+        "Magic_INI": 44,
+        "Magic_UP": 13,
+        "DF_INI": 25,
+        "DF_UP": 7,
+        "MagicDF_INI": 35,
+        "MagicDF_UP": 10,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/35",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/9",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/15"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 43,
+      "jobId": 805,
+      "jobRank": 3,
+      "jobLevelId": 431,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 257,
+        "HP_UP": 90,
+        "AT_INI": 33,
+        "AT_UP": 12,
+        "Magic_INI": 39,
+        "Magic_UP": 14,
+        "DF_INI": 21,
+        "DF_UP": 8,
+        "MagicDF_INI": 26,
+        "MagicDF_UP": 10,
+        "DEX_INI": 19
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/36",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/10",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/16"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 43,
+      "jobId": 805,
+      "jobRank": 3,
+      "jobLevelId": 432,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 277,
+        "HP_UP": 90,
+        "AT_INI": 36,
+        "AT_UP": 12,
+        "Magic_INI": 42,
+        "Magic_UP": 14,
+        "DF_INI": 23,
+        "DF_UP": 8,
+        "MagicDF_INI": 28,
+        "MagicDF_UP": 10,
+        "DEX_INI": 21
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/37",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/10",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/16"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 43,
+      "jobId": 805,
+      "jobRank": 3,
+      "jobLevelId": 433,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 299,
+        "HP_UP": 90,
+        "AT_INI": 39,
+        "AT_UP": 12,
+        "Magic_INI": 45,
+        "Magic_UP": 14,
+        "DF_INI": 25,
+        "DF_UP": 8,
+        "MagicDF_INI": 31,
+        "MagicDF_UP": 10,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/38",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/10",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/16"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 43,
+      "jobId": 805,
+      "jobRank": 3,
+      "jobLevelId": 434,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 323,
+        "HP_UP": 90,
+        "AT_INI": 42,
+        "AT_UP": 12,
+        "Magic_INI": 49,
+        "Magic_UP": 14,
+        "DF_INI": 26,
+        "DF_UP": 8,
+        "MagicDF_INI": 33,
+        "MagicDF_UP": 10,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/39",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/10",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/16"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 44,
+      "jobId": 806,
+      "jobRank": 3,
+      "jobLevelId": 441,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 240,
+        "HP_UP": 85,
+        "AT_INI": 33,
+        "AT_UP": 12,
+        "Magic_INI": 35,
+        "Magic_UP": 13,
+        "DF_INI": 20,
+        "DF_UP": 7,
+        "MagicDF_INI": 28,
+        "MagicDF_UP": 10,
+        "DEX_INI": 19
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/40",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/11",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/17"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 44,
+      "jobId": 806,
+      "jobRank": 3,
+      "jobLevelId": 442,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 259,
+        "HP_UP": 85,
+        "AT_INI": 36,
+        "AT_UP": 12,
+        "Magic_INI": 38,
+        "Magic_UP": 13,
+        "DF_INI": 22,
+        "DF_UP": 7,
+        "MagicDF_INI": 30,
+        "MagicDF_UP": 10,
+        "DEX_INI": 21
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/41",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/11",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/17"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 44,
+      "jobId": 806,
+      "jobRank": 3,
+      "jobLevelId": 443,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 280,
+        "HP_UP": 85,
+        "AT_INI": 39,
+        "AT_UP": 12,
+        "Magic_INI": 41,
+        "Magic_UP": 13,
+        "DF_INI": 23,
+        "DF_UP": 7,
+        "MagicDF_INI": 32,
+        "MagicDF_UP": 10,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/42",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/11",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/17"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 44,
+      "jobId": 806,
+      "jobRank": 3,
+      "jobLevelId": 444,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 303,
+        "HP_UP": 85,
+        "AT_INI": 42,
+        "AT_UP": 12,
+        "Magic_INI": 44,
+        "Magic_UP": 13,
+        "DF_INI": 25,
+        "DF_UP": 7,
+        "MagicDF_INI": 35,
+        "MagicDF_UP": 10,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/43",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/11",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/17"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 45,
+      "jobId": 810,
+      "jobRank": 4,
+      "jobLevelId": 451,
+      "jobLevelUpHeroLevel": 40,
+      "rankCode": 12,
+      "rawStats": {
+        "HP_INI": 347,
+        "HP_UP": 90,
+        "AT_INI": 45,
+        "AT_UP": 12,
+        "Magic_INI": 53,
+        "Magic_UP": 14,
+        "DF_INI": 28,
+        "DF_UP": 8,
+        "MagicDF_INI": 35,
+        "MagicDF_UP": 10,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/44",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/12",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/20"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 45,
+      "jobId": 810,
+      "jobRank": 4,
+      "jobLevelId": 452,
+      "jobLevelUpHeroLevel": 45,
+      "rankCode": 13,
+      "rawStats": {
+        "HP_INI": 400,
+        "HP_UP": 90,
+        "AT_INI": 52,
+        "AT_UP": 12,
+        "Magic_INI": 61,
+        "Magic_UP": 14,
+        "DF_INI": 32,
+        "DF_UP": 8,
+        "MagicDF_INI": 41,
+        "MagicDF_UP": 10,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/45",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/12",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/20"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 45,
+      "jobId": 810,
+      "jobRank": 4,
+      "jobLevelId": 453,
+      "jobLevelUpHeroLevel": 50,
+      "rankCode": 14,
+      "rawStats": {
+        "HP_INI": 458,
+        "HP_UP": 90,
+        "AT_INI": 59,
+        "AT_UP": 12,
+        "Magic_INI": 70,
+        "Magic_UP": 14,
+        "DF_INI": 37,
+        "DF_UP": 8,
+        "MagicDF_INI": 47,
+        "MagicDF_UP": 10,
+        "DEX_INI": 33
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/46",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/12",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/20"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 45,
+      "jobId": 810,
+      "jobRank": 4,
+      "jobLevelId": 454,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 15,
+      "rawStats": {
+        "HP_INI": 520,
+        "HP_UP": 90,
+        "AT_INI": 67,
+        "AT_UP": 12,
+        "Magic_INI": 79,
+        "Magic_UP": 14,
+        "DF_INI": 43,
+        "DF_UP": 8,
+        "MagicDF_INI": 53,
+        "MagicDF_UP": 10,
+        "DEX_INI": 38
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/47",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/12",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/20"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 45,
+      "jobId": 810,
+      "jobRank": 4,
+      "jobLevelId": 455,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 16,
+      "rawStats": {
+        "HP_INI": 587,
+        "HP_UP": 90,
+        "AT_INI": 76,
+        "AT_UP": 12,
+        "Magic_INI": 89,
+        "Magic_UP": 14,
+        "DF_INI": 48,
+        "DF_UP": 8,
+        "MagicDF_INI": 60,
+        "MagicDF_UP": 10,
+        "DEX_INI": 43
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/48",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/12",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/20"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 46,
+      "jobId": 808,
+      "jobRank": 4,
+      "jobLevelId": 461,
+      "jobLevelUpHeroLevel": 40,
+      "rankCode": 12,
+      "rawStats": {
+        "HP_INI": 326,
+        "HP_UP": 85,
+        "AT_INI": 45,
+        "AT_UP": 12,
+        "Magic_INI": 53,
+        "Magic_UP": 14,
+        "DF_INI": 27,
+        "DF_UP": 7,
+        "MagicDF_INI": 37,
+        "MagicDF_UP": 10,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/49",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/13",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/19"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 46,
+      "jobId": 808,
+      "jobRank": 4,
+      "jobLevelId": 462,
+      "jobLevelUpHeroLevel": 45,
+      "rankCode": 13,
+      "rawStats": {
+        "HP_INI": 376,
+        "HP_UP": 85,
+        "AT_INI": 52,
+        "AT_UP": 12,
+        "Magic_INI": 61,
+        "Magic_UP": 14,
+        "DF_INI": 31,
+        "DF_UP": 7,
+        "MagicDF_INI": 43,
+        "MagicDF_UP": 10,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/50",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/13",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/19"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 46,
+      "jobId": 808,
+      "jobRank": 4,
+      "jobLevelId": 463,
+      "jobLevelUpHeroLevel": 50,
+      "rankCode": 14,
+      "rawStats": {
+        "HP_INI": 430,
+        "HP_UP": 85,
+        "AT_INI": 59,
+        "AT_UP": 12,
+        "Magic_INI": 70,
+        "Magic_UP": 14,
+        "DF_INI": 35,
+        "DF_UP": 7,
+        "MagicDF_INI": 50,
+        "MagicDF_UP": 10,
+        "DEX_INI": 33
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/51",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/13",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/19"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 46,
+      "jobId": 808,
+      "jobRank": 4,
+      "jobLevelId": 464,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 15,
+      "rawStats": {
+        "HP_INI": 488,
+        "HP_UP": 85,
+        "AT_INI": 67,
+        "AT_UP": 12,
+        "Magic_INI": 79,
+        "Magic_UP": 14,
+        "DF_INI": 40,
+        "DF_UP": 7,
+        "MagicDF_INI": 56,
+        "MagicDF_UP": 10,
+        "DEX_INI": 38
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/52",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/13",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/19"
+      }
+    },
+    {
+      "heroId": 4,
+      "jobConnectionId": 46,
+      "jobId": 808,
+      "jobRank": 4,
+      "jobLevelId": 465,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 16,
+      "rawStats": {
+        "HP_INI": 551,
+        "HP_UP": 85,
+        "AT_INI": 76,
+        "AT_UP": 12,
+        "Magic_INI": 89,
+        "Magic_UP": 14,
+        "DF_INI": 46,
+        "DF_UP": 7,
+        "MagicDF_INI": 64,
+        "MagicDF_UP": 10,
+        "DEX_INI": 43
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/53",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/13",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/19"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 50,
+      "jobId": 817,
+      "jobRank": 2,
+      "jobLevelId": 501,
+      "jobLevelUpHeroLevel": 12,
+      "rankCode": 5,
+      "rawStats": {
+        "HP_INI": 252,
+        "HP_UP": 110,
+        "AT_INI": 25,
+        "AT_UP": 11,
+        "Magic_INI": 33,
+        "Magic_UP": 15,
+        "DF_INI": 19,
+        "DF_UP": 8,
+        "MagicDF_INI": 20,
+        "MagicDF_UP": 9,
+        "DEX_INI": 18
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/54",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/14",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/23"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 50,
+      "jobId": 817,
+      "jobRank": 2,
+      "jobLevelId": 502,
+      "jobLevelUpHeroLevel": 20,
+      "rankCode": 6,
+      "rawStats": {
+        "HP_INI": 271,
+        "HP_UP": 110,
+        "AT_INI": 27,
+        "AT_UP": 11,
+        "Magic_INI": 35,
+        "Magic_UP": 15,
+        "DF_INI": 20,
+        "DF_UP": 8,
+        "MagicDF_INI": 21,
+        "MagicDF_UP": 9,
+        "DEX_INI": 19
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/55",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/14",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/23"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 50,
+      "jobId": 817,
+      "jobRank": 2,
+      "jobLevelId": 503,
+      "jobLevelUpHeroLevel": 20,
+      "rankCode": 7,
+      "rawStats": {
+        "HP_INI": 292,
+        "HP_UP": 110,
+        "AT_INI": 29,
+        "AT_UP": 11,
+        "Magic_INI": 38,
+        "Magic_UP": 15,
+        "DF_INI": 22,
+        "DF_UP": 8,
+        "MagicDF_INI": 23,
+        "MagicDF_UP": 9,
+        "DEX_INI": 21
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/56",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/14",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/23"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 51,
+      "jobId": 806,
+      "jobRank": 3,
+      "jobLevelId": 511,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 240,
+        "HP_UP": 85,
+        "AT_INI": 33,
+        "AT_UP": 12,
+        "Magic_INI": 35,
+        "Magic_UP": 13,
+        "DF_INI": 20,
+        "DF_UP": 7,
+        "MagicDF_INI": 28,
+        "MagicDF_UP": 10,
+        "DEX_INI": 19
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/57",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/15",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/17"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 51,
+      "jobId": 806,
+      "jobRank": 3,
+      "jobLevelId": 512,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 259,
+        "HP_UP": 85,
+        "AT_INI": 36,
+        "AT_UP": 12,
+        "Magic_INI": 38,
+        "Magic_UP": 13,
+        "DF_INI": 22,
+        "DF_UP": 7,
+        "MagicDF_INI": 30,
+        "MagicDF_UP": 10,
+        "DEX_INI": 21
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/58",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/15",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/17"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 51,
+      "jobId": 806,
+      "jobRank": 3,
+      "jobLevelId": 513,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 280,
+        "HP_UP": 85,
+        "AT_INI": 39,
+        "AT_UP": 12,
+        "Magic_INI": 41,
+        "Magic_UP": 13,
+        "DF_INI": 23,
+        "DF_UP": 7,
+        "MagicDF_INI": 32,
+        "MagicDF_UP": 10,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/59",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/15",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/17"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 51,
+      "jobId": 806,
+      "jobRank": 3,
+      "jobLevelId": 514,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 303,
+        "HP_UP": 85,
+        "AT_INI": 42,
+        "AT_UP": 12,
+        "Magic_INI": 44,
+        "Magic_UP": 13,
+        "DF_INI": 25,
+        "DF_UP": 7,
+        "MagicDF_INI": 35,
+        "MagicDF_UP": 10,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/60",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/15",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/17"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 52,
+      "jobId": 807,
+      "jobRank": 3,
+      "jobLevelId": 521,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 313,
+        "HP_UP": 110,
+        "AT_INI": 31,
+        "AT_UP": 11,
+        "Magic_INI": 41,
+        "Magic_UP": 15,
+        "DF_INI": 23,
+        "DF_UP": 8,
+        "MagicDF_INI": 25,
+        "MagicDF_UP": 9,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/61",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/16",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/18"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 52,
+      "jobId": 807,
+      "jobRank": 3,
+      "jobLevelId": 522,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 337,
+        "HP_UP": 110,
+        "AT_INI": 33,
+        "AT_UP": 11,
+        "Magic_INI": 44,
+        "Magic_UP": 15,
+        "DF_INI": 25,
+        "DF_UP": 8,
+        "MagicDF_INI": 26,
+        "MagicDF_UP": 9,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/62",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/16",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/18"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 52,
+      "jobId": 807,
+      "jobRank": 3,
+      "jobLevelId": 523,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 364,
+        "HP_UP": 110,
+        "AT_INI": 36,
+        "AT_UP": 11,
+        "Magic_INI": 48,
+        "Magic_UP": 15,
+        "DF_INI": 27,
+        "DF_UP": 8,
+        "MagicDF_INI": 29,
+        "MagicDF_UP": 9,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/63",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/16",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/18"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 52,
+      "jobId": 807,
+      "jobRank": 3,
+      "jobLevelId": 524,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 394,
+        "HP_UP": 110,
+        "AT_INI": 39,
+        "AT_UP": 11,
+        "Magic_INI": 52,
+        "Magic_UP": 15,
+        "DF_INI": 29,
+        "DF_UP": 8,
+        "MagicDF_INI": 31,
+        "MagicDF_UP": 9,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/64",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/16",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/18"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 53,
+      "jobId": 803,
+      "jobRank": 3,
+      "jobLevelId": 531,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 240,
+        "HP_UP": 85,
+        "AT_INI": 33,
+        "AT_UP": 12,
+        "Magic_INI": 35,
+        "Magic_UP": 13,
+        "DF_INI": 20,
+        "DF_UP": 7,
+        "MagicDF_INI": 28,
+        "MagicDF_UP": 10,
+        "DEX_INI": 19
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/65",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/17",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/15"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 53,
+      "jobId": 803,
+      "jobRank": 3,
+      "jobLevelId": 532,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 259,
+        "HP_UP": 85,
+        "AT_INI": 36,
+        "AT_UP": 12,
+        "Magic_INI": 38,
+        "Magic_UP": 13,
+        "DF_INI": 22,
+        "DF_UP": 7,
+        "MagicDF_INI": 30,
+        "MagicDF_UP": 10,
+        "DEX_INI": 21
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/66",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/17",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/15"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 53,
+      "jobId": 803,
+      "jobRank": 3,
+      "jobLevelId": 533,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 280,
+        "HP_UP": 85,
+        "AT_INI": 39,
+        "AT_UP": 12,
+        "Magic_INI": 41,
+        "Magic_UP": 13,
+        "DF_INI": 23,
+        "DF_UP": 7,
+        "MagicDF_INI": 32,
+        "MagicDF_UP": 10,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/67",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/17",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/15"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 53,
+      "jobId": 803,
+      "jobRank": 3,
+      "jobLevelId": 534,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 303,
+        "HP_UP": 85,
+        "AT_INI": 42,
+        "AT_UP": 12,
+        "Magic_INI": 44,
+        "Magic_UP": 13,
+        "DF_INI": 25,
+        "DF_UP": 7,
+        "MagicDF_INI": 35,
+        "MagicDF_UP": 10,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/68",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/17",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/15"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 54,
+      "jobId": 812,
+      "jobRank": 4,
+      "jobLevelId": 541,
+      "jobLevelUpHeroLevel": 40,
+      "rankCode": 12,
+      "rawStats": {
+        "HP_INI": 424,
+        "HP_UP": 110,
+        "AT_INI": 42,
+        "AT_UP": 11,
+        "Magic_INI": 56,
+        "Magic_UP": 15,
+        "DF_INI": 32,
+        "DF_UP": 8,
+        "MagicDF_INI": 34,
+        "MagicDF_UP": 9,
+        "DEX_INI": 31
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/69",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/18",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/21"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 54,
+      "jobId": 812,
+      "jobRank": 4,
+      "jobLevelId": 542,
+      "jobLevelUpHeroLevel": 45,
+      "rankCode": 13,
+      "rawStats": {
+        "HP_INI": 489,
+        "HP_UP": 110,
+        "AT_INI": 48,
+        "AT_UP": 11,
+        "Magic_INI": 65,
+        "Magic_UP": 15,
+        "DF_INI": 37,
+        "DF_UP": 8,
+        "MagicDF_INI": 39,
+        "MagicDF_UP": 9,
+        "DEX_INI": 33
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/70",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/18",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/21"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 54,
+      "jobId": 812,
+      "jobRank": 4,
+      "jobLevelId": 543,
+      "jobLevelUpHeroLevel": 50,
+      "rankCode": 14,
+      "rawStats": {
+        "HP_INI": 559,
+        "HP_UP": 110,
+        "AT_INI": 55,
+        "AT_UP": 11,
+        "Magic_INI": 74,
+        "Magic_UP": 15,
+        "DF_INI": 42,
+        "DF_UP": 8,
+        "MagicDF_INI": 44,
+        "MagicDF_UP": 9,
+        "DEX_INI": 38
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/71",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/18",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/21"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 54,
+      "jobId": 812,
+      "jobRank": 4,
+      "jobLevelId": 544,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 15,
+      "rawStats": {
+        "HP_INI": 635,
+        "HP_UP": 110,
+        "AT_INI": 62,
+        "AT_UP": 11,
+        "Magic_INI": 84,
+        "Magic_UP": 15,
+        "DF_INI": 47,
+        "DF_UP": 8,
+        "MagicDF_INI": 50,
+        "MagicDF_UP": 9,
+        "DEX_INI": 44
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/72",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/18",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/21"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 54,
+      "jobId": 812,
+      "jobRank": 4,
+      "jobLevelId": 545,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 16,
+      "rawStats": {
+        "HP_INI": 716,
+        "HP_UP": 110,
+        "AT_INI": 70,
+        "AT_UP": 11,
+        "Magic_INI": 95,
+        "Magic_UP": 15,
+        "DF_INI": 53,
+        "DF_UP": 8,
+        "MagicDF_INI": 57,
+        "MagicDF_UP": 9,
+        "DEX_INI": 50
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/73",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/18",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/21"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 55,
+      "jobId": 813,
+      "jobRank": 4,
+      "jobLevelId": 551,
+      "jobLevelUpHeroLevel": 40,
+      "rankCode": 12,
+      "rawStats": {
+        "HP_INI": 326,
+        "HP_UP": 85,
+        "AT_INI": 45,
+        "AT_UP": 12,
+        "Magic_INI": 53,
+        "Magic_UP": 14,
+        "DF_INI": 27,
+        "DF_UP": 7,
+        "MagicDF_INI": 37,
+        "MagicDF_UP": 10,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/74",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/19",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/22"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 55,
+      "jobId": 813,
+      "jobRank": 4,
+      "jobLevelId": 552,
+      "jobLevelUpHeroLevel": 45,
+      "rankCode": 13,
+      "rawStats": {
+        "HP_INI": 376,
+        "HP_UP": 85,
+        "AT_INI": 52,
+        "AT_UP": 12,
+        "Magic_INI": 61,
+        "Magic_UP": 14,
+        "DF_INI": 31,
+        "DF_UP": 7,
+        "MagicDF_INI": 43,
+        "MagicDF_UP": 10,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/75",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/19",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/22"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 55,
+      "jobId": 813,
+      "jobRank": 4,
+      "jobLevelId": 553,
+      "jobLevelUpHeroLevel": 50,
+      "rankCode": 14,
+      "rawStats": {
+        "HP_INI": 430,
+        "HP_UP": 85,
+        "AT_INI": 59,
+        "AT_UP": 12,
+        "Magic_INI": 70,
+        "Magic_UP": 14,
+        "DF_INI": 35,
+        "DF_UP": 7,
+        "MagicDF_INI": 50,
+        "MagicDF_UP": 10,
+        "DEX_INI": 33
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/76",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/19",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/22"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 55,
+      "jobId": 813,
+      "jobRank": 4,
+      "jobLevelId": 554,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 15,
+      "rawStats": {
+        "HP_INI": 488,
+        "HP_UP": 85,
+        "AT_INI": 67,
+        "AT_UP": 12,
+        "Magic_INI": 79,
+        "Magic_UP": 14,
+        "DF_INI": 40,
+        "DF_UP": 7,
+        "MagicDF_INI": 56,
+        "MagicDF_UP": 10,
+        "DEX_INI": 38
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/77",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/19",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/22"
+      }
+    },
+    {
+      "heroId": 5,
+      "jobConnectionId": 55,
+      "jobId": 813,
+      "jobRank": 4,
+      "jobLevelId": 555,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 16,
+      "rawStats": {
+        "HP_INI": 551,
+        "HP_UP": 85,
+        "AT_INI": 76,
+        "AT_UP": 12,
+        "Magic_INI": 89,
+        "Magic_UP": 14,
+        "DF_INI": 46,
+        "DF_UP": 7,
+        "MagicDF_INI": 64,
+        "MagicDF_UP": 10,
+        "DEX_INI": 43
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/78",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/19",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/22"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 70,
+      "jobId": 201,
+      "jobRank": 2,
+      "jobLevelId": 701,
+      "jobLevelUpHeroLevel": 12,
+      "rankCode": 5,
+      "rawStats": {
+        "HP_INI": 252,
+        "HP_UP": 110,
+        "AT_INI": 35,
+        "AT_UP": 16,
+        "Magic_INI": 21,
+        "Magic_UP": 10,
+        "DF_INI": 20,
+        "DF_UP": 9,
+        "MagicDF_INI": 17,
+        "MagicDF_UP": 8,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/79",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/20",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/4"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 70,
+      "jobId": 201,
+      "jobRank": 2,
+      "jobLevelId": 702,
+      "jobLevelUpHeroLevel": 20,
+      "rankCode": 6,
+      "rawStats": {
+        "HP_INI": 271,
+        "HP_UP": 110,
+        "AT_INI": 38,
+        "AT_UP": 16,
+        "Magic_INI": 23,
+        "Magic_UP": 10,
+        "DF_INI": 21,
+        "DF_UP": 9,
+        "MagicDF_INI": 19,
+        "MagicDF_UP": 8,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/80",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/20",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/4"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 70,
+      "jobId": 201,
+      "jobRank": 2,
+      "jobLevelId": 703,
+      "jobLevelUpHeroLevel": 20,
+      "rankCode": 7,
+      "rawStats": {
+        "HP_INI": 292,
+        "HP_UP": 110,
+        "AT_INI": 41,
+        "AT_UP": 16,
+        "Magic_INI": 25,
+        "Magic_UP": 10,
+        "DF_INI": 23,
+        "DF_UP": 9,
+        "MagicDF_INI": 20,
+        "MagicDF_UP": 8,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/81",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/20",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/4"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 71,
+      "jobId": 202,
+      "jobRank": 3,
+      "jobLevelId": 711,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 313,
+        "HP_UP": 110,
+        "AT_INI": 44,
+        "AT_UP": 16,
+        "Magic_INI": 27,
+        "Magic_UP": 10,
+        "DF_INI": 25,
+        "DF_UP": 9,
+        "MagicDF_INI": 21,
+        "MagicDF_UP": 8,
+        "DEX_INI": 31
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/82",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/21",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/5"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 71,
+      "jobId": 202,
+      "jobRank": 3,
+      "jobLevelId": 712,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 337,
+        "HP_UP": 110,
+        "AT_INI": 47,
+        "AT_UP": 16,
+        "Magic_INI": 29,
+        "Magic_UP": 10,
+        "DF_INI": 26,
+        "DF_UP": 9,
+        "MagicDF_INI": 23,
+        "MagicDF_UP": 8,
+        "DEX_INI": 33
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/83",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/21",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/5"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 71,
+      "jobId": 202,
+      "jobRank": 3,
+      "jobLevelId": 713,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 364,
+        "HP_UP": 110,
+        "AT_INI": 51,
+        "AT_UP": 16,
+        "Magic_INI": 31,
+        "Magic_UP": 10,
+        "DF_INI": 29,
+        "DF_UP": 9,
+        "MagicDF_INI": 25,
+        "MagicDF_UP": 8,
+        "DEX_INI": 36
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/84",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/21",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/5"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 71,
+      "jobId": 202,
+      "jobRank": 3,
+      "jobLevelId": 714,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 394,
+        "HP_UP": 110,
+        "AT_INI": 55,
+        "AT_UP": 16,
+        "Magic_INI": 34,
+        "Magic_UP": 10,
+        "DF_INI": 31,
+        "DF_UP": 9,
+        "MagicDF_INI": 26,
+        "MagicDF_UP": 8,
+        "DEX_INI": 39
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/85",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/21",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/5"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 72,
+      "jobId": 203,
+      "jobRank": 3,
+      "jobLevelId": 721,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 340,
+        "HP_UP": 120,
+        "AT_INI": 41,
+        "AT_UP": 15,
+        "Magic_INI": 27,
+        "Magic_UP": 10,
+        "DF_INI": 26,
+        "DF_UP": 10,
+        "MagicDF_INI": 21,
+        "MagicDF_UP": 8,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/86",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/22",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/6"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 72,
+      "jobId": 203,
+      "jobRank": 3,
+      "jobLevelId": 722,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 366,
+        "HP_UP": 120,
+        "AT_INI": 44,
+        "AT_UP": 15,
+        "Magic_INI": 29,
+        "Magic_UP": 10,
+        "DF_INI": 28,
+        "DF_UP": 10,
+        "MagicDF_INI": 23,
+        "MagicDF_UP": 8,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/87",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/22",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/6"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 72,
+      "jobId": 203,
+      "jobRank": 3,
+      "jobLevelId": 723,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 395,
+        "HP_UP": 120,
+        "AT_INI": 48,
+        "AT_UP": 15,
+        "Magic_INI": 31,
+        "Magic_UP": 10,
+        "DF_INI": 31,
+        "DF_UP": 10,
+        "MagicDF_INI": 25,
+        "MagicDF_UP": 8,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/88",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/22",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/6"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 72,
+      "jobId": 203,
+      "jobRank": 3,
+      "jobLevelId": 724,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 427,
+        "HP_UP": 120,
+        "AT_INI": 52,
+        "AT_UP": 15,
+        "Magic_INI": 34,
+        "Magic_UP": 10,
+        "DF_INI": 33,
+        "DF_UP": 10,
+        "MagicDF_INI": 26,
+        "MagicDF_UP": 8,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/89",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/22",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/6"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 73,
+      "jobId": 102,
+      "jobRank": 3,
+      "jobLevelId": 731,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 340,
+        "HP_UP": 120,
+        "AT_INI": 41,
+        "AT_UP": 15,
+        "Magic_INI": 26,
+        "Magic_UP": 9,
+        "DF_INI": 26,
+        "DF_UP": 10,
+        "MagicDF_INI": 16,
+        "MagicDF_UP": 6,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/90",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/23",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/1"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 73,
+      "jobId": 102,
+      "jobRank": 3,
+      "jobLevelId": 732,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 366,
+        "HP_UP": 120,
+        "AT_INI": 44,
+        "AT_UP": 15,
+        "Magic_INI": 28,
+        "Magic_UP": 9,
+        "DF_INI": 28,
+        "DF_UP": 10,
+        "MagicDF_INI": 17,
+        "MagicDF_UP": 6,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/91",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/23",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/1"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 73,
+      "jobId": 102,
+      "jobRank": 3,
+      "jobLevelId": 733,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 395,
+        "HP_UP": 120,
+        "AT_INI": 48,
+        "AT_UP": 15,
+        "Magic_INI": 30,
+        "Magic_UP": 9,
+        "DF_INI": 31,
+        "DF_UP": 10,
+        "MagicDF_INI": 19,
+        "MagicDF_UP": 6,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/92",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/23",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/1"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 73,
+      "jobId": 102,
+      "jobRank": 3,
+      "jobLevelId": 734,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 427,
+        "HP_UP": 120,
+        "AT_INI": 52,
+        "AT_UP": 15,
+        "Magic_INI": 32,
+        "Magic_UP": 9,
+        "DF_INI": 33,
+        "DF_UP": 10,
+        "MagicDF_INI": 20,
+        "MagicDF_UP": 6,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/93",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/23",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/1"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 74,
+      "jobId": 205,
+      "jobRank": 4,
+      "jobLevelId": 741,
+      "jobLevelUpHeroLevel": 40,
+      "rankCode": 12,
+      "rawStats": {
+        "HP_INI": 424,
+        "HP_UP": 110,
+        "AT_INI": 59,
+        "AT_UP": 16,
+        "Magic_INI": 37,
+        "Magic_UP": 10,
+        "DF_INI": 34,
+        "DF_UP": 9,
+        "MagicDF_INI": 28,
+        "MagicDF_UP": 8,
+        "DEX_INI": 42
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/94",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/24",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/7"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 74,
+      "jobId": 205,
+      "jobRank": 4,
+      "jobLevelId": 742,
+      "jobLevelUpHeroLevel": 45,
+      "rankCode": 13,
+      "rawStats": {
+        "HP_INI": 489,
+        "HP_UP": 110,
+        "AT_INI": 68,
+        "AT_UP": 16,
+        "Magic_INI": 43,
+        "Magic_UP": 10,
+        "DF_INI": 39,
+        "DF_UP": 9,
+        "MagicDF_INI": 32,
+        "MagicDF_UP": 8,
+        "DEX_INI": 45
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/95",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/24",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/7"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 74,
+      "jobId": 205,
+      "jobRank": 4,
+      "jobLevelId": 743,
+      "jobLevelUpHeroLevel": 50,
+      "rankCode": 14,
+      "rawStats": {
+        "HP_INI": 559,
+        "HP_UP": 110,
+        "AT_INI": 78,
+        "AT_UP": 16,
+        "Magic_INI": 49,
+        "Magic_UP": 10,
+        "DF_INI": 44,
+        "DF_UP": 9,
+        "MagicDF_INI": 37,
+        "MagicDF_UP": 8,
+        "DEX_INI": 52
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/96",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/24",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/7"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 74,
+      "jobId": 205,
+      "jobRank": 4,
+      "jobLevelId": 744,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 15,
+      "rawStats": {
+        "HP_INI": 635,
+        "HP_UP": 110,
+        "AT_INI": 89,
+        "AT_UP": 16,
+        "Magic_INI": 56,
+        "Magic_UP": 10,
+        "DF_INI": 50,
+        "DF_UP": 9,
+        "MagicDF_INI": 43,
+        "MagicDF_UP": 8,
+        "DEX_INI": 59
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/97",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/24",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/7"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 74,
+      "jobId": 205,
+      "jobRank": 4,
+      "jobLevelId": 745,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 16,
+      "rawStats": {
+        "HP_INI": 716,
+        "HP_UP": 110,
+        "AT_INI": 100,
+        "AT_UP": 16,
+        "Magic_INI": 63,
+        "Magic_UP": 10,
+        "DF_INI": 57,
+        "DF_UP": 9,
+        "MagicDF_INI": 48,
+        "MagicDF_UP": 8,
+        "DEX_INI": 67
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/98",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/24",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/7"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 75,
+      "jobId": 208,
+      "jobRank": 4,
+      "jobLevelId": 751,
+      "jobLevelUpHeroLevel": 40,
+      "rankCode": 12,
+      "rawStats": {
+        "HP_INI": 459,
+        "HP_UP": 120,
+        "AT_INI": 56,
+        "AT_UP": 15,
+        "Magic_INI": 37,
+        "Magic_UP": 10,
+        "DF_INI": 35,
+        "DF_UP": 10,
+        "MagicDF_INI": 28,
+        "MagicDF_UP": 8,
+        "DEX_INI": 31
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/99",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/25",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/8"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 75,
+      "jobId": 208,
+      "jobRank": 4,
+      "jobLevelId": 752,
+      "jobLevelUpHeroLevel": 45,
+      "rankCode": 13,
+      "rawStats": {
+        "HP_INI": 530,
+        "HP_UP": 120,
+        "AT_INI": 65,
+        "AT_UP": 15,
+        "Magic_INI": 43,
+        "Magic_UP": 10,
+        "DF_INI": 41,
+        "DF_UP": 10,
+        "MagicDF_INI": 32,
+        "MagicDF_UP": 8,
+        "DEX_INI": 33
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/100",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/25",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/8"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 75,
+      "jobId": 208,
+      "jobRank": 4,
+      "jobLevelId": 753,
+      "jobLevelUpHeroLevel": 50,
+      "rankCode": 14,
+      "rawStats": {
+        "HP_INI": 607,
+        "HP_UP": 120,
+        "AT_INI": 74,
+        "AT_UP": 15,
+        "Magic_INI": 49,
+        "Magic_UP": 10,
+        "DF_INI": 47,
+        "DF_UP": 10,
+        "MagicDF_INI": 37,
+        "MagicDF_UP": 8,
+        "DEX_INI": 38
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/101",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/25",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/8"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 75,
+      "jobId": 208,
+      "jobRank": 4,
+      "jobLevelId": 754,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 15,
+      "rawStats": {
+        "HP_INI": 690,
+        "HP_UP": 120,
+        "AT_INI": 84,
+        "AT_UP": 15,
+        "Magic_INI": 56,
+        "Magic_UP": 10,
+        "DF_INI": 53,
+        "DF_UP": 10,
+        "MagicDF_INI": 43,
+        "MagicDF_UP": 8,
+        "DEX_INI": 44
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/102",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/25",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/8"
+      }
+    },
+    {
+      "heroId": 7,
+      "jobConnectionId": 75,
+      "jobId": 208,
+      "jobRank": 4,
+      "jobLevelId": 755,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 16,
+      "rawStats": {
+        "HP_INI": 779,
+        "HP_UP": 120,
+        "AT_INI": 95,
+        "AT_UP": 15,
+        "Magic_INI": 63,
+        "Magic_UP": 10,
+        "DF_INI": 60,
+        "DF_UP": 10,
+        "MagicDF_INI": 48,
+        "MagicDF_UP": 8,
+        "DEX_INI": 50
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/103",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/25",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/8"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 90,
+      "jobId": 701,
+      "jobRank": 2,
+      "jobLevelId": 901,
+      "jobLevelUpHeroLevel": 12,
+      "rankCode": 5,
+      "rawStats": {
+        "HP_INI": 194,
+        "HP_UP": 85,
+        "AT_INI": 21,
+        "AT_UP": 10,
+        "Magic_INI": 33,
+        "Magic_UP": 15,
+        "DF_INI": 16,
+        "DF_UP": 7,
+        "MagicDF_INI": 21,
+        "MagicDF_UP": 10,
+        "DEX_INI": 16
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/104",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/26",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/12"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 90,
+      "jobId": 701,
+      "jobRank": 2,
+      "jobLevelId": 902,
+      "jobLevelUpHeroLevel": 20,
+      "rankCode": 6,
+      "rawStats": {
+        "HP_INI": 208,
+        "HP_UP": 85,
+        "AT_INI": 23,
+        "AT_UP": 10,
+        "Magic_INI": 35,
+        "Magic_UP": 15,
+        "DF_INI": 17,
+        "DF_UP": 7,
+        "MagicDF_INI": 23,
+        "MagicDF_UP": 10,
+        "DEX_INI": 17
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/105",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/26",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/12"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 90,
+      "jobId": 701,
+      "jobRank": 2,
+      "jobLevelId": 903,
+      "jobLevelUpHeroLevel": 20,
+      "rankCode": 7,
+      "rawStats": {
+        "HP_INI": 224,
+        "HP_UP": 85,
+        "AT_INI": 25,
+        "AT_UP": 10,
+        "Magic_INI": 38,
+        "Magic_UP": 15,
+        "DF_INI": 19,
+        "DF_UP": 7,
+        "MagicDF_INI": 25,
+        "MagicDF_UP": 10,
+        "DEX_INI": 18
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/106",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/26",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/12"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 91,
+      "jobId": 902,
+      "jobRank": 3,
+      "jobLevelId": 911,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 257,
+        "HP_UP": 90,
+        "AT_INI": 27,
+        "AT_UP": 10,
+        "Magic_INI": 39,
+        "Magic_UP": 14,
+        "DF_INI": 20,
+        "DF_UP": 7,
+        "MagicDF_INI": 26,
+        "MagicDF_UP": 10,
+        "DEX_INI": 19
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/107",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/27",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/25"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 91,
+      "jobId": 902,
+      "jobRank": 3,
+      "jobLevelId": 912,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 277,
+        "HP_UP": 90,
+        "AT_INI": 29,
+        "AT_UP": 10,
+        "Magic_INI": 42,
+        "Magic_UP": 14,
+        "DF_INI": 22,
+        "DF_UP": 7,
+        "MagicDF_INI": 28,
+        "MagicDF_UP": 10,
+        "DEX_INI": 21
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/108",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/27",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/25"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 91,
+      "jobId": 902,
+      "jobRank": 3,
+      "jobLevelId": 913,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 299,
+        "HP_UP": 90,
+        "AT_INI": 31,
+        "AT_UP": 10,
+        "Magic_INI": 45,
+        "Magic_UP": 14,
+        "DF_INI": 23,
+        "DF_UP": 7,
+        "MagicDF_INI": 31,
+        "MagicDF_UP": 10,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/109",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/27",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/25"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 91,
+      "jobId": 902,
+      "jobRank": 3,
+      "jobLevelId": 914,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 323,
+        "HP_UP": 90,
+        "AT_INI": 34,
+        "AT_UP": 10,
+        "Magic_INI": 49,
+        "Magic_UP": 14,
+        "DF_INI": 25,
+        "DF_UP": 7,
+        "MagicDF_INI": 33,
+        "MagicDF_UP": 10,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/110",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/27",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/25"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 92,
+      "jobId": 1002,
+      "jobRank": 3,
+      "jobLevelId": 921,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 313,
+        "HP_UP": 110,
+        "AT_INI": 27,
+        "AT_UP": 10,
+        "Magic_INI": 39,
+        "Magic_UP": 14,
+        "DF_INI": 21,
+        "DF_UP": 8,
+        "MagicDF_INI": 28,
+        "MagicDF_UP": 10,
+        "DEX_INI": 19
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/111",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/28",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/27"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 92,
+      "jobId": 1002,
+      "jobRank": 3,
+      "jobLevelId": 922,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 337,
+        "HP_UP": 110,
+        "AT_INI": 29,
+        "AT_UP": 10,
+        "Magic_INI": 42,
+        "Magic_UP": 14,
+        "DF_INI": 23,
+        "DF_UP": 8,
+        "MagicDF_INI": 30,
+        "MagicDF_UP": 10,
+        "DEX_INI": 21
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/112",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/28",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/27"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 92,
+      "jobId": 1002,
+      "jobRank": 3,
+      "jobLevelId": 923,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 364,
+        "HP_UP": 110,
+        "AT_INI": 31,
+        "AT_UP": 10,
+        "Magic_INI": 45,
+        "Magic_UP": 14,
+        "DF_INI": 25,
+        "DF_UP": 8,
+        "MagicDF_INI": 32,
+        "MagicDF_UP": 10,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/113",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/28",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/27"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 92,
+      "jobId": 1002,
+      "jobRank": 3,
+      "jobLevelId": 924,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 394,
+        "HP_UP": 110,
+        "AT_INI": 34,
+        "AT_UP": 10,
+        "Magic_INI": 49,
+        "Magic_UP": 14,
+        "DF_INI": 26,
+        "DF_UP": 8,
+        "MagicDF_INI": 35,
+        "MagicDF_UP": 10,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/114",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/28",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/27"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 93,
+      "jobId": 703,
+      "jobRank": 3,
+      "jobLevelId": 931,
+      "jobLevelUpHeroLevel": 25,
+      "rankCode": 8,
+      "rawStats": {
+        "HP_INI": 257,
+        "HP_UP": 90,
+        "AT_INI": 31,
+        "AT_UP": 11,
+        "Magic_INI": 39,
+        "Magic_UP": 14,
+        "DF_INI": 20,
+        "DF_UP": 7,
+        "MagicDF_INI": 25,
+        "MagicDF_UP": 9,
+        "DEX_INI": 23
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/115",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/29",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/13"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 93,
+      "jobId": 703,
+      "jobRank": 3,
+      "jobLevelId": 932,
+      "jobLevelUpHeroLevel": 30,
+      "rankCode": 9,
+      "rawStats": {
+        "HP_INI": 277,
+        "HP_UP": 90,
+        "AT_INI": 33,
+        "AT_UP": 11,
+        "Magic_INI": 42,
+        "Magic_UP": 14,
+        "DF_INI": 22,
+        "DF_UP": 7,
+        "MagicDF_INI": 26,
+        "MagicDF_UP": 9,
+        "DEX_INI": 25
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/116",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/29",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/13"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 93,
+      "jobId": 703,
+      "jobRank": 3,
+      "jobLevelId": 933,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 10,
+      "rawStats": {
+        "HP_INI": 299,
+        "HP_UP": 90,
+        "AT_INI": 36,
+        "AT_UP": 11,
+        "Magic_INI": 45,
+        "Magic_UP": 14,
+        "DF_INI": 23,
+        "DF_UP": 7,
+        "MagicDF_INI": 29,
+        "MagicDF_UP": 9,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/117",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/29",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/13"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 93,
+      "jobId": 703,
+      "jobRank": 3,
+      "jobLevelId": 934,
+      "jobLevelUpHeroLevel": 35,
+      "rankCode": 11,
+      "rawStats": {
+        "HP_INI": 323,
+        "HP_UP": 90,
+        "AT_INI": 39,
+        "AT_UP": 11,
+        "Magic_INI": 49,
+        "Magic_UP": 14,
+        "DF_INI": 25,
+        "DF_UP": 7,
+        "MagicDF_INI": 31,
+        "MagicDF_UP": 9,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/118",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/29",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/13"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 94,
+      "jobId": 903,
+      "jobRank": 4,
+      "jobLevelId": 941,
+      "jobLevelUpHeroLevel": 40,
+      "rankCode": 12,
+      "rawStats": {
+        "HP_INI": 347,
+        "HP_UP": 90,
+        "AT_INI": 37,
+        "AT_UP": 10,
+        "Magic_INI": 53,
+        "Magic_UP": 14,
+        "DF_INI": 27,
+        "DF_UP": 7,
+        "MagicDF_INI": 35,
+        "MagicDF_UP": 10,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/119",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/30",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/26"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 94,
+      "jobId": 903,
+      "jobRank": 4,
+      "jobLevelId": 942,
+      "jobLevelUpHeroLevel": 45,
+      "rankCode": 13,
+      "rawStats": {
+        "HP_INI": 400,
+        "HP_UP": 90,
+        "AT_INI": 43,
+        "AT_UP": 10,
+        "Magic_INI": 61,
+        "Magic_UP": 14,
+        "DF_INI": 31,
+        "DF_UP": 7,
+        "MagicDF_INI": 41,
+        "MagicDF_UP": 10,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/120",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/30",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/26"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 94,
+      "jobId": 903,
+      "jobRank": 4,
+      "jobLevelId": 943,
+      "jobLevelUpHeroLevel": 50,
+      "rankCode": 14,
+      "rawStats": {
+        "HP_INI": 458,
+        "HP_UP": 90,
+        "AT_INI": 49,
+        "AT_UP": 10,
+        "Magic_INI": 70,
+        "Magic_UP": 14,
+        "DF_INI": 35,
+        "DF_UP": 7,
+        "MagicDF_INI": 47,
+        "MagicDF_UP": 10,
+        "DEX_INI": 33
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/121",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/30",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/26"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 94,
+      "jobId": 903,
+      "jobRank": 4,
+      "jobLevelId": 944,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 15,
+      "rawStats": {
+        "HP_INI": 520,
+        "HP_UP": 90,
+        "AT_INI": 56,
+        "AT_UP": 10,
+        "Magic_INI": 79,
+        "Magic_UP": 14,
+        "DF_INI": 40,
+        "DF_UP": 7,
+        "MagicDF_INI": 53,
+        "MagicDF_UP": 10,
+        "DEX_INI": 38
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/122",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/30",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/26"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 94,
+      "jobId": 903,
+      "jobRank": 4,
+      "jobLevelId": 945,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 16,
+      "rawStats": {
+        "HP_INI": 587,
+        "HP_UP": 90,
+        "AT_INI": 63,
+        "AT_UP": 10,
+        "Magic_INI": 89,
+        "Magic_UP": 14,
+        "DF_INI": 46,
+        "DF_UP": 7,
+        "MagicDF_INI": 60,
+        "MagicDF_UP": 10,
+        "DEX_INI": 43
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/123",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/30",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/26"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 95,
+      "jobId": 1003,
+      "jobRank": 4,
+      "jobLevelId": 951,
+      "jobLevelUpHeroLevel": 40,
+      "rankCode": 12,
+      "rawStats": {
+        "HP_INI": 424,
+        "HP_UP": 110,
+        "AT_INI": 37,
+        "AT_UP": 10,
+        "Magic_INI": 53,
+        "Magic_UP": 14,
+        "DF_INI": 28,
+        "DF_UP": 8,
+        "MagicDF_INI": 37,
+        "MagicDF_UP": 10,
+        "DEX_INI": 27
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/124",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/31",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/28"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 95,
+      "jobId": 1003,
+      "jobRank": 4,
+      "jobLevelId": 952,
+      "jobLevelUpHeroLevel": 45,
+      "rankCode": 13,
+      "rawStats": {
+        "HP_INI": 489,
+        "HP_UP": 110,
+        "AT_INI": 43,
+        "AT_UP": 10,
+        "Magic_INI": 61,
+        "Magic_UP": 14,
+        "DF_INI": 32,
+        "DF_UP": 8,
+        "MagicDF_INI": 43,
+        "MagicDF_UP": 10,
+        "DEX_INI": 29
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/125",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/31",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/28"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 95,
+      "jobId": 1003,
+      "jobRank": 4,
+      "jobLevelId": 953,
+      "jobLevelUpHeroLevel": 50,
+      "rankCode": 14,
+      "rawStats": {
+        "HP_INI": 559,
+        "HP_UP": 110,
+        "AT_INI": 49,
+        "AT_UP": 10,
+        "Magic_INI": 70,
+        "Magic_UP": 14,
+        "DF_INI": 37,
+        "DF_UP": 8,
+        "MagicDF_INI": 50,
+        "MagicDF_UP": 10,
+        "DEX_INI": 33
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/126",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/31",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/28"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 95,
+      "jobId": 1003,
+      "jobRank": 4,
+      "jobLevelId": 954,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 15,
+      "rawStats": {
+        "HP_INI": 635,
+        "HP_UP": 110,
+        "AT_INI": 56,
+        "AT_UP": 10,
+        "Magic_INI": 79,
+        "Magic_UP": 14,
+        "DF_INI": 43,
+        "DF_UP": 8,
+        "MagicDF_INI": 56,
+        "MagicDF_UP": 10,
+        "DEX_INI": 38
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/127",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/31",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/28"
+      }
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 95,
+      "jobId": 1003,
+      "jobRank": 4,
+      "jobLevelId": 955,
+      "jobLevelUpHeroLevel": 55,
+      "rankCode": 16,
+      "rawStats": {
+        "HP_INI": 716,
+        "HP_UP": 110,
+        "AT_INI": 63,
+        "AT_UP": 10,
+        "Magic_INI": 89,
+        "Magic_UP": 14,
+        "DF_INI": 48,
+        "DF_UP": 8,
+        "MagicDF_INI": 64,
+        "MagicDF_UP": 10,
+        "DEX_INI": 43
+      },
+      "provenance": {
+        "jobLevel": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/levels/128",
+        "jobConnection": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/connections/31",
+        "job": "evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json#/jobs/28"
+      }
+    }
+  ]
+}
