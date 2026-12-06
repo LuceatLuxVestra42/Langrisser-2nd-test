@@ -1,0 +1,2172 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "files": [
+      {
+        "path": "data/configdata/ConfigDataHeroInfo.json",
+        "bytes": 16894185,
+        "blob": "728daab3370f0c7779449663ea02e638677944d4",
+        "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b",
+        "records": 28789
+      },
+      {
+        "path": "data/configdata/ConfigDataJobConnectionInfo.json",
+        "bytes": 11498868,
+        "blob": "cdad8d6fda6edd30c92fbcda53e0f63af1903139",
+        "sha256": "990009e6d751920173a7ec5aea47a8c89954aa7dacb7ef13c9ab40bbc6b6bb3a",
+        "records": 30066
+      },
+      {
+        "path": "data/configdata/ConfigDataJobInfo.json",
+        "bytes": 2424034,
+        "blob": "4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133",
+        "sha256": "2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf",
+        "records": 3295
+      }
+    ]
+  },
+  "heroInfo": [
+    {
+      "heroId": 99204,
+      "registryIndex": 183,
+      "recordIndex": 186,
+      "ID": 99204,
+      "Useable": true,
+      "JobConnection_ID": 992040,
+      "UseableJobConnections_ID": [
+        992041,
+        992042,
+        992043,
+        992044
+      ]
+    },
+    {
+      "heroId": 99205,
+      "registryIndex": 184,
+      "recordIndex": 187,
+      "ID": 99205,
+      "Useable": true,
+      "JobConnection_ID": 992050,
+      "UseableJobConnections_ID": [
+        992051,
+        992052,
+        992053,
+        992054
+      ]
+    },
+    {
+      "heroId": 99206,
+      "registryIndex": 185,
+      "recordIndex": 188,
+      "ID": 99206,
+      "Useable": true,
+      "JobConnection_ID": 992060,
+      "UseableJobConnections_ID": [
+        992061,
+        992062,
+        992063,
+        992064
+      ]
+    },
+    {
+      "heroId": 99207,
+      "registryIndex": 186,
+      "recordIndex": 189,
+      "ID": 99207,
+      "Useable": true,
+      "JobConnection_ID": 992070,
+      "UseableJobConnections_ID": [
+        992071,
+        992072,
+        992073,
+        992074
+      ]
+    },
+    {
+      "heroId": 99208,
+      "registryIndex": 187,
+      "recordIndex": 190,
+      "ID": 99208,
+      "Useable": true,
+      "JobConnection_ID": 992080,
+      "UseableJobConnections_ID": [
+        992081,
+        992082,
+        992083,
+        992084
+      ]
+    },
+    {
+      "heroId": 99209,
+      "registryIndex": 188,
+      "recordIndex": 191,
+      "ID": 99209,
+      "Useable": true,
+      "JobConnection_ID": 992090,
+      "UseableJobConnections_ID": [
+        992091,
+        992092,
+        992093,
+        992094
+      ]
+    },
+    {
+      "heroId": 99210,
+      "registryIndex": 189,
+      "recordIndex": 192,
+      "ID": 99210,
+      "Useable": true,
+      "JobConnection_ID": 992100,
+      "UseableJobConnections_ID": [
+        992101,
+        992102,
+        992103,
+        992104
+      ]
+    },
+    {
+      "heroId": 99211,
+      "registryIndex": 190,
+      "recordIndex": 193,
+      "ID": 99211,
+      "Useable": true,
+      "JobConnection_ID": 992110,
+      "UseableJobConnections_ID": [
+        992111,
+        992112,
+        992113,
+        992114
+      ]
+    },
+    {
+      "heroId": 99212,
+      "registryIndex": 191,
+      "recordIndex": 194,
+      "ID": 99212,
+      "Useable": true,
+      "JobConnection_ID": 992120,
+      "UseableJobConnections_ID": [
+        992121,
+        992122,
+        992123,
+        992124
+      ]
+    },
+    {
+      "heroId": 99213,
+      "registryIndex": 192,
+      "recordIndex": 195,
+      "ID": 99213,
+      "Useable": true,
+      "JobConnection_ID": 992130,
+      "UseableJobConnections_ID": [
+        992131,
+        992132,
+        992133,
+        992134
+      ]
+    },
+    {
+      "heroId": 99214,
+      "registryIndex": 193,
+      "recordIndex": 196,
+      "ID": 99214,
+      "Useable": true,
+      "JobConnection_ID": 992140,
+      "UseableJobConnections_ID": [
+        992141,
+        992142,
+        992143,
+        992144
+      ]
+    },
+    {
+      "heroId": 99215,
+      "registryIndex": 194,
+      "recordIndex": 197,
+      "ID": 99215,
+      "Useable": true,
+      "JobConnection_ID": 992150,
+      "UseableJobConnections_ID": [
+        992151,
+        992152,
+        992153,
+        992154
+      ]
+    },
+    {
+      "heroId": 99216,
+      "registryIndex": 195,
+      "recordIndex": 198,
+      "ID": 99216,
+      "Useable": true,
+      "JobConnection_ID": 992160,
+      "UseableJobConnections_ID": [
+        992161,
+        992162,
+        992163,
+        992164
+      ]
+    },
+    {
+      "heroId": 99217,
+      "registryIndex": 196,
+      "recordIndex": 199,
+      "ID": 99217,
+      "Useable": true,
+      "JobConnection_ID": 992170,
+      "UseableJobConnections_ID": [
+        992171,
+        992172,
+        992173,
+        992174
+      ]
+    },
+    {
+      "heroId": 99218,
+      "registryIndex": 197,
+      "recordIndex": 200,
+      "ID": 99218,
+      "Useable": true,
+      "JobConnection_ID": 992180,
+      "UseableJobConnections_ID": [
+        992181,
+        992182,
+        992183,
+        992184
+      ]
+    },
+    {
+      "heroId": 99219,
+      "registryIndex": 198,
+      "recordIndex": 201,
+      "ID": 99219,
+      "Useable": true,
+      "JobConnection_ID": 992190,
+      "UseableJobConnections_ID": [
+        992191,
+        992192,
+        992193,
+        992194
+      ]
+    },
+    {
+      "heroId": 99220,
+      "registryIndex": 199,
+      "recordIndex": 202,
+      "ID": 99220,
+      "Useable": true,
+      "JobConnection_ID": 992200,
+      "UseableJobConnections_ID": [
+        992201,
+        992202,
+        992203,
+        992204
+      ]
+    },
+    {
+      "heroId": 99221,
+      "registryIndex": 200,
+      "recordIndex": 203,
+      "ID": 99221,
+      "Useable": true,
+      "JobConnection_ID": 992210,
+      "UseableJobConnections_ID": [
+        992211,
+        992212,
+        992213,
+        992214
+      ]
+    },
+    {
+      "heroId": 99222,
+      "registryIndex": 201,
+      "recordIndex": 204,
+      "ID": 99222,
+      "Useable": true,
+      "JobConnection_ID": 992220,
+      "UseableJobConnections_ID": [
+        992221,
+        992222
+      ]
+    },
+    {
+      "heroId": 99223,
+      "registryIndex": 202,
+      "recordIndex": 205,
+      "ID": 99223,
+      "Useable": true,
+      "JobConnection_ID": 992230,
+      "UseableJobConnections_ID": [
+        992231,
+        992232
+      ]
+    },
+    {
+      "heroId": 99224,
+      "registryIndex": 203,
+      "recordIndex": 206,
+      "ID": 99224,
+      "Useable": true,
+      "JobConnection_ID": 992240,
+      "UseableJobConnections_ID": [
+        992241,
+        992242
+      ]
+    },
+    {
+      "heroId": 99225,
+      "registryIndex": 204,
+      "recordIndex": 207,
+      "ID": 99225,
+      "Useable": true,
+      "JobConnection_ID": 992250,
+      "UseableJobConnections_ID": [
+        992251,
+        992252,
+        992253,
+        992254
+      ]
+    },
+    {
+      "heroId": 99226,
+      "registryIndex": 205,
+      "recordIndex": 208,
+      "ID": 99226,
+      "Useable": true,
+      "JobConnection_ID": 992260,
+      "UseableJobConnections_ID": [
+        992261,
+        992262,
+        992263,
+        992264
+      ]
+    },
+    {
+      "heroId": 99227,
+      "registryIndex": 206,
+      "recordIndex": 209,
+      "ID": 99227,
+      "Useable": true,
+      "JobConnection_ID": 992270,
+      "UseableJobConnections_ID": [
+        992271,
+        992272,
+        992273,
+        992274
+      ]
+    },
+    {
+      "heroId": 99228,
+      "registryIndex": 207,
+      "recordIndex": 210,
+      "ID": 99228,
+      "Useable": true,
+      "JobConnection_ID": 992280,
+      "UseableJobConnections_ID": [
+        992281,
+        992282,
+        992283,
+        992284
+      ]
+    },
+    {
+      "heroId": 99229,
+      "registryIndex": 208,
+      "recordIndex": 211,
+      "ID": 99229,
+      "Useable": true,
+      "JobConnection_ID": 992290,
+      "UseableJobConnections_ID": [
+        992291,
+        992292,
+        992293,
+        992294
+      ]
+    },
+    {
+      "heroId": 99230,
+      "registryIndex": 209,
+      "recordIndex": 212,
+      "ID": 99230,
+      "Useable": true,
+      "JobConnection_ID": 992300,
+      "UseableJobConnections_ID": [
+        992301,
+        992302,
+        992303,
+        992304
+      ]
+    },
+    {
+      "heroId": 99231,
+      "registryIndex": 210,
+      "recordIndex": 213,
+      "ID": 99231,
+      "Useable": true,
+      "JobConnection_ID": 992310,
+      "UseableJobConnections_ID": [
+        992311,
+        992312,
+        992313,
+        992314
+      ]
+    },
+    {
+      "heroId": 99232,
+      "registryIndex": 211,
+      "recordIndex": 214,
+      "ID": 99232,
+      "Useable": true,
+      "JobConnection_ID": 992320,
+      "UseableJobConnections_ID": [
+        992321,
+        992322,
+        992323,
+        992324
+      ]
+    },
+    {
+      "heroId": 99233,
+      "registryIndex": 212,
+      "recordIndex": 215,
+      "ID": 99233,
+      "Useable": true,
+      "JobConnection_ID": 992330,
+      "UseableJobConnections_ID": [
+        992331,
+        992332,
+        992333,
+        992334
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "recordIndex": 1038,
+      "ID": 992040,
+      "Job_ID": 1101,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1039,
+      "ID": 992041,
+      "Job_ID": 1141,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992040
+      ]
+    },
+    {
+      "recordIndex": 1040,
+      "ID": 992042,
+      "Job_ID": 1143,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992040
+      ]
+    },
+    {
+      "recordIndex": 1041,
+      "ID": 992043,
+      "Job_ID": 1142,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992041
+      ]
+    },
+    {
+      "recordIndex": 1042,
+      "ID": 992044,
+      "Job_ID": 1144,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992042
+      ]
+    },
+    {
+      "recordIndex": 1043,
+      "ID": 992050,
+      "Job_ID": 764,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1044,
+      "ID": 992051,
+      "Job_ID": 765,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992050
+      ]
+    },
+    {
+      "recordIndex": 1045,
+      "ID": 992052,
+      "Job_ID": 884,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992050
+      ]
+    },
+    {
+      "recordIndex": 1046,
+      "ID": 992053,
+      "Job_ID": 766,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992051
+      ]
+    },
+    {
+      "recordIndex": 1047,
+      "ID": 992054,
+      "Job_ID": 885,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992052
+      ]
+    },
+    {
+      "recordIndex": 1048,
+      "ID": 992060,
+      "Job_ID": 383,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1049,
+      "ID": 992061,
+      "Job_ID": 384,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992060
+      ]
+    },
+    {
+      "recordIndex": 1050,
+      "ID": 992062,
+      "Job_ID": 886,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992060
+      ]
+    },
+    {
+      "recordIndex": 1051,
+      "ID": 992063,
+      "Job_ID": 385,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992061
+      ]
+    },
+    {
+      "recordIndex": 1052,
+      "ID": 992064,
+      "Job_ID": 887,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992062
+      ]
+    },
+    {
+      "recordIndex": 1053,
+      "ID": 992070,
+      "Job_ID": 888,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1054,
+      "ID": 992071,
+      "Job_ID": 889,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992070
+      ]
+    },
+    {
+      "recordIndex": 1055,
+      "ID": 992072,
+      "Job_ID": 703,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992070
+      ]
+    },
+    {
+      "recordIndex": 1056,
+      "ID": 992073,
+      "Job_ID": 890,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992071
+      ]
+    },
+    {
+      "recordIndex": 1057,
+      "ID": 992074,
+      "Job_ID": 707,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992072
+      ]
+    },
+    {
+      "recordIndex": 1058,
+      "ID": 992080,
+      "Job_ID": 135,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1059,
+      "ID": 992081,
+      "Job_ID": 116,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992080
+      ]
+    },
+    {
+      "recordIndex": 1060,
+      "ID": 992082,
+      "Job_ID": 891,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992080
+      ]
+    },
+    {
+      "recordIndex": 1061,
+      "ID": 992083,
+      "Job_ID": 117,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992081
+      ]
+    },
+    {
+      "recordIndex": 1062,
+      "ID": 992084,
+      "Job_ID": 892,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992082
+      ]
+    },
+    {
+      "recordIndex": 1063,
+      "ID": 992090,
+      "Job_ID": 701,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1064,
+      "ID": 992091,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992090
+      ]
+    },
+    {
+      "recordIndex": 1065,
+      "ID": 992092,
+      "Job_ID": 274,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992090
+      ]
+    },
+    {
+      "recordIndex": 1066,
+      "ID": 992093,
+      "Job_ID": 767,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992091
+      ]
+    },
+    {
+      "recordIndex": 1067,
+      "ID": 992094,
+      "Job_ID": 275,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992092
+      ]
+    },
+    {
+      "recordIndex": 1068,
+      "ID": 992100,
+      "Job_ID": 701,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1069,
+      "ID": 992101,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992100
+      ]
+    },
+    {
+      "recordIndex": 1070,
+      "ID": 992102,
+      "Job_ID": 276,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992100
+      ]
+    },
+    {
+      "recordIndex": 1071,
+      "ID": 992103,
+      "Job_ID": 768,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992101
+      ]
+    },
+    {
+      "recordIndex": 1072,
+      "ID": 992104,
+      "Job_ID": 277,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992102
+      ]
+    },
+    {
+      "recordIndex": 1073,
+      "ID": 992110,
+      "Job_ID": 278,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1074,
+      "ID": 992111,
+      "Job_ID": 279,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992110
+      ]
+    },
+    {
+      "recordIndex": 1075,
+      "ID": 992112,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992110
+      ]
+    },
+    {
+      "recordIndex": 1076,
+      "ID": 992113,
+      "Job_ID": 280,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992111
+      ]
+    },
+    {
+      "recordIndex": 1077,
+      "ID": 992114,
+      "Job_ID": 206,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992112
+      ]
+    },
+    {
+      "recordIndex": 1078,
+      "ID": 992120,
+      "Job_ID": 1067,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1079,
+      "ID": 992121,
+      "Job_ID": 1068,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992120
+      ]
+    },
+    {
+      "recordIndex": 1080,
+      "ID": 992122,
+      "Job_ID": 420,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992120
+      ]
+    },
+    {
+      "recordIndex": 1081,
+      "ID": 992123,
+      "Job_ID": 1069,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992121
+      ]
+    },
+    {
+      "recordIndex": 1082,
+      "ID": 992124,
+      "Job_ID": 421,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992122
+      ]
+    },
+    {
+      "recordIndex": 1083,
+      "ID": 992130,
+      "Job_ID": 201,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1084,
+      "ID": 992131,
+      "Job_ID": 213,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992130
+      ]
+    },
+    {
+      "recordIndex": 1085,
+      "ID": 992132,
+      "Job_ID": 515,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992130
+      ]
+    },
+    {
+      "recordIndex": 1086,
+      "ID": 992133,
+      "Job_ID": 214,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992131
+      ]
+    },
+    {
+      "recordIndex": 1087,
+      "ID": 992134,
+      "Job_ID": 516,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992132
+      ]
+    },
+    {
+      "recordIndex": 1088,
+      "ID": 992140,
+      "Job_ID": 601,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1089,
+      "ID": 992141,
+      "Job_ID": 602,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992140
+      ]
+    },
+    {
+      "recordIndex": 1090,
+      "ID": 992142,
+      "Job_ID": 644,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992140
+      ]
+    },
+    {
+      "recordIndex": 1091,
+      "ID": 992143,
+      "Job_ID": 604,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992141
+      ]
+    },
+    {
+      "recordIndex": 1092,
+      "ID": 992144,
+      "Job_ID": 645,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992142
+      ]
+    },
+    {
+      "recordIndex": 1093,
+      "ID": 992150,
+      "Job_ID": 301,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1094,
+      "ID": 992151,
+      "Job_ID": 303,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992150
+      ]
+    },
+    {
+      "recordIndex": 1095,
+      "ID": 992152,
+      "Job_ID": 386,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992150
+      ]
+    },
+    {
+      "recordIndex": 1096,
+      "ID": 992153,
+      "Job_ID": 307,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992151
+      ]
+    },
+    {
+      "recordIndex": 1097,
+      "ID": 992154,
+      "Job_ID": 387,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992152
+      ]
+    },
+    {
+      "recordIndex": 1098,
+      "ID": 992160,
+      "Job_ID": 281,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1099,
+      "ID": 992161,
+      "Job_ID": 282,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992160
+      ]
+    },
+    {
+      "recordIndex": 1100,
+      "ID": 992162,
+      "Job_ID": 422,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992160
+      ]
+    },
+    {
+      "recordIndex": 1101,
+      "ID": 992163,
+      "Job_ID": 283,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992161
+      ]
+    },
+    {
+      "recordIndex": 1102,
+      "ID": 992164,
+      "Job_ID": 423,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992162
+      ]
+    },
+    {
+      "recordIndex": 1103,
+      "ID": 992170,
+      "Job_ID": 201,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1104,
+      "ID": 992171,
+      "Job_ID": 203,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992170
+      ]
+    },
+    {
+      "recordIndex": 1105,
+      "ID": 992172,
+      "Job_ID": 136,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992170
+      ]
+    },
+    {
+      "recordIndex": 1106,
+      "ID": 992173,
+      "Job_ID": 215,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992171
+      ]
+    },
+    {
+      "recordIndex": 1107,
+      "ID": 992174,
+      "Job_ID": 137,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992172
+      ]
+    },
+    {
+      "recordIndex": 1108,
+      "ID": 992180,
+      "Job_ID": 1215,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1109,
+      "ID": 992181,
+      "Job_ID": 1216,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992180
+      ]
+    },
+    {
+      "recordIndex": 1110,
+      "ID": 992182,
+      "Job_ID": 284,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992180
+      ]
+    },
+    {
+      "recordIndex": 1111,
+      "ID": 992183,
+      "Job_ID": 1217,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992181
+      ]
+    },
+    {
+      "recordIndex": 1112,
+      "ID": 992184,
+      "Job_ID": 285,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992182
+      ]
+    },
+    {
+      "recordIndex": 1113,
+      "ID": 992190,
+      "Job_ID": 701,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1114,
+      "ID": 992191,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992190
+      ]
+    },
+    {
+      "recordIndex": 1115,
+      "ID": 992192,
+      "Job_ID": 805,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992190
+      ]
+    },
+    {
+      "recordIndex": 1116,
+      "ID": 992193,
+      "Job_ID": 704,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992191
+      ]
+    },
+    {
+      "recordIndex": 1117,
+      "ID": 992194,
+      "Job_ID": 810,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992192
+      ]
+    },
+    {
+      "recordIndex": 1118,
+      "ID": 992200,
+      "Job_ID": 701,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1119,
+      "ID": 992201,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992200
+      ]
+    },
+    {
+      "recordIndex": 1120,
+      "ID": 992202,
+      "Job_ID": 770,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992200
+      ]
+    },
+    {
+      "recordIndex": 1121,
+      "ID": 992203,
+      "Job_ID": 704,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992201
+      ]
+    },
+    {
+      "recordIndex": 1122,
+      "ID": 992204,
+      "Job_ID": 771,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992202
+      ]
+    },
+    {
+      "recordIndex": 1123,
+      "ID": 992210,
+      "Job_ID": 1070,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1124,
+      "ID": 992211,
+      "Job_ID": 1071,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992210
+      ]
+    },
+    {
+      "recordIndex": 1125,
+      "ID": 992212,
+      "Job_ID": 286,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992210
+      ]
+    },
+    {
+      "recordIndex": 1126,
+      "ID": 992213,
+      "Job_ID": 1072,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992211
+      ]
+    },
+    {
+      "recordIndex": 1127,
+      "ID": 992214,
+      "Job_ID": 287,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992212
+      ]
+    },
+    {
+      "recordIndex": 1128,
+      "ID": 992220,
+      "Job_ID": 1073,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1129,
+      "ID": 992221,
+      "Job_ID": 1074,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992220
+      ]
+    },
+    {
+      "recordIndex": 1130,
+      "ID": 992222,
+      "Job_ID": 1075,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992221
+      ]
+    },
+    {
+      "recordIndex": 1131,
+      "ID": 992230,
+      "Job_ID": 288,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1132,
+      "ID": 992231,
+      "Job_ID": 289,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992230
+      ]
+    },
+    {
+      "recordIndex": 1133,
+      "ID": 992232,
+      "Job_ID": 290,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992231
+      ]
+    },
+    {
+      "recordIndex": 1134,
+      "ID": 992240,
+      "Job_ID": 291,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1135,
+      "ID": 992241,
+      "Job_ID": 292,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992240
+      ]
+    },
+    {
+      "recordIndex": 1136,
+      "ID": 992242,
+      "Job_ID": 293,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992241
+      ]
+    },
+    {
+      "recordIndex": 1137,
+      "ID": 992250,
+      "Job_ID": 701,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1138,
+      "ID": 992251,
+      "Job_ID": 388,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992250
+      ]
+    },
+    {
+      "recordIndex": 1139,
+      "ID": 992252,
+      "Job_ID": 424,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992250
+      ]
+    },
+    {
+      "recordIndex": 1140,
+      "ID": 992253,
+      "Job_ID": 389,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992251
+      ]
+    },
+    {
+      "recordIndex": 1141,
+      "ID": 992254,
+      "Job_ID": 425,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992252
+      ]
+    },
+    {
+      "recordIndex": 1142,
+      "ID": 992260,
+      "Job_ID": 294,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1143,
+      "ID": 992261,
+      "Job_ID": 295,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992260
+      ]
+    },
+    {
+      "recordIndex": 1144,
+      "ID": 992262,
+      "Job_ID": 427,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992260
+      ]
+    },
+    {
+      "recordIndex": 1145,
+      "ID": 992263,
+      "Job_ID": 296,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992261
+      ]
+    },
+    {
+      "recordIndex": 1146,
+      "ID": 992264,
+      "Job_ID": 428,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992262
+      ]
+    },
+    {
+      "recordIndex": 1147,
+      "ID": 992270,
+      "Job_ID": 429,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1148,
+      "ID": 992271,
+      "Job_ID": 430,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992270
+      ]
+    },
+    {
+      "recordIndex": 1149,
+      "ID": 992272,
+      "Job_ID": 213,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992270
+      ]
+    },
+    {
+      "recordIndex": 1150,
+      "ID": 992273,
+      "Job_ID": 431,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992271
+      ]
+    },
+    {
+      "recordIndex": 1151,
+      "ID": 992274,
+      "Job_ID": 214,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992272
+      ]
+    },
+    {
+      "recordIndex": 1152,
+      "ID": 992280,
+      "Job_ID": 1076,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1153,
+      "ID": 992281,
+      "Job_ID": 1077,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992280
+      ]
+    },
+    {
+      "recordIndex": 1154,
+      "ID": 992282,
+      "Job_ID": 893,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992280
+      ]
+    },
+    {
+      "recordIndex": 1155,
+      "ID": 992283,
+      "Job_ID": 1078,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992281
+      ]
+    },
+    {
+      "recordIndex": 1156,
+      "ID": 992284,
+      "Job_ID": 894,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992282
+      ]
+    },
+    {
+      "recordIndex": 1157,
+      "ID": 992290,
+      "Job_ID": 772,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1158,
+      "ID": 992291,
+      "Job_ID": 773,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992290
+      ]
+    },
+    {
+      "recordIndex": 1159,
+      "ID": 992292,
+      "Job_ID": 895,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992290
+      ]
+    },
+    {
+      "recordIndex": 1160,
+      "ID": 992293,
+      "Job_ID": 774,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992291
+      ]
+    },
+    {
+      "recordIndex": 1161,
+      "ID": 992294,
+      "Job_ID": 896,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992292
+      ]
+    },
+    {
+      "recordIndex": 1162,
+      "ID": 992300,
+      "Job_ID": 297,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1163,
+      "ID": 992301,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992300
+      ]
+    },
+    {
+      "recordIndex": 1164,
+      "ID": 992302,
+      "Job_ID": 1145,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992300
+      ]
+    },
+    {
+      "recordIndex": 1165,
+      "ID": 992303,
+      "Job_ID": 204,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992301
+      ]
+    },
+    {
+      "recordIndex": 1166,
+      "ID": 992304,
+      "Job_ID": 1146,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992302
+      ]
+    },
+    {
+      "recordIndex": 1167,
+      "ID": 992310,
+      "Job_ID": 775,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1168,
+      "ID": 992311,
+      "Job_ID": 776,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992310
+      ]
+    },
+    {
+      "recordIndex": 1169,
+      "ID": 992312,
+      "Job_ID": 778,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992310
+      ]
+    },
+    {
+      "recordIndex": 1170,
+      "ID": 992313,
+      "Job_ID": 777,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992311
+      ]
+    },
+    {
+      "recordIndex": 1171,
+      "ID": 992314,
+      "Job_ID": 779,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992312
+      ]
+    },
+    {
+      "recordIndex": 1172,
+      "ID": 992320,
+      "Job_ID": 897,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1173,
+      "ID": 992321,
+      "Job_ID": 898,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992320
+      ]
+    },
+    {
+      "recordIndex": 1174,
+      "ID": 992322,
+      "Job_ID": 780,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992320
+      ]
+    },
+    {
+      "recordIndex": 1175,
+      "ID": 992323,
+      "Job_ID": 20801,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992321
+      ]
+    },
+    {
+      "recordIndex": 1176,
+      "ID": 992324,
+      "Job_ID": 781,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992322
+      ]
+    },
+    {
+      "recordIndex": 1177,
+      "ID": 992330,
+      "Job_ID": 201,
+      "IsJobOpen": true
+    },
+    {
+      "recordIndex": 1178,
+      "ID": 992331,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992330
+      ]
+    },
+    {
+      "recordIndex": 1179,
+      "ID": 992332,
+      "Job_ID": 302,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992330
+      ]
+    },
+    {
+      "recordIndex": 1180,
+      "ID": 992333,
+      "Job_ID": 204,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992331
+      ]
+    },
+    {
+      "recordIndex": 1181,
+      "ID": 992334,
+      "Job_ID": 304,
+      "IsJobOpen": true,
+      "PreJobConnectionList": [
+        992332
+      ]
+    }
+  ],
+  "jobInfo": [
+    {
+      "recordIndex": 15,
+      "ID": 116
+    },
+    {
+      "recordIndex": 16,
+      "ID": 117
+    },
+    {
+      "recordIndex": 33,
+      "ID": 135
+    },
+    {
+      "recordIndex": 34,
+      "ID": 136
+    },
+    {
+      "recordIndex": 35,
+      "ID": 137
+    },
+    {
+      "recordIndex": 45,
+      "ID": 201
+    },
+    {
+      "recordIndex": 46,
+      "ID": 202
+    },
+    {
+      "recordIndex": 47,
+      "ID": 203
+    },
+    {
+      "recordIndex": 48,
+      "ID": 204
+    },
+    {
+      "recordIndex": 50,
+      "ID": 206
+    },
+    {
+      "recordIndex": 57,
+      "ID": 213
+    },
+    {
+      "recordIndex": 58,
+      "ID": 214
+    },
+    {
+      "recordIndex": 59,
+      "ID": 215
+    },
+    {
+      "recordIndex": 118,
+      "ID": 274
+    },
+    {
+      "recordIndex": 119,
+      "ID": 275
+    },
+    {
+      "recordIndex": 120,
+      "ID": 276
+    },
+    {
+      "recordIndex": 121,
+      "ID": 277
+    },
+    {
+      "recordIndex": 122,
+      "ID": 278
+    },
+    {
+      "recordIndex": 123,
+      "ID": 279
+    },
+    {
+      "recordIndex": 124,
+      "ID": 280
+    },
+    {
+      "recordIndex": 125,
+      "ID": 281
+    },
+    {
+      "recordIndex": 126,
+      "ID": 282
+    },
+    {
+      "recordIndex": 127,
+      "ID": 283
+    },
+    {
+      "recordIndex": 128,
+      "ID": 284
+    },
+    {
+      "recordIndex": 129,
+      "ID": 285
+    },
+    {
+      "recordIndex": 130,
+      "ID": 286
+    },
+    {
+      "recordIndex": 131,
+      "ID": 287
+    },
+    {
+      "recordIndex": 132,
+      "ID": 288
+    },
+    {
+      "recordIndex": 133,
+      "ID": 289
+    },
+    {
+      "recordIndex": 134,
+      "ID": 290
+    },
+    {
+      "recordIndex": 135,
+      "ID": 291
+    },
+    {
+      "recordIndex": 136,
+      "ID": 292
+    },
+    {
+      "recordIndex": 137,
+      "ID": 293
+    },
+    {
+      "recordIndex": 138,
+      "ID": 294
+    },
+    {
+      "recordIndex": 139,
+      "ID": 295
+    },
+    {
+      "recordIndex": 140,
+      "ID": 296
+    },
+    {
+      "recordIndex": 141,
+      "ID": 297
+    },
+    {
+      "recordIndex": 190,
+      "ID": 301
+    },
+    {
+      "recordIndex": 191,
+      "ID": 302
+    },
+    {
+      "recordIndex": 192,
+      "ID": 303
+    },
+    {
+      "recordIndex": 193,
+      "ID": 304
+    },
+    {
+      "recordIndex": 196,
+      "ID": 307
+    },
+    {
+      "recordIndex": 230,
+      "ID": 383
+    },
+    {
+      "recordIndex": 231,
+      "ID": 384
+    },
+    {
+      "recordIndex": 232,
+      "ID": 385
+    },
+    {
+      "recordIndex": 233,
+      "ID": 386
+    },
+    {
+      "recordIndex": 234,
+      "ID": 387
+    },
+    {
+      "recordIndex": 235,
+      "ID": 388
+    },
+    {
+      "recordIndex": 236,
+      "ID": 389
+    },
+    {
+      "recordIndex": 271,
+      "ID": 420
+    },
+    {
+      "recordIndex": 272,
+      "ID": 421
+    },
+    {
+      "recordIndex": 273,
+      "ID": 422
+    },
+    {
+      "recordIndex": 274,
+      "ID": 423
+    },
+    {
+      "recordIndex": 275,
+      "ID": 424
+    },
+    {
+      "recordIndex": 276,
+      "ID": 425
+    },
+    {
+      "recordIndex": 278,
+      "ID": 427
+    },
+    {
+      "recordIndex": 279,
+      "ID": 428
+    },
+    {
+      "recordIndex": 280,
+      "ID": 429
+    },
+    {
+      "recordIndex": 281,
+      "ID": 430
+    },
+    {
+      "recordIndex": 282,
+      "ID": 431
+    },
+    {
+      "recordIndex": 317,
+      "ID": 515
+    },
+    {
+      "recordIndex": 318,
+      "ID": 516
+    },
+    {
+      "recordIndex": 324,
+      "ID": 601
+    },
+    {
+      "recordIndex": 325,
+      "ID": 602
+    },
+    {
+      "recordIndex": 327,
+      "ID": 604
+    },
+    {
+      "recordIndex": 367,
+      "ID": 644
+    },
+    {
+      "recordIndex": 368,
+      "ID": 645
+    },
+    {
+      "recordIndex": 375,
+      "ID": 701
+    },
+    {
+      "recordIndex": 376,
+      "ID": 702
+    },
+    {
+      "recordIndex": 377,
+      "ID": 703
+    },
+    {
+      "recordIndex": 378,
+      "ID": 704
+    },
+    {
+      "recordIndex": 381,
+      "ID": 707
+    },
+    {
+      "recordIndex": 438,
+      "ID": 764
+    },
+    {
+      "recordIndex": 439,
+      "ID": 765
+    },
+    {
+      "recordIndex": 440,
+      "ID": 766
+    },
+    {
+      "recordIndex": 441,
+      "ID": 767
+    },
+    {
+      "recordIndex": 442,
+      "ID": 768
+    },
+    {
+      "recordIndex": 444,
+      "ID": 770
+    },
+    {
+      "recordIndex": 445,
+      "ID": 771
+    },
+    {
+      "recordIndex": 446,
+      "ID": 772
+    },
+    {
+      "recordIndex": 447,
+      "ID": 773
+    },
+    {
+      "recordIndex": 448,
+      "ID": 774
+    },
+    {
+      "recordIndex": 449,
+      "ID": 775
+    },
+    {
+      "recordIndex": 450,
+      "ID": 776
+    },
+    {
+      "recordIndex": 451,
+      "ID": 777
+    },
+    {
+      "recordIndex": 452,
+      "ID": 778
+    },
+    {
+      "recordIndex": 453,
+      "ID": 779
+    },
+    {
+      "recordIndex": 454,
+      "ID": 780
+    },
+    {
+      "recordIndex": 455,
+      "ID": 781
+    },
+    {
+      "recordIndex": 493,
+      "ID": 805
+    },
+    {
+      "recordIndex": 498,
+      "ID": 810
+    },
+    {
+      "recordIndex": 572,
+      "ID": 884
+    },
+    {
+      "recordIndex": 573,
+      "ID": 885
+    },
+    {
+      "recordIndex": 574,
+      "ID": 886
+    },
+    {
+      "recordIndex": 575,
+      "ID": 887
+    },
+    {
+      "recordIndex": 576,
+      "ID": 888
+    },
+    {
+      "recordIndex": 577,
+      "ID": 889
+    },
+    {
+      "recordIndex": 578,
+      "ID": 890
+    },
+    {
+      "recordIndex": 579,
+      "ID": 891
+    },
+    {
+      "recordIndex": 580,
+      "ID": 892
+    },
+    {
+      "recordIndex": 581,
+      "ID": 893
+    },
+    {
+      "recordIndex": 582,
+      "ID": 894
+    },
+    {
+      "recordIndex": 583,
+      "ID": 895
+    },
+    {
+      "recordIndex": 584,
+      "ID": 896
+    },
+    {
+      "recordIndex": 585,
+      "ID": 897
+    },
+    {
+      "recordIndex": 586,
+      "ID": 898
+    },
+    {
+      "recordIndex": 587,
+      "ID": 20801
+    },
+    {
+      "recordIndex": 685,
+      "ID": 1067
+    },
+    {
+      "recordIndex": 686,
+      "ID": 1068
+    },
+    {
+      "recordIndex": 687,
+      "ID": 1069
+    },
+    {
+      "recordIndex": 688,
+      "ID": 1070
+    },
+    {
+      "recordIndex": 689,
+      "ID": 1071
+    },
+    {
+      "recordIndex": 690,
+      "ID": 1072
+    },
+    {
+      "recordIndex": 691,
+      "ID": 1073
+    },
+    {
+      "recordIndex": 692,
+      "ID": 1074
+    },
+    {
+      "recordIndex": 693,
+      "ID": 1075
+    },
+    {
+      "recordIndex": 694,
+      "ID": 1076
+    },
+    {
+      "recordIndex": 695,
+      "ID": 1077
+    },
+    {
+      "recordIndex": 696,
+      "ID": 1078
+    },
+    {
+      "recordIndex": 738,
+      "ID": 1101
+    },
+    {
+      "recordIndex": 778,
+      "ID": 1141
+    },
+    {
+      "recordIndex": 779,
+      "ID": 1142
+    },
+    {
+      "recordIndex": 780,
+      "ID": 1143
+    },
+    {
+      "recordIndex": 781,
+      "ID": 1144
+    },
+    {
+      "recordIndex": 782,
+      "ID": 1145
+    },
+    {
+      "recordIndex": 783,
+      "ID": 1146
+    },
+    {
+      "recordIndex": 828,
+      "ID": 1215
+    },
+    {
+      "recordIndex": 829,
+      "ID": 1216
+    },
+    {
+      "recordIndex": 830,
+      "ID": 1217
+    }
+  ]
+}
