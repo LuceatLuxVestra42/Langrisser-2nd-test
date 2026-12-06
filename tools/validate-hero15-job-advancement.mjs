@@ -595,6 +595,11 @@ const ninthNormalPrerequisites = new Map([
   [992870, null], [992871, [992870]], [992872, [992870]], [992873, [992871]], [992874, [992872]],
 ]);
 
+const matthewPrerequisites = new Map([
+  [10, null], [11, [10]], [12, [11]], [13, [11]], [14, [11]], [15, [11]],
+  [16, [11]], [17, [12]], [18, [13]], [19, [14]], [20, [15]], [21, [16]],
+]);
+
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 async function normalAdvancements(read, path, prerequisites, hashes) {
@@ -761,11 +766,17 @@ export async function expectedAdvancements(read) {
     jobs: 'a200fe335eba9c204c6a300f45196f8ff6703a9f4ad2648b14a4d5d219115332',
     edges: 'a6e41000a7bf29d5aad70d8c1a682ea2682f2288501810e88d52d5aed664dbc0',
   });
-  return [...selected, ...firstNormal, ...nextNormal, ...thirdNormal, ...fourthNormal, ...fifthNormal, ...sixthNormal, ...seventhNormal, ...eighthNormal, ...ninthNormal];
+  const matthewNormal = await normalAdvancements(read, 'hero-job-advancement-normal-matthew.v1.json', matthewPrerequisites, {
+    heroes: '1b36c0355d15685e9b4b4a25e4307a06797f478df30c864216c37f910960af8d',
+    connections: '35e03dbdf5f3fa4cb31573ef0f1947dddee79c1f5f2703e269888eaf12fb34c9',
+    jobs: '7551359abf1e160cd8f93a87095713e38df2e93917f766a488f691b5433dd968',
+    edges: '4da4b8ea8ff40f5c18066872433b476c996047565c69993be07b77ce1a035d38',
+  });
+  return [...selected, ...firstNormal, ...nextNormal, ...thirdNormal, ...fourthNormal, ...fifthNormal, ...sixthNormal, ...seventhNormal, ...eighthNormal, ...ninthNormal, ...matthewNormal];
 }
 
 function validateAdvancementSchema(canonical) {
-  check(canonical?.schemaVersion === 1 && canonical.scope === 'Direct prerequisite JobConnection edges for Hero 15 and five selected Hero 16 paths, derived from exact ConfigDataJobConnectionInfo.PreJobConnectionList references; no reachability or UI publication. Includes internal direct prerequisites for Normal Heroes 3–14 and 17–34. Includes internal direct prerequisites for Normal Heroes 35–45, 47–49 and 51–66. Includes internal direct prerequisites for Normal Heroes 67, 69–89 and 91–98. Includes internal direct prerequisites for Normal Heroes 99–106, 108–116, 118–127 and 129–131. Includes internal direct prerequisites for Normal Heroes 132–148 and 99161–99173. Includes internal direct prerequisites for Normal Heroes 99174–99203. Includes internal direct prerequisites for Normal Heroes 99204–99233. Includes internal direct prerequisites for Normal Heroes 99234–99263. Includes internal direct prerequisites for Normal Heroes 99264–99287.', 'Canonical schema/scope');
+  check(canonical?.schemaVersion === 1 && canonical.scope === 'Direct prerequisite JobConnection edges for Hero 15 and five selected Hero 16 paths, derived from exact ConfigDataJobConnectionInfo.PreJobConnectionList references; no reachability or UI publication. Includes internal direct prerequisites for Normal Heroes 3–14 and 17–34. Includes internal direct prerequisites for Normal Heroes 35–45, 47–49 and 51–66. Includes internal direct prerequisites for Normal Heroes 67, 69–89 and 91–98. Includes internal direct prerequisites for Normal Heroes 99–106, 108–116, 118–127 and 129–131. Includes internal direct prerequisites for Normal Heroes 132–148 and 99161–99173. Includes internal direct prerequisites for Normal Heroes 99174–99203. Includes internal direct prerequisites for Normal Heroes 99204–99233. Includes internal direct prerequisites for Normal Heroes 99234–99263. Includes internal direct prerequisites for Normal Heroes 99264–99287. Includes internal direct prerequisites for Normal Hero 1.', 'Canonical schema/scope');
   check(JSON.stringify(Object.keys(canonical).sort()) === JSON.stringify(['records','schemaVersion','scope']), 'Canonical must not add unlock, mastery, or presentation fields');
 }
 
@@ -795,6 +806,8 @@ export function validateAdvancementUnion(canonical, expected) {
     '19ef63998be7e1429c9591597944d820bd68c7c116c0d450800ec934da659ab2', 'Preserved fourth Normal advancement batch');
   assert.equal(digest(canonical.records.slice(0, 423)),
     'cd735299adaac2f0eb329e9ce47dced8890c705427f04c312c7a8a7802c467ad', 'Preserved third Normal advancement batch');
+  assert.equal(digest(canonical.records.slice(0, 1110)),
+    '32ddeb152885a9b572ef6021994c6ce663d4e7be5c5160d70ab071d1a3323315', 'Preserved ninth Normal advancement batch');
 }
 
 export function validateHero15JobAdvancement({ evidence, canonical, heroJobRelations, jobLevelCanonical, integratedDecision, talentDecision } = {}) {

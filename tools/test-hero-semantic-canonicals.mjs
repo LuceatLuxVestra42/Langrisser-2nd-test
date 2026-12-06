@@ -112,6 +112,7 @@ try {
     await mutateAndExpectFailure('canonical/hero-job-advancement-relations.v1.json', doc => mutate(doc.records),
       label, /Direct advancement union differs from source endpoints or locators/);
   }
+  const matthewAdvancementSource = 'evidence/source/jobs/hero-job-advancement-normal-matthew.v1.json';
   const advancementSource = 'evidence/source/jobs/hero-job-advancement-normal-3-14-17-34.v1.json';
   // Compare the admitted memberships after the normal semantic validator has checked each owner.
   const [registry, memberships] = await Promise.all([
@@ -127,6 +128,7 @@ try {
     ['evidence/source/jobs/hero-job-advancement-normal-99204-99233.v1.json', 'f5137d0f1303d1a243eb779c801d22d024581916356b100e4d66d24994ff8e9c'],
     ['evidence/source/jobs/hero-job-advancement-normal-99234-99263.v1.json', '3a65953e7964245cbaa284921bee99ef47af74c64ce856eb789c4bc569d19ccd'],
     ['evidence/source/jobs/hero-job-advancement-normal-99264-99287.v1.json', '53f92fd297311395d0c6f61b08a964e6cbe613966e17edd2191c7037bf7c9813'],
+    [matthewAdvancementSource, 'b16994badc52be080b2b06b1bbb82268ed9ca0134f8e4062d3b6ff8173e268de'],
   ]) {
     const advancementEvidence = JSON.parse(await readFile(join(repo, path), 'utf8'));
     const advancementConnections = new Map(advancementEvidence.connections.map(row => [row.ID, row]));
@@ -151,6 +153,9 @@ try {
   await mutateAndExpectFailure(advancementSource,
     doc => { doc.connections.find(row => row.ID === 35).PreJobConnectionList[0] = 34; },
     'wrong predecessor inside Hero membership', /Advancement source slot mismatch: Hero 3 connection 35\[0\] expected 33/);
+  await mutateAndExpectFailure(matthewAdvancementSource,
+    doc => { doc.connections.find(row => row.ID === 17).PreJobConnectionList[0] = 13; },
+    'wrong Normal predecessor for Matthew connection 17', /Advancement source slot mismatch: Hero 1 connection 17\[0\] expected 12/);
   const relationPath = 'canonical/hero-job-relations.v1.json';
   const identityPath = 'canonical/hero-identities.v1.json';
   const identityEvidencePath = 'evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json';
