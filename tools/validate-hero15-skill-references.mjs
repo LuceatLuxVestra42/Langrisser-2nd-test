@@ -167,13 +167,14 @@ const acquisitionCanonical = 'canonical/hero-job-level-skill-acquisition-referen
 const acquisitionEvidence = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json';
 const internalStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json';
 const fourthStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-54-84.v1.json';
+const seventhStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-99201-99250.v1.json';
 const sixthStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-139-99200.v1.json';
 const fifthStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-85-138.v1.json';
 const thirdStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-22-53.v1.json';
 const nextStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-10-11-12-13-14-17-18-19-20-21.v1.json';
 const primaryStatsLevels = 'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-6-8-raw-stats.v1.json';
 const primaryStatsConnections = 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-5-6-8.json';
-const acquisitionScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99168 to ConfigDataSkillInfo.ID.';
+const acquisitionScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99218 to ConfigDataSkillInfo.ID.';
 const acquisitionSource = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide',
   commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
@@ -543,7 +544,112 @@ const fifthPacket = {
   },
 };
 
-const acquisitionPackets = [pilotPacket, nextPacket, thirdPacket, fourthPacket, fifthPacket];
+const sixthPacket = {
+  path: 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-99169-99218.v1.json',
+  heroes: [99169, 99170, 99171, 99172, 99173, 99174, 99175, 99176, 99177, 99178, 99179, 99180, 99181, 99182, 99183, 99184, 99185, 99186, 99187, 99188, 99189, 99190, 99191, 99192, 99193, 99194, 99195, 99196, 99197, 99198, 99199, 99200, 99201, 99202, 99203, 99204, 99205, 99206, 99207, 99208, 99209, 99210, 99211, 99212, 99213, 99214, 99215, 99216, 99217, 99218],
+  positiveSlots: [
+    [9916902, 12383, 2526], [9916912, 10712, 1901], [9916922, 5005, 1770], [9916932, 5024, 1787],
+    [9916941, 10719, 1910], [9916943, 12384, 2527], [9916951, 10704, 1893], [9916953, 12385, 2528],
+    [9917002, 11720, 1964], [9917012, 10205, 1825], [9917022, 12399, 2545], [9917031, 12401, 2547],
+    [9917033, 10218, 1835], [9917041, 12400, 2546], [9917043, 10314, 1853], [9917102, 12402, 2548],
+    [9917112, 10716, 1905], [9917122, 10711, 1900], [9917131, 10714, 1903], [9917133, 10713, 1902],
+    [9917141, 12403, 2551], [9917143, 10717, 1907], [9917202, 12068, 2112], [9917212, 10208, 1829],
+    [9917222, 10504, 1882], [9917231, 12417, 2569], [9917233, 10501, 1879], [9917241, 5004, 1769],
+    [9917243, 10104, 1809], [9917302, 5005, 1770], [9917312, 10116, 1818], [9917322, 10842, 1950],
+    [9917331, 12419, 2571], [9917333, 6008, 1804], [9917341, 10803, 1915], [9917343, 10829, 1942],
+    [9917402, 10838, 1947], [9917412, 6004, 1800], [9917422, 10311, 1852], [9917431, 10842, 1950],
+    [9917433, 12437, 2596], [9917441, 12059, 2103], [9917443, 10809, 1924], [9917502, 10403, 1864],
+    [9917512, 5024, 1787], [9917522, 12439, 2601], [9917531, 10101, 1806], [9917533, 11749, 1991],
+    [9917541, 5012, 1776], [9917543, 10404, 1865], [9917602, 10311, 1852], [9917612, 12445, 2617],
+    [9917622, 10314, 1853], [9917631, 12444, 2616], [9917633, 10301, 1841], [9917641, 11739, 1981],
+    [9917643, 10302, 1843], [9917702, 12443, 2615], [9917712, 10701, 1890], [9917722, 10841, 1949],
+    [9917731, 11750, 1992], [9917733, 10717, 1907], [9917741, 6008, 1804], [9917743, 10813, 1929],
+    [9917802, 10705, 1894], [9917812, 5005, 1770], [9917822, 11728, 1969], [9917831, 10701, 1890],
+    [9917833, 12102, 2154], [9917841, 6003, 1799], [9917843, 12448, 2620], [9917902, 10204, 1824],
+    [9917912, 10208, 1829], [9917922, 12450, 2622], [9917931, 5012, 1776], [9917933, 10223, 1838],
+    [9917941, 11711, 1960], [9917943, 12451, 2623], [9918002, 12454, 2626], [9918012, 5024, 1787],
+    [9918022, 5025, 1788], [9918031, 10105, 1810], [9918033, 12455, 2627], [9918041, 10401, 1862],
+    [9918043, 10418, 1876], [9918102, 11704, 1954], [9918112, 11708, 1958], [9918122, 10604, 1887],
+    [9918131, 12009, 2051], [9918133, 12457, 2629], [9918141, 10605, 1888], [9918143, 12456, 2628],
+    [9918202, 10203, 1823], [9918212, 10311, 1852], [9918222, 10210, 1831], [9918232, 10101, 1806],
+    [9918241, 12465, 2638], [9918243, 6007, 1803], [9918251, 10103, 1808], [9918253, 10102, 1807],
+    [9918302, 12462, 2634], [9918312, 10204, 1824], [9918322, 12068, 2112], [9918332, 11701, 1951],
+    [9918341, 12001, 2043], [9918343, 12463, 2635], [9918351, 11703, 1953], [9918353, 5016, 1780],
+    [9918402, 12469, 2642], [9918412, 12468, 2641], [9918422, 5023, 1786], [9918431, 10815, 1931],
+    [9918433, 10819, 1935], [9918441, 6003, 1799], [9918443, 12470, 2643], [9918502, 12472, 2645],
+    [9918512, 10819, 1935], [9918522, 10701, 1890], [9918531, 12473, 2646], [9918533, 11780, 2022],
+    [9918541, 10707, 1896], [9918543, 10717, 1907], [9918602, 5016, 1780], [9918612, 10201, 1821],
+    [9918622, 12476, 2650], [9918631, 6007, 1803], [9918633, 10218, 1835], [9918641, 5009, 1774],
+    [9918643, 12477, 2651], [9918702, 10819, 1935], [9918712, 10716, 1905], [9918722, 10707, 1896],
+    [9918731, 10406, 1867], [9918733, 12481, 2657], [9918741, 10109, 1814], [9918743, 10813, 1929],
+    [9918802, 12483, 2673], [9918812, 10406, 1867], [9918822, 10719, 1910], [9918831, 10716, 1905],
+    [9918833, 10717, 1907], [9918841, 11785, 2027], [9918843, 12484, 2674], [9918902, 5003, 1768],
+    [9918912, 12486, 2676], [9918922, 11778, 2020], [9918931, 11710, 1959], [9918933, 12487, 2677],
+    [9918941, 5025, 1788], [9918943, 10601, 1884], [9919002, 5016, 1780], [9919012, 10102, 1807],
+    [9919022, 11720, 1964], [9919032, 10223, 1838], [9919041, 12492, 2684], [9919043, 12490, 2681],
+    [9919051, 12489, 2680], [9919053, 10326, 1859], [9919102, 10811, 1926], [9919112, 6003, 1799],
+    [9919122, 12215, 2295], [9919132, 5023, 1786], [9919141, 10807, 1921], [9919143, 10804, 1916],
+    [9919151, 12493, 2685], [9919153, 12046, 2089], [9919202, 12496, 2688], [9919212, 10225, 1840],
+    [9919222, 5015, 1779], [9919231, 12497, 2689], [9919233, 10103, 1808], [9919241, 10401, 1862],
+    [9919243, 10403, 1864], [9919302, 5003, 1768], [9919312, 10605, 1888], [9919322, 12500, 2693],
+    [9919332, 11706, 1956], [9919341, 12090, 2139], [9919343, 10604, 1887], [9919351, 10406, 1867],
+    [9919353, 10606, 1889], [9919402, 10204, 1824], [9919412, 12009, 2051], [9919422, 12511, 2705],
+    [9919431, 5098, 1794], [9919433, 12510, 2704], [9919441, 12001, 2043], [9919443, 12522, 2706],
+    [9919502, 12506, 2700], [9919512, 10205, 1825], [9919522, 12001, 2043], [9919531, 12507, 2701],
+    [9919533, 10223, 1838], [9919541, 12508, 2702], [9919543, 5004, 1769], [9919602, 12524, 2708],
+    [9919612, 10819, 1935], [9919622, 10811, 1926], [9919631, 10813, 1929], [9919633, 10804, 1916],
+    [9919641, 11781, 2023], [9919643, 12525, 2709], [9919702, 10703, 1892], [9919712, 10718, 1908],
+    [9919722, 10701, 1890], [9919731, 12069, 2113], [9919733, 12529, 2713], [9919741, 11791, 2033],
+    [9919743, 10717, 1907], [9919802, 10108, 1813], [9919812, 12536, 2724], [9919822, 10324, 1857],
+    [9919831, 10114, 1817], [9919833, 11739, 1981], [9919841, 12537, 2727], [9919843, 10301, 1841],
+    [9919902, 12532, 2718], [9919912, 10708, 1897], [9919922, 10811, 1926], [9919931, 12534, 2722],
+    [9919933, 10712, 1901], [9919941, 5005, 1770], [9919943, 10406, 1867], [9920002, 12550, 2744],
+    [9920012, 6003, 1799], [9920022, 11778, 2020], [9920031, 12551, 2745], [9920033, 6005, 1801],
+    [9920041, 10604, 1887], [9920043, 5004, 1769], [9920102, 10204, 1824], [9920112, 12544, 2736],
+    [9920122, 10206, 1826], [9920131, 5003, 1768], [9920133, 10104, 1809], [9920141, 10103, 1808],
+    [9920143, 12543, 2735], [9920202, 10105, 1810], [9920212, 12548, 2740], [9920222, 12547, 2739],
+    [9920231, 12001, 2043], [9920233, 11739, 1981], [9920241, 10415, 1874], [9920243, 10403, 1864],
+    [9920302, 12556, 2750], [9920312, 10811, 1926], [9920322, 5005, 1770], [9920331, 12557, 2751],
+    [9920333, 10804, 1916], [9920341, 5023, 1786], [9920343, 12558, 2752], [9920402, 12554, 2748],
+    [9920412, 11708, 1958], [9920422, 10604, 1887], [9920431, 12009, 2051], [9920433, 12553, 2747],
+    [9920441, 11703, 1953], [9920443, 11719, 1963], [9920502, 10707, 1896], [9920512, 11728, 1969],
+    [9920522, 10841, 1949], [9920531, 12561, 2755], [9920533, 10109, 1814], [9920541, 10804, 1916],
+    [9920543, 10813, 1929], [9920602, 10314, 1853], [9920612, 11739, 1981], [9920622, 5004, 1769],
+    [9920631, 12564, 2760], [9920633, 10302, 1843], [9920641, 10105, 1810], [9920643, 12563, 2759],
+    [9920702, 12566, 2762], [9920712, 12567, 2763], [9920722, 11781, 2023], [9920731, 10838, 1947],
+    [9920733, 11728, 1969], [9920741, 5005, 1770], [9920743, 10305, 1846], [9920802, 10204, 1824],
+    [9920812, 12570, 2770], [9920822, 12569, 2769], [9920831, 5007, 1772], [9920833, 12492, 2684],
+    [9920841, 6007, 1803], [9920843, 10103, 1808], [9920902, 10716, 1905], [9920912, 12574, 2774],
+    [9920922, 5005, 1770], [9920931, 10803, 1915], [9920933, 11750, 1992], [9920941, 10717, 1907],
+    [9920943, 12573, 2773], [9921002, 12576, 2776], [9921012, 10706, 1895], [9921022, 12577, 2777],
+    [9921031, 10804, 1916], [9921033, 10709, 1898], [9921041, 12081, 2129], [9921043, 12210, 2290],
+    [9921102, 10116, 1818], [9921112, 12009, 2051], [9921122, 10201, 1821], [9921131, 5004, 1769],
+    [9921133, 10218, 1835], [9921141, 12579, 2779], [9921143, 10205, 1825], [9921202, 5003, 1768],
+    [9921212, 12090, 2139], [9921222, 10401, 1862], [9921231, 10223, 1838], [9921233, 12583, 2783],
+    [9921241, 10403, 1864], [9921243, 12584, 2784], [9921302, 5003, 1768], [9921312, 12052, 2095],
+    [9921322, 10504, 1882], [9921331, 12588, 2792], [9921333, 10305, 1846], [9921341, 5015, 1779],
+    [9921343, 12589, 2793], [9921402, 10603, 1886], [9921412, 5004, 1769], [9921422, 11778, 2020],
+    [9921431, 6007, 1803], [9921433, 12592, 2797], [9921441, 12591, 2796], [9921443, 10605, 1888],
+    [9921502, 10314, 1853], [9921512, 12594, 2799], [9921522, 11739, 1981], [9921531, 10326, 1859],
+    [9921533, 10302, 1843], [9921541, 5012, 1776], [9921543, 12595, 2800], [9921602, 12597, 2802],
+    [9921612, 10208, 1829], [9921622, 10415, 1874], [9921631, 12001, 2043], [9921633, 10218, 1835],
+    [9921641, 5014, 1778], [9921643, 12598, 2803], [9921702, 12602, 2810], [9921712, 10201, 1821],
+    [9921722, 12492, 2684], [9921731, 10103, 1808], [9921733, 10205, 1825], [9921741, 5014, 1778],
+    [9921743, 12603, 2811], [9921802, 12608, 2819], [9921812, 10404, 1865], [9921822, 10201, 1821],
+    [9921831, 5007, 1772], [9921833, 12609, 2820], [9921841, 5004, 1769], [9921843, 10305, 1846],
+  ],
+  hashes: {
+    heroInfo: '2074a6d6824bea9f146844ede3c2f00a0ccd0e39110c4a368b07600ec2a59de0',
+    connections: 'faf6effe61ea959b19e99e31cef6eba28d58500ae1046c167f63064b56e474c7',
+    levelPositions: '8394c432b42932daac9fc50a92a35ca9df92ec77fc0ab9bb5f24e2aa6ae7fb31',
+    levels: 'eea6a9153ac8b6317b2f9b83d90897f3d20acbd0d96a6f6c75927c46ebe70877',
+    skills: 'd13bf5b7c7418c6c7fc51ccea325dce9da827165ea0a7b0ce46e301d20ef0f39',
+    relations: '7fbd2b744549b45f8dff4c9ea9bb9c11a15c5a03cdf8acd57a3f284295ec7cff',
+    records: '9ad5440318c9f88655e5e3eece5152ad454030722a33273ad07a7fca22be12f6',
+  },
+};
+
+const acquisitionPackets = [pilotPacket, nextPacket, thirdPacket, fourthPacket, fifthPacket, sixthPacket];
 const projectionHash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 function validateAcquisitionPacket(packet, evidence, registry, relations, statsSources) {
@@ -694,6 +800,56 @@ function validateAcquisitionPacket(packet, evidence, registry, relations, statsS
     [99166, 'hero-job-connection-normal-145-99186'],
     [99167, 'hero-job-connection-normal-145-99186'],
     [99168, 'hero-job-connection-normal-145-99186'],
+    [99169, 'hero-job-connection-normal-145-99186'],
+    [99170, 'hero-job-connection-normal-145-99186'],
+    [99171, 'hero-job-connection-normal-145-99186'],
+    [99172, 'hero-job-connection-normal-145-99186'],
+    [99173, 'hero-job-connection-normal-145-99186'],
+    [99174, 'hero-job-connection-normal-145-99186'],
+    [99175, 'hero-job-connection-normal-145-99186'],
+    [99176, 'hero-job-connection-normal-145-99186'],
+    [99177, 'hero-job-connection-normal-145-99186'],
+    [99178, 'hero-job-connection-normal-145-99186'],
+    [99179, 'hero-job-connection-normal-145-99186'],
+    [99180, 'hero-job-connection-normal-145-99186'],
+    [99181, 'hero-job-connection-normal-145-99186'],
+    [99182, 'hero-job-connection-normal-145-99186'],
+    [99183, 'hero-job-connection-normal-145-99186'],
+    [99184, 'hero-job-connection-normal-145-99186'],
+    [99185, 'hero-job-connection-normal-145-99186'],
+    [99186, 'hero-job-connection-normal-145-99186'],
+    [99187, 'hero-job-connection-normal-99187-99216'],
+    [99188, 'hero-job-connection-normal-99187-99216'],
+    [99189, 'hero-job-connection-normal-99187-99216'],
+    [99190, 'hero-job-connection-normal-99187-99216'],
+    [99191, 'hero-job-connection-normal-99187-99216'],
+    [99192, 'hero-job-connection-normal-99187-99216'],
+    [99193, 'hero-job-connection-normal-99187-99216'],
+    [99194, 'hero-job-connection-normal-99187-99216'],
+    [99195, 'hero-job-connection-normal-99187-99216'],
+    [99196, 'hero-job-connection-normal-99187-99216'],
+    [99197, 'hero-job-connection-normal-99187-99216'],
+    [99198, 'hero-job-connection-normal-99187-99216'],
+    [99199, 'hero-job-connection-normal-99187-99216'],
+    [99200, 'hero-job-connection-normal-99187-99216'],
+    [99201, 'hero-job-connection-normal-99187-99216'],
+    [99202, 'hero-job-connection-normal-99187-99216'],
+    [99203, 'hero-job-connection-normal-99187-99216'],
+    [99204, 'hero-job-connection-normal-99187-99216'],
+    [99205, 'hero-job-connection-normal-99187-99216'],
+    [99206, 'hero-job-connection-normal-99187-99216'],
+    [99207, 'hero-job-connection-normal-99187-99216'],
+    [99208, 'hero-job-connection-normal-99187-99216'],
+    [99209, 'hero-job-connection-normal-99187-99216'],
+    [99210, 'hero-job-connection-normal-99187-99216'],
+    [99211, 'hero-job-connection-normal-99187-99216'],
+    [99212, 'hero-job-connection-normal-99187-99216'],
+    [99213, 'hero-job-connection-normal-99187-99216'],
+    [99214, 'hero-job-connection-normal-99187-99216'],
+    [99215, 'hero-job-connection-normal-99187-99216'],
+    [99216, 'hero-job-connection-normal-99187-99216'],
+    [99217, 'hero-job-connection-normal-99217-99246'],
+    [99218, 'hero-job-connection-normal-99217-99246'],
   ]);
   const admittedConnections = [];
   const admittedSlots = [];
@@ -782,10 +938,10 @@ function validateAcquisitionPacket(packet, evidence, registry, relations, statsS
 const sourceIndex = records => new Map(records.map((row, index) => [row.ID, { row, index }]));
 
 async function validateInternalAcquisitions(root) {
-  const [canonical, registry, relations, primary, internal, primaryLevels, primaryConnections, rawPilot, rawNext, rawThird, rawFourth, rawFifth, rawSixth] =
+  const [canonical, registry, relations, primary, internal, primaryLevels, primaryConnections, rawPilot, rawNext, rawThird, rawFourth, rawFifth, rawSixth, rawSeventh] =
     await Promise.all([acquisitionCanonical, 'canonical/hero-identities.v1.json', 'canonical/hero-job-relations.v1.json',
       'canonical/hero-job-level-raw-stats.v1.json', 'canonical/hero-job-level-raw-stats-internal.v1.json',
-      primaryStatsLevels, primaryStatsConnections, internalStatsEvidence, nextStatsEvidence, thirdStatsEvidence, fourthStatsEvidence, fifthStatsEvidence, sixthStatsEvidence].map(path => read(root, path)));
+      primaryStatsLevels, primaryStatsConnections, internalStatsEvidence, nextStatsEvidence, thirdStatsEvidence, fourthStatsEvidence, fifthStatsEvidence, sixthStatsEvidence, seventhStatsEvidence].map(path => read(root, path)));
   exact(canonical, ['schemaVersion', 'scope', 'records'], 'Internal acquisition canonical');
   check(canonical.schemaVersion === 1 && canonical.scope === acquisitionScope, 'ACQUISITION_SOURCE', 'Internal GotSkill scope mismatch');
 
@@ -798,7 +954,8 @@ async function validateInternalAcquisitions(root) {
     [[22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 51, 52, 53], internal, thirdStatsEvidence, thirdStatsEvidence, rawThird.connections, rawThird.levels],
     [[54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84], internal, fourthStatsEvidence, fourthStatsEvidence, rawFourth.connections, rawFourth.levels],
     [[85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138], internal, fifthStatsEvidence, fifthStatsEvidence, rawFifth.connections, rawFifth.levels],
-    [[139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 99161, 99162, 99163, 99164, 99165, 99166, 99167, 99168], internal, sixthStatsEvidence, sixthStatsEvidence, rawSixth.connections, rawSixth.levels],
+    [[139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 99161, 99162, 99163, 99164, 99165, 99166, 99167, 99168, 99169, 99170, 99171, 99172, 99173, 99174, 99175, 99176, 99177, 99178, 99179, 99180, 99181, 99182, 99183, 99184, 99185, 99186, 99187, 99188, 99189, 99190, 99191, 99192, 99193, 99194, 99195, 99196, 99197, 99198, 99199, 99200], internal, sixthStatsEvidence, sixthStatsEvidence, rawSixth.connections, rawSixth.levels],
+    [[99201, 99202, 99203, 99204, 99205, 99206, 99207, 99208, 99209, 99210, 99211, 99212, 99213, 99214, 99215, 99216, 99217, 99218], internal, seventhStatsEvidence, seventhStatsEvidence, rawSeventh.connections, rawSeventh.levels],
   ]) {
     const inputs = { connectionPath, levelPath, connections: sourceIndex(connections), levels: sourceIndex(levels) };
     for (const heroId of heroes) {

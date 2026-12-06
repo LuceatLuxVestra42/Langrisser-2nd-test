@@ -1,0 +1,9268 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "files": [
+      {
+        "path": "data/configdata/ConfigDataHeroInfo.json",
+        "blob": "728daab3370f0c7779449663ea02e638677944d4",
+        "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+      },
+      {
+        "path": "data/configdata/ConfigDataJobConnectionInfo.json",
+        "blob": "cdad8d6fda6edd30c92fbcda53e0f63af1903139",
+        "sha256": "990009e6d751920173a7ec5aea47a8c89954aa7dacb7ef13c9ab40bbc6b6bb3a"
+      },
+      {
+        "path": "data/configdata/ConfigDataJobLevelInfo.json",
+        "blob": "e9c978f78a96372db6e7b142512b69a8d0ab3182",
+        "sha256": "0f02531a2b4244683b6a56f7d7b8ce607bf454f324a45312f20569983d2ed948"
+      },
+      {
+        "path": "data/configdata/ConfigDataSkillInfo.json",
+        "blob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19",
+        "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741"
+      }
+    ]
+  },
+  "fieldContract": {
+    "path": "data/metadata/dump.cs",
+    "blob": "201bc8004792d13c52a26afc79f73e5ed8d1c2ac",
+    "sha256": "15f2030df8a0d3f9363adfe67113b01065eb70166c13a08f04a96d5e5edb2e31",
+    "field": "ConfigDataJobLevelInfo.GotSkill_ID",
+    "fieldNumber": 28,
+    "resolver": "m_gotSkillInfo",
+    "endpoint": "ConfigDataSkillInfo.ID",
+    "endpointFieldNumber": 2,
+    "meaningSource": {
+      "path": "data/hero-skill-acquisition-stage4-4.v1.json",
+      "blob": "afdabed9f82a401f50ed344e5ee4877bbc024f9c",
+      "status": "validated-review"
+    }
+  },
+  "heroInfo": [
+    {
+      "recordIndex": 151,
+      "ID": 99169,
+      "Useable": true,
+      "JobConnection_ID": 991690,
+      "UseableJobConnections_ID": [
+        991691,
+        991692,
+        991693,
+        991694,
+        991695
+      ]
+    },
+    {
+      "recordIndex": 152,
+      "ID": 99170,
+      "Useable": true,
+      "JobConnection_ID": 991700,
+      "UseableJobConnections_ID": [
+        991701,
+        991702,
+        991703,
+        991704
+      ]
+    },
+    {
+      "recordIndex": 153,
+      "ID": 99171,
+      "Useable": true,
+      "JobConnection_ID": 991710,
+      "UseableJobConnections_ID": [
+        991711,
+        991712,
+        991713,
+        991714
+      ]
+    },
+    {
+      "recordIndex": 154,
+      "ID": 99172,
+      "Useable": true,
+      "JobConnection_ID": 991720,
+      "UseableJobConnections_ID": [
+        991721,
+        991722,
+        991723,
+        991724
+      ]
+    },
+    {
+      "recordIndex": 155,
+      "ID": 99173,
+      "Useable": true,
+      "JobConnection_ID": 991730,
+      "UseableJobConnections_ID": [
+        991731,
+        991732,
+        991733,
+        991734
+      ]
+    },
+    {
+      "recordIndex": 156,
+      "ID": 99174,
+      "Useable": true,
+      "JobConnection_ID": 991740,
+      "UseableJobConnections_ID": [
+        991741,
+        991742,
+        991743,
+        991744
+      ]
+    },
+    {
+      "recordIndex": 157,
+      "ID": 99175,
+      "Useable": true,
+      "JobConnection_ID": 991750,
+      "UseableJobConnections_ID": [
+        991751,
+        991752,
+        991753,
+        991754
+      ]
+    },
+    {
+      "recordIndex": 158,
+      "ID": 99176,
+      "Useable": true,
+      "JobConnection_ID": 991760,
+      "UseableJobConnections_ID": [
+        991761,
+        991762,
+        991763,
+        991764
+      ]
+    },
+    {
+      "recordIndex": 159,
+      "ID": 99177,
+      "Useable": true,
+      "JobConnection_ID": 991770,
+      "UseableJobConnections_ID": [
+        991771,
+        991772,
+        991773,
+        991774
+      ]
+    },
+    {
+      "recordIndex": 160,
+      "ID": 99178,
+      "Useable": true,
+      "JobConnection_ID": 991780,
+      "UseableJobConnections_ID": [
+        991781,
+        991782,
+        991783,
+        991784
+      ]
+    },
+    {
+      "recordIndex": 161,
+      "ID": 99179,
+      "Useable": true,
+      "JobConnection_ID": 991790,
+      "UseableJobConnections_ID": [
+        991791,
+        991792,
+        991793,
+        991794
+      ]
+    },
+    {
+      "recordIndex": 162,
+      "ID": 99180,
+      "Useable": true,
+      "JobConnection_ID": 991800,
+      "UseableJobConnections_ID": [
+        991801,
+        991802,
+        991803,
+        991804
+      ]
+    },
+    {
+      "recordIndex": 163,
+      "ID": 99181,
+      "Useable": true,
+      "JobConnection_ID": 991810,
+      "UseableJobConnections_ID": [
+        991811,
+        991812,
+        991813,
+        991814
+      ]
+    },
+    {
+      "recordIndex": 164,
+      "ID": 99182,
+      "Useable": true,
+      "JobConnection_ID": 991820,
+      "UseableJobConnections_ID": [
+        991821,
+        991822,
+        991823,
+        991824,
+        991825
+      ]
+    },
+    {
+      "recordIndex": 165,
+      "ID": 99183,
+      "Useable": true,
+      "JobConnection_ID": 991830,
+      "UseableJobConnections_ID": [
+        991831,
+        991832,
+        991833,
+        991834,
+        991835
+      ]
+    },
+    {
+      "recordIndex": 166,
+      "ID": 99184,
+      "Useable": true,
+      "JobConnection_ID": 991840,
+      "UseableJobConnections_ID": [
+        991841,
+        991842,
+        991843,
+        991844
+      ]
+    },
+    {
+      "recordIndex": 167,
+      "ID": 99185,
+      "Useable": true,
+      "JobConnection_ID": 991850,
+      "UseableJobConnections_ID": [
+        991851,
+        991852,
+        991853,
+        991854
+      ]
+    },
+    {
+      "recordIndex": 168,
+      "ID": 99186,
+      "Useable": true,
+      "JobConnection_ID": 991860,
+      "UseableJobConnections_ID": [
+        991861,
+        991862,
+        991863,
+        991864
+      ]
+    },
+    {
+      "recordIndex": 169,
+      "ID": 99187,
+      "Useable": true,
+      "JobConnection_ID": 991870,
+      "UseableJobConnections_ID": [
+        991871,
+        991872,
+        991873,
+        991874
+      ]
+    },
+    {
+      "recordIndex": 170,
+      "ID": 99188,
+      "Useable": true,
+      "JobConnection_ID": 991880,
+      "UseableJobConnections_ID": [
+        991881,
+        991882,
+        991883,
+        991884
+      ]
+    },
+    {
+      "recordIndex": 171,
+      "ID": 99189,
+      "Useable": true,
+      "JobConnection_ID": 991890,
+      "UseableJobConnections_ID": [
+        991891,
+        991892,
+        991893,
+        991894
+      ]
+    },
+    {
+      "recordIndex": 172,
+      "ID": 99190,
+      "Useable": true,
+      "JobConnection_ID": 991900,
+      "UseableJobConnections_ID": [
+        991901,
+        991902,
+        991903,
+        991904,
+        991905
+      ]
+    },
+    {
+      "recordIndex": 173,
+      "ID": 99191,
+      "Useable": true,
+      "JobConnection_ID": 991910,
+      "UseableJobConnections_ID": [
+        991911,
+        991912,
+        991913,
+        991914,
+        991915
+      ]
+    },
+    {
+      "recordIndex": 174,
+      "ID": 99192,
+      "Useable": true,
+      "JobConnection_ID": 991920,
+      "UseableJobConnections_ID": [
+        991921,
+        991922,
+        991923,
+        991924
+      ]
+    },
+    {
+      "recordIndex": 175,
+      "ID": 99193,
+      "Useable": true,
+      "JobConnection_ID": 991930,
+      "UseableJobConnections_ID": [
+        991931,
+        991932,
+        991933,
+        991934,
+        991935
+      ]
+    },
+    {
+      "recordIndex": 176,
+      "ID": 99194,
+      "Useable": true,
+      "JobConnection_ID": 991940,
+      "UseableJobConnections_ID": [
+        991941,
+        991942,
+        991943,
+        991944
+      ]
+    },
+    {
+      "recordIndex": 177,
+      "ID": 99195,
+      "Useable": true,
+      "JobConnection_ID": 991950,
+      "UseableJobConnections_ID": [
+        991951,
+        991952,
+        991953,
+        991954
+      ]
+    },
+    {
+      "recordIndex": 178,
+      "ID": 99196,
+      "Useable": true,
+      "JobConnection_ID": 991960,
+      "UseableJobConnections_ID": [
+        991961,
+        991962,
+        991963,
+        991964
+      ]
+    },
+    {
+      "recordIndex": 179,
+      "ID": 99197,
+      "Useable": true,
+      "JobConnection_ID": 991970,
+      "UseableJobConnections_ID": [
+        991971,
+        991972,
+        991973,
+        991974
+      ]
+    },
+    {
+      "recordIndex": 180,
+      "ID": 99198,
+      "Useable": true,
+      "JobConnection_ID": 991980,
+      "UseableJobConnections_ID": [
+        991981,
+        991982,
+        991983,
+        991984
+      ]
+    },
+    {
+      "recordIndex": 181,
+      "ID": 99199,
+      "Useable": true,
+      "JobConnection_ID": 991990,
+      "UseableJobConnections_ID": [
+        991991,
+        991992,
+        991993,
+        991994
+      ]
+    },
+    {
+      "recordIndex": 182,
+      "ID": 99200,
+      "Useable": true,
+      "JobConnection_ID": 992000,
+      "UseableJobConnections_ID": [
+        992001,
+        992002,
+        992003,
+        992004
+      ]
+    },
+    {
+      "recordIndex": 183,
+      "ID": 99201,
+      "Useable": true,
+      "JobConnection_ID": 992010,
+      "UseableJobConnections_ID": [
+        992011,
+        992012,
+        992013,
+        992014
+      ]
+    },
+    {
+      "recordIndex": 184,
+      "ID": 99202,
+      "Useable": true,
+      "JobConnection_ID": 992020,
+      "UseableJobConnections_ID": [
+        992021,
+        992022,
+        992023,
+        992024
+      ]
+    },
+    {
+      "recordIndex": 185,
+      "ID": 99203,
+      "Useable": true,
+      "JobConnection_ID": 992030,
+      "UseableJobConnections_ID": [
+        992031,
+        992032,
+        992033,
+        992034
+      ]
+    },
+    {
+      "recordIndex": 186,
+      "ID": 99204,
+      "Useable": true,
+      "JobConnection_ID": 992040,
+      "UseableJobConnections_ID": [
+        992041,
+        992042,
+        992043,
+        992044
+      ]
+    },
+    {
+      "recordIndex": 187,
+      "ID": 99205,
+      "Useable": true,
+      "JobConnection_ID": 992050,
+      "UseableJobConnections_ID": [
+        992051,
+        992052,
+        992053,
+        992054
+      ]
+    },
+    {
+      "recordIndex": 188,
+      "ID": 99206,
+      "Useable": true,
+      "JobConnection_ID": 992060,
+      "UseableJobConnections_ID": [
+        992061,
+        992062,
+        992063,
+        992064
+      ]
+    },
+    {
+      "recordIndex": 189,
+      "ID": 99207,
+      "Useable": true,
+      "JobConnection_ID": 992070,
+      "UseableJobConnections_ID": [
+        992071,
+        992072,
+        992073,
+        992074
+      ]
+    },
+    {
+      "recordIndex": 190,
+      "ID": 99208,
+      "Useable": true,
+      "JobConnection_ID": 992080,
+      "UseableJobConnections_ID": [
+        992081,
+        992082,
+        992083,
+        992084
+      ]
+    },
+    {
+      "recordIndex": 191,
+      "ID": 99209,
+      "Useable": true,
+      "JobConnection_ID": 992090,
+      "UseableJobConnections_ID": [
+        992091,
+        992092,
+        992093,
+        992094
+      ]
+    },
+    {
+      "recordIndex": 192,
+      "ID": 99210,
+      "Useable": true,
+      "JobConnection_ID": 992100,
+      "UseableJobConnections_ID": [
+        992101,
+        992102,
+        992103,
+        992104
+      ]
+    },
+    {
+      "recordIndex": 193,
+      "ID": 99211,
+      "Useable": true,
+      "JobConnection_ID": 992110,
+      "UseableJobConnections_ID": [
+        992111,
+        992112,
+        992113,
+        992114
+      ]
+    },
+    {
+      "recordIndex": 194,
+      "ID": 99212,
+      "Useable": true,
+      "JobConnection_ID": 992120,
+      "UseableJobConnections_ID": [
+        992121,
+        992122,
+        992123,
+        992124
+      ]
+    },
+    {
+      "recordIndex": 195,
+      "ID": 99213,
+      "Useable": true,
+      "JobConnection_ID": 992130,
+      "UseableJobConnections_ID": [
+        992131,
+        992132,
+        992133,
+        992134
+      ]
+    },
+    {
+      "recordIndex": 196,
+      "ID": 99214,
+      "Useable": true,
+      "JobConnection_ID": 992140,
+      "UseableJobConnections_ID": [
+        992141,
+        992142,
+        992143,
+        992144
+      ]
+    },
+    {
+      "recordIndex": 197,
+      "ID": 99215,
+      "Useable": true,
+      "JobConnection_ID": 992150,
+      "UseableJobConnections_ID": [
+        992151,
+        992152,
+        992153,
+        992154
+      ]
+    },
+    {
+      "recordIndex": 198,
+      "ID": 99216,
+      "Useable": true,
+      "JobConnection_ID": 992160,
+      "UseableJobConnections_ID": [
+        992161,
+        992162,
+        992163,
+        992164
+      ]
+    },
+    {
+      "recordIndex": 199,
+      "ID": 99217,
+      "Useable": true,
+      "JobConnection_ID": 992170,
+      "UseableJobConnections_ID": [
+        992171,
+        992172,
+        992173,
+        992174
+      ]
+    },
+    {
+      "recordIndex": 200,
+      "ID": 99218,
+      "Useable": true,
+      "JobConnection_ID": 992180,
+      "UseableJobConnections_ID": [
+        992181,
+        992182,
+        992183,
+        992184
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "recordIndex": 857,
+      "ID": 991690,
+      "Job_ID": 701,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9916901,
+        9916902,
+        9916903
+      ]
+    },
+    {
+      "recordIndex": 858,
+      "ID": 991691,
+      "Job_ID": 1052,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9916911,
+        9916912,
+        9916913,
+        9916914
+      ]
+    },
+    {
+      "recordIndex": 859,
+      "ID": 991692,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9916921,
+        9916922,
+        9916923,
+        9916924
+      ]
+    },
+    {
+      "recordIndex": 860,
+      "ID": 991693,
+      "Job_ID": 102,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9916931,
+        9916932,
+        9916933,
+        9916934
+      ]
+    },
+    {
+      "recordIndex": 861,
+      "ID": 991694,
+      "Job_ID": 1053,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9916941,
+        9916942,
+        9916943,
+        9916944,
+        9916945
+      ]
+    },
+    {
+      "recordIndex": 862,
+      "ID": 991695,
+      "Job_ID": 704,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9916951,
+        9916952,
+        9916953,
+        9916954,
+        9916955
+      ]
+    },
+    {
+      "recordIndex": 863,
+      "ID": 991700,
+      "Job_ID": 201,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917001,
+        9917002,
+        9917003
+      ]
+    },
+    {
+      "recordIndex": 864,
+      "ID": 991701,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917011,
+        9917012,
+        9917013,
+        9917014
+      ]
+    },
+    {
+      "recordIndex": 865,
+      "ID": 991702,
+      "Job_ID": 371,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917021,
+        9917022,
+        9917023,
+        9917024
+      ]
+    },
+    {
+      "recordIndex": 866,
+      "ID": 991703,
+      "Job_ID": 205,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917031,
+        9917032,
+        9917033,
+        9917034,
+        9917035
+      ]
+    },
+    {
+      "recordIndex": 867,
+      "ID": 991704,
+      "Job_ID": 372,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917041,
+        9917042,
+        9917043,
+        9917044,
+        9917045
+      ]
+    },
+    {
+      "recordIndex": 868,
+      "ID": 991710,
+      "Job_ID": 701,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917101,
+        9917102,
+        9917103
+      ]
+    },
+    {
+      "recordIndex": 869,
+      "ID": 991711,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917111,
+        9917112,
+        9917113,
+        9917114
+      ]
+    },
+    {
+      "recordIndex": 870,
+      "ID": 991712,
+      "Job_ID": 1054,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917121,
+        9917122,
+        9917123,
+        9917124
+      ]
+    },
+    {
+      "recordIndex": 871,
+      "ID": 991713,
+      "Job_ID": 704,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917131,
+        9917132,
+        9917133,
+        9917134,
+        9917135
+      ]
+    },
+    {
+      "recordIndex": 872,
+      "ID": 991714,
+      "Job_ID": 1055,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917141,
+        9917142,
+        9917143,
+        9917144,
+        9917145
+      ]
+    },
+    {
+      "recordIndex": 873,
+      "ID": 991720,
+      "Job_ID": 507,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917201,
+        9917202,
+        9917203
+      ]
+    },
+    {
+      "recordIndex": 874,
+      "ID": 991721,
+      "Job_ID": 504,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917211,
+        9917212,
+        9917213,
+        9917214
+      ]
+    },
+    {
+      "recordIndex": 875,
+      "ID": 991722,
+      "Job_ID": 508,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917221,
+        9917222,
+        9917223,
+        9917224
+      ]
+    },
+    {
+      "recordIndex": 876,
+      "ID": 991723,
+      "Job_ID": 505,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917231,
+        9917232,
+        9917233,
+        9917234,
+        9917235
+      ]
+    },
+    {
+      "recordIndex": 877,
+      "ID": 991724,
+      "Job_ID": 509,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917241,
+        9917242,
+        9917243,
+        9917244,
+        9917245
+      ]
+    },
+    {
+      "recordIndex": 878,
+      "ID": 991730,
+      "Job_ID": 253,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917301,
+        9917302,
+        9917303
+      ]
+    },
+    {
+      "recordIndex": 879,
+      "ID": 991731,
+      "Job_ID": 228,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917311,
+        9917312,
+        9917313,
+        9917314
+      ]
+    },
+    {
+      "recordIndex": 880,
+      "ID": 991732,
+      "Job_ID": 867,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917321,
+        9917322,
+        9917323,
+        9917324
+      ]
+    },
+    {
+      "recordIndex": 881,
+      "ID": 991733,
+      "Job_ID": 254,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917331,
+        9917332,
+        9917333,
+        9917334,
+        9917335
+      ]
+    },
+    {
+      "recordIndex": 882,
+      "ID": 991734,
+      "Job_ID": 868,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917341,
+        9917342,
+        9917343,
+        9917344,
+        9917345
+      ]
+    },
+    {
+      "recordIndex": 883,
+      "ID": 991740,
+      "Job_ID": 869,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917401,
+        9917402,
+        9917403
+      ]
+    },
+    {
+      "recordIndex": 884,
+      "ID": 991741,
+      "Job_ID": 870,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917411,
+        9917412,
+        9917413,
+        9917414
+      ]
+    },
+    {
+      "recordIndex": 885,
+      "ID": 991742,
+      "Job_ID": 872,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917421,
+        9917422,
+        9917423,
+        9917424
+      ]
+    },
+    {
+      "recordIndex": 886,
+      "ID": 991743,
+      "Job_ID": 871,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917431,
+        9917432,
+        9917433,
+        9917434,
+        9917435
+      ]
+    },
+    {
+      "recordIndex": 887,
+      "ID": 991744,
+      "Job_ID": 873,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917441,
+        9917442,
+        9917443,
+        9917444,
+        9917445
+      ]
+    },
+    {
+      "recordIndex": 888,
+      "ID": 991750,
+      "Job_ID": 1211,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917501,
+        9917502,
+        9917503
+      ]
+    },
+    {
+      "recordIndex": 889,
+      "ID": 991751,
+      "Job_ID": 116,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917511,
+        9917512,
+        9917513,
+        9917514
+      ]
+    },
+    {
+      "recordIndex": 890,
+      "ID": 991752,
+      "Job_ID": 1212,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917521,
+        9917522,
+        9917523,
+        9917524
+      ]
+    },
+    {
+      "recordIndex": 891,
+      "ID": 991753,
+      "Job_ID": 117,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917531,
+        9917532,
+        9917533,
+        9917534,
+        9917535
+      ]
+    },
+    {
+      "recordIndex": 892,
+      "ID": 991754,
+      "Job_ID": 1213,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917541,
+        9917542,
+        9917543,
+        9917544,
+        9917545
+      ]
+    },
+    {
+      "recordIndex": 893,
+      "ID": 991760,
+      "Job_ID": 301,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917601,
+        9917602,
+        9917603
+      ]
+    },
+    {
+      "recordIndex": 894,
+      "ID": 991761,
+      "Job_ID": 369,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917611,
+        9917612,
+        9917613,
+        9917614
+      ]
+    },
+    {
+      "recordIndex": 895,
+      "ID": 991762,
+      "Job_ID": 303,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917621,
+        9917622,
+        9917623,
+        9917624
+      ]
+    },
+    {
+      "recordIndex": 896,
+      "ID": 991763,
+      "Job_ID": 376,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917631,
+        9917632,
+        9917633,
+        9917634,
+        9917635
+      ]
+    },
+    {
+      "recordIndex": 897,
+      "ID": 991764,
+      "Job_ID": 307,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917641,
+        9917642,
+        9917643,
+        9917644,
+        9917645
+      ]
+    },
+    {
+      "recordIndex": 898,
+      "ID": 991770,
+      "Job_ID": 747,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917701,
+        9917702,
+        9917703
+      ]
+    },
+    {
+      "recordIndex": 899,
+      "ID": 991771,
+      "Job_ID": 748,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917711,
+        9917712,
+        9917713,
+        9917714
+      ]
+    },
+    {
+      "recordIndex": 900,
+      "ID": 991772,
+      "Job_ID": 874,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917721,
+        9917722,
+        9917723,
+        9917724
+      ]
+    },
+    {
+      "recordIndex": 901,
+      "ID": 991773,
+      "Job_ID": 749,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917731,
+        9917732,
+        9917733,
+        9917734,
+        9917735
+      ]
+    },
+    {
+      "recordIndex": 902,
+      "ID": 991774,
+      "Job_ID": 875,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917741,
+        9917742,
+        9917743,
+        9917744,
+        9917745
+      ]
+    },
+    {
+      "recordIndex": 903,
+      "ID": 991780,
+      "Job_ID": 701,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917801,
+        9917802,
+        9917803
+      ]
+    },
+    {
+      "recordIndex": 904,
+      "ID": 991781,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917811,
+        9917812,
+        9917813,
+        9917814
+      ]
+    },
+    {
+      "recordIndex": 905,
+      "ID": 991782,
+      "Job_ID": 876,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917821,
+        9917822,
+        9917823,
+        9917824
+      ]
+    },
+    {
+      "recordIndex": 906,
+      "ID": 991783,
+      "Job_ID": 705,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917831,
+        9917832,
+        9917833,
+        9917834,
+        9917835
+      ]
+    },
+    {
+      "recordIndex": 907,
+      "ID": 991784,
+      "Job_ID": 877,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917841,
+        9917842,
+        9917843,
+        9917844,
+        9917845
+      ]
+    },
+    {
+      "recordIndex": 908,
+      "ID": 991790,
+      "Job_ID": 201,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917901,
+        9917902,
+        9917903
+      ]
+    },
+    {
+      "recordIndex": 909,
+      "ID": 991791,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917911,
+        9917912,
+        9917913,
+        9917914
+      ]
+    },
+    {
+      "recordIndex": 910,
+      "ID": 991792,
+      "Job_ID": 1135,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917921,
+        9917922,
+        9917923,
+        9917924
+      ]
+    },
+    {
+      "recordIndex": 911,
+      "ID": 991793,
+      "Job_ID": 257,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917931,
+        9917932,
+        9917933,
+        9917934,
+        9917935
+      ]
+    },
+    {
+      "recordIndex": 912,
+      "ID": 991794,
+      "Job_ID": 1136,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9917941,
+        9917942,
+        9917943,
+        9917944,
+        9917945
+      ]
+    },
+    {
+      "recordIndex": 913,
+      "ID": 991800,
+      "Job_ID": 101,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918001,
+        9918002,
+        9918003
+      ]
+    },
+    {
+      "recordIndex": 914,
+      "ID": 991801,
+      "Job_ID": 116,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918011,
+        9918012,
+        9918013,
+        9918014
+      ]
+    },
+    {
+      "recordIndex": 915,
+      "ID": 991802,
+      "Job_ID": 403,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918021,
+        9918022,
+        9918023,
+        9918024
+      ]
+    },
+    {
+      "recordIndex": 916,
+      "ID": 991803,
+      "Job_ID": 117,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918031,
+        9918032,
+        9918033,
+        9918034,
+        9918035
+      ]
+    },
+    {
+      "recordIndex": 917,
+      "ID": 991804,
+      "Job_ID": 405,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918041,
+        9918042,
+        9918043,
+        9918044,
+        9918045
+      ]
+    },
+    {
+      "recordIndex": 918,
+      "ID": 991810,
+      "Job_ID": 1101,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918101,
+        9918102,
+        9918103
+      ]
+    },
+    {
+      "recordIndex": 919,
+      "ID": 991811,
+      "Job_ID": 1103,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918111,
+        9918112,
+        9918113,
+        9918114
+      ]
+    },
+    {
+      "recordIndex": 920,
+      "ID": 991812,
+      "Job_ID": 602,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918121,
+        9918122,
+        9918123,
+        9918124
+      ]
+    },
+    {
+      "recordIndex": 921,
+      "ID": 991813,
+      "Job_ID": 1105,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918131,
+        9918132,
+        9918133,
+        9918134,
+        9918135
+      ]
+    },
+    {
+      "recordIndex": 922,
+      "ID": 991814,
+      "Job_ID": 634,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918141,
+        9918142,
+        9918143,
+        9918144,
+        9918145
+      ]
+    },
+    {
+      "recordIndex": 923,
+      "ID": 991820,
+      "Job_ID": 201,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918201,
+        9918202,
+        9918203
+      ]
+    },
+    {
+      "recordIndex": 924,
+      "ID": 991821,
+      "Job_ID": 303,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918211,
+        9918212,
+        9918213,
+        9918214
+      ]
+    },
+    {
+      "recordIndex": 925,
+      "ID": 991822,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918221,
+        9918222,
+        9918223,
+        9918224
+      ]
+    },
+    {
+      "recordIndex": 926,
+      "ID": 991823,
+      "Job_ID": 103,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918231,
+        9918232,
+        9918233,
+        9918234
+      ]
+    },
+    {
+      "recordIndex": 927,
+      "ID": 991824,
+      "Job_ID": 206,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918241,
+        9918242,
+        9918243,
+        9918244,
+        9918245
+      ]
+    },
+    {
+      "recordIndex": 928,
+      "ID": 991825,
+      "Job_ID": 104,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918251,
+        9918252,
+        9918253,
+        9918254,
+        9918255
+      ]
+    },
+    {
+      "recordIndex": 929,
+      "ID": 991830,
+      "Job_ID": 506,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918301,
+        9918302,
+        9918303
+      ]
+    },
+    {
+      "recordIndex": 930,
+      "ID": 991831,
+      "Job_ID": 239,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918311,
+        9918312,
+        9918313,
+        9918314
+      ]
+    },
+    {
+      "recordIndex": 931,
+      "ID": 991832,
+      "Job_ID": 502,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918321,
+        9918322,
+        9918323,
+        9918324
+      ]
+    },
+    {
+      "recordIndex": 932,
+      "ID": 991833,
+      "Job_ID": 1137,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918331,
+        9918332,
+        9918333,
+        9918334
+      ]
+    },
+    {
+      "recordIndex": 933,
+      "ID": 991834,
+      "Job_ID": 503,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918341,
+        9918342,
+        9918343,
+        9918344,
+        9918345
+      ]
+    },
+    {
+      "recordIndex": 934,
+      "ID": 991835,
+      "Job_ID": 1138,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918351,
+        9918352,
+        9918353,
+        9918354,
+        9918355
+      ]
+    },
+    {
+      "recordIndex": 935,
+      "ID": 991840,
+      "Job_ID": 879,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918401,
+        9918402,
+        9918403
+      ]
+    },
+    {
+      "recordIndex": 936,
+      "ID": 991841,
+      "Job_ID": 880,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918411,
+        9918412,
+        9918413,
+        9918414
+      ]
+    },
+    {
+      "recordIndex": 937,
+      "ID": 991842,
+      "Job_ID": 258,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918421,
+        9918422,
+        9918423,
+        9918424
+      ]
+    },
+    {
+      "recordIndex": 938,
+      "ID": 991843,
+      "Job_ID": 881,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918431,
+        9918432,
+        9918433,
+        9918434,
+        9918435
+      ]
+    },
+    {
+      "recordIndex": 939,
+      "ID": 991844,
+      "Job_ID": 259,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918441,
+        9918442,
+        9918443,
+        9918444,
+        9918445
+      ]
+    },
+    {
+      "recordIndex": 940,
+      "ID": 991850,
+      "Job_ID": 802,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918501,
+        9918502,
+        9918503
+      ]
+    },
+    {
+      "recordIndex": 941,
+      "ID": 991851,
+      "Job_ID": 803,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918511,
+        9918512,
+        9918513,
+        9918514
+      ]
+    },
+    {
+      "recordIndex": 942,
+      "ID": 991852,
+      "Job_ID": 750,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918521,
+        9918522,
+        9918523,
+        9918524
+      ]
+    },
+    {
+      "recordIndex": 943,
+      "ID": 991853,
+      "Job_ID": 808,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918531,
+        9918532,
+        9918533,
+        9918534,
+        9918535
+      ]
+    },
+    {
+      "recordIndex": 944,
+      "ID": 991854,
+      "Job_ID": 751,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918541,
+        9918542,
+        9918543,
+        9918544,
+        9918545
+      ]
+    },
+    {
+      "recordIndex": 945,
+      "ID": 991860,
+      "Job_ID": 201,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918601,
+        9918602,
+        9918603
+      ]
+    },
+    {
+      "recordIndex": 946,
+      "ID": 991861,
+      "Job_ID": 260,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918611,
+        9918612,
+        9918613,
+        9918614
+      ]
+    },
+    {
+      "recordIndex": 947,
+      "ID": 991862,
+      "Job_ID": 1059,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918621,
+        9918622,
+        9918623,
+        9918624
+      ]
+    },
+    {
+      "recordIndex": 948,
+      "ID": 991863,
+      "Job_ID": 261,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918631,
+        9918632,
+        9918633,
+        9918634,
+        9918635
+      ]
+    },
+    {
+      "recordIndex": 949,
+      "ID": 991864,
+      "Job_ID": 1060,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918641,
+        9918642,
+        9918643,
+        9918644,
+        9918645
+      ]
+    },
+    {
+      "recordIndex": 950,
+      "ID": 991870,
+      "Job_ID": 752,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918701,
+        9918702,
+        9918703
+      ]
+    },
+    {
+      "recordIndex": 951,
+      "ID": 991871,
+      "Job_ID": 753,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918711,
+        9918712,
+        9918713,
+        9918714
+      ]
+    },
+    {
+      "recordIndex": 952,
+      "ID": 991872,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918721,
+        9918722,
+        9918723,
+        9918724
+      ]
+    },
+    {
+      "recordIndex": 953,
+      "ID": 991873,
+      "Job_ID": 754,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918731,
+        9918732,
+        9918733,
+        9918734,
+        9918735
+      ]
+    },
+    {
+      "recordIndex": 954,
+      "ID": 991874,
+      "Job_ID": 704,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918741,
+        9918742,
+        9918743,
+        9918744,
+        9918745
+      ]
+    },
+    {
+      "recordIndex": 955,
+      "ID": 991880,
+      "Job_ID": 701,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918801,
+        9918802,
+        9918803
+      ]
+    },
+    {
+      "recordIndex": 956,
+      "ID": 991881,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918811,
+        9918812,
+        9918813,
+        9918814
+      ]
+    },
+    {
+      "recordIndex": 957,
+      "ID": 991882,
+      "Job_ID": 1061,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918821,
+        9918822,
+        9918823,
+        9918824
+      ]
+    },
+    {
+      "recordIndex": 958,
+      "ID": 991883,
+      "Job_ID": 704,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918831,
+        9918832,
+        9918833,
+        9918834,
+        9918835
+      ]
+    },
+    {
+      "recordIndex": 959,
+      "ID": 991884,
+      "Job_ID": 1062,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918841,
+        9918842,
+        9918843,
+        9918844,
+        9918845
+      ]
+    },
+    {
+      "recordIndex": 960,
+      "ID": 991890,
+      "Job_ID": 1101,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918901,
+        9918902,
+        9918903
+      ]
+    },
+    {
+      "recordIndex": 961,
+      "ID": 991891,
+      "Job_ID": 1139,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918911,
+        9918912,
+        9918913,
+        9918914
+      ]
+    },
+    {
+      "recordIndex": 962,
+      "ID": 991892,
+      "Job_ID": 602,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918921,
+        9918922,
+        9918923,
+        9918924
+      ]
+    },
+    {
+      "recordIndex": 963,
+      "ID": 991893,
+      "Job_ID": 1140,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918931,
+        9918932,
+        9918933,
+        9918934,
+        9918935
+      ]
+    },
+    {
+      "recordIndex": 964,
+      "ID": 991894,
+      "Job_ID": 634,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9918941,
+        9918942,
+        9918943,
+        9918944,
+        9918945
+      ]
+    },
+    {
+      "recordIndex": 965,
+      "ID": 991900,
+      "Job_ID": 101,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919001,
+        9919002,
+        9919003
+      ]
+    },
+    {
+      "recordIndex": 966,
+      "ID": 991901,
+      "Job_ID": 116,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919011,
+        9919012,
+        9919013,
+        9919014
+      ]
+    },
+    {
+      "recordIndex": 967,
+      "ID": 991902,
+      "Job_ID": 882,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919021,
+        9919022,
+        9919023,
+        9919024
+      ]
+    },
+    {
+      "recordIndex": 968,
+      "ID": 991903,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919031,
+        9919032,
+        9919033,
+        9919034
+      ]
+    },
+    {
+      "recordIndex": 969,
+      "ID": 991904,
+      "Job_ID": 117,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919041,
+        9919042,
+        9919043,
+        9919044,
+        9919045
+      ]
+    },
+    {
+      "recordIndex": 970,
+      "ID": 991905,
+      "Job_ID": 883,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919051,
+        9919052,
+        9919053,
+        9919054,
+        9919055
+      ]
+    },
+    {
+      "recordIndex": 971,
+      "ID": 991910,
+      "Job_ID": 801,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919101,
+        9919102,
+        9919103
+      ]
+    },
+    {
+      "recordIndex": 972,
+      "ID": 991911,
+      "Job_ID": 803,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919111,
+        9919112,
+        9919113,
+        9919114
+      ]
+    },
+    {
+      "recordIndex": 973,
+      "ID": 991912,
+      "Job_ID": 703,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919121,
+        9919122,
+        9919123,
+        9919124
+      ]
+    },
+    {
+      "recordIndex": 974,
+      "ID": 991913,
+      "Job_ID": 825,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919131,
+        9919132,
+        9919133,
+        9919134
+      ]
+    },
+    {
+      "recordIndex": 975,
+      "ID": 991914,
+      "Job_ID": 810,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919141,
+        9919142,
+        9919143,
+        9919144,
+        9919145
+      ]
+    },
+    {
+      "recordIndex": 976,
+      "ID": 991915,
+      "Job_ID": 707,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919151,
+        9919152,
+        9919153,
+        9919154,
+        9919155
+      ]
+    },
+    {
+      "recordIndex": 977,
+      "ID": 991920,
+      "Job_ID": 263,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919201,
+        9919202,
+        9919203
+      ]
+    },
+    {
+      "recordIndex": 978,
+      "ID": 991921,
+      "Job_ID": 264,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919211,
+        9919212,
+        9919213,
+        9919214
+      ]
+    },
+    {
+      "recordIndex": 979,
+      "ID": 991922,
+      "Job_ID": 410,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919221,
+        9919222,
+        9919223,
+        9919224
+      ]
+    },
+    {
+      "recordIndex": 980,
+      "ID": 991923,
+      "Job_ID": 265,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919231,
+        9919232,
+        9919233,
+        9919234,
+        9919235
+      ]
+    },
+    {
+      "recordIndex": 981,
+      "ID": 991924,
+      "Job_ID": 417,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919241,
+        9919242,
+        9919243,
+        9919244,
+        9919245
+      ]
+    },
+    {
+      "recordIndex": 982,
+      "ID": 991930,
+      "Job_ID": 635,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919301,
+        9919302,
+        9919303
+      ]
+    },
+    {
+      "recordIndex": 983,
+      "ID": 991931,
+      "Job_ID": 636,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919311,
+        9919312,
+        9919313,
+        9919314
+      ]
+    },
+    {
+      "recordIndex": 984,
+      "ID": 991932,
+      "Job_ID": 620,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919321,
+        9919322,
+        9919323,
+        9919324
+      ]
+    },
+    {
+      "recordIndex": 985,
+      "ID": 991933,
+      "Job_ID": 1103,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919331,
+        9919332,
+        9919333,
+        9919334
+      ]
+    },
+    {
+      "recordIndex": 986,
+      "ID": 991934,
+      "Job_ID": 637,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919341,
+        9919342,
+        9919343,
+        9919344,
+        9919345
+      ]
+    },
+    {
+      "recordIndex": 987,
+      "ID": 991935,
+      "Job_ID": 638,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919351,
+        9919352,
+        9919353,
+        9919354,
+        9919355
+      ]
+    },
+    {
+      "recordIndex": 988,
+      "ID": 991940,
+      "Job_ID": 268,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919401,
+        9919402,
+        9919403
+      ]
+    },
+    {
+      "recordIndex": 989,
+      "ID": 991941,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919411,
+        9919412,
+        9919413,
+        9919414
+      ]
+    },
+    {
+      "recordIndex": 990,
+      "ID": 991942,
+      "Job_ID": 269,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919421,
+        9919422,
+        9919423,
+        9919424
+      ]
+    },
+    {
+      "recordIndex": 991,
+      "ID": 991943,
+      "Job_ID": 207,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919431,
+        9919432,
+        9919433,
+        9919434,
+        9919435
+      ]
+    },
+    {
+      "recordIndex": 992,
+      "ID": 991944,
+      "Job_ID": 270,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919441,
+        9919442,
+        9919443,
+        9919444,
+        9919445
+      ]
+    },
+    {
+      "recordIndex": 993,
+      "ID": 991950,
+      "Job_ID": 201,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919501,
+        9919502,
+        9919503
+      ]
+    },
+    {
+      "recordIndex": 994,
+      "ID": 991951,
+      "Job_ID": 266,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919511,
+        9919512,
+        9919513,
+        9919514
+      ]
+    },
+    {
+      "recordIndex": 995,
+      "ID": 991952,
+      "Job_ID": 1063,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919521,
+        9919522,
+        9919523,
+        9919524
+      ]
+    },
+    {
+      "recordIndex": 996,
+      "ID": 991953,
+      "Job_ID": 267,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919531,
+        9919532,
+        9919533,
+        9919534,
+        9919535
+      ]
+    },
+    {
+      "recordIndex": 997,
+      "ID": 991954,
+      "Job_ID": 1064,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919541,
+        9919542,
+        9919543,
+        9919544,
+        9919545
+      ]
+    },
+    {
+      "recordIndex": 998,
+      "ID": 991960,
+      "Job_ID": 757,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919601,
+        9919602,
+        9919603
+      ]
+    },
+    {
+      "recordIndex": 999,
+      "ID": 991961,
+      "Job_ID": 805,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919611,
+        9919612,
+        9919613,
+        9919614
+      ]
+    },
+    {
+      "recordIndex": 1000,
+      "ID": 991962,
+      "Job_ID": 755,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919621,
+        9919622,
+        9919623,
+        9919624
+      ]
+    },
+    {
+      "recordIndex": 1001,
+      "ID": 991963,
+      "Job_ID": 810,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919631,
+        9919632,
+        9919633,
+        9919634,
+        9919635
+      ]
+    },
+    {
+      "recordIndex": 1002,
+      "ID": 991964,
+      "Job_ID": 756,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919641,
+        9919642,
+        9919643,
+        9919644,
+        9919645
+      ]
+    },
+    {
+      "recordIndex": 1003,
+      "ID": 991970,
+      "Job_ID": 758,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919701,
+        9919702,
+        9919703
+      ]
+    },
+    {
+      "recordIndex": 1004,
+      "ID": 991971,
+      "Job_ID": 759,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919711,
+        9919712,
+        9919713,
+        9919714
+      ]
+    },
+    {
+      "recordIndex": 1005,
+      "ID": 991972,
+      "Job_ID": 1065,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919721,
+        9919722,
+        9919723,
+        9919724
+      ]
+    },
+    {
+      "recordIndex": 1006,
+      "ID": 991973,
+      "Job_ID": 760,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919731,
+        9919732,
+        9919733,
+        9919734,
+        9919735
+      ]
+    },
+    {
+      "recordIndex": 1007,
+      "ID": 991974,
+      "Job_ID": 1066,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919741,
+        9919742,
+        9919743,
+        9919744,
+        9919745
+      ]
+    },
+    {
+      "recordIndex": 1008,
+      "ID": 991980,
+      "Job_ID": 378,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919801,
+        9919802,
+        9919803
+      ]
+    },
+    {
+      "recordIndex": 1009,
+      "ID": 991981,
+      "Job_ID": 379,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919811,
+        9919812,
+        9919813,
+        9919814
+      ]
+    },
+    {
+      "recordIndex": 1010,
+      "ID": 991982,
+      "Job_ID": 381,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919821,
+        9919822,
+        9919823,
+        9919824
+      ]
+    },
+    {
+      "recordIndex": 1011,
+      "ID": 991983,
+      "Job_ID": 380,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919831,
+        9919832,
+        9919833,
+        9919834,
+        9919835
+      ]
+    },
+    {
+      "recordIndex": 1012,
+      "ID": 991984,
+      "Job_ID": 382,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919841,
+        9919842,
+        9919843,
+        9919844,
+        9919845
+      ]
+    },
+    {
+      "recordIndex": 1013,
+      "ID": 991990,
+      "Job_ID": 761,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919901,
+        9919902,
+        9919903
+      ]
+    },
+    {
+      "recordIndex": 1014,
+      "ID": 991991,
+      "Job_ID": 762,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919911,
+        9919912,
+        9919913,
+        9919914
+      ]
+    },
+    {
+      "recordIndex": 1015,
+      "ID": 991992,
+      "Job_ID": 806,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919921,
+        9919922,
+        9919923,
+        9919924
+      ]
+    },
+    {
+      "recordIndex": 1016,
+      "ID": 991993,
+      "Job_ID": 763,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919931,
+        9919932,
+        9919933,
+        9919934,
+        9919935
+      ]
+    },
+    {
+      "recordIndex": 1017,
+      "ID": 991994,
+      "Job_ID": 811,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9919941,
+        9919942,
+        9919943,
+        9919944,
+        9919945
+      ]
+    },
+    {
+      "recordIndex": 1018,
+      "ID": 992000,
+      "Job_ID": 639,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920001,
+        9920002,
+        9920003
+      ]
+    },
+    {
+      "recordIndex": 1019,
+      "ID": 992001,
+      "Job_ID": 640,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920011,
+        9920012,
+        9920013,
+        9920014
+      ]
+    },
+    {
+      "recordIndex": 1020,
+      "ID": 992002,
+      "Job_ID": 642,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920021,
+        9920022,
+        9920023,
+        9920024
+      ]
+    },
+    {
+      "recordIndex": 1021,
+      "ID": 992003,
+      "Job_ID": 641,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920031,
+        9920032,
+        9920033,
+        9920034,
+        9920035
+      ]
+    },
+    {
+      "recordIndex": 1022,
+      "ID": 992004,
+      "Job_ID": 643,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920041,
+        9920042,
+        9920043,
+        9920044,
+        9920045
+      ]
+    },
+    {
+      "recordIndex": 1023,
+      "ID": 992010,
+      "Job_ID": 271,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920101,
+        9920102,
+        9920103
+      ]
+    },
+    {
+      "recordIndex": 1024,
+      "ID": 992011,
+      "Job_ID": 272,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920111,
+        9920112,
+        9920113,
+        9920114
+      ]
+    },
+    {
+      "recordIndex": 1025,
+      "ID": 992012,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920121,
+        9920122,
+        9920123,
+        9920124
+      ]
+    },
+    {
+      "recordIndex": 1026,
+      "ID": 992013,
+      "Job_ID": 273,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920131,
+        9920132,
+        9920133,
+        9920134,
+        9920135
+      ]
+    },
+    {
+      "recordIndex": 1027,
+      "ID": 992014,
+      "Job_ID": 206,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920141,
+        9920142,
+        9920143,
+        9920144,
+        9920145
+      ]
+    },
+    {
+      "recordIndex": 1028,
+      "ID": 992020,
+      "Job_ID": 132,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920201,
+        9920202,
+        9920203
+      ]
+    },
+    {
+      "recordIndex": 1029,
+      "ID": 992021,
+      "Job_ID": 133,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920211,
+        9920212,
+        9920213,
+        9920214
+      ]
+    },
+    {
+      "recordIndex": 1030,
+      "ID": 992022,
+      "Job_ID": 418,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920221,
+        9920222,
+        9920223,
+        9920224
+      ]
+    },
+    {
+      "recordIndex": 1031,
+      "ID": 992023,
+      "Job_ID": 134,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920231,
+        9920232,
+        9920233,
+        9920234,
+        9920235
+      ]
+    },
+    {
+      "recordIndex": 1032,
+      "ID": 992024,
+      "Job_ID": 419,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920241,
+        9920242,
+        9920243,
+        9920244,
+        9920245
+      ]
+    },
+    {
+      "recordIndex": 1033,
+      "ID": 992030,
+      "Job_ID": 510,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920301,
+        9920302,
+        9920303
+      ]
+    },
+    {
+      "recordIndex": 1034,
+      "ID": 992031,
+      "Job_ID": 511,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920311,
+        9920312,
+        9920313,
+        9920314
+      ]
+    },
+    {
+      "recordIndex": 1035,
+      "ID": 992032,
+      "Job_ID": 513,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920321,
+        9920322,
+        9920323,
+        9920324
+      ]
+    },
+    {
+      "recordIndex": 1036,
+      "ID": 992033,
+      "Job_ID": 512,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920331,
+        9920332,
+        9920333,
+        9920334,
+        9920335
+      ]
+    },
+    {
+      "recordIndex": 1037,
+      "ID": 992034,
+      "Job_ID": 514,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920341,
+        9920342,
+        9920343,
+        9920344,
+        9920345
+      ]
+    },
+    {
+      "recordIndex": 1038,
+      "ID": 992040,
+      "Job_ID": 1101,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920401,
+        9920402,
+        9920403
+      ]
+    },
+    {
+      "recordIndex": 1039,
+      "ID": 992041,
+      "Job_ID": 1141,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920411,
+        9920412,
+        9920413,
+        9920414
+      ]
+    },
+    {
+      "recordIndex": 1040,
+      "ID": 992042,
+      "Job_ID": 1143,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920421,
+        9920422,
+        9920423,
+        9920424
+      ]
+    },
+    {
+      "recordIndex": 1041,
+      "ID": 992043,
+      "Job_ID": 1142,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920431,
+        9920432,
+        9920433,
+        9920434,
+        9920435
+      ]
+    },
+    {
+      "recordIndex": 1042,
+      "ID": 992044,
+      "Job_ID": 1144,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920441,
+        9920442,
+        9920443,
+        9920444,
+        9920445
+      ]
+    },
+    {
+      "recordIndex": 1043,
+      "ID": 992050,
+      "Job_ID": 764,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920501,
+        9920502,
+        9920503
+      ]
+    },
+    {
+      "recordIndex": 1044,
+      "ID": 992051,
+      "Job_ID": 765,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920511,
+        9920512,
+        9920513,
+        9920514
+      ]
+    },
+    {
+      "recordIndex": 1045,
+      "ID": 992052,
+      "Job_ID": 884,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920521,
+        9920522,
+        9920523,
+        9920524
+      ]
+    },
+    {
+      "recordIndex": 1046,
+      "ID": 992053,
+      "Job_ID": 766,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920531,
+        9920532,
+        9920533,
+        9920534,
+        9920535
+      ]
+    },
+    {
+      "recordIndex": 1047,
+      "ID": 992054,
+      "Job_ID": 885,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920541,
+        9920542,
+        9920543,
+        9920544,
+        9920545
+      ]
+    },
+    {
+      "recordIndex": 1048,
+      "ID": 992060,
+      "Job_ID": 383,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920601,
+        9920602,
+        9920603
+      ]
+    },
+    {
+      "recordIndex": 1049,
+      "ID": 992061,
+      "Job_ID": 384,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920611,
+        9920612,
+        9920613,
+        9920614
+      ]
+    },
+    {
+      "recordIndex": 1050,
+      "ID": 992062,
+      "Job_ID": 886,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920621,
+        9920622,
+        9920623,
+        9920624
+      ]
+    },
+    {
+      "recordIndex": 1051,
+      "ID": 992063,
+      "Job_ID": 385,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920631,
+        9920632,
+        9920633,
+        9920634,
+        9920635
+      ]
+    },
+    {
+      "recordIndex": 1052,
+      "ID": 992064,
+      "Job_ID": 887,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920641,
+        9920642,
+        9920643,
+        9920644,
+        9920645
+      ]
+    },
+    {
+      "recordIndex": 1053,
+      "ID": 992070,
+      "Job_ID": 888,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920701,
+        9920702,
+        9920703
+      ]
+    },
+    {
+      "recordIndex": 1054,
+      "ID": 992071,
+      "Job_ID": 889,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920711,
+        9920712,
+        9920713,
+        9920714
+      ]
+    },
+    {
+      "recordIndex": 1055,
+      "ID": 992072,
+      "Job_ID": 703,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920721,
+        9920722,
+        9920723,
+        9920724
+      ]
+    },
+    {
+      "recordIndex": 1056,
+      "ID": 992073,
+      "Job_ID": 890,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920731,
+        9920732,
+        9920733,
+        9920734,
+        9920735
+      ]
+    },
+    {
+      "recordIndex": 1057,
+      "ID": 992074,
+      "Job_ID": 707,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920741,
+        9920742,
+        9920743,
+        9920744,
+        9920745
+      ]
+    },
+    {
+      "recordIndex": 1058,
+      "ID": 992080,
+      "Job_ID": 135,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920801,
+        9920802,
+        9920803
+      ]
+    },
+    {
+      "recordIndex": 1059,
+      "ID": 992081,
+      "Job_ID": 116,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920811,
+        9920812,
+        9920813,
+        9920814
+      ]
+    },
+    {
+      "recordIndex": 1060,
+      "ID": 992082,
+      "Job_ID": 891,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920821,
+        9920822,
+        9920823,
+        9920824
+      ]
+    },
+    {
+      "recordIndex": 1061,
+      "ID": 992083,
+      "Job_ID": 117,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920831,
+        9920832,
+        9920833,
+        9920834,
+        9920835
+      ]
+    },
+    {
+      "recordIndex": 1062,
+      "ID": 992084,
+      "Job_ID": 892,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920841,
+        9920842,
+        9920843,
+        9920844,
+        9920845
+      ]
+    },
+    {
+      "recordIndex": 1063,
+      "ID": 992090,
+      "Job_ID": 701,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920901,
+        9920902,
+        9920903
+      ]
+    },
+    {
+      "recordIndex": 1064,
+      "ID": 992091,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920911,
+        9920912,
+        9920913,
+        9920914
+      ]
+    },
+    {
+      "recordIndex": 1065,
+      "ID": 992092,
+      "Job_ID": 274,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920921,
+        9920922,
+        9920923,
+        9920924
+      ]
+    },
+    {
+      "recordIndex": 1066,
+      "ID": 992093,
+      "Job_ID": 767,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920931,
+        9920932,
+        9920933,
+        9920934,
+        9920935
+      ]
+    },
+    {
+      "recordIndex": 1067,
+      "ID": 992094,
+      "Job_ID": 275,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9920941,
+        9920942,
+        9920943,
+        9920944,
+        9920945
+      ]
+    },
+    {
+      "recordIndex": 1068,
+      "ID": 992100,
+      "Job_ID": 701,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921001,
+        9921002,
+        9921003
+      ]
+    },
+    {
+      "recordIndex": 1069,
+      "ID": 992101,
+      "Job_ID": 702,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921011,
+        9921012,
+        9921013,
+        9921014
+      ]
+    },
+    {
+      "recordIndex": 1070,
+      "ID": 992102,
+      "Job_ID": 276,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921021,
+        9921022,
+        9921023,
+        9921024
+      ]
+    },
+    {
+      "recordIndex": 1071,
+      "ID": 992103,
+      "Job_ID": 768,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921031,
+        9921032,
+        9921033,
+        9921034,
+        9921035
+      ]
+    },
+    {
+      "recordIndex": 1072,
+      "ID": 992104,
+      "Job_ID": 277,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921041,
+        9921042,
+        9921043,
+        9921044,
+        9921045
+      ]
+    },
+    {
+      "recordIndex": 1073,
+      "ID": 992110,
+      "Job_ID": 278,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921101,
+        9921102,
+        9921103
+      ]
+    },
+    {
+      "recordIndex": 1074,
+      "ID": 992111,
+      "Job_ID": 279,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921111,
+        9921112,
+        9921113,
+        9921114
+      ]
+    },
+    {
+      "recordIndex": 1075,
+      "ID": 992112,
+      "Job_ID": 202,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921121,
+        9921122,
+        9921123,
+        9921124
+      ]
+    },
+    {
+      "recordIndex": 1076,
+      "ID": 992113,
+      "Job_ID": 280,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921131,
+        9921132,
+        9921133,
+        9921134,
+        9921135
+      ]
+    },
+    {
+      "recordIndex": 1077,
+      "ID": 992114,
+      "Job_ID": 206,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921141,
+        9921142,
+        9921143,
+        9921144,
+        9921145
+      ]
+    },
+    {
+      "recordIndex": 1078,
+      "ID": 992120,
+      "Job_ID": 1067,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921201,
+        9921202,
+        9921203
+      ]
+    },
+    {
+      "recordIndex": 1079,
+      "ID": 992121,
+      "Job_ID": 1068,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921211,
+        9921212,
+        9921213,
+        9921214
+      ]
+    },
+    {
+      "recordIndex": 1080,
+      "ID": 992122,
+      "Job_ID": 420,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921221,
+        9921222,
+        9921223,
+        9921224
+      ]
+    },
+    {
+      "recordIndex": 1081,
+      "ID": 992123,
+      "Job_ID": 1069,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921231,
+        9921232,
+        9921233,
+        9921234,
+        9921235
+      ]
+    },
+    {
+      "recordIndex": 1082,
+      "ID": 992124,
+      "Job_ID": 421,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921241,
+        9921242,
+        9921243,
+        9921244,
+        9921245
+      ]
+    },
+    {
+      "recordIndex": 1083,
+      "ID": 992130,
+      "Job_ID": 201,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921301,
+        9921302,
+        9921303
+      ]
+    },
+    {
+      "recordIndex": 1084,
+      "ID": 992131,
+      "Job_ID": 213,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921311,
+        9921312,
+        9921313,
+        9921314
+      ]
+    },
+    {
+      "recordIndex": 1085,
+      "ID": 992132,
+      "Job_ID": 515,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921321,
+        9921322,
+        9921323,
+        9921324
+      ]
+    },
+    {
+      "recordIndex": 1086,
+      "ID": 992133,
+      "Job_ID": 214,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921331,
+        9921332,
+        9921333,
+        9921334,
+        9921335
+      ]
+    },
+    {
+      "recordIndex": 1087,
+      "ID": 992134,
+      "Job_ID": 516,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921341,
+        9921342,
+        9921343,
+        9921344,
+        9921345
+      ]
+    },
+    {
+      "recordIndex": 1088,
+      "ID": 992140,
+      "Job_ID": 601,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921401,
+        9921402,
+        9921403
+      ]
+    },
+    {
+      "recordIndex": 1089,
+      "ID": 992141,
+      "Job_ID": 602,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921411,
+        9921412,
+        9921413,
+        9921414
+      ]
+    },
+    {
+      "recordIndex": 1090,
+      "ID": 992142,
+      "Job_ID": 644,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921421,
+        9921422,
+        9921423,
+        9921424
+      ]
+    },
+    {
+      "recordIndex": 1091,
+      "ID": 992143,
+      "Job_ID": 604,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921431,
+        9921432,
+        9921433,
+        9921434,
+        9921435
+      ]
+    },
+    {
+      "recordIndex": 1092,
+      "ID": 992144,
+      "Job_ID": 645,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921441,
+        9921442,
+        9921443,
+        9921444,
+        9921445
+      ]
+    },
+    {
+      "recordIndex": 1093,
+      "ID": 992150,
+      "Job_ID": 301,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921501,
+        9921502,
+        9921503
+      ]
+    },
+    {
+      "recordIndex": 1094,
+      "ID": 992151,
+      "Job_ID": 303,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921511,
+        9921512,
+        9921513,
+        9921514
+      ]
+    },
+    {
+      "recordIndex": 1095,
+      "ID": 992152,
+      "Job_ID": 386,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921521,
+        9921522,
+        9921523,
+        9921524
+      ]
+    },
+    {
+      "recordIndex": 1096,
+      "ID": 992153,
+      "Job_ID": 307,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921531,
+        9921532,
+        9921533,
+        9921534,
+        9921535
+      ]
+    },
+    {
+      "recordIndex": 1097,
+      "ID": 992154,
+      "Job_ID": 387,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921541,
+        9921542,
+        9921543,
+        9921544,
+        9921545
+      ]
+    },
+    {
+      "recordIndex": 1098,
+      "ID": 992160,
+      "Job_ID": 281,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921601,
+        9921602,
+        9921603
+      ]
+    },
+    {
+      "recordIndex": 1099,
+      "ID": 992161,
+      "Job_ID": 282,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921611,
+        9921612,
+        9921613,
+        9921614
+      ]
+    },
+    {
+      "recordIndex": 1100,
+      "ID": 992162,
+      "Job_ID": 422,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921621,
+        9921622,
+        9921623,
+        9921624
+      ]
+    },
+    {
+      "recordIndex": 1101,
+      "ID": 992163,
+      "Job_ID": 283,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921631,
+        9921632,
+        9921633,
+        9921634,
+        9921635
+      ]
+    },
+    {
+      "recordIndex": 1102,
+      "ID": 992164,
+      "Job_ID": 423,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921641,
+        9921642,
+        9921643,
+        9921644,
+        9921645
+      ]
+    },
+    {
+      "recordIndex": 1103,
+      "ID": 992170,
+      "Job_ID": 201,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921701,
+        9921702,
+        9921703
+      ]
+    },
+    {
+      "recordIndex": 1104,
+      "ID": 992171,
+      "Job_ID": 203,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921711,
+        9921712,
+        9921713,
+        9921714
+      ]
+    },
+    {
+      "recordIndex": 1105,
+      "ID": 992172,
+      "Job_ID": 136,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921721,
+        9921722,
+        9921723,
+        9921724
+      ]
+    },
+    {
+      "recordIndex": 1106,
+      "ID": 992173,
+      "Job_ID": 215,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921731,
+        9921732,
+        9921733,
+        9921734,
+        9921735
+      ]
+    },
+    {
+      "recordIndex": 1107,
+      "ID": 992174,
+      "Job_ID": 137,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921741,
+        9921742,
+        9921743,
+        9921744,
+        9921745
+      ]
+    },
+    {
+      "recordIndex": 1108,
+      "ID": 992180,
+      "Job_ID": 1215,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921801,
+        9921802,
+        9921803
+      ]
+    },
+    {
+      "recordIndex": 1109,
+      "ID": 992181,
+      "Job_ID": 1216,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921811,
+        9921812,
+        9921813,
+        9921814
+      ]
+    },
+    {
+      "recordIndex": 1110,
+      "ID": 992182,
+      "Job_ID": 284,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921821,
+        9921822,
+        9921823,
+        9921824
+      ]
+    },
+    {
+      "recordIndex": 1111,
+      "ID": 992183,
+      "Job_ID": 1217,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921831,
+        9921832,
+        9921833,
+        9921834,
+        9921835
+      ]
+    },
+    {
+      "recordIndex": 1112,
+      "ID": 992184,
+      "Job_ID": 285,
+      "IsJobOpen": true,
+      "JobLevels_ID": [
+        9921841,
+        9921842,
+        9921843,
+        9921844,
+        9921845
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "recordIndex": 4311,
+      "ID": 9916901
+    },
+    {
+      "recordIndex": 4312,
+      "ID": 9916902,
+      "GotSkill_ID": 12383
+    },
+    {
+      "recordIndex": 4313,
+      "ID": 9916903
+    },
+    {
+      "recordIndex": 4316,
+      "ID": 9916911
+    },
+    {
+      "recordIndex": 4317,
+      "ID": 9916912,
+      "GotSkill_ID": 10712
+    },
+    {
+      "recordIndex": 4318,
+      "ID": 9916913
+    },
+    {
+      "recordIndex": 4319,
+      "ID": 9916914
+    },
+    {
+      "recordIndex": 4321,
+      "ID": 9916921
+    },
+    {
+      "recordIndex": 4322,
+      "ID": 9916922,
+      "GotSkill_ID": 5005
+    },
+    {
+      "recordIndex": 4323,
+      "ID": 9916923
+    },
+    {
+      "recordIndex": 4324,
+      "ID": 9916924
+    },
+    {
+      "recordIndex": 4326,
+      "ID": 9916931
+    },
+    {
+      "recordIndex": 4327,
+      "ID": 9916932,
+      "GotSkill_ID": 5024
+    },
+    {
+      "recordIndex": 4328,
+      "ID": 9916933
+    },
+    {
+      "recordIndex": 4329,
+      "ID": 9916934
+    },
+    {
+      "recordIndex": 4331,
+      "ID": 9916941,
+      "GotSkill_ID": 10719
+    },
+    {
+      "recordIndex": 4332,
+      "ID": 9916942
+    },
+    {
+      "recordIndex": 4333,
+      "ID": 9916943,
+      "GotSkill_ID": 12384
+    },
+    {
+      "recordIndex": 4334,
+      "ID": 9916944
+    },
+    {
+      "recordIndex": 4335,
+      "ID": 9916945
+    },
+    {
+      "recordIndex": 4336,
+      "ID": 9916951,
+      "GotSkill_ID": 10704
+    },
+    {
+      "recordIndex": 4337,
+      "ID": 9916952
+    },
+    {
+      "recordIndex": 4338,
+      "ID": 9916953,
+      "GotSkill_ID": 12385
+    },
+    {
+      "recordIndex": 4339,
+      "ID": 9916954
+    },
+    {
+      "recordIndex": 4340,
+      "ID": 9916955
+    },
+    {
+      "recordIndex": 4341,
+      "ID": 9917001
+    },
+    {
+      "recordIndex": 4342,
+      "ID": 9917002,
+      "GotSkill_ID": 11720
+    },
+    {
+      "recordIndex": 4343,
+      "ID": 9917003
+    },
+    {
+      "recordIndex": 4346,
+      "ID": 9917011
+    },
+    {
+      "recordIndex": 4347,
+      "ID": 9917012,
+      "GotSkill_ID": 10205
+    },
+    {
+      "recordIndex": 4348,
+      "ID": 9917013
+    },
+    {
+      "recordIndex": 4349,
+      "ID": 9917014
+    },
+    {
+      "recordIndex": 4351,
+      "ID": 9917021
+    },
+    {
+      "recordIndex": 4352,
+      "ID": 9917022,
+      "GotSkill_ID": 12399
+    },
+    {
+      "recordIndex": 4353,
+      "ID": 9917023
+    },
+    {
+      "recordIndex": 4354,
+      "ID": 9917024
+    },
+    {
+      "recordIndex": 4356,
+      "ID": 9917031,
+      "GotSkill_ID": 12401
+    },
+    {
+      "recordIndex": 4357,
+      "ID": 9917032
+    },
+    {
+      "recordIndex": 4358,
+      "ID": 9917033,
+      "GotSkill_ID": 10218
+    },
+    {
+      "recordIndex": 4359,
+      "ID": 9917034
+    },
+    {
+      "recordIndex": 4360,
+      "ID": 9917035
+    },
+    {
+      "recordIndex": 4361,
+      "ID": 9917041,
+      "GotSkill_ID": 12400
+    },
+    {
+      "recordIndex": 4362,
+      "ID": 9917042
+    },
+    {
+      "recordIndex": 4363,
+      "ID": 9917043,
+      "GotSkill_ID": 10314
+    },
+    {
+      "recordIndex": 4364,
+      "ID": 9917044
+    },
+    {
+      "recordIndex": 4365,
+      "ID": 9917045
+    },
+    {
+      "recordIndex": 4366,
+      "ID": 9917101
+    },
+    {
+      "recordIndex": 4367,
+      "ID": 9917102,
+      "GotSkill_ID": 12402
+    },
+    {
+      "recordIndex": 4368,
+      "ID": 9917103
+    },
+    {
+      "recordIndex": 4371,
+      "ID": 9917111
+    },
+    {
+      "recordIndex": 4372,
+      "ID": 9917112,
+      "GotSkill_ID": 10716
+    },
+    {
+      "recordIndex": 4373,
+      "ID": 9917113
+    },
+    {
+      "recordIndex": 4374,
+      "ID": 9917114
+    },
+    {
+      "recordIndex": 4376,
+      "ID": 9917121
+    },
+    {
+      "recordIndex": 4377,
+      "ID": 9917122,
+      "GotSkill_ID": 10711
+    },
+    {
+      "recordIndex": 4378,
+      "ID": 9917123
+    },
+    {
+      "recordIndex": 4379,
+      "ID": 9917124
+    },
+    {
+      "recordIndex": 4381,
+      "ID": 9917131,
+      "GotSkill_ID": 10714
+    },
+    {
+      "recordIndex": 4382,
+      "ID": 9917132
+    },
+    {
+      "recordIndex": 4383,
+      "ID": 9917133,
+      "GotSkill_ID": 10713
+    },
+    {
+      "recordIndex": 4384,
+      "ID": 9917134
+    },
+    {
+      "recordIndex": 4385,
+      "ID": 9917135
+    },
+    {
+      "recordIndex": 4386,
+      "ID": 9917141,
+      "GotSkill_ID": 12403
+    },
+    {
+      "recordIndex": 4387,
+      "ID": 9917142
+    },
+    {
+      "recordIndex": 4388,
+      "ID": 9917143,
+      "GotSkill_ID": 10717
+    },
+    {
+      "recordIndex": 4389,
+      "ID": 9917144
+    },
+    {
+      "recordIndex": 4390,
+      "ID": 9917145
+    },
+    {
+      "recordIndex": 4391,
+      "ID": 9917201
+    },
+    {
+      "recordIndex": 4392,
+      "ID": 9917202,
+      "GotSkill_ID": 12068
+    },
+    {
+      "recordIndex": 4393,
+      "ID": 9917203
+    },
+    {
+      "recordIndex": 4396,
+      "ID": 9917211
+    },
+    {
+      "recordIndex": 4397,
+      "ID": 9917212,
+      "GotSkill_ID": 10208
+    },
+    {
+      "recordIndex": 4398,
+      "ID": 9917213
+    },
+    {
+      "recordIndex": 4399,
+      "ID": 9917214
+    },
+    {
+      "recordIndex": 4401,
+      "ID": 9917221
+    },
+    {
+      "recordIndex": 4402,
+      "ID": 9917222,
+      "GotSkill_ID": 10504
+    },
+    {
+      "recordIndex": 4403,
+      "ID": 9917223
+    },
+    {
+      "recordIndex": 4404,
+      "ID": 9917224
+    },
+    {
+      "recordIndex": 4406,
+      "ID": 9917231,
+      "GotSkill_ID": 12417
+    },
+    {
+      "recordIndex": 4407,
+      "ID": 9917232
+    },
+    {
+      "recordIndex": 4408,
+      "ID": 9917233,
+      "GotSkill_ID": 10501
+    },
+    {
+      "recordIndex": 4409,
+      "ID": 9917234
+    },
+    {
+      "recordIndex": 4410,
+      "ID": 9917235
+    },
+    {
+      "recordIndex": 4411,
+      "ID": 9917241,
+      "GotSkill_ID": 5004
+    },
+    {
+      "recordIndex": 4412,
+      "ID": 9917242
+    },
+    {
+      "recordIndex": 4413,
+      "ID": 9917243,
+      "GotSkill_ID": 10104
+    },
+    {
+      "recordIndex": 4414,
+      "ID": 9917244
+    },
+    {
+      "recordIndex": 4415,
+      "ID": 9917245
+    },
+    {
+      "recordIndex": 4416,
+      "ID": 9917301
+    },
+    {
+      "recordIndex": 4417,
+      "ID": 9917302,
+      "GotSkill_ID": 5005
+    },
+    {
+      "recordIndex": 4418,
+      "ID": 9917303
+    },
+    {
+      "recordIndex": 4421,
+      "ID": 9917311
+    },
+    {
+      "recordIndex": 4422,
+      "ID": 9917312,
+      "GotSkill_ID": 10116
+    },
+    {
+      "recordIndex": 4423,
+      "ID": 9917313
+    },
+    {
+      "recordIndex": 4424,
+      "ID": 9917314
+    },
+    {
+      "recordIndex": 4426,
+      "ID": 9917321
+    },
+    {
+      "recordIndex": 4427,
+      "ID": 9917322,
+      "GotSkill_ID": 10842
+    },
+    {
+      "recordIndex": 4428,
+      "ID": 9917323
+    },
+    {
+      "recordIndex": 4429,
+      "ID": 9917324
+    },
+    {
+      "recordIndex": 4431,
+      "ID": 9917331,
+      "GotSkill_ID": 12419
+    },
+    {
+      "recordIndex": 4432,
+      "ID": 9917332
+    },
+    {
+      "recordIndex": 4433,
+      "ID": 9917333,
+      "GotSkill_ID": 6008
+    },
+    {
+      "recordIndex": 4434,
+      "ID": 9917334
+    },
+    {
+      "recordIndex": 4435,
+      "ID": 9917335
+    },
+    {
+      "recordIndex": 4436,
+      "ID": 9917341,
+      "GotSkill_ID": 10803
+    },
+    {
+      "recordIndex": 4437,
+      "ID": 9917342
+    },
+    {
+      "recordIndex": 4438,
+      "ID": 9917343,
+      "GotSkill_ID": 10829
+    },
+    {
+      "recordIndex": 4439,
+      "ID": 9917344
+    },
+    {
+      "recordIndex": 4440,
+      "ID": 9917345
+    },
+    {
+      "recordIndex": 4441,
+      "ID": 9917401
+    },
+    {
+      "recordIndex": 4442,
+      "ID": 9917402,
+      "GotSkill_ID": 10838
+    },
+    {
+      "recordIndex": 4443,
+      "ID": 9917403
+    },
+    {
+      "recordIndex": 4446,
+      "ID": 9917411
+    },
+    {
+      "recordIndex": 4447,
+      "ID": 9917412,
+      "GotSkill_ID": 6004
+    },
+    {
+      "recordIndex": 4448,
+      "ID": 9917413
+    },
+    {
+      "recordIndex": 4449,
+      "ID": 9917414
+    },
+    {
+      "recordIndex": 4451,
+      "ID": 9917421
+    },
+    {
+      "recordIndex": 4452,
+      "ID": 9917422,
+      "GotSkill_ID": 10311
+    },
+    {
+      "recordIndex": 4453,
+      "ID": 9917423
+    },
+    {
+      "recordIndex": 4454,
+      "ID": 9917424
+    },
+    {
+      "recordIndex": 4456,
+      "ID": 9917431,
+      "GotSkill_ID": 10842
+    },
+    {
+      "recordIndex": 4457,
+      "ID": 9917432
+    },
+    {
+      "recordIndex": 4458,
+      "ID": 9917433,
+      "GotSkill_ID": 12437
+    },
+    {
+      "recordIndex": 4459,
+      "ID": 9917434
+    },
+    {
+      "recordIndex": 4460,
+      "ID": 9917435
+    },
+    {
+      "recordIndex": 4461,
+      "ID": 9917441,
+      "GotSkill_ID": 12059
+    },
+    {
+      "recordIndex": 4462,
+      "ID": 9917442
+    },
+    {
+      "recordIndex": 4463,
+      "ID": 9917443,
+      "GotSkill_ID": 10809
+    },
+    {
+      "recordIndex": 4464,
+      "ID": 9917444
+    },
+    {
+      "recordIndex": 4465,
+      "ID": 9917445
+    },
+    {
+      "recordIndex": 4466,
+      "ID": 9917501
+    },
+    {
+      "recordIndex": 4467,
+      "ID": 9917502,
+      "GotSkill_ID": 10403
+    },
+    {
+      "recordIndex": 4468,
+      "ID": 9917503
+    },
+    {
+      "recordIndex": 4471,
+      "ID": 9917511
+    },
+    {
+      "recordIndex": 4472,
+      "ID": 9917512,
+      "GotSkill_ID": 5024
+    },
+    {
+      "recordIndex": 4473,
+      "ID": 9917513
+    },
+    {
+      "recordIndex": 4474,
+      "ID": 9917514
+    },
+    {
+      "recordIndex": 4476,
+      "ID": 9917521
+    },
+    {
+      "recordIndex": 4477,
+      "ID": 9917522,
+      "GotSkill_ID": 12439
+    },
+    {
+      "recordIndex": 4478,
+      "ID": 9917523
+    },
+    {
+      "recordIndex": 4479,
+      "ID": 9917524
+    },
+    {
+      "recordIndex": 4481,
+      "ID": 9917531,
+      "GotSkill_ID": 10101
+    },
+    {
+      "recordIndex": 4482,
+      "ID": 9917532
+    },
+    {
+      "recordIndex": 4483,
+      "ID": 9917533,
+      "GotSkill_ID": 11749
+    },
+    {
+      "recordIndex": 4484,
+      "ID": 9917534
+    },
+    {
+      "recordIndex": 4485,
+      "ID": 9917535
+    },
+    {
+      "recordIndex": 4486,
+      "ID": 9917541,
+      "GotSkill_ID": 5012
+    },
+    {
+      "recordIndex": 4487,
+      "ID": 9917542
+    },
+    {
+      "recordIndex": 4488,
+      "ID": 9917543,
+      "GotSkill_ID": 10404
+    },
+    {
+      "recordIndex": 4489,
+      "ID": 9917544
+    },
+    {
+      "recordIndex": 4490,
+      "ID": 9917545
+    },
+    {
+      "recordIndex": 4491,
+      "ID": 9917601
+    },
+    {
+      "recordIndex": 4492,
+      "ID": 9917602,
+      "GotSkill_ID": 10311
+    },
+    {
+      "recordIndex": 4493,
+      "ID": 9917603
+    },
+    {
+      "recordIndex": 4496,
+      "ID": 9917611
+    },
+    {
+      "recordIndex": 4497,
+      "ID": 9917612,
+      "GotSkill_ID": 12445
+    },
+    {
+      "recordIndex": 4498,
+      "ID": 9917613
+    },
+    {
+      "recordIndex": 4499,
+      "ID": 9917614
+    },
+    {
+      "recordIndex": 4501,
+      "ID": 9917621
+    },
+    {
+      "recordIndex": 4502,
+      "ID": 9917622,
+      "GotSkill_ID": 10314
+    },
+    {
+      "recordIndex": 4503,
+      "ID": 9917623
+    },
+    {
+      "recordIndex": 4504,
+      "ID": 9917624
+    },
+    {
+      "recordIndex": 4506,
+      "ID": 9917631,
+      "GotSkill_ID": 12444
+    },
+    {
+      "recordIndex": 4507,
+      "ID": 9917632
+    },
+    {
+      "recordIndex": 4508,
+      "ID": 9917633,
+      "GotSkill_ID": 10301
+    },
+    {
+      "recordIndex": 4509,
+      "ID": 9917634
+    },
+    {
+      "recordIndex": 4510,
+      "ID": 9917635
+    },
+    {
+      "recordIndex": 4511,
+      "ID": 9917641,
+      "GotSkill_ID": 11739
+    },
+    {
+      "recordIndex": 4512,
+      "ID": 9917642
+    },
+    {
+      "recordIndex": 4513,
+      "ID": 9917643,
+      "GotSkill_ID": 10302
+    },
+    {
+      "recordIndex": 4514,
+      "ID": 9917644
+    },
+    {
+      "recordIndex": 4515,
+      "ID": 9917645
+    },
+    {
+      "recordIndex": 4516,
+      "ID": 9917701
+    },
+    {
+      "recordIndex": 4517,
+      "ID": 9917702,
+      "GotSkill_ID": 12443
+    },
+    {
+      "recordIndex": 4518,
+      "ID": 9917703
+    },
+    {
+      "recordIndex": 4521,
+      "ID": 9917711
+    },
+    {
+      "recordIndex": 4522,
+      "ID": 9917712,
+      "GotSkill_ID": 10701
+    },
+    {
+      "recordIndex": 4523,
+      "ID": 9917713
+    },
+    {
+      "recordIndex": 4524,
+      "ID": 9917714
+    },
+    {
+      "recordIndex": 4526,
+      "ID": 9917721
+    },
+    {
+      "recordIndex": 4527,
+      "ID": 9917722,
+      "GotSkill_ID": 10841
+    },
+    {
+      "recordIndex": 4528,
+      "ID": 9917723
+    },
+    {
+      "recordIndex": 4529,
+      "ID": 9917724
+    },
+    {
+      "recordIndex": 4531,
+      "ID": 9917731,
+      "GotSkill_ID": 11750
+    },
+    {
+      "recordIndex": 4532,
+      "ID": 9917732
+    },
+    {
+      "recordIndex": 4533,
+      "ID": 9917733,
+      "GotSkill_ID": 10717
+    },
+    {
+      "recordIndex": 4534,
+      "ID": 9917734
+    },
+    {
+      "recordIndex": 4535,
+      "ID": 9917735
+    },
+    {
+      "recordIndex": 4536,
+      "ID": 9917741,
+      "GotSkill_ID": 6008
+    },
+    {
+      "recordIndex": 4537,
+      "ID": 9917742
+    },
+    {
+      "recordIndex": 4538,
+      "ID": 9917743,
+      "GotSkill_ID": 10813
+    },
+    {
+      "recordIndex": 4539,
+      "ID": 9917744
+    },
+    {
+      "recordIndex": 4540,
+      "ID": 9917745
+    },
+    {
+      "recordIndex": 4541,
+      "ID": 9917801
+    },
+    {
+      "recordIndex": 4542,
+      "ID": 9917802,
+      "GotSkill_ID": 10705
+    },
+    {
+      "recordIndex": 4543,
+      "ID": 9917803
+    },
+    {
+      "recordIndex": 4546,
+      "ID": 9917811
+    },
+    {
+      "recordIndex": 4547,
+      "ID": 9917812,
+      "GotSkill_ID": 5005
+    },
+    {
+      "recordIndex": 4548,
+      "ID": 9917813
+    },
+    {
+      "recordIndex": 4549,
+      "ID": 9917814
+    },
+    {
+      "recordIndex": 4551,
+      "ID": 9917821
+    },
+    {
+      "recordIndex": 4552,
+      "ID": 9917822,
+      "GotSkill_ID": 11728
+    },
+    {
+      "recordIndex": 4553,
+      "ID": 9917823
+    },
+    {
+      "recordIndex": 4554,
+      "ID": 9917824
+    },
+    {
+      "recordIndex": 4556,
+      "ID": 9917831,
+      "GotSkill_ID": 10701
+    },
+    {
+      "recordIndex": 4557,
+      "ID": 9917832
+    },
+    {
+      "recordIndex": 4558,
+      "ID": 9917833,
+      "GotSkill_ID": 12102
+    },
+    {
+      "recordIndex": 4559,
+      "ID": 9917834
+    },
+    {
+      "recordIndex": 4560,
+      "ID": 9917835
+    },
+    {
+      "recordIndex": 4561,
+      "ID": 9917841,
+      "GotSkill_ID": 6003
+    },
+    {
+      "recordIndex": 4562,
+      "ID": 9917842
+    },
+    {
+      "recordIndex": 4563,
+      "ID": 9917843,
+      "GotSkill_ID": 12448
+    },
+    {
+      "recordIndex": 4564,
+      "ID": 9917844
+    },
+    {
+      "recordIndex": 4565,
+      "ID": 9917845
+    },
+    {
+      "recordIndex": 4566,
+      "ID": 9917901
+    },
+    {
+      "recordIndex": 4567,
+      "ID": 9917902,
+      "GotSkill_ID": 10204
+    },
+    {
+      "recordIndex": 4568,
+      "ID": 9917903
+    },
+    {
+      "recordIndex": 4571,
+      "ID": 9917911
+    },
+    {
+      "recordIndex": 4572,
+      "ID": 9917912,
+      "GotSkill_ID": 10208
+    },
+    {
+      "recordIndex": 4573,
+      "ID": 9917913
+    },
+    {
+      "recordIndex": 4574,
+      "ID": 9917914
+    },
+    {
+      "recordIndex": 4576,
+      "ID": 9917921
+    },
+    {
+      "recordIndex": 4577,
+      "ID": 9917922,
+      "GotSkill_ID": 12450
+    },
+    {
+      "recordIndex": 4578,
+      "ID": 9917923
+    },
+    {
+      "recordIndex": 4579,
+      "ID": 9917924
+    },
+    {
+      "recordIndex": 4581,
+      "ID": 9917931,
+      "GotSkill_ID": 5012
+    },
+    {
+      "recordIndex": 4582,
+      "ID": 9917932
+    },
+    {
+      "recordIndex": 4583,
+      "ID": 9917933,
+      "GotSkill_ID": 10223
+    },
+    {
+      "recordIndex": 4584,
+      "ID": 9917934
+    },
+    {
+      "recordIndex": 4585,
+      "ID": 9917935
+    },
+    {
+      "recordIndex": 4586,
+      "ID": 9917941,
+      "GotSkill_ID": 11711
+    },
+    {
+      "recordIndex": 4587,
+      "ID": 9917942
+    },
+    {
+      "recordIndex": 4588,
+      "ID": 9917943,
+      "GotSkill_ID": 12451
+    },
+    {
+      "recordIndex": 4589,
+      "ID": 9917944
+    },
+    {
+      "recordIndex": 4590,
+      "ID": 9917945
+    },
+    {
+      "recordIndex": 4591,
+      "ID": 9918001
+    },
+    {
+      "recordIndex": 4592,
+      "ID": 9918002,
+      "GotSkill_ID": 12454
+    },
+    {
+      "recordIndex": 4593,
+      "ID": 9918003
+    },
+    {
+      "recordIndex": 4596,
+      "ID": 9918011
+    },
+    {
+      "recordIndex": 4597,
+      "ID": 9918012,
+      "GotSkill_ID": 5024
+    },
+    {
+      "recordIndex": 4598,
+      "ID": 9918013
+    },
+    {
+      "recordIndex": 4599,
+      "ID": 9918014
+    },
+    {
+      "recordIndex": 4601,
+      "ID": 9918021
+    },
+    {
+      "recordIndex": 4602,
+      "ID": 9918022,
+      "GotSkill_ID": 5025
+    },
+    {
+      "recordIndex": 4603,
+      "ID": 9918023
+    },
+    {
+      "recordIndex": 4604,
+      "ID": 9918024
+    },
+    {
+      "recordIndex": 4606,
+      "ID": 9918031,
+      "GotSkill_ID": 10105
+    },
+    {
+      "recordIndex": 4607,
+      "ID": 9918032
+    },
+    {
+      "recordIndex": 4608,
+      "ID": 9918033,
+      "GotSkill_ID": 12455
+    },
+    {
+      "recordIndex": 4609,
+      "ID": 9918034
+    },
+    {
+      "recordIndex": 4610,
+      "ID": 9918035
+    },
+    {
+      "recordIndex": 4611,
+      "ID": 9918041,
+      "GotSkill_ID": 10401
+    },
+    {
+      "recordIndex": 4612,
+      "ID": 9918042
+    },
+    {
+      "recordIndex": 4613,
+      "ID": 9918043,
+      "GotSkill_ID": 10418
+    },
+    {
+      "recordIndex": 4614,
+      "ID": 9918044
+    },
+    {
+      "recordIndex": 4615,
+      "ID": 9918045
+    },
+    {
+      "recordIndex": 4616,
+      "ID": 9918101
+    },
+    {
+      "recordIndex": 4617,
+      "ID": 9918102,
+      "GotSkill_ID": 11704
+    },
+    {
+      "recordIndex": 4618,
+      "ID": 9918103
+    },
+    {
+      "recordIndex": 4621,
+      "ID": 9918111
+    },
+    {
+      "recordIndex": 4622,
+      "ID": 9918112,
+      "GotSkill_ID": 11708
+    },
+    {
+      "recordIndex": 4623,
+      "ID": 9918113
+    },
+    {
+      "recordIndex": 4624,
+      "ID": 9918114
+    },
+    {
+      "recordIndex": 4626,
+      "ID": 9918121
+    },
+    {
+      "recordIndex": 4627,
+      "ID": 9918122,
+      "GotSkill_ID": 10604
+    },
+    {
+      "recordIndex": 4628,
+      "ID": 9918123
+    },
+    {
+      "recordIndex": 4629,
+      "ID": 9918124
+    },
+    {
+      "recordIndex": 4631,
+      "ID": 9918131,
+      "GotSkill_ID": 12009
+    },
+    {
+      "recordIndex": 4632,
+      "ID": 9918132
+    },
+    {
+      "recordIndex": 4633,
+      "ID": 9918133,
+      "GotSkill_ID": 12457
+    },
+    {
+      "recordIndex": 4634,
+      "ID": 9918134
+    },
+    {
+      "recordIndex": 4635,
+      "ID": 9918135
+    },
+    {
+      "recordIndex": 4636,
+      "ID": 9918141,
+      "GotSkill_ID": 10605
+    },
+    {
+      "recordIndex": 4637,
+      "ID": 9918142
+    },
+    {
+      "recordIndex": 4638,
+      "ID": 9918143,
+      "GotSkill_ID": 12456
+    },
+    {
+      "recordIndex": 4639,
+      "ID": 9918144
+    },
+    {
+      "recordIndex": 4640,
+      "ID": 9918145
+    },
+    {
+      "recordIndex": 4641,
+      "ID": 9918201
+    },
+    {
+      "recordIndex": 4642,
+      "ID": 9918202,
+      "GotSkill_ID": 10203
+    },
+    {
+      "recordIndex": 4643,
+      "ID": 9918203
+    },
+    {
+      "recordIndex": 4646,
+      "ID": 9918211
+    },
+    {
+      "recordIndex": 4647,
+      "ID": 9918212,
+      "GotSkill_ID": 10311
+    },
+    {
+      "recordIndex": 4648,
+      "ID": 9918213
+    },
+    {
+      "recordIndex": 4649,
+      "ID": 9918214
+    },
+    {
+      "recordIndex": 4651,
+      "ID": 9918221
+    },
+    {
+      "recordIndex": 4652,
+      "ID": 9918222,
+      "GotSkill_ID": 10210
+    },
+    {
+      "recordIndex": 4653,
+      "ID": 9918223
+    },
+    {
+      "recordIndex": 4654,
+      "ID": 9918224
+    },
+    {
+      "recordIndex": 4656,
+      "ID": 9918231
+    },
+    {
+      "recordIndex": 4657,
+      "ID": 9918232,
+      "GotSkill_ID": 10101
+    },
+    {
+      "recordIndex": 4658,
+      "ID": 9918233
+    },
+    {
+      "recordIndex": 4659,
+      "ID": 9918234
+    },
+    {
+      "recordIndex": 4661,
+      "ID": 9918241,
+      "GotSkill_ID": 12465
+    },
+    {
+      "recordIndex": 4662,
+      "ID": 9918242
+    },
+    {
+      "recordIndex": 4663,
+      "ID": 9918243,
+      "GotSkill_ID": 6007
+    },
+    {
+      "recordIndex": 4664,
+      "ID": 9918244
+    },
+    {
+      "recordIndex": 4665,
+      "ID": 9918245
+    },
+    {
+      "recordIndex": 4666,
+      "ID": 9918251,
+      "GotSkill_ID": 10103
+    },
+    {
+      "recordIndex": 4667,
+      "ID": 9918252
+    },
+    {
+      "recordIndex": 4668,
+      "ID": 9918253,
+      "GotSkill_ID": 10102
+    },
+    {
+      "recordIndex": 4669,
+      "ID": 9918254
+    },
+    {
+      "recordIndex": 4670,
+      "ID": 9918255
+    },
+    {
+      "recordIndex": 4671,
+      "ID": 9918301
+    },
+    {
+      "recordIndex": 4672,
+      "ID": 9918302,
+      "GotSkill_ID": 12462
+    },
+    {
+      "recordIndex": 4673,
+      "ID": 9918303
+    },
+    {
+      "recordIndex": 4676,
+      "ID": 9918311
+    },
+    {
+      "recordIndex": 4677,
+      "ID": 9918312,
+      "GotSkill_ID": 10204
+    },
+    {
+      "recordIndex": 4678,
+      "ID": 9918313
+    },
+    {
+      "recordIndex": 4679,
+      "ID": 9918314
+    },
+    {
+      "recordIndex": 4681,
+      "ID": 9918321
+    },
+    {
+      "recordIndex": 4682,
+      "ID": 9918322,
+      "GotSkill_ID": 12068
+    },
+    {
+      "recordIndex": 4683,
+      "ID": 9918323
+    },
+    {
+      "recordIndex": 4684,
+      "ID": 9918324
+    },
+    {
+      "recordIndex": 4686,
+      "ID": 9918331
+    },
+    {
+      "recordIndex": 4687,
+      "ID": 9918332,
+      "GotSkill_ID": 11701
+    },
+    {
+      "recordIndex": 4688,
+      "ID": 9918333
+    },
+    {
+      "recordIndex": 4689,
+      "ID": 9918334
+    },
+    {
+      "recordIndex": 4691,
+      "ID": 9918341,
+      "GotSkill_ID": 12001
+    },
+    {
+      "recordIndex": 4692,
+      "ID": 9918342
+    },
+    {
+      "recordIndex": 4693,
+      "ID": 9918343,
+      "GotSkill_ID": 12463
+    },
+    {
+      "recordIndex": 4694,
+      "ID": 9918344
+    },
+    {
+      "recordIndex": 4695,
+      "ID": 9918345
+    },
+    {
+      "recordIndex": 4696,
+      "ID": 9918351,
+      "GotSkill_ID": 11703
+    },
+    {
+      "recordIndex": 4697,
+      "ID": 9918352
+    },
+    {
+      "recordIndex": 4698,
+      "ID": 9918353,
+      "GotSkill_ID": 5016
+    },
+    {
+      "recordIndex": 4699,
+      "ID": 9918354
+    },
+    {
+      "recordIndex": 4700,
+      "ID": 9918355
+    },
+    {
+      "recordIndex": 4701,
+      "ID": 9918401
+    },
+    {
+      "recordIndex": 4702,
+      "ID": 9918402,
+      "GotSkill_ID": 12469
+    },
+    {
+      "recordIndex": 4703,
+      "ID": 9918403
+    },
+    {
+      "recordIndex": 4706,
+      "ID": 9918411
+    },
+    {
+      "recordIndex": 4707,
+      "ID": 9918412,
+      "GotSkill_ID": 12468
+    },
+    {
+      "recordIndex": 4708,
+      "ID": 9918413
+    },
+    {
+      "recordIndex": 4709,
+      "ID": 9918414
+    },
+    {
+      "recordIndex": 4711,
+      "ID": 9918421
+    },
+    {
+      "recordIndex": 4712,
+      "ID": 9918422,
+      "GotSkill_ID": 5023
+    },
+    {
+      "recordIndex": 4713,
+      "ID": 9918423
+    },
+    {
+      "recordIndex": 4714,
+      "ID": 9918424
+    },
+    {
+      "recordIndex": 4716,
+      "ID": 9918431,
+      "GotSkill_ID": 10815
+    },
+    {
+      "recordIndex": 4717,
+      "ID": 9918432
+    },
+    {
+      "recordIndex": 4718,
+      "ID": 9918433,
+      "GotSkill_ID": 10819
+    },
+    {
+      "recordIndex": 4719,
+      "ID": 9918434
+    },
+    {
+      "recordIndex": 4720,
+      "ID": 9918435
+    },
+    {
+      "recordIndex": 4721,
+      "ID": 9918441,
+      "GotSkill_ID": 6003
+    },
+    {
+      "recordIndex": 4722,
+      "ID": 9918442
+    },
+    {
+      "recordIndex": 4723,
+      "ID": 9918443,
+      "GotSkill_ID": 12470
+    },
+    {
+      "recordIndex": 4724,
+      "ID": 9918444
+    },
+    {
+      "recordIndex": 4725,
+      "ID": 9918445
+    },
+    {
+      "recordIndex": 4726,
+      "ID": 9918501
+    },
+    {
+      "recordIndex": 4727,
+      "ID": 9918502,
+      "GotSkill_ID": 12472
+    },
+    {
+      "recordIndex": 4728,
+      "ID": 9918503
+    },
+    {
+      "recordIndex": 4731,
+      "ID": 9918511
+    },
+    {
+      "recordIndex": 4732,
+      "ID": 9918512,
+      "GotSkill_ID": 10819
+    },
+    {
+      "recordIndex": 4733,
+      "ID": 9918513
+    },
+    {
+      "recordIndex": 4734,
+      "ID": 9918514
+    },
+    {
+      "recordIndex": 4736,
+      "ID": 9918521
+    },
+    {
+      "recordIndex": 4737,
+      "ID": 9918522,
+      "GotSkill_ID": 10701
+    },
+    {
+      "recordIndex": 4738,
+      "ID": 9918523
+    },
+    {
+      "recordIndex": 4739,
+      "ID": 9918524
+    },
+    {
+      "recordIndex": 4741,
+      "ID": 9918531,
+      "GotSkill_ID": 12473
+    },
+    {
+      "recordIndex": 4742,
+      "ID": 9918532
+    },
+    {
+      "recordIndex": 4743,
+      "ID": 9918533,
+      "GotSkill_ID": 11780
+    },
+    {
+      "recordIndex": 4744,
+      "ID": 9918534
+    },
+    {
+      "recordIndex": 4745,
+      "ID": 9918535
+    },
+    {
+      "recordIndex": 4746,
+      "ID": 9918541,
+      "GotSkill_ID": 10707
+    },
+    {
+      "recordIndex": 4747,
+      "ID": 9918542
+    },
+    {
+      "recordIndex": 4748,
+      "ID": 9918543,
+      "GotSkill_ID": 10717
+    },
+    {
+      "recordIndex": 4749,
+      "ID": 9918544
+    },
+    {
+      "recordIndex": 4750,
+      "ID": 9918545
+    },
+    {
+      "recordIndex": 4751,
+      "ID": 9918601
+    },
+    {
+      "recordIndex": 4752,
+      "ID": 9918602,
+      "GotSkill_ID": 5016
+    },
+    {
+      "recordIndex": 4753,
+      "ID": 9918603
+    },
+    {
+      "recordIndex": 4756,
+      "ID": 9918611
+    },
+    {
+      "recordIndex": 4757,
+      "ID": 9918612,
+      "GotSkill_ID": 10201
+    },
+    {
+      "recordIndex": 4758,
+      "ID": 9918613
+    },
+    {
+      "recordIndex": 4759,
+      "ID": 9918614
+    },
+    {
+      "recordIndex": 4761,
+      "ID": 9918621
+    },
+    {
+      "recordIndex": 4762,
+      "ID": 9918622,
+      "GotSkill_ID": 12476
+    },
+    {
+      "recordIndex": 4763,
+      "ID": 9918623
+    },
+    {
+      "recordIndex": 4764,
+      "ID": 9918624
+    },
+    {
+      "recordIndex": 4766,
+      "ID": 9918631,
+      "GotSkill_ID": 6007
+    },
+    {
+      "recordIndex": 4767,
+      "ID": 9918632
+    },
+    {
+      "recordIndex": 4768,
+      "ID": 9918633,
+      "GotSkill_ID": 10218
+    },
+    {
+      "recordIndex": 4769,
+      "ID": 9918634
+    },
+    {
+      "recordIndex": 4770,
+      "ID": 9918635
+    },
+    {
+      "recordIndex": 4771,
+      "ID": 9918641,
+      "GotSkill_ID": 5009
+    },
+    {
+      "recordIndex": 4772,
+      "ID": 9918642
+    },
+    {
+      "recordIndex": 4773,
+      "ID": 9918643,
+      "GotSkill_ID": 12477
+    },
+    {
+      "recordIndex": 4774,
+      "ID": 9918644
+    },
+    {
+      "recordIndex": 4775,
+      "ID": 9918645
+    },
+    {
+      "recordIndex": 4776,
+      "ID": 9918701
+    },
+    {
+      "recordIndex": 4777,
+      "ID": 9918702,
+      "GotSkill_ID": 10819
+    },
+    {
+      "recordIndex": 4778,
+      "ID": 9918703
+    },
+    {
+      "recordIndex": 4781,
+      "ID": 9918711
+    },
+    {
+      "recordIndex": 4782,
+      "ID": 9918712,
+      "GotSkill_ID": 10716
+    },
+    {
+      "recordIndex": 4783,
+      "ID": 9918713
+    },
+    {
+      "recordIndex": 4784,
+      "ID": 9918714
+    },
+    {
+      "recordIndex": 4786,
+      "ID": 9918721
+    },
+    {
+      "recordIndex": 4787,
+      "ID": 9918722,
+      "GotSkill_ID": 10707
+    },
+    {
+      "recordIndex": 4788,
+      "ID": 9918723
+    },
+    {
+      "recordIndex": 4789,
+      "ID": 9918724
+    },
+    {
+      "recordIndex": 4791,
+      "ID": 9918731,
+      "GotSkill_ID": 10406
+    },
+    {
+      "recordIndex": 4792,
+      "ID": 9918732
+    },
+    {
+      "recordIndex": 4793,
+      "ID": 9918733,
+      "GotSkill_ID": 12481
+    },
+    {
+      "recordIndex": 4794,
+      "ID": 9918734
+    },
+    {
+      "recordIndex": 4795,
+      "ID": 9918735
+    },
+    {
+      "recordIndex": 4796,
+      "ID": 9918741,
+      "GotSkill_ID": 10109
+    },
+    {
+      "recordIndex": 4797,
+      "ID": 9918742
+    },
+    {
+      "recordIndex": 4798,
+      "ID": 9918743,
+      "GotSkill_ID": 10813
+    },
+    {
+      "recordIndex": 4799,
+      "ID": 9918744
+    },
+    {
+      "recordIndex": 4800,
+      "ID": 9918745
+    },
+    {
+      "recordIndex": 4801,
+      "ID": 9918801
+    },
+    {
+      "recordIndex": 4802,
+      "ID": 9918802,
+      "GotSkill_ID": 12483
+    },
+    {
+      "recordIndex": 4803,
+      "ID": 9918803
+    },
+    {
+      "recordIndex": 4806,
+      "ID": 9918811
+    },
+    {
+      "recordIndex": 4807,
+      "ID": 9918812,
+      "GotSkill_ID": 10406
+    },
+    {
+      "recordIndex": 4808,
+      "ID": 9918813
+    },
+    {
+      "recordIndex": 4809,
+      "ID": 9918814
+    },
+    {
+      "recordIndex": 4811,
+      "ID": 9918821
+    },
+    {
+      "recordIndex": 4812,
+      "ID": 9918822,
+      "GotSkill_ID": 10719
+    },
+    {
+      "recordIndex": 4813,
+      "ID": 9918823
+    },
+    {
+      "recordIndex": 4814,
+      "ID": 9918824
+    },
+    {
+      "recordIndex": 4816,
+      "ID": 9918831,
+      "GotSkill_ID": 10716
+    },
+    {
+      "recordIndex": 4817,
+      "ID": 9918832
+    },
+    {
+      "recordIndex": 4818,
+      "ID": 9918833,
+      "GotSkill_ID": 10717
+    },
+    {
+      "recordIndex": 4819,
+      "ID": 9918834
+    },
+    {
+      "recordIndex": 4820,
+      "ID": 9918835
+    },
+    {
+      "recordIndex": 4821,
+      "ID": 9918841,
+      "GotSkill_ID": 11785
+    },
+    {
+      "recordIndex": 4822,
+      "ID": 9918842
+    },
+    {
+      "recordIndex": 4823,
+      "ID": 9918843,
+      "GotSkill_ID": 12484
+    },
+    {
+      "recordIndex": 4824,
+      "ID": 9918844
+    },
+    {
+      "recordIndex": 4825,
+      "ID": 9918845
+    },
+    {
+      "recordIndex": 4826,
+      "ID": 9918901
+    },
+    {
+      "recordIndex": 4827,
+      "ID": 9918902,
+      "GotSkill_ID": 5003
+    },
+    {
+      "recordIndex": 4828,
+      "ID": 9918903
+    },
+    {
+      "recordIndex": 4831,
+      "ID": 9918911
+    },
+    {
+      "recordIndex": 4832,
+      "ID": 9918912,
+      "GotSkill_ID": 12486
+    },
+    {
+      "recordIndex": 4833,
+      "ID": 9918913
+    },
+    {
+      "recordIndex": 4834,
+      "ID": 9918914
+    },
+    {
+      "recordIndex": 4836,
+      "ID": 9918921
+    },
+    {
+      "recordIndex": 4837,
+      "ID": 9918922,
+      "GotSkill_ID": 11778
+    },
+    {
+      "recordIndex": 4838,
+      "ID": 9918923
+    },
+    {
+      "recordIndex": 4839,
+      "ID": 9918924
+    },
+    {
+      "recordIndex": 4841,
+      "ID": 9918931,
+      "GotSkill_ID": 11710
+    },
+    {
+      "recordIndex": 4842,
+      "ID": 9918932
+    },
+    {
+      "recordIndex": 4843,
+      "ID": 9918933,
+      "GotSkill_ID": 12487
+    },
+    {
+      "recordIndex": 4844,
+      "ID": 9918934
+    },
+    {
+      "recordIndex": 4845,
+      "ID": 9918935
+    },
+    {
+      "recordIndex": 4846,
+      "ID": 9918941,
+      "GotSkill_ID": 5025
+    },
+    {
+      "recordIndex": 4847,
+      "ID": 9918942
+    },
+    {
+      "recordIndex": 4848,
+      "ID": 9918943,
+      "GotSkill_ID": 10601
+    },
+    {
+      "recordIndex": 4849,
+      "ID": 9918944
+    },
+    {
+      "recordIndex": 4850,
+      "ID": 9918945
+    },
+    {
+      "recordIndex": 4851,
+      "ID": 9919001
+    },
+    {
+      "recordIndex": 4852,
+      "ID": 9919002,
+      "GotSkill_ID": 5016
+    },
+    {
+      "recordIndex": 4853,
+      "ID": 9919003
+    },
+    {
+      "recordIndex": 4856,
+      "ID": 9919011
+    },
+    {
+      "recordIndex": 4857,
+      "ID": 9919012,
+      "GotSkill_ID": 10102
+    },
+    {
+      "recordIndex": 4858,
+      "ID": 9919013
+    },
+    {
+      "recordIndex": 4859,
+      "ID": 9919014
+    },
+    {
+      "recordIndex": 4861,
+      "ID": 9919021
+    },
+    {
+      "recordIndex": 4862,
+      "ID": 9919022,
+      "GotSkill_ID": 11720
+    },
+    {
+      "recordIndex": 4863,
+      "ID": 9919023
+    },
+    {
+      "recordIndex": 4864,
+      "ID": 9919024
+    },
+    {
+      "recordIndex": 4866,
+      "ID": 9919031
+    },
+    {
+      "recordIndex": 4867,
+      "ID": 9919032,
+      "GotSkill_ID": 10223
+    },
+    {
+      "recordIndex": 4868,
+      "ID": 9919033
+    },
+    {
+      "recordIndex": 4869,
+      "ID": 9919034
+    },
+    {
+      "recordIndex": 4871,
+      "ID": 9919041,
+      "GotSkill_ID": 12492
+    },
+    {
+      "recordIndex": 4872,
+      "ID": 9919042
+    },
+    {
+      "recordIndex": 4873,
+      "ID": 9919043,
+      "GotSkill_ID": 12490
+    },
+    {
+      "recordIndex": 4874,
+      "ID": 9919044
+    },
+    {
+      "recordIndex": 4875,
+      "ID": 9919045
+    },
+    {
+      "recordIndex": 4876,
+      "ID": 9919051,
+      "GotSkill_ID": 12489
+    },
+    {
+      "recordIndex": 4877,
+      "ID": 9919052
+    },
+    {
+      "recordIndex": 4878,
+      "ID": 9919053,
+      "GotSkill_ID": 10326
+    },
+    {
+      "recordIndex": 4879,
+      "ID": 9919054
+    },
+    {
+      "recordIndex": 4880,
+      "ID": 9919055
+    },
+    {
+      "recordIndex": 4881,
+      "ID": 9919101
+    },
+    {
+      "recordIndex": 4882,
+      "ID": 9919102,
+      "GotSkill_ID": 10811
+    },
+    {
+      "recordIndex": 4883,
+      "ID": 9919103
+    },
+    {
+      "recordIndex": 4886,
+      "ID": 9919111
+    },
+    {
+      "recordIndex": 4887,
+      "ID": 9919112,
+      "GotSkill_ID": 6003
+    },
+    {
+      "recordIndex": 4888,
+      "ID": 9919113
+    },
+    {
+      "recordIndex": 4889,
+      "ID": 9919114
+    },
+    {
+      "recordIndex": 4891,
+      "ID": 9919121
+    },
+    {
+      "recordIndex": 4892,
+      "ID": 9919122,
+      "GotSkill_ID": 12215
+    },
+    {
+      "recordIndex": 4893,
+      "ID": 9919123
+    },
+    {
+      "recordIndex": 4894,
+      "ID": 9919124
+    },
+    {
+      "recordIndex": 4896,
+      "ID": 9919131
+    },
+    {
+      "recordIndex": 4897,
+      "ID": 9919132,
+      "GotSkill_ID": 5023
+    },
+    {
+      "recordIndex": 4898,
+      "ID": 9919133
+    },
+    {
+      "recordIndex": 4899,
+      "ID": 9919134
+    },
+    {
+      "recordIndex": 4901,
+      "ID": 9919141,
+      "GotSkill_ID": 10807
+    },
+    {
+      "recordIndex": 4902,
+      "ID": 9919142
+    },
+    {
+      "recordIndex": 4903,
+      "ID": 9919143,
+      "GotSkill_ID": 10804
+    },
+    {
+      "recordIndex": 4904,
+      "ID": 9919144
+    },
+    {
+      "recordIndex": 4905,
+      "ID": 9919145
+    },
+    {
+      "recordIndex": 4906,
+      "ID": 9919151,
+      "GotSkill_ID": 12493
+    },
+    {
+      "recordIndex": 4907,
+      "ID": 9919152
+    },
+    {
+      "recordIndex": 4908,
+      "ID": 9919153,
+      "GotSkill_ID": 12046
+    },
+    {
+      "recordIndex": 4909,
+      "ID": 9919154
+    },
+    {
+      "recordIndex": 4910,
+      "ID": 9919155
+    },
+    {
+      "recordIndex": 4911,
+      "ID": 9919201
+    },
+    {
+      "recordIndex": 4912,
+      "ID": 9919202,
+      "GotSkill_ID": 12496
+    },
+    {
+      "recordIndex": 4913,
+      "ID": 9919203
+    },
+    {
+      "recordIndex": 4916,
+      "ID": 9919211
+    },
+    {
+      "recordIndex": 4917,
+      "ID": 9919212,
+      "GotSkill_ID": 10225
+    },
+    {
+      "recordIndex": 4918,
+      "ID": 9919213
+    },
+    {
+      "recordIndex": 4919,
+      "ID": 9919214
+    },
+    {
+      "recordIndex": 4921,
+      "ID": 9919221
+    },
+    {
+      "recordIndex": 4922,
+      "ID": 9919222,
+      "GotSkill_ID": 5015
+    },
+    {
+      "recordIndex": 4923,
+      "ID": 9919223
+    },
+    {
+      "recordIndex": 4924,
+      "ID": 9919224
+    },
+    {
+      "recordIndex": 4926,
+      "ID": 9919231,
+      "GotSkill_ID": 12497
+    },
+    {
+      "recordIndex": 4927,
+      "ID": 9919232
+    },
+    {
+      "recordIndex": 4928,
+      "ID": 9919233,
+      "GotSkill_ID": 10103
+    },
+    {
+      "recordIndex": 4929,
+      "ID": 9919234
+    },
+    {
+      "recordIndex": 4930,
+      "ID": 9919235
+    },
+    {
+      "recordIndex": 4931,
+      "ID": 9919241,
+      "GotSkill_ID": 10401
+    },
+    {
+      "recordIndex": 4932,
+      "ID": 9919242
+    },
+    {
+      "recordIndex": 4933,
+      "ID": 9919243,
+      "GotSkill_ID": 10403
+    },
+    {
+      "recordIndex": 4934,
+      "ID": 9919244
+    },
+    {
+      "recordIndex": 4935,
+      "ID": 9919245
+    },
+    {
+      "recordIndex": 4936,
+      "ID": 9919301
+    },
+    {
+      "recordIndex": 4937,
+      "ID": 9919302,
+      "GotSkill_ID": 5003
+    },
+    {
+      "recordIndex": 4938,
+      "ID": 9919303
+    },
+    {
+      "recordIndex": 4941,
+      "ID": 9919311
+    },
+    {
+      "recordIndex": 4942,
+      "ID": 9919312,
+      "GotSkill_ID": 10605
+    },
+    {
+      "recordIndex": 4943,
+      "ID": 9919313
+    },
+    {
+      "recordIndex": 4944,
+      "ID": 9919314
+    },
+    {
+      "recordIndex": 4946,
+      "ID": 9919321
+    },
+    {
+      "recordIndex": 4947,
+      "ID": 9919322,
+      "GotSkill_ID": 12500
+    },
+    {
+      "recordIndex": 4948,
+      "ID": 9919323
+    },
+    {
+      "recordIndex": 4949,
+      "ID": 9919324
+    },
+    {
+      "recordIndex": 4951,
+      "ID": 9919331
+    },
+    {
+      "recordIndex": 4952,
+      "ID": 9919332,
+      "GotSkill_ID": 11706
+    },
+    {
+      "recordIndex": 4953,
+      "ID": 9919333
+    },
+    {
+      "recordIndex": 4954,
+      "ID": 9919334
+    },
+    {
+      "recordIndex": 4956,
+      "ID": 9919341,
+      "GotSkill_ID": 12090
+    },
+    {
+      "recordIndex": 4957,
+      "ID": 9919342
+    },
+    {
+      "recordIndex": 4958,
+      "ID": 9919343,
+      "GotSkill_ID": 10604
+    },
+    {
+      "recordIndex": 4959,
+      "ID": 9919344
+    },
+    {
+      "recordIndex": 4960,
+      "ID": 9919345
+    },
+    {
+      "recordIndex": 4961,
+      "ID": 9919351,
+      "GotSkill_ID": 10406
+    },
+    {
+      "recordIndex": 4962,
+      "ID": 9919352
+    },
+    {
+      "recordIndex": 4963,
+      "ID": 9919353,
+      "GotSkill_ID": 10606
+    },
+    {
+      "recordIndex": 4964,
+      "ID": 9919354
+    },
+    {
+      "recordIndex": 4965,
+      "ID": 9919355
+    },
+    {
+      "recordIndex": 4966,
+      "ID": 9919401
+    },
+    {
+      "recordIndex": 4967,
+      "ID": 9919402,
+      "GotSkill_ID": 10204
+    },
+    {
+      "recordIndex": 4968,
+      "ID": 9919403
+    },
+    {
+      "recordIndex": 4971,
+      "ID": 9919411
+    },
+    {
+      "recordIndex": 4972,
+      "ID": 9919412,
+      "GotSkill_ID": 12009
+    },
+    {
+      "recordIndex": 4973,
+      "ID": 9919413
+    },
+    {
+      "recordIndex": 4974,
+      "ID": 9919414
+    },
+    {
+      "recordIndex": 4976,
+      "ID": 9919421
+    },
+    {
+      "recordIndex": 4977,
+      "ID": 9919422,
+      "GotSkill_ID": 12511
+    },
+    {
+      "recordIndex": 4978,
+      "ID": 9919423
+    },
+    {
+      "recordIndex": 4979,
+      "ID": 9919424
+    },
+    {
+      "recordIndex": 4981,
+      "ID": 9919431,
+      "GotSkill_ID": 5098
+    },
+    {
+      "recordIndex": 4982,
+      "ID": 9919432
+    },
+    {
+      "recordIndex": 4983,
+      "ID": 9919433,
+      "GotSkill_ID": 12510
+    },
+    {
+      "recordIndex": 4984,
+      "ID": 9919434
+    },
+    {
+      "recordIndex": 4985,
+      "ID": 9919435
+    },
+    {
+      "recordIndex": 4986,
+      "ID": 9919441,
+      "GotSkill_ID": 12001
+    },
+    {
+      "recordIndex": 4987,
+      "ID": 9919442
+    },
+    {
+      "recordIndex": 4988,
+      "ID": 9919443,
+      "GotSkill_ID": 12522
+    },
+    {
+      "recordIndex": 4989,
+      "ID": 9919444
+    },
+    {
+      "recordIndex": 4990,
+      "ID": 9919445
+    },
+    {
+      "recordIndex": 4991,
+      "ID": 9919501
+    },
+    {
+      "recordIndex": 4992,
+      "ID": 9919502,
+      "GotSkill_ID": 12506
+    },
+    {
+      "recordIndex": 4993,
+      "ID": 9919503
+    },
+    {
+      "recordIndex": 4996,
+      "ID": 9919511
+    },
+    {
+      "recordIndex": 4997,
+      "ID": 9919512,
+      "GotSkill_ID": 10205
+    },
+    {
+      "recordIndex": 4998,
+      "ID": 9919513
+    },
+    {
+      "recordIndex": 4999,
+      "ID": 9919514
+    },
+    {
+      "recordIndex": 5001,
+      "ID": 9919521
+    },
+    {
+      "recordIndex": 5002,
+      "ID": 9919522,
+      "GotSkill_ID": 12001
+    },
+    {
+      "recordIndex": 5003,
+      "ID": 9919523
+    },
+    {
+      "recordIndex": 5004,
+      "ID": 9919524
+    },
+    {
+      "recordIndex": 5006,
+      "ID": 9919531,
+      "GotSkill_ID": 12507
+    },
+    {
+      "recordIndex": 5007,
+      "ID": 9919532
+    },
+    {
+      "recordIndex": 5008,
+      "ID": 9919533,
+      "GotSkill_ID": 10223
+    },
+    {
+      "recordIndex": 5009,
+      "ID": 9919534
+    },
+    {
+      "recordIndex": 5010,
+      "ID": 9919535
+    },
+    {
+      "recordIndex": 5011,
+      "ID": 9919541,
+      "GotSkill_ID": 12508
+    },
+    {
+      "recordIndex": 5012,
+      "ID": 9919542
+    },
+    {
+      "recordIndex": 5013,
+      "ID": 9919543,
+      "GotSkill_ID": 5004
+    },
+    {
+      "recordIndex": 5014,
+      "ID": 9919544
+    },
+    {
+      "recordIndex": 5015,
+      "ID": 9919545
+    },
+    {
+      "recordIndex": 5016,
+      "ID": 9919601
+    },
+    {
+      "recordIndex": 5017,
+      "ID": 9919602,
+      "GotSkill_ID": 12524
+    },
+    {
+      "recordIndex": 5018,
+      "ID": 9919603
+    },
+    {
+      "recordIndex": 5021,
+      "ID": 9919611
+    },
+    {
+      "recordIndex": 5022,
+      "ID": 9919612,
+      "GotSkill_ID": 10819
+    },
+    {
+      "recordIndex": 5023,
+      "ID": 9919613
+    },
+    {
+      "recordIndex": 5024,
+      "ID": 9919614
+    },
+    {
+      "recordIndex": 5026,
+      "ID": 9919621
+    },
+    {
+      "recordIndex": 5027,
+      "ID": 9919622,
+      "GotSkill_ID": 10811
+    },
+    {
+      "recordIndex": 5028,
+      "ID": 9919623
+    },
+    {
+      "recordIndex": 5029,
+      "ID": 9919624
+    },
+    {
+      "recordIndex": 5031,
+      "ID": 9919631,
+      "GotSkill_ID": 10813
+    },
+    {
+      "recordIndex": 5032,
+      "ID": 9919632
+    },
+    {
+      "recordIndex": 5033,
+      "ID": 9919633,
+      "GotSkill_ID": 10804
+    },
+    {
+      "recordIndex": 5034,
+      "ID": 9919634
+    },
+    {
+      "recordIndex": 5035,
+      "ID": 9919635
+    },
+    {
+      "recordIndex": 5036,
+      "ID": 9919641,
+      "GotSkill_ID": 11781
+    },
+    {
+      "recordIndex": 5037,
+      "ID": 9919642
+    },
+    {
+      "recordIndex": 5038,
+      "ID": 9919643,
+      "GotSkill_ID": 12525
+    },
+    {
+      "recordIndex": 5039,
+      "ID": 9919644
+    },
+    {
+      "recordIndex": 5040,
+      "ID": 9919645
+    },
+    {
+      "recordIndex": 5041,
+      "ID": 9919701
+    },
+    {
+      "recordIndex": 5042,
+      "ID": 9919702,
+      "GotSkill_ID": 10703
+    },
+    {
+      "recordIndex": 5043,
+      "ID": 9919703
+    },
+    {
+      "recordIndex": 5046,
+      "ID": 9919711
+    },
+    {
+      "recordIndex": 5047,
+      "ID": 9919712,
+      "GotSkill_ID": 10718
+    },
+    {
+      "recordIndex": 5048,
+      "ID": 9919713
+    },
+    {
+      "recordIndex": 5049,
+      "ID": 9919714
+    },
+    {
+      "recordIndex": 5051,
+      "ID": 9919721
+    },
+    {
+      "recordIndex": 5052,
+      "ID": 9919722,
+      "GotSkill_ID": 10701
+    },
+    {
+      "recordIndex": 5053,
+      "ID": 9919723
+    },
+    {
+      "recordIndex": 5054,
+      "ID": 9919724
+    },
+    {
+      "recordIndex": 5056,
+      "ID": 9919731,
+      "GotSkill_ID": 12069
+    },
+    {
+      "recordIndex": 5057,
+      "ID": 9919732
+    },
+    {
+      "recordIndex": 5058,
+      "ID": 9919733,
+      "GotSkill_ID": 12529
+    },
+    {
+      "recordIndex": 5059,
+      "ID": 9919734
+    },
+    {
+      "recordIndex": 5060,
+      "ID": 9919735
+    },
+    {
+      "recordIndex": 5061,
+      "ID": 9919741,
+      "GotSkill_ID": 11791
+    },
+    {
+      "recordIndex": 5062,
+      "ID": 9919742
+    },
+    {
+      "recordIndex": 5063,
+      "ID": 9919743,
+      "GotSkill_ID": 10717
+    },
+    {
+      "recordIndex": 5064,
+      "ID": 9919744
+    },
+    {
+      "recordIndex": 5065,
+      "ID": 9919745
+    },
+    {
+      "recordIndex": 5066,
+      "ID": 9919801
+    },
+    {
+      "recordIndex": 5067,
+      "ID": 9919802,
+      "GotSkill_ID": 10108
+    },
+    {
+      "recordIndex": 5068,
+      "ID": 9919803
+    },
+    {
+      "recordIndex": 5071,
+      "ID": 9919811
+    },
+    {
+      "recordIndex": 5072,
+      "ID": 9919812,
+      "GotSkill_ID": 12536
+    },
+    {
+      "recordIndex": 5073,
+      "ID": 9919813
+    },
+    {
+      "recordIndex": 5074,
+      "ID": 9919814
+    },
+    {
+      "recordIndex": 5076,
+      "ID": 9919821
+    },
+    {
+      "recordIndex": 5077,
+      "ID": 9919822,
+      "GotSkill_ID": 10324
+    },
+    {
+      "recordIndex": 5078,
+      "ID": 9919823
+    },
+    {
+      "recordIndex": 5079,
+      "ID": 9919824
+    },
+    {
+      "recordIndex": 5081,
+      "ID": 9919831,
+      "GotSkill_ID": 10114
+    },
+    {
+      "recordIndex": 5082,
+      "ID": 9919832
+    },
+    {
+      "recordIndex": 5083,
+      "ID": 9919833,
+      "GotSkill_ID": 11739
+    },
+    {
+      "recordIndex": 5084,
+      "ID": 9919834
+    },
+    {
+      "recordIndex": 5085,
+      "ID": 9919835
+    },
+    {
+      "recordIndex": 5086,
+      "ID": 9919841,
+      "GotSkill_ID": 12537
+    },
+    {
+      "recordIndex": 5087,
+      "ID": 9919842
+    },
+    {
+      "recordIndex": 5088,
+      "ID": 9919843,
+      "GotSkill_ID": 10301
+    },
+    {
+      "recordIndex": 5089,
+      "ID": 9919844
+    },
+    {
+      "recordIndex": 5090,
+      "ID": 9919845
+    },
+    {
+      "recordIndex": 5091,
+      "ID": 9919901
+    },
+    {
+      "recordIndex": 5092,
+      "ID": 9919902,
+      "GotSkill_ID": 12532
+    },
+    {
+      "recordIndex": 5093,
+      "ID": 9919903
+    },
+    {
+      "recordIndex": 5096,
+      "ID": 9919911
+    },
+    {
+      "recordIndex": 5097,
+      "ID": 9919912,
+      "GotSkill_ID": 10708
+    },
+    {
+      "recordIndex": 5098,
+      "ID": 9919913
+    },
+    {
+      "recordIndex": 5099,
+      "ID": 9919914
+    },
+    {
+      "recordIndex": 5101,
+      "ID": 9919921
+    },
+    {
+      "recordIndex": 5102,
+      "ID": 9919922,
+      "GotSkill_ID": 10811
+    },
+    {
+      "recordIndex": 5103,
+      "ID": 9919923
+    },
+    {
+      "recordIndex": 5104,
+      "ID": 9919924
+    },
+    {
+      "recordIndex": 5106,
+      "ID": 9919931,
+      "GotSkill_ID": 12534
+    },
+    {
+      "recordIndex": 5107,
+      "ID": 9919932
+    },
+    {
+      "recordIndex": 5108,
+      "ID": 9919933,
+      "GotSkill_ID": 10712
+    },
+    {
+      "recordIndex": 5109,
+      "ID": 9919934
+    },
+    {
+      "recordIndex": 5110,
+      "ID": 9919935
+    },
+    {
+      "recordIndex": 5111,
+      "ID": 9919941,
+      "GotSkill_ID": 5005
+    },
+    {
+      "recordIndex": 5112,
+      "ID": 9919942
+    },
+    {
+      "recordIndex": 5113,
+      "ID": 9919943,
+      "GotSkill_ID": 10406
+    },
+    {
+      "recordIndex": 5114,
+      "ID": 9919944
+    },
+    {
+      "recordIndex": 5115,
+      "ID": 9919945
+    },
+    {
+      "recordIndex": 5116,
+      "ID": 9920001
+    },
+    {
+      "recordIndex": 5117,
+      "ID": 9920002,
+      "GotSkill_ID": 12550
+    },
+    {
+      "recordIndex": 5118,
+      "ID": 9920003
+    },
+    {
+      "recordIndex": 5121,
+      "ID": 9920011
+    },
+    {
+      "recordIndex": 5122,
+      "ID": 9920012,
+      "GotSkill_ID": 6003
+    },
+    {
+      "recordIndex": 5123,
+      "ID": 9920013
+    },
+    {
+      "recordIndex": 5124,
+      "ID": 9920014
+    },
+    {
+      "recordIndex": 5126,
+      "ID": 9920021
+    },
+    {
+      "recordIndex": 5127,
+      "ID": 9920022,
+      "GotSkill_ID": 11778
+    },
+    {
+      "recordIndex": 5128,
+      "ID": 9920023
+    },
+    {
+      "recordIndex": 5129,
+      "ID": 9920024
+    },
+    {
+      "recordIndex": 5131,
+      "ID": 9920031,
+      "GotSkill_ID": 12551
+    },
+    {
+      "recordIndex": 5132,
+      "ID": 9920032
+    },
+    {
+      "recordIndex": 5133,
+      "ID": 9920033,
+      "GotSkill_ID": 6005
+    },
+    {
+      "recordIndex": 5134,
+      "ID": 9920034
+    },
+    {
+      "recordIndex": 5135,
+      "ID": 9920035
+    },
+    {
+      "recordIndex": 5136,
+      "ID": 9920041,
+      "GotSkill_ID": 10604
+    },
+    {
+      "recordIndex": 5137,
+      "ID": 9920042
+    },
+    {
+      "recordIndex": 5138,
+      "ID": 9920043,
+      "GotSkill_ID": 5004
+    },
+    {
+      "recordIndex": 5139,
+      "ID": 9920044
+    },
+    {
+      "recordIndex": 5140,
+      "ID": 9920045
+    },
+    {
+      "recordIndex": 5141,
+      "ID": 9920101
+    },
+    {
+      "recordIndex": 5142,
+      "ID": 9920102,
+      "GotSkill_ID": 10204
+    },
+    {
+      "recordIndex": 5143,
+      "ID": 9920103
+    },
+    {
+      "recordIndex": 5146,
+      "ID": 9920111
+    },
+    {
+      "recordIndex": 5147,
+      "ID": 9920112,
+      "GotSkill_ID": 12544
+    },
+    {
+      "recordIndex": 5148,
+      "ID": 9920113
+    },
+    {
+      "recordIndex": 5149,
+      "ID": 9920114
+    },
+    {
+      "recordIndex": 5151,
+      "ID": 9920121
+    },
+    {
+      "recordIndex": 5152,
+      "ID": 9920122,
+      "GotSkill_ID": 10206
+    },
+    {
+      "recordIndex": 5153,
+      "ID": 9920123
+    },
+    {
+      "recordIndex": 5154,
+      "ID": 9920124
+    },
+    {
+      "recordIndex": 5156,
+      "ID": 9920131,
+      "GotSkill_ID": 5003
+    },
+    {
+      "recordIndex": 5157,
+      "ID": 9920132
+    },
+    {
+      "recordIndex": 5158,
+      "ID": 9920133,
+      "GotSkill_ID": 10104
+    },
+    {
+      "recordIndex": 5159,
+      "ID": 9920134
+    },
+    {
+      "recordIndex": 5160,
+      "ID": 9920135
+    },
+    {
+      "recordIndex": 5161,
+      "ID": 9920141,
+      "GotSkill_ID": 10103
+    },
+    {
+      "recordIndex": 5162,
+      "ID": 9920142
+    },
+    {
+      "recordIndex": 5163,
+      "ID": 9920143,
+      "GotSkill_ID": 12543
+    },
+    {
+      "recordIndex": 5164,
+      "ID": 9920144
+    },
+    {
+      "recordIndex": 5165,
+      "ID": 9920145
+    },
+    {
+      "recordIndex": 5166,
+      "ID": 9920201
+    },
+    {
+      "recordIndex": 5167,
+      "ID": 9920202,
+      "GotSkill_ID": 10105
+    },
+    {
+      "recordIndex": 5168,
+      "ID": 9920203
+    },
+    {
+      "recordIndex": 5171,
+      "ID": 9920211
+    },
+    {
+      "recordIndex": 5172,
+      "ID": 9920212,
+      "GotSkill_ID": 12548
+    },
+    {
+      "recordIndex": 5173,
+      "ID": 9920213
+    },
+    {
+      "recordIndex": 5174,
+      "ID": 9920214
+    },
+    {
+      "recordIndex": 5176,
+      "ID": 9920221
+    },
+    {
+      "recordIndex": 5177,
+      "ID": 9920222,
+      "GotSkill_ID": 12547
+    },
+    {
+      "recordIndex": 5178,
+      "ID": 9920223
+    },
+    {
+      "recordIndex": 5179,
+      "ID": 9920224
+    },
+    {
+      "recordIndex": 5181,
+      "ID": 9920231,
+      "GotSkill_ID": 12001
+    },
+    {
+      "recordIndex": 5182,
+      "ID": 9920232
+    },
+    {
+      "recordIndex": 5183,
+      "ID": 9920233,
+      "GotSkill_ID": 11739
+    },
+    {
+      "recordIndex": 5184,
+      "ID": 9920234
+    },
+    {
+      "recordIndex": 5185,
+      "ID": 9920235
+    },
+    {
+      "recordIndex": 5186,
+      "ID": 9920241,
+      "GotSkill_ID": 10415
+    },
+    {
+      "recordIndex": 5187,
+      "ID": 9920242
+    },
+    {
+      "recordIndex": 5188,
+      "ID": 9920243,
+      "GotSkill_ID": 10403
+    },
+    {
+      "recordIndex": 5189,
+      "ID": 9920244
+    },
+    {
+      "recordIndex": 5190,
+      "ID": 9920245
+    },
+    {
+      "recordIndex": 5191,
+      "ID": 9920301
+    },
+    {
+      "recordIndex": 5192,
+      "ID": 9920302,
+      "GotSkill_ID": 12556
+    },
+    {
+      "recordIndex": 5193,
+      "ID": 9920303
+    },
+    {
+      "recordIndex": 5196,
+      "ID": 9920311
+    },
+    {
+      "recordIndex": 5197,
+      "ID": 9920312,
+      "GotSkill_ID": 10811
+    },
+    {
+      "recordIndex": 5198,
+      "ID": 9920313
+    },
+    {
+      "recordIndex": 5199,
+      "ID": 9920314
+    },
+    {
+      "recordIndex": 5201,
+      "ID": 9920321
+    },
+    {
+      "recordIndex": 5202,
+      "ID": 9920322,
+      "GotSkill_ID": 5005
+    },
+    {
+      "recordIndex": 5203,
+      "ID": 9920323
+    },
+    {
+      "recordIndex": 5204,
+      "ID": 9920324
+    },
+    {
+      "recordIndex": 5206,
+      "ID": 9920331,
+      "GotSkill_ID": 12557
+    },
+    {
+      "recordIndex": 5207,
+      "ID": 9920332
+    },
+    {
+      "recordIndex": 5208,
+      "ID": 9920333,
+      "GotSkill_ID": 10804
+    },
+    {
+      "recordIndex": 5209,
+      "ID": 9920334
+    },
+    {
+      "recordIndex": 5210,
+      "ID": 9920335
+    },
+    {
+      "recordIndex": 5211,
+      "ID": 9920341,
+      "GotSkill_ID": 5023
+    },
+    {
+      "recordIndex": 5212,
+      "ID": 9920342
+    },
+    {
+      "recordIndex": 5213,
+      "ID": 9920343,
+      "GotSkill_ID": 12558
+    },
+    {
+      "recordIndex": 5214,
+      "ID": 9920344
+    },
+    {
+      "recordIndex": 5215,
+      "ID": 9920345
+    },
+    {
+      "recordIndex": 5216,
+      "ID": 9920401
+    },
+    {
+      "recordIndex": 5217,
+      "ID": 9920402,
+      "GotSkill_ID": 12554
+    },
+    {
+      "recordIndex": 5218,
+      "ID": 9920403
+    },
+    {
+      "recordIndex": 5221,
+      "ID": 9920411
+    },
+    {
+      "recordIndex": 5222,
+      "ID": 9920412,
+      "GotSkill_ID": 11708
+    },
+    {
+      "recordIndex": 5223,
+      "ID": 9920413
+    },
+    {
+      "recordIndex": 5224,
+      "ID": 9920414
+    },
+    {
+      "recordIndex": 5226,
+      "ID": 9920421
+    },
+    {
+      "recordIndex": 5227,
+      "ID": 9920422,
+      "GotSkill_ID": 10604
+    },
+    {
+      "recordIndex": 5228,
+      "ID": 9920423
+    },
+    {
+      "recordIndex": 5229,
+      "ID": 9920424
+    },
+    {
+      "recordIndex": 5231,
+      "ID": 9920431,
+      "GotSkill_ID": 12009
+    },
+    {
+      "recordIndex": 5232,
+      "ID": 9920432
+    },
+    {
+      "recordIndex": 5233,
+      "ID": 9920433,
+      "GotSkill_ID": 12553
+    },
+    {
+      "recordIndex": 5234,
+      "ID": 9920434
+    },
+    {
+      "recordIndex": 5235,
+      "ID": 9920435
+    },
+    {
+      "recordIndex": 5236,
+      "ID": 9920441,
+      "GotSkill_ID": 11703
+    },
+    {
+      "recordIndex": 5237,
+      "ID": 9920442
+    },
+    {
+      "recordIndex": 5238,
+      "ID": 9920443,
+      "GotSkill_ID": 11719
+    },
+    {
+      "recordIndex": 5239,
+      "ID": 9920444
+    },
+    {
+      "recordIndex": 5240,
+      "ID": 9920445
+    },
+    {
+      "recordIndex": 5241,
+      "ID": 9920501
+    },
+    {
+      "recordIndex": 5242,
+      "ID": 9920502,
+      "GotSkill_ID": 10707
+    },
+    {
+      "recordIndex": 5243,
+      "ID": 9920503
+    },
+    {
+      "recordIndex": 5246,
+      "ID": 9920511
+    },
+    {
+      "recordIndex": 5247,
+      "ID": 9920512,
+      "GotSkill_ID": 11728
+    },
+    {
+      "recordIndex": 5248,
+      "ID": 9920513
+    },
+    {
+      "recordIndex": 5249,
+      "ID": 9920514
+    },
+    {
+      "recordIndex": 5251,
+      "ID": 9920521
+    },
+    {
+      "recordIndex": 5252,
+      "ID": 9920522,
+      "GotSkill_ID": 10841
+    },
+    {
+      "recordIndex": 5253,
+      "ID": 9920523
+    },
+    {
+      "recordIndex": 5254,
+      "ID": 9920524
+    },
+    {
+      "recordIndex": 5256,
+      "ID": 9920531,
+      "GotSkill_ID": 12561
+    },
+    {
+      "recordIndex": 5257,
+      "ID": 9920532
+    },
+    {
+      "recordIndex": 5258,
+      "ID": 9920533,
+      "GotSkill_ID": 10109
+    },
+    {
+      "recordIndex": 5259,
+      "ID": 9920534
+    },
+    {
+      "recordIndex": 5260,
+      "ID": 9920535
+    },
+    {
+      "recordIndex": 5261,
+      "ID": 9920541,
+      "GotSkill_ID": 10804
+    },
+    {
+      "recordIndex": 5262,
+      "ID": 9920542
+    },
+    {
+      "recordIndex": 5263,
+      "ID": 9920543,
+      "GotSkill_ID": 10813
+    },
+    {
+      "recordIndex": 5264,
+      "ID": 9920544
+    },
+    {
+      "recordIndex": 5265,
+      "ID": 9920545
+    },
+    {
+      "recordIndex": 5266,
+      "ID": 9920601
+    },
+    {
+      "recordIndex": 5267,
+      "ID": 9920602,
+      "GotSkill_ID": 10314
+    },
+    {
+      "recordIndex": 5268,
+      "ID": 9920603
+    },
+    {
+      "recordIndex": 5271,
+      "ID": 9920611
+    },
+    {
+      "recordIndex": 5272,
+      "ID": 9920612,
+      "GotSkill_ID": 11739
+    },
+    {
+      "recordIndex": 5273,
+      "ID": 9920613
+    },
+    {
+      "recordIndex": 5274,
+      "ID": 9920614
+    },
+    {
+      "recordIndex": 5276,
+      "ID": 9920621
+    },
+    {
+      "recordIndex": 5277,
+      "ID": 9920622,
+      "GotSkill_ID": 5004
+    },
+    {
+      "recordIndex": 5278,
+      "ID": 9920623
+    },
+    {
+      "recordIndex": 5279,
+      "ID": 9920624
+    },
+    {
+      "recordIndex": 5281,
+      "ID": 9920631,
+      "GotSkill_ID": 12564
+    },
+    {
+      "recordIndex": 5282,
+      "ID": 9920632
+    },
+    {
+      "recordIndex": 5283,
+      "ID": 9920633,
+      "GotSkill_ID": 10302
+    },
+    {
+      "recordIndex": 5284,
+      "ID": 9920634
+    },
+    {
+      "recordIndex": 5285,
+      "ID": 9920635
+    },
+    {
+      "recordIndex": 5286,
+      "ID": 9920641,
+      "GotSkill_ID": 10105
+    },
+    {
+      "recordIndex": 5287,
+      "ID": 9920642
+    },
+    {
+      "recordIndex": 5288,
+      "ID": 9920643,
+      "GotSkill_ID": 12563
+    },
+    {
+      "recordIndex": 5289,
+      "ID": 9920644
+    },
+    {
+      "recordIndex": 5290,
+      "ID": 9920645
+    },
+    {
+      "recordIndex": 5291,
+      "ID": 9920701
+    },
+    {
+      "recordIndex": 5292,
+      "ID": 9920702,
+      "GotSkill_ID": 12566
+    },
+    {
+      "recordIndex": 5293,
+      "ID": 9920703
+    },
+    {
+      "recordIndex": 5296,
+      "ID": 9920711
+    },
+    {
+      "recordIndex": 5297,
+      "ID": 9920712,
+      "GotSkill_ID": 12567
+    },
+    {
+      "recordIndex": 5298,
+      "ID": 9920713
+    },
+    {
+      "recordIndex": 5299,
+      "ID": 9920714
+    },
+    {
+      "recordIndex": 5301,
+      "ID": 9920721
+    },
+    {
+      "recordIndex": 5302,
+      "ID": 9920722,
+      "GotSkill_ID": 11781
+    },
+    {
+      "recordIndex": 5303,
+      "ID": 9920723
+    },
+    {
+      "recordIndex": 5304,
+      "ID": 9920724
+    },
+    {
+      "recordIndex": 5306,
+      "ID": 9920731,
+      "GotSkill_ID": 10838
+    },
+    {
+      "recordIndex": 5307,
+      "ID": 9920732
+    },
+    {
+      "recordIndex": 5308,
+      "ID": 9920733,
+      "GotSkill_ID": 11728
+    },
+    {
+      "recordIndex": 5309,
+      "ID": 9920734
+    },
+    {
+      "recordIndex": 5310,
+      "ID": 9920735
+    },
+    {
+      "recordIndex": 5311,
+      "ID": 9920741,
+      "GotSkill_ID": 5005
+    },
+    {
+      "recordIndex": 5312,
+      "ID": 9920742
+    },
+    {
+      "recordIndex": 5313,
+      "ID": 9920743,
+      "GotSkill_ID": 10305
+    },
+    {
+      "recordIndex": 5314,
+      "ID": 9920744
+    },
+    {
+      "recordIndex": 5315,
+      "ID": 9920745
+    },
+    {
+      "recordIndex": 5316,
+      "ID": 9920801
+    },
+    {
+      "recordIndex": 5317,
+      "ID": 9920802,
+      "GotSkill_ID": 10204
+    },
+    {
+      "recordIndex": 5318,
+      "ID": 9920803
+    },
+    {
+      "recordIndex": 5321,
+      "ID": 9920811
+    },
+    {
+      "recordIndex": 5322,
+      "ID": 9920812,
+      "GotSkill_ID": 12570
+    },
+    {
+      "recordIndex": 5323,
+      "ID": 9920813
+    },
+    {
+      "recordIndex": 5324,
+      "ID": 9920814
+    },
+    {
+      "recordIndex": 5326,
+      "ID": 9920821
+    },
+    {
+      "recordIndex": 5327,
+      "ID": 9920822,
+      "GotSkill_ID": 12569
+    },
+    {
+      "recordIndex": 5328,
+      "ID": 9920823
+    },
+    {
+      "recordIndex": 5329,
+      "ID": 9920824
+    },
+    {
+      "recordIndex": 5331,
+      "ID": 9920831,
+      "GotSkill_ID": 5007
+    },
+    {
+      "recordIndex": 5332,
+      "ID": 9920832
+    },
+    {
+      "recordIndex": 5333,
+      "ID": 9920833,
+      "GotSkill_ID": 12492
+    },
+    {
+      "recordIndex": 5334,
+      "ID": 9920834
+    },
+    {
+      "recordIndex": 5335,
+      "ID": 9920835
+    },
+    {
+      "recordIndex": 5336,
+      "ID": 9920841,
+      "GotSkill_ID": 6007
+    },
+    {
+      "recordIndex": 5337,
+      "ID": 9920842
+    },
+    {
+      "recordIndex": 5338,
+      "ID": 9920843,
+      "GotSkill_ID": 10103
+    },
+    {
+      "recordIndex": 5339,
+      "ID": 9920844
+    },
+    {
+      "recordIndex": 5340,
+      "ID": 9920845
+    },
+    {
+      "recordIndex": 5341,
+      "ID": 9920901
+    },
+    {
+      "recordIndex": 5342,
+      "ID": 9920902,
+      "GotSkill_ID": 10716
+    },
+    {
+      "recordIndex": 5343,
+      "ID": 9920903
+    },
+    {
+      "recordIndex": 5346,
+      "ID": 9920911
+    },
+    {
+      "recordIndex": 5347,
+      "ID": 9920912,
+      "GotSkill_ID": 12574
+    },
+    {
+      "recordIndex": 5348,
+      "ID": 9920913
+    },
+    {
+      "recordIndex": 5349,
+      "ID": 9920914
+    },
+    {
+      "recordIndex": 5351,
+      "ID": 9920921
+    },
+    {
+      "recordIndex": 5352,
+      "ID": 9920922,
+      "GotSkill_ID": 5005
+    },
+    {
+      "recordIndex": 5353,
+      "ID": 9920923
+    },
+    {
+      "recordIndex": 5354,
+      "ID": 9920924
+    },
+    {
+      "recordIndex": 5356,
+      "ID": 9920931,
+      "GotSkill_ID": 10803
+    },
+    {
+      "recordIndex": 5357,
+      "ID": 9920932
+    },
+    {
+      "recordIndex": 5358,
+      "ID": 9920933,
+      "GotSkill_ID": 11750
+    },
+    {
+      "recordIndex": 5359,
+      "ID": 9920934
+    },
+    {
+      "recordIndex": 5360,
+      "ID": 9920935
+    },
+    {
+      "recordIndex": 5361,
+      "ID": 9920941,
+      "GotSkill_ID": 10717
+    },
+    {
+      "recordIndex": 5362,
+      "ID": 9920942
+    },
+    {
+      "recordIndex": 5363,
+      "ID": 9920943,
+      "GotSkill_ID": 12573
+    },
+    {
+      "recordIndex": 5364,
+      "ID": 9920944
+    },
+    {
+      "recordIndex": 5365,
+      "ID": 9920945
+    },
+    {
+      "recordIndex": 5366,
+      "ID": 9921001
+    },
+    {
+      "recordIndex": 5367,
+      "ID": 9921002,
+      "GotSkill_ID": 12576
+    },
+    {
+      "recordIndex": 5368,
+      "ID": 9921003
+    },
+    {
+      "recordIndex": 5371,
+      "ID": 9921011
+    },
+    {
+      "recordIndex": 5372,
+      "ID": 9921012,
+      "GotSkill_ID": 10706
+    },
+    {
+      "recordIndex": 5373,
+      "ID": 9921013
+    },
+    {
+      "recordIndex": 5374,
+      "ID": 9921014
+    },
+    {
+      "recordIndex": 5376,
+      "ID": 9921021
+    },
+    {
+      "recordIndex": 5377,
+      "ID": 9921022,
+      "GotSkill_ID": 12577
+    },
+    {
+      "recordIndex": 5378,
+      "ID": 9921023
+    },
+    {
+      "recordIndex": 5379,
+      "ID": 9921024
+    },
+    {
+      "recordIndex": 5381,
+      "ID": 9921031,
+      "GotSkill_ID": 10804
+    },
+    {
+      "recordIndex": 5382,
+      "ID": 9921032
+    },
+    {
+      "recordIndex": 5383,
+      "ID": 9921033,
+      "GotSkill_ID": 10709
+    },
+    {
+      "recordIndex": 5384,
+      "ID": 9921034
+    },
+    {
+      "recordIndex": 5385,
+      "ID": 9921035
+    },
+    {
+      "recordIndex": 5386,
+      "ID": 9921041,
+      "GotSkill_ID": 12081
+    },
+    {
+      "recordIndex": 5387,
+      "ID": 9921042
+    },
+    {
+      "recordIndex": 5388,
+      "ID": 9921043,
+      "GotSkill_ID": 12210
+    },
+    {
+      "recordIndex": 5389,
+      "ID": 9921044
+    },
+    {
+      "recordIndex": 5390,
+      "ID": 9921045
+    },
+    {
+      "recordIndex": 5391,
+      "ID": 9921101
+    },
+    {
+      "recordIndex": 5392,
+      "ID": 9921102,
+      "GotSkill_ID": 10116
+    },
+    {
+      "recordIndex": 5393,
+      "ID": 9921103
+    },
+    {
+      "recordIndex": 5396,
+      "ID": 9921111
+    },
+    {
+      "recordIndex": 5397,
+      "ID": 9921112,
+      "GotSkill_ID": 12009
+    },
+    {
+      "recordIndex": 5398,
+      "ID": 9921113
+    },
+    {
+      "recordIndex": 5399,
+      "ID": 9921114
+    },
+    {
+      "recordIndex": 5401,
+      "ID": 9921121
+    },
+    {
+      "recordIndex": 5402,
+      "ID": 9921122,
+      "GotSkill_ID": 10201
+    },
+    {
+      "recordIndex": 5403,
+      "ID": 9921123
+    },
+    {
+      "recordIndex": 5404,
+      "ID": 9921124
+    },
+    {
+      "recordIndex": 5406,
+      "ID": 9921131,
+      "GotSkill_ID": 5004
+    },
+    {
+      "recordIndex": 5407,
+      "ID": 9921132
+    },
+    {
+      "recordIndex": 5408,
+      "ID": 9921133,
+      "GotSkill_ID": 10218
+    },
+    {
+      "recordIndex": 5409,
+      "ID": 9921134
+    },
+    {
+      "recordIndex": 5410,
+      "ID": 9921135
+    },
+    {
+      "recordIndex": 5411,
+      "ID": 9921141,
+      "GotSkill_ID": 12579
+    },
+    {
+      "recordIndex": 5412,
+      "ID": 9921142
+    },
+    {
+      "recordIndex": 5413,
+      "ID": 9921143,
+      "GotSkill_ID": 10205
+    },
+    {
+      "recordIndex": 5414,
+      "ID": 9921144
+    },
+    {
+      "recordIndex": 5415,
+      "ID": 9921145
+    },
+    {
+      "recordIndex": 5416,
+      "ID": 9921201
+    },
+    {
+      "recordIndex": 5417,
+      "ID": 9921202,
+      "GotSkill_ID": 5003
+    },
+    {
+      "recordIndex": 5418,
+      "ID": 9921203
+    },
+    {
+      "recordIndex": 5421,
+      "ID": 9921211
+    },
+    {
+      "recordIndex": 5422,
+      "ID": 9921212,
+      "GotSkill_ID": 12090
+    },
+    {
+      "recordIndex": 5423,
+      "ID": 9921213
+    },
+    {
+      "recordIndex": 5424,
+      "ID": 9921214
+    },
+    {
+      "recordIndex": 5426,
+      "ID": 9921221
+    },
+    {
+      "recordIndex": 5427,
+      "ID": 9921222,
+      "GotSkill_ID": 10401
+    },
+    {
+      "recordIndex": 5428,
+      "ID": 9921223
+    },
+    {
+      "recordIndex": 5429,
+      "ID": 9921224
+    },
+    {
+      "recordIndex": 5431,
+      "ID": 9921231,
+      "GotSkill_ID": 10223
+    },
+    {
+      "recordIndex": 5432,
+      "ID": 9921232
+    },
+    {
+      "recordIndex": 5433,
+      "ID": 9921233,
+      "GotSkill_ID": 12583
+    },
+    {
+      "recordIndex": 5434,
+      "ID": 9921234
+    },
+    {
+      "recordIndex": 5435,
+      "ID": 9921235
+    },
+    {
+      "recordIndex": 5436,
+      "ID": 9921241,
+      "GotSkill_ID": 10403
+    },
+    {
+      "recordIndex": 5437,
+      "ID": 9921242
+    },
+    {
+      "recordIndex": 5438,
+      "ID": 9921243,
+      "GotSkill_ID": 12584
+    },
+    {
+      "recordIndex": 5439,
+      "ID": 9921244
+    },
+    {
+      "recordIndex": 5440,
+      "ID": 9921245
+    },
+    {
+      "recordIndex": 5441,
+      "ID": 9921301
+    },
+    {
+      "recordIndex": 5442,
+      "ID": 9921302,
+      "GotSkill_ID": 5003
+    },
+    {
+      "recordIndex": 5443,
+      "ID": 9921303
+    },
+    {
+      "recordIndex": 5446,
+      "ID": 9921311
+    },
+    {
+      "recordIndex": 5447,
+      "ID": 9921312,
+      "GotSkill_ID": 12052
+    },
+    {
+      "recordIndex": 5448,
+      "ID": 9921313
+    },
+    {
+      "recordIndex": 5449,
+      "ID": 9921314
+    },
+    {
+      "recordIndex": 5451,
+      "ID": 9921321
+    },
+    {
+      "recordIndex": 5452,
+      "ID": 9921322,
+      "GotSkill_ID": 10504
+    },
+    {
+      "recordIndex": 5453,
+      "ID": 9921323
+    },
+    {
+      "recordIndex": 5454,
+      "ID": 9921324
+    },
+    {
+      "recordIndex": 5456,
+      "ID": 9921331,
+      "GotSkill_ID": 12588
+    },
+    {
+      "recordIndex": 5457,
+      "ID": 9921332
+    },
+    {
+      "recordIndex": 5458,
+      "ID": 9921333,
+      "GotSkill_ID": 10305
+    },
+    {
+      "recordIndex": 5459,
+      "ID": 9921334
+    },
+    {
+      "recordIndex": 5460,
+      "ID": 9921335
+    },
+    {
+      "recordIndex": 5461,
+      "ID": 9921341,
+      "GotSkill_ID": 5015
+    },
+    {
+      "recordIndex": 5462,
+      "ID": 9921342
+    },
+    {
+      "recordIndex": 5463,
+      "ID": 9921343,
+      "GotSkill_ID": 12589
+    },
+    {
+      "recordIndex": 5464,
+      "ID": 9921344
+    },
+    {
+      "recordIndex": 5465,
+      "ID": 9921345
+    },
+    {
+      "recordIndex": 5466,
+      "ID": 9921401
+    },
+    {
+      "recordIndex": 5467,
+      "ID": 9921402,
+      "GotSkill_ID": 10603
+    },
+    {
+      "recordIndex": 5468,
+      "ID": 9921403
+    },
+    {
+      "recordIndex": 5471,
+      "ID": 9921411
+    },
+    {
+      "recordIndex": 5472,
+      "ID": 9921412,
+      "GotSkill_ID": 5004
+    },
+    {
+      "recordIndex": 5473,
+      "ID": 9921413
+    },
+    {
+      "recordIndex": 5474,
+      "ID": 9921414
+    },
+    {
+      "recordIndex": 5476,
+      "ID": 9921421
+    },
+    {
+      "recordIndex": 5477,
+      "ID": 9921422,
+      "GotSkill_ID": 11778
+    },
+    {
+      "recordIndex": 5478,
+      "ID": 9921423
+    },
+    {
+      "recordIndex": 5479,
+      "ID": 9921424
+    },
+    {
+      "recordIndex": 5481,
+      "ID": 9921431,
+      "GotSkill_ID": 6007
+    },
+    {
+      "recordIndex": 5482,
+      "ID": 9921432
+    },
+    {
+      "recordIndex": 5483,
+      "ID": 9921433,
+      "GotSkill_ID": 12592
+    },
+    {
+      "recordIndex": 5484,
+      "ID": 9921434
+    },
+    {
+      "recordIndex": 5485,
+      "ID": 9921435
+    },
+    {
+      "recordIndex": 5486,
+      "ID": 9921441,
+      "GotSkill_ID": 12591
+    },
+    {
+      "recordIndex": 5487,
+      "ID": 9921442
+    },
+    {
+      "recordIndex": 5488,
+      "ID": 9921443,
+      "GotSkill_ID": 10605
+    },
+    {
+      "recordIndex": 5489,
+      "ID": 9921444
+    },
+    {
+      "recordIndex": 5490,
+      "ID": 9921445
+    },
+    {
+      "recordIndex": 5491,
+      "ID": 9921501
+    },
+    {
+      "recordIndex": 5492,
+      "ID": 9921502,
+      "GotSkill_ID": 10314
+    },
+    {
+      "recordIndex": 5493,
+      "ID": 9921503
+    },
+    {
+      "recordIndex": 5496,
+      "ID": 9921511
+    },
+    {
+      "recordIndex": 5497,
+      "ID": 9921512,
+      "GotSkill_ID": 12594
+    },
+    {
+      "recordIndex": 5498,
+      "ID": 9921513
+    },
+    {
+      "recordIndex": 5499,
+      "ID": 9921514
+    },
+    {
+      "recordIndex": 5501,
+      "ID": 9921521
+    },
+    {
+      "recordIndex": 5502,
+      "ID": 9921522,
+      "GotSkill_ID": 11739
+    },
+    {
+      "recordIndex": 5503,
+      "ID": 9921523
+    },
+    {
+      "recordIndex": 5504,
+      "ID": 9921524
+    },
+    {
+      "recordIndex": 5506,
+      "ID": 9921531,
+      "GotSkill_ID": 10326
+    },
+    {
+      "recordIndex": 5507,
+      "ID": 9921532
+    },
+    {
+      "recordIndex": 5508,
+      "ID": 9921533,
+      "GotSkill_ID": 10302
+    },
+    {
+      "recordIndex": 5509,
+      "ID": 9921534
+    },
+    {
+      "recordIndex": 5510,
+      "ID": 9921535
+    },
+    {
+      "recordIndex": 5511,
+      "ID": 9921541,
+      "GotSkill_ID": 5012
+    },
+    {
+      "recordIndex": 5512,
+      "ID": 9921542
+    },
+    {
+      "recordIndex": 5513,
+      "ID": 9921543,
+      "GotSkill_ID": 12595
+    },
+    {
+      "recordIndex": 5514,
+      "ID": 9921544
+    },
+    {
+      "recordIndex": 5515,
+      "ID": 9921545
+    },
+    {
+      "recordIndex": 5516,
+      "ID": 9921601
+    },
+    {
+      "recordIndex": 5517,
+      "ID": 9921602,
+      "GotSkill_ID": 12597
+    },
+    {
+      "recordIndex": 5518,
+      "ID": 9921603
+    },
+    {
+      "recordIndex": 5521,
+      "ID": 9921611
+    },
+    {
+      "recordIndex": 5522,
+      "ID": 9921612,
+      "GotSkill_ID": 10208
+    },
+    {
+      "recordIndex": 5523,
+      "ID": 9921613
+    },
+    {
+      "recordIndex": 5524,
+      "ID": 9921614
+    },
+    {
+      "recordIndex": 5526,
+      "ID": 9921621
+    },
+    {
+      "recordIndex": 5527,
+      "ID": 9921622,
+      "GotSkill_ID": 10415
+    },
+    {
+      "recordIndex": 5528,
+      "ID": 9921623
+    },
+    {
+      "recordIndex": 5529,
+      "ID": 9921624
+    },
+    {
+      "recordIndex": 5531,
+      "ID": 9921631,
+      "GotSkill_ID": 12001
+    },
+    {
+      "recordIndex": 5532,
+      "ID": 9921632
+    },
+    {
+      "recordIndex": 5533,
+      "ID": 9921633,
+      "GotSkill_ID": 10218
+    },
+    {
+      "recordIndex": 5534,
+      "ID": 9921634
+    },
+    {
+      "recordIndex": 5535,
+      "ID": 9921635
+    },
+    {
+      "recordIndex": 5536,
+      "ID": 9921641,
+      "GotSkill_ID": 5014
+    },
+    {
+      "recordIndex": 5537,
+      "ID": 9921642
+    },
+    {
+      "recordIndex": 5538,
+      "ID": 9921643,
+      "GotSkill_ID": 12598
+    },
+    {
+      "recordIndex": 5539,
+      "ID": 9921644
+    },
+    {
+      "recordIndex": 5540,
+      "ID": 9921645
+    },
+    {
+      "recordIndex": 5541,
+      "ID": 9921701
+    },
+    {
+      "recordIndex": 5542,
+      "ID": 9921702,
+      "GotSkill_ID": 12602
+    },
+    {
+      "recordIndex": 5543,
+      "ID": 9921703
+    },
+    {
+      "recordIndex": 5546,
+      "ID": 9921711
+    },
+    {
+      "recordIndex": 5547,
+      "ID": 9921712,
+      "GotSkill_ID": 10201
+    },
+    {
+      "recordIndex": 5548,
+      "ID": 9921713
+    },
+    {
+      "recordIndex": 5549,
+      "ID": 9921714
+    },
+    {
+      "recordIndex": 5551,
+      "ID": 9921721
+    },
+    {
+      "recordIndex": 5552,
+      "ID": 9921722,
+      "GotSkill_ID": 12492
+    },
+    {
+      "recordIndex": 5553,
+      "ID": 9921723
+    },
+    {
+      "recordIndex": 5554,
+      "ID": 9921724
+    },
+    {
+      "recordIndex": 5556,
+      "ID": 9921731,
+      "GotSkill_ID": 10103
+    },
+    {
+      "recordIndex": 5557,
+      "ID": 9921732
+    },
+    {
+      "recordIndex": 5558,
+      "ID": 9921733,
+      "GotSkill_ID": 10205
+    },
+    {
+      "recordIndex": 5559,
+      "ID": 9921734
+    },
+    {
+      "recordIndex": 5560,
+      "ID": 9921735
+    },
+    {
+      "recordIndex": 5561,
+      "ID": 9921741,
+      "GotSkill_ID": 5014
+    },
+    {
+      "recordIndex": 5562,
+      "ID": 9921742
+    },
+    {
+      "recordIndex": 5563,
+      "ID": 9921743,
+      "GotSkill_ID": 12603
+    },
+    {
+      "recordIndex": 5564,
+      "ID": 9921744
+    },
+    {
+      "recordIndex": 5565,
+      "ID": 9921745
+    },
+    {
+      "recordIndex": 5566,
+      "ID": 9921801
+    },
+    {
+      "recordIndex": 5567,
+      "ID": 9921802,
+      "GotSkill_ID": 12608
+    },
+    {
+      "recordIndex": 5568,
+      "ID": 9921803
+    },
+    {
+      "recordIndex": 5571,
+      "ID": 9921811
+    },
+    {
+      "recordIndex": 5572,
+      "ID": 9921812,
+      "GotSkill_ID": 10404
+    },
+    {
+      "recordIndex": 5573,
+      "ID": 9921813
+    },
+    {
+      "recordIndex": 5574,
+      "ID": 9921814
+    },
+    {
+      "recordIndex": 5576,
+      "ID": 9921821
+    },
+    {
+      "recordIndex": 5577,
+      "ID": 9921822,
+      "GotSkill_ID": 10201
+    },
+    {
+      "recordIndex": 5578,
+      "ID": 9921823
+    },
+    {
+      "recordIndex": 5579,
+      "ID": 9921824
+    },
+    {
+      "recordIndex": 5581,
+      "ID": 9921831,
+      "GotSkill_ID": 5007
+    },
+    {
+      "recordIndex": 5582,
+      "ID": 9921832
+    },
+    {
+      "recordIndex": 5583,
+      "ID": 9921833,
+      "GotSkill_ID": 12609
+    },
+    {
+      "recordIndex": 5584,
+      "ID": 9921834
+    },
+    {
+      "recordIndex": 5585,
+      "ID": 9921835
+    },
+    {
+      "recordIndex": 5586,
+      "ID": 9921841,
+      "GotSkill_ID": 5004
+    },
+    {
+      "recordIndex": 5587,
+      "ID": 9921842
+    },
+    {
+      "recordIndex": 5588,
+      "ID": 9921843,
+      "GotSkill_ID": 10305
+    },
+    {
+      "recordIndex": 5589,
+      "ID": 9921844
+    },
+    {
+      "recordIndex": 5590,
+      "ID": 9921845
+    }
+  ],
+  "skills": [
+    {
+      "recordIndex": 1768,
+      "ID": 5003
+    },
+    {
+      "recordIndex": 1769,
+      "ID": 5004
+    },
+    {
+      "recordIndex": 1770,
+      "ID": 5005
+    },
+    {
+      "recordIndex": 1772,
+      "ID": 5007
+    },
+    {
+      "recordIndex": 1774,
+      "ID": 5009
+    },
+    {
+      "recordIndex": 1776,
+      "ID": 5012
+    },
+    {
+      "recordIndex": 1778,
+      "ID": 5014
+    },
+    {
+      "recordIndex": 1779,
+      "ID": 5015
+    },
+    {
+      "recordIndex": 1780,
+      "ID": 5016
+    },
+    {
+      "recordIndex": 1786,
+      "ID": 5023
+    },
+    {
+      "recordIndex": 1787,
+      "ID": 5024
+    },
+    {
+      "recordIndex": 1788,
+      "ID": 5025
+    },
+    {
+      "recordIndex": 1794,
+      "ID": 5098
+    },
+    {
+      "recordIndex": 1799,
+      "ID": 6003
+    },
+    {
+      "recordIndex": 1800,
+      "ID": 6004
+    },
+    {
+      "recordIndex": 1801,
+      "ID": 6005
+    },
+    {
+      "recordIndex": 1803,
+      "ID": 6007
+    },
+    {
+      "recordIndex": 1804,
+      "ID": 6008
+    },
+    {
+      "recordIndex": 1806,
+      "ID": 10101
+    },
+    {
+      "recordIndex": 1807,
+      "ID": 10102
+    },
+    {
+      "recordIndex": 1808,
+      "ID": 10103
+    },
+    {
+      "recordIndex": 1809,
+      "ID": 10104
+    },
+    {
+      "recordIndex": 1810,
+      "ID": 10105
+    },
+    {
+      "recordIndex": 1813,
+      "ID": 10108
+    },
+    {
+      "recordIndex": 1814,
+      "ID": 10109
+    },
+    {
+      "recordIndex": 1817,
+      "ID": 10114
+    },
+    {
+      "recordIndex": 1818,
+      "ID": 10116
+    },
+    {
+      "recordIndex": 1821,
+      "ID": 10201
+    },
+    {
+      "recordIndex": 1823,
+      "ID": 10203
+    },
+    {
+      "recordIndex": 1824,
+      "ID": 10204
+    },
+    {
+      "recordIndex": 1825,
+      "ID": 10205
+    },
+    {
+      "recordIndex": 1826,
+      "ID": 10206
+    },
+    {
+      "recordIndex": 1829,
+      "ID": 10208
+    },
+    {
+      "recordIndex": 1831,
+      "ID": 10210
+    },
+    {
+      "recordIndex": 1835,
+      "ID": 10218
+    },
+    {
+      "recordIndex": 1838,
+      "ID": 10223
+    },
+    {
+      "recordIndex": 1840,
+      "ID": 10225
+    },
+    {
+      "recordIndex": 1841,
+      "ID": 10301
+    },
+    {
+      "recordIndex": 1843,
+      "ID": 10302
+    },
+    {
+      "recordIndex": 1846,
+      "ID": 10305
+    },
+    {
+      "recordIndex": 1852,
+      "ID": 10311
+    },
+    {
+      "recordIndex": 1853,
+      "ID": 10314
+    },
+    {
+      "recordIndex": 1857,
+      "ID": 10324
+    },
+    {
+      "recordIndex": 1859,
+      "ID": 10326
+    },
+    {
+      "recordIndex": 1862,
+      "ID": 10401
+    },
+    {
+      "recordIndex": 1864,
+      "ID": 10403
+    },
+    {
+      "recordIndex": 1865,
+      "ID": 10404
+    },
+    {
+      "recordIndex": 1867,
+      "ID": 10406
+    },
+    {
+      "recordIndex": 1874,
+      "ID": 10415
+    },
+    {
+      "recordIndex": 1876,
+      "ID": 10418
+    },
+    {
+      "recordIndex": 1879,
+      "ID": 10501
+    },
+    {
+      "recordIndex": 1882,
+      "ID": 10504
+    },
+    {
+      "recordIndex": 1884,
+      "ID": 10601
+    },
+    {
+      "recordIndex": 1886,
+      "ID": 10603
+    },
+    {
+      "recordIndex": 1887,
+      "ID": 10604
+    },
+    {
+      "recordIndex": 1888,
+      "ID": 10605
+    },
+    {
+      "recordIndex": 1889,
+      "ID": 10606
+    },
+    {
+      "recordIndex": 1890,
+      "ID": 10701
+    },
+    {
+      "recordIndex": 1892,
+      "ID": 10703
+    },
+    {
+      "recordIndex": 1893,
+      "ID": 10704
+    },
+    {
+      "recordIndex": 1894,
+      "ID": 10705
+    },
+    {
+      "recordIndex": 1895,
+      "ID": 10706
+    },
+    {
+      "recordIndex": 1896,
+      "ID": 10707
+    },
+    {
+      "recordIndex": 1897,
+      "ID": 10708
+    },
+    {
+      "recordIndex": 1898,
+      "ID": 10709
+    },
+    {
+      "recordIndex": 1900,
+      "ID": 10711
+    },
+    {
+      "recordIndex": 1901,
+      "ID": 10712
+    },
+    {
+      "recordIndex": 1902,
+      "ID": 10713
+    },
+    {
+      "recordIndex": 1903,
+      "ID": 10714
+    },
+    {
+      "recordIndex": 1905,
+      "ID": 10716
+    },
+    {
+      "recordIndex": 1907,
+      "ID": 10717
+    },
+    {
+      "recordIndex": 1908,
+      "ID": 10718
+    },
+    {
+      "recordIndex": 1910,
+      "ID": 10719
+    },
+    {
+      "recordIndex": 1915,
+      "ID": 10803
+    },
+    {
+      "recordIndex": 1916,
+      "ID": 10804
+    },
+    {
+      "recordIndex": 1921,
+      "ID": 10807
+    },
+    {
+      "recordIndex": 1924,
+      "ID": 10809
+    },
+    {
+      "recordIndex": 1926,
+      "ID": 10811
+    },
+    {
+      "recordIndex": 1929,
+      "ID": 10813
+    },
+    {
+      "recordIndex": 1931,
+      "ID": 10815
+    },
+    {
+      "recordIndex": 1935,
+      "ID": 10819
+    },
+    {
+      "recordIndex": 1942,
+      "ID": 10829
+    },
+    {
+      "recordIndex": 1947,
+      "ID": 10838
+    },
+    {
+      "recordIndex": 1949,
+      "ID": 10841
+    },
+    {
+      "recordIndex": 1950,
+      "ID": 10842
+    },
+    {
+      "recordIndex": 1951,
+      "ID": 11701
+    },
+    {
+      "recordIndex": 1953,
+      "ID": 11703
+    },
+    {
+      "recordIndex": 1954,
+      "ID": 11704
+    },
+    {
+      "recordIndex": 1956,
+      "ID": 11706
+    },
+    {
+      "recordIndex": 1958,
+      "ID": 11708
+    },
+    {
+      "recordIndex": 1959,
+      "ID": 11710
+    },
+    {
+      "recordIndex": 1960,
+      "ID": 11711
+    },
+    {
+      "recordIndex": 1963,
+      "ID": 11719
+    },
+    {
+      "recordIndex": 1964,
+      "ID": 11720
+    },
+    {
+      "recordIndex": 1969,
+      "ID": 11728
+    },
+    {
+      "recordIndex": 1981,
+      "ID": 11739
+    },
+    {
+      "recordIndex": 1991,
+      "ID": 11749
+    },
+    {
+      "recordIndex": 1992,
+      "ID": 11750
+    },
+    {
+      "recordIndex": 2020,
+      "ID": 11778
+    },
+    {
+      "recordIndex": 2022,
+      "ID": 11780
+    },
+    {
+      "recordIndex": 2023,
+      "ID": 11781
+    },
+    {
+      "recordIndex": 2027,
+      "ID": 11785
+    },
+    {
+      "recordIndex": 2033,
+      "ID": 11791
+    },
+    {
+      "recordIndex": 2043,
+      "ID": 12001
+    },
+    {
+      "recordIndex": 2051,
+      "ID": 12009
+    },
+    {
+      "recordIndex": 2089,
+      "ID": 12046
+    },
+    {
+      "recordIndex": 2095,
+      "ID": 12052
+    },
+    {
+      "recordIndex": 2103,
+      "ID": 12059
+    },
+    {
+      "recordIndex": 2112,
+      "ID": 12068
+    },
+    {
+      "recordIndex": 2113,
+      "ID": 12069
+    },
+    {
+      "recordIndex": 2129,
+      "ID": 12081
+    },
+    {
+      "recordIndex": 2139,
+      "ID": 12090
+    },
+    {
+      "recordIndex": 2154,
+      "ID": 12102
+    },
+    {
+      "recordIndex": 2290,
+      "ID": 12210
+    },
+    {
+      "recordIndex": 2295,
+      "ID": 12215
+    },
+    {
+      "recordIndex": 2526,
+      "ID": 12383
+    },
+    {
+      "recordIndex": 2527,
+      "ID": 12384
+    },
+    {
+      "recordIndex": 2528,
+      "ID": 12385
+    },
+    {
+      "recordIndex": 2545,
+      "ID": 12399
+    },
+    {
+      "recordIndex": 2546,
+      "ID": 12400
+    },
+    {
+      "recordIndex": 2547,
+      "ID": 12401
+    },
+    {
+      "recordIndex": 2548,
+      "ID": 12402
+    },
+    {
+      "recordIndex": 2551,
+      "ID": 12403
+    },
+    {
+      "recordIndex": 2569,
+      "ID": 12417
+    },
+    {
+      "recordIndex": 2571,
+      "ID": 12419
+    },
+    {
+      "recordIndex": 2596,
+      "ID": 12437
+    },
+    {
+      "recordIndex": 2601,
+      "ID": 12439
+    },
+    {
+      "recordIndex": 2615,
+      "ID": 12443
+    },
+    {
+      "recordIndex": 2616,
+      "ID": 12444
+    },
+    {
+      "recordIndex": 2617,
+      "ID": 12445
+    },
+    {
+      "recordIndex": 2620,
+      "ID": 12448
+    },
+    {
+      "recordIndex": 2622,
+      "ID": 12450
+    },
+    {
+      "recordIndex": 2623,
+      "ID": 12451
+    },
+    {
+      "recordIndex": 2626,
+      "ID": 12454
+    },
+    {
+      "recordIndex": 2627,
+      "ID": 12455
+    },
+    {
+      "recordIndex": 2628,
+      "ID": 12456
+    },
+    {
+      "recordIndex": 2629,
+      "ID": 12457
+    },
+    {
+      "recordIndex": 2634,
+      "ID": 12462
+    },
+    {
+      "recordIndex": 2635,
+      "ID": 12463
+    },
+    {
+      "recordIndex": 2638,
+      "ID": 12465
+    },
+    {
+      "recordIndex": 2641,
+      "ID": 12468
+    },
+    {
+      "recordIndex": 2642,
+      "ID": 12469
+    },
+    {
+      "recordIndex": 2643,
+      "ID": 12470
+    },
+    {
+      "recordIndex": 2645,
+      "ID": 12472
+    },
+    {
+      "recordIndex": 2646,
+      "ID": 12473
+    },
+    {
+      "recordIndex": 2650,
+      "ID": 12476
+    },
+    {
+      "recordIndex": 2651,
+      "ID": 12477
+    },
+    {
+      "recordIndex": 2657,
+      "ID": 12481
+    },
+    {
+      "recordIndex": 2673,
+      "ID": 12483
+    },
+    {
+      "recordIndex": 2674,
+      "ID": 12484
+    },
+    {
+      "recordIndex": 2676,
+      "ID": 12486
+    },
+    {
+      "recordIndex": 2677,
+      "ID": 12487
+    },
+    {
+      "recordIndex": 2680,
+      "ID": 12489
+    },
+    {
+      "recordIndex": 2681,
+      "ID": 12490
+    },
+    {
+      "recordIndex": 2684,
+      "ID": 12492
+    },
+    {
+      "recordIndex": 2685,
+      "ID": 12493
+    },
+    {
+      "recordIndex": 2688,
+      "ID": 12496
+    },
+    {
+      "recordIndex": 2689,
+      "ID": 12497
+    },
+    {
+      "recordIndex": 2693,
+      "ID": 12500
+    },
+    {
+      "recordIndex": 2700,
+      "ID": 12506
+    },
+    {
+      "recordIndex": 2701,
+      "ID": 12507
+    },
+    {
+      "recordIndex": 2702,
+      "ID": 12508
+    },
+    {
+      "recordIndex": 2704,
+      "ID": 12510
+    },
+    {
+      "recordIndex": 2705,
+      "ID": 12511
+    },
+    {
+      "recordIndex": 2706,
+      "ID": 12522
+    },
+    {
+      "recordIndex": 2708,
+      "ID": 12524
+    },
+    {
+      "recordIndex": 2709,
+      "ID": 12525
+    },
+    {
+      "recordIndex": 2713,
+      "ID": 12529
+    },
+    {
+      "recordIndex": 2718,
+      "ID": 12532
+    },
+    {
+      "recordIndex": 2722,
+      "ID": 12534
+    },
+    {
+      "recordIndex": 2724,
+      "ID": 12536
+    },
+    {
+      "recordIndex": 2727,
+      "ID": 12537
+    },
+    {
+      "recordIndex": 2735,
+      "ID": 12543
+    },
+    {
+      "recordIndex": 2736,
+      "ID": 12544
+    },
+    {
+      "recordIndex": 2739,
+      "ID": 12547
+    },
+    {
+      "recordIndex": 2740,
+      "ID": 12548
+    },
+    {
+      "recordIndex": 2744,
+      "ID": 12550
+    },
+    {
+      "recordIndex": 2745,
+      "ID": 12551
+    },
+    {
+      "recordIndex": 2747,
+      "ID": 12553
+    },
+    {
+      "recordIndex": 2748,
+      "ID": 12554
+    },
+    {
+      "recordIndex": 2750,
+      "ID": 12556
+    },
+    {
+      "recordIndex": 2751,
+      "ID": 12557
+    },
+    {
+      "recordIndex": 2752,
+      "ID": 12558
+    },
+    {
+      "recordIndex": 2755,
+      "ID": 12561
+    },
+    {
+      "recordIndex": 2759,
+      "ID": 12563
+    },
+    {
+      "recordIndex": 2760,
+      "ID": 12564
+    },
+    {
+      "recordIndex": 2762,
+      "ID": 12566
+    },
+    {
+      "recordIndex": 2763,
+      "ID": 12567
+    },
+    {
+      "recordIndex": 2769,
+      "ID": 12569
+    },
+    {
+      "recordIndex": 2770,
+      "ID": 12570
+    },
+    {
+      "recordIndex": 2773,
+      "ID": 12573
+    },
+    {
+      "recordIndex": 2774,
+      "ID": 12574
+    },
+    {
+      "recordIndex": 2776,
+      "ID": 12576
+    },
+    {
+      "recordIndex": 2777,
+      "ID": 12577
+    },
+    {
+      "recordIndex": 2779,
+      "ID": 12579
+    },
+    {
+      "recordIndex": 2783,
+      "ID": 12583
+    },
+    {
+      "recordIndex": 2784,
+      "ID": 12584
+    },
+    {
+      "recordIndex": 2792,
+      "ID": 12588
+    },
+    {
+      "recordIndex": 2793,
+      "ID": 12589
+    },
+    {
+      "recordIndex": 2796,
+      "ID": 12591
+    },
+    {
+      "recordIndex": 2797,
+      "ID": 12592
+    },
+    {
+      "recordIndex": 2799,
+      "ID": 12594
+    },
+    {
+      "recordIndex": 2800,
+      "ID": 12595
+    },
+    {
+      "recordIndex": 2802,
+      "ID": 12597
+    },
+    {
+      "recordIndex": 2803,
+      "ID": 12598
+    },
+    {
+      "recordIndex": 2810,
+      "ID": 12602
+    },
+    {
+      "recordIndex": 2811,
+      "ID": 12603
+    },
+    {
+      "recordIndex": 2819,
+      "ID": 12608
+    },
+    {
+      "recordIndex": 2820,
+      "ID": 12609
+    }
+  ]
+}
