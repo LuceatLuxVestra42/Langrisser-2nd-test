@@ -291,7 +291,7 @@ export async function loadAndValidateHeroJobLevelRawStats(root = process.cwd()) 
 }
 
 const INTERNAL_CANONICAL = 'canonical/hero-job-level-raw-stats-internal.v1.json';
-const INTERNAL_SCOPE = 'Internal raw JobLevel source stats for the Normal JobConnections of Heroes 3, 4, 5, 7, 9–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287.';
+const INTERNAL_SCOPE = 'Internal raw JobLevel source stats for the Normal JobConnections of Heroes 1, 3, 4, 5, 7, 9–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287.';
 const INTERNAL_SOURCE_PINS = [
   { path: 'data/configdata/ConfigDataHeroInfo.json', bytes: 16894185, blob: '728daab3370f0c7779449663ea02e638677944d4', sha256: '2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b', count: 28789 },
   HERO_15_SOURCE_PINS.connection, HERO_15_SOURCE_PINS.job, HERO_15_SOURCE_PINS.level,
@@ -1737,7 +1737,30 @@ const LAST_THIRTY_SEVEN_PACKET = {
   ]),
 };
 
-const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET];
+const MATTHEW_PACKET = {
+  path: 'evidence/source/configdata/hero-job-level-raw-stats-normal-matthew.v1.json',
+  heroesHash: '1b36c0355d15685e9b4b4a25e4307a06797f478df30c864216c37f910960af8d',
+  connectionsHash: '889007424aacb8629259b271126aae533c0c80e682d5763aad18355e9902d1bf',
+  jobsHash: '7bad0c1e813acfe15a34225fce4a7ed80e59df64ddad00561e4c47a397e7055e',
+  levelsHash: '58d8a69b10f74c1f2a2a4c796287fd173bce95fc33b597cc8c92b99b4559fff1',
+  locatorsHash: 'b16994badc52be080b2b06b1bbb82268ed9ca0134f8e4062d3b6ff8173e268de',
+  levelSlots: new Map([
+    [10, [[101, 126], [102, 127]]],
+    [11, [[111, 131], [112, 132], [113, 133]]],
+    [12, [[121, 136], [122, 137], [123, 138], [124, 139]]],
+    [13, [[131, 141], [132, 142], [133, 143], [134, 144]]],
+    [14, [[141, 146], [142, 147], [143, 148], [144, 149]]],
+    [15, [[151, 151], [152, 152], [153, 153], [154, 154]]],
+    [16, [[161, 156], [162, 157], [163, 158], [164, 159]]],
+    [17, [[171, 161], [172, 162], [173, 163], [174, 164], [175, 165]]],
+    [18, [[181, 166], [182, 167], [183, 168], [184, 169], [185, 170]]],
+    [19, [[191, 171], [192, 172], [193, 173], [194, 174], [195, 175]]],
+    [20, [[201, 176], [202, 177], [203, 178], [204, 179], [205, 180]]],
+    [21, [[211, 181], [212, 182], [213, 183], [214, 184], [215, 185]]],
+  ]),
+};
+
+const INTERNAL_PACKETS = [PILOT_PACKET, NEXT_TEN_PACKET, NEXT_THIRTY_PACKET, NEXT_THIRTY_B_PACKET, NEXT_FIFTY_PACKET, NEXT_FIFTY_B_PACKET, NEXT_FIFTY_C_PACKET, LAST_THIRTY_SEVEN_PACKET, MATTHEW_PACKET];
 const digest = rows => sha256(JSON.stringify(rows));
 
 function validateInternalPacket(packet, evidence, registry, relations, usedLevelIds) {
