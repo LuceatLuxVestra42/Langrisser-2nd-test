@@ -166,6 +166,69 @@ const nextNormalPrerequisites = new Map([
   [660, null], [661, [660]], [662, [660]], [663, [660]], [664, [661]], [665, [662]],
 ]);
 
+const thirdNormalPrerequisites = new Map([
+  // Hero 67
+  [670, null], [671, [670]], [672, [670]], [673, [670]], [674, [671]], [675, [672]],
+  // Hero 69
+  [690, null], [691, [690]], [692, [690]], [693, [691]], [694, [692]],
+  // Hero 70
+  [700, null], [701, [700]], [702, [700]], [703, [701]], [704, [702]],
+  // Hero 71
+  [710, null], [711, [710]], [712, [710]], [713, [711]], [714, [712]],
+  // Hero 72
+  [720, null], [721, [720]], [722, [720]], [723, [721]], [724, [722]],
+  // Hero 73
+  [730, null], [731, [730]], [732, [730]], [733, [731]], [734, [732]],
+  // Hero 74
+  [740, null], [741, [740]], [742, [740]], [743, [741]], [744, [742]],
+  // Hero 75
+  [750, null], [751, [750]], [752, [750]], [753, [751]], [754, [752]],
+  // Hero 76
+  [760, null], [761, [760]], [762, [760]], [763, [761]], [764, [762]],
+  // Hero 77
+  [770, null], [771, [770]], [772, [770]], [773, [771]], [774, [772]],
+  // Hero 78
+  [780, null], [781, [780]], [782, [780]], [783, [781]], [784, [782]],
+  // Hero 79
+  [790, null], [791, [790]], [792, [790]], [793, [791]], [794, [792]],
+  // Hero 80
+  [800, null], [801, [800]], [802, [800]], [803, [801]], [804, [802]],
+  // Hero 81
+  [810, null], [811, [810]], [812, [810]], [813, [811]], [814, [812]],
+  // Hero 82
+  [820, null], [821, [820]], [822, [820]], [823, [821]], [824, [822]],
+  // Hero 83
+  [830, null], [831, [830]], [832, [830]], [833, [831]], [834, [832]],
+  // Hero 84
+  [840, null], [841, [840]], [842, [840]], [843, [841]], [844, [842]],
+  // Hero 85
+  [850, null], [851, [850]], [852, [850]], [853, [851]], [854, [852]],
+  // Hero 86
+  [860, null], [861, [860]], [862, [860]], [863, [861]], [864, [862]],
+  // Hero 87
+  [870, null], [871, [870]], [872, [870]], [873, [870]], [874, [871]], [875, [872]],
+  // Hero 88
+  [880, null], [881, [880]], [882, [880]], [883, [881]], [884, [882]],
+  // Hero 89
+  [890, null], [891, [890]], [892, [890]], [893, [891]], [894, [892]],
+  // Hero 91
+  [910, null], [911, [910]], [912, [910]], [913, [910]], [914, [911]], [915, [912]],
+  // Hero 92
+  [920, null], [921, [920]], [922, [920]], [923, [920]], [924, [922]], [925, [923]],
+  // Hero 93
+  [930, null], [931, [930]], [932, [930]], [933, [931]], [934, [932]],
+  // Hero 94
+  [940, null], [941, [940]], [942, [940]], [943, [941]], [944, [942]],
+  // Hero 95
+  [950, null], [951, [950]], [952, [950]], [953, [951]], [954, [952]],
+  // Hero 96
+  [960, null], [961, [960]], [962, [960]], [963, [961]], [964, [962]],
+  // Hero 97
+  [970, null], [971, [970]], [972, [970]], [973, [971]], [974, [972]],
+  // Hero 98
+  [980, null], [981, [980]], [982, [980]], [983, [981]], [984, [982]],
+]);
+
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 async function normalAdvancements(read, path, prerequisites, hashes) {
@@ -290,11 +353,17 @@ export async function expectedAdvancements(read) {
     jobs: 'd2b264291665c2293c44a606a97217b0b6affe9abe30c89834d6bb8584d315e9',
     edges: '0fe416d903c417ad6d800d63cfcb1d7c9c14bdb28614b76bf1e9fd728b7cac3e',
   });
-  return [...selected, ...firstNormal, ...nextNormal];
+  const thirdNormal = await normalAdvancements(read, 'hero-job-advancement-normal-67-69-89-91-98.v1.json', thirdNormalPrerequisites, {
+    heroes: 'b5e65b622b743453f5bd8d603ae7335f85dff9639f50784f9dc663dccd154732',
+    connections: 'eb833c8af47940f52e6314562107c36fb1262e4100ad67967a17817c277c3a93',
+    jobs: 'bcf307266977af793e341b2914a3e6b9a68ea9861c9793134e30bcbd23a55d82',
+    edges: '55706714ec01862e5e1952ed793d6bf1ada0767f96290b7c8ea8a41c11b741fd',
+  });
+  return [...selected, ...firstNormal, ...nextNormal, ...thirdNormal];
 }
 
 function validateAdvancementSchema(canonical) {
-  check(canonical?.schemaVersion === 1 && canonical.scope === 'Direct prerequisite JobConnection edges for Hero 15 and five selected Hero 16 paths, derived from exact ConfigDataJobConnectionInfo.PreJobConnectionList references; no reachability or UI publication. Includes internal direct prerequisites for Normal Heroes 3–14 and 17–34. Includes internal direct prerequisites for Normal Heroes 35–45, 47–49 and 51–66.', 'Canonical schema/scope');
+  check(canonical?.schemaVersion === 1 && canonical.scope === 'Direct prerequisite JobConnection edges for Hero 15 and five selected Hero 16 paths, derived from exact ConfigDataJobConnectionInfo.PreJobConnectionList references; no reachability or UI publication. Includes internal direct prerequisites for Normal Heroes 3–14 and 17–34. Includes internal direct prerequisites for Normal Heroes 35–45, 47–49 and 51–66. Includes internal direct prerequisites for Normal Heroes 67, 69–89 and 91–98.', 'Canonical schema/scope');
   check(JSON.stringify(Object.keys(canonical).sort()) === JSON.stringify(['records','schemaVersion','scope']), 'Canonical must not add unlock, mastery, or presentation fields');
 }
 
@@ -310,6 +379,8 @@ export function validateAdvancementUnion(canonical, expected) {
     '72f0d113984ef693be4a84e5db44309becea185ccf9636b2b8b2b5e4314bf3f1', 'Preserved Liana and Lance advancement rows');
   assert.equal(digest(canonical.records.slice(0, 157)),
     'f2f4c2ac1143fed076ccd072943678e23f1f8289d344904917130ea0cc86ca9f', 'Preserved first Normal advancement batch');
+  assert.equal(digest(canonical.records.slice(0, 299)),
+    'bae0b29e843de8f9bc65b203677d02e9898bf028c0ceb937d105ded146169e5a', 'Preserved second Normal advancement batch');
 }
 
 export function validateHero15JobAdvancement({ evidence, canonical, heroJobRelations, jobLevelCanonical, integratedDecision, talentDecision } = {}) {
