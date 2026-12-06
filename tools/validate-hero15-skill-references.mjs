@@ -175,7 +175,7 @@ const thirdStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-
 const nextStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-10-11-12-13-14-17-18-19-20-21.v1.json';
 const primaryStatsLevels = 'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-6-8-raw-stats.v1.json';
 const primaryStatsConnections = 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-5-6-8.json';
-const acquisitionScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99268 to ConfigDataSkillInfo.ID.';
+const acquisitionScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287 to ConfigDataSkillInfo.ID.';
 const acquisitionSource = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide',
   commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
@@ -748,7 +748,53 @@ const seventhPacket = {
   },
 };
 
-const acquisitionPackets = [pilotPacket, nextPacket, thirdPacket, fourthPacket, fifthPacket, sixthPacket, seventhPacket];
+const eighthPacket = {
+  path: 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-99269-99287.v1.json',
+  heroes: [99269, 99270, 99271, 99272, 99273, 99274, 99275, 99276, 99277, 99278, 99279, 99280, 99281, 99282, 99283, 99284, 99285, 99286, 99287],
+  positiveSlots: [
+    [9926901, 13096, 3138], [9926902, 10819, 1935], [9926912, 10842, 1950], [9926921, 10601, 1884],
+    [9926923, 6008, 1804], [9927002, 13112, 3162], [9927012, 5098, 1794], [9927022, 11723, 1965],
+    [9927031, 13114, 3167], [9927033, 10218, 1835], [9927041, 13113, 3166], [9927043, 11719, 1963],
+    [9927102, 10703, 1892], [9927112, 11728, 1969], [9927122, 10838, 1947], [9927131, 13110, 3160],
+    [9927133, 10803, 1915], [9927141, 13108, 3157], [9927143, 10811, 1926], [9927202, 13122, 3178],
+    [9927212, 5007, 1772], [9927222, 10604, 1887], [9927231, 13124, 3181], [9927233, 10218, 1835],
+    [9927241, 11723, 1965], [9927243, 13123, 3180], [9927302, 13117, 3171], [9927312, 5004, 1769],
+    [9927322, 13116, 3170], [9927331, 10223, 1838], [9927333, 10218, 1835], [9927341, 10301, 1841],
+    [9927343, 10302, 1843], [9927402, 13129, 3190], [9927412, 10707, 1896], [9927422, 13130, 3193],
+    [9927431, 10802, 1914], [9927433, 10813, 1929], [9927441, 10819, 1935], [9927443, 11750, 1992],
+    [9927502, 10223, 1838], [9927512, 10208, 1829], [9927522, 10314, 1853], [9927531, 10214, 2099],
+    [9927533, 6007, 1803], [9927541, 10302, 1843], [9927543, 13127, 3186], [9927601, 11701, 1951],
+    [9927602, 11723, 1965], [9927612, 13133, 3197], [9927621, 11703, 1953], [9927623, 11719, 1963],
+    [9927701, 10223, 1838], [9927702, 5004, 1769], [9927712, 13136, 3202], [9927721, 13135, 3200],
+    [9927723, 10415, 1874], [9927801, 13140, 3208], [9927802, 10223, 1838], [9927812, 5007, 1772],
+    [9927821, 13139, 3207], [9927823, 10103, 1808], [9927902, 13147, 3222], [9927912, 10205, 1825],
+    [9927922, 13148, 3223], [9927931, 10214, 2099], [9927933, 10223, 1838], [9927941, 10105, 1810],
+    [9927943, 10103, 1808], [9928002, 12979, 2954], [9928012, 5005, 1770], [9928022, 10716, 1905],
+    [9928031, 10842, 1950], [9928033, 11746, 1988], [9928041, 13145, 3220], [9928043, 10711, 1900],
+    [9928102, 10501, 1879], [9928112, 13153, 3229], [9928122, 13154, 3230], [9928131, 5020, 1783],
+    [9928133, 10305, 1846], [9928141, 13156, 3232], [9928143, 10404, 1865], [9928202, 13162, 3240],
+    [9928212, 13164, 3242], [9928222, 5004, 1769], [9928231, 12010, 2052], [9928233, 10415, 1874],
+    [9928241, 13163, 3241], [9928243, 10103, 1808], [9928302, 13159, 3236], [9928312, 10802, 1914],
+    [9928322, 13160, 3237], [9928331, 10841, 1949], [9928333, 10813, 1929], [9928341, 10819, 1935],
+    [9928343, 11750, 1992], [9928401, 10208, 1829], [9928402, 13167, 3245], [9928412, 10223, 1838],
+    [9928421, 5004, 1769], [9928423, 10218, 1835], [9928501, 13170, 3249], [9928502, 12046, 2089],
+    [9928512, 10715, 1904], [9928521, 10808, 1923], [9928523, 10104, 1809], [9928601, 10201, 1821],
+    [9928602, 5004, 1769], [9928612, 13179, 3271], [9928621, 5024, 1787], [9928623, 10401, 1862],
+    [9928702, 10716, 1905], [9928712, 10803, 1915], [9928722, 13173, 3262], [9928731, 5005, 1770],
+    [9928733, 11750, 1992], [9928741, 12090, 2139], [9928743, 10717, 1907],
+  ],
+  hashes: {
+    heroInfo: 'f587ddb62531f6de0fed5dfb8ce6b2c9e2fc8f8137d84a11554f8b25f6dbb9a9',
+    connections: '8faf9413fba88116f15d3b1471d5fceb0de4b8ff504be37776bcf80b8d90237b',
+    levelPositions: '79bec8b2e882ef68007e4da12e897b42baba4100f9c6e71e54c79653e33b9049',
+    levels: 'ed914bf6ad49c4d5c0f2a625750e004265e46fc9bfdb98e984a1d2151e906453',
+    skills: '73b06e8bfc86f52d26874cc0404f80b447fbe5740c4f7f09026329490eb09ff3',
+    relations: 'a5468c3922145f8c6ceb402e821213db13b4e804269747f86eefa66f92950615',
+    records: '49060df1a06023c414f830921c82cfd150037d327c4c7ad8df1cac5f7d2a19b8',
+  },
+};
+
+const acquisitionPackets = [pilotPacket, nextPacket, thirdPacket, fourthPacket, fifthPacket, sixthPacket, seventhPacket, eighthPacket];
 const projectionHash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 function validateAcquisitionPacket(packet, evidence, registry, relations, statsSources) {
@@ -999,6 +1045,25 @@ function validateAcquisitionPacket(packet, evidence, registry, relations, statsS
     [99266, 'hero-job-connection-normal-99247-99276'],
     [99267, 'hero-job-connection-normal-99247-99276'],
     [99268, 'hero-job-connection-normal-99247-99276'],
+    [99269, 'hero-job-connection-normal-99247-99276'],
+    [99270, 'hero-job-connection-normal-99247-99276'],
+    [99271, 'hero-job-connection-normal-99247-99276'],
+    [99272, 'hero-job-connection-normal-99247-99276'],
+    [99273, 'hero-job-connection-normal-99247-99276'],
+    [99274, 'hero-job-connection-normal-99247-99276'],
+    [99275, 'hero-job-connection-normal-99247-99276'],
+    [99276, 'hero-job-connection-normal-99247-99276'],
+    [99277, 'hero-job-connection-normal-99277-99287'],
+    [99278, 'hero-job-connection-normal-99277-99287'],
+    [99279, 'hero-job-connection-normal-99277-99287'],
+    [99280, 'hero-job-connection-normal-99277-99287'],
+    [99281, 'hero-job-connection-normal-99277-99287'],
+    [99282, 'hero-job-connection-normal-99277-99287'],
+    [99283, 'hero-job-connection-normal-99277-99287'],
+    [99284, 'hero-job-connection-normal-99277-99287'],
+    [99285, 'hero-job-connection-normal-99277-99287'],
+    [99286, 'hero-job-connection-normal-99277-99287'],
+    [99287, 'hero-job-connection-normal-99277-99287'],
   ]);
   const admittedConnections = [];
   const admittedSlots = [];
@@ -1105,7 +1170,7 @@ async function validateInternalAcquisitions(root) {
     [[85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138], internal, fifthStatsEvidence, fifthStatsEvidence, rawFifth.connections, rawFifth.levels],
     [[139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 99161, 99162, 99163, 99164, 99165, 99166, 99167, 99168, 99169, 99170, 99171, 99172, 99173, 99174, 99175, 99176, 99177, 99178, 99179, 99180, 99181, 99182, 99183, 99184, 99185, 99186, 99187, 99188, 99189, 99190, 99191, 99192, 99193, 99194, 99195, 99196, 99197, 99198, 99199, 99200], internal, sixthStatsEvidence, sixthStatsEvidence, rawSixth.connections, rawSixth.levels],
     [[99201, 99202, 99203, 99204, 99205, 99206, 99207, 99208, 99209, 99210, 99211, 99212, 99213, 99214, 99215, 99216, 99217, 99218, 99219, 99220, 99221, 99222, 99223, 99224, 99225, 99226, 99227, 99228, 99229, 99230, 99231, 99232, 99233, 99234, 99235, 99236, 99237, 99238, 99239, 99240, 99241, 99242, 99243, 99244, 99245, 99246, 99247, 99248, 99249, 99250], internal, seventhStatsEvidence, seventhStatsEvidence, rawSeventh.connections, rawSeventh.levels],
-    [[99251, 99252, 99253, 99254, 99255, 99256, 99257, 99258, 99259, 99260, 99261, 99262, 99263, 99264, 99265, 99266, 99267, 99268], internal, eighthStatsEvidence, eighthStatsEvidence, rawEighth.connections, rawEighth.levels],
+    [[99251, 99252, 99253, 99254, 99255, 99256, 99257, 99258, 99259, 99260, 99261, 99262, 99263, 99264, 99265, 99266, 99267, 99268, 99269, 99270, 99271, 99272, 99273, 99274, 99275, 99276, 99277, 99278, 99279, 99280, 99281, 99282, 99283, 99284, 99285, 99286, 99287], internal, eighthStatsEvidence, eighthStatsEvidence, rawEighth.connections, rawEighth.levels],
   ]) {
     const inputs = { connectionPath, levelPath, connections: sourceIndex(connections), levels: sourceIndex(levels) };
     for (const heroId of heroes) {
