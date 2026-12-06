@@ -161,4 +161,169 @@ export async function validateHero15SkillReferences(root=process.cwd()){
  }
  console.log('Hero 15 Skill reference validation: PASS (references=11; HeroDirect=1; JobLevelGotSkill=8; CentralDiscipline=2; no publication)');
 }
-if(process.argv[1]&&resolve(process.argv[1])===resolve('tools/validate-hero15-skill-references.mjs')) await validateHero15SkillReferences();
+
+// The CLI also checks the internal Normal JobLevel references for Heroes 3–7.
+const acquisitionCanonical = 'canonical/hero-job-level-skill-acquisition-references-internal.v1.json';
+const acquisitionEvidence = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json';
+const internalStatsEvidence = 'evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json';
+const primaryStatsLevels = 'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-6-8-raw-stats.v1.json';
+const primaryStatsConnections = 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-5-6-8.json';
+const acquisitionScope = 'Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3, 4, 5, 6, and 7 to ConfigDataSkillInfo.ID.';
+const acquisitionSource = {
+  repository: 'LuceatLuxVestra42/langrisser-future-guide',
+  commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
+  files: [
+    { path: 'data/configdata/ConfigDataHeroInfo.json', blob: '728daab3370f0c7779449663ea02e638677944d4', sha256: '2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b' },
+    { path: 'data/configdata/ConfigDataJobConnectionInfo.json', blob: 'cdad8d6fda6edd30c92fbcda53e0f63af1903139', sha256: '990009e6d751920173a7ec5aea47a8c89954aa7dacb7ef13c9ab40bbc6b6bb3a' },
+    { path: 'data/configdata/ConfigDataJobLevelInfo.json', blob: 'e9c978f78a96372db6e7b142512b69a8d0ab3182', sha256: '0f02531a2b4244683b6a56f7d7b8ce607bf454f324a45312f20569983d2ed948' },
+    { path: 'data/configdata/ConfigDataSkillInfo.json', blob: 'dbd7f8f94702bb43d2ceb0091e9755c9aebaed19', sha256: '2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741' },
+  ],
+};
+const acquisitionField = {
+  path: 'data/metadata/dump.cs', blob: '201bc8004792d13c52a26afc79f73e5ed8d1c2ac',
+  sha256: '15f2030df8a0d3f9363adfe67113b01065eb70166c13a08f04a96d5e5edb2e31',
+  field: 'ConfigDataJobLevelInfo.GotSkill_ID', fieldNumber: 28, resolver: 'm_gotSkillInfo',
+  endpoint: 'ConfigDataSkillInfo.ID', endpointFieldNumber: 2,
+  meaningSource: { path: 'data/hero-skill-acquisition-stage4-4.v1.json', blob: 'afdabed9f82a401f50ed344e5ee4877bbc024f9c', status: 'validated-review' },
+};
+const acquisitionHeroes = [3, 4, 5, 6, 7];
+// Positive source slots: [JobLevel ID, Skill ID, physical SkillInfo row].
+const acquisitionSlots = [
+  [312, 10113, 1816], [322, 10301, 1841], [332, 10102, 1807], [342, 5015, 1779],
+  [351, 11817, 3286], [353, 10207, 1828], [361, 12047, 2090], [363, 11749, 1991],
+  [412, 6004, 1800], [422, 6009, 1805], [432, 10811, 1926], [442, 6005, 1801],
+  [451, 10708, 1897], [453, 10840, 1948], [461, 10802, 1914], [463, 12046, 2089],
+  [502, 6003, 1799], [512, 10804, 1916], [522, 10838, 1947], [532, 5023, 1786],
+  [541, 10808, 1923], [543, 10815, 1931], [551, 6006, 1802], [553, 10803, 1915],
+  [602, 5020, 1783], [612, 10324, 1857], [622, 5003, 1768], [632, 5007, 1772],
+  [641, 10314, 1853], [643, 10328, 1860], [651, 11807, 3281], [653, 10302, 1843],
+  [702, 10204, 1824], [712, 5093, 1792], [722, 10206, 1826], [732, 10225, 1840],
+  [741, 11811, 3282], [743, 10211, 1832], [751, 10224, 1839], [753, 10209, 1830],
+];
+const acquisitionHashes = {
+  heroInfo: '6520fc9e5c7251a81ee3813ea68f86e5dbdfa116834bfaaf0ad07fc8aedf71ba',
+  connections: '69c2739f67a13af34fc607d9de49fd567ae8ef2ad4eb37884af2e8d280343157',
+  levelPositions: '4020e32f58a9370be113d92049876b62afd71be149d4d68891f8177f9f53bca0',
+  levels: '9e39e6c141f11fa293f22f58b9e763ea25e4c6e38a8e98fabfdc65d18efad2b0',
+  skills: '18d93c71a06ef064f350b1e5f9930cba03e69a86e81efd53210293b742c10fb0',
+  records: '7fbe046d0ce274204f25822382b0f080db02bdadd65b49130a69f3ecf8b0edbd',
+};
+const projectionHash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+async function validateInternalAcquisitions(root) {
+  const [canonical, evidence, registry, relations, primary, internal, primaryLevels, primaryConnections, internalPacket] =
+    await Promise.all([acquisitionCanonical, acquisitionEvidence, 'canonical/hero-identities.v1.json',
+      'canonical/hero-job-relations.v1.json', 'canonical/hero-job-level-raw-stats.v1.json',
+      'canonical/hero-job-level-raw-stats-internal.v1.json', primaryStatsLevels, primaryStatsConnections, internalStatsEvidence]
+      .map(path => read(root, path)));
+  exact(canonical, ['schemaVersion', 'scope', 'records'], 'Internal acquisition canonical');
+  exact(evidence, ['schemaVersion', 'source', 'fieldContract', 'heroInfo', 'connections', 'levels', 'skills'], 'Internal acquisition evidence');
+  check(canonical.schemaVersion === 1 && canonical.scope === acquisitionScope && evidence.schemaVersion === 1
+    && isDeepStrictEqual(evidence.source, acquisitionSource) && isDeepStrictEqual(evidence.fieldContract, acquisitionField),
+    'ACQUISITION_SOURCE', 'Internal GotSkill source or scope mismatch');
+  const { heroInfo, connections, levels, skills } = evidence;
+  check(isDeepStrictEqual(heroInfo.map(row => row.ID), acquisitionHeroes) &&
+    isDeepStrictEqual(registry.records.filter(row => acquisitionHeroes.includes(row.heroId)).map(row => row.heroId), acquisitionHeroes),
+    'ACQUISITION_HERO', 'Unexpected Normal Hero selection');
+  check(projectionHash(heroInfo) === acquisitionHashes.heroInfo, 'ACQUISITION_HERO', 'Normal HeroInfo excerpts changed');
+
+  // Resolve only the selected raw-stat population. Hero 6 uses the primary owner's ID locators.
+  const statsByLevel = new Map();
+  for (const [owner, heroIds] of [[primary, [6]], [internal, [3, 4, 5, 7]]]) {
+    for (const row of owner.records.filter(row => heroIds.includes(row.heroId))) {
+      check(!statsByLevel.has(row.jobLevelId), 'ACQUISITION_CONTEXT', 'Duplicate raw-stat JobLevel ' + row.jobLevelId);
+      statsByLevel.set(row.jobLevelId, row);
+    }
+  }
+  const sourceIndex = records => new Map(records.map((row, index) => [row.ID, { row, index }]));
+  const primaryInputs = { connections: sourceIndex(primaryConnections), levels: sourceIndex(primaryLevels.records) };
+  const internalInputs = { connections: sourceIndex(internalPacket.connections), levels: sourceIndex(internalPacket.levels) };
+  const providers = new Map([
+    [3, 'hero-job-connection-presentation-1-3-10-25'], [4, 'hero-job-connection-presentation-hero-4'],
+    [5, 'hero-job-connection-slice'], [6, 'hero-job-connection-slice'], [7, 'hero-job-connection-presentation-hero-7'],
+  ]);
+  const admittedConnections = [];
+  const admittedSlots = [];
+  for (const hero of heroInfo) {
+    const isPrimary = hero.ID === 6;
+    const inputs = isPrimary ? primaryInputs : internalInputs;
+    for (const id of [hero.JobConnection_ID, ...hero.UseableJobConnections_ID]) {
+      const connectionIndex = admittedConnections.length;
+      const connection = connections[connectionIndex];
+      const rawConnection = inputs.connections.get(id);
+      check(connection?.ID === id && connection.IsJobOpen === true && rawConnection?.row.IsJobOpen === true
+        && connection.Job_ID === rawConnection.row.Job_ID && (isPrimary || connection.recordIndex === rawConnection.row.recordIndex),
+        'ACQUISITION_CONTEXT', 'Normal JobConnection differs for ' + id);
+      const jobId = connection.Job_ID;
+      const matches = relations.records.filter(row => row.heroId === hero.ID && row.jobId === jobId);
+      const locator = 'evidence/source/jobs/' + providers.get(hero.ID) + '.v1.json#heroId=' + hero.ID + '&connectionId=' + id;
+      check(matches.length === 1 && matches[0].provenance === locator, 'ACQUISITION_CONTEXT', 'Normal Job attribution differs for ' + id);
+
+      const connectionLocator = isPrimary ? primaryStatsConnections + '#ID=' + id : internalStatsEvidence + '#/connections/' + rawConnection.index;
+      const sourceSlots = rawConnection.row.JobLevels_ID;
+      admittedConnections.push({ connection, sourceSlots });
+      for (const [slot, levelId] of sourceSlots.entries()) {
+        const rawLevel = inputs.levels.get(levelId);
+        check(rawLevel, 'ACQUISITION_CONTEXT', 'Raw-stat JobLevel evidence missing for ' + levelId);
+        const levelLocator = isPrimary ? primaryStatsLevels + '#ID=' + levelId : internalStatsEvidence + '#/levels/' + rawLevel.index;
+        const stats = statsByLevel.get(levelId);
+        check(stats?.heroId === hero.ID && stats.jobConnectionId === id && stats.jobId === jobId
+          && stats.provenance.jobLevel === levelLocator && stats.provenance.jobConnection === connectionLocator,
+          'ACQUISITION_CONTEXT', 'Raw-stat JobLevel attribution differs for ' + levelId);
+        admittedSlots.push({ heroId: hero.ID, jobId, connectionId: id, connectionIndex, slot, levelId, rawPhysicalIndex: rawLevel.row.recordIndex });
+      }
+    }
+  }
+  check(admittedSlots.length === statsByLevel.size, 'ACQUISITION_CONTEXT', 'Raw-stat JobLevel population differs');
+  check(admittedConnections.length === connections.length && admittedSlots.length === levels.length,
+    'ACQUISITION_SLOTS', 'Normal Connection and JobLevel populations differ');
+  for (const { connection, sourceSlots } of admittedConnections) {
+    check(isDeepStrictEqual(connection.JobLevels_ID, sourceSlots), 'ACQUISITION_SLOTS', 'Source slots differ for ' + connection.ID);
+  }
+  check(projectionHash(connections) === acquisitionHashes.connections, 'ACQUISITION_SLOTS', 'Physical Connection excerpts differ');
+  for (const [index, { heroId, levelId, rawPhysicalIndex }] of admittedSlots.entries()) {
+    check(levels[index]?.ID === levelId && (heroId === 6 || levels[index].recordIndex === rawPhysicalIndex), 'ACQUISITION_SLOTS', 'Missing or misplaced explicit JobLevel ' + levelId);
+  }
+  // The primary raw-stat owner supplies ID locators. Pin every physical position independently of GotSkill_ID.
+  check(projectionHash(levels.map(row => [row.ID, row.recordIndex])) === acquisitionHashes.levelPositions,
+    'ACQUISITION_SLOTS', 'Physical JobLevel positions differ from the source slots');
+
+  const byLevel = new Map(acquisitionSlots.map(([levelId, skillId]) => [levelId, skillId]));
+  for (const level of levels) {
+    check(Object.hasOwn(level, 'GotSkill_ID') === byLevel.has(level.ID) && level.GotSkill_ID === byLevel.get(level.ID),
+      'ACQUISITION_FIELD', 'Source GotSkill_ID differs at JobLevel ' + level.ID);
+  }
+  check(projectionHash(levels) === acquisitionHashes.levels, 'ACQUISITION_FIELD', 'JobLevel source fields differ');
+
+  const endpoints = sourceIndex(skills);
+  for (const [, skillId, physicalIndex] of acquisitionSlots) {
+    check(endpoints.get(skillId)?.row.recordIndex === physicalIndex, 'ACQUISITION_ENDPOINT', 'Physical SkillInfo row differs for ' + skillId);
+  }
+  check(projectionHash(skills) === acquisitionHashes.skills, 'ACQUISITION_ENDPOINT', 'SkillInfo source excerpts differ');
+
+  const expected = [];
+  for (const [levelIndex, context] of admittedSlots.entries()) {
+    const { heroId, jobId, connectionId, connectionIndex, slot, levelId } = context;
+    const level = levels[levelIndex];
+    if (!Object.hasOwn(level, 'GotSkill_ID')) continue;
+    const skillId = level.GotSkill_ID;
+    expected.push({
+      referenceKind: 'JOB_LEVEL_SKILL_ACQUISITION', heroId, jobConnectionId: connectionId, jobId,
+      jobLevelIndex: slot, jobLevelId: levelId, skillId, sourceField: acquisitionField.field, endpointNamespace: acquisitionField.endpoint,
+      provenance: {
+        connection: acquisitionEvidence + '#/connections/' + connectionIndex,
+        reference: acquisitionEvidence + '#/levels/' + levelIndex + '/GotSkill_ID',
+        endpoint: acquisitionEvidence + '#/skills/' + endpoints.get(skillId).index + '/ID',
+      },
+    });
+  }
+  check(isDeepStrictEqual(canonical.records, expected) && projectionHash(canonical.records) === acquisitionHashes.records,
+    'ACQUISITION_CANONICAL', 'Ordered internal canonical differs from GotSkill source references');
+  return { heroes: heroInfo.length, connections: admittedConnections.length, slots: admittedSlots.length, references: expected.length };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-hero15-skill-references.mjs')) {
+  await validateHero15SkillReferences();
+  const result = await validateInternalAcquisitions(process.cwd());
+  console.log(`Internal GotSkill references: PASS (Heroes=${result.heroes}, Connections=${result.connections}, slots=${result.slots}, references=${result.references})`);
+}

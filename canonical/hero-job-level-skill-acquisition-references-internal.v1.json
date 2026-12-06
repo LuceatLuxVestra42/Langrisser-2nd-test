@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "scope": "Internal raw GotSkill_ID references from the Normal JobLevel slots of Heroes 3, 4, 5, 6, and 7 to ConfigDataSkillInfo.ID.",
+  "records": [
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 3,
+      "jobConnectionId": 31,
+      "jobId": 101,
+      "jobLevelIndex": 1,
+      "jobLevelId": 312,
+      "skillId": 10113,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/1",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/3/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/12/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 3,
+      "jobConnectionId": 32,
+      "jobId": 302,
+      "jobLevelIndex": 1,
+      "jobLevelId": 322,
+      "skillId": 10301,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/2",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/6/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/20/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 3,
+      "jobConnectionId": 33,
+      "jobId": 102,
+      "jobLevelIndex": 1,
+      "jobLevelId": 332,
+      "skillId": 10102,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/3",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/10/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/11/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 3,
+      "jobConnectionId": 34,
+      "jobId": 603,
+      "jobLevelIndex": 1,
+      "jobLevelId": 342,
+      "skillId": 5015,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/4",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/14/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/2/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 3,
+      "jobConnectionId": 35,
+      "jobId": 104,
+      "jobLevelIndex": 0,
+      "jobLevelId": 351,
+      "skillId": 11817,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/5",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/17/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/39/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 3,
+      "jobConnectionId": 35,
+      "jobId": 104,
+      "jobLevelIndex": 2,
+      "jobLevelId": 353,
+      "skillId": 10207,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/5",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/19/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/15/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 3,
+      "jobConnectionId": 36,
+      "jobId": 605,
+      "jobLevelIndex": 0,
+      "jobLevelId": 361,
+      "skillId": 12047,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/6",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/22/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/36/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 3,
+      "jobConnectionId": 36,
+      "jobId": 605,
+      "jobLevelIndex": 2,
+      "jobLevelId": 363,
+      "skillId": 11749,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/6",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/24/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/34/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 4,
+      "jobConnectionId": 41,
+      "jobId": 802,
+      "jobLevelIndex": 1,
+      "jobLevelId": 412,
+      "skillId": 6004,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/8",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/30/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/7/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 4,
+      "jobConnectionId": 42,
+      "jobId": 803,
+      "jobLevelIndex": 1,
+      "jobLevelId": 422,
+      "skillId": 6009,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/9",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/33/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/10/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 4,
+      "jobConnectionId": 43,
+      "jobId": 805,
+      "jobLevelIndex": 1,
+      "jobLevelId": 432,
+      "skillId": 10811,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/10",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/37/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/30/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 4,
+      "jobConnectionId": 44,
+      "jobId": 806,
+      "jobLevelIndex": 1,
+      "jobLevelId": 442,
+      "skillId": 6005,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/11",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/41/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/8/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 4,
+      "jobConnectionId": 45,
+      "jobId": 810,
+      "jobLevelIndex": 0,
+      "jobLevelId": 451,
+      "skillId": 10708,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/12",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/44/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/25/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 4,
+      "jobConnectionId": 45,
+      "jobId": 810,
+      "jobLevelIndex": 2,
+      "jobLevelId": 453,
+      "skillId": 10840,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/12",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/46/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/33/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 4,
+      "jobConnectionId": 46,
+      "jobId": 808,
+      "jobLevelIndex": 0,
+      "jobLevelId": 461,
+      "skillId": 10802,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/13",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/49/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/26/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 4,
+      "jobConnectionId": 46,
+      "jobId": 808,
+      "jobLevelIndex": 2,
+      "jobLevelId": 463,
+      "skillId": 12046,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/13",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/51/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/35/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 5,
+      "jobConnectionId": 50,
+      "jobId": 817,
+      "jobLevelIndex": 1,
+      "jobLevelId": 502,
+      "skillId": 6003,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/14",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/55/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/6/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 5,
+      "jobConnectionId": 51,
+      "jobId": 806,
+      "jobLevelIndex": 1,
+      "jobLevelId": 512,
+      "skillId": 10804,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/15",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/58/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/28/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 5,
+      "jobConnectionId": 52,
+      "jobId": 807,
+      "jobLevelIndex": 1,
+      "jobLevelId": 522,
+      "skillId": 10838,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/16",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/62/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/32/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 5,
+      "jobConnectionId": 53,
+      "jobId": 803,
+      "jobLevelIndex": 1,
+      "jobLevelId": 532,
+      "skillId": 5023,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/17",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/66/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/4/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 5,
+      "jobConnectionId": 54,
+      "jobId": 812,
+      "jobLevelIndex": 0,
+      "jobLevelId": 541,
+      "skillId": 10808,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/18",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/69/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/29/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 5,
+      "jobConnectionId": 54,
+      "jobId": 812,
+      "jobLevelIndex": 2,
+      "jobLevelId": 543,
+      "skillId": 10815,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/18",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/71/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/31/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 5,
+      "jobConnectionId": 55,
+      "jobId": 813,
+      "jobLevelIndex": 0,
+      "jobLevelId": 551,
+      "skillId": 6006,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/19",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/74/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/9/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 5,
+      "jobConnectionId": 55,
+      "jobId": 813,
+      "jobLevelIndex": 2,
+      "jobLevelId": 553,
+      "skillId": 10803,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/19",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/76/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/27/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 6,
+      "jobConnectionId": 60,
+      "jobId": 301,
+      "jobLevelIndex": 1,
+      "jobLevelId": 602,
+      "skillId": 5020,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/20",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/80/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/3/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 6,
+      "jobConnectionId": 61,
+      "jobId": 303,
+      "jobLevelIndex": 1,
+      "jobLevelId": 612,
+      "skillId": 10324,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/21",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/83/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/23/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 6,
+      "jobConnectionId": 62,
+      "jobId": 302,
+      "jobLevelIndex": 1,
+      "jobLevelId": 622,
+      "skillId": 5003,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/22",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/87/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/0/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 6,
+      "jobConnectionId": 63,
+      "jobId": 202,
+      "jobLevelIndex": 1,
+      "jobLevelId": 632,
+      "skillId": 5007,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/23",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/91/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/1/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 6,
+      "jobConnectionId": 64,
+      "jobId": 307,
+      "jobLevelIndex": 0,
+      "jobLevelId": 641,
+      "skillId": 10314,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/24",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/94/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/22/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 6,
+      "jobConnectionId": 64,
+      "jobId": 307,
+      "jobLevelIndex": 2,
+      "jobLevelId": 643,
+      "skillId": 10328,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/24",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/96/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/24/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 6,
+      "jobConnectionId": 65,
+      "jobId": 306,
+      "jobLevelIndex": 0,
+      "jobLevelId": 651,
+      "skillId": 11807,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/25",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/99/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/37/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 6,
+      "jobConnectionId": 65,
+      "jobId": 306,
+      "jobLevelIndex": 2,
+      "jobLevelId": 653,
+      "skillId": 10302,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/25",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/101/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/21/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 7,
+      "jobConnectionId": 70,
+      "jobId": 201,
+      "jobLevelIndex": 1,
+      "jobLevelId": 702,
+      "skillId": 10204,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/26",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/105/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/13/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 7,
+      "jobConnectionId": 71,
+      "jobId": 202,
+      "jobLevelIndex": 1,
+      "jobLevelId": 712,
+      "skillId": 5093,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/27",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/108/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/5/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 7,
+      "jobConnectionId": 72,
+      "jobId": 203,
+      "jobLevelIndex": 1,
+      "jobLevelId": 722,
+      "skillId": 10206,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/28",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/112/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/14/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 7,
+      "jobConnectionId": 73,
+      "jobId": 102,
+      "jobLevelIndex": 1,
+      "jobLevelId": 732,
+      "skillId": 10225,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/29",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/116/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/19/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 7,
+      "jobConnectionId": 74,
+      "jobId": 205,
+      "jobLevelIndex": 0,
+      "jobLevelId": 741,
+      "skillId": 11811,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/30",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/119/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/38/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 7,
+      "jobConnectionId": 74,
+      "jobId": 205,
+      "jobLevelIndex": 2,
+      "jobLevelId": 743,
+      "skillId": 10211,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/30",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/121/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/17/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 7,
+      "jobConnectionId": 75,
+      "jobId": 208,
+      "jobLevelIndex": 0,
+      "jobLevelId": 751,
+      "skillId": 10224,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/31",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/124/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/18/ID"
+      }
+    },
+    {
+      "referenceKind": "JOB_LEVEL_SKILL_ACQUISITION",
+      "heroId": 7,
+      "jobConnectionId": 75,
+      "jobId": 208,
+      "jobLevelIndex": 2,
+      "jobLevelId": 753,
+      "skillId": 10209,
+      "sourceField": "ConfigDataJobLevelInfo.GotSkill_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "connection": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/connections/31",
+        "reference": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/levels/126/GotSkill_ID",
+        "endpoint": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json#/skills/16/ID"
+      }
+    }
+  ]
+}

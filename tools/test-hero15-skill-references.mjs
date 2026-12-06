@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -6,7 +7,13 @@ import { dirname, join } from 'node:path';
 
 const source=process.cwd(),temp=await mkdtemp(join(tmpdir(),'hero15-skill-references-')),repo=join(temp,'repo');
 const centralEvidence='evidence/source/configdata/hero-15-central-discipline-skill.v1.json';
+const acquisitionCanonical = 'canonical/hero-job-level-skill-acquisition-references-internal.v1.json';
+const acquisitionEvidence = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json';
 const paths=[
+ acquisitionCanonical, acquisitionEvidence, 'canonical/hero-job-level-raw-stats-internal.v1.json',
+ 'evidence/source/configdata/hero-job-level-raw-stats-normal-3-4-5-7-9.v1.json',
+ 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-5-6-8.json',
+ 'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-6-8-raw-stats.v1.json',
  'evidence/source/configdata/hero-16-central-discipline-skill.v1.json', centralEvidence,'canonical/hero-identities.v1.json',
  'evidence/source/jobs/hero15-job-skill-references.v1.json',
  'evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json',
@@ -21,7 +28,8 @@ const pass=(r,label)=>{if(r.error||r.signal||r.status!==0)throw new Error(`${lab
 const reject=(r,label,pattern)=>{if(r.error||r.signal||r.status===0)throw new Error(`${label} accepted: ${r.error?.message||r.stdout}`);assert.match(`${r.stdout}\n${r.stderr}`,pattern,label)};
 async function mutate(path,fn,label,pattern){const f=join(repo,path),original=await readFile(f,'utf8');try{const value=JSON.parse(original);fn(value);await writeFile(f,`${JSON.stringify(value,null,2)}\n`);reject(run(),label,pattern)}finally{await writeFile(f,original)}}
 try{
- pass(run(),'valid 11-reference fixture');
+ const baseline = run();
+ pass(baseline, 'valid 11-reference fixture');
  const c='canonical/hero-skill-references.v1.json',e='evidence/source/jobs/hero15-job-skill-references.v1.json',s='canonical/skills.v1.json',talent='canonical/hero-talent-star-skills.v1.json',jobs='canonical/hero-job-relations.v1.json',stats='canonical/hero-job-level-raw-stats.v1.json';
  await mutate(c,v=>{v.records[0].heroId=8},'wrong Hero ID',/\[CANONICAL\]/);
  await mutate(c,v=>{v.records[1].jobConnectionId=155},'wrong JobConnection ID',/\[CANONICAL\]/);
@@ -54,4 +62,51 @@ try{
  await mutate(s,v=>{v.records=v.records.filter(row=>row.skillId!==90089)},'missing Central Discipline Skill identity',/\[CENTRAL_ENDPOINT\]/);
  await mutate(c,v=>{v.records.pop()},'missing Hero 16 reference',/\[CANONICAL\]/);
  console.log('Hero Skill reference tests: PASS (11 references, 29 negative controls)');
+ assert.match(baseline.stdout, /Internal GotSkill references: PASS \(Heroes=5, Connections=32, slots=129, references=40\)/);
+ for (const path of [acquisitionCanonical, acquisitionEvidence]) {
+   const target = join(repo, path);
+   await rm(target);
+   try {
+     const result = run();
+     reject(result, 'missing ' + path, /ENOENT/);
+     assert.ok(result.stderr.includes(target), 'Expected required read of ' + path);
+   } finally {
+     await cp(join(source, path), target);
+   }
+ }
+ await mutate(acquisitionEvidence, input => {
+   input.heroInfo[0].ID = 8;
+ }, 'unauthorized Hero', /\[ACQUISITION_HERO\]/);
+ await mutate(acquisitionEvidence, input => {
+   const connection = input.connections.find(row => row.ID === 31);
+   assert.deepEqual(connection.JobLevels_ID, [311, 312, 313]);
+   connection.JobLevels_ID.pop();
+ }, 'omitted explicit slot', /\[ACQUISITION_SLOTS\].*31/);
+ await mutate(acquisitionEvidence, input => {
+   const from = input.levels.find(row => row.ID === 312);
+   const to = input.levels.find(row => row.ID === 313);
+   assert.equal(from.GotSkill_ID, 10113);
+   assert.ok(!Object.hasOwn(to, 'GotSkill_ID'));
+   to.GotSkill_ID = from.GotSkill_ID;
+   delete from.GotSkill_ID;
+ }, 'skill moved to another equal-threshold slot', /\[ACQUISITION_FIELD\].*312/);
+ await mutate(acquisitionEvidence, input => {
+   const endpoint = input.skills.find(row => row.ID === 10113);
+   assert.equal(endpoint.recordIndex, 1816);
+   endpoint.recordIndex = 1807;
+ }, 'wrong physical SkillInfo row', /\[ACQUISITION_ENDPOINT\].*10113/);
+ await mutate(acquisitionCanonical, input => {
+   const record = input.records.find(row => row.jobLevelId === 312);
+   assert.equal(record.skillId, 10113);
+   record.skillId = 10102;
+ }, 'canonical endpoint switched to another admitted skill', /\[ACQUISITION_CANONICAL\]/);
+ for (const [path, hash] of [
+   [c, 'c2b09e575567f02e6a6dae9018ef56462867b0d8955f1e10b72894e864ef3c05'],
+   [s, 'fa2c4d94b651673e0338fc843e9802943d09ec76849a0fa15b62964a695f4f8b'],
+   ['canonical/hero-16-ordinary-skills.v1.json', '8a026af3117e2bf874fbfc171c34fc2ffd5e9ac99a65fb80c6211baf4f9da098'],
+   ['generated/hero-15-skill-detail-internal.v1.json', '27f12960aff3a141a4443939b024f81afe0097b3eb55f13f919ecf562748f400'],
+ ]) {
+   assert.equal(createHash('sha256').update(await readFile(join(source, path))).digest('hex'), hash, path);
+ }
+ console.log('Internal GotSkill reference tests: PASS (7 negative controls)');
 }finally{await rm(temp,{recursive:true,force:true})}
