@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Direct prerequisite JobConnection edges for Hero 15 and five selected Hero 16 paths, derived from exact ConfigDataJobConnectionInfo.PreJobConnectionList references; no reachability or UI publication. Includes internal direct prerequisites for Normal Heroes 3–14 and 17–34. Includes internal direct prerequisites for Normal Heroes 35–45, 47–49 and 51–66.",
+  "scope": "Direct prerequisite JobConnection edges for Hero 15 and five selected Hero 16 paths, derived from exact ConfigDataJobConnectionInfo.PreJobConnectionList references; no reachability or UI publication. Includes internal direct prerequisites for Normal Heroes 3–14 and 17–34. Includes internal direct prerequisites for Normal Heroes 35–45, 47–49 and 51–66. Includes internal direct prerequisites for Normal Heroes 67, 69–89 and 91–98.",
   "records": [
     {
       "heroId": 15,
@@ -2393,6 +2393,998 @@
       "successorConnectionId": 665,
       "successorJobId": 218,
       "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/404/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 67,
+      "predecessorConnectionId": 670,
+      "predecessorJobId": 1101,
+      "successorConnectionId": 671,
+      "successorJobId": 602,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/406/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 67,
+      "predecessorConnectionId": 670,
+      "predecessorJobId": 1101,
+      "successorConnectionId": 672,
+      "successorJobId": 1103,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/407/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 67,
+      "predecessorConnectionId": 670,
+      "predecessorJobId": 1101,
+      "successorConnectionId": 673,
+      "successorJobId": 502,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/408/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 67,
+      "predecessorConnectionId": 671,
+      "predecessorJobId": 602,
+      "successorConnectionId": 674,
+      "successorJobId": 604,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/409/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 67,
+      "predecessorConnectionId": 672,
+      "predecessorJobId": 1103,
+      "successorConnectionId": 675,
+      "successorJobId": 1105,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/410/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 69,
+      "predecessorConnectionId": 690,
+      "predecessorJobId": 106,
+      "successorConnectionId": 691,
+      "successorJobId": 103,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/413/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 69,
+      "predecessorConnectionId": 690,
+      "predecessorJobId": 106,
+      "successorConnectionId": 692,
+      "successorJobId": 102,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/414/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 69,
+      "predecessorConnectionId": 691,
+      "predecessorJobId": 103,
+      "successorConnectionId": 693,
+      "successorJobId": 107,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/415/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 69,
+      "predecessorConnectionId": 692,
+      "predecessorJobId": 102,
+      "successorConnectionId": 694,
+      "successorJobId": 108,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/416/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 70,
+      "predecessorConnectionId": 700,
+      "predecessorJobId": 1101,
+      "successorConnectionId": 701,
+      "successorJobId": 1107,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/418/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 70,
+      "predecessorConnectionId": 700,
+      "predecessorJobId": 1101,
+      "successorConnectionId": 702,
+      "successorJobId": 1102,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/419/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 70,
+      "predecessorConnectionId": 701,
+      "predecessorJobId": 1107,
+      "successorConnectionId": 703,
+      "successorJobId": 1106,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/420/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 70,
+      "predecessorConnectionId": 702,
+      "predecessorJobId": 1102,
+      "successorConnectionId": 704,
+      "successorJobId": 1104,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/421/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 71,
+      "predecessorConnectionId": 710,
+      "predecessorJobId": 701,
+      "successorConnectionId": 711,
+      "successorJobId": 702,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/423/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 71,
+      "predecessorConnectionId": 710,
+      "predecessorJobId": 701,
+      "successorConnectionId": 712,
+      "successorJobId": 1016,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/424/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 71,
+      "predecessorConnectionId": 711,
+      "predecessorJobId": 702,
+      "successorConnectionId": 713,
+      "successorJobId": 704,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/425/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 71,
+      "predecessorConnectionId": 712,
+      "predecessorJobId": 1016,
+      "successorConnectionId": 714,
+      "successorJobId": 1017,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/426/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 72,
+      "predecessorConnectionId": 720,
+      "predecessorJobId": 201,
+      "successorConnectionId": 721,
+      "successorJobId": 202,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/428/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 72,
+      "predecessorConnectionId": 720,
+      "predecessorJobId": 201,
+      "successorConnectionId": 722,
+      "successorJobId": 210,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/429/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 72,
+      "predecessorConnectionId": 721,
+      "predecessorJobId": 202,
+      "successorConnectionId": 723,
+      "successorJobId": 212,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/430/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 72,
+      "predecessorConnectionId": 722,
+      "predecessorJobId": 210,
+      "successorConnectionId": 724,
+      "successorJobId": 211,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/431/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 73,
+      "predecessorConnectionId": 730,
+      "predecessorJobId": 611,
+      "successorConnectionId": 731,
+      "successorJobId": 607,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/433/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 73,
+      "predecessorConnectionId": 730,
+      "predecessorJobId": 611,
+      "successorConnectionId": 732,
+      "successorJobId": 608,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/434/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 73,
+      "predecessorConnectionId": 731,
+      "predecessorJobId": 607,
+      "successorConnectionId": 733,
+      "successorJobId": 609,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/435/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 73,
+      "predecessorConnectionId": 732,
+      "predecessorJobId": 608,
+      "successorConnectionId": 734,
+      "successorJobId": 610,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/436/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 74,
+      "predecessorConnectionId": 740,
+      "predecessorJobId": 817,
+      "successorConnectionId": 741,
+      "successorJobId": 807,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/438/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 74,
+      "predecessorConnectionId": 740,
+      "predecessorJobId": 817,
+      "successorConnectionId": 742,
+      "successorJobId": 820,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/439/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 74,
+      "predecessorConnectionId": 741,
+      "predecessorJobId": 807,
+      "successorConnectionId": 743,
+      "successorJobId": 812,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/440/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 74,
+      "predecessorConnectionId": 742,
+      "predecessorJobId": 820,
+      "successorConnectionId": 744,
+      "successorJobId": 821,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/441/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 75,
+      "predecessorConnectionId": 750,
+      "predecessorJobId": 723,
+      "successorConnectionId": 751,
+      "successorJobId": 228,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/443/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 75,
+      "predecessorConnectionId": 750,
+      "predecessorJobId": 723,
+      "successorConnectionId": 752,
+      "successorJobId": 724,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/444/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 75,
+      "predecessorConnectionId": 751,
+      "predecessorJobId": 228,
+      "successorConnectionId": 753,
+      "successorJobId": 229,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/445/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 75,
+      "predecessorConnectionId": 752,
+      "predecessorJobId": 724,
+      "successorConnectionId": 754,
+      "successorJobId": 725,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/446/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 76,
+      "predecessorConnectionId": 760,
+      "predecessorJobId": 301,
+      "successorConnectionId": 761,
+      "successorJobId": 403,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/448/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 76,
+      "predecessorConnectionId": 760,
+      "predecessorJobId": 301,
+      "successorConnectionId": 762,
+      "successorJobId": 302,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/449/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 76,
+      "predecessorConnectionId": 761,
+      "predecessorJobId": 403,
+      "successorConnectionId": 763,
+      "successorJobId": 405,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/450/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 76,
+      "predecessorConnectionId": 762,
+      "predecessorJobId": 302,
+      "successorConnectionId": 764,
+      "successorJobId": 306,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/451/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 77,
+      "predecessorConnectionId": 770,
+      "predecessorJobId": 201,
+      "successorConnectionId": 771,
+      "successorJobId": 202,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/453/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 77,
+      "predecessorConnectionId": 770,
+      "predecessorJobId": 201,
+      "successorConnectionId": 772,
+      "successorJobId": 302,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/454/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 77,
+      "predecessorConnectionId": 771,
+      "predecessorJobId": 202,
+      "successorConnectionId": 773,
+      "successorJobId": 206,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/455/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 77,
+      "predecessorConnectionId": 772,
+      "predecessorJobId": 302,
+      "successorConnectionId": 774,
+      "successorJobId": 307,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/456/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 78,
+      "predecessorConnectionId": 780,
+      "predecessorJobId": 1101,
+      "successorConnectionId": 781,
+      "successorJobId": 602,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/458/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 78,
+      "predecessorConnectionId": 780,
+      "predecessorJobId": 1101,
+      "successorConnectionId": 782,
+      "successorJobId": 1117,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/459/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 78,
+      "predecessorConnectionId": 781,
+      "predecessorJobId": 602,
+      "successorConnectionId": 783,
+      "successorJobId": 604,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/460/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 78,
+      "predecessorConnectionId": 782,
+      "predecessorJobId": 1117,
+      "successorConnectionId": 784,
+      "successorJobId": 1118,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/461/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 79,
+      "predecessorConnectionId": 790,
+      "predecessorJobId": 201,
+      "successorConnectionId": 791,
+      "successorJobId": 354,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/463/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 79,
+      "predecessorConnectionId": 790,
+      "predecessorJobId": 201,
+      "successorConnectionId": 792,
+      "successorJobId": 216,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/464/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 79,
+      "predecessorConnectionId": 791,
+      "predecessorJobId": 354,
+      "successorConnectionId": 793,
+      "successorJobId": 355,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/465/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 79,
+      "predecessorConnectionId": 792,
+      "predecessorJobId": 216,
+      "successorConnectionId": 794,
+      "successorJobId": 217,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/466/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 80,
+      "predecessorConnectionId": 800,
+      "predecessorJobId": 101,
+      "successorConnectionId": 801,
+      "successorJobId": 356,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/468/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 80,
+      "predecessorConnectionId": 800,
+      "predecessorJobId": 101,
+      "successorConnectionId": 802,
+      "successorJobId": 109,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/469/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 80,
+      "predecessorConnectionId": 801,
+      "predecessorJobId": 356,
+      "successorConnectionId": 803,
+      "successorJobId": 357,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/470/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 80,
+      "predecessorConnectionId": 802,
+      "predecessorJobId": 109,
+      "successorConnectionId": 804,
+      "successorJobId": 110,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/471/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 81,
+      "predecessorConnectionId": 810,
+      "predecessorJobId": 802,
+      "successorConnectionId": 811,
+      "successorJobId": 827,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/473/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 81,
+      "predecessorConnectionId": 810,
+      "predecessorJobId": 802,
+      "successorConnectionId": 812,
+      "successorJobId": 358,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/474/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 81,
+      "predecessorConnectionId": 811,
+      "predecessorJobId": 827,
+      "successorConnectionId": 813,
+      "successorJobId": 828,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/475/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 81,
+      "predecessorConnectionId": 812,
+      "predecessorJobId": 358,
+      "successorConnectionId": 814,
+      "successorJobId": 359,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/476/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 82,
+      "predecessorConnectionId": 820,
+      "predecessorJobId": 222,
+      "successorConnectionId": 821,
+      "successorJobId": 831,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/478/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 82,
+      "predecessorConnectionId": 820,
+      "predecessorJobId": 222,
+      "successorConnectionId": 822,
+      "successorJobId": 1018,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/479/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 82,
+      "predecessorConnectionId": 821,
+      "predecessorJobId": 831,
+      "successorConnectionId": 823,
+      "successorJobId": 832,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/480/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 82,
+      "predecessorConnectionId": 822,
+      "predecessorJobId": 1018,
+      "successorConnectionId": 824,
+      "successorJobId": 1019,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/481/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 83,
+      "predecessorConnectionId": 830,
+      "predecessorJobId": 1109,
+      "successorConnectionId": 831,
+      "successorJobId": 1110,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/483/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 83,
+      "predecessorConnectionId": 830,
+      "predecessorJobId": 1109,
+      "successorConnectionId": 832,
+      "successorJobId": 1020,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/484/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 83,
+      "predecessorConnectionId": 831,
+      "predecessorJobId": 1110,
+      "successorConnectionId": 833,
+      "successorJobId": 1111,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/485/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 83,
+      "predecessorConnectionId": 832,
+      "predecessorJobId": 1020,
+      "successorConnectionId": 834,
+      "successorJobId": 1021,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/486/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 84,
+      "predecessorConnectionId": 840,
+      "predecessorJobId": 1022,
+      "successorConnectionId": 841,
+      "successorJobId": 1023,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/488/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 84,
+      "predecessorConnectionId": 840,
+      "predecessorJobId": 1022,
+      "successorConnectionId": 842,
+      "successorJobId": 717,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/489/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 84,
+      "predecessorConnectionId": 841,
+      "predecessorJobId": 1023,
+      "successorConnectionId": 843,
+      "successorJobId": 1024,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/490/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 84,
+      "predecessorConnectionId": 842,
+      "predecessorJobId": 717,
+      "successorConnectionId": 844,
+      "successorJobId": 718,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/491/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 85,
+      "predecessorConnectionId": 850,
+      "predecessorJobId": 360,
+      "successorConnectionId": 851,
+      "successorJobId": 1025,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/493/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 85,
+      "predecessorConnectionId": 850,
+      "predecessorJobId": 360,
+      "successorConnectionId": 852,
+      "successorJobId": 361,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/494/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 85,
+      "predecessorConnectionId": 851,
+      "predecessorJobId": 1025,
+      "successorConnectionId": 853,
+      "successorJobId": 1026,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/495/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 85,
+      "predecessorConnectionId": 852,
+      "predecessorJobId": 361,
+      "successorConnectionId": 854,
+      "successorJobId": 362,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/496/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 86,
+      "predecessorConnectionId": 860,
+      "predecessorJobId": 225,
+      "successorConnectionId": 861,
+      "successorJobId": 223,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/498/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 86,
+      "predecessorConnectionId": 860,
+      "predecessorJobId": 225,
+      "successorConnectionId": 862,
+      "successorJobId": 111,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/499/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 86,
+      "predecessorConnectionId": 861,
+      "predecessorJobId": 223,
+      "successorConnectionId": 863,
+      "successorJobId": 224,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/500/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 86,
+      "predecessorConnectionId": 862,
+      "predecessorJobId": 111,
+      "successorConnectionId": 864,
+      "successorJobId": 112,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/501/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 87,
+      "predecessorConnectionId": 870,
+      "predecessorJobId": 201,
+      "successorConnectionId": 871,
+      "successorJobId": 203,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/503/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 87,
+      "predecessorConnectionId": 870,
+      "predecessorJobId": 201,
+      "successorConnectionId": 872,
+      "successorJobId": 202,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/504/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 87,
+      "predecessorConnectionId": 870,
+      "predecessorJobId": 201,
+      "successorConnectionId": 873,
+      "successorJobId": 302,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/505/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 87,
+      "predecessorConnectionId": 871,
+      "predecessorJobId": 203,
+      "successorConnectionId": 874,
+      "successorJobId": 226,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/506/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 87,
+      "predecessorConnectionId": 872,
+      "predecessorJobId": 202,
+      "successorConnectionId": 875,
+      "successorJobId": 204,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/507/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 88,
+      "predecessorConnectionId": 880,
+      "predecessorJobId": 601,
+      "successorConnectionId": 881,
+      "successorJobId": 612,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/509/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 88,
+      "predecessorConnectionId": 880,
+      "predecessorJobId": 601,
+      "successorConnectionId": 882,
+      "successorJobId": 602,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/510/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 88,
+      "predecessorConnectionId": 881,
+      "predecessorJobId": 612,
+      "successorConnectionId": 883,
+      "successorJobId": 613,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/511/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 88,
+      "predecessorConnectionId": 882,
+      "predecessorJobId": 602,
+      "successorConnectionId": 884,
+      "successorJobId": 604,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/512/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 89,
+      "predecessorConnectionId": 890,
+      "predecessorJobId": 219,
+      "successorConnectionId": 891,
+      "successorJobId": 220,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/514/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 89,
+      "predecessorConnectionId": 890,
+      "predecessorJobId": 219,
+      "successorConnectionId": 892,
+      "successorJobId": 829,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/515/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 89,
+      "predecessorConnectionId": 891,
+      "predecessorJobId": 220,
+      "successorConnectionId": 893,
+      "successorJobId": 221,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/516/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 89,
+      "predecessorConnectionId": 892,
+      "predecessorJobId": 829,
+      "successorConnectionId": 894,
+      "successorJobId": 830,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/517/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 91,
+      "predecessorConnectionId": 910,
+      "predecessorJobId": 113,
+      "successorConnectionId": 911,
+      "successorJobId": 114,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/520/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 91,
+      "predecessorConnectionId": 910,
+      "predecessorJobId": 113,
+      "successorConnectionId": 912,
+      "successorJobId": 804,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/521/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 91,
+      "predecessorConnectionId": 910,
+      "predecessorJobId": 113,
+      "successorConnectionId": 913,
+      "successorJobId": 1103,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/522/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 91,
+      "predecessorConnectionId": 911,
+      "predecessorJobId": 114,
+      "successorConnectionId": 914,
+      "successorJobId": 115,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/523/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 91,
+      "predecessorConnectionId": 912,
+      "predecessorJobId": 804,
+      "successorConnectionId": 915,
+      "successorJobId": 809,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/524/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 92,
+      "predecessorConnectionId": 920,
+      "predecessorJobId": 701,
+      "successorConnectionId": 921,
+      "successorJobId": 803,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/526/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 92,
+      "predecessorConnectionId": 920,
+      "predecessorJobId": 701,
+      "successorConnectionId": 922,
+      "successorJobId": 805,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/527/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 92,
+      "predecessorConnectionId": 920,
+      "predecessorJobId": 701,
+      "successorConnectionId": 923,
+      "successorJobId": 702,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/528/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 92,
+      "predecessorConnectionId": 922,
+      "predecessorJobId": 805,
+      "successorConnectionId": 924,
+      "successorJobId": 810,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/529/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 92,
+      "predecessorConnectionId": 923,
+      "predecessorJobId": 702,
+      "successorConnectionId": 925,
+      "successorJobId": 704,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/530/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 93,
+      "predecessorConnectionId": 930,
+      "predecessorJobId": 363,
+      "successorConnectionId": 931,
+      "successorJobId": 364,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/532/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 93,
+      "predecessorConnectionId": 930,
+      "predecessorJobId": 363,
+      "successorConnectionId": 932,
+      "successorJobId": 351,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/533/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 93,
+      "predecessorConnectionId": 931,
+      "predecessorJobId": 364,
+      "successorConnectionId": 933,
+      "successorJobId": 365,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/534/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 93,
+      "predecessorConnectionId": 932,
+      "predecessorJobId": 351,
+      "successorConnectionId": 934,
+      "successorJobId": 352,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/535/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 94,
+      "predecessorConnectionId": 940,
+      "predecessorJobId": 720,
+      "successorConnectionId": 941,
+      "successorJobId": 721,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/537/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 94,
+      "predecessorConnectionId": 940,
+      "predecessorJobId": 720,
+      "successorConnectionId": 942,
+      "successorJobId": 366,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/538/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 94,
+      "predecessorConnectionId": 941,
+      "predecessorJobId": 721,
+      "successorConnectionId": 943,
+      "successorJobId": 722,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/539/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 94,
+      "predecessorConnectionId": 942,
+      "predecessorJobId": 366,
+      "successorConnectionId": 944,
+      "successorJobId": 367,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/540/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 95,
+      "predecessorConnectionId": 950,
+      "predecessorJobId": 1101,
+      "successorConnectionId": 951,
+      "successorJobId": 1103,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/542/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 95,
+      "predecessorConnectionId": 950,
+      "predecessorJobId": 1101,
+      "successorConnectionId": 952,
+      "successorJobId": 1115,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/543/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 95,
+      "predecessorConnectionId": 951,
+      "predecessorJobId": 1103,
+      "successorConnectionId": 953,
+      "successorJobId": 1105,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/544/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 95,
+      "predecessorConnectionId": 952,
+      "predecessorJobId": 1115,
+      "successorConnectionId": 954,
+      "successorJobId": 1116,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/545/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 96,
+      "predecessorConnectionId": 960,
+      "predecessorJobId": 802,
+      "successorConnectionId": 961,
+      "successorJobId": 702,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/547/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 96,
+      "predecessorConnectionId": 960,
+      "predecessorJobId": 802,
+      "successorConnectionId": 962,
+      "successorJobId": 806,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/548/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 96,
+      "predecessorConnectionId": 961,
+      "predecessorJobId": 702,
+      "successorConnectionId": 963,
+      "successorJobId": 704,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/549/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 96,
+      "predecessorConnectionId": 962,
+      "predecessorJobId": 806,
+      "successorConnectionId": 964,
+      "successorJobId": 813,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/550/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 97,
+      "predecessorConnectionId": 970,
+      "predecessorJobId": 506,
+      "successorConnectionId": 971,
+      "successorJobId": 103,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/552/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 97,
+      "predecessorConnectionId": 970,
+      "predecessorJobId": 506,
+      "successorConnectionId": 972,
+      "successorJobId": 502,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/553/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 97,
+      "predecessorConnectionId": 971,
+      "predecessorJobId": 103,
+      "successorConnectionId": 973,
+      "successorJobId": 105,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/554/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 97,
+      "predecessorConnectionId": 972,
+      "predecessorJobId": 502,
+      "successorConnectionId": 974,
+      "successorJobId": 503,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/555/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 98,
+      "predecessorConnectionId": 980,
+      "predecessorJobId": 409,
+      "successorConnectionId": 981,
+      "successorJobId": 1036,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/557/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 98,
+      "predecessorConnectionId": 980,
+      "predecessorJobId": 409,
+      "successorConnectionId": 982,
+      "successorJobId": 410,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/558/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 98,
+      "predecessorConnectionId": 981,
+      "predecessorJobId": 1036,
+      "successorConnectionId": 983,
+      "successorJobId": 1037,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/559/PreJobConnectionList/0"
+    },
+    {
+      "heroId": 98,
+      "predecessorConnectionId": 982,
+      "predecessorJobId": 410,
+      "successorConnectionId": 984,
+      "successorJobId": 411,
+      "sourceLocator": "data/configdata/ConfigDataJobConnectionInfo.json#/560/PreJobConnectionList/0"
     }
   ]
 }
