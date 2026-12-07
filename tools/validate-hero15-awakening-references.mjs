@@ -130,7 +130,7 @@ export function validateHero15AwakeningReferencesData({ evidence, canonical }) {
 const PILOT_PATH = 'evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json';
 const NEXT_PATH = 'evidence/source/awakening/hero-awakening-references-1-3-5-6-7.v1.json';
 const REGISTRY_PATH = 'canonical/hero-identities.v1.json';
-const OWNER_SCOPE = 'Internal source-linked Awakening references for Heroes 15, 4, 19, 44, 1, 3, 5, 6, and 7. Stage, Skill, and Goods values are ordered source references.';
+const OWNER_SCOPE = 'Internal source-linked Awakening references for Heroes 15, 4, 19, 44, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, and 18. Stage, Skill, and Goods values are ordered source references.';
 
 // Physical rows in the pinned files. Each Goods entry is [Item ID, Count, ItemInfo row].
 const pilotHeroes = [
@@ -181,7 +181,19 @@ const nextHeroes = [
 
 const pilotPacket = { name: 'pilot', path: PILOT_PATH, heroes: pilotHeroes };
 const nextPacket = { name: 'next', path: NEXT_PATH, heroes: nextHeroes };
-const approvedPackets = [pilotPacket, nextPacket];
+const followupPacket = { name: 'followup', path: 'evidence/source/awakening/hero-awakening-references-8-18.v1.json', heroes: [
+  { heroId: 8, registryIndex: 6, awakenIndex: 6, Awaken2Unlock: true, skill: [12119, 2174], levels: [[1008, 6], [2008, 289]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 9, registryIndex: 7, awakenIndex: 7, Awaken2Unlock: true, skill: [12316, 2442], levels: [[1009, 7], [2009, 290]], goods: [[[3253, 5, 444], [3247, 8, 438], [3250, 8, 441]], [[3260, 5, 451], [3254, 12, 445], [3257, 12, 448]]] },
+  { heroId: 10, registryIndex: 8, awakenIndex: 8, Awaken2Unlock: true, skill: [12109, 2163], levels: [[1010, 8], [2010, 291]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 11, registryIndex: 9, awakenIndex: 9, Awaken2Unlock: true, skill: [12346, 2487], levels: [[1011, 9], [2011, 292]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 12, registryIndex: 10, awakenIndex: 10, Awaken2Unlock: true, skill: [12398, 2543], levels: [[1012, 10], [2012, 293]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 13, registryIndex: 11, awakenIndex: 11, Awaken2Unlock: true, skill: [12111, 2166], levels: [[1013, 11], [2013, 294]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 14, registryIndex: 12, awakenIndex: 12, Awaken2Unlock: true, skill: [12076, 2123], levels: [[1014, 12], [2014, 295]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 16, registryIndex: 14, awakenIndex: 14, Awaken2Unlock: true, skill: [12286, 2411], levels: [[1016, 14], [2016, 297]], goods: [[[3253, 5, 444], [3247, 8, 438], [3250, 8, 441]], [[3260, 5, 451], [3254, 12, 445], [3257, 12, 448]]] },
+  { heroId: 17, registryIndex: 15, awakenIndex: 15, Awaken2Unlock: true, skill: [12209, 2286], levels: [[1017, 15], [2017, 298]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 18, registryIndex: 16, awakenIndex: 16, Awaken2Unlock: true, skill: [12131, 2187], levels: [[1018, 16], [2018, 299]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+] };
+const approvedPackets = [pilotPacket, nextPacket, followupPacket];
 
 const endpoint = ([ID, sourceArrayIndex]) => ({ ID, sourceArrayIndex });
 
