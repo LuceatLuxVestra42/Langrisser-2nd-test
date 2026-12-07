@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal Normal talent Skill references for Heroes 1, 3–5, 7, 9–14, 17–45, 47–49, 51, 52, 54–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287 from initial star through star 6.",
+  "scope": "Internal Normal talent Skill references for Heroes 1, 3–5, 7, 9–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287 from initial star through star 6.",
   "records": [
     {
       "heroId": 5,
@@ -6589,6 +6589,30 @@
       "star": 6,
       "skillId": 4594,
       "provenance": "evidence/source/hero-talent-star-skills-internal-99272-99287.v1.json#/heroes/15/connections/0/TalentSkill_IDs/5"
+    },
+    {
+      "heroId": 53,
+      "star": 3,
+      "skillId": 3570,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-53.v1.json#/heroes/0/connections/0/TalentSkill_IDs/2"
+    },
+    {
+      "heroId": 53,
+      "star": 4,
+      "skillId": 3571,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-53.v1.json#/heroes/0/connections/0/TalentSkill_IDs/3"
+    },
+    {
+      "heroId": 53,
+      "star": 5,
+      "skillId": 3572,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-53.v1.json#/heroes/0/connections/0/TalentSkill_IDs/4"
+    },
+    {
+      "heroId": 53,
+      "star": 6,
+      "skillId": 3573,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-53.v1.json#/heroes/0/connections/0/TalentSkill_IDs/5"
     }
   ]
 }
