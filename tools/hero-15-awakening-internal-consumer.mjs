@@ -10,7 +10,9 @@ export async function loadAwakeningInputs(root = process.cwd()) {
     read('canonical/awakening-level-raw-details.v1.json'),
     read('canonical/skills.v1.json'),
   ]);
-  return { references, details, skills };
+  const records = references.records.filter(row => row.heroId === 15);
+  if (records.length !== 1) throw new Error('Expected one Hero 15 Awakening reference');
+  return { references: { ...references, records }, details, skills };
 }
 export function renderAwakeningInternal({ references, details, skills }) {
   if (references.records.length !== 1 || references.records[0].heroId !== 15) throw new Error('Hero 15 scope required');
