@@ -68,6 +68,7 @@ function assertCoverage(result) {
 }
 assertCoverage(run(process.cwd()));
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+assert.equal(owner.scope, 'Internal source-linked Awakening references for Heroes 15, 4, 19, 44, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, and 18. Stage, Skill, and Goods values are ordered source references.');
 assert.deepEqual(owner.records.map(row => row.heroId), [15, 4, 19, 44, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18]);
 assert.equal(digest(owner.records[0]), '1e8c7dafdab483b78f553bd56a042da7aee1cbf8d842d0fb0695b4ce2a91267d');
 assert.equal(digest(owner.records.slice(1, 4)), '859865cfeccc521e06baebf2ccb8eec6acca887885e4f7aae2a6ccb9f0e391b8');
@@ -77,6 +78,7 @@ assert.equal(digest(owner.records.slice(0, 9)), '4bf2ff106217577b52b2496f7d69c48
 for (const [path, expectedHash] of [
   ['evidence/source/awakening/hero15-awakening-references.v1.json', '4056069d0955a3e3cb015ca91aa6212bd8a600dc498071a312c02356d84e1afe'],
   [pilotPath, '46dd736a537d7a122d2079b46ac228d7fb544f11aedea26e6c2e0cf0c326ae7c'],
+  [nextPath, 'd8e6b59e2e539adba8b1a246058010387ed0d4d756d06371b076aa20f5d609e4'],
   ['canonical/skills.v1.json', 'fa2c4d94b651673e0338fc843e9802943d09ec76849a0fa15b62964a695f4f8b'],
 ]) {
   assert.equal(createHash('sha256').update(await readFile(path)).digest('hex'), expectedHash, path);
@@ -206,6 +208,26 @@ try {
   rejected(/Awakening Canonical Hero order or population differs/);
   await save(canonicalPath, owner);
   await save(followupPath, followup);
+  // Reconstruct the exact two-packet validator shipped at the prior baseline.
+  const priorScope = 'Internal source-linked Awakening references for Heroes 15, 4, 19, 44, 1, 3, 5, 6, and 7. Stage, Skill, and Goods values are ordered source references.';
+  const descriptorStart = implementation.indexOf('const followupPacket = ');
+  const descriptorEnd = implementation.indexOf(registration, descriptorStart);
+  assert.ok(descriptorStart >= 0 && descriptorEnd > descriptorStart);
+  const withoutFollowup = implementation.slice(0, descriptorStart) + implementation.slice(descriptorEnd);
+  const stale = withoutFollowup.replace(registration, 'const approvedPackets = [pilotPacket, nextPacket];').replace(owner.scope, priorScope);
+  assert.equal(Buffer.byteLength(stale), 17244, 'Prior validator length');
+  assert.equal(createHash('sha256').update(stale).digest('hex'), '54a47b711e4572d53c7f2799fb7313f5b9408310fe0bb7f0c9f3c4eef2838aaa', 'Prior validator SHA-256');
+  await writeFile(fixtureCli, stale);
+  await rm(join(fixture, followupPath));
+  await save(canonicalPath, { ...owner, scope: priorScope, records: owner.records.slice(0, 9) });
+  const twoPackets = run(fixture, fixtureCli);
+  assert.equal(twoPackets.status, 0, twoPackets.stderr);
+  assert.match(twoPackets.stdout, /Awakening pilot: PASS \(Heroes=3, levels=6, Goods=18, Skills=2\)/);
+  assert.match(twoPackets.stdout, /Awakening next: PASS \(Heroes=5, levels=10, Goods=30, Skills=5\)/);
+  assert.throws(() => assertCoverage(twoPackets), /Required Awakening third packet/);
+  await save(canonicalPath, owner);
+  await save(followupPath, followup);
+
   // Exercise the real CLI with only the first packet admitted and its previous scope restored.
   await rm(join(fixture, nextPath));
   rejected(/ENOENT[^\n]*hero-awakening-references-1-3-5-6-7\.v1\.json/);
