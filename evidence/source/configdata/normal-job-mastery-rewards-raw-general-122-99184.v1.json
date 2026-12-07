@@ -1,0 +1,4280 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a",
+    "files": {
+      "ConfigDataJobInfo": {
+        "path": "data/configdata/ConfigDataJobInfo.json",
+        "blob": "4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133",
+        "sha256": "2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf",
+        "byteLength": 2424034,
+        "recordCount": 3295
+      },
+      "ConfigDataPropertyModifyInfo": {
+        "path": "data/configdata/ConfigDataPropertyModifyInfo.json",
+        "blob": "a445111130e9110fe330f5869e4e9fe27da1a010",
+        "sha256": "50138a56ffa9f9ac2986682c162bf7ec95d910847481cf64fb618fd556ac0c2b",
+        "byteLength": 17115,
+        "recordCount": 156
+      }
+    }
+  },
+  "jobRecords": [
+    {
+      "sourceArrayIndex": 17,
+      "fields": {
+        "ID": 118,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 18,
+      "fields": {
+        "ID": 119,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 19,
+      "fields": {
+        "ID": 120,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 20,
+      "fields": {
+        "ID": 121,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 21,
+      "fields": {
+        "ID": 122,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 23,
+      "fields": {
+        "ID": 124,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 87,
+        "Property2_Value": 36
+      }
+    },
+    {
+      "sourceArrayIndex": 24,
+      "fields": {
+        "ID": 125,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 25,
+      "fields": {
+        "ID": 126,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 27,
+      "fields": {
+        "ID": 129,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 87,
+        "Property2_Value": 36
+      }
+    },
+    {
+      "sourceArrayIndex": 28,
+      "fields": {
+        "ID": 130,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 29,
+      "fields": {
+        "ID": 131,
+        "Rank": 4,
+        "Property1_ID": 89,
+        "Property1_Value": 25,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 74,
+      "fields": {
+        "ID": 230,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 75,
+      "fields": {
+        "ID": 231,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 76,
+      "fields": {
+        "ID": 232,
+        "Rank": 2,
+        "Property1_ID": 89,
+        "Property1_Value": 6,
+        "Property2_ID": 87,
+        "Property2_Value": 36
+      }
+    },
+    {
+      "sourceArrayIndex": 77,
+      "fields": {
+        "ID": 233,
+        "Rank": 3,
+        "Property1_ID": 89,
+        "Property1_Value": 8,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 78,
+      "fields": {
+        "ID": 234,
+        "Rank": 4,
+        "Property1_ID": 89,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 81,
+      "fields": {
+        "ID": 237,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 82,
+      "fields": {
+        "ID": 238,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 85,
+      "fields": {
+        "ID": 241,
+        "Rank": 2,
+        "Property1_ID": 89,
+        "Property1_Value": 6,
+        "Property2_ID": 90,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 86,
+      "fields": {
+        "ID": 242,
+        "Rank": 3,
+        "Property1_ID": 89,
+        "Property1_Value": 8,
+        "Property2_ID": 90,
+        "Property2_Value": 7
+      }
+    },
+    {
+      "sourceArrayIndex": 87,
+      "fields": {
+        "ID": 243,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 90,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 88,
+      "fields": {
+        "ID": 244,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 87,
+        "Property2_Value": 36
+      }
+    },
+    {
+      "sourceArrayIndex": 89,
+      "fields": {
+        "ID": 245,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 90,
+      "fields": {
+        "ID": 246,
+        "Rank": 4,
+        "Property1_ID": 89,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 92,
+      "fields": {
+        "ID": 248,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 93,
+      "fields": {
+        "ID": 249,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 87,
+        "Property2_Value": 36
+      }
+    },
+    {
+      "sourceArrayIndex": 94,
+      "fields": {
+        "ID": 250,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 95,
+      "fields": {
+        "ID": 251,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 96,
+      "fields": {
+        "ID": 252,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 97,
+      "fields": {
+        "ID": 253,
+        "Rank": 2,
+        "Property1_ID": 90,
+        "Property1_Value": 9,
+        "Property2_ID": 87,
+        "Property2_Value": 36
+      }
+    },
+    {
+      "sourceArrayIndex": 98,
+      "fields": {
+        "ID": 254,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 90,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 99,
+      "fields": {
+        "ID": 255,
+        "Rank": 3,
+        "Property1_ID": 92,
+        "Property1_Value": 8,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 100,
+      "fields": {
+        "ID": 256,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 101,
+      "fields": {
+        "ID": 257,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 102,
+      "fields": {
+        "ID": 258,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 103,
+      "fields": {
+        "ID": 259,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 90,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 216,
+      "fields": {
+        "ID": 369,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 217,
+      "fields": {
+        "ID": 370,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 91,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 218,
+      "fields": {
+        "ID": 371,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 219,
+      "fields": {
+        "ID": 372,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 88,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 221,
+      "fields": {
+        "ID": 374,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 222,
+      "fields": {
+        "ID": 375,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 88,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 223,
+      "fields": {
+        "ID": 376,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 88,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 258,
+      "fields": {
+        "ID": 407,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 259,
+      "fields": {
+        "ID": 408,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 90,
+        "Property2_Value": 15,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 264,
+      "fields": {
+        "ID": 413,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 266,
+      "fields": {
+        "ID": 415,
+        "Rank": 3,
+        "Property1_ID": 92,
+        "Property1_Value": 8,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 267,
+      "fields": {
+        "ID": 416,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 91,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 309,
+      "fields": {
+        "ID": 507,
+        "Rank": 2,
+        "Property1_ID": 89,
+        "Property1_Value": 6,
+        "Property2_ID": 88,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 310,
+      "fields": {
+        "ID": 508,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 311,
+      "fields": {
+        "ID": 509,
+        "Rank": 4,
+        "Property1_ID": 89,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 91,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 339,
+      "fields": {
+        "ID": 616,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 92,
+        "Property2_Value": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 340,
+      "fields": {
+        "ID": 617,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 341,
+      "fields": {
+        "ID": 618,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 92,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 342,
+      "fields": {
+        "ID": 619,
+        "Rank": 2,
+        "Property1_ID": 87,
+        "Property1_Value": 60,
+        "Property2_ID": 88,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 343,
+      "fields": {
+        "ID": 620,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 88,
+        "Property2_Value": 7
+      }
+    },
+    {
+      "sourceArrayIndex": 344,
+      "fields": {
+        "ID": 621,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 120,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 92,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 346,
+      "fields": {
+        "ID": 623,
+        "Rank": 2,
+        "Property1_ID": 87,
+        "Property1_Value": 60,
+        "Property2_ID": 92,
+        "Property2_Value": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 347,
+      "fields": {
+        "ID": 624,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 348,
+      "fields": {
+        "ID": 625,
+        "Rank": 4,
+        "Property1_ID": 92,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 349,
+      "fields": {
+        "ID": 626,
+        "Rank": 2,
+        "Property1_ID": 87,
+        "Property1_Value": 60,
+        "Property2_ID": 92,
+        "Property2_Value": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 350,
+      "fields": {
+        "ID": 627,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 351,
+      "fields": {
+        "ID": 628,
+        "Rank": 4,
+        "Property1_ID": 92,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 352,
+      "fields": {
+        "ID": 629,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 353,
+      "fields": {
+        "ID": 630,
+        "Rank": 4,
+        "Property1_ID": 89,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 354,
+      "fields": {
+        "ID": 631,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 91,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 355,
+      "fields": {
+        "ID": 632,
+        "Rank": 4,
+        "Property1_ID": 89,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 357,
+      "fields": {
+        "ID": 634,
+        "Rank": 4,
+        "Property1_ID": 89,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 402,
+      "fields": {
+        "ID": 728,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 406,
+      "fields": {
+        "ID": 732,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 407,
+      "fields": {
+        "ID": 733,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 419,
+      "fields": {
+        "ID": 745,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 420,
+      "fields": {
+        "ID": 746,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 421,
+      "fields": {
+        "ID": 747,
+        "Rank": 2,
+        "Property1_ID": 90,
+        "Property1_Value": 9,
+        "Property2_ID": 91,
+        "Property2_Value": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 422,
+      "fields": {
+        "ID": 748,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 423,
+      "fields": {
+        "ID": 749,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 92,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 521,
+      "fields": {
+        "ID": 833,
+        "Rank": 2,
+        "Property1_ID": 91,
+        "Property1_Value": 6,
+        "Property2_ID": 90,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 522,
+      "fields": {
+        "ID": 834,
+        "Rank": 3,
+        "Property1_ID": 91,
+        "Property1_Value": 8,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 523,
+      "fields": {
+        "ID": 835,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 90,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 524,
+      "fields": {
+        "ID": 836,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 525,
+      "fields": {
+        "ID": 837,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 537,
+      "fields": {
+        "ID": 849,
+        "Rank": 3,
+        "Property1_ID": 91,
+        "Property1_Value": 8,
+        "Property2_ID": 90,
+        "Property2_Value": 7
+      }
+    },
+    {
+      "sourceArrayIndex": 538,
+      "fields": {
+        "ID": 850,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 90,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 539,
+      "fields": {
+        "ID": 851,
+        "Rank": 3,
+        "Property1_ID": 91,
+        "Property1_Value": 8,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 540,
+      "fields": {
+        "ID": 852,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 88,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 541,
+      "fields": {
+        "ID": 853,
+        "Rank": 3,
+        "Property1_ID": 91,
+        "Property1_Value": 8,
+        "Property2_ID": 88,
+        "Property2_Value": 7
+      }
+    },
+    {
+      "sourceArrayIndex": 542,
+      "fields": {
+        "ID": 854,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 88,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 543,
+      "fields": {
+        "ID": 855,
+        "Rank": 3,
+        "Property1_ID": 91,
+        "Property1_Value": 8,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 544,
+      "fields": {
+        "ID": 856,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 92,
+        "Property2_Value": 10,
+        "Property3_ID": 90,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 547,
+      "fields": {
+        "ID": 859,
+        "Rank": 2,
+        "Property1_ID": 87,
+        "Property1_Value": 60,
+        "Property2_ID": 89,
+        "Property2_Value": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 548,
+      "fields": {
+        "ID": 860,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 549,
+      "fields": {
+        "ID": 861,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 90,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 550,
+      "fields": {
+        "ID": 862,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 551,
+      "fields": {
+        "ID": 863,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 88,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 553,
+      "fields": {
+        "ID": 865,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 48,
+        "Property2_ID": 90,
+        "Property2_Value": 12
+      }
+    },
+    {
+      "sourceArrayIndex": 554,
+      "fields": {
+        "ID": 866,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 90,
+        "Property2_Value": 15,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 555,
+      "fields": {
+        "ID": 867,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 556,
+      "fields": {
+        "ID": 868,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 557,
+      "fields": {
+        "ID": 869,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 87,
+        "Property2_Value": 36
+      }
+    },
+    {
+      "sourceArrayIndex": 558,
+      "fields": {
+        "ID": 870,
+        "Rank": 3,
+        "Property1_ID": 91,
+        "Property1_Value": 8,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 559,
+      "fields": {
+        "ID": 871,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 560,
+      "fields": {
+        "ID": 872,
+        "Rank": 3,
+        "Property1_ID": 91,
+        "Property1_Value": 8,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 561,
+      "fields": {
+        "ID": 873,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 562,
+      "fields": {
+        "ID": 874,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 563,
+      "fields": {
+        "ID": 875,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 90,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 564,
+      "fields": {
+        "ID": 876,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 91,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 565,
+      "fields": {
+        "ID": 877,
+        "Rank": 4,
+        "Property1_ID": 91,
+        "Property1_Value": 16,
+        "Property2_ID": 90,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 567,
+      "fields": {
+        "ID": 879,
+        "Rank": 2,
+        "Property1_ID": 91,
+        "Property1_Value": 6,
+        "Property2_ID": 90,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 568,
+      "fields": {
+        "ID": 880,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 569,
+      "fields": {
+        "ID": 881,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 645,
+      "fields": {
+        "ID": 1027,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 91,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 646,
+      "fields": {
+        "ID": 1028,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 647,
+      "fields": {
+        "ID": 1029,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 648,
+      "fields": {
+        "ID": 1030,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 649,
+      "fields": {
+        "ID": 1031,
+        "Rank": 2,
+        "Property1_ID": 89,
+        "Property1_Value": 6,
+        "Property2_ID": 88,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 650,
+      "fields": {
+        "ID": 1032,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 88,
+        "Property2_Value": 7
+      }
+    },
+    {
+      "sourceArrayIndex": 651,
+      "fields": {
+        "ID": 1033,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 652,
+      "fields": {
+        "ID": 1034,
+        "Rank": 3,
+        "Property1_ID": 89,
+        "Property1_Value": 8,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 653,
+      "fields": {
+        "ID": 1035,
+        "Rank": 4,
+        "Property1_ID": 89,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 659,
+      "fields": {
+        "ID": 1041,
+        "Rank": 2,
+        "Property1_ID": 89,
+        "Property1_Value": 6,
+        "Property2_ID": 90,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 660,
+      "fields": {
+        "ID": 1042,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 91,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 661,
+      "fields": {
+        "ID": 1043,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 665,
+      "fields": {
+        "ID": 1047,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 91,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 666,
+      "fields": {
+        "ID": 1048,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 90,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 667,
+      "fields": {
+        "ID": 1049,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 89,
+        "Property2_Value": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 668,
+      "fields": {
+        "ID": 1050,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 669,
+      "fields": {
+        "ID": 1051,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 670,
+      "fields": {
+        "ID": 1052,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 671,
+      "fields": {
+        "ID": 1053,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 672,
+      "fields": {
+        "ID": 1054,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 91,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 673,
+      "fields": {
+        "ID": 1055,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 674,
+      "fields": {
+        "ID": 1056,
+        "Rank": 2,
+        "Property1_ID": 90,
+        "Property1_Value": 9,
+        "Property2_ID": 91,
+        "Property2_Value": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 675,
+      "fields": {
+        "ID": 1057,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 91,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 676,
+      "fields": {
+        "ID": 1058,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 757,
+      "fields": {
+        "ID": 1120,
+        "Rank": 2,
+        "Property1_ID": 92,
+        "Property1_Value": 6,
+        "Property2_ID": 88,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 758,
+      "fields": {
+        "ID": 1121,
+        "Rank": 3,
+        "Property1_ID": 92,
+        "Property1_Value": 8,
+        "Property2_ID": 88,
+        "Property2_Value": 7
+      }
+    },
+    {
+      "sourceArrayIndex": 759,
+      "fields": {
+        "ID": 1122,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 760,
+      "fields": {
+        "ID": 1123,
+        "Rank": 4,
+        "Property1_ID": 92,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 761,
+      "fields": {
+        "ID": 1124,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 92,
+        "Property2_Value": 10,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 762,
+      "fields": {
+        "ID": 1125,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 763,
+      "fields": {
+        "ID": 1126,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 90,
+        "Property2_Value": 15,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 764,
+      "fields": {
+        "ID": 1127,
+        "Rank": 2,
+        "Property1_ID": 90,
+        "Property1_Value": 9,
+        "Property2_ID": 92,
+        "Property2_Value": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 765,
+      "fields": {
+        "ID": 1128,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 766,
+      "fields": {
+        "ID": 1129,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 92,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 767,
+      "fields": {
+        "ID": 1130,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 768,
+      "fields": {
+        "ID": 1131,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 92,
+        "Property2_Value": 10,
+        "Property3_ID": 88,
+        "Property3_Value": 15
+      }
+    },
+    {
+      "sourceArrayIndex": 769,
+      "fields": {
+        "ID": 1132,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 87,
+        "Property2_Value": 36
+      }
+    },
+    {
+      "sourceArrayIndex": 770,
+      "fields": {
+        "ID": 1133,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      }
+    },
+    {
+      "sourceArrayIndex": 771,
+      "fields": {
+        "ID": 1134,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 92,
+        "Property2_Value": 10,
+        "Property3_ID": 89,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 772,
+      "fields": {
+        "ID": 1135,
+        "Rank": 3,
+        "Property1_ID": 92,
+        "Property1_Value": 8,
+        "Property2_ID": 88,
+        "Property2_Value": 7
+      }
+    },
+    {
+      "sourceArrayIndex": 773,
+      "fields": {
+        "ID": 1136,
+        "Rank": 4,
+        "Property1_ID": 92,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 774,
+      "fields": {
+        "ID": 1137,
+        "Rank": 3,
+        "Property1_ID": 92,
+        "Property1_Value": 8,
+        "Property2_ID": 88,
+        "Property2_Value": 7
+      }
+    },
+    {
+      "sourceArrayIndex": 775,
+      "fields": {
+        "ID": 1138,
+        "Rank": 4,
+        "Property1_ID": 92,
+        "Property1_Value": 16,
+        "Property2_ID": 88,
+        "Property2_Value": 15,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      }
+    },
+    {
+      "sourceArrayIndex": 821,
+      "fields": {
+        "ID": 1208,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 92,
+        "Property2_Value": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 822,
+      "fields": {
+        "ID": 1209,
+        "Rank": 3,
+        "Property1_ID": 92,
+        "Property1_Value": 8,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 823,
+      "fields": {
+        "ID": 1210,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 91,
+        "Property3_Value": 10
+      }
+    },
+    {
+      "sourceArrayIndex": 824,
+      "fields": {
+        "ID": 1211,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 92,
+        "Property2_Value": 4
+      }
+    },
+    {
+      "sourceArrayIndex": 825,
+      "fields": {
+        "ID": 1212,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      }
+    },
+    {
+      "sourceArrayIndex": 826,
+      "fields": {
+        "ID": 1213,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 91,
+        "Property3_Value": 10
+      }
+    }
+  ],
+  "normalRelations": [
+    {
+      "heroId": 122,
+      "registryIndex": 114,
+      "connectionId": 1220,
+      "jobId": 301,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 48,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=122&connectionId=1220"
+    },
+    {
+      "heroId": 122,
+      "registryIndex": 114,
+      "connectionId": 1221,
+      "jobId": 102,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 49,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=122&connectionId=1221"
+    },
+    {
+      "heroId": 122,
+      "registryIndex": 114,
+      "connectionId": 1222,
+      "jobId": 302,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 50,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=122&connectionId=1222"
+    },
+    {
+      "heroId": 122,
+      "registryIndex": 114,
+      "connectionId": 1223,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 51,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=122&connectionId=1223"
+    },
+    {
+      "heroId": 122,
+      "registryIndex": 114,
+      "connectionId": 1224,
+      "jobId": 104,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 52,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=122&connectionId=1224"
+    },
+    {
+      "heroId": 122,
+      "registryIndex": 114,
+      "connectionId": 1225,
+      "jobId": 306,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 53,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=122&connectionId=1225"
+    },
+    {
+      "heroId": 123,
+      "registryIndex": 115,
+      "connectionId": 1230,
+      "jobId": 301,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 54,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=123&connectionId=1230"
+    },
+    {
+      "heroId": 123,
+      "registryIndex": 115,
+      "connectionId": 1231,
+      "jobId": 369,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 55,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=123&connectionId=1231"
+    },
+    {
+      "heroId": 123,
+      "registryIndex": 115,
+      "connectionId": 1232,
+      "jobId": 302,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 56,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=123&connectionId=1232"
+    },
+    {
+      "heroId": 123,
+      "registryIndex": 115,
+      "connectionId": 1233,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 57,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=123&connectionId=1233"
+    },
+    {
+      "heroId": 123,
+      "registryIndex": 115,
+      "connectionId": 1234,
+      "jobId": 370,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 58,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=123&connectionId=1234"
+    },
+    {
+      "heroId": 123,
+      "registryIndex": 115,
+      "connectionId": 1235,
+      "jobId": 306,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 59,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=123&connectionId=1235"
+    },
+    {
+      "heroId": 124,
+      "registryIndex": 116,
+      "connectionId": 1240,
+      "jobId": 201,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 60,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=124&connectionId=1240"
+    },
+    {
+      "heroId": 124,
+      "registryIndex": 116,
+      "connectionId": 1241,
+      "jobId": 302,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 61,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=124&connectionId=1241"
+    },
+    {
+      "heroId": 124,
+      "registryIndex": 116,
+      "connectionId": 1242,
+      "jobId": 203,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 62,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=124&connectionId=1242"
+    },
+    {
+      "heroId": 124,
+      "registryIndex": 116,
+      "connectionId": 1243,
+      "jobId": 102,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 63,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=124&connectionId=1243"
+    },
+    {
+      "heroId": 124,
+      "registryIndex": 116,
+      "connectionId": 1244,
+      "jobId": 306,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 64,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=124&connectionId=1244"
+    },
+    {
+      "heroId": 124,
+      "registryIndex": 116,
+      "connectionId": 1245,
+      "jobId": 248,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 65,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=124&connectionId=1245"
+    },
+    {
+      "heroId": 125,
+      "registryIndex": 117,
+      "connectionId": 1250,
+      "jobId": 833,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 66,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=125&connectionId=1250"
+    },
+    {
+      "heroId": 125,
+      "registryIndex": 117,
+      "connectionId": 1251,
+      "jobId": 1027,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 67,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=125&connectionId=1251"
+    },
+    {
+      "heroId": 125,
+      "registryIndex": 117,
+      "connectionId": 1252,
+      "jobId": 834,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 68,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=125&connectionId=1252"
+    },
+    {
+      "heroId": 125,
+      "registryIndex": 117,
+      "connectionId": 1253,
+      "jobId": 728,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 69,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=125&connectionId=1253"
+    },
+    {
+      "heroId": 125,
+      "registryIndex": 117,
+      "connectionId": 1254,
+      "jobId": 1028,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 70,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=125&connectionId=1254"
+    },
+    {
+      "heroId": 125,
+      "registryIndex": 117,
+      "connectionId": 1255,
+      "jobId": 835,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 71,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=125&connectionId=1255"
+    },
+    {
+      "heroId": 126,
+      "registryIndex": 118,
+      "connectionId": 1260,
+      "jobId": 1041,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 72,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=126&connectionId=1260"
+    },
+    {
+      "heroId": 126,
+      "registryIndex": 118,
+      "connectionId": 1261,
+      "jobId": 413,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 73,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=126&connectionId=1261"
+    },
+    {
+      "heroId": 126,
+      "registryIndex": 118,
+      "connectionId": 1262,
+      "jobId": 1042,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 74,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=126&connectionId=1262"
+    },
+    {
+      "heroId": 126,
+      "registryIndex": 118,
+      "connectionId": 1263,
+      "jobId": 1125,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 75,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=126&connectionId=1263"
+    },
+    {
+      "heroId": 126,
+      "registryIndex": 118,
+      "connectionId": 1264,
+      "jobId": 1043,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 76,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=126&connectionId=1264"
+    },
+    {
+      "heroId": 126,
+      "registryIndex": 118,
+      "connectionId": 1265,
+      "jobId": 1126,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 77,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=126&connectionId=1265"
+    },
+    {
+      "heroId": 127,
+      "registryIndex": 119,
+      "connectionId": 1270,
+      "jobId": 1208,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 78,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=127&connectionId=1270"
+    },
+    {
+      "heroId": 127,
+      "registryIndex": 119,
+      "connectionId": 1271,
+      "jobId": 116,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 79,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=127&connectionId=1271"
+    },
+    {
+      "heroId": 127,
+      "registryIndex": 119,
+      "connectionId": 1272,
+      "jobId": 1209,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 80,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=127&connectionId=1272"
+    },
+    {
+      "heroId": 127,
+      "registryIndex": 119,
+      "connectionId": 1273,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 81,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=127&connectionId=1273"
+    },
+    {
+      "heroId": 127,
+      "registryIndex": 119,
+      "connectionId": 1274,
+      "jobId": 117,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 82,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=127&connectionId=1274"
+    },
+    {
+      "heroId": 127,
+      "registryIndex": 119,
+      "connectionId": 1275,
+      "jobId": 1210,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 83,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=127&connectionId=1275"
+    },
+    {
+      "heroId": 129,
+      "registryIndex": 120,
+      "connectionId": 1290,
+      "jobId": 1056,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 84,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=129&connectionId=1290"
+    },
+    {
+      "heroId": 129,
+      "registryIndex": 120,
+      "connectionId": 1291,
+      "jobId": 102,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 85,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=129&connectionId=1291"
+    },
+    {
+      "heroId": 129,
+      "registryIndex": 120,
+      "connectionId": 1292,
+      "jobId": 1057,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 86,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=129&connectionId=1292"
+    },
+    {
+      "heroId": 129,
+      "registryIndex": 120,
+      "connectionId": 1293,
+      "jobId": 702,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 87,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=129&connectionId=1293"
+    },
+    {
+      "heroId": 129,
+      "registryIndex": 120,
+      "connectionId": 1294,
+      "jobId": 1058,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 88,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=129&connectionId=1294"
+    },
+    {
+      "heroId": 129,
+      "registryIndex": 120,
+      "connectionId": 1295,
+      "jobId": 704,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 89,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=129&connectionId=1295"
+    },
+    {
+      "heroId": 130,
+      "registryIndex": 121,
+      "connectionId": 1300,
+      "jobId": 129,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 90,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=130&connectionId=1300"
+    },
+    {
+      "heroId": 130,
+      "registryIndex": 121,
+      "connectionId": 1301,
+      "jobId": 116,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 91,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=130&connectionId=1301"
+    },
+    {
+      "heroId": 130,
+      "registryIndex": 121,
+      "connectionId": 1302,
+      "jobId": 130,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 92,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=130&connectionId=1302"
+    },
+    {
+      "heroId": 130,
+      "registryIndex": 121,
+      "connectionId": 1303,
+      "jobId": 213,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 93,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=130&connectionId=1303"
+    },
+    {
+      "heroId": 130,
+      "registryIndex": 121,
+      "connectionId": 1304,
+      "jobId": 131,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 94,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=130&connectionId=1304"
+    },
+    {
+      "heroId": 130,
+      "registryIndex": 121,
+      "connectionId": 1305,
+      "jobId": 214,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 95,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=130&connectionId=1305"
+    },
+    {
+      "heroId": 131,
+      "registryIndex": 122,
+      "connectionId": 1310,
+      "jobId": 701,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 96,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=131&connectionId=1310"
+    },
+    {
+      "heroId": 131,
+      "registryIndex": 122,
+      "connectionId": 1311,
+      "jobId": 702,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 97,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=131&connectionId=1311"
+    },
+    {
+      "heroId": 131,
+      "registryIndex": 122,
+      "connectionId": 1312,
+      "jobId": 407,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 98,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=131&connectionId=1312"
+    },
+    {
+      "heroId": 131,
+      "registryIndex": 122,
+      "connectionId": 1313,
+      "jobId": 704,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 99,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=131&connectionId=1313"
+    },
+    {
+      "heroId": 131,
+      "registryIndex": 122,
+      "connectionId": 1314,
+      "jobId": 408,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 100,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=131&connectionId=1314"
+    },
+    {
+      "heroId": 132,
+      "registryIndex": 123,
+      "connectionId": 1320,
+      "jobId": 101,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 101,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=132&connectionId=1320"
+    },
+    {
+      "heroId": 132,
+      "registryIndex": 123,
+      "connectionId": 1321,
+      "jobId": 116,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 102,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=132&connectionId=1321"
+    },
+    {
+      "heroId": 132,
+      "registryIndex": 123,
+      "connectionId": 1322,
+      "jobId": 836,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 103,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=132&connectionId=1322"
+    },
+    {
+      "heroId": 132,
+      "registryIndex": 123,
+      "connectionId": 1323,
+      "jobId": 118,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 104,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=132&connectionId=1323"
+    },
+    {
+      "heroId": 132,
+      "registryIndex": 123,
+      "connectionId": 1324,
+      "jobId": 837,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 105,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=132&connectionId=1324"
+    },
+    {
+      "heroId": 133,
+      "registryIndex": 124,
+      "connectionId": 1330,
+      "jobId": 201,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 106,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=133&connectionId=1330"
+    },
+    {
+      "heroId": 133,
+      "registryIndex": 124,
+      "connectionId": 1331,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 107,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=133&connectionId=1331"
+    },
+    {
+      "heroId": 133,
+      "registryIndex": 124,
+      "connectionId": 1332,
+      "jobId": 230,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 108,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=133&connectionId=1332"
+    },
+    {
+      "heroId": 133,
+      "registryIndex": 124,
+      "connectionId": 1333,
+      "jobId": 207,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 109,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=133&connectionId=1333"
+    },
+    {
+      "heroId": 133,
+      "registryIndex": 124,
+      "connectionId": 1334,
+      "jobId": 231,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 110,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=133&connectionId=1334"
+    },
+    {
+      "heroId": 134,
+      "registryIndex": 125,
+      "connectionId": 1340,
+      "jobId": 701,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 111,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=134&connectionId=1340"
+    },
+    {
+      "heroId": 134,
+      "registryIndex": 125,
+      "connectionId": 1341,
+      "jobId": 732,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 112,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=134&connectionId=1341"
+    },
+    {
+      "heroId": 134,
+      "registryIndex": 125,
+      "connectionId": 1342,
+      "jobId": 1029,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 113,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=134&connectionId=1342"
+    },
+    {
+      "heroId": 134,
+      "registryIndex": 125,
+      "connectionId": 1343,
+      "jobId": 733,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 114,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=134&connectionId=1343"
+    },
+    {
+      "heroId": 134,
+      "registryIndex": 125,
+      "connectionId": 1344,
+      "jobId": 1030,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 115,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=134&connectionId=1344"
+    },
+    {
+      "heroId": 135,
+      "registryIndex": 126,
+      "connectionId": 1350,
+      "jobId": 232,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 116,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=135&connectionId=1350"
+    },
+    {
+      "heroId": 135,
+      "registryIndex": 126,
+      "connectionId": 1351,
+      "jobId": 1034,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 117,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=135&connectionId=1351"
+    },
+    {
+      "heroId": 135,
+      "registryIndex": 126,
+      "connectionId": 1352,
+      "jobId": 233,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 118,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=135&connectionId=1352"
+    },
+    {
+      "heroId": 135,
+      "registryIndex": 126,
+      "connectionId": 1353,
+      "jobId": 1035,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 119,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=135&connectionId=1353"
+    },
+    {
+      "heroId": 135,
+      "registryIndex": 126,
+      "connectionId": 1354,
+      "jobId": 234,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 120,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=135&connectionId=1354"
+    },
+    {
+      "heroId": 136,
+      "registryIndex": 127,
+      "connectionId": 1360,
+      "jobId": 1031,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 121,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=136&connectionId=1360"
+    },
+    {
+      "heroId": 136,
+      "registryIndex": 127,
+      "connectionId": 1361,
+      "jobId": 1032,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 122,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=136&connectionId=1361"
+    },
+    {
+      "heroId": 136,
+      "registryIndex": 127,
+      "connectionId": 1362,
+      "jobId": 119,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 123,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=136&connectionId=1362"
+    },
+    {
+      "heroId": 136,
+      "registryIndex": 127,
+      "connectionId": 1363,
+      "jobId": 1033,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 124,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=136&connectionId=1363"
+    },
+    {
+      "heroId": 136,
+      "registryIndex": 127,
+      "connectionId": 1364,
+      "jobId": 120,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 125,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=136&connectionId=1364"
+    },
+    {
+      "heroId": 137,
+      "registryIndex": 128,
+      "connectionId": 1370,
+      "jobId": 201,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 126,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=137&connectionId=1370"
+    },
+    {
+      "heroId": 137,
+      "registryIndex": 128,
+      "connectionId": 1371,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 127,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=137&connectionId=1371"
+    },
+    {
+      "heroId": 137,
+      "registryIndex": 128,
+      "connectionId": 1372,
+      "jobId": 237,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 128,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=137&connectionId=1372"
+    },
+    {
+      "heroId": 137,
+      "registryIndex": 128,
+      "connectionId": 1373,
+      "jobId": 206,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 129,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=137&connectionId=1373"
+    },
+    {
+      "heroId": 137,
+      "registryIndex": 128,
+      "connectionId": 1374,
+      "jobId": 238,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 130,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=137&connectionId=1374"
+    },
+    {
+      "heroId": 138,
+      "registryIndex": 129,
+      "connectionId": 1380,
+      "jobId": 1120,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 131,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=138&connectionId=1380"
+    },
+    {
+      "heroId": 138,
+      "registryIndex": 129,
+      "connectionId": 1381,
+      "jobId": 1121,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 132,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=138&connectionId=1381"
+    },
+    {
+      "heroId": 138,
+      "registryIndex": 129,
+      "connectionId": 1382,
+      "jobId": 1122,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 133,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=138&connectionId=1382"
+    },
+    {
+      "heroId": 138,
+      "registryIndex": 129,
+      "connectionId": 1383,
+      "jobId": 1123,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 134,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=138&connectionId=1383"
+    },
+    {
+      "heroId": 138,
+      "registryIndex": 129,
+      "connectionId": 1384,
+      "jobId": 1124,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 135,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=138&connectionId=1384"
+    },
+    {
+      "heroId": 139,
+      "registryIndex": 130,
+      "connectionId": 1390,
+      "jobId": 201,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 136,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=139&connectionId=1390"
+    },
+    {
+      "heroId": 139,
+      "registryIndex": 130,
+      "connectionId": 1391,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 137,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=139&connectionId=1391"
+    },
+    {
+      "heroId": 139,
+      "registryIndex": 130,
+      "connectionId": 1392,
+      "jobId": 121,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 138,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=139&connectionId=1392"
+    },
+    {
+      "heroId": 139,
+      "registryIndex": 130,
+      "connectionId": 1393,
+      "jobId": 207,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 139,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=139&connectionId=1393"
+    },
+    {
+      "heroId": 139,
+      "registryIndex": 130,
+      "connectionId": 1394,
+      "jobId": 122,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 140,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=139&connectionId=1394"
+    },
+    {
+      "heroId": 140,
+      "registryIndex": 131,
+      "connectionId": 1400,
+      "jobId": 244,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 141,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=140&connectionId=1400"
+    },
+    {
+      "heroId": 140,
+      "registryIndex": 131,
+      "connectionId": 1401,
+      "jobId": 245,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 142,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=140&connectionId=1401"
+    },
+    {
+      "heroId": 140,
+      "registryIndex": 131,
+      "connectionId": 1402,
+      "jobId": 851,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 143,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=140&connectionId=1402"
+    },
+    {
+      "heroId": 140,
+      "registryIndex": 131,
+      "connectionId": 1403,
+      "jobId": 246,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 144,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=140&connectionId=1403"
+    },
+    {
+      "heroId": 140,
+      "registryIndex": 131,
+      "connectionId": 1404,
+      "jobId": 852,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 145,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=140&connectionId=1404"
+    },
+    {
+      "heroId": 141,
+      "registryIndex": 132,
+      "connectionId": 1410,
+      "jobId": 1127,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 146,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=141&connectionId=1410"
+    },
+    {
+      "heroId": 141,
+      "registryIndex": 132,
+      "connectionId": 1411,
+      "jobId": 1128,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 147,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=141&connectionId=1411"
+    },
+    {
+      "heroId": 141,
+      "registryIndex": 132,
+      "connectionId": 1412,
+      "jobId": 855,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 148,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=141&connectionId=1412"
+    },
+    {
+      "heroId": 141,
+      "registryIndex": 132,
+      "connectionId": 1413,
+      "jobId": 1129,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 149,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=141&connectionId=1413"
+    },
+    {
+      "heroId": 141,
+      "registryIndex": 132,
+      "connectionId": 1414,
+      "jobId": 856,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 150,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=141&connectionId=1414"
+    },
+    {
+      "heroId": 142,
+      "registryIndex": 133,
+      "connectionId": 1420,
+      "jobId": 616,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 151,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=142&connectionId=1420"
+    },
+    {
+      "heroId": 142,
+      "registryIndex": 133,
+      "connectionId": 1421,
+      "jobId": 617,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 152,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=142&connectionId=1421"
+    },
+    {
+      "heroId": 142,
+      "registryIndex": 133,
+      "connectionId": 1422,
+      "jobId": 853,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 153,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=142&connectionId=1422"
+    },
+    {
+      "heroId": 142,
+      "registryIndex": 133,
+      "connectionId": 1423,
+      "jobId": 618,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 154,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=142&connectionId=1423"
+    },
+    {
+      "heroId": 142,
+      "registryIndex": 133,
+      "connectionId": 1424,
+      "jobId": 854,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 155,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=142&connectionId=1424"
+    },
+    {
+      "heroId": 143,
+      "registryIndex": 134,
+      "connectionId": 1430,
+      "jobId": 249,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 156,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=143&connectionId=1430"
+    },
+    {
+      "heroId": 143,
+      "registryIndex": 134,
+      "connectionId": 1431,
+      "jobId": 250,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 157,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=143&connectionId=1431"
+    },
+    {
+      "heroId": 143,
+      "registryIndex": 134,
+      "connectionId": 1432,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 158,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=143&connectionId=1432"
+    },
+    {
+      "heroId": 143,
+      "registryIndex": 134,
+      "connectionId": 1433,
+      "jobId": 251,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 159,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=143&connectionId=1433"
+    },
+    {
+      "heroId": 143,
+      "registryIndex": 134,
+      "connectionId": 1434,
+      "jobId": 207,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 160,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=143&connectionId=1434"
+    },
+    {
+      "heroId": 144,
+      "registryIndex": 135,
+      "connectionId": 1440,
+      "jobId": 124,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 161,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=144&connectionId=1440"
+    },
+    {
+      "heroId": 144,
+      "registryIndex": 135,
+      "connectionId": 1441,
+      "jobId": 125,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 162,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=144&connectionId=1441"
+    },
+    {
+      "heroId": 144,
+      "registryIndex": 135,
+      "connectionId": 1442,
+      "jobId": 303,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 163,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=144&connectionId=1442"
+    },
+    {
+      "heroId": 144,
+      "registryIndex": 135,
+      "connectionId": 1443,
+      "jobId": 126,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 164,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=144&connectionId=1443"
+    },
+    {
+      "heroId": 144,
+      "registryIndex": 135,
+      "connectionId": 1444,
+      "jobId": 307,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 165,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-113-144.v1.json#heroId=144&connectionId=1444"
+    },
+    {
+      "heroId": 145,
+      "registryIndex": 136,
+      "connectionId": 1450,
+      "jobId": 249,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 0,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=145&connectionId=1450"
+    },
+    {
+      "heroId": 145,
+      "registryIndex": 136,
+      "connectionId": 1451,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 1,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=145&connectionId=1451"
+    },
+    {
+      "heroId": 145,
+      "registryIndex": 136,
+      "connectionId": 1452,
+      "jobId": 862,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 2,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=145&connectionId=1452"
+    },
+    {
+      "heroId": 145,
+      "registryIndex": 136,
+      "connectionId": 1453,
+      "jobId": 207,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 3,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=145&connectionId=1453"
+    },
+    {
+      "heroId": 145,
+      "registryIndex": 136,
+      "connectionId": 1454,
+      "jobId": 863,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 4,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=145&connectionId=1454"
+    },
+    {
+      "heroId": 146,
+      "registryIndex": 137,
+      "connectionId": 1460,
+      "jobId": 623,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 5,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=146&connectionId=1460"
+    },
+    {
+      "heroId": 146,
+      "registryIndex": 137,
+      "connectionId": 1461,
+      "jobId": 255,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 6,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=146&connectionId=1461"
+    },
+    {
+      "heroId": 146,
+      "registryIndex": 137,
+      "connectionId": 1462,
+      "jobId": 624,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 7,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=146&connectionId=1462"
+    },
+    {
+      "heroId": 146,
+      "registryIndex": 137,
+      "connectionId": 1463,
+      "jobId": 256,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 8,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=146&connectionId=1463"
+    },
+    {
+      "heroId": 146,
+      "registryIndex": 137,
+      "connectionId": 1464,
+      "jobId": 625,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 9,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=146&connectionId=1464"
+    },
+    {
+      "heroId": 147,
+      "registryIndex": 138,
+      "connectionId": 1470,
+      "jobId": 626,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 10,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=147&connectionId=1470"
+    },
+    {
+      "heroId": 147,
+      "registryIndex": 138,
+      "connectionId": 1471,
+      "jobId": 627,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 11,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=147&connectionId=1471"
+    },
+    {
+      "heroId": 147,
+      "registryIndex": 138,
+      "connectionId": 1472,
+      "jobId": 629,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 12,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=147&connectionId=1472"
+    },
+    {
+      "heroId": 147,
+      "registryIndex": 138,
+      "connectionId": 1473,
+      "jobId": 628,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 13,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=147&connectionId=1473"
+    },
+    {
+      "heroId": 147,
+      "registryIndex": 138,
+      "connectionId": 1474,
+      "jobId": 630,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 14,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=147&connectionId=1474"
+    },
+    {
+      "heroId": 148,
+      "registryIndex": 139,
+      "connectionId": 1480,
+      "jobId": 626,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 15,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=148&connectionId=1480"
+    },
+    {
+      "heroId": 148,
+      "registryIndex": 139,
+      "connectionId": 1481,
+      "jobId": 631,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 16,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=148&connectionId=1481"
+    },
+    {
+      "heroId": 148,
+      "registryIndex": 139,
+      "connectionId": 1482,
+      "jobId": 374,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 17,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=148&connectionId=1482"
+    },
+    {
+      "heroId": 148,
+      "registryIndex": 139,
+      "connectionId": 1483,
+      "jobId": 632,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 18,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=148&connectionId=1483"
+    },
+    {
+      "heroId": 148,
+      "registryIndex": 139,
+      "connectionId": 1484,
+      "jobId": 375,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 19,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=148&connectionId=1484"
+    },
+    {
+      "heroId": 99161,
+      "registryIndex": 140,
+      "connectionId": 991610,
+      "jobId": 241,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 20,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99161&connectionId=991610"
+    },
+    {
+      "heroId": 99161,
+      "registryIndex": 140,
+      "connectionId": 991611,
+      "jobId": 242,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 21,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99161&connectionId=991611"
+    },
+    {
+      "heroId": 99161,
+      "registryIndex": 140,
+      "connectionId": 991612,
+      "jobId": 849,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 22,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99161&connectionId=991612"
+    },
+    {
+      "heroId": 99161,
+      "registryIndex": 140,
+      "connectionId": 991613,
+      "jobId": 243,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 23,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99161&connectionId=991613"
+    },
+    {
+      "heroId": 99161,
+      "registryIndex": 140,
+      "connectionId": 991614,
+      "jobId": 850,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 24,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99161&connectionId=991614"
+    },
+    {
+      "heroId": 99162,
+      "registryIndex": 141,
+      "connectionId": 991620,
+      "jobId": 619,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 25,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99162&connectionId=991620"
+    },
+    {
+      "heroId": 99162,
+      "registryIndex": 141,
+      "connectionId": 991621,
+      "jobId": 1103,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 26,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99162&connectionId=991621"
+    },
+    {
+      "heroId": 99162,
+      "registryIndex": 141,
+      "connectionId": 991622,
+      "jobId": 620,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 27,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99162&connectionId=991622"
+    },
+    {
+      "heroId": 99162,
+      "registryIndex": 141,
+      "connectionId": 991623,
+      "jobId": 602,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 28,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99162&connectionId=991623"
+    },
+    {
+      "heroId": 99162,
+      "registryIndex": 141,
+      "connectionId": 991624,
+      "jobId": 1105,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 29,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99162&connectionId=991624"
+    },
+    {
+      "heroId": 99162,
+      "registryIndex": 141,
+      "connectionId": 991625,
+      "jobId": 621,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 30,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99162&connectionId=991625"
+    },
+    {
+      "heroId": 99163,
+      "registryIndex": 142,
+      "connectionId": 991630,
+      "jobId": 859,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 31,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99163&connectionId=991630"
+    },
+    {
+      "heroId": 99163,
+      "registryIndex": 142,
+      "connectionId": 991631,
+      "jobId": 1047,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 32,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99163&connectionId=991631"
+    },
+    {
+      "heroId": 99163,
+      "registryIndex": 142,
+      "connectionId": 991632,
+      "jobId": 860,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 33,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99163&connectionId=991632"
+    },
+    {
+      "heroId": 99163,
+      "registryIndex": 142,
+      "connectionId": 991633,
+      "jobId": 1048,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 34,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99163&connectionId=991633"
+    },
+    {
+      "heroId": 99163,
+      "registryIndex": 142,
+      "connectionId": 991634,
+      "jobId": 861,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 35,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99163&connectionId=991634"
+    },
+    {
+      "heroId": 99164,
+      "registryIndex": 143,
+      "connectionId": 991640,
+      "jobId": 201,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 36,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99164&connectionId=991640"
+    },
+    {
+      "heroId": 99164,
+      "registryIndex": 143,
+      "connectionId": 991641,
+      "jobId": 1130,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 37,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99164&connectionId=991641"
+    },
+    {
+      "heroId": 99164,
+      "registryIndex": 143,
+      "connectionId": 991642,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 38,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99164&connectionId=991642"
+    },
+    {
+      "heroId": 99164,
+      "registryIndex": 143,
+      "connectionId": 991643,
+      "jobId": 1131,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 39,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99164&connectionId=991643"
+    },
+    {
+      "heroId": 99164,
+      "registryIndex": 143,
+      "connectionId": 991644,
+      "jobId": 206,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 40,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99164&connectionId=991644"
+    },
+    {
+      "heroId": 99165,
+      "registryIndex": 144,
+      "connectionId": 991650,
+      "jobId": 701,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 41,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99165&connectionId=991650"
+    },
+    {
+      "heroId": 99165,
+      "registryIndex": 144,
+      "connectionId": 991651,
+      "jobId": 745,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 42,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99165&connectionId=991651"
+    },
+    {
+      "heroId": 99165,
+      "registryIndex": 144,
+      "connectionId": 991652,
+      "jobId": 865,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 43,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99165&connectionId=991652"
+    },
+    {
+      "heroId": 99165,
+      "registryIndex": 144,
+      "connectionId": 991653,
+      "jobId": 746,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 44,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99165&connectionId=991653"
+    },
+    {
+      "heroId": 99165,
+      "registryIndex": 144,
+      "connectionId": 991654,
+      "jobId": 866,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 45,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99165&connectionId=991654"
+    },
+    {
+      "heroId": 99166,
+      "registryIndex": 145,
+      "connectionId": 991660,
+      "jobId": 1049,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 46,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99166&connectionId=991660"
+    },
+    {
+      "heroId": 99166,
+      "registryIndex": 145,
+      "connectionId": 991661,
+      "jobId": 415,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 47,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99166&connectionId=991661"
+    },
+    {
+      "heroId": 99166,
+      "registryIndex": 145,
+      "connectionId": 991662,
+      "jobId": 1050,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 48,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99166&connectionId=991662"
+    },
+    {
+      "heroId": 99166,
+      "registryIndex": 145,
+      "connectionId": 991663,
+      "jobId": 416,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 49,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99166&connectionId=991663"
+    },
+    {
+      "heroId": 99166,
+      "registryIndex": 145,
+      "connectionId": 991664,
+      "jobId": 1051,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 50,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99166&connectionId=991664"
+    },
+    {
+      "heroId": 99167,
+      "registryIndex": 146,
+      "connectionId": 991670,
+      "jobId": 1132,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 51,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99167&connectionId=991670"
+    },
+    {
+      "heroId": 99167,
+      "registryIndex": 146,
+      "connectionId": 991671,
+      "jobId": 1133,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 52,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99167&connectionId=991671"
+    },
+    {
+      "heroId": 99167,
+      "registryIndex": 146,
+      "connectionId": 991672,
+      "jobId": 602,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 53,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99167&connectionId=991672"
+    },
+    {
+      "heroId": 99167,
+      "registryIndex": 146,
+      "connectionId": 991673,
+      "jobId": 1134,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 54,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99167&connectionId=991673"
+    },
+    {
+      "heroId": 99167,
+      "registryIndex": 146,
+      "connectionId": 991674,
+      "jobId": 604,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 55,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99167&connectionId=991674"
+    },
+    {
+      "heroId": 99168,
+      "registryIndex": 147,
+      "connectionId": 991680,
+      "jobId": 802,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 56,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99168&connectionId=991680"
+    },
+    {
+      "heroId": 99168,
+      "registryIndex": 147,
+      "connectionId": 991681,
+      "jobId": 805,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 57,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99168&connectionId=991681"
+    },
+    {
+      "heroId": 99168,
+      "registryIndex": 147,
+      "connectionId": 991682,
+      "jobId": 803,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 58,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99168&connectionId=991682"
+    },
+    {
+      "heroId": 99168,
+      "registryIndex": 147,
+      "connectionId": 991683,
+      "jobId": 252,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 59,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99168&connectionId=991683"
+    },
+    {
+      "heroId": 99168,
+      "registryIndex": 147,
+      "connectionId": 991684,
+      "jobId": 810,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 60,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99168&connectionId=991684"
+    },
+    {
+      "heroId": 99168,
+      "registryIndex": 147,
+      "connectionId": 991685,
+      "jobId": 808,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 61,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99168&connectionId=991685"
+    },
+    {
+      "heroId": 99169,
+      "registryIndex": 148,
+      "connectionId": 991690,
+      "jobId": 701,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 62,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99169&connectionId=991690"
+    },
+    {
+      "heroId": 99169,
+      "registryIndex": 148,
+      "connectionId": 991691,
+      "jobId": 1052,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 63,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99169&connectionId=991691"
+    },
+    {
+      "heroId": 99169,
+      "registryIndex": 148,
+      "connectionId": 991692,
+      "jobId": 702,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 64,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99169&connectionId=991692"
+    },
+    {
+      "heroId": 99169,
+      "registryIndex": 148,
+      "connectionId": 991693,
+      "jobId": 102,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 65,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99169&connectionId=991693"
+    },
+    {
+      "heroId": 99169,
+      "registryIndex": 148,
+      "connectionId": 991694,
+      "jobId": 1053,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 66,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99169&connectionId=991694"
+    },
+    {
+      "heroId": 99169,
+      "registryIndex": 148,
+      "connectionId": 991695,
+      "jobId": 704,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 67,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99169&connectionId=991695"
+    },
+    {
+      "heroId": 99170,
+      "registryIndex": 149,
+      "connectionId": 991700,
+      "jobId": 201,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 68,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99170&connectionId=991700"
+    },
+    {
+      "heroId": 99170,
+      "registryIndex": 149,
+      "connectionId": 991701,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 69,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99170&connectionId=991701"
+    },
+    {
+      "heroId": 99170,
+      "registryIndex": 149,
+      "connectionId": 991702,
+      "jobId": 371,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 70,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99170&connectionId=991702"
+    },
+    {
+      "heroId": 99170,
+      "registryIndex": 149,
+      "connectionId": 991703,
+      "jobId": 205,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 71,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99170&connectionId=991703"
+    },
+    {
+      "heroId": 99170,
+      "registryIndex": 149,
+      "connectionId": 991704,
+      "jobId": 372,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 72,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99170&connectionId=991704"
+    },
+    {
+      "heroId": 99171,
+      "registryIndex": 150,
+      "connectionId": 991710,
+      "jobId": 701,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 73,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99171&connectionId=991710"
+    },
+    {
+      "heroId": 99171,
+      "registryIndex": 150,
+      "connectionId": 991711,
+      "jobId": 702,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 74,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99171&connectionId=991711"
+    },
+    {
+      "heroId": 99171,
+      "registryIndex": 150,
+      "connectionId": 991712,
+      "jobId": 1054,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 75,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99171&connectionId=991712"
+    },
+    {
+      "heroId": 99171,
+      "registryIndex": 150,
+      "connectionId": 991713,
+      "jobId": 704,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 76,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99171&connectionId=991713"
+    },
+    {
+      "heroId": 99171,
+      "registryIndex": 150,
+      "connectionId": 991714,
+      "jobId": 1055,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 77,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99171&connectionId=991714"
+    },
+    {
+      "heroId": 99172,
+      "registryIndex": 151,
+      "connectionId": 991720,
+      "jobId": 507,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 78,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99172&connectionId=991720"
+    },
+    {
+      "heroId": 99172,
+      "registryIndex": 151,
+      "connectionId": 991721,
+      "jobId": 504,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 79,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99172&connectionId=991721"
+    },
+    {
+      "heroId": 99172,
+      "registryIndex": 151,
+      "connectionId": 991722,
+      "jobId": 508,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 80,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99172&connectionId=991722"
+    },
+    {
+      "heroId": 99172,
+      "registryIndex": 151,
+      "connectionId": 991723,
+      "jobId": 505,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 81,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99172&connectionId=991723"
+    },
+    {
+      "heroId": 99172,
+      "registryIndex": 151,
+      "connectionId": 991724,
+      "jobId": 509,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 82,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99172&connectionId=991724"
+    },
+    {
+      "heroId": 99173,
+      "registryIndex": 152,
+      "connectionId": 991730,
+      "jobId": 253,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 83,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99173&connectionId=991730"
+    },
+    {
+      "heroId": 99173,
+      "registryIndex": 152,
+      "connectionId": 991731,
+      "jobId": 228,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 84,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99173&connectionId=991731"
+    },
+    {
+      "heroId": 99173,
+      "registryIndex": 152,
+      "connectionId": 991732,
+      "jobId": 867,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 85,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99173&connectionId=991732"
+    },
+    {
+      "heroId": 99173,
+      "registryIndex": 152,
+      "connectionId": 991733,
+      "jobId": 254,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 86,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99173&connectionId=991733"
+    },
+    {
+      "heroId": 99173,
+      "registryIndex": 152,
+      "connectionId": 991734,
+      "jobId": 868,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 87,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99173&connectionId=991734"
+    },
+    {
+      "heroId": 99174,
+      "registryIndex": 153,
+      "connectionId": 991740,
+      "jobId": 869,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 88,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99174&connectionId=991740"
+    },
+    {
+      "heroId": 99174,
+      "registryIndex": 153,
+      "connectionId": 991741,
+      "jobId": 870,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 89,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99174&connectionId=991741"
+    },
+    {
+      "heroId": 99174,
+      "registryIndex": 153,
+      "connectionId": 991742,
+      "jobId": 872,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 90,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99174&connectionId=991742"
+    },
+    {
+      "heroId": 99174,
+      "registryIndex": 153,
+      "connectionId": 991743,
+      "jobId": 871,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 91,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99174&connectionId=991743"
+    },
+    {
+      "heroId": 99174,
+      "registryIndex": 153,
+      "connectionId": 991744,
+      "jobId": 873,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 92,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99174&connectionId=991744"
+    },
+    {
+      "heroId": 99175,
+      "registryIndex": 154,
+      "connectionId": 991750,
+      "jobId": 1211,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 93,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99175&connectionId=991750"
+    },
+    {
+      "heroId": 99175,
+      "registryIndex": 154,
+      "connectionId": 991751,
+      "jobId": 116,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 94,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99175&connectionId=991751"
+    },
+    {
+      "heroId": 99175,
+      "registryIndex": 154,
+      "connectionId": 991752,
+      "jobId": 1212,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 95,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99175&connectionId=991752"
+    },
+    {
+      "heroId": 99175,
+      "registryIndex": 154,
+      "connectionId": 991753,
+      "jobId": 117,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 96,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99175&connectionId=991753"
+    },
+    {
+      "heroId": 99175,
+      "registryIndex": 154,
+      "connectionId": 991754,
+      "jobId": 1213,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 97,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99175&connectionId=991754"
+    },
+    {
+      "heroId": 99176,
+      "registryIndex": 155,
+      "connectionId": 991760,
+      "jobId": 301,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 98,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99176&connectionId=991760"
+    },
+    {
+      "heroId": 99176,
+      "registryIndex": 155,
+      "connectionId": 991761,
+      "jobId": 369,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 99,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99176&connectionId=991761"
+    },
+    {
+      "heroId": 99176,
+      "registryIndex": 155,
+      "connectionId": 991762,
+      "jobId": 303,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 100,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99176&connectionId=991762"
+    },
+    {
+      "heroId": 99176,
+      "registryIndex": 155,
+      "connectionId": 991763,
+      "jobId": 376,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 101,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99176&connectionId=991763"
+    },
+    {
+      "heroId": 99176,
+      "registryIndex": 155,
+      "connectionId": 991764,
+      "jobId": 307,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 102,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99176&connectionId=991764"
+    },
+    {
+      "heroId": 99177,
+      "registryIndex": 156,
+      "connectionId": 991770,
+      "jobId": 747,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 103,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99177&connectionId=991770"
+    },
+    {
+      "heroId": 99177,
+      "registryIndex": 156,
+      "connectionId": 991771,
+      "jobId": 748,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 104,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99177&connectionId=991771"
+    },
+    {
+      "heroId": 99177,
+      "registryIndex": 156,
+      "connectionId": 991772,
+      "jobId": 874,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 105,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99177&connectionId=991772"
+    },
+    {
+      "heroId": 99177,
+      "registryIndex": 156,
+      "connectionId": 991773,
+      "jobId": 749,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 106,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99177&connectionId=991773"
+    },
+    {
+      "heroId": 99177,
+      "registryIndex": 156,
+      "connectionId": 991774,
+      "jobId": 875,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 107,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99177&connectionId=991774"
+    },
+    {
+      "heroId": 99178,
+      "registryIndex": 157,
+      "connectionId": 991780,
+      "jobId": 701,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 108,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99178&connectionId=991780"
+    },
+    {
+      "heroId": 99178,
+      "registryIndex": 157,
+      "connectionId": 991781,
+      "jobId": 702,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 109,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99178&connectionId=991781"
+    },
+    {
+      "heroId": 99178,
+      "registryIndex": 157,
+      "connectionId": 991782,
+      "jobId": 876,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 110,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99178&connectionId=991782"
+    },
+    {
+      "heroId": 99178,
+      "registryIndex": 157,
+      "connectionId": 991783,
+      "jobId": 705,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 111,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99178&connectionId=991783"
+    },
+    {
+      "heroId": 99178,
+      "registryIndex": 157,
+      "connectionId": 991784,
+      "jobId": 877,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 112,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99178&connectionId=991784"
+    },
+    {
+      "heroId": 99179,
+      "registryIndex": 158,
+      "connectionId": 991790,
+      "jobId": 201,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 113,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99179&connectionId=991790"
+    },
+    {
+      "heroId": 99179,
+      "registryIndex": 158,
+      "connectionId": 991791,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 114,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99179&connectionId=991791"
+    },
+    {
+      "heroId": 99179,
+      "registryIndex": 158,
+      "connectionId": 991792,
+      "jobId": 1135,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 115,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99179&connectionId=991792"
+    },
+    {
+      "heroId": 99179,
+      "registryIndex": 158,
+      "connectionId": 991793,
+      "jobId": 257,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 116,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99179&connectionId=991793"
+    },
+    {
+      "heroId": 99179,
+      "registryIndex": 158,
+      "connectionId": 991794,
+      "jobId": 1136,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 117,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99179&connectionId=991794"
+    },
+    {
+      "heroId": 99180,
+      "registryIndex": 159,
+      "connectionId": 991800,
+      "jobId": 101,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 118,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99180&connectionId=991800"
+    },
+    {
+      "heroId": 99180,
+      "registryIndex": 159,
+      "connectionId": 991801,
+      "jobId": 116,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 119,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99180&connectionId=991801"
+    },
+    {
+      "heroId": 99180,
+      "registryIndex": 159,
+      "connectionId": 991802,
+      "jobId": 403,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 120,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99180&connectionId=991802"
+    },
+    {
+      "heroId": 99180,
+      "registryIndex": 159,
+      "connectionId": 991803,
+      "jobId": 117,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 121,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99180&connectionId=991803"
+    },
+    {
+      "heroId": 99180,
+      "registryIndex": 159,
+      "connectionId": 991804,
+      "jobId": 405,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 122,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99180&connectionId=991804"
+    },
+    {
+      "heroId": 99181,
+      "registryIndex": 160,
+      "connectionId": 991810,
+      "jobId": 1101,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 123,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99181&connectionId=991810"
+    },
+    {
+      "heroId": 99181,
+      "registryIndex": 160,
+      "connectionId": 991811,
+      "jobId": 1103,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 124,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99181&connectionId=991811"
+    },
+    {
+      "heroId": 99181,
+      "registryIndex": 160,
+      "connectionId": 991812,
+      "jobId": 602,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 125,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99181&connectionId=991812"
+    },
+    {
+      "heroId": 99181,
+      "registryIndex": 160,
+      "connectionId": 991813,
+      "jobId": 1105,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 126,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99181&connectionId=991813"
+    },
+    {
+      "heroId": 99181,
+      "registryIndex": 160,
+      "connectionId": 991814,
+      "jobId": 634,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 127,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99181&connectionId=991814"
+    },
+    {
+      "heroId": 99182,
+      "registryIndex": 161,
+      "connectionId": 991820,
+      "jobId": 201,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 128,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99182&connectionId=991820"
+    },
+    {
+      "heroId": 99182,
+      "registryIndex": 161,
+      "connectionId": 991821,
+      "jobId": 303,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 129,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99182&connectionId=991821"
+    },
+    {
+      "heroId": 99182,
+      "registryIndex": 161,
+      "connectionId": 991822,
+      "jobId": 202,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 130,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99182&connectionId=991822"
+    },
+    {
+      "heroId": 99182,
+      "registryIndex": 161,
+      "connectionId": 991823,
+      "jobId": 103,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 131,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99182&connectionId=991823"
+    },
+    {
+      "heroId": 99182,
+      "registryIndex": 161,
+      "connectionId": 991824,
+      "jobId": 206,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 132,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99182&connectionId=991824"
+    },
+    {
+      "heroId": 99182,
+      "registryIndex": 161,
+      "connectionId": 991825,
+      "jobId": 104,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 133,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99182&connectionId=991825"
+    },
+    {
+      "heroId": 99183,
+      "registryIndex": 162,
+      "connectionId": 991830,
+      "jobId": 506,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 134,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99183&connectionId=991830"
+    },
+    {
+      "heroId": 99183,
+      "registryIndex": 162,
+      "connectionId": 991831,
+      "jobId": 239,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 135,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99183&connectionId=991831"
+    },
+    {
+      "heroId": 99183,
+      "registryIndex": 162,
+      "connectionId": 991832,
+      "jobId": 502,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 136,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99183&connectionId=991832"
+    },
+    {
+      "heroId": 99183,
+      "registryIndex": 162,
+      "connectionId": 991833,
+      "jobId": 1137,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 137,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99183&connectionId=991833"
+    },
+    {
+      "heroId": 99183,
+      "registryIndex": 162,
+      "connectionId": 991834,
+      "jobId": 503,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 138,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99183&connectionId=991834"
+    },
+    {
+      "heroId": 99183,
+      "registryIndex": 162,
+      "connectionId": 991835,
+      "jobId": 1138,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 139,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99183&connectionId=991835"
+    },
+    {
+      "heroId": 99184,
+      "registryIndex": 163,
+      "connectionId": 991840,
+      "jobId": 879,
+      "sourceField": "JobConnection_ID",
+      "providerIndex": 140,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99184&connectionId=991840"
+    },
+    {
+      "heroId": 99184,
+      "registryIndex": 163,
+      "connectionId": 991841,
+      "jobId": 880,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 141,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99184&connectionId=991841"
+    },
+    {
+      "heroId": 99184,
+      "registryIndex": 163,
+      "connectionId": 991842,
+      "jobId": 258,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 142,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99184&connectionId=991842"
+    },
+    {
+      "heroId": 99184,
+      "registryIndex": 163,
+      "connectionId": 991843,
+      "jobId": 881,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 143,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99184&connectionId=991843"
+    },
+    {
+      "heroId": 99184,
+      "registryIndex": 163,
+      "connectionId": 991844,
+      "jobId": 259,
+      "sourceField": "UseableJobConnections_ID",
+      "providerIndex": 144,
+      "provenance": "evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json#heroId=99184&connectionId=991844"
+    }
+  ]
+}
