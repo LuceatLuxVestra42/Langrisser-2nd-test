@@ -34,6 +34,7 @@ const internalCanonical = 'canonical/hero-talent-star-skills-internal.v1.json';
 const internalEvidence = 'evidence/source/hero-talent-star-skills-internal-5-7.v1.json';
 const nextEvidence = 'evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json';
 const thirdEvidence = 'evidence/source/hero-talent-star-skills-internal-11-14-17-22.v1.json';
+const fourthEvidence = 'evidence/source/hero-talent-star-skills-internal-23-54.v1.json';
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const assertInternalCoverage = result => {
   assertPass(result, 'candidate talent CLI');
@@ -42,8 +43,9 @@ const assertInternalCoverage = result => {
     `Internal Normal talent: PASS (Heroes=2, relations=9) ${internalCanonical} ${internalEvidence}`,
     `Internal Normal talent: PASS (Heroes=5, relations=26) ${internalCanonical} ${nextEvidence}`,
     `Internal Normal talent: PASS (Heroes=10, relations=48) ${internalCanonical} ${thirdEvidence}`,
+    `Internal Normal talent: PASS (Heroes=29, relations=135) ${internalCanonical} ${fourthEvidence}`,
   ], 'Required internal Normal talent packet');
-  assert.match(result.stdout, /Internal Normal talent total: PASS \(Heroes=17, relations=83\)/);
+  assert.match(result.stdout, /Internal Normal talent total: PASS \(Heroes=46, relations=218\)/);
 };
 try {
   assertInternalCoverage(run(source));
@@ -56,7 +58,7 @@ try {
   assert.equal(createHash('sha256').update(pilotBytes).digest('hex'), '349bdac478741ac3b03644879e28807a1cef0b0680b7e201bfd7729c16e7901a');
   assert.equal(digest(JSON.parse(pilotBytes)), '1c45a92fe8c97151f6b46a0727dcfec030dd4204eb3b1136f503e4de42c69f00');
   const newRows = checkedIn.records.slice(9, 35);
-  assert.equal(checkedIn.records.length, 83);
+  assert.equal(checkedIn.records.length, 218);
   assert.equal(newRows.length, 26);
   assert.equal(digest(checkedIn.records.slice(0, 9)), 'd46d0185f2329cff310b913292a48e967a9bcc54bd0f86fb420131acbfc64797');
   assert.equal(digest(newRows.map(({ heroId, star, skillId }) => [heroId, star, skillId])), '39f08c45d54fe68585a83f7f753942cc61929592bef2a47d93c6d39fb97cce7d');
@@ -65,11 +67,17 @@ try {
   assert.ok(newRows.some(row => row.heroId === 4 && row.star === 1 && row.skillId === 3313));
   const secondBytes = await readFile(join(source, nextEvidence));
   assert.equal(createHash('sha256').update(secondBytes).digest('hex'), '80aec72160e191efb159d52628d2cad7f56d3d9ca7f3c7cd7a3867374d38dc54');
-  assert.equal(digest(checkedIn.records.slice(35)), '6cc4d8cc47b461c82b29a1996c5927a675296d30c11e9f4fcf30716e1acbd4d8');
-  assert.equal(digest(checkedIn.records), '55a782fe1580cda2ec17fb016ab05c26f4acb61a1b79bda39f8a0a146c51c67f');
+  assert.equal(digest(checkedIn.records.slice(35, 83)), '6cc4d8cc47b461c82b29a1996c5927a675296d30c11e9f4fcf30716e1acbd4d8');
+  assert.equal(digest(checkedIn.records.slice(0, 83)), '55a782fe1580cda2ec17fb016ab05c26f4acb61a1b79bda39f8a0a146c51c67f');
   const third = JSON.parse(await readFile(join(source, thirdEvidence), 'utf8'));
   assert.equal(digest(third.heroes), '0c3f1b9da7dd9f009b2cb813cd0d14f5db65cfde10e57452ba0dcbc23177cae1');
   assert.equal(third.heroes.reduce((count, group) => count + group.connections.length, 0), 58);
+  assert.equal(createHash('sha256').update(await readFile(join(source, thirdEvidence))).digest('hex'), '36b3fffd16981994c89ca7fdc879d72f85ab32968b0c5313abcd2663a16cffb8');
+  assert.equal(digest(checkedIn.records.slice(83)), 'fd94c83bea46e62cda72d37c28de244e68256f1822015ab19f2f3a41db0ecae7');
+  assert.equal(digest(checkedIn.records), '89b174e2e4ae9c4ec2731857e0b61d89119b03a96448f208d38c5614706dc37b');
+  const fourth = JSON.parse(await readFile(join(source, fourthEvidence), 'utf8'));
+  assert.equal(digest(fourth.heroes), '1fd776fd54bc2350dfa927b50f59accbeb1583ec35dd72ac7dc8ca0508623860');
+  assert.equal(fourth.heroes.reduce((n, group) => n + group.connections.length, 0), 163);
   await cp(source, repo, { recursive: true, filter: (path) => !path.split('/').includes('.git') });
   assertInternalCoverage(run());
   const c = 'canonical/hero-talent-star-skills.v1.json';
@@ -277,10 +285,10 @@ try {
 
   const implementationPath = join(repo, 'tools/validate-hero-talent-star-skills.mjs');
   const implementation = await readFile(implementationPath, 'utf8');
-  const declaration = 'const internalPackets = [internalPilot, internalNext, internalThird];';
+  const declaration = 'const internalPackets = [internalPilot, internalNext, internalThird, internalFourth];';
   assert.ok(implementation.includes(declaration));
-  for (const [duplicate, evidence] of [['internalPilot', internalEvidence], ['internalNext', nextEvidence], ['internalThird', thirdEvidence]]) {
-    await writeFile(implementationPath, implementation.replace(declaration, 'const internalPackets = [internalPilot, internalNext, internalThird, ' + duplicate + '];'));
+  for (const [duplicate, evidence] of [['internalPilot', internalEvidence], ['internalNext', nextEvidence], ['internalThird', thirdEvidence], ['internalFourth', fourthEvidence]]) {
+    await writeFile(implementationPath, implementation.replace(declaration, 'const internalPackets = [internalPilot, internalNext, internalThird, internalFourth, ' + duplicate + '];'));
     await rm(join(repo, evidence));
     try {
       const result = run();
@@ -293,6 +301,28 @@ try {
   await writeFile(implementationPath, implementation.replace(declaration,
     'const internalPackets = [internalPilot, { ...internalNext, heroes: [...internalNext.heroes, internalPilot.heroes[0]] }];'));
   assertReject(run(), 'same approved Hero in two packets', /\[SCOPE\]: Duplicate approved Hero 5/);
+  await writeFile(implementationPath, implementation);
+  const zelda = fourth.heroes.find(group => group.heroInfo.ID === 28);
+  const zeldaSource = zelda.connections.find(row => row.ID === 282);
+  await mutateJson(fourthEvidence, value => {
+    const group = value.heroes.find(row => row.heroInfo.ID === 28);
+    const row = group.connections.find(item => item.ID === 282);
+    Object.assign(row, { ...zeldaSource, ID: 283, recordIndex: 178 });
+  }, 'Zelda same-value unassigned connection', /\[RELATION\]: Normal Connection membership differs for 28/);
+  await mutateJson(fourthEvidence, value => {
+    const group = value.heroes.find(row => row.heroInfo.ID === 28);
+    group.relationLocators[2] = group.relationLocators[2].replace('connectionId=282', 'connectionId=283');
+  }, 'Zelda same-value locator', /\[RELATION\]: Ordered Normal locators differ for 28/);
+  await rm(join(repo, fourthEvidence));
+  try { assertReject(run(), 'fourth evidence missing', /ENOENT/); }
+  finally { await cp(join(source, fourthEvidence), join(repo, fourthEvidence)); }
+  const thirdScope = 'Internal Normal talent Skill references for Heroes 1, 3–5, 7, 9–14, and 17–22 from initial star through star 6.';
+  await writeFile(implementationPath, implementation.replace(declaration, 'const internalPackets = [internalPilot, internalNext, internalThird];').replace(checkedIn.scope, thirdScope));
+  await writeFile(join(repo, internalCanonical), JSON.stringify({ ...checkedIn, scope: thirdScope, records: checkedIn.records.slice(0, 83) }));
+  await rm(join(repo, fourthEvidence));
+  const thirdOnly = run();
+  assertPass(thirdOnly, 'self-consistent three-packet admission');
+  assert.throws(() => assertInternalCoverage(thirdOnly), /Required internal Normal talent packet/);
   const previousScope = 'Internal Normal talent Skill references for Heroes 1, 3, 4, 5, 7, 9, and 10 from initial star through star 6.';
   assert.ok(implementation.includes(checkedIn.scope));
   await writeFile(implementationPath, implementation.replace(declaration, 'const internalPackets = [internalPilot, internalNext];').replace(checkedIn.scope, previousScope));
@@ -317,7 +347,7 @@ try {
   const reduced = run();
   assertPass(reduced, 'old owner without pilot approval or files');
   assert.throws(() => assertInternalCoverage(reduced), /Required internal Normal talent packet/);
-  console.log('Internal Normal talent tests: PASS (3 packets, 83 ordered relations, source and admission controls)');
+  console.log('Internal Normal talent tests: PASS (4 packets, 218 ordered relations, source and admission controls)');
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
