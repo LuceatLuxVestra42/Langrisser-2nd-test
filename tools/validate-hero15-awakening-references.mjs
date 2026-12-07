@@ -128,11 +128,12 @@ export function validateHero15AwakeningReferencesData({ evidence, canonical }) {
 }
 
 const PILOT_PATH = 'evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json';
+const NEXT_PATH = 'evidence/source/awakening/hero-awakening-references-1-3-5-6-7.v1.json';
 const REGISTRY_PATH = 'canonical/hero-identities.v1.json';
-const OWNER_SCOPE = 'Internal source-linked Awakening references for Heroes 15, 4, 19, and 44. Stage, Skill, and Goods values are ordered source references.';
+const OWNER_SCOPE = 'Internal source-linked Awakening references for Heroes 15, 4, 19, 44, 1, 3, 5, 6, and 7. Stage, Skill, and Goods values are ordered source references.';
 
 // Physical rows in the pinned files. Each Goods entry is [Item ID, Count, ItemInfo row].
-const approvedHeroes = [
+const pilotHeroes = [
   {
     heroId: 4, registryIndex: 2, awakenIndex: 2, Awaken2Unlock: true, skill: [12155, 2218],
     levels: [[1004, 2], [2004, 285]],
@@ -150,9 +151,41 @@ const approvedHeroes = [
   },
 ];
 
+const nextHeroes = [
+  {
+    heroId: 1, registryIndex: 0, awakenIndex: 0, Awaken2Unlock: true, skill: [12064, 2108],
+    levels: [[1001, 0], [2001, 283]],
+    goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]],
+  },
+  {
+    heroId: 3, registryIndex: 1, awakenIndex: 1, Awaken2Unlock: true, skill: [12300, 2426],
+    levels: [[1003, 1], [2003, 284]],
+    goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]],
+  },
+  {
+    heroId: 5, registryIndex: 3, awakenIndex: 3, Awaken2Unlock: true, skill: [12078, 2125],
+    levels: [[1005, 3], [2005, 286]],
+    goods: [[[3253, 5, 444], [3249, 8, 440], [3247, 8, 438]], [[3260, 5, 451], [3256, 12, 447], [3254, 12, 445]]],
+  },
+  {
+    heroId: 6, registryIndex: 4, awakenIndex: 4, Awaken2Unlock: true, skill: [12079, 2126],
+    levels: [[1006, 4], [2006, 287]],
+    goods: [[[3253, 5, 444], [3248, 8, 439], [3252, 8, 443]], [[3260, 5, 451], [3255, 12, 446], [3259, 12, 450]]],
+  },
+  {
+    heroId: 7, registryIndex: 5, awakenIndex: 5, Awaken2Unlock: true, skill: [12263, 2371],
+    levels: [[1007, 5], [2007, 288]],
+    goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]],
+  },
+];
+
+const pilotPacket = { name: 'pilot', path: PILOT_PATH, heroes: pilotHeroes };
+const nextPacket = { name: 'next', path: NEXT_PATH, heroes: nextHeroes };
+const approvedPackets = [pilotPacket, nextPacket];
+
 const endpoint = ([ID, sourceArrayIndex]) => ({ ID, sourceArrayIndex });
 
-function validatePilotHero(hero, approved, registry, index) {
+function validatePacketHero(hero, approved, registry, path, index) {
   const { heroId, registryIndex, awakenIndex, levels, goods, skill } = approved;
   const registryProvenance = `${REGISTRY_PATH}#/records/${registryIndex}/heroId`;
   check(registry.records[registryIndex]?.heroId === heroId &&
@@ -180,7 +213,7 @@ function validatePilotHero(hero, approved, registry, index) {
   if (skill) expectedHero.skillEndpoint = endpoint(skill);
   assert.deepEqual(hero, expectedHero, `Awakening evidence shape or physical endpoints differ for Hero ${heroId}`);
 
-  const prefix = `${PILOT_PATH}#/heroes/${index}`;
+  const prefix = `${path}#/heroes/${index}`;
   const record = { heroId, awakenInfoId: fields.ID, awakeningSourceNamespace: 'ConfigDataAwakenInfo.ID' };
   let itemIndex = 0;
   for (const [stageIndex] of levels.entries()) {
@@ -208,10 +241,13 @@ function validatePilotHero(hero, approved, registry, index) {
 
 export async function validateHero15AwakeningReferences(root = process.cwd()) {
   const read = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [evidence, canonical, pilot, registry] = await Promise.all([
-    read(EVIDENCE_PATH), read(CANONICAL_PATH), read(PILOT_PATH), read(REGISTRY_PATH),
+  const [evidence, canonical, registry] = await Promise.all([
+    read(EVIDENCE_PATH), read(CANONICAL_PATH), read(REGISTRY_PATH),
   ]);
-  assert.deepEqual(canonical.records.map(row => row.heroId), [15, ...approvedHeroes.map(row => row.heroId)],
+  const heroIds = [15, ...approvedPackets.flatMap(packet => packet.heroes.map(hero => hero.heroId))];
+  check(new Set(heroIds).size === heroIds.length, 'Duplicate approved Awakening Hero');
+  check(new Set(approvedPackets.map(packet => packet.path)).size === approvedPackets.length, 'Duplicate approved Awakening packet');
+  assert.deepEqual(canonical.records.map(row => row.heroId), heroIds,
     'Awakening Canonical Hero order or population differs');
   const result = validateHero15AwakeningReferencesData({ evidence, canonical: { ...canonical, records: [canonical.records[0]] } });
   assert.equal(canonical.scope, OWNER_SCOPE, 'Awakening Canonical scope differs');
@@ -222,17 +258,24 @@ export async function validateHero15AwakeningReferences(root = process.cwd()) {
     const { path, blobSha1, sha256, recordCount } = evidence.sourceRecords[key];
     sourceFiles[key] = { path, blobSha1, sha256, recordCount };
   }
-  assert.deepEqual(Object.keys(pilot).sort(), ['heroes', 'schemaVersion', 'sourceFiles', 'sourceSnapshot'], 'Awakening pilot schema differs');
-  assert.equal(pilot.schemaVersion, 1, 'Awakening pilot version differs');
-  assert.deepEqual(pilot.sourceSnapshot, evidence.sourceSnapshot, 'Awakening pilot source snapshot differs');
-  assert.deepEqual(pilot.sourceFiles, sourceFiles, 'Awakening pilot source pins differ');
-  assert.deepEqual(pilot.heroes.map(hero => hero.heroId), approvedHeroes.map(hero => hero.heroId), 'Awakening pilot Hero order differs');
-  const expected = approvedHeroes.map((approved, index) => validatePilotHero(pilot.heroes[index], approved, registry, index));
-  assert.deepEqual(canonical.records.slice(1), expected, 'Ordered pilot Awakening references or provenance differ');
+  const expected = [];
+  const summaries = [];
+  for (const { name, path, heroes } of approvedPackets) {
+    const packet = await read(path);
+    assert.deepEqual(Object.keys(packet).sort(), ['heroes', 'schemaVersion', 'sourceFiles', 'sourceSnapshot'], `Awakening ${name} schema differs`);
+    assert.equal(packet.schemaVersion, 1, `Awakening ${name} version differs`);
+    assert.deepEqual(packet.sourceSnapshot, evidence.sourceSnapshot, `Awakening ${name} source snapshot differs`);
+    assert.deepEqual(packet.sourceFiles, sourceFiles, `Awakening ${name} source pins differ`);
+    assert.deepEqual(packet.heroes.map(hero => hero.heroId), heroes.map(hero => hero.heroId), `Awakening ${name} Hero order differs`);
+    const records = heroes.map((approved, index) => validatePacketHero(packet.heroes[index], approved, registry, path, index));
+    expected.push(...records);
+    const goodsCount = records.reduce((count, record) => count + record.stage1SourceGoods.length + record.stage2SourceGoods.length, 0);
+    const skillCount = records.filter(record => Object.hasOwn(record, 'stage2SkillReference')).length;
+    summaries.push(`Awakening ${name}: PASS (Heroes=${records.length}, levels=${records.length * 2}, Goods=${goodsCount}, Skills=${skillCount}) ${path}`);
+  }
+  assert.deepEqual(canonical.records.slice(1), expected, 'Ordered Awakening references or provenance differ');
   process.stdout.write('Hero 15 Awakening source references: PASS (2 level endpoints, 1 Skill reference, 6 ordered source Goods entries; no unlock, consumption, or publication semantics admitted)\n');
-  const goodsCount = expected.reduce((count, record) => count + record.stage1SourceGoods.length + record.stage2SourceGoods.length, 0);
-  const skillCount = expected.filter(record => Object.hasOwn(record, 'stage2SkillReference')).length;
-  console.log(`Awakening pilot: PASS (Heroes=${expected.length}, levels=${expected.length * 2}, Goods=${goodsCount}, Skills=${skillCount}) ${PILOT_PATH}`);
+  for (const summary of summaries) console.log(summary);
   return result;
 }
 

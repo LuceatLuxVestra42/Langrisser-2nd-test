@@ -11,6 +11,7 @@ import { validateHero15AwakeningReferencesData } from './validate-hero15-awakeni
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const canonicalPath = 'canonical/hero-awakening-references.v1.json';
 const pilotPath = 'evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json';
+const nextPath = 'evidence/source/awakening/hero-awakening-references-1-3-5-6-7.v1.json';
 const [evidence, owner] = await Promise.all([
   read('evidence/source/awakening/hero15-awakening-references.v1.json'),
   read(canonicalPath),
@@ -53,19 +54,33 @@ for (const [mutate, label] of cases) {
 console.log(`Hero 15 Awakening reference negative controls: PASS (${cases.length})`);
 
 const validator = resolve('tools/validate-hero15-awakening-references.mjs');
-const run = cwd => spawnSync(process.execPath, [validator], { cwd, encoding: 'utf8' });
+const run = (cwd, cli = validator) => spawnSync(process.execPath, [cli], { cwd, encoding: 'utf8' });
 function assertCoverage(result) {
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
-  assert.ok(result.stdout.split('\n').includes(
-    `Awakening pilot: PASS (Heroes=3, levels=6, Goods=18, Skills=2) ${pilotPath}`), 'Required Awakening pilot packet');
+  const summaries = result.stdout.trim().split('\n').filter(line => line.startsWith('Awakening '));
+  assert.equal(summaries[0], `Awakening pilot: PASS (Heroes=3, levels=6, Goods=18, Skills=2) ${pilotPath}`, 'Required Awakening pilot packet');
+  assert.deepEqual(summaries.slice(1), [
+    `Awakening next: PASS (Heroes=5, levels=10, Goods=30, Skills=5) ${nextPath}`,
+  ], 'Required Awakening second packet');
 }
 assertCoverage(run(process.cwd()));
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-assert.deepEqual(owner.records.map(row => row.heroId), [15, 4, 19, 44]);
+assert.deepEqual(owner.records.map(row => row.heroId), [15, 4, 19, 44, 1, 3, 5, 6, 7]);
 assert.equal(digest(owner.records[0]), '1e8c7dafdab483b78f553bd56a042da7aee1cbf8d842d0fb0695b4ce2a91267d');
-assert.equal(digest(owner.records.slice(1)), '859865cfeccc521e06baebf2ccb8eec6acca887885e4f7aae2a6ccb9f0e391b8');
-const pilot = await read(pilotPath);
+assert.equal(digest(owner.records.slice(1, 4)), '859865cfeccc521e06baebf2ccb8eec6acca887885e4f7aae2a6ccb9f0e391b8');
+assert.equal(digest(owner.records.slice(0, 4)), '224cb04e31f9863e5e8e1472a8b7948c10ec5fae9d1d2ddbbc7e0295a9d75f36');
+assert.equal(digest(owner.records.slice(4)), '173b8bdeadaf1287c3fb3d4089abb1574a6c454e088c5af403587e379b048f2a');
+assert.equal(digest(owner.records), '4bf2ff106217577b52b2496f7d69c48cddf07ceba0eee52857204e8b6d586e3e');
+for (const [path, expectedHash] of [
+  ['evidence/source/awakening/hero15-awakening-references.v1.json', '4056069d0955a3e3cb015ca91aa6212bd8a600dc498071a312c02356d84e1afe'],
+  [pilotPath, '46dd736a537d7a122d2079b46ac228d7fb544f11aedea26e6c2e0cf0c326ae7c'],
+  ['canonical/skills.v1.json', 'fa2c4d94b651673e0338fc843e9802943d09ec76849a0fa15b62964a695f4f8b'],
+]) {
+  assert.equal(createHash('sha256').update(await readFile(path)).digest('hex'), expectedHash, path);
+}
+const [pilot, next] = await Promise.all([read(pilotPath), read(nextPath)]);
+assert.deepEqual(next.heroes.map(hero => hero.heroId), [1, 3, 5, 6, 7]);
 assert.deepEqual(pilot.heroes.map(hero => hero.heroId), [4, 19, 44]);
 assert.deepEqual((await loadAwakeningInputs()).references.records, [owner.records[0]]);
 
@@ -88,32 +103,68 @@ try {
   // Reuse one isolated copy, including the other inputs of the real Skill Identity validator.
   await Promise.all(['canonical', 'evidence'].map(path => cp(path, join(fixture, path), { recursive: true })));
   assertCoverage(run(fixture));
-  const changeHero = (heroIndex, mutate, failure) =>
-    rejectMutation(pilotPath, pilot, packet => mutate(packet.heroes[heroIndex]), failure);
-  await changeHero(0, hero => {
+  const changeHero = (path, packet, heroIndex, mutate, failure) =>
+    rejectMutation(path, packet, data => mutate(data.heroes[heroIndex]), failure);
+  await changeHero(pilotPath, pilot, 0, hero => {
     // Hero 5's verified Goods match Hero 4's at both stages. Substitute its actual references and endpoints.
     Object.assign(hero.awakenInfo.fields, { Awaken1LevelID: 1005, Awaken2LevelID: 2005, Level2SkillID: 12078 });
     hero.levelEndpoints = [{ ID: 1005, sourceArrayIndex: 3 }, { ID: 2005, sourceArrayIndex: 286 }];
     hero.skillEndpoint = { ID: 12078, sourceArrayIndex: 2125 };
   }, /AwakenInfo source fields or ordered Goods differ for Hero 4/);
   for (const field of ['Awaken2LevelID', 'Awaken2Material']) {
-    await changeHero(1, hero => { delete hero.awakenInfo.fields[field]; }, /AwakenInfo source fields or ordered Goods differ for Hero 19/);
+    await changeHero(pilotPath, pilot, 1, hero => { delete hero.awakenInfo.fields[field]; }, /AwakenInfo source fields or ordered Goods differ for Hero 19/);
   }
   for (const value of [null, 0, 12155]) {
-    await changeHero(1, hero => { hero.awakenInfo.fields.Level2SkillID = value; }, /AwakenInfo source fields or ordered Goods differ for Hero 19/);
+    await changeHero(pilotPath, pilot, 1, hero => { hero.awakenInfo.fields.Level2SkillID = value; }, /AwakenInfo source fields or ordered Goods differ for Hero 19/);
   }
   await rejectMutation(canonicalPath, owner, data => {
     data.records[2].stage2SkillReference = data.records[1].stage2SkillReference;
-  }, /Ordered pilot Awakening references or provenance differ/);
+  }, /Ordered Awakening references or provenance differ/);
   for (const value of [null, false]) {
-    await changeHero(2, hero => { hero.awakenInfo.fields.Awaken2Unlock = value; }, /AwakenInfo source fields or ordered Goods differ for Hero 44/);
+    await changeHero(pilotPath, pilot, 2, hero => { hero.awakenInfo.fields.Awaken2Unlock = value; }, /AwakenInfo source fields or ordered Goods differ for Hero 44/);
   }
-  await changeHero(2, hero => { hero.awakenInfo.fields.Awaken2Material.reverse(); }, /AwakenInfo source fields or ordered Goods differ for Hero 44/);
-  await changeHero(0, hero => { hero.itemEndpoints[0].sourceArrayIndex = 440; }, /physical endpoints differ for Hero 4/);
-  await changeHero(0, hero => { hero.levelEndpoints[1].sourceArrayIndex = 286; }, /physical endpoints differ for Hero 4/);
-  await changeHero(2, hero => { hero.skillEndpoint.sourceArrayIndex = 2218; }, /physical endpoints differ for Hero 44/);
+  await changeHero(pilotPath, pilot, 2, hero => { hero.awakenInfo.fields.Awaken2Material.reverse(); }, /AwakenInfo source fields or ordered Goods differ for Hero 44/);
+  await changeHero(pilotPath, pilot, 0, hero => { hero.itemEndpoints[0].sourceArrayIndex = 440; }, /physical endpoints differ for Hero 4/);
+  await changeHero(pilotPath, pilot, 0, hero => { hero.levelEndpoints[1].sourceArrayIndex = 286; }, /physical endpoints differ for Hero 4/);
+  await changeHero(pilotPath, pilot, 2, hero => { hero.skillEndpoint.sourceArrayIndex = 2218; }, /physical endpoints differ for Hero 44/);
   await rejectMutation(pilotPath, pilot, data => { data.sourceFiles.itemEndpoints.sha256 = '0'.repeat(64); }, /Awakening pilot source pins differ/);
   await rejectMutation(canonicalPath, owner, data => { data.records.reverse(); }, /Awakening Canonical Hero order or population differs/);
+
+  // Each donor has exactly the same ordered Goods as its recipient in both stages.
+  for (const [index, donor] of [[0, next.heroes[1]], [3, pilot.heroes[2]]]) {
+    const heroId = next.heroes[index].heroId;
+    for (const field of ['Awaken1Material', 'Awaken2Material']) {
+      assert.deepEqual(next.heroes[index].awakenInfo.fields[field], donor.awakenInfo.fields[field]);
+    }
+    await changeHero(nextPath, next, index, hero => {
+      for (const field of ['Awaken1LevelID', 'Awaken2LevelID', 'Level2SkillID']) {
+        hero.awakenInfo.fields[field] = donor.awakenInfo.fields[field];
+      }
+      hero.levelEndpoints = donor.levelEndpoints;
+      hero.skillEndpoint = donor.skillEndpoint;
+    }, new RegExp(`AwakenInfo source fields or ordered Goods differ for Hero ${heroId}\\b`));
+  }
+  await changeHero(nextPath, next, 3, hero => { delete hero.awakenInfo.fields.Awaken2Unlock; }, /AwakenInfo source fields or ordered Goods differ for Hero 6/);
+  await changeHero(nextPath, next, 0, hero => {
+    const goods = hero.awakenInfo.fields.Awaken1Material;
+    [goods[1], goods[2]] = [goods[2], goods[1]];
+  }, /AwakenInfo source fields or ordered Goods differ for Hero 1/);
+  await changeHero(nextPath, next, 0, hero => {
+    const item = hero.itemEndpoints.find(row => row.ID === 3251);
+    assert.equal(item.sourceArrayIndex, 442);
+    item.sourceArrayIndex = 443;
+  }, /physical endpoints differ for Hero 1/);
+  await rejectMutation(pilotPath, pilot, data => { data.heroes.reverse(); }, /Awakening pilot Hero order differs/);
+  await rejectMutation(canonicalPath, owner, data => {
+    data.records = [data.records[0], ...data.records.slice(4), ...data.records.slice(1, 4)];
+  }, /Awakening Canonical Hero order or population differs/);
+  await rejectMutation(nextPath, next, data => { data.heroes.reverse(); }, /Awakening next Hero order differs/);
+  await rejectMutation(canonicalPath, owner, data => {
+    [data.records[4], data.records[5]] = [data.records[5], data.records[4]];
+  }, /Awakening Canonical Hero order or population differs/);
+  await rejectMutation(canonicalPath, owner, data => {
+    data.records[4].evidenceProvenance = data.records[1].evidenceProvenance;
+  }, /Ordered Awakening references or provenance differ/);
 
   for (const records of [owner.records.slice(1), [...owner.records, owner.records[0]]]) {
     await save(canonicalPath, { ...owner, records });
@@ -126,8 +177,37 @@ try {
   await assert.rejects(validateSkillIdentities(fixture), /\[HERO15_AWAKENING_REFERENCE\]/);
   await save(canonicalPath, owner);
 
+  const registration = 'const approvedPackets = [pilotPacket, nextPacket];';
+  const implementation = await readFile(validator, 'utf8');
+  assert.ok(implementation.includes(registration));
+  const fixtureCli = join(fixture, 'validate-awakening.mjs');
+  await writeFile(fixtureCli, implementation.replace(registration, 'const approvedPackets = [nextPacket, pilotPacket];'));
+  const reordered = run(fixture, fixtureCli);
+  assert.equal(reordered.status, 1);
+  assert.match(reordered.stderr, /Awakening Canonical Hero order or population differs/);
+
+  // Exercise the real CLI with only the first packet admitted and its previous scope restored.
+  await rm(join(fixture, nextPath));
+  rejected(/ENOENT[^\n]*hero-awakening-references-1-3-5-6-7\.v1\.json/);
+  await save(canonicalPath, { ...owner, records: owner.records.slice(0, 4) });
+  rejected(/Awakening Canonical Hero order or population differs/);
+  const pilotScope = 'Internal source-linked Awakening references for Heroes 15, 4, 19, and 44. Stage, Skill, and Goods values are ordered source references.';
+  assert.ok(implementation.includes(owner.scope));
+  await writeFile(fixtureCli, implementation.replace(registration, 'const approvedPackets = [pilotPacket];').replace(owner.scope, pilotScope));
+  await save(canonicalPath, { ...owner, scope: pilotScope, records: owner.records.slice(0, 4) });
+  const pilotOnly = run(fixture, fixtureCli);
+  assert.equal(pilotOnly.status, 0, pilotOnly.stderr);
+  assert.match(pilotOnly.stdout, /Awakening pilot: PASS/);
+  assert.throws(() => assertCoverage(pilotOnly), /Required Awakening second packet/);
+
+  await save(canonicalPath, owner);
+  await save(nextPath, next);
   await rm(join(fixture, pilotPath));
   rejected(/ENOENT[^\n]*hero-awakening-references-pilot-4-19-44\.v1\.json/);
+  await save(canonicalPath, { ...owner, records: [owner.records[0], ...owner.records.slice(4)] });
+  rejected(/Awakening Canonical Hero order or population differs/);
+
+  await rm(join(fixture, nextPath));
 
   // Replay the prior CLI's single-owner read and validator on the reduced fixture.
   const previousScope = 'One Hero 15 source-linked Awakening projection. Stage, Skill, and Goods values are source references only; no unlock, completion, consumption, acquisition, equip, combat, or publication semantics.';
