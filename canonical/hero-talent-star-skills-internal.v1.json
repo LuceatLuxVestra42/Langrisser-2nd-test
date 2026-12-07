@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "scope": "Internal Normal talent Skill references for Heroes 5 and 7 from initial star through star 6.",
+  "records": [
+    {
+      "heroId": 5,
+      "star": 2,
+      "skillId": 3247,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-5-7.v1.json#/heroes/0/connections/0/TalentSkill_IDs/1"
+    },
+    {
+      "heroId": 5,
+      "star": 3,
+      "skillId": 3249,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-5-7.v1.json#/heroes/0/connections/0/TalentSkill_IDs/2"
+    },
+    {
+      "heroId": 5,
+      "star": 4,
+      "skillId": 3251,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-5-7.v1.json#/heroes/0/connections/0/TalentSkill_IDs/3"
+    },
+    {
+      "heroId": 5,
+      "star": 5,
+      "skillId": 3253,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-5-7.v1.json#/heroes/0/connections/0/TalentSkill_IDs/4"
+    },
+    {
+      "heroId": 5,
+      "star": 6,
+      "skillId": 3255,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-5-7.v1.json#/heroes/0/connections/0/TalentSkill_IDs/5"
+    },
+    {
+      "heroId": 7,
+      "star": 3,
+      "skillId": 3029,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-5-7.v1.json#/heroes/1/connections/0/TalentSkill_IDs/2"
+    },
+    {
+      "heroId": 7,
+      "star": 4,
+      "skillId": 3030,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-5-7.v1.json#/heroes/1/connections/0/TalentSkill_IDs/3"
+    },
+    {
+      "heroId": 7,
+      "star": 5,
+      "skillId": 3031,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-5-7.v1.json#/heroes/1/connections/0/TalentSkill_IDs/4"
+    },
+    {
+      "heroId": 7,
+      "star": 6,
+      "skillId": 3032,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-5-7.v1.json#/heroes/1/connections/0/TalentSkill_IDs/5"
+    }
+  ]
+}
