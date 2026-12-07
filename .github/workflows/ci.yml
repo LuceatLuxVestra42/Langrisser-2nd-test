@@ -211,6 +211,9 @@ jobs:
       - name: Test Hero JobLevel raw stats
         run: node tools/test-hero-job-level-raw-stats.mjs
 
+      - name: Test Normal Job mastery raw rewards
+        run: node tools/test-normal-job-mastery-rewards-raw.mjs
+
       - name: Test Hero 15 Job Tree internal boundaries
         run: node tools/test-hero-15-job-tree-internal.mjs
 
