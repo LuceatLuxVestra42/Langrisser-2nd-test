@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "One Hero 15 source-linked Awakening projection. Stage, Skill, and Goods values are source references only; no unlock, completion, consumption, acquisition, equip, combat, or publication semantics.",
+  "scope": "Internal source-linked Awakening references for Heroes 15, 4, 19, and 44. Stage, Skill, and Goods values are ordered source references.",
   "records": [
     {
       "heroId": 15,
@@ -38,6 +38,236 @@
         { "sourceIndex": 2, "goodsType": 6, "itemId": 3254, "count": 12, "endpointNamespace": "ConfigDataItemInfo.ID", "endpointProvenance": "evidence/source/awakening/hero15-awakening-references.v1.json#sourceRecords/itemEndpoints/records/5" }
       ],
       "evidenceProvenance": "evidence/source/awakening/hero15-awakening-references.v1.json#sourceRecords/awakenInfo"
+    },
+    {
+      "heroId": 4,
+      "awakenInfoId": 4,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1004,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2004,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12155,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/0/awakenInfo"
+    },
+    {
+      "heroId": 19,
+      "awakenInfoId": 19,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1019,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2019,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/levelEndpoints/1"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/1/awakenInfo"
+    },
+    {
+      "heroId": 44,
+      "awakenInfoId": 44,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1044,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2044,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 13152,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json#/heroes/2/awakenInfo"
     }
   ]
 }

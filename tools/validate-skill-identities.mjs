@@ -518,9 +518,10 @@ export async function validateSkillIdentities(root = process.cwd()) {
     && isDeepStrictEqual(hero15AwakeningEvidence.scope?.outOfScope,['Skill acquisition, equip, activation, or unlock rules','combat/effect semantics or formulas','Korean localization','publication approval','icon or asset meaning','all non-admitted ConfigDataSkillInfo fields']),
     'HERO15_AWAKENING_SCOPE','Awakening Skill identity scope changed');
   check(isDeepStrictEqual(hero15AwakeningEvidence.source,awakeningSourcePin),'HERO15_AWAKENING_SOURCE_PIN','Fixed source pin or locator index changed');
+  const hero15References = awakeningReferences.records?.filter(row => row.heroId === 15);
   check(isDeepStrictEqual(hero15AwakeningEvidence.selectionEvidence,{path:'evidence/source/awakening/hero15-awakening-references.v1.json',canonicalPath:'canonical/hero-awakening-references.v1.json',claim:'Existing Hero 15 stage2SkillReference explicitly selects ConfigDataSkillInfo.ID=12350; endpoint existence is reused as a selector, not as acquisition or runtime semantics.'})
-    && awakeningReferences.records?.length===1 && awakeningReferences.records[0]?.stage2SkillReference?.skillId===12350
-    && awakeningReferences.records[0]?.stage2SkillReference?.endpointNamespace==='ConfigDataSkillInfo.ID',
+    && hero15References?.length===1 && hero15References[0]?.stage2SkillReference?.skillId===12350
+    && hero15References[0]?.stage2SkillReference?.endpointNamespace==='ConfigDataSkillInfo.ID',
     'HERO15_AWAKENING_REFERENCE','Existing Awakening Skill endpoint no longer selects ID 12350');
   check(isDeepStrictEqual(hero15AwakeningEvidence.extraction,{method:'Pinned Git blob bytes read at the fixed source commit; JSON parsed without field normalization; exact integer ID equality selected one top-level record at zero-based array index 2492.',rawBytesVerified:true,gitBlobSha1Recomputed:true,sha256Recomputed:true,recordCountVerified:true,sourceIndexUsedAsLocatorOnly:true,selectedSourceFields:['ID','Name','Desc']}),
     'HERO15_AWAKENING_EXTRACTION','Awakening extraction provenance changed');
