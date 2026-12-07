@@ -1,0 +1,4436 @@
+{
+  "schemaVersion": 1,
+  "sourceSnapshot": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a"
+  },
+  "sourceFiles": {
+    "awakenInfo": {
+      "path": "data/configdata/ConfigDataAwakenInfo.json",
+      "blobSha1": "7593f77f0fa0aafac8850ee3fc2b093dd499bbcf",
+      "sha256": "7ac3ac7eba676fd7c5c8b4a4785b988a6cd556ffb1f6e184cca88fa1d5f3a1f4",
+      "recordCount": 283
+    },
+    "awakenLevelEndpoints": {
+      "path": "data/configdata/ConfigDataAwakenLevelInfo.json",
+      "blobSha1": "cce2eea928ecfc9e09b03e9f694411af4db69da4",
+      "sha256": "370ea380cb6f78495e7ad327afd8794d5fa44616865c578627175c30aac7be16",
+      "recordCount": 566
+    },
+    "skillEndpoint": {
+      "path": "data/configdata/ConfigDataSkillInfo.json",
+      "blobSha1": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19",
+      "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+      "recordCount": 27198
+    },
+    "itemEndpoints": {
+      "path": "data/configdata/ConfigDataItemInfo.json",
+      "blobSha1": "fd34c0a83bd403c1fd01d34f3439e4c24a794f5e",
+      "sha256": "99a037c766aeb9f1342f8033897d6786b88060126495fd201c0db1fcac761683",
+      "recordCount": 2250
+    }
+  },
+  "heroes": [
+    {
+      "heroId": 127,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/119/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 124,
+        "fields": {
+          "ID": 127,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3247,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1127,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3254,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2127,
+          "Level2SkillID": 12129
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1127,
+          "sourceArrayIndex": 124
+        },
+        {
+          "ID": 2127,
+          "sourceArrayIndex": 407
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3247,
+          "sourceArrayIndex": 438
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3254,
+          "sourceArrayIndex": 445
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12129,
+        "sourceArrayIndex": 2185
+      }
+    },
+    {
+      "heroId": 129,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/120/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 126,
+        "fields": {
+          "ID": 129,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1129,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2129,
+          "Level2SkillID": 12415
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1129,
+          "sourceArrayIndex": 126
+        },
+        {
+          "ID": 2129,
+          "sourceArrayIndex": 409
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12415,
+        "sourceArrayIndex": 2567
+      }
+    },
+    {
+      "heroId": 130,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/121/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 127,
+        "fields": {
+          "ID": 130,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1130,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2130,
+          "Level2SkillID": 12416
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1130,
+          "sourceArrayIndex": 127
+        },
+        {
+          "ID": 2130,
+          "sourceArrayIndex": 410
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12416,
+        "sourceArrayIndex": 2568
+      }
+    },
+    {
+      "heroId": 131,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/122/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 128,
+        "fields": {
+          "ID": 131,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3247,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1131,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3254,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2131,
+          "Level2SkillID": 12144
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1131,
+          "sourceArrayIndex": 128
+        },
+        {
+          "ID": 2131,
+          "sourceArrayIndex": 411
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3247,
+          "sourceArrayIndex": 438
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3254,
+          "sourceArrayIndex": 445
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12144,
+        "sourceArrayIndex": 2204
+      }
+    },
+    {
+      "heroId": 132,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/123/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 129,
+        "fields": {
+          "ID": 132,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3247,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1132,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3254,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2132,
+          "Level2SkillID": 12143
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1132,
+          "sourceArrayIndex": 129
+        },
+        {
+          "ID": 2132,
+          "sourceArrayIndex": 412
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3247,
+          "sourceArrayIndex": 438
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        },
+        {
+          "ID": 3254,
+          "sourceArrayIndex": 445
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12143,
+        "sourceArrayIndex": 2203
+      }
+    },
+    {
+      "heroId": 133,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/124/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 130,
+        "fields": {
+          "ID": 133,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1133,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2133,
+          "Level2SkillID": 12142
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1133,
+          "sourceArrayIndex": 130
+        },
+        {
+          "ID": 2133,
+          "sourceArrayIndex": 413
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12142,
+        "sourceArrayIndex": 2201
+      }
+    },
+    {
+      "heroId": 134,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/125/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 131,
+        "fields": {
+          "ID": 134,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1134,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2134,
+          "Level2SkillID": 12192
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1134,
+          "sourceArrayIndex": 131
+        },
+        {
+          "ID": 2134,
+          "sourceArrayIndex": 414
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12192,
+        "sourceArrayIndex": 2260
+      }
+    },
+    {
+      "heroId": 135,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/126/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 132,
+        "fields": {
+          "ID": 135,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1135,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2135,
+          "Level2SkillID": 12190
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1135,
+          "sourceArrayIndex": 132
+        },
+        {
+          "ID": 2135,
+          "sourceArrayIndex": 415
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12190,
+        "sourceArrayIndex": 2258
+      }
+    },
+    {
+      "heroId": 136,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/127/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 133,
+        "fields": {
+          "ID": 136,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1136,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2136,
+          "Level2SkillID": 12191
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1136,
+          "sourceArrayIndex": 133
+        },
+        {
+          "ID": 2136,
+          "sourceArrayIndex": 416
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12191,
+        "sourceArrayIndex": 2259
+      }
+    },
+    {
+      "heroId": 137,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/128/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 134,
+        "fields": {
+          "ID": 137,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1137,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2137,
+          "Level2SkillID": 12246
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1137,
+          "sourceArrayIndex": 134
+        },
+        {
+          "ID": 2137,
+          "sourceArrayIndex": 417
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12246,
+        "sourceArrayIndex": 2342
+      }
+    },
+    {
+      "heroId": 138,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/129/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 135,
+        "fields": {
+          "ID": 138,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1138,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2138,
+          "Level2SkillID": 12247
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1138,
+          "sourceArrayIndex": 135
+        },
+        {
+          "ID": 2138,
+          "sourceArrayIndex": 418
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12247,
+        "sourceArrayIndex": 2343
+      }
+    },
+    {
+      "heroId": 139,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/130/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 136,
+        "fields": {
+          "ID": 139,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1139,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2139,
+          "Level2SkillID": 12248
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1139,
+          "sourceArrayIndex": 136
+        },
+        {
+          "ID": 2139,
+          "sourceArrayIndex": 419
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12248,
+        "sourceArrayIndex": 2344
+      }
+    },
+    {
+      "heroId": 140,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/131/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 137,
+        "fields": {
+          "ID": 140,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1140,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2140,
+          "Level2SkillID": 12296
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1140,
+          "sourceArrayIndex": 137
+        },
+        {
+          "ID": 2140,
+          "sourceArrayIndex": 420
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12296,
+        "sourceArrayIndex": 2422
+      }
+    },
+    {
+      "heroId": 141,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/132/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 138,
+        "fields": {
+          "ID": 141,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1141,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2141,
+          "Level2SkillID": 12287
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1141,
+          "sourceArrayIndex": 138
+        },
+        {
+          "ID": 2141,
+          "sourceArrayIndex": 421
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12287,
+        "sourceArrayIndex": 2412
+      }
+    },
+    {
+      "heroId": 142,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/133/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 139,
+        "fields": {
+          "ID": 142,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1142,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2142,
+          "Level2SkillID": 12297
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1142,
+          "sourceArrayIndex": 139
+        },
+        {
+          "ID": 2142,
+          "sourceArrayIndex": 422
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12297,
+        "sourceArrayIndex": 2423
+      }
+    },
+    {
+      "heroId": 143,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/134/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 140,
+        "fields": {
+          "ID": 143,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1143,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2143,
+          "Level2SkillID": 12361
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1143,
+          "sourceArrayIndex": 140
+        },
+        {
+          "ID": 2143,
+          "sourceArrayIndex": 423
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12361,
+        "sourceArrayIndex": 2503
+      }
+    },
+    {
+      "heroId": 144,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/135/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 141,
+        "fields": {
+          "ID": 144,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1144,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2144,
+          "Level2SkillID": 12362
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1144,
+          "sourceArrayIndex": 141
+        },
+        {
+          "ID": 2144,
+          "sourceArrayIndex": 424
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12362,
+        "sourceArrayIndex": 2505
+      }
+    },
+    {
+      "heroId": 145,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/136/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 142,
+        "fields": {
+          "ID": 145,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1145,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2145,
+          "Level2SkillID": 12363
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1145,
+          "sourceArrayIndex": 142
+        },
+        {
+          "ID": 2145,
+          "sourceArrayIndex": 425
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12363,
+        "sourceArrayIndex": 2506
+      }
+    },
+    {
+      "heroId": 146,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/137/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 143,
+        "fields": {
+          "ID": 146,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1146,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2146,
+          "Level2SkillID": 12433
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1146,
+          "sourceArrayIndex": 143
+        },
+        {
+          "ID": 2146,
+          "sourceArrayIndex": 426
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12433,
+        "sourceArrayIndex": 2590
+      }
+    },
+    {
+      "heroId": 147,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/138/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 144,
+        "fields": {
+          "ID": 147,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1147,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2147,
+          "Level2SkillID": 12434
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1147,
+          "sourceArrayIndex": 144
+        },
+        {
+          "ID": 2147,
+          "sourceArrayIndex": 427
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12434,
+        "sourceArrayIndex": 2592
+      }
+    },
+    {
+      "heroId": 148,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/139/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 145,
+        "fields": {
+          "ID": 148,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1148,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2148,
+          "Level2SkillID": 12435
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1148,
+          "sourceArrayIndex": 145
+        },
+        {
+          "ID": 2148,
+          "sourceArrayIndex": 428
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12435,
+        "sourceArrayIndex": 2594
+      }
+    },
+    {
+      "heroId": 99161,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/140/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 146,
+        "fields": {
+          "ID": 99161,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1161,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2161,
+          "Level2SkillID": 12283
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1161,
+          "sourceArrayIndex": 146
+        },
+        {
+          "ID": 2161,
+          "sourceArrayIndex": 429
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12283,
+        "sourceArrayIndex": 2406
+      }
+    },
+    {
+      "heroId": 99162,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/141/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 147,
+        "fields": {
+          "ID": 99162,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1162,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2162,
+          "Level2SkillID": 12333
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1162,
+          "sourceArrayIndex": 147
+        },
+        {
+          "ID": 2162,
+          "sourceArrayIndex": 430
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12333,
+        "sourceArrayIndex": 2467
+      }
+    },
+    {
+      "heroId": 99163,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/142/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 148,
+        "fields": {
+          "ID": 99163,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1163,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2163,
+          "Level2SkillID": 12344
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1163,
+          "sourceArrayIndex": 148
+        },
+        {
+          "ID": 2163,
+          "sourceArrayIndex": 431
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12344,
+        "sourceArrayIndex": 2485
+      }
+    },
+    {
+      "heroId": 99164,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/143/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 149,
+        "fields": {
+          "ID": 99164,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1164,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2164,
+          "Level2SkillID": 12373
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1164,
+          "sourceArrayIndex": 149
+        },
+        {
+          "ID": 2164,
+          "sourceArrayIndex": 432
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12373,
+        "sourceArrayIndex": 2516
+      }
+    },
+    {
+      "heroId": 99165,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/144/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 150,
+        "fields": {
+          "ID": 99165,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1165,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2165,
+          "Level2SkillID": 12382
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1165,
+          "sourceArrayIndex": 150
+        },
+        {
+          "ID": 2165,
+          "sourceArrayIndex": 433
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12382,
+        "sourceArrayIndex": 2525
+      }
+    },
+    {
+      "heroId": 99166,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/145/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 151,
+        "fields": {
+          "ID": 99166,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3247,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1166,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3254,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2166,
+          "Level2SkillID": 12367
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1166,
+          "sourceArrayIndex": 151
+        },
+        {
+          "ID": 2166,
+          "sourceArrayIndex": 434
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3247,
+          "sourceArrayIndex": 438
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3254,
+          "sourceArrayIndex": 445
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12367,
+        "sourceArrayIndex": 2510
+      }
+    },
+    {
+      "heroId": 99167,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/146/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 152,
+        "fields": {
+          "ID": 99167,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1167,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2167,
+          "Level2SkillID": 12407
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1167,
+          "sourceArrayIndex": 152
+        },
+        {
+          "ID": 2167,
+          "sourceArrayIndex": 435
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12407,
+        "sourceArrayIndex": 2555
+      }
+    },
+    {
+      "heroId": 99168,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/147/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 153,
+        "fields": {
+          "ID": 99168,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3247,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1168,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3254,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2168,
+          "Level2SkillID": 12395
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1168,
+          "sourceArrayIndex": 153
+        },
+        {
+          "ID": 2168,
+          "sourceArrayIndex": 436
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3247,
+          "sourceArrayIndex": 438
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        },
+        {
+          "ID": 3254,
+          "sourceArrayIndex": 445
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12395,
+        "sourceArrayIndex": 2540
+      }
+    },
+    {
+      "heroId": 99169,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/148/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 154,
+        "fields": {
+          "ID": 99169,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1169,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2169,
+          "Level2SkillID": 12386
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1169,
+          "sourceArrayIndex": 154
+        },
+        {
+          "ID": 2169,
+          "sourceArrayIndex": 437
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12386,
+        "sourceArrayIndex": 2529
+      }
+    },
+    {
+      "heroId": 99170,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/149/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 155,
+        "fields": {
+          "ID": 99170,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1170,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2170,
+          "Level2SkillID": 12404
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1170,
+          "sourceArrayIndex": 155
+        },
+        {
+          "ID": 2170,
+          "sourceArrayIndex": 438
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12404,
+        "sourceArrayIndex": 2552
+      }
+    },
+    {
+      "heroId": 99171,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/150/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 156,
+        "fields": {
+          "ID": 99171,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1171,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2171,
+          "Level2SkillID": 12405
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1171,
+          "sourceArrayIndex": 156
+        },
+        {
+          "ID": 2171,
+          "sourceArrayIndex": 439
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12405,
+        "sourceArrayIndex": 2553
+      }
+    },
+    {
+      "heroId": 99172,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/151/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 157,
+        "fields": {
+          "ID": 99172,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3247,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1172,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3254,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2172,
+          "Level2SkillID": 12421
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1172,
+          "sourceArrayIndex": 157
+        },
+        {
+          "ID": 2172,
+          "sourceArrayIndex": 440
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3247,
+          "sourceArrayIndex": 438
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3254,
+          "sourceArrayIndex": 445
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12421,
+        "sourceArrayIndex": 2573
+      }
+    },
+    {
+      "heroId": 99173,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/152/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 158,
+        "fields": {
+          "ID": 99173,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1173,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2173,
+          "Level2SkillID": 12422
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1173,
+          "sourceArrayIndex": 158
+        },
+        {
+          "ID": 2173,
+          "sourceArrayIndex": 441
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12422,
+        "sourceArrayIndex": 2575
+      }
+    },
+    {
+      "heroId": 99174,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/153/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 159,
+        "fields": {
+          "ID": 99174,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3247,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1174,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3254,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2174,
+          "Level2SkillID": 12440
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1174,
+          "sourceArrayIndex": 159
+        },
+        {
+          "ID": 2174,
+          "sourceArrayIndex": 442
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3247,
+          "sourceArrayIndex": 438
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        },
+        {
+          "ID": 3254,
+          "sourceArrayIndex": 445
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12440,
+        "sourceArrayIndex": 2602
+      }
+    },
+    {
+      "heroId": 99175,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/154/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 160,
+        "fields": {
+          "ID": 99175,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1175,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2175,
+          "Level2SkillID": 12441
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1175,
+          "sourceArrayIndex": 160
+        },
+        {
+          "ID": 2175,
+          "sourceArrayIndex": 443
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12441,
+        "sourceArrayIndex": 2605
+      }
+    },
+    {
+      "heroId": 99176,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/155/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 161,
+        "fields": {
+          "ID": 99176,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1176,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2176,
+          "Level2SkillID": 12447
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1176,
+          "sourceArrayIndex": 161
+        },
+        {
+          "ID": 2176,
+          "sourceArrayIndex": 444
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12447,
+        "sourceArrayIndex": 2619
+      }
+    },
+    {
+      "heroId": 99177,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/156/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 162,
+        "fields": {
+          "ID": 99177,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1177,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2177,
+          "Level2SkillID": 12446
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1177,
+          "sourceArrayIndex": 162
+        },
+        {
+          "ID": 2177,
+          "sourceArrayIndex": 445
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12446,
+        "sourceArrayIndex": 2618
+      }
+    },
+    {
+      "heroId": 99178,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/157/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 163,
+        "fields": {
+          "ID": 99178,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3247,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1178,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3254,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2178,
+          "Level2SkillID": 12452
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1178,
+          "sourceArrayIndex": 163
+        },
+        {
+          "ID": 2178,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3247,
+          "sourceArrayIndex": 438
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        },
+        {
+          "ID": 3254,
+          "sourceArrayIndex": 445
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12452,
+        "sourceArrayIndex": 2624
+      }
+    },
+    {
+      "heroId": 99179,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/158/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 164,
+        "fields": {
+          "ID": 99179,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1179,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2179,
+          "Level2SkillID": 12453
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1179,
+          "sourceArrayIndex": 164
+        },
+        {
+          "ID": 2179,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12453,
+        "sourceArrayIndex": 2625
+      }
+    },
+    {
+      "heroId": 99180,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/159/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 165,
+        "fields": {
+          "ID": 99180,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3247,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1180,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3254,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2180,
+          "Level2SkillID": 12460
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1180,
+          "sourceArrayIndex": 165
+        },
+        {
+          "ID": 2180,
+          "sourceArrayIndex": 448
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3247,
+          "sourceArrayIndex": 438
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3254,
+          "sourceArrayIndex": 445
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12460,
+        "sourceArrayIndex": 2632
+      }
+    },
+    {
+      "heroId": 99181,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/160/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 166,
+        "fields": {
+          "ID": 99181,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1181,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2181,
+          "Level2SkillID": 12461
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1181,
+          "sourceArrayIndex": 166
+        },
+        {
+          "ID": 2181,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12461,
+        "sourceArrayIndex": 2633
+      }
+    },
+    {
+      "heroId": 99182,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/161/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 167,
+        "fields": {
+          "ID": 99182,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1182,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2182,
+          "Level2SkillID": 12467
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1182,
+          "sourceArrayIndex": 167
+        },
+        {
+          "ID": 2182,
+          "sourceArrayIndex": 450
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12467,
+        "sourceArrayIndex": 2640
+      }
+    },
+    {
+      "heroId": 99183,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/162/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 168,
+        "fields": {
+          "ID": 99183,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1183,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2183,
+          "Level2SkillID": 12464
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1183,
+          "sourceArrayIndex": 168
+        },
+        {
+          "ID": 2183,
+          "sourceArrayIndex": 451
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12464,
+        "sourceArrayIndex": 2636
+      }
+    },
+    {
+      "heroId": 99184,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/163/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 169,
+        "fields": {
+          "ID": 99184,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1184,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2184,
+          "Level2SkillID": 12571
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1184,
+          "sourceArrayIndex": 169
+        },
+        {
+          "ID": 2184,
+          "sourceArrayIndex": 452
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12571,
+        "sourceArrayIndex": 2644
+      }
+    },
+    {
+      "heroId": 99185,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/164/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 170,
+        "fields": {
+          "ID": 99185,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1185,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2185,
+          "Level2SkillID": 12474
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1185,
+          "sourceArrayIndex": 170
+        },
+        {
+          "ID": 2185,
+          "sourceArrayIndex": 453
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12474,
+        "sourceArrayIndex": 2647
+      }
+    },
+    {
+      "heroId": 99186,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/165/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 171,
+        "fields": {
+          "ID": 99186,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3248,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1186,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3255,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2186,
+          "Level2SkillID": 12475
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1186,
+          "sourceArrayIndex": 171
+        },
+        {
+          "ID": 2186,
+          "sourceArrayIndex": 454
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3248,
+          "sourceArrayIndex": 439
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        },
+        {
+          "ID": 3255,
+          "sourceArrayIndex": 446
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12475,
+        "sourceArrayIndex": 2648
+      }
+    },
+    {
+      "heroId": 99187,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/166/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 172,
+        "fields": {
+          "ID": 99187,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1187,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2187,
+          "Level2SkillID": 12482
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1187,
+          "sourceArrayIndex": 172
+        },
+        {
+          "ID": 2187,
+          "sourceArrayIndex": 455
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12482,
+        "sourceArrayIndex": 2658
+      }
+    },
+    {
+      "heroId": 99188,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/167/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 173,
+        "fields": {
+          "ID": 99188,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3250,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3251,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1188,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3257,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3258,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2188,
+          "Level2SkillID": 12485
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1188,
+          "sourceArrayIndex": 173
+        },
+        {
+          "ID": 2188,
+          "sourceArrayIndex": 456
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3250,
+          "sourceArrayIndex": 441
+        },
+        {
+          "ID": 3251,
+          "sourceArrayIndex": 442
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3257,
+          "sourceArrayIndex": 448
+        },
+        {
+          "ID": 3258,
+          "sourceArrayIndex": 449
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12485,
+        "sourceArrayIndex": 2675
+      }
+    },
+    {
+      "heroId": 99189,
+      "registryProvenance": "canonical/hero-identities.v1.json#/records/168/heroId",
+      "awakenInfo": {
+        "sourceArrayIndex": 174,
+        "fields": {
+          "ID": 99189,
+          "Awaken1Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3253,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3252,
+              "Count": 8
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3249,
+              "Count": 8
+            }
+          ],
+          "Awaken1LevelID": 1189,
+          "Awaken2Unlock": true,
+          "Awaken2Material": [
+            {
+              "GoodsType": 6,
+              "Id": 3260,
+              "Count": 5
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3259,
+              "Count": 12
+            },
+            {
+              "GoodsType": 6,
+              "Id": 3256,
+              "Count": 12
+            }
+          ],
+          "Awaken2LevelID": 2189,
+          "Level2SkillID": 12488
+        }
+      },
+      "levelEndpoints": [
+        {
+          "ID": 1189,
+          "sourceArrayIndex": 174
+        },
+        {
+          "ID": 2189,
+          "sourceArrayIndex": 457
+        }
+      ],
+      "itemEndpoints": [
+        {
+          "ID": 3253,
+          "sourceArrayIndex": 444
+        },
+        {
+          "ID": 3252,
+          "sourceArrayIndex": 443
+        },
+        {
+          "ID": 3249,
+          "sourceArrayIndex": 440
+        },
+        {
+          "ID": 3260,
+          "sourceArrayIndex": 451
+        },
+        {
+          "ID": 3259,
+          "sourceArrayIndex": 450
+        },
+        {
+          "ID": 3256,
+          "sourceArrayIndex": 447
+        }
+      ],
+      "skillEndpoint": {
+        "ID": 12488,
+        "sourceArrayIndex": 2679
+      }
+    }
+  ]
+}
