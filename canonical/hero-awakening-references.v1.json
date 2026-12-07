@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal source-linked Awakening references for the existing 19 Heroes and the 50 Heroes in the 20-73 packet. Stage, Skill, and Goods values are ordered source references.",
+  "scope": "Internal source-linked Awakening references for the existing 69 Heroes and the 50 Heroes in the 74-126 packet. Stage, Skill, and Goods values are ordered source references.",
   "records": [
     {
       "heroId": 15,
@@ -5382,6 +5382,3956 @@
         }
       ],
       "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-20-73.v1.json#/heroes/49/awakenInfo"
+    },
+    {
+      "heroId": 74,
+      "awakenInfoId": 74,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1074,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2074,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12256,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/0/awakenInfo"
+    },
+    {
+      "heroId": 75,
+      "awakenInfoId": 75,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1075,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2075,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12171,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/1/awakenInfo"
+    },
+    {
+      "heroId": 76,
+      "awakenInfoId": 76,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1076,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2076,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12234,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/2/awakenInfo"
+    },
+    {
+      "heroId": 77,
+      "awakenInfoId": 77,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1077,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2077,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12347,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/3/awakenInfo"
+    },
+    {
+      "heroId": 78,
+      "awakenInfoId": 78,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1078,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2078,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12299,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/4/awakenInfo"
+    },
+    {
+      "heroId": 79,
+      "awakenInfoId": 79,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1079,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2079,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12132,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/5/awakenInfo"
+    },
+    {
+      "heroId": 80,
+      "awakenInfoId": 80,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1080,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2080,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12084,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/6/awakenInfo"
+    },
+    {
+      "heroId": 81,
+      "awakenInfoId": 81,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1081,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2081,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12214,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/7/awakenInfo"
+    },
+    {
+      "heroId": 82,
+      "awakenInfoId": 82,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1082,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2082,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12088,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/8/awakenInfo"
+    },
+    {
+      "heroId": 83,
+      "awakenInfoId": 83,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1083,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2083,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12194,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/9/awakenInfo"
+    },
+    {
+      "heroId": 84,
+      "awakenInfoId": 84,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1084,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2084,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12121,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/10/awakenInfo"
+    },
+    {
+      "heroId": 85,
+      "awakenInfoId": 85,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1085,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2085,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12156,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/11/awakenInfo"
+    },
+    {
+      "heroId": 86,
+      "awakenInfoId": 86,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1086,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2086,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12265,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/12/awakenInfo"
+    },
+    {
+      "heroId": 87,
+      "awakenInfoId": 87,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1087,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2087,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12213,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/13/awakenInfo"
+    },
+    {
+      "heroId": 88,
+      "awakenInfoId": 88,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1088,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2088,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12169,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/14/awakenInfo"
+    },
+    {
+      "heroId": 89,
+      "awakenInfoId": 89,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1089,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2089,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12273,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/15/awakenInfo"
+    },
+    {
+      "heroId": 91,
+      "awakenInfoId": 91,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1091,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2091,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12145,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/16/awakenInfo"
+    },
+    {
+      "heroId": 92,
+      "awakenInfoId": 92,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1092,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2092,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12237,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/17/awakenInfo"
+    },
+    {
+      "heroId": 93,
+      "awakenInfoId": 93,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1093,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2093,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12255,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/18/awakenInfo"
+    },
+    {
+      "heroId": 94,
+      "awakenInfoId": 94,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1094,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2094,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12298,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/19/awakenInfo"
+    },
+    {
+      "heroId": 95,
+      "awakenInfoId": 95,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1095,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2095,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12372,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/20/awakenInfo"
+    },
+    {
+      "heroId": 96,
+      "awakenInfoId": 96,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1096,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2096,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12351,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/21/awakenInfo"
+    },
+    {
+      "heroId": 97,
+      "awakenInfoId": 97,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1097,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2097,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12117,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/22/awakenInfo"
+    },
+    {
+      "heroId": 98,
+      "awakenInfoId": 98,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1098,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2098,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12253,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/23/awakenInfo"
+    },
+    {
+      "heroId": 99,
+      "awakenInfoId": 99,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1099,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2099,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12206,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/24/awakenInfo"
+    },
+    {
+      "heroId": 100,
+      "awakenInfoId": 100,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1100,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2100,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12205,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/25/awakenInfo"
+    },
+    {
+      "heroId": 101,
+      "awakenInfoId": 101,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1101,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2101,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12168,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/26/awakenInfo"
+    },
+    {
+      "heroId": 102,
+      "awakenInfoId": 102,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1102,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2102,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12165,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/27/awakenInfo"
+    },
+    {
+      "heroId": 103,
+      "awakenInfoId": 103,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1103,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2103,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12118,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/28/awakenInfo"
+    },
+    {
+      "heroId": 104,
+      "awakenInfoId": 104,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1104,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2104,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12343,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/29/awakenInfo"
+    },
+    {
+      "heroId": 105,
+      "awakenInfoId": 105,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1105,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2105,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12322,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/30/awakenInfo"
+    },
+    {
+      "heroId": 106,
+      "awakenInfoId": 106,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1106,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2106,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12315,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/31/awakenInfo"
+    },
+    {
+      "heroId": 108,
+      "awakenInfoId": 108,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1108,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2108,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12262,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/32/awakenInfo"
+    },
+    {
+      "heroId": 109,
+      "awakenInfoId": 109,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1109,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2109,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12284,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/33/awakenInfo"
+    },
+    {
+      "heroId": 110,
+      "awakenInfoId": 110,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1110,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2110,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12107,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/34/awakenInfo"
+    },
+    {
+      "heroId": 111,
+      "awakenInfoId": 111,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1111,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2111,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12108,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/35/awakenInfo"
+    },
+    {
+      "heroId": 112,
+      "awakenInfoId": 112,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1112,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2112,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12268,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/36/awakenInfo"
+    },
+    {
+      "heroId": 113,
+      "awakenInfoId": 113,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1113,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2113,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12221,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/37/awakenInfo"
+    },
+    {
+      "heroId": 114,
+      "awakenInfoId": 114,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1114,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2114,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12222,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/38/awakenInfo"
+    },
+    {
+      "heroId": 115,
+      "awakenInfoId": 115,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1115,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2115,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12157,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/39/awakenInfo"
+    },
+    {
+      "heroId": 116,
+      "awakenInfoId": 116,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1116,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2116,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12158,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/40/awakenInfo"
+    },
+    {
+      "heroId": 118,
+      "awakenInfoId": 118,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1118,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2118,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12309,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/41/awakenInfo"
+    },
+    {
+      "heroId": 119,
+      "awakenInfoId": 119,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1119,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2119,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12310,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/42/awakenInfo"
+    },
+    {
+      "heroId": 120,
+      "awakenInfoId": 120,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1120,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3247,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2120,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12175,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3254,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/43/awakenInfo"
+    },
+    {
+      "heroId": 121,
+      "awakenInfoId": 121,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1121,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3249,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2121,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12178,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3256,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/44/awakenInfo"
+    },
+    {
+      "heroId": 122,
+      "awakenInfoId": 122,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1122,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2122,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12231,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/45/awakenInfo"
+    },
+    {
+      "heroId": 123,
+      "awakenInfoId": 123,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1123,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3252,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2123,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12232,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3259,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/46/awakenInfo"
+    },
+    {
+      "heroId": 124,
+      "awakenInfoId": 124,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1124,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2124,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12327,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/47/awakenInfo"
+    },
+    {
+      "heroId": 125,
+      "awakenInfoId": 125,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1125,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3250,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2125,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12128,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3257,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/48/awakenInfo"
+    },
+    {
+      "heroId": 126,
+      "awakenInfoId": 126,
+      "awakeningSourceNamespace": "ConfigDataAwakenInfo.ID",
+      "stage1LevelReference": {
+        "sourceField": "Awaken1LevelID",
+        "levelId": 1126,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/awakenInfo/fields/Awaken1LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/levelEndpoints/0"
+      },
+      "stage1SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3253,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/itemEndpoints/0"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3251,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/itemEndpoints/1"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3248,
+          "count": 8,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/itemEndpoints/2"
+        }
+      ],
+      "stage2LevelReference": {
+        "sourceField": "Awaken2LevelID",
+        "levelId": 2126,
+        "endpointNamespace": "ConfigDataAwakenLevelInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/awakenInfo/fields/Awaken2LevelID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/levelEndpoints/1"
+      },
+      "stage2SkillReference": {
+        "sourceField": "Level2SkillID",
+        "skillId": 12272,
+        "endpointNamespace": "ConfigDataSkillInfo.ID",
+        "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/awakenInfo/fields/Level2SkillID",
+        "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/skillEndpoint"
+      },
+      "stage2SourceGoods": [
+        {
+          "sourceIndex": 0,
+          "goodsType": 6,
+          "itemId": 3260,
+          "count": 5,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/itemEndpoints/3"
+        },
+        {
+          "sourceIndex": 1,
+          "goodsType": 6,
+          "itemId": 3258,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/itemEndpoints/4"
+        },
+        {
+          "sourceIndex": 2,
+          "goodsType": 6,
+          "itemId": 3255,
+          "count": 12,
+          "endpointNamespace": "ConfigDataItemInfo.ID",
+          "endpointProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/itemEndpoints/5"
+        }
+      ],
+      "evidenceProvenance": "evidence/source/awakening/hero-awakening-references-74-126.v1.json#/heroes/49/awakenInfo"
     }
   ]
 }
