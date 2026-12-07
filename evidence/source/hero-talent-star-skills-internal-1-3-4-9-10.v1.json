@@ -1,0 +1,835 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "files": [
+      {
+        "path": "data/configdata/ConfigDataHeroInfo.json",
+        "blob": "728daab3370f0c7779449663ea02e638677944d4",
+        "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+      },
+      {
+        "path": "data/configdata/ConfigDataJobConnectionInfo.json",
+        "blob": "cdad8d6fda6edd30c92fbcda53e0f63af1903139",
+        "sha256": "990009e6d751920173a7ec5aea47a8c89954aa7dacb7ef13c9ab40bbc6b6bb3a"
+      },
+      {
+        "path": "data/configdata/ConfigDataSkillInfo.json",
+        "blob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19",
+        "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741"
+      }
+    ]
+  },
+  "selectionRule": {
+    "expression": "TalentSkill_IDs[star - 1]",
+    "producer": {
+      "path": "scripts/prepare_hero_basic_combat_stage45.cjs",
+      "blob": "152ca2d8bfed72f3c41245ed27a52297c76cfcf3"
+    },
+    "contract": {
+      "path": "data/hero-basic-combat-stage4-5.v1.json",
+      "blob": "6ca3e9ee59611533cce8b75f4acd2acf80340200"
+    },
+    "validation": {
+      "path": "data/validation/hero-basic-combat-stage4-5-summary.v1.json",
+      "blob": "6352647f024a9249003b7e99383843caf44653c3",
+      "status": "PASS",
+      "hardErrors": []
+    }
+  },
+  "heroes": [
+    {
+      "heroInfo": {
+        "recordIndex": 1,
+        "ID": 1,
+        "Star": 1,
+        "Useable": true,
+        "JobConnection_ID": 10,
+        "UseableJobConnections_ID": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "connections": [
+        {
+          "recordIndex": 0,
+          "ID": 10,
+          "Job_ID": 299,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 1,
+          "ID": 11,
+          "Job_ID": 201,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 2,
+          "ID": 12,
+          "Job_ID": 303,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 3,
+          "ID": 13,
+          "Job_ID": 202,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 4,
+          "ID": 14,
+          "Job_ID": 403,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 5,
+          "ID": 15,
+          "Job_ID": 1102,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 6,
+          "ID": 16,
+          "Job_ID": 602,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 7,
+          "ID": 17,
+          "Job_ID": 307,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 8,
+          "ID": 18,
+          "Job_ID": 206,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 9,
+          "ID": 19,
+          "Job_ID": 405,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 10,
+          "ID": 20,
+          "Job_ID": 1104,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        },
+        {
+          "recordIndex": 11,
+          "ID": 21,
+          "Job_ID": 604,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3142,
+            3144,
+            3146,
+            3148,
+            3150,
+            3152
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "recordIndex": 264,
+          "ID": 3142
+        },
+        {
+          "recordIndex": 265,
+          "ID": 3144
+        },
+        {
+          "recordIndex": 266,
+          "ID": 3146
+        },
+        {
+          "recordIndex": 267,
+          "ID": 3148
+        },
+        {
+          "recordIndex": 268,
+          "ID": 3150
+        },
+        {
+          "recordIndex": 269,
+          "ID": 3152
+        }
+      ],
+      "relationLocators": [
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=10",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=11",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=12",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=13",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=14",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=15",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=16",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=17",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=18",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=19",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=20",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=1&connectionId=21"
+      ]
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 2,
+        "ID": 3,
+        "Star": 1,
+        "Useable": true,
+        "JobConnection_ID": 30,
+        "UseableJobConnections_ID": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ]
+      },
+      "connections": [
+        {
+          "recordIndex": 13,
+          "ID": 30,
+          "Job_ID": 199,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3154,
+            3156,
+            3158,
+            3160,
+            3162,
+            3164
+          ]
+        },
+        {
+          "recordIndex": 14,
+          "ID": 31,
+          "Job_ID": 101,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3154,
+            3156,
+            3158,
+            3160,
+            3162,
+            3164
+          ]
+        },
+        {
+          "recordIndex": 15,
+          "ID": 32,
+          "Job_ID": 302,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3154,
+            3156,
+            3158,
+            3160,
+            3162,
+            3164
+          ]
+        },
+        {
+          "recordIndex": 16,
+          "ID": 33,
+          "Job_ID": 102,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3154,
+            3156,
+            3158,
+            3160,
+            3162,
+            3164
+          ]
+        },
+        {
+          "recordIndex": 17,
+          "ID": 34,
+          "Job_ID": 603,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3154,
+            3156,
+            3158,
+            3160,
+            3162,
+            3164
+          ]
+        },
+        {
+          "recordIndex": 18,
+          "ID": 35,
+          "Job_ID": 104,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3154,
+            3156,
+            3158,
+            3160,
+            3162,
+            3164
+          ]
+        },
+        {
+          "recordIndex": 19,
+          "ID": 36,
+          "Job_ID": 605,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3154,
+            3156,
+            3158,
+            3160,
+            3162,
+            3164
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "recordIndex": 270,
+          "ID": 3154
+        },
+        {
+          "recordIndex": 271,
+          "ID": 3156
+        },
+        {
+          "recordIndex": 272,
+          "ID": 3158
+        },
+        {
+          "recordIndex": 273,
+          "ID": 3160
+        },
+        {
+          "recordIndex": 274,
+          "ID": 3162
+        },
+        {
+          "recordIndex": 275,
+          "ID": 3164
+        }
+      ],
+      "relationLocators": [
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=3&connectionId=30",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=3&connectionId=31",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=3&connectionId=32",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=3&connectionId=33",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=3&connectionId=34",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=3&connectionId=35",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=3&connectionId=36"
+      ]
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 3,
+        "ID": 4,
+        "Star": 1,
+        "Useable": true,
+        "JobConnection_ID": 40,
+        "UseableJobConnections_ID": [
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "connections": [
+        {
+          "recordIndex": 21,
+          "ID": 40,
+          "Job_ID": 899,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3313,
+            3314,
+            3315,
+            3316,
+            3317,
+            93318
+          ]
+        },
+        {
+          "recordIndex": 22,
+          "ID": 41,
+          "Job_ID": 802,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3313,
+            3314,
+            3315,
+            3316,
+            3317,
+            93318
+          ]
+        },
+        {
+          "recordIndex": 23,
+          "ID": 42,
+          "Job_ID": 803,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3313,
+            3314,
+            3315,
+            3316,
+            3317,
+            93318
+          ]
+        },
+        {
+          "recordIndex": 24,
+          "ID": 43,
+          "Job_ID": 805,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3313,
+            3314,
+            3315,
+            3316,
+            3317,
+            93318
+          ]
+        },
+        {
+          "recordIndex": 25,
+          "ID": 44,
+          "Job_ID": 806,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3313,
+            3314,
+            3315,
+            3316,
+            3317,
+            93318
+          ]
+        },
+        {
+          "recordIndex": 26,
+          "ID": 45,
+          "Job_ID": 810,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3313,
+            3314,
+            3315,
+            3316,
+            3317,
+            93318
+          ]
+        },
+        {
+          "recordIndex": 27,
+          "ID": 46,
+          "Job_ID": 808,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3313,
+            3314,
+            3315,
+            3316,
+            3317,
+            93318
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "recordIndex": 355,
+          "ID": 3313
+        },
+        {
+          "recordIndex": 356,
+          "ID": 3314
+        },
+        {
+          "recordIndex": 357,
+          "ID": 3315
+        },
+        {
+          "recordIndex": 358,
+          "ID": 3316
+        },
+        {
+          "recordIndex": 359,
+          "ID": 3317
+        },
+        {
+          "recordIndex": 360,
+          "ID": 93318
+        }
+      ],
+      "relationLocators": [
+        "evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json#heroId=4&connectionId=40",
+        "evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json#heroId=4&connectionId=41",
+        "evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json#heroId=4&connectionId=42",
+        "evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json#heroId=4&connectionId=43",
+        "evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json#heroId=4&connectionId=44",
+        "evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json#heroId=4&connectionId=45",
+        "evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json#heroId=4&connectionId=46"
+      ]
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 8,
+        "ID": 9,
+        "Star": 3,
+        "Useable": true,
+        "JobConnection_ID": 90,
+        "UseableJobConnections_ID": [
+          91,
+          92,
+          93,
+          94,
+          95
+        ]
+      },
+      "connections": [
+        {
+          "recordIndex": 56,
+          "ID": 90,
+          "Job_ID": 701,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3200,
+            3200,
+            3200,
+            3201,
+            3202,
+            3203
+          ]
+        },
+        {
+          "recordIndex": 57,
+          "ID": 91,
+          "Job_ID": 902,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3200,
+            3200,
+            3200,
+            3201,
+            3202,
+            3203
+          ]
+        },
+        {
+          "recordIndex": 58,
+          "ID": 92,
+          "Job_ID": 1002,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3200,
+            3200,
+            3200,
+            3201,
+            3202,
+            3203
+          ]
+        },
+        {
+          "recordIndex": 59,
+          "ID": 93,
+          "Job_ID": 703,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3200,
+            3200,
+            3200,
+            3201,
+            3202,
+            3203
+          ]
+        },
+        {
+          "recordIndex": 60,
+          "ID": 94,
+          "Job_ID": 903,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3200,
+            3200,
+            3200,
+            3201,
+            3202,
+            3203
+          ]
+        },
+        {
+          "recordIndex": 61,
+          "ID": 95,
+          "Job_ID": 1003,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3200,
+            3200,
+            3200,
+            3201,
+            3202,
+            3203
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "recordIndex": 295,
+          "ID": 3200
+        },
+        {
+          "recordIndex": 296,
+          "ID": 3201
+        },
+        {
+          "recordIndex": 297,
+          "ID": 3202
+        },
+        {
+          "recordIndex": 298,
+          "ID": 3203
+        }
+      ],
+      "relationLocators": [
+        "evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json#heroId=9&connectionId=90",
+        "evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json#heroId=9&connectionId=91",
+        "evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json#heroId=9&connectionId=92",
+        "evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json#heroId=9&connectionId=93",
+        "evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json#heroId=9&connectionId=94",
+        "evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json#heroId=9&connectionId=95"
+      ]
+    },
+    {
+      "heroInfo": {
+        "recordIndex": 9,
+        "ID": 10,
+        "Star": 3,
+        "Useable": true,
+        "JobConnection_ID": 100,
+        "UseableJobConnections_ID": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ]
+      },
+      "connections": [
+        {
+          "recordIndex": 63,
+          "ID": 100,
+          "Job_ID": 201,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3035,
+            3035,
+            3035,
+            3036,
+            3037,
+            3038
+          ]
+        },
+        {
+          "recordIndex": 64,
+          "ID": 101,
+          "Job_ID": 102,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3035,
+            3035,
+            3035,
+            3036,
+            3037,
+            3038
+          ]
+        },
+        {
+          "recordIndex": 65,
+          "ID": 102,
+          "Job_ID": 203,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3035,
+            3035,
+            3035,
+            3036,
+            3037,
+            3038
+          ]
+        },
+        {
+          "recordIndex": 66,
+          "ID": 103,
+          "Job_ID": 804,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3035,
+            3035,
+            3035,
+            3036,
+            3037,
+            3038
+          ]
+        },
+        {
+          "recordIndex": 67,
+          "ID": 104,
+          "Job_ID": 209,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3035,
+            3035,
+            3035,
+            3036,
+            3037,
+            3038
+          ]
+        },
+        {
+          "recordIndex": 68,
+          "ID": 105,
+          "Job_ID": 809,
+          "IsJobOpen": true,
+          "TalentSkill_IDs": [
+            3035,
+            3035,
+            3035,
+            3036,
+            3037,
+            3038
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "recordIndex": 228,
+          "ID": 3035
+        },
+        {
+          "recordIndex": 229,
+          "ID": 3036
+        },
+        {
+          "recordIndex": 230,
+          "ID": 3037
+        },
+        {
+          "recordIndex": 231,
+          "ID": 3038
+        }
+      ],
+      "relationLocators": [
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=10&connectionId=100",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=10&connectionId=101",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=10&connectionId=102",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=10&connectionId=103",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=10&connectionId=104",
+        "evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json#heroId=10&connectionId=105"
+      ]
+    }
+  ]
+}

@@ -211,10 +211,10 @@ export async function validateHeroTalentStarSkills(root = process.cwd()) {
   return { heroCount: 4, relationCount: canonical.records.length, sourceArrayRecords: sourceArrays.records.length + lance.connections.length, sourceArrayClass: 'A_REUSED_HASH_VERIFIED_PROJECTION', selectionRelationClass: 'B', stage7Role: 'PARITY_GUARD_ONLY' };
 }
 
+const internalCanonical = 'canonical/hero-talent-star-skills-internal.v1.json';
+const internalScope = 'Internal Normal talent Skill references for Heroes 1, 3, 4, 5, 7, 9, and 10 from initial star through star 6.';
 const internalPilot = {
-  canonical: 'canonical/hero-talent-star-skills-internal.v1.json',
   evidence: 'evidence/source/hero-talent-star-skills-internal-5-7.v1.json',
-  scope: 'Internal Normal talent Skill references for Heroes 5 and 7 from initial star through star 6.',
   heroes: [
     {
       id: 5, provider: connectionRelationPath,
@@ -234,7 +234,52 @@ const internalPilot = {
     },
   ],
 };
-const internalPackets = [internalPilot];
+const internalNext = {
+  evidence: 'evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json',
+  heroes: [
+    {
+      id: 1, provider: 'evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json',
+      heroHash: 'd1dc4091fb585999b96592bd8686cf7acecd5625dc42f5a884ffaccc791a8241',
+      connectionHash: 'ad8f750ca44acb7bd735b7d8ccc989e826cf37b47e884d0d8752e0987c65f0c7',
+      skillHash: '7bbef11860fa158e8b6b7cd23e55b4871ab487aeda346c5f49bdee0ce2fcef66',
+      locatorHash: 'b16994badc52be080b2b06b1bbb82268ed9ca0134f8e4062d3b6ff8173e268de',
+      starHash: '97fda92ca2b17ba8ffd69f054d0d8e39fecfa4198f67332072f214fab2979413',
+    },
+    {
+      id: 3, provider: 'evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json',
+      heroHash: 'a58b2e00ffe1a8729a3dd9f757cfd808cf97a540f30ac05d330551fe26de4c94',
+      connectionHash: 'ebeec078e723901b96a84954bc92c4fc6f3daf8378e0940c41a4c470eb70ed84',
+      skillHash: 'a91b810cf1f0eabcbf65e4f94115e3f30bd7c156d8ffd67f8ad66f4fec3614a1',
+      locatorHash: 'f94113fd671c3e4b8b280f41a60523ad3fcd211004e695c910cd2508ca9e21ef',
+      starHash: '881724ef7576bf413578a3c74b6b87a519aa4a3f313a72a882f6ff0f72f0fa45',
+    },
+    {
+      id: 4, provider: 'evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json',
+      heroHash: '8fa05013461e8c311f427ace69e081374dc9c8cfe7bb2e85835c47ed5f5536c4',
+      connectionHash: '641d567d8efff4b9048d68cd7c3f336f1ac582e92afe3410f339ac8f6f602b6e',
+      skillHash: 'b0be1033ff5764aee896c2094d58dbf1b0f3863120a8cdc5816ed88ab133fcb7',
+      locatorHash: 'ef1fd77955192d383308315e2b1e5c6d08aad89af42c5e9be75757d682259184',
+      starHash: '278345e710e9d344d72ee76a07a37a7ce04313287a3bdeb1929dea6c16e3907d',
+    },
+    {
+      id: 9, provider: 'evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json',
+      heroHash: '376431f4f64c48c8cd109f36c05871b734a570065e17e49a3cb33e7a74016e95',
+      connectionHash: '117f3a77551138ac4b5c8f765ab6f6302f3f80f44702f549b58a76674b6d835d',
+      skillHash: 'db0c4aaedfb9e15778e61dffd80a2576df010bce1591a92cddc26e0375f57c16',
+      locatorHash: 'e722058b3b2d0c8e43305c2b85a3d15cb48a6c4d8b810038d7143026bd1abc50',
+      starHash: '70a17391ae60be9abcc68eccb4ad92823ac31633a49693137dd22974be8875fe',
+    },
+    {
+      id: 10, provider: 'evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json',
+      heroHash: 'bd40777030fa6d1378bd59186407ba2b91a0ed94572bc0f257f0039dc20feef7',
+      connectionHash: 'b43fdcfc153b2b227b88ea13cb17877659a1f746b197f0e7a18cea680f4dcc82',
+      skillHash: 'c87fff3047c61e1e2db9bab314f2e4df58e648f4177e9737b5001f981882e5de',
+      locatorHash: '08d46016153deb50795e08e80c67ca4a9e025d9c305288ed6eb474fa6ea9b774',
+      starHash: 'a471b5e4b360c4c621774e412eefc27c8372064d173586e1bebd0476a998fc4a',
+    },
+  ],
+};
+const internalPackets = [internalPilot, internalNext];
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const frozenSource = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide', commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
@@ -251,23 +296,13 @@ const frozenRule = {
   validation: { path: 'data/validation/hero-basic-combat-stage4-5-summary.v1.json', blob: '6352647f024a9249003b7e99383843caf44653c3', status: 'PASS', hardErrors: [] },
 };
 
-async function validateInternalTalent(root, packet) {
-  const [canonical, evidence, shared, registry, heroes, jobs] = await Promise.all([
-    packet.canonical, packet.evidence, canonicalPath, heroIdentityPath, heroPath, jobRelationPath,
-  ].map(path => readJson(root, path)));
-  exactKeys(canonical, ['schemaVersion', 'scope', 'records'], 'Internal canonical');
+async function validateTalentPacket(root, packet, { canonical, registry, heroes, jobs, providers }) {
+  const evidence = await readJson(root, packet.evidence);
   exactKeys(evidence, ['schemaVersion', 'source', 'selectionRule', 'heroes'], 'Internal evidence');
-  check(canonical.schemaVersion === 1 && canonical.scope === packet.scope && Array.isArray(canonical.records), 'SCOPE', 'Internal owner scope differs');
   check(evidence.schemaVersion === 1 && isDeepStrictEqual(evidence.source, frozenSource)
     && isDeepStrictEqual(evidence.selectionRule, frozenRule), 'SOURCE', 'Frozen source or star selection rule differs');
   check(isDeepStrictEqual(evidence.heroes.map(entry => entry.heroInfo.ID), packet.heroes.map(hero => hero.id)),
     'SCOPE', 'Internal Hero list differs');
-  const keys = new Set(shared.records.map(row => row.heroId + ':' + row.star));
-  for (const row of canonical.records) {
-    const key = row.heroId + ':' + row.star;
-    check(!keys.has(key), 'CANONICAL', 'Duplicate Hero/star across talent records ' + key);
-    keys.add(key);
-  }
   const records = [];
   for (const [heroIndex, approval] of packet.heroes.entries()) {
     const group = evidence.heroes[heroIndex];
@@ -280,7 +315,7 @@ async function validateInternalTalent(root, packet) {
     check(owners.length === 1 && registry.records.filter(row => row.heroId === id).length === 1, 'ENDPOINT', 'Hero owner differs for ' + id);
     check(isDeepStrictEqual(connections.map(row => row.ID), normal)
       && isDeepStrictEqual(owners[0].jobConnections.map(row => row.connectionId), normal), 'RELATION', 'Normal Connection membership differs for ' + id);
-    const provider = await readJson(root, approval.provider);
+    const provider = providers.get(approval.provider);
     const locators = [];
     for (const [index, row] of connections.entries()) {
       const field = index === 0 ? 'JobConnection_ID' : 'UseableJobConnections_ID';
@@ -311,18 +346,59 @@ async function validateInternalTalent(root, packet) {
     }
     check(digest(triples) === approval.starHash, 'SOURCE', 'Ordered star projection differs for ' + id);
   }
+  return records;
+}
+
+function checkTalentKeys(records, sharedKeys) {
+  const keys = new Set(sharedKeys);
+  for (const row of records) {
+    const key = row.heroId + ':' + row.star;
+    check(!keys.has(key), 'CANONICAL', 'Duplicate Hero/star across talent records ' + key);
+    keys.add(key);
+  }
+}
+
+async function validateInternalTalent(root) {
+  const paths = new Set();
+  const approvedHeroes = new Set();
+  const providerPaths = new Set();
+  for (const packet of internalPackets) {
+    check(!paths.has(packet.evidence), 'SCOPE', 'Duplicate approved talent packet ' + packet.evidence);
+    paths.add(packet.evidence);
+    for (const hero of packet.heroes) {
+      check(!approvedHeroes.has(hero.id), 'SCOPE', 'Duplicate approved Hero ' + hero.id);
+      approvedHeroes.add(hero.id);
+      providerPaths.add(hero.provider);
+    }
+  }
+  if (!internalPackets.length) return;
+  const [canonical, shared, registry, heroes, jobs] = await Promise.all([
+    internalCanonical, canonicalPath, heroIdentityPath, heroPath, jobRelationPath,
+  ].map(path => readJson(root, path)));
+  exactKeys(canonical, ['schemaVersion', 'scope', 'records'], 'Internal canonical');
+  check(canonical.schemaVersion === 1 && canonical.scope === internalScope && Array.isArray(canonical.records), 'SCOPE', 'Internal owner scope differs');
+  const sharedKeys = shared.records.map(row => row.heroId + ':' + row.star);
+  checkTalentKeys(canonical.records, sharedKeys);
+  const providers = new Map(await Promise.all([...providerPaths].map(async path => [path, await readJson(root, path)])));
+  const context = { canonical, registry, heroes, jobs, providers };
+  const records = [];
+  const summaries = [];
+  for (const packet of internalPackets) {
+    const rows = await validateTalentPacket(root, packet, context);
+    records.push(...rows);
+    summaries.push(`Internal Normal talent: PASS (Heroes=${packet.heroes.length}, relations=${rows.length}) ${internalCanonical} ${packet.evidence}`);
+  }
+  checkTalentKeys(records, sharedKeys);
   check(isDeepStrictEqual(canonical.records, records), 'CANONICAL', 'Ordered internal star relations differ from source');
-  return { heroCount: evidence.heroes.length, relationCount: records.length };
+  for (const summary of summaries) console.log(summary);
+  console.log(`Internal Normal talent total: PASS (Heroes=${approvedHeroes.size}, relations=${records.length})`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const result = await validateHeroTalentStarSkills();
     console.log(`Hero Talent star-skill validation: PASS (Heroes=${result.heroCount}, relations=${result.relationCount}, source-array rows=${result.sourceArrayRecords})`);
-    for (const packet of internalPackets) {
-      const result = await validateInternalTalent(process.cwd(), packet);
-      console.log(`Internal Normal talent: PASS (Heroes=${result.heroCount}, relations=${result.relationCount}) ${packet.canonical} ${packet.evidence}`);
-    }
+    await validateInternalTalent(process.cwd());
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
