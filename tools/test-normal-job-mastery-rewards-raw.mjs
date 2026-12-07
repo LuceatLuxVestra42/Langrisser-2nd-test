@@ -1,30 +1,56 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
 const validator = resolve('tools/validate-normal-job-mastery-rewards-raw.mjs');
-const run = cwd => spawnSync(process.execPath, [validator], { cwd, encoding: 'utf8' });
-const expectedOutput = 'Normal Job mastery raw rewards: PASS (Jobs=12, pairs=28)';
+const run = (cwd, executable = validator) => spawnSync(process.execPath, [executable], { cwd, encoding: 'utf8' });
+const expectedOutput = 'Normal Job mastery raw rewards: PASS (Jobs=35, pairs=83)\n';
+const coverageMessage = 'Required Normal Job mastery coverage of 35 Jobs and 83 pairs';
+
+function assertCoverage(stdout) {
+  assert.equal(stdout, expectedOutput, coverageMessage);
+}
+
 const actual = run(process.cwd());
 assert.ifError(actual.error);
 assert.equal(actual.status, 0, actual.stderr);
-assert.equal(actual.stdout.trim(), expectedOutput);
-console.log(actual.stdout.trim());
+assertCoverage(actual.stdout);
+process.stdout.write(actual.stdout);
 
 const ownerPath = 'canonical/normal-job-mastery-rewards-raw-internal.v1.json';
 const evidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-6-8.v1.json';
 const providerPath = 'evidence/source/jobs/hero-job-connection-slice.v1.json';
-const inputs = [ownerPath, evidencePath, providerPath, 'canonical/hero-job-relations.v1.json',
+const nextPath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-3-4-5-7-9.v1.json';
+const inputs = [ownerPath, evidencePath, nextPath, providerPath, 'canonical/hero-job-relations.v1.json',
+  'canonical/hero-identities.v1.json',
+  'evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json',
+  'evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json',
+  'evidence/source/jobs/hero-job-connection-presentation-hero-7.v1.json',
+  'evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json',
   'evidence/source/configdata/ConfigDataJobInfo.records-hero-5-6-8.json'];
 const ids = [202, 301, 302, 303, 306, 307, 701, 702, 703, 706, 805, 810];
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const owner = await read(ownerPath);
 const evidence = await read(evidencePath);
-assert.deepEqual(owner.records.map(row => row.jobId), ids);
+const next = await read(nextPath);
+const nextIds = [101, 102, 104, 199, 201, 203, 205, 208, 603, 605, 802, 803, 806, 807, 808, 812, 813, 817, 899, 902, 903, 1002, 1003];
+assert.deepEqual(owner.records.map(row => row.jobId), [...ids, ...nextIds]);
+assert.deepEqual(next.jobRecords.map(record => record.fields.ID), nextIds);
+assert.equal(next.normalRelations.length, 32);
+assert.equal(new Set(next.normalRelations.map(row => row.jobId)).size, 29);
+assert.equal(createHash('sha256').update(await readFile(evidencePath)).digest('hex'),
+  '1e378eff9f31359a4727f2a7188514f0f6484038041c6d85b7ddcf8395978442');
+assert.equal(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 12))).digest('hex'),
+  '7e9077e02d18f434dc894a6077839cde38d60abcf45dc628f5b2de4dc5c49018');
 assert.deepEqual(evidence.jobRecords.map(row => row.fields.ID), ids);
-assert.deepEqual(owner.records.map(row => row.rewards.length), [2, 2, 2, 2, 3, 3, 2, 2, 2, 3, 2, 3]);
+assert.deepEqual(owner.records.map(row => row.rewards.length), [
+  2, 2, 2, 2, 3, 3, 2, 2, 2, 3, 2, 3,
+  2, 2, 3, 2, 2, 2, 3, 3, 2, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 2, 3, 2, 3,
+]);
 
 const fixture = await mkdtemp(join(tmpdir(), 'normal-job-mastery-'));
 const save = (path, data) => writeFile(join(fixture, path), JSON.stringify(data));
@@ -33,7 +59,7 @@ function rejected(control, diagnostic) {
   assert.ifError(result.error);
   assert.equal(result.status, 1, `${control}: invalid checkout was accepted`);
   const first = result.stderr.split('\n').find(line => line.startsWith('Error: '));
-  assert.ok(first?.startsWith('Error: ' + diagnostic), `${control}: ${first ?? result.stderr}`);
+  assert.equal(first, 'Error: ' + diagnostic, `${control}: ${first ?? result.stderr}`);
 }
 
 async function mutate(path, original, change, diagnostic) {
@@ -41,7 +67,7 @@ async function mutate(path, original, change, diagnostic) {
   change(copy);
   await save(path, copy);
   rejected(diagnostic, diagnostic);
-  await save(path, original);
+  await copyFile(path, join(fixture, path));
 }
 
 try {
@@ -90,7 +116,46 @@ try {
     data.propertyEndpoints[0].sourceArrayIndex = 88;
   }, '[PROPERTY_ENDPOINT] PropertyModifyInfo endpoints differ');
 
-  for (const path of [ownerPath, evidencePath]) {
+  // These two distinct source records have the same raw rewards.
+  const owner803 = owner.records.findIndex(row => row.jobId === 803);
+  const owner806 = owner.records.find(row => row.jobId === 806);
+  const record803 = next.jobRecords.findIndex(row => row.fields.ID === 803);
+  assert.deepEqual(owner.records[owner803].rewards, owner806.rewards);
+  await mutate(ownerPath, owner, data => {
+    data.records[owner803].provenance = owner806.provenance;
+  }, '[EVIDENCE_OWNER] Job 803 evidence ownership differs');
+  await mutate(nextPath, next, data => {
+    assert.equal(data.jobRecords[record803].sourceArrayIndex, 491);
+    data.jobRecords[record803].sourceArrayIndex = 494;
+  }, '[JOB_PHYSICAL] Job 803 physical row differs');
+  await mutate(nextPath, next, data => {
+    const target = data.normalRelations.find(row => row.heroId === 5 && row.jobId === 803);
+    const other = data.normalRelations.find(row => row.heroId === 4 && row.jobId === 803);
+    assert.equal(other.provenance, 'evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json#heroId=4&connectionId=42');
+    target.provenance = other.provenance;
+  }, '[NORMAL_RELATION] Hero 5 Connection 53 Normal relation differs');
+  await mutate(nextPath, next, data => {
+    const fields = data.jobRecords[record803].fields;
+    [fields.Property1_ID, fields.Property2_ID] = [fields.Property2_ID, fields.Property1_ID];
+    [fields.Property1_Value, fields.Property2_Value] = [fields.Property2_Value, fields.Property1_Value];
+  }, '[RAW_ORDER] Job 803 ordered raw pair differs at slot 1');
+  for (const replacement of [0, null]) {
+    await mutate(nextPath, next, data => {
+      data.jobRecords[record803].fields.Property3_ID = replacement;
+      data.jobRecords[record803].fields.Property3_Value = replacement;
+    }, '[FIELD_PRESENCE] Job 803 field Property3_ID presence differs');
+  }
+  await mutate(nextPath, next, data => {
+    assert.equal(data.normalRelations.filter(row => row.jobId === 102).length, 2);
+    data.normalRelations.splice(data.normalRelations.findIndex(row => row.jobId === 102), 1);
+  }, '[NORMAL_RELATION] Normal witness population differs');
+  await mutate(ownerPath, owner, data => {
+    data.records.push(data.records.find(row => row.jobId === 102));
+  }, '[NORMAL_POPULATION] Normal Job population or order differs');
+  await mutate(ownerPath, owner, data => { data.records.length = 12; },
+    '[NORMAL_POPULATION] Normal Job population or order differs');
+
+  for (const path of [ownerPath, evidencePath, nextPath]) {
     await rm(join(fixture, path));
     const result = run(fixture);
     assert.ifError(result.error);
@@ -99,6 +164,73 @@ try {
     assert.ok(first?.startsWith('Error: ENOENT:') && first.includes(join(fixture, path)), result.stderr);
     await copyFile(path, join(fixture, path));
   }
+
+  // Execute the exact pilot validator on its original inputs. A reduced checkout
+  // can pass the old CLI while failing the current independent coverage check.
+  const pilotValidator = gunzipSync(Buffer.from(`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`, 'base64'));
+  assert.equal(pilotValidator.length, 8071);
+  assert.equal(createHash('sha256').update(pilotValidator).digest('hex'),
+    'bb93af55df6f4fdc0ff13898f8c6045af3e8db866003e65bbd7a4b49aaa2c406');
+  assert.equal(createHash('sha1').update(`blob ${pilotValidator.length}\0`).update(pilotValidator).digest('hex'),
+    '122c528e6f2f7bc3df9788c012ccae66cef412bf');
+  const pilotExecutable = join(fixture, 'pilot-validator.mjs');
+  await writeFile(pilotExecutable, pilotValidator);
+  await rm(join(fixture, nextPath));
+  await save(ownerPath, {
+    schemaVersion: owner.schemaVersion,
+    scope: 'Ordered ConfigDataJobInfo property ID and value fields for Normal Jobs referenced by Heroes 6 and 8.',
+    records: owner.records.slice(0, 12),
+  });
+  const reduced = run(fixture, pilotExecutable);
+  assert.ifError(reduced.error);
+  assert.equal(reduced.status, 0, reduced.stderr);
+  assert.equal(reduced.stdout, 'Normal Job mastery raw rewards: PASS (Jobs=12, pairs=28)\n');
+  assert.throws(() => assertCoverage(reduced.stdout), error =>
+    error instanceof assert.AssertionError && error.code === 'ERR_ASSERTION'
+    && error.message.split('\n')[0] === coverageMessage
+    && error.actual === reduced.stdout && error.expected === expectedOutput && error.operator === 'strictEqual');
 } finally {
   await rm(fixture, { recursive: true, force: true });
 }
