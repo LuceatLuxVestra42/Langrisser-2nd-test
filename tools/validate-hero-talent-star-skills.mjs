@@ -212,7 +212,7 @@ export async function validateHeroTalentStarSkills(root = process.cwd()) {
 }
 
 const internalCanonical = 'canonical/hero-talent-star-skills-internal.v1.json';
-const internalScope = 'Internal Normal talent Skill references for Heroes 1, 3–5, 7, 9–14, 17–45, 47–49, 51, 52, 54–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287 from initial star through star 6.';
+const internalScope = 'Internal Normal talent Skill references for Heroes 1, 3–5, 7, 9–14, 17–45, 47–49, 51–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287 from initial star through star 6.';
 const internalPilot = {
   evidence: 'evidence/source/hero-talent-star-skills-internal-5-7.v1.json',
   heroes: [
@@ -2590,7 +2590,20 @@ const internalNinth = {
     },
   ],
 };
-const internalPackets = [internalPilot, internalNext, internalThird, internalFourth, internalFifth, internalSixth, internalSeventh, internalEighth, internalNinth];
+const internalRanford = {
+  evidence: 'evidence/source/hero-talent-star-skills-internal-53.v1.json',
+  heroes: [
+    {
+      id: 53, provider: 'evidence/source/jobs/hero-job-connection-expansion.v1.json',
+      heroHash: 'd4e3d34c98a607ff7455aa1334bb73f4627a5ea2c1217d88471919fc52cf10b1',
+      connectionHash: '3ddcaf93c6c6368bb9bfec41ac86b7201d3653de182cdd4137b51015807fa922',
+      skillHash: 'ecfbe8a2deb5ee9221bc587fef9b4c5ec6b01dff255e46122658a4585c5d1543',
+      locatorHash: 'a7951a002e0d096eed0872943bcd45231defd23a53157dc5f350c4911b4fc3a1',
+      starHash: '65c9f6a773a2063ca285cec7edacc604e1d30f7ad51f817b7f17e5017d127f73',
+    },
+  ],
+};
+const internalPackets = [internalPilot, internalNext, internalThird, internalFourth, internalFifth, internalSixth, internalSeventh, internalEighth, internalNinth, internalRanford];
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const frozenSource = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide', commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
@@ -2606,6 +2619,24 @@ const frozenRule = {
   contract: { path: 'data/hero-basic-combat-stage4-5.v1.json', blob: '6ca3e9ee59611533cce8b75f4acd2acf80340200' },
   validation: { path: 'data/validation/hero-basic-combat-stage4-5-summary.v1.json', blob: '6352647f024a9249003b7e99383843caf44653c3', status: 'PASS', hardErrors: [] },
 };
+
+async function ranfordNormalPresentation(root, presentation, jobs) {
+  const spPath = 'evidence/source/jobs/hero-sp-job-relation.v1.json';
+  const spProvider = await readJson(root, spPath);
+  const spRows = spProvider.records.filter(row => row.heroId === 53);
+  check(spRows.length === 1 && spRows[0].spJobConnectionId === 536 && spRows[0].spJobId === 426,
+    'RELATION', 'SP provider attribution differs for Hero 53');
+
+  const locator = spPath + '#heroId=53';
+  const relations = jobs.records.filter(row => row.heroId === 53 && (row.jobId === 426 || row.provenance === locator));
+  check(relations.length === 1 && relations[0].jobId === 426 && relations[0].provenance === locator,
+    'RELATION', 'SP Job attribution differs for Hero 53');
+
+  const displayed = presentation.filter(row => row.connectionId === 536 || row.jobId === 426);
+  check(displayed.length === 1 && displayed[0].connectionId === 536 && displayed[0].jobId === 426
+    && displayed[0].sourceField === 'JobConnection_ID', 'RELATION', 'SP presentation attribution differs for Hero 53');
+  return presentation.filter(row => row !== displayed[0]);
+}
 
 async function validateTalentPacket(root, packet, { canonical, registry, heroes, jobs, providers }) {
   const evidence = await readJson(root, packet.evidence);
@@ -2630,6 +2661,7 @@ async function validateTalentPacket(root, packet, { canonical, registry, heroes,
       const owners = heroes.records.filter(row => row.id === id);
       check(owners.length === 1, 'ENDPOINT', 'Hero owner differs for ' + id);
       presentation = owners[0].jobConnections;
+      if (id === 53) presentation = await ranfordNormalPresentation(root, presentation, jobs);
       check(isDeepStrictEqual(presentation.map(row => row.connectionId), normal), 'RELATION', 'Normal Connection membership differs for ' + id);
     }
     const provider = providers.get(approval.provider);
