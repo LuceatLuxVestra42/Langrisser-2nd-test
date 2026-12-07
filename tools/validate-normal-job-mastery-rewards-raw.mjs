@@ -9,12 +9,13 @@ const evidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-
 const nextEvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-3-4-5-7-9.v1.json';
 const thirdEvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json';
 const generalEvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-20-65.v1.json';
+const general50EvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-66-121.v1.json';
 const registryPath = 'canonical/hero-identities.v1.json';
 const excerptPath = 'evidence/source/configdata/ConfigDataJobInfo.records-hero-5-6-8.json';
 const excerptHash = 'c9bae5656a25d040154009b2af545a1582b412f92ecd7ed600b64d86b3460775';
 const relationPath = 'canonical/hero-job-relations.v1.json';
 const providerPath = 'evidence/source/jobs/hero-job-connection-slice.v1.json';
-const scope = 'Ordered ConfigDataJobInfo property ID and value fields for the approved Normal Job relations of Heroes 3 through 19 and the 30 Heroes in the General 20-65 packet.';
+const scope = 'Ordered ConfigDataJobInfo property ID and value fields for the approved Normal Job relations in the existing batches and the General 66-121 packet.';
 const source = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide',
   commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
@@ -120,7 +121,11 @@ const generalPath = 'evidence/source/jobs/hero-job-connection-normal-17-21.v1.js
 
 const general22Path = 'evidence/source/jobs/hero-job-connection-normal-22-24-30-31-34-36-38-39.v1.json';
 const general41Path = 'evidence/source/jobs/hero-job-connection-normal-41-79.v1.json';
+const general80Path = 'evidence/source/jobs/hero-job-connection-normal-80-112.v1.json';
+const general113Path = 'evidence/source/jobs/hero-job-connection-normal-113-144.v1.json';
 const generalProviderHashes = new Map([
+  [general80Path, '1e9fbc6d91ab79ddf57039e4b016922ad00006f171dc9b1f76048529d616462f'],
+  [general113Path, 'b63ce9d720486786850cc00b4d3dea82562dec639e4ab05361ac3e4a868a4895'],
   [generalPath, '15593b12225a25ee104f7bad6ae6d5678c0da0bcb1e983dcdeab0da629a615f4'],
   [general22Path, '779065653e8a2124eec0855240105984e4d9815d90bcde42e29aa23e1e87c2c9'],
   [general41Path, '264fa349529437e4e4167cff9bb2b97a59da2887a435d8eb572ae89c9e0f4763'],
@@ -263,6 +268,241 @@ const generalGroups = [
     connections: [[650, 201, 95, 393], [651, 504, 96, 394], [652, 202, 97, 395], [653, 103, 98, 396], [654, 505, 99, 397], [655, 204, 100, 398]] },
 ];
 
+const general50Jobs = [
+  [106, 5, 2, [[89, 6], [88, 5]]],
+  [107, 6, 4, [[87, 150], [88, 15], [89, 10]]],
+  [108, 7, 4, [[89, 16], [91, 10], [88, 15]]],
+  [109, 8, 3, [[87, 80], [88, 7]]],
+  [110, 9, 4, [[87, 150], [88, 15], [89, 10]]],
+  [111, 10, 3, [[87, 80], [88, 7]]],
+  [112, 11, 4, [[87, 150], [88, 15], [89, 10]]],
+  [113, 12, 2, [[89, 6], [87, 36]]],
+  [114, 13, 3, [[91, 8], [87, 48]]],
+  [115, 14, 4, [[91, 16], [89, 10], [87, 90]]],
+  [123, 22, 4, [[88, 25], [87, 90], [89, 10]]],
+  [210, 54, 3, [[87, 80], [89, 5]]],
+  [211, 55, 4, [[88, 25], [87, 90], [89, 10]]],
+  [212, 56, 4, [[88, 25], [91, 10], [89, 10]]],
+  [213, 57, 3, [[88, 12], [92, 5]]],
+  [214, 58, 4, [[88, 25], [87, 90], [89, 10]]],
+  [216, 60, 3, [[88, 12], [92, 5]]],
+  [217, 61, 4, [[88, 25], [87, 90], [89, 10]]],
+  [218, 62, 4, [[88, 25], [87, 90], [89, 10]]],
+  [222, 66, 2, [[88, 9], [87, 36]]],
+  [223, 67, 3, [[87, 80], [92, 5]]],
+  [224, 68, 4, [[88, 25], [91, 10], [89, 10]]],
+  [225, 69, 2, [[88, 9], [87, 36]]],
+  [226, 70, 4, [[89, 16], [88, 15], [87, 90]]],
+  [228, 72, 3, [[90, 12], [87, 48]]],
+  [229, 73, 4, [[91, 16], [87, 90], [90, 15]]],
+  [235, 79, 3, [[88, 12], [87, 48]]],
+  [236, 80, 4, [[88, 25], [90, 15], [89, 10]]],
+  [239, 83, 3, [[87, 80], [92, 5]]],
+  [240, 84, 4, [[88, 25], [87, 90], [89, 10]]],
+  [247, 91, 4, [[88, 25], [87, 90], [89, 10]]],
+  [354, 201, 3, [[88, 12], [87, 48]]],
+  [355, 202, 4, [[87, 150], [89, 10], [88, 15]]],
+  [356, 203, 3, [[88, 12], [87, 48]]],
+  [357, 204, 4, [[87, 150], [89, 10], [88, 15]]],
+  [358, 205, 3, [[90, 12], [91, 5]]],
+  [359, 206, 4, [[90, 25], [91, 10], [89, 10]]],
+  [360, 207, 2, [[88, 9], [87, 36]]],
+  [361, 208, 3, [[88, 12], [87, 48]]],
+  [362, 209, 4, [[87, 150], [89, 10], [88, 15]]],
+  [363, 210, 2, [[91, 6], [90, 5]]],
+  [364, 211, 3, [[90, 12], [89, 5]]],
+  [365, 212, 4, [[90, 25], [92, 10], [89, 10]]],
+  [366, 213, 3, [[87, 80], [88, 7], [90, 7]]],
+  [367, 214, 4, [[88, 25], [90, 15], [89, 10]]],
+  [402, 253, 2, [[88, 9], [92, 4]]],
+  [409, 260, 2, [[88, 9], [92, 4]]],
+  [410, 261, 3, [[92, 8], [87, 48]]],
+  [411, 262, 4, [[88, 25], [87, 90], [91, 10]]],
+  [412, 263, 4, [[88, 25], [87, 90], [91, 10]]],
+  [506, 308, 2, [[89, 6], [88, 5]]],
+  [607, 330, 3, [[88, 12], [87, 48]]],
+  [608, 331, 3, [[87, 80], [88, 7]]],
+  [609, 332, 4, [[88, 25], [89, 10], [87, 90]]],
+  [610, 333, 4, [[87, 150], [88, 15], [91, 10]]],
+  [611, 334, 2, [[88, 9], [92, 4]]],
+  [612, 335, 3, [[88, 12], [87, 48]]],
+  [613, 336, 4, [[88, 25], [92, 10], [87, 90]]],
+  [614, 337, 3, [[88, 12], [87, 48]]],
+  [615, 338, 4, [[88, 25], [92, 10], [87, 90]]],
+  [717, 391, 3, [[90, 12], [87, 48]]],
+  [718, 392, 4, [[90, 25], [91, 10], [87, 90]]],
+  [719, 393, 4, [[90, 25], [88, 15], [87, 90]]],
+  [720, 394, 2, [[90, 9], [91, 4]]],
+  [721, 395, 3, [[87, 80], [88, 7], [90, 7]]],
+  [722, 396, 4, [[90, 25], [88, 15], [91, 10]]],
+  [723, 397, 2, [[90, 9], [91, 4]]],
+  [724, 398, 3, [[90, 12], [87, 48]]],
+  [725, 399, 4, [[90, 25], [91, 10], [87, 90]]],
+  [726, 400, 3, [[90, 12], [87, 48]]],
+  [727, 401, 4, [[90, 25], [91, 10], [87, 90]]],
+  [729, 403, 3, [[91, 8], [90, 7]]],
+  [730, 404, 4, [[90, 25], [91, 10], [87, 90]]],
+  [731, 405, 4, [[90, 25], [91, 10], [87, 90]]],
+  [734, 408, 3, [[87, 80], [89, 5]]],
+  [735, 409, 4, [[87, 150], [89, 10], [91, 10]]],
+  [736, 410, 2, [[90, 9], [91, 4]]],
+  [737, 411, 3, [[87, 80], [88, 7], [90, 7]]],
+  [738, 412, 2, [[90, 9], [91, 4]]],
+  [739, 413, 2, [[90, 9], [91, 4]]],
+  [740, 414, 3, [[90, 12], [87, 48]]],
+  [741, 415, 4, [[90, 25], [91, 10], [87, 90]]],
+  [742, 416, 3, [[90, 12], [87, 48]]],
+  [743, 417, 4, [[90, 25], [91, 10], [87, 90]]],
+  [820, 508, 3, [[90, 12], [87, 48]]],
+  [821, 509, 4, [[90, 25], [91, 10], [87, 90]]],
+  [827, 515, 3, [[91, 8], [87, 48]]],
+  [828, 516, 4, [[91, 16], [87, 90], [90, 15]]],
+  [831, 519, 3, [[87, 80], [92, 5]]],
+  [832, 520, 4, [[88, 25], [91, 10], [89, 10]]],
+  [838, 526, 3, [[88, 12], [87, 48]]],
+  [839, 527, 4, [[88, 25], [87, 90], [91, 10]]],
+  [840, 528, 4, [[90, 25], [91, 10], [87, 90]]],
+  [842, 530, 3, [[91, 8], [87, 48]]],
+  [843, 531, 4, [[90, 25], [87, 90], [89, 10]]],
+  [844, 532, 2, [[88, 9], [87, 36]]],
+  [845, 533, 3, [[88, 12], [89, 5]]],
+  [846, 534, 4, [[88, 25], [91, 10], [89, 10]]],
+  [847, 535, 3, [[87, 80], [88, 7]]],
+  [848, 536, 4, [[88, 25], [91, 10], [89, 10]]],
+  [857, 545, 4, [[90, 25], [91, 10], [87, 90]]],
+  [1016, 634, 3, [[90, 12], [91, 5]]],
+  [1017, 635, 4, [[90, 25], [89, 10], [87, 90]]],
+  [1018, 636, 3, [[87, 80], [92, 5]]],
+  [1019, 637, 4, [[88, 25], [91, 10], [89, 10]]],
+  [1020, 638, 3, [[88, 12], [91, 5], [89, 5]]],
+  [1021, 639, 4, [[91, 16], [88, 15], [92, 10]]],
+  [1022, 640, 2, [[90, 9], [91, 4]]],
+  [1023, 641, 3, [[90, 12], [91, 5]]],
+  [1024, 642, 4, [[90, 25], [89, 10], [87, 90]]],
+  [1025, 643, 3, [[88, 12], [87, 48]]],
+  [1026, 644, 4, [[88, 25], [87, 90], [89, 10]]],
+  [1036, 654, 3, [[88, 12], [87, 48]]],
+  [1037, 655, 4, [[87, 150], [88, 15], [91, 10]]],
+  [1038, 656, 2, [[89, 6], [90, 5]]],
+  [1039, 657, 3, [[90, 12], [87, 48]]],
+  [1040, 658, 4, [[90, 25], [91, 10], [87, 90]]],
+  [1044, 662, 2, [[88, 9], [89, 4]]],
+  [1045, 663, 3, [[88, 12], [87, 48]]],
+  [1046, 664, 4, [[88, 25], [89, 10], [87, 90]]],
+  [1106, 743, 4, [[88, 25], [92, 10], [89, 10]]],
+  [1107, 744, 3, [[88, 12], [92, 5]]],
+  [1109, 746, 2, [[92, 6], [88, 5]]],
+  [1110, 747, 3, [[88, 12], [92, 5]]],
+  [1111, 748, 4, [[88, 25], [92, 10], [89, 10]]],
+  [1115, 752, 3, [[87, 80], [92, 5]]],
+  [1116, 753, 4, [[87, 150], [92, 10], [88, 15]]],
+  [1117, 754, 3, [[92, 8], [88, 7]]],
+  [1118, 755, 4, [[92, 16], [88, 15], [87, 90]]],
+];
+
+const general50Groups = [
+  { heroId: 66, registryIndex: 62, provider: general41Path,
+    connections: [[660, 401, 101, 399], [661, 403, 102, 400], [662, 202, 103, 401], [663, 302, 104, 402], [664, 405, 105, 403], [665, 218, 106, 404]] },
+  { heroId: 69, registryIndex: 64, provider: general41Path,
+    connections: [[690, 106, 107, 412], [691, 103, 108, 413], [692, 102, 109, 414], [693, 107, 110, 415], [694, 108, 111, 416]] },
+  { heroId: 70, registryIndex: 65, provider: general41Path,
+    connections: [[700, 1101, 112, 417], [701, 1107, 113, 418], [702, 1102, 114, 419], [703, 1106, 115, 420], [704, 1104, 116, 421]] },
+  { heroId: 71, registryIndex: 66, provider: general41Path,
+    connections: [[710, 701, 117, 422], [711, 702, 118, 423], [712, 1016, 119, 424], [713, 704, 120, 425], [714, 1017, 121, 426]] },
+  { heroId: 72, registryIndex: 67, provider: general41Path,
+    connections: [[720, 201, 122, 427], [721, 202, 123, 428], [722, 210, 124, 429], [723, 212, 125, 430], [724, 211, 126, 431]] },
+  { heroId: 73, registryIndex: 68, provider: general41Path,
+    connections: [[730, 611, 127, 432], [731, 607, 128, 433], [732, 608, 129, 434], [733, 609, 130, 435], [734, 610, 131, 436]] },
+  { heroId: 74, registryIndex: 69, provider: general41Path,
+    connections: [[740, 817, 132, 437], [741, 807, 133, 438], [742, 820, 134, 439], [743, 812, 135, 440], [744, 821, 136, 441]] },
+  { heroId: 75, registryIndex: 70, provider: general41Path,
+    connections: [[750, 723, 137, 442], [751, 228, 138, 443], [752, 724, 139, 444], [753, 229, 140, 445], [754, 725, 141, 446]] },
+  { heroId: 76, registryIndex: 71, provider: general41Path,
+    connections: [[760, 301, 142, 447], [761, 403, 143, 448], [762, 302, 144, 449], [763, 405, 145, 450], [764, 306, 146, 451]] },
+  { heroId: 77, registryIndex: 72, provider: general41Path,
+    connections: [[770, 201, 147, 452], [771, 202, 148, 453], [772, 302, 149, 454], [773, 206, 150, 455], [774, 307, 151, 456]] },
+  { heroId: 78, registryIndex: 73, provider: general41Path,
+    connections: [[780, 1101, 152, 457], [781, 602, 153, 458], [782, 1117, 154, 459], [783, 604, 155, 460], [784, 1118, 156, 461]] },
+  { heroId: 79, registryIndex: 74, provider: general41Path,
+    connections: [[790, 201, 157, 462], [791, 354, 158, 463], [792, 216, 159, 464], [793, 355, 160, 465], [794, 217, 161, 466]] },
+  { heroId: 80, registryIndex: 75, provider: general80Path,
+    connections: [[800, 101, 0, 467], [801, 356, 1, 468], [802, 109, 2, 469], [803, 357, 3, 470], [804, 110, 4, 471]] },
+  { heroId: 81, registryIndex: 76, provider: general80Path,
+    connections: [[810, 802, 5, 472], [811, 827, 6, 473], [812, 358, 7, 474], [813, 828, 8, 475], [814, 359, 9, 476]] },
+  { heroId: 82, registryIndex: 77, provider: general80Path,
+    connections: [[820, 222, 10, 477], [821, 831, 11, 478], [822, 1018, 12, 479], [823, 832, 13, 480], [824, 1019, 14, 481]] },
+  { heroId: 83, registryIndex: 78, provider: general80Path,
+    connections: [[830, 1109, 15, 482], [831, 1110, 16, 483], [832, 1020, 17, 484], [833, 1111, 18, 485], [834, 1021, 19, 486]] },
+  { heroId: 84, registryIndex: 79, provider: general80Path,
+    connections: [[840, 1022, 20, 487], [841, 1023, 21, 488], [842, 717, 22, 489], [843, 1024, 23, 490], [844, 718, 24, 491]] },
+  { heroId: 85, registryIndex: 80, provider: general80Path,
+    connections: [[850, 360, 25, 492], [851, 1025, 26, 493], [852, 361, 27, 494], [853, 1026, 28, 495], [854, 362, 29, 496]] },
+  { heroId: 86, registryIndex: 81, provider: general80Path,
+    connections: [[860, 225, 30, 497], [861, 223, 31, 498], [862, 111, 32, 499], [863, 224, 33, 500], [864, 112, 34, 501]] },
+  { heroId: 87, registryIndex: 82, provider: general80Path,
+    connections: [[870, 201, 35, 502], [871, 203, 36, 503], [872, 202, 37, 504], [873, 302, 38, 505], [874, 226, 39, 506], [875, 204, 40, 507]] },
+  { heroId: 88, registryIndex: 83, provider: general80Path,
+    connections: [[880, 601, 41, 508], [881, 612, 42, 509], [882, 602, 43, 510], [883, 613, 44, 511], [884, 604, 45, 512]] },
+  { heroId: 91, registryIndex: 85, provider: general80Path,
+    connections: [[910, 113, 46, 519], [911, 114, 47, 520], [912, 804, 48, 521], [913, 1103, 49, 522], [914, 115, 50, 523], [915, 809, 51, 524]] },
+  { heroId: 92, registryIndex: 86, provider: general80Path,
+    connections: [[920, 701, 52, 525], [921, 803, 53, 526], [922, 805, 54, 527], [923, 702, 55, 528], [924, 810, 56, 529], [925, 704, 57, 530]] },
+  { heroId: 93, registryIndex: 87, provider: general80Path,
+    connections: [[930, 363, 58, 531], [931, 364, 59, 532], [932, 351, 60, 533], [933, 365, 61, 534], [934, 352, 62, 535]] },
+  { heroId: 94, registryIndex: 88, provider: general80Path,
+    connections: [[940, 720, 63, 536], [941, 721, 64, 537], [942, 366, 65, 538], [943, 722, 66, 539], [944, 367, 67, 540]] },
+  { heroId: 95, registryIndex: 89, provider: general80Path,
+    connections: [[950, 1101, 68, 541], [951, 1103, 69, 542], [952, 1115, 70, 543], [953, 1105, 71, 544], [954, 1116, 72, 545]] },
+  { heroId: 96, registryIndex: 90, provider: general80Path,
+    connections: [[960, 802, 73, 546], [961, 702, 74, 547], [962, 806, 75, 548], [963, 704, 76, 549], [964, 813, 77, 550]] },
+  { heroId: 97, registryIndex: 91, provider: general80Path,
+    connections: [[970, 506, 78, 551], [971, 103, 79, 552], [972, 502, 80, 553], [973, 105, 81, 554], [974, 503, 82, 555]] },
+  { heroId: 98, registryIndex: 92, provider: general80Path,
+    connections: [[980, 409, 83, 556], [981, 1036, 84, 557], [982, 410, 85, 558], [983, 1037, 86, 559], [984, 411, 87, 560]] },
+  { heroId: 99, registryIndex: 93, provider: general80Path,
+    connections: [[990, 736, 88, 561], [991, 235, 89, 562], [992, 737, 90, 563], [993, 236, 91, 564], [994, 719, 92, 565]] },
+  { heroId: 100, registryIndex: 94, provider: general80Path,
+    connections: [[1000, 738, 93, 566], [1001, 842, 94, 567], [1002, 734, 95, 568], [1003, 843, 96, 569], [1004, 735, 97, 570]] },
+  { heroId: 101, registryIndex: 95, provider: general80Path,
+    connections: [[1010, 301, 98, 571], [1011, 303, 99, 572], [1012, 302, 100, 573], [1013, 307, 101, 574], [1014, 306, 102, 575]] },
+  { heroId: 102, registryIndex: 96, provider: general80Path,
+    connections: [[1020, 701, 103, 576], [1021, 702, 104, 577], [1022, 805, 105, 578], [1023, 704, 106, 579], [1024, 840, 107, 580]] },
+  { heroId: 103, registryIndex: 97, provider: general80Path,
+    connections: [[1030, 201, 108, 581], [1031, 614, 109, 582], [1032, 202, 110, 583], [1033, 615, 111, 584], [1034, 207, 112, 585]] },
+  { heroId: 104, registryIndex: 98, provider: general80Path,
+    connections: [[1040, 101, 113, 586], [1041, 202, 114, 587], [1042, 116, 115, 588], [1043, 204, 116, 589], [1044, 123, 117, 590]] },
+  { heroId: 105, registryIndex: 99, provider: general80Path,
+    connections: [[1050, 701, 118, 591], [1051, 822, 119, 592], [1052, 702, 120, 593], [1053, 823, 121, 594], [1054, 704, 122, 595]] },
+  { heroId: 106, registryIndex: 100, provider: general80Path,
+    connections: [[1060, 1044, 123, 596], [1061, 213, 124, 597], [1062, 1045, 125, 598], [1063, 214, 126, 599], [1064, 1046, 127, 600]] },
+  { heroId: 108, registryIndex: 101, provider: general80Path,
+    connections: [[1080, 1038, 128, 601], [1081, 742, 129, 602], [1082, 1039, 130, 603], [1083, 743, 131, 604], [1084, 1040, 132, 605]] },
+  { heroId: 109, registryIndex: 102, provider: general80Path,
+    connections: [[1090, 824, 133, 606], [1091, 825, 134, 607], [1092, 703, 135, 608], [1093, 826, 136, 609], [1094, 707, 137, 610]] },
+  { heroId: 110, registryIndex: 103, provider: general80Path,
+    connections: [[1100, 201, 138, 611], [1101, 403, 139, 612], [1102, 202, 140, 613], [1103, 702, 141, 614], [1104, 405, 142, 615], [1105, 205, 143, 616]] },
+  { heroId: 111, registryIndex: 104, provider: general80Path,
+    connections: [[1110, 701, 144, 617], [1111, 805, 145, 618], [1112, 726, 146, 619], [1113, 1102, 147, 620], [1114, 810, 148, 621], [1115, 727, 149, 622]] },
+  { heroId: 112, registryIndex: 105, provider: general80Path,
+    connections: [[1120, 402, 150, 623], [1121, 239, 151, 624], [1122, 404, 152, 625], [1123, 403, 153, 626], [1124, 240, 154, 627], [1125, 412, 155, 628]] },
+  { heroId: 113, registryIndex: 106, provider: general113Path,
+    connections: [[1130, 739, 0, 629], [1131, 702, 1, 630], [1132, 740, 2, 631], [1133, 805, 3, 632], [1134, 741, 4, 633], [1135, 810, 5, 634]] },
+  { heroId: 114, registryIndex: 107, provider: general113Path,
+    connections: [[1140, 844, 6, 635], [1141, 805, 7, 636], [1142, 845, 8, 637], [1143, 847, 9, 638], [1144, 846, 10, 639], [1145, 848, 11, 640]] },
+  { heroId: 115, registryIndex: 108, provider: general113Path,
+    connections: [[1150, 301, 12, 641], [1151, 838, 13, 642], [1152, 302, 14, 643], [1153, 202, 15, 644], [1154, 839, 16, 645], [1155, 306, 17, 646]] },
+  { heroId: 116, registryIndex: 109, provider: general113Path,
+    connections: [[1160, 701, 18, 647], [1161, 729, 19, 648], [1162, 702, 20, 649], [1163, 703, 21, 650], [1164, 730, 22, 651], [1165, 704, 23, 652]] },
+  { heroId: 118, registryIndex: 110, provider: general113Path,
+    connections: [[1180, 201, 24, 653], [1181, 203, 25, 654], [1182, 202, 26, 655], [1183, 102, 27, 656], [1184, 247, 28, 657], [1185, 205, 29, 658]] },
+  { heroId: 119, registryIndex: 111, provider: general113Path,
+    connections: [[1190, 701, 30, 659], [1191, 803, 31, 660], [1192, 703, 32, 661], [1193, 702, 33, 662], [1194, 857, 34, 663], [1195, 707, 35, 664]] },
+  { heroId: 120, registryIndex: 112, provider: general113Path,
+    connections: [[1200, 824, 36, 665], [1201, 102, 37, 666], [1202, 825, 38, 667], [1203, 702, 39, 668], [1204, 826, 40, 669], [1205, 731, 41, 670]] },
+  { heroId: 121, registryIndex: 113, provider: general113Path,
+    connections: [[1210, 1101, 42, 671], [1211, 202, 43, 672], [1212, 1102, 44, 673], [1213, 602, 45, 674], [1214, 1104, 46, 675], [1215, 604, 47, 676]] },
+];
+
 function check(condition, code, message) {
   if (!condition) throw new Error(`[${code}] ${message}`);
 }
@@ -336,7 +576,7 @@ function checkRewards(row, record, rank, pairs, propertyIds, target) {
 
 async function loadProviders(root) {
   const paths = new Set([advancementPath, talentPath]);
-  for (const group of [...nextGroups, ...thirdGroups, ...generalGroups]) {
+  for (const group of [...nextGroups, ...thirdGroups, ...generalGroups, ...general50Groups]) {
     if (group.provider) paths.add(group.provider);
   }
   const generalBytes = new Map();
@@ -412,14 +652,15 @@ function checkBatchRelations(groups, witnesses, relations, registry, providers) 
 
 export async function validateNormalJobMasteryRewards(root = process.cwd()) {
   const read = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [owner, pilotBytes, bytes, relations, nextBytes, thirdBytes, general, registry, { providers, generalBytes }] = await Promise.all([
+  const [owner, pilotBytes, bytes, relations, nextBytes, thirdBytes, generalBytes20, general50, registry, { providers, generalBytes }] = await Promise.all([
     read(ownerPath), readFile(resolve(root, evidencePath)), readFile(resolve(root, excerptPath)),
     read(relationPath), readFile(resolve(root, nextEvidencePath)), readFile(resolve(root, thirdEvidencePath)),
-    read(generalEvidencePath), read(registryPath), loadProviders(root),
+    readFile(resolve(root, generalEvidencePath)), read(general50EvidencePath), read(registryPath), loadProviders(root),
   ]);
   const evidence = JSON.parse(pilotBytes);
   const next = JSON.parse(nextBytes);
   const third = JSON.parse(thirdBytes);
+  const general = JSON.parse(generalBytes20);
   keys(owner, ['schemaVersion', 'scope', 'records'], 'SCHEMA', 'Canonical fields differ');
   keys(evidence, ['schemaVersion', 'source', 'targetExcerpt', 'jobRecords', 'propertyEndpoints'], 'SCHEMA', 'Evidence fields differ');
   check(owner.schemaVersion === 1 && evidence.schemaVersion === 1 && owner.scope === scope, 'SCOPE', 'Normal Job scope differs');
@@ -431,6 +672,7 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
     { path: nextEvidencePath, doc: next, jobs: nextJobs, groups: nextGroups },
     { path: thirdEvidencePath, doc: third, jobs: thirdJobs, groups: thirdGroups },
     { path: generalEvidencePath, doc: general, jobs: generalJobs, groups: generalGroups },
+    { path: general50EvidencePath, doc: general50, jobs: general50Jobs, groups: general50Groups },
   ];
   for (const batch of batches) {
     keys(batch.doc, ['schemaVersion', 'source', 'jobRecords', 'normalRelations'], 'SCHEMA', 'Next evidence fields differ');
@@ -480,6 +722,10 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
     'SOURCE_PIN', 'Third evidence bytes differ');
   check(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 57))).digest('hex')
     === 'a238240706c5b5bcb33fbe3067242a0e50ae1ffd49901e8af843d918f0da2bb1', 'CANONICAL_VALUE', 'First 57 ordered records differ');
+  check(createHash('sha256').update(generalBytes20).digest('hex') === 'fac8b2fe61db28f30ea676cd870d90d2d654d4ce62c97b46f123a95ba8ab9c60',
+    'SOURCE_PIN', 'General evidence bytes differ');
+  check(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 101))).digest('hex')
+    === 'c46c29c0da57eefd8aa9f53d7556ddd96af326feefefcc7bda5ef301b4de20c5', 'CANONICAL_VALUE', 'First 101 ordered records differ');
   // Check the bytes parsed by loadProviders after all per-row diagnostics have run.
   for (const [path, expected] of generalProviderHashes) {
     const bytes = generalBytes.get(path);
