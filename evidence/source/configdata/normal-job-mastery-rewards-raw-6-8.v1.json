@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a",
+    "files": {
+      "ConfigDataJobInfo": {
+        "path": "data/configdata/ConfigDataJobInfo.json",
+        "blob": "4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133",
+        "sha256": "2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf",
+        "byteLength": 2424034,
+        "recordCount": 3295
+      },
+      "ConfigDataPropertyModifyInfo": {
+        "path": "data/configdata/ConfigDataPropertyModifyInfo.json",
+        "blob": "a445111130e9110fe330f5869e4e9fe27da1a010",
+        "sha256": "50138a56ffa9f9ac2986682c162bf7ec95d910847481cf64fb618fd556ac0c2b",
+        "byteLength": 17115,
+        "recordCount": 156
+      }
+    }
+  },
+  "targetExcerpt": {
+    "path": "evidence/source/configdata/ConfigDataJobInfo.records-hero-5-6-8.json",
+    "sha256": "c9bae5656a25d040154009b2af545a1582b412f92ecd7ed600b64d86b3460775"
+  },
+  "jobRecords": [
+    {
+      "sourceArrayIndex": 46,
+      "fields": {
+        "ID": 202,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 92,
+        "Property2_Value": 5
+      },
+      "normalRelation": {
+        "heroId": 6,
+        "connectionId": 63,
+        "sourceField": "UseableJobConnections_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=6&connectionId=63"
+      }
+    },
+    {
+      "sourceArrayIndex": 190,
+      "fields": {
+        "ID": 301,
+        "Rank": 2,
+        "Property1_ID": 88,
+        "Property1_Value": 9,
+        "Property2_ID": 87,
+        "Property2_Value": 36
+      },
+      "normalRelation": {
+        "heroId": 6,
+        "connectionId": 60,
+        "sourceField": "JobConnection_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=6&connectionId=60"
+      }
+    },
+    {
+      "sourceArrayIndex": 191,
+      "fields": {
+        "ID": 302,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      },
+      "normalRelation": {
+        "heroId": 6,
+        "connectionId": 62,
+        "sourceField": "UseableJobConnections_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=6&connectionId=62"
+      }
+    },
+    {
+      "sourceArrayIndex": 192,
+      "fields": {
+        "ID": 303,
+        "Rank": 3,
+        "Property1_ID": 88,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      },
+      "normalRelation": {
+        "heroId": 6,
+        "connectionId": 61,
+        "sourceField": "UseableJobConnections_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=6&connectionId=61"
+      }
+    },
+    {
+      "sourceArrayIndex": 195,
+      "fields": {
+        "ID": 306,
+        "Rank": 4,
+        "Property1_ID": 87,
+        "Property1_Value": 150,
+        "Property2_ID": 89,
+        "Property2_Value": 10,
+        "Property3_ID": 88,
+        "Property3_Value": 15
+      },
+      "normalRelation": {
+        "heroId": 6,
+        "connectionId": 65,
+        "sourceField": "UseableJobConnections_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=6&connectionId=65"
+      }
+    },
+    {
+      "sourceArrayIndex": 196,
+      "fields": {
+        "ID": 307,
+        "Rank": 4,
+        "Property1_ID": 88,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 91,
+        "Property3_Value": 10
+      },
+      "normalRelation": {
+        "heroId": 6,
+        "connectionId": 64,
+        "sourceField": "UseableJobConnections_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=6&connectionId=64"
+      }
+    },
+    {
+      "sourceArrayIndex": 375,
+      "fields": {
+        "ID": 701,
+        "Rank": 2,
+        "Property1_ID": 90,
+        "Property1_Value": 9,
+        "Property2_ID": 91,
+        "Property2_Value": 4
+      },
+      "normalRelation": {
+        "heroId": 8,
+        "connectionId": 80,
+        "sourceField": "JobConnection_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=8&connectionId=80"
+      }
+    },
+    {
+      "sourceArrayIndex": 376,
+      "fields": {
+        "ID": 702,
+        "Rank": 3,
+        "Property1_ID": 90,
+        "Property1_Value": 12,
+        "Property2_ID": 87,
+        "Property2_Value": 48
+      },
+      "normalRelation": {
+        "heroId": 8,
+        "connectionId": 82,
+        "sourceField": "UseableJobConnections_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=8&connectionId=82"
+      }
+    },
+    {
+      "sourceArrayIndex": 377,
+      "fields": {
+        "ID": 703,
+        "Rank": 3,
+        "Property1_ID": 87,
+        "Property1_Value": 80,
+        "Property2_ID": 89,
+        "Property2_Value": 5
+      },
+      "normalRelation": {
+        "heroId": 8,
+        "connectionId": 83,
+        "sourceField": "UseableJobConnections_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=8&connectionId=83"
+      }
+    },
+    {
+      "sourceArrayIndex": 380,
+      "fields": {
+        "ID": 706,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 87,
+        "Property2_Value": 90,
+        "Property3_ID": 91,
+        "Property3_Value": 10
+      },
+      "normalRelation": {
+        "heroId": 8,
+        "connectionId": 85,
+        "sourceField": "UseableJobConnections_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=8&connectionId=85"
+      }
+    },
+    {
+      "sourceArrayIndex": 493,
+      "fields": {
+        "ID": 805,
+        "Rank": 3,
+        "Property1_ID": 91,
+        "Property1_Value": 8,
+        "Property2_ID": 90,
+        "Property2_Value": 7
+      },
+      "normalRelation": {
+        "heroId": 8,
+        "connectionId": 81,
+        "sourceField": "UseableJobConnections_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=8&connectionId=81"
+      }
+    },
+    {
+      "sourceArrayIndex": 498,
+      "fields": {
+        "ID": 810,
+        "Rank": 4,
+        "Property1_ID": 90,
+        "Property1_Value": 25,
+        "Property2_ID": 91,
+        "Property2_Value": 10,
+        "Property3_ID": 87,
+        "Property3_Value": 90
+      },
+      "normalRelation": {
+        "heroId": 8,
+        "connectionId": 84,
+        "sourceField": "UseableJobConnections_ID",
+        "provenance": "evidence/source/jobs/hero-job-connection-slice.v1.json#heroId=8&connectionId=84"
+      }
+    }
+  ],
+  "propertyEndpoints": [
+    {
+      "sourceArrayIndex": 87,
+      "fields": {
+        "ID": 87,
+        "PropertyModifyType": 87,
+        "IsAddType": true
+      }
+    },
+    {
+      "sourceArrayIndex": 88,
+      "fields": {
+        "ID": 88,
+        "PropertyModifyType": 88,
+        "IsAddType": true
+      }
+    },
+    {
+      "sourceArrayIndex": 89,
+      "fields": {
+        "ID": 89,
+        "PropertyModifyType": 89,
+        "IsAddType": true
+      }
+    },
+    {
+      "sourceArrayIndex": 90,
+      "fields": {
+        "ID": 90,
+        "PropertyModifyType": 90,
+        "IsAddType": true
+      }
+    },
+    {
+      "sourceArrayIndex": 91,
+      "fields": {
+        "ID": 91,
+        "PropertyModifyType": 91,
+        "IsAddType": true
+      }
+    },
+    {
+      "sourceArrayIndex": 92,
+      "fields": {
+        "ID": 92,
+        "PropertyModifyType": 92,
+        "IsAddType": true
+      }
+    }
+  ]
+}
