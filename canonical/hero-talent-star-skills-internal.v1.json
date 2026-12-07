@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal Normal talent Skill references for Heroes 5 and 7 from initial star through star 6.",
+  "scope": "Internal Normal talent Skill references for Heroes 1, 3, 4, 5, 7, 9, and 10 from initial star through star 6.",
   "records": [
     {
       "heroId": 5,
@@ -55,6 +55,162 @@
       "star": 6,
       "skillId": 3032,
       "provenance": "evidence/source/hero-talent-star-skills-internal-5-7.v1.json#/heroes/1/connections/0/TalentSkill_IDs/5"
+    },
+    {
+      "heroId": 1,
+      "star": 1,
+      "skillId": 3142,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/0/connections/0/TalentSkill_IDs/0"
+    },
+    {
+      "heroId": 1,
+      "star": 2,
+      "skillId": 3144,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/0/connections/0/TalentSkill_IDs/1"
+    },
+    {
+      "heroId": 1,
+      "star": 3,
+      "skillId": 3146,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/0/connections/0/TalentSkill_IDs/2"
+    },
+    {
+      "heroId": 1,
+      "star": 4,
+      "skillId": 3148,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/0/connections/0/TalentSkill_IDs/3"
+    },
+    {
+      "heroId": 1,
+      "star": 5,
+      "skillId": 3150,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/0/connections/0/TalentSkill_IDs/4"
+    },
+    {
+      "heroId": 1,
+      "star": 6,
+      "skillId": 3152,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/0/connections/0/TalentSkill_IDs/5"
+    },
+    {
+      "heroId": 3,
+      "star": 1,
+      "skillId": 3154,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/1/connections/0/TalentSkill_IDs/0"
+    },
+    {
+      "heroId": 3,
+      "star": 2,
+      "skillId": 3156,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/1/connections/0/TalentSkill_IDs/1"
+    },
+    {
+      "heroId": 3,
+      "star": 3,
+      "skillId": 3158,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/1/connections/0/TalentSkill_IDs/2"
+    },
+    {
+      "heroId": 3,
+      "star": 4,
+      "skillId": 3160,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/1/connections/0/TalentSkill_IDs/3"
+    },
+    {
+      "heroId": 3,
+      "star": 5,
+      "skillId": 3162,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/1/connections/0/TalentSkill_IDs/4"
+    },
+    {
+      "heroId": 3,
+      "star": 6,
+      "skillId": 3164,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/1/connections/0/TalentSkill_IDs/5"
+    },
+    {
+      "heroId": 4,
+      "star": 1,
+      "skillId": 3313,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/2/connections/0/TalentSkill_IDs/0"
+    },
+    {
+      "heroId": 4,
+      "star": 2,
+      "skillId": 3314,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/2/connections/0/TalentSkill_IDs/1"
+    },
+    {
+      "heroId": 4,
+      "star": 3,
+      "skillId": 3315,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/2/connections/0/TalentSkill_IDs/2"
+    },
+    {
+      "heroId": 4,
+      "star": 4,
+      "skillId": 3316,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/2/connections/0/TalentSkill_IDs/3"
+    },
+    {
+      "heroId": 4,
+      "star": 5,
+      "skillId": 3317,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/2/connections/0/TalentSkill_IDs/4"
+    },
+    {
+      "heroId": 4,
+      "star": 6,
+      "skillId": 93318,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/2/connections/0/TalentSkill_IDs/5"
+    },
+    {
+      "heroId": 9,
+      "star": 3,
+      "skillId": 3200,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/3/connections/0/TalentSkill_IDs/2"
+    },
+    {
+      "heroId": 9,
+      "star": 4,
+      "skillId": 3201,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/3/connections/0/TalentSkill_IDs/3"
+    },
+    {
+      "heroId": 9,
+      "star": 5,
+      "skillId": 3202,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/3/connections/0/TalentSkill_IDs/4"
+    },
+    {
+      "heroId": 9,
+      "star": 6,
+      "skillId": 3203,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/3/connections/0/TalentSkill_IDs/5"
+    },
+    {
+      "heroId": 10,
+      "star": 3,
+      "skillId": 3035,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/4/connections/0/TalentSkill_IDs/2"
+    },
+    {
+      "heroId": 10,
+      "star": 4,
+      "skillId": 3036,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/4/connections/0/TalentSkill_IDs/3"
+    },
+    {
+      "heroId": 10,
+      "star": 5,
+      "skillId": 3037,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/4/connections/0/TalentSkill_IDs/4"
+    },
+    {
+      "heroId": 10,
+      "star": 6,
+      "skillId": 3038,
+      "provenance": "evidence/source/hero-talent-star-skills-internal-1-3-4-9-10.v1.json#/heroes/4/connections/0/TalentSkill_IDs/5"
     }
   ]
 }
