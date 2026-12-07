@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Ordered ConfigDataJobInfo property ID and value fields for Normal Jobs referenced by Heroes 3, 4, 5, 6, 7, 8, and 9.",
+  "scope": "Ordered ConfigDataJobInfo property ID and value fields for Normal Jobs referenced by Heroes 3 through 19.",
   "records": [
     {
       "jobId": 202,
@@ -543,6 +543,366 @@
         }
       ],
       "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-3-4-5-7-9.v1.json#/jobRecords/22"
+    },
+    {
+      "jobId": 206,
+      "rewards": [
+        {
+          "Property1_ID": 88,
+          "Property1_Value": 25
+        },
+        {
+          "Property2_ID": 87,
+          "Property2_Value": 90
+        },
+        {
+          "Property3_ID": 89,
+          "Property3_Value": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/0"
+    },
+    {
+      "jobId": 209,
+      "rewards": [
+        {
+          "Property1_ID": 88,
+          "Property1_Value": 25
+        },
+        {
+          "Property2_ID": 92,
+          "Property2_Value": 10
+        },
+        {
+          "Property3_ID": 87,
+          "Property3_Value": 90
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/1"
+    },
+    {
+      "jobId": 401,
+      "rewards": [
+        {
+          "Property1_ID": 88,
+          "Property1_Value": 9
+        },
+        {
+          "Property2_ID": 92,
+          "Property2_Value": 4
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/2"
+    },
+    {
+      "jobId": 403,
+      "rewards": [
+        {
+          "Property1_ID": 92,
+          "Property1_Value": 8
+        },
+        {
+          "Property2_ID": 87,
+          "Property2_Value": 48
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/3"
+    },
+    {
+      "jobId": 404,
+      "rewards": [
+        {
+          "Property1_ID": 91,
+          "Property1_Value": 8
+        },
+        {
+          "Property2_ID": 89,
+          "Property2_Value": 5
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/4"
+    },
+    {
+      "jobId": 405,
+      "rewards": [
+        {
+          "Property1_ID": 88,
+          "Property1_Value": 25
+        },
+        {
+          "Property2_ID": 87,
+          "Property2_Value": 90
+        },
+        {
+          "Property3_ID": 91,
+          "Property3_Value": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/5"
+    },
+    {
+      "jobId": 406,
+      "rewards": [
+        {
+          "Property1_ID": 91,
+          "Property1_Value": 16
+        },
+        {
+          "Property2_ID": 89,
+          "Property2_Value": 10
+        },
+        {
+          "Property3_ID": 87,
+          "Property3_Value": 90
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/6"
+    },
+    {
+      "jobId": 501,
+      "rewards": [
+        {
+          "Property1_ID": 89,
+          "Property1_Value": 6
+        },
+        {
+          "Property2_ID": 88,
+          "Property2_Value": 5
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/7"
+    },
+    {
+      "jobId": 502,
+      "rewards": [
+        {
+          "Property1_ID": 87,
+          "Property1_Value": 80
+        },
+        {
+          "Property2_ID": 89,
+          "Property2_Value": 5
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/8"
+    },
+    {
+      "jobId": 503,
+      "rewards": [
+        {
+          "Property1_ID": 89,
+          "Property1_Value": 16
+        },
+        {
+          "Property2_ID": 88,
+          "Property2_Value": 15
+        },
+        {
+          "Property3_ID": 91,
+          "Property3_Value": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/9"
+    },
+    {
+      "jobId": 601,
+      "rewards": [
+        {
+          "Property1_ID": 88,
+          "Property1_Value": 9
+        },
+        {
+          "Property2_ID": 92,
+          "Property2_Value": 4
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/10"
+    },
+    {
+      "jobId": 602,
+      "rewards": [
+        {
+          "Property1_ID": 88,
+          "Property1_Value": 12
+        },
+        {
+          "Property2_ID": 87,
+          "Property2_Value": 48
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/11"
+    },
+    {
+      "jobId": 604,
+      "rewards": [
+        {
+          "Property1_ID": 88,
+          "Property1_Value": 25
+        },
+        {
+          "Property2_ID": 92,
+          "Property2_Value": 10
+        },
+        {
+          "Property3_ID": 87,
+          "Property3_Value": 90
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/12"
+    },
+    {
+      "jobId": 704,
+      "rewards": [
+        {
+          "Property1_ID": 90,
+          "Property1_Value": 25
+        },
+        {
+          "Property2_ID": 91,
+          "Property2_Value": 10
+        },
+        {
+          "Property3_ID": 87,
+          "Property3_Value": 90
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/13"
+    },
+    {
+      "jobId": 705,
+      "rewards": [
+        {
+          "Property1_ID": 90,
+          "Property1_Value": 25
+        },
+        {
+          "Property2_ID": 91,
+          "Property2_Value": 10
+        },
+        {
+          "Property3_ID": 87,
+          "Property3_Value": 90
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/14"
+    },
+    {
+      "jobId": 707,
+      "rewards": [
+        {
+          "Property1_ID": 87,
+          "Property1_Value": 150
+        },
+        {
+          "Property2_ID": 89,
+          "Property2_Value": 10
+        },
+        {
+          "Property3_ID": 91,
+          "Property3_Value": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/15"
+    },
+    {
+      "jobId": 708,
+      "rewards": [
+        {
+          "Property1_ID": 90,
+          "Property1_Value": 25
+        },
+        {
+          "Property2_ID": 87,
+          "Property2_Value": 90
+        },
+        {
+          "Property3_ID": 89,
+          "Property3_Value": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/16"
+    },
+    {
+      "jobId": 804,
+      "rewards": [
+        {
+          "Property1_ID": 89,
+          "Property1_Value": 8
+        },
+        {
+          "Property2_ID": 87,
+          "Property2_Value": 48
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/17"
+    },
+    {
+      "jobId": 809,
+      "rewards": [
+        {
+          "Property1_ID": 87,
+          "Property1_Value": 150
+        },
+        {
+          "Property2_ID": 89,
+          "Property2_Value": 10
+        },
+        {
+          "Property3_ID": 88,
+          "Property3_Value": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/18"
+    },
+    {
+      "jobId": 811,
+      "rewards": [
+        {
+          "Property1_ID": 90,
+          "Property1_Value": 25
+        },
+        {
+          "Property2_ID": 87,
+          "Property2_Value": 90
+        },
+        {
+          "Property3_ID": 89,
+          "Property3_Value": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/19"
+    },
+    {
+      "jobId": 1103,
+      "rewards": [
+        {
+          "Property1_ID": 88,
+          "Property1_Value": 12
+        },
+        {
+          "Property2_ID": 92,
+          "Property2_Value": 5
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/20"
+    },
+    {
+      "jobId": 1105,
+      "rewards": [
+        {
+          "Property1_ID": 88,
+          "Property1_Value": 25
+        },
+        {
+          "Property2_ID": 92,
+          "Property2_Value": 10
+        },
+        {
+          "Property3_ID": 89,
+          "Property3_Value": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json#/jobRecords/21"
     }
   ]
 }

@@ -8,8 +8,8 @@ import { dirname, join, resolve } from 'node:path';
 
 const validator = resolve('tools/validate-normal-job-mastery-rewards-raw.mjs');
 const run = (cwd, executable = validator) => spawnSync(process.execPath, [executable], { cwd, encoding: 'utf8' });
-const expectedOutput = 'Normal Job mastery raw rewards: PASS (Jobs=35, pairs=83)\n';
-const coverageMessage = 'Required Normal Job mastery coverage of 35 Jobs and 83 pairs';
+const expectedOutput = 'Normal Job mastery raw rewards: PASS (Jobs=57, pairs=140)\n';
+const coverageMessage = 'Required Normal Job mastery coverage of 57 Jobs and 140 pairs';
 
 function assertCoverage(stdout) {
   assert.equal(stdout, expectedOutput, coverageMessage);
@@ -25,7 +25,16 @@ const ownerPath = 'canonical/normal-job-mastery-rewards-raw-internal.v1.json';
 const evidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-6-8.v1.json';
 const providerPath = 'evidence/source/jobs/hero-job-connection-slice.v1.json';
 const nextPath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-3-4-5-7-9.v1.json';
-const inputs = [ownerPath, evidencePath, nextPath, providerPath, 'canonical/hero-job-relations.v1.json',
+const thirdPath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json';
+const inheritedPath = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
+const generalPath = 'evidence/source/jobs/hero-job-connection-normal-17-21.v1.json';
+const advancementPath = 'evidence/source/jobs/hero16-job-advancement-direct.v1.json';
+const talentPath = 'evidence/source/configdata/hero-16-talent.v1.json';
+const inputs = [ownerPath, evidencePath, nextPath, thirdPath, providerPath, inheritedPath, generalPath, advancementPath, talentPath,
+  'evidence/source/jobs/hero-job-connection-presentation-hero-11.v1.json',
+  'evidence/source/jobs/hero-job-connection-presentation-batch-2.v1.json',
+  'evidence/source/jobs/hero-job-connection-presentation-hero-13.v1.json',
+  'evidence/source/jobs/hero-job-connection-presentation-hero-14.v1.json', 'canonical/hero-job-relations.v1.json',
   'canonical/hero-identities.v1.json',
   'evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json',
   'evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json',
@@ -38,7 +47,16 @@ const owner = await read(ownerPath);
 const evidence = await read(evidencePath);
 const next = await read(nextPath);
 const nextIds = [101, 102, 104, 199, 201, 203, 205, 208, 603, 605, 802, 803, 806, 807, 808, 812, 813, 817, 899, 902, 903, 1002, 1003];
-assert.deepEqual(owner.records.map(row => row.jobId), [...ids, ...nextIds]);
+const third = await read(thirdPath);
+const thirdIds = [206, 209, 401, 403, 404, 405, 406, 501, 502, 503, 601, 602, 604, 704, 705, 707, 708, 804, 809, 811, 1103, 1105];
+assert.deepEqual(owner.records.map(row => row.jobId), [...ids, ...nextIds, ...thirdIds]);
+assert.deepEqual(third.jobRecords.map(record => record.fields.ID), thirdIds);
+assert.equal(third.normalRelations.length, 59);
+assert.equal(new Set(third.normalRelations.map(row => row.jobId)).size, 38);
+assert.equal(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 35))).digest('hex'),
+  '06176e49cd91a964f05c15370f924110483207bf0d5876dc5e8d3aeccee06bde');
+assert.equal(createHash('sha256').update(await readFile(nextPath)).digest('hex'),
+  'fd87bc17acb4413d49d58595c803c27bf2b574159ab62b9515210cec85842568');
 assert.deepEqual(next.jobRecords.map(record => record.fields.ID), nextIds);
 assert.equal(next.normalRelations.length, 32);
 assert.equal(new Set(next.normalRelations.map(row => row.jobId)).size, 29);
@@ -50,6 +68,7 @@ assert.deepEqual(evidence.jobRecords.map(row => row.fields.ID), ids);
 assert.deepEqual(owner.records.map(row => row.rewards.length), [
   2, 2, 2, 2, 3, 3, 2, 2, 2, 3, 2, 3,
   2, 2, 3, 2, 2, 2, 3, 3, 2, 3, 2, 2, 2, 2, 3, 3, 3, 2, 2, 2, 3, 2, 3,
+  3, 3, 2, 2, 2, 3, 3, 2, 2, 3, 2, 2, 3, 3, 3, 3, 3, 2, 3, 3, 2, 3,
 ]);
 
 const fixture = await mkdtemp(join(tmpdir(), 'normal-job-mastery-'));
@@ -155,7 +174,56 @@ try {
   await mutate(ownerPath, owner, data => { data.records.length = 12; },
     '[NORMAL_POPULATION] Normal Job population or order differs');
 
-  for (const path of [ownerPath, evidencePath, nextPath]) {
+  const owner704 = owner.records.findIndex(row => row.jobId === 704);
+  const owner705 = owner.records.find(row => row.jobId === 705);
+  assert.deepEqual(owner.records[owner704].rewards, owner705.rewards);
+  await mutate(ownerPath, owner, data => { data.records[owner704].provenance = owner705.provenance; },
+    '[EVIDENCE_OWNER] Job 704 evidence ownership differs');
+  await mutate(thirdPath, third, data => {
+    const record = data.jobRecords.find(row => row.fields.ID === 704);
+    assert.equal(record.sourceArrayIndex, 378);
+    record.sourceArrayIndex = 379;
+  }, '[JOB_PHYSICAL] Job 704 physical row differs');
+  for (const replacement of [0, null]) {
+    await mutate(thirdPath, third, data => {
+      const { fields } = data.jobRecords.find(row => row.fields.ID === 401);
+      fields.Property3_ID = replacement;
+      fields.Property3_Value = replacement;
+    }, '[FIELD_PRESENCE] Job 401 field Property3_ID presence differs');
+  }
+  await mutate(ownerPath, owner, data => { data.records.length = 35; },
+    '[NORMAL_POPULATION] Normal Job population or order differs');
+
+  const inherited = await read(inheritedPath);
+  const selected = inherited.selectedRelations[4];
+  assert.deepEqual([selected.heroId, selected.connectionId, selected.jobId, selected.sourceField],
+    [15, 154, 811, 'UseableJobConnections_ID']);
+  assert.equal(third.normalRelations.find(row => row.connectionId === 154).providerIndex, 4);
+  const normalFixture = run(fixture);
+  assert.equal(normalFixture.status, 0, normalFixture.stderr);
+  assertCoverage(normalFixture.stdout);
+  await mutate(inheritedPath, inherited, data => {
+    data.legacyValidation.selectedRelations = data.selectedRelations;
+    delete data.selectedRelations;
+  }, '[NORMAL_RELATION] Hero 15 Connection 150 Normal relation differs');
+  await mutate(thirdPath, third, data => {
+    data.normalRelations.find(row => row.connectionId === 154).provenance = providerPath + '#heroId=15&connectionId=154';
+  }, '[NORMAL_RELATION] Hero 15 Connection 154 Normal relation differs');
+  const talent = await read(talentPath);
+  assert.deepEqual([talent.connections[0].ID, talent.connections[0].Job_ID], [160, 401]);
+  await mutate(thirdPath, third, data => {
+    const witness = data.normalRelations.find(row => row.connectionId === 160);
+    assert.equal(witness.provenance, advancementPath + '#/connections/0/Job_ID');
+    witness.provenance = talentPath + '#/connections/0/Job_ID';
+  }, '[NORMAL_RELATION] Hero 16 Connection 160 Normal relation differs');
+  await mutate(generalPath, await read(generalPath), data => {
+    const row = data.records[4];
+    assert.deepEqual([row.heroId, row.connectionId, row.Job_ID], [17, 174, 708]);
+    row.jobId = row.Job_ID;
+    delete row.Job_ID;
+  }, '[NORMAL_RELATION] Hero 17 Connection 174 Normal relation differs');
+
+  for (const path of [ownerPath, evidencePath, nextPath, thirdPath]) {
     await rm(join(fixture, path));
     const result = run(fixture);
     assert.ifError(result.error);
@@ -218,6 +286,7 @@ Myvu9NtOcZW/7PLtk9TDMbk6vb4mOv6CeHLwLKhhWa82UuD2Lf+6GYjJ9X+BcmOVhx8AAA==`, 'base
   const pilotExecutable = join(fixture, 'pilot-validator.mjs');
   await writeFile(pilotExecutable, pilotValidator);
   await rm(join(fixture, nextPath));
+  await rm(join(fixture, thirdPath));
   await save(ownerPath, {
     schemaVersion: owner.schemaVersion,
     scope: 'Ordered ConfigDataJobInfo property ID and value fields for Normal Jobs referenced by Heroes 6 and 8.',
