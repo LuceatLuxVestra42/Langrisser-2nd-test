@@ -8,8 +8,8 @@ import { dirname, join, resolve } from 'node:path';
 
 const validator = resolve('tools/validate-normal-job-mastery-rewards-raw.mjs');
 const run = (cwd, executable = validator) => spawnSync(process.execPath, [executable], { cwd, encoding: 'utf8' });
-const expectedOutput = 'Normal Job mastery raw rewards: PASS (Jobs=230, pairs=574)\n';
-const coverageMessage = 'Required Normal Job mastery coverage of 230 Jobs and 574 pairs';
+const expectedOutput = 'Normal Job mastery raw rewards: PASS (Jobs=389, pairs=960)\n';
+const coverageMessage = 'Required Normal Job mastery coverage of 389 Jobs and 960 pairs';
 
 function assertCoverage(stdout) {
   assert.equal(stdout, expectedOutput, coverageMessage);
@@ -28,6 +28,8 @@ const nextPath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-3-4-
 const thirdPath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json';
 const generalEvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-20-65.v1.json';
 const general50Path = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-66-121.v1.json';
+const general122Path = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-122-99184.v1.json';
+const general145Path = 'evidence/source/jobs/hero-job-connection-normal-145-99186.v1.json';
 const general80Path = 'evidence/source/jobs/hero-job-connection-normal-80-112.v1.json';
 const general113Path = 'evidence/source/jobs/hero-job-connection-normal-113-144.v1.json';
 const inheritedPath = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
@@ -36,7 +38,8 @@ const general22Path = 'evidence/source/jobs/hero-job-connection-normal-22-24-30-
 const general41Path = 'evidence/source/jobs/hero-job-connection-normal-41-79.v1.json';
 const advancementPath = 'evidence/source/jobs/hero16-job-advancement-direct.v1.json';
 const talentPath = 'evidence/source/configdata/hero-16-talent.v1.json';
-const inputs = [ownerPath, evidencePath, nextPath, thirdPath, generalEvidencePath, general50Path, general80Path, general113Path, general22Path, general41Path, providerPath, inheritedPath, generalPath, advancementPath, talentPath,
+const inputs = [ownerPath, evidencePath, nextPath, thirdPath, generalEvidencePath, general50Path, general122Path, general145Path,
+  general80Path, general113Path, general22Path, general41Path, providerPath, inheritedPath, generalPath, advancementPath, talentPath,
   'evidence/source/jobs/hero-job-connection-presentation-hero-11.v1.json',
   'evidence/source/jobs/hero-job-connection-presentation-batch-2.v1.json',
   'evidence/source/jobs/hero-job-connection-presentation-hero-13.v1.json',
@@ -60,10 +63,26 @@ const generalIds = [103, 105, 116, 117, 204, 207, 215, 304, 305, 351, 352, 353, 
   818, 819, 822, 823, 824, 825, 826, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1101, 1102, 1104, 1108, 1112, 1113, 1114];
 const general50 = await read(general50Path);
 const general50Ids = [106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 123, 210, 211, 212, 213, 214, 216, 217, 218, 222, 223, 224, 225, 226, 228, 229, 235, 236, 239, 240, 247, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 402, 409, 410, 411, 412, 506, 607, 608, 609, 610, 611, 612, 613, 614, 615, 717, 718, 719, 720, 721, 722, 723, 724, 725, 726, 727, 729, 730, 731, 734, 735, 736, 737, 738, 739, 740, 741, 742, 743, 820, 821, 827, 828, 831, 832, 838, 839, 840, 842, 843, 844, 845, 846, 847, 848, 857, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025, 1026, 1036, 1037, 1038, 1039, 1040, 1044, 1045, 1046, 1106, 1107, 1109, 1110, 1111, 1115, 1116, 1117, 1118];
+const general122 = await read(general122Path);
+const general122Ids = [
+  118, 119, 120, 121, 122, 124, 125, 126, 129, 130, 131, 230, 231, 232, 233,
+  234, 237, 238, 241, 242, 243, 244, 245, 246, 248, 249, 250, 251, 252, 253,
+  254, 255, 256, 257, 258, 259, 369, 370, 371, 372, 374, 375, 376, 407, 408,
+  413, 415, 416, 507, 508, 509, 616, 617, 618, 619, 620, 621, 623, 624, 625,
+  626, 627, 628, 629, 630, 631, 632, 634, 728, 732, 733, 745, 746, 747, 748,
+  749, 833, 834, 835, 836, 837, 849, 850, 851, 852, 853, 854, 855, 856, 859,
+  860, 861, 862, 863, 865, 866, 867, 868, 869, 870, 871, 872, 873, 874, 875,
+  876, 877, 879, 880, 881, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1041,
+  1042, 1043, 1047, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1055, 1056, 1057, 1058, 1120,
+  1121, 1122, 1123, 1124, 1125, 1126, 1127, 1128, 1129, 1130, 1131, 1132, 1133, 1134, 1135,
+  1136, 1137, 1138, 1208, 1209, 1210, 1211, 1212, 1213,
+];
+assert.equal(general122.normalRelations.length, 263);
+assert.deepEqual(general122.jobRecords.map(row => row.fields.ID), general122Ids);
 assert.equal(general50.normalRelations.length, 265);
 assert.deepEqual(general50.jobRecords.map(row => row.fields.ID), general50Ids);
 assert.equal(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 101))).digest('hex'), 'c46c29c0da57eefd8aa9f53d7556ddd96af326feefefcc7bda5ef301b4de20c5');
-assert.deepEqual(owner.records.map(row => row.jobId), [...ids, ...nextIds, ...thirdIds, ...generalIds, ...general50Ids]);
+assert.deepEqual(owner.records.map(row => row.jobId), [...ids, ...nextIds, ...thirdIds, ...generalIds, ...general50Ids, ...general122Ids]);
 assert.deepEqual(general.jobRecords.map(record => record.fields.ID), generalIds);
 assert.equal(general.normalRelations.length, 169);
 assert.equal(new Set(general.normalRelations.map(row => row.jobId)).size, 80);
@@ -93,6 +112,13 @@ assert.deepEqual(owner.records.map(row => row.rewards.length), [
   2, 3, 2, 3, 3, 3, 3, 3, 3, 2, 3, 3, 2, 3, 2, 3, 2, 2, 3, 2, 3, 3,
   3, 3, 2, 3, 2, 2, 3, 2, 2, 3, 2, 2, 2, 3, 3, 2, 2, 3, 3, 2, 2, 3,
   2, 3, 3, 2, 3, 2, 3, 2, 2, 3, 3, 2, 3, 3, 2, 3, 2, 3, 3, 2, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 3, 2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 2, 3, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 3, 2, 3, 2, 3, 3, 2, 3, 3, 2, 2, 3, 2, 3, 2, 3, 3, 2, 3, 2, 3, 2, 2, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 3, 2, 3, 2, 2, 3, 2, 3, 3, 2, 3, 2, 3, 3, 3, 2, 2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 2, 3, 3, 2, 2, 2, 3, 2, 3, 2, 3,
+  3, 2, 3, 2, 3, 2, 2, 3, 2, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 2, 3, 2, 2, 3,
+  3, 2, 2, 3, 2, 2, 3, 2, 3, 3, 2, 3, 2, 3, 2, 3, 2, 3, 3, 2, 3, 2, 2, 3,
+  2, 2, 3, 2, 2, 3, 2, 2, 3, 2, 2, 3, 2, 2, 3, 2, 3, 2, 3, 3, 2, 2, 3, 2,
+  3, 2, 2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3,
+  2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2,
+  2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 2, 2, 3, 3, 2, 3, 2, 2, 3,
+  2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 2, 3,
 ]);
 
 const fixture = await mkdtemp(join(tmpdir(), 'normal-job-mastery-'));
@@ -300,7 +326,36 @@ try {
   }, '[NORMAL_RELATION] Hero 80 Connection 801 Normal relation differs');
   await mutate(general113Path, await read(general113Path), data => { data.records[0].recordIndex++; },
     '[NORMAL_RELATION] Hero 113 Connection 1130 Normal relation differs');
-  for (const path of [general80Path, general113Path]) {
+  await mutate(ownerPath, owner, data => {
+    data.scope = 'Ordered ConfigDataJobInfo property ID and value fields for the approved Normal Job relations in the existing batches and the General 66-121 packet.';
+  }, '[SCOPE] Normal Job scope differs');
+
+  const priorEvidenceBytes = await readFile(general50Path);
+  const paddedEvidence = Buffer.concat([priorEvidenceBytes, Buffer.from([0x20])]);
+  assert.deepEqual(JSON.parse(paddedEvidence), JSON.parse(priorEvidenceBytes));
+  await writeFile(join(fixture, general50Path), paddedEvidence);
+  rejected('one trailing space in General 66-121 evidence', '[SOURCE_PIN] General 66-121 evidence bytes differ');
+  await copyFile(general50Path, join(fixture, general50Path));
+
+  await mutate(ownerPath, owner, data => { data.records.length = 230; },
+    '[NORMAL_POPULATION] Normal Job population or order differs');
+  const index118 = owner.records.findIndex(row => row.jobId === 118);
+  const row120 = owner.records.find(row => row.jobId === 120);
+  assert.deepEqual(owner.records[index118].rewards, row120.rewards);
+  await mutate(ownerPath, owner, data => { data.records[index118].provenance = row120.provenance; },
+    '[EVIDENCE_OWNER] Job 118 evidence ownership differs');
+  await mutate(general122Path, general122, data => {
+    const row = data.jobRecords.find(row => row.fields.ID === 118);
+    assert.equal(row.sourceArrayIndex, 17);
+    row.sourceArrayIndex = 19;
+  }, '[JOB_PHYSICAL] Job 118 physical row differs');
+  await mutate(general145Path, await read(general145Path), data => {
+    const row = data.records[0];
+    assert.deepEqual([row.heroId, row.connectionId, row.Job_ID, row.recordIndex], [145, 1450, 249, 795]);
+    row.recordIndex = 796;
+  }, '[NORMAL_RELATION] Hero 145 Connection 1450 Normal relation differs');
+
+  for (const path of [general80Path, general113Path, general145Path]) {
     const bytes = await readFile(path, 'utf8');
     const doc = JSON.parse(bytes);
     const changed = bytes.replace(doc.source.commit, '0'.repeat(40));
@@ -311,7 +366,7 @@ try {
     await copyFile(path, join(fixture, path));
   }
 
-  for (const path of [ownerPath, evidencePath, nextPath, thirdPath, generalEvidencePath, general50Path]) {
+  for (const path of [ownerPath, evidencePath, nextPath, thirdPath, generalEvidencePath, general50Path, general122Path]) {
     await rm(join(fixture, path));
     const result = run(fixture);
     assert.ifError(result.error);
@@ -377,6 +432,7 @@ Myvu9NtOcZW/7PLtk9TDMbk6vb4mOv6CeHLwLKhhWa82UuD2Lf+6GYjJ9X+BcmOVhx8AAA==`, 'base
   await rm(join(fixture, thirdPath));
   await rm(join(fixture, generalEvidencePath));
   await rm(join(fixture, general50Path));
+  await rm(join(fixture, general122Path));
   await save(ownerPath, {
     schemaVersion: owner.schemaVersion,
     scope: 'Ordered ConfigDataJobInfo property ID and value fields for Normal Jobs referenced by Heroes 6 and 8.',
