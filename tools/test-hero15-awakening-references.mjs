@@ -11,6 +11,7 @@ import { validateHero15AwakeningReferencesData } from './validate-hero15-awakeni
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const canonicalPath = 'canonical/hero-awakening-references.v1.json';
 const pilotPath = 'evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json';
+const raw48ePath = 'evidence/source/awakening/hero-awakening-references-99240-99287.v1.json';
 const raw50dPath = 'evidence/source/awakening/hero-awakening-references-99190-99239.v1.json';
 const raw50cPath = 'evidence/source/awakening/hero-awakening-references-127-99189.v1.json';
 const raw50bPath = 'evidence/source/awakening/hero-awakening-references-74-126.v1.json';
@@ -73,14 +74,15 @@ function assertCoverage(result) {
   assert.equal(summaries[4], `Awakening raw50b: PASS (Heroes=50, levels=100, Goods=300, Skills=50) ${raw50bPath}`, 'Required Awakening fifth packet');
   assert.equal(summaries[5], `Awakening raw50c: PASS (Heroes=50, levels=100, Goods=300, Skills=50) ${raw50cPath}`, 'Required Awakening sixth packet');
   assert.equal(summaries[6], `Awakening raw50d: PASS (Heroes=50, levels=100, Goods=300, Skills=50) ${raw50dPath}`, 'Required Awakening seventh packet');
-  assert.equal(summaries.length, 7);
-  assert.equal(result.stdout.trim().split('\n').length, 8);
+  assert.equal(summaries[7], `Awakening raw48e: PASS (Heroes=48, levels=96, Goods=288, Skills=48) ${raw48ePath}`, 'Required Awakening eighth packet');
+  assert.equal(summaries.length, 8);
+  assert.equal(result.stdout.trim().split('\n').length, 9);
   assert.equal(result.stdout.trim().split('\n')[0], 'Hero 15 Awakening source references: PASS (2 level endpoints, 1 Skill reference, 6 ordered source Goods entries; no unlock, consumption, or publication semantics admitted)');
 }
 assertCoverage(run(process.cwd()));
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-assert.equal(owner.scope, 'Internal source-linked Awakening references for the existing 169 Heroes and the 50 Heroes in the 99190-99239 packet. Stage, Skill, and Goods values are ordered source references.');
-assert.deepEqual(owner.records.map(row => row.heroId), [15, 4, 19, 44, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 99161, 99162, 99163, 99164, 99165, 99166, 99167, 99168, 99169, 99170, 99171, 99172, 99173, 99174, 99175, 99176, 99177, 99178, 99179, 99180, 99181, 99182, 99183, 99184, 99185, 99186, 99187, 99188, 99189, 99190, 99191, 99192, 99193, 99194, 99195, 99196, 99197, 99198, 99199, 99200, 99201, 99202, 99203, 99204, 99205, 99206, 99207, 99208, 99209, 99210, 99211, 99212, 99213, 99214, 99215, 99216, 99217, 99218, 99219, 99220, 99221, 99222, 99223, 99224, 99225, 99226, 99227, 99228, 99229, 99230, 99231, 99232, 99233, 99234, 99235, 99236, 99237, 99238, 99239]);
+assert.equal(owner.scope, 'Internal source-linked Awakening references for the existing 219 Heroes and the 48 Heroes in the 99240-99287 packet. Stage, Skill, and Goods values are ordered source references.');
+assert.deepEqual(owner.records.map(row => row.heroId), [15, 4, 19, 44, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 99161, 99162, 99163, 99164, 99165, 99166, 99167, 99168, 99169, 99170, 99171, 99172, 99173, 99174, 99175, 99176, 99177, 99178, 99179, 99180, 99181, 99182, 99183, 99184, 99185, 99186, 99187, 99188, 99189, 99190, 99191, 99192, 99193, 99194, 99195, 99196, 99197, 99198, 99199, 99200, 99201, 99202, 99203, 99204, 99205, 99206, 99207, 99208, 99209, 99210, 99211, 99212, 99213, 99214, 99215, 99216, 99217, 99218, 99219, 99220, 99221, 99222, 99223, 99224, 99225, 99226, 99227, 99228, 99229, 99230, 99231, 99232, 99233, 99234, 99235, 99236, 99237, 99238, 99239, 99240, 99241, 99242, 99243, 99244, 99245, 99246, 99247, 99248, 99249, 99250, 99251, 99252, 99253, 99254, 99255, 99256, 99257, 99258, 99259, 99260, 99261, 99262, 99263, 99264, 99265, 99266, 99267, 99268, 99269, 99270, 99271, 99272, 99273, 99274, 99275, 99276, 99277, 99278, 99279, 99280, 99281, 99282, 99283, 99284, 99285, 99286, 99287]);
 assert.equal(digest(owner.records[0]), '1e8c7dafdab483b78f553bd56a042da7aee1cbf8d842d0fb0695b4ce2a91267d');
 assert.equal(digest(owner.records.slice(1, 4)), '859865cfeccc521e06baebf2ccb8eec6acca887885e4f7aae2a6ccb9f0e391b8');
 assert.equal(digest(owner.records.slice(0, 4)), '224cb04e31f9863e5e8e1472a8b7948c10ec5fae9d1d2ddbbc7e0295a9d75f36');
@@ -94,13 +96,16 @@ for (const [path, expectedHash] of [
   [raw50Path, '9750a259aa44964e124f9f671e4490ab4bfbcc29311482baeb8b5bf4413fc277'],
   [raw50bPath, 'aa434fe5c2154b86f10330825e3080e1c394c3f25651bd34d00da2601d47b06c'],
   [raw50cPath, '6b258a181a24c454885cbeec20d0a52638435ab73eaf0bea859cabb1018de4dc'],
+  [raw50dPath, '2c8e6b0b066fc68b38d4709d4af837d9d6f50bab2db3651202682b5e0c36dda5'],
   ['canonical/skills.v1.json', 'fa2c4d94b651673e0338fc843e9802943d09ec76849a0fa15b62964a695f4f8b'],
 ]) {
   assert.equal(createHash('sha256').update(await readFile(path)).digest('hex'), expectedHash, path);
 }
-const [pilot, next, followup, raw50, raw50b, raw50c, raw50d] = await Promise.all([read(pilotPath), read(nextPath), read(followupPath), read(raw50Path), read(raw50bPath), read(raw50cPath), read(raw50dPath)]);
-assert.equal(digest(owner.records.slice(169)), 'db7145f839ae1302716653b5b1df729828ad5ed815c2e24436b1e6aafbdb157b');
-assert.equal(digest(owner.records), '16095cfd22dc09f8b1e81693f14cb46415f135d28e15666d8123538158050d3e');
+const [pilot, next, followup, raw50, raw50b, raw50c, raw50d, raw48e] = await Promise.all([read(pilotPath), read(nextPath), read(followupPath), read(raw50Path), read(raw50bPath), read(raw50cPath), read(raw50dPath), read(raw48ePath)]);
+assert.equal(digest(owner.records.slice(219)), '6c7e7d9c20533b61675f30238d9aa9f3c7e8c2d4ee985b1ce910751e5aaa9d4a');
+assert.equal(digest(owner.records), '55e65f1e0f3bdea4fd81f4120f5f7b5ddf31a4b6e5ea15bfa9a6b33a2bdddeff');
+assert.equal(digest(owner.records.slice(169, 219)), 'db7145f839ae1302716653b5b1df729828ad5ed815c2e24436b1e6aafbdb157b');
+assert.equal(digest(owner.records.slice(0, 219)), '16095cfd22dc09f8b1e81693f14cb46415f135d28e15666d8123538158050d3e');
 assert.equal(digest(owner.records.slice(119, 169)), '4fab54c872e529246f921e627ab09c327f81262e8050aa1e884eb356d417759a');
 assert.equal(digest(owner.records.slice(0, 169)), '64a81b61562d775238e2402f0b7a9a946ad7124e46fe3d651d4b062a84f3983c');
 assert.equal(digest(owner.records.slice(69, 119)), '13e3c62154c2899f5654386be51c68753e28c93fe15ac109623c3fb0412e00f9');
@@ -206,11 +211,11 @@ try {
   await assert.rejects(validateSkillIdentities(fixture), /\[HERO15_AWAKENING_REFERENCE\]/);
   await save(canonicalPath, owner);
 
-  const registration = 'const approvedPackets = [pilotPacket, nextPacket, followupPacket, raw50Packet, raw50bPacket, raw50cPacket, raw50dPacket];';
+  const registration = 'const approvedPackets = [pilotPacket, nextPacket, followupPacket, raw50Packet, raw50bPacket, raw50cPacket, raw50dPacket, raw48ePacket];';
   const implementation = await readFile(validator, 'utf8');
   assert.ok(implementation.includes(registration));
   const fixtureCli = join(fixture, 'validate-awakening.mjs');
-  await writeFile(fixtureCli, implementation.replace(registration, 'const approvedPackets = [nextPacket, pilotPacket, followupPacket, raw50Packet, raw50bPacket, raw50cPacket, raw50dPacket];'));
+  await writeFile(fixtureCli, implementation.replace(registration, 'const approvedPackets = [nextPacket, pilotPacket, followupPacket, raw50Packet, raw50bPacket, raw50cPacket, raw50dPacket, raw48ePacket];'));
   const reordered = run(fixture, fixtureCli);
   assert.equal(reordered.status, 1);
   assert.match(reordered.stderr, /Awakening Canonical Hero order or population differs/);
@@ -234,6 +239,35 @@ try {
 
 
 
+
+
+  await rejectMutation(raw48ePath, raw48e, data => { [data.heroes[0], data.heroes[1]] = [data.heroes[1], data.heroes[0]]; }, /Awakening raw48e Hero order differs/);
+  await changeHero(raw48ePath, raw48e, 0, hero => {
+    const donor = raw48e.heroes[4];
+    for (const field of ['Awaken1LevelID', 'Awaken2LevelID', 'Level2SkillID']) hero.awakenInfo.fields[field] = donor.awakenInfo.fields[field];
+    hero.levelEndpoints = donor.levelEndpoints; hero.skillEndpoint = donor.skillEndpoint;
+  }, /AwakenInfo source fields or ordered Goods differ for Hero 99240/);
+  await changeHero(raw48ePath, raw48e, 0, hero => { hero.skillEndpoint.sourceArrayIndex = 2959; }, /Awakening evidence shape or physical endpoints differ for Hero 99240/);
+  await rm(join(fixture, raw48ePath));
+  rejected(/ENOENT[^\n]*hero-awakening-references-99240-99287\.v1\.json/);
+  await save(raw48ePath, raw48e);
+  await save(canonicalPath, { ...owner, records: owner.records.slice(0, 219) });
+  rejected(/Awakening Canonical Hero order or population differs/);
+  const seventhScope = 'Internal source-linked Awakening references for the existing 169 Heroes and the 50 Heroes in the 99190-99239 packet. Stage, Skill, and Goods values are ordered source references.';
+  const eStart = implementation.indexOf('const raw48ePacket = ');
+  const eEnd = implementation.indexOf(registration, eStart);
+  assert.ok(eStart >= 0 && eEnd > eStart);
+  const sevenCli = (implementation.slice(0, eStart) + implementation.slice(eEnd)).replace(registration, 'const approvedPackets = [pilotPacket, nextPacket, followupPacket, raw50Packet, raw50bPacket, raw50cPacket, raw50dPacket];').replace(owner.scope, seventhScope);
+  assert.equal(Buffer.byteLength(sevenCli), 69275);
+  assert.equal(createHash('sha256').update(sevenCli).digest('hex'), '787a1053da62f454585aee7a5c0858a19b0eb48950e1024572071c752d3f169f');
+  assert.equal(createHash('sha1').update('blob 69275\0').update(sevenCli).digest('hex'), 'c1bfd3aa4ad8e988c2e6102f21a9ea53d83025b7');
+  await writeFile(fixtureCli, sevenCli); await rm(join(fixture, raw48ePath));
+  await save(canonicalPath, { ...owner, scope: seventhScope, records: owner.records.slice(0, 219) });
+  const sevenPackets = run(fixture, fixtureCli);
+  assert.equal(sevenPackets.status, 0, sevenPackets.stderr);
+  assert.match(sevenPackets.stdout, /Awakening raw50d: PASS/);
+  assert.throws(() => assertCoverage(sevenPackets), /Required Awakening eighth packet/);
+  await save(canonicalPath, owner); await save(raw48ePath, raw48e);
 
   await changeHero(raw50dPath, raw50d, 0, hero => {
     const donor = raw50d.heroes[4];
