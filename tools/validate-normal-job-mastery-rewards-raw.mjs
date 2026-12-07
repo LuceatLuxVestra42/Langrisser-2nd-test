@@ -8,12 +8,13 @@ const ownerPath = 'canonical/normal-job-mastery-rewards-raw-internal.v1.json';
 const evidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-6-8.v1.json';
 const nextEvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-3-4-5-7-9.v1.json';
 const thirdEvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-10-19.v1.json';
+const generalEvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-20-65.v1.json';
 const registryPath = 'canonical/hero-identities.v1.json';
 const excerptPath = 'evidence/source/configdata/ConfigDataJobInfo.records-hero-5-6-8.json';
 const excerptHash = 'c9bae5656a25d040154009b2af545a1582b412f92ecd7ed600b64d86b3460775';
 const relationPath = 'canonical/hero-job-relations.v1.json';
 const providerPath = 'evidence/source/jobs/hero-job-connection-slice.v1.json';
-const scope = 'Ordered ConfigDataJobInfo property ID and value fields for Normal Jobs referenced by Heroes 3 through 19.';
+const scope = 'Ordered ConfigDataJobInfo property ID and value fields for the approved Normal Job relations of Heroes 3 through 19 and the 30 Heroes in the General 20-65 packet.';
 const source = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide',
   commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
@@ -117,6 +118,14 @@ const advancementPath = 'evidence/source/jobs/hero16-job-advancement-direct.v1.j
 const talentPath = 'evidence/source/configdata/hero-16-talent.v1.json';
 const generalPath = 'evidence/source/jobs/hero-job-connection-normal-17-21.v1.json';
 
+const general22Path = 'evidence/source/jobs/hero-job-connection-normal-22-24-30-31-34-36-38-39.v1.json';
+const general41Path = 'evidence/source/jobs/hero-job-connection-normal-41-79.v1.json';
+const generalProviderHashes = new Map([
+  [generalPath, '15593b12225a25ee104f7bad6ae6d5678c0da0bcb1e983dcdeab0da629a615f4'],
+  [general22Path, '779065653e8a2124eec0855240105984e4d9815d90bcde42e29aa23e1e87c2c9'],
+  [general41Path, '264fa349529437e4e4167cff9bb2b97a59da2887a435d8eb572ae89c9e0f4763'],
+]);
+
 // Hero 16 uses two pinned JSON-pointer documents. Its tuples also pin the document
 // and Legacy connection index. The General provider tuples pin the Legacy index.
 const thirdGroups = [
@@ -141,6 +150,117 @@ const thirdGroups = [
     connections: [[180, 701, 6, 116], [181, 803, 7, 117], [182, 702, 8, 118], [183, 202, 9, 119], [184, 705, 10, 120], [185, 808, 11, 121]] },
   { heroId: 19, registryIndex: 17, provider: generalPath,
     connections: [[190, 501, 12, 122], [191, 302, 13, 123], [192, 502, 14, 124], [193, 403, 15, 125], [194, 503, 16, 126]] },
+];
+
+const generalJobs = [
+  [103, 2, 3, [[89, 8], [87, 48]]],
+  [105, 4, 4, [[89, 16], [91, 10], [88, 15]]],
+  [116, 15, 3, [[88, 12], [87, 48]]],
+  [117, 16, 4, [[88, 25], [87, 90], [89, 10]]],
+  [204, 48, 4, [[88, 25], [91, 10], [89, 10]]],
+  [207, 51, 4, [[88, 25], [87, 90], [89, 10]]],
+  [215, 59, 4, [[89, 16], [88, 15], [87, 90]]],
+  [304, 193, 4, [[87, 150], [89, 10], [91, 10]]],
+  [305, 194, 4, [[88, 25], [87, 90], [89, 10]]],
+  [351, 198, 3, [[90, 12], [91, 5]]],
+  [352, 199, 4, [[90, 25], [91, 10], [89, 10]]],
+  [353, 200, 4, [[88, 25], [90, 15], [89, 10]]],
+  [504, 306, 3, [[87, 80], [89, 5]]],
+  [505, 307, 4, [[88, 25], [87, 90], [89, 10]]],
+  [606, 329, 2, [[87, 60], [91, 4]]],
+  [709, 383, 4, [[87, 150], [89, 10], [91, 10]]],
+  [710, 384, 3, [[87, 80], [89, 5]]],
+  [713, 387, 3, [[90, 12], [87, 48]]],
+  [714, 388, 4, [[90, 25], [91, 10], [87, 90]]],
+  [715, 389, 3, [[87, 80], [89, 5]]],
+  [716, 390, 4, [[87, 150], [89, 10], [91, 10]]],
+  [816, 504, 3, [[87, 80], [88, 7], [90, 7]]],
+  [818, 506, 4, [[90, 25], [91, 10], [87, 90]]],
+  [819, 507, 4, [[90, 25], [88, 15], [87, 90]]],
+  [822, 510, 3, [[91, 8], [90, 7]]],
+  [823, 511, 4, [[90, 25], [91, 10], [87, 90]]],
+  [824, 512, 2, [[91, 6], [90, 5]]],
+  [825, 513, 3, [[91, 8], [90, 7]]],
+  [826, 514, 4, [[90, 25], [91, 10], [87, 90]]],
+  [1008, 626, 2, [[92, 6], [88, 5]]],
+  [1009, 627, 3, [[88, 12], [92, 5]]],
+  [1010, 628, 4, [[88, 25], [92, 10], [89, 10]]],
+  [1011, 629, 2, [[91, 6], [87, 36]]],
+  [1012, 630, 3, [[89, 8], [92, 5]]],
+  [1013, 631, 3, [[91, 8], [92, 5]]],
+  [1014, 632, 4, [[89, 16], [91, 10], [87, 90]]],
+  [1015, 633, 4, [[91, 16], [87, 90], [89, 10]]],
+  [1101, 738, 2, [[92, 6], [88, 5]]],
+  [1102, 739, 3, [[92, 8], [88, 7]]],
+  [1104, 741, 4, [[92, 16], [88, 15], [87, 90]]],
+  [1108, 745, 4, [[92, 16], [88, 15], [87, 90]]],
+  [1112, 749, 2, [[92, 6], [88, 5]]],
+  [1113, 750, 3, [[92, 8], [88, 7]]],
+  [1114, 751, 4, [[92, 16], [88, 15], [87, 90]]],
+];
+
+// Connection ID, Job ID, physical provider row and physical Legacy connection row.
+const generalGroups = [
+  { heroId: 20, registryIndex: 18, provider: generalPath,
+    connections: [[200, 301, 17, 127], [201, 351, 18, 128], [202, 303, 19, 129], [203, 1102, 20, 130], [204, 305, 21, 131], [205, 352, 22, 132]] },
+  { heroId: 21, registryIndex: 19, provider: generalPath,
+    connections: [[210, 101, 23, 133], [211, 203, 24, 134], [212, 103, 25, 135], [213, 102, 26, 136], [214, 105, 27, 137], [215, 208, 28, 138]] },
+  { heroId: 22, registryIndex: 20, provider: general22Path,
+    connections: [[220, 701, 0, 139], [221, 803, 1, 140], [222, 806, 2, 141], [223, 702, 3, 142], [224, 704, 4, 143]] },
+  { heroId: 23, registryIndex: 21, provider: general22Path,
+    connections: [[230, 1101, 5, 144], [231, 203, 6, 145], [232, 1103, 7, 146], [233, 102, 8, 147], [234, 1105, 9, 148]] },
+  { heroId: 24, registryIndex: 22, provider: general22Path,
+    connections: [[240, 301, 10, 149], [241, 303, 11, 150], [242, 302, 12, 151], [243, 103, 13, 152], [244, 304, 14, 153]] },
+  { heroId: 30, registryIndex: 28, provider: general22Path,
+    connections: [[300, 701, 15, 188], [301, 702, 16, 189], [302, 703, 17, 190], [303, 602, 18, 191], [304, 707, 19, 192], [305, 704, 20, 193]] },
+  { heroId: 31, registryIndex: 29, provider: general22Path,
+    connections: [[310, 802, 21, 194], [311, 803, 22, 195], [312, 806, 23, 196], [313, 805, 24, 197], [314, 811, 25, 198], [315, 810, 26, 199]] },
+  { heroId: 34, registryIndex: 32, provider: general22Path,
+    connections: [[340, 201, 27, 213], [341, 1102, 28, 214], [342, 202, 29, 215], [343, 602, 30, 216], [344, 207, 31, 217], [345, 1104, 32, 218]] },
+  { heroId: 35, registryIndex: 33, provider: general22Path,
+    connections: [[350, 701, 33, 219], [351, 803, 34, 220], [352, 710, 35, 221], [353, 602, 36, 222], [354, 808, 37, 223], [355, 709, 38, 224]] },
+  { heroId: 36, registryIndex: 34, provider: general22Path,
+    connections: [[360, 1101, 39, 225], [361, 202, 40, 226], [362, 1102, 41, 227], [363, 602, 42, 228], [364, 1104, 43, 229], [365, 604, 44, 230]] },
+  { heroId: 38, registryIndex: 36, provider: general22Path,
+    connections: [[380, 301, 45, 239], [381, 302, 46, 240], [382, 816, 47, 241], [383, 353, 48, 242], [384, 819, 49, 243]] },
+  { heroId: 39, registryIndex: 37, provider: general22Path,
+    connections: [[390, 1008, 50, 244], [391, 1102, 51, 245], [392, 1009, 52, 246], [393, 702, 53, 247], [394, 1108, 54, 248], [395, 1010, 55, 249]] },
+  { heroId: 41, registryIndex: 39, provider: general41Path,
+    connections: [[410, 101, 0, 256], [411, 103, 1, 257], [412, 502, 2, 258], [413, 1103, 3, 259], [414, 503, 4, 260]] },
+  { heroId: 42, registryIndex: 40, provider: general41Path,
+    connections: [[420, 606, 5, 261], [421, 502, 6, 262], [422, 603, 7, 263], [423, 303, 8, 264], [424, 605, 9, 265]] },
+  { heroId: 43, registryIndex: 41, provider: general41Path,
+    connections: [[430, 802, 10, 266], [431, 602, 11, 267], [432, 803, 12, 268], [433, 703, 13, 269], [434, 808, 14, 270]] },
+  { heroId: 44, registryIndex: 42, provider: general41Path,
+    connections: [[440, 301, 15, 271], [441, 303, 16, 272], [442, 302, 17, 273], [443, 603, 18, 274], [444, 304, 19, 275]] },
+  { heroId: 45, registryIndex: 43, provider: general41Path,
+    connections: [[450, 401, 20, 276], [451, 502, 21, 277], [452, 403, 22, 278], [453, 302, 23, 279], [454, 405, 24, 280]] },
+  { heroId: 47, registryIndex: 44, provider: general41Path,
+    connections: [[470, 301, 25, 286], [471, 403, 26, 287], [472, 302, 27, 288], [473, 103, 28, 289], [474, 304, 29, 290]] },
+  { heroId: 48, registryIndex: 45, provider: general41Path,
+    connections: [[480, 101, 30, 291], [481, 203, 31, 292], [482, 102, 32, 293], [483, 202, 33, 294], [484, 104, 34, 295]] },
+  { heroId: 49, registryIndex: 46, provider: general41Path,
+    connections: [[490, 601, 35, 296], [491, 602, 36, 297], [492, 403, 37, 298], [493, 102, 38, 299], [494, 604, 39, 300], [495, 405, 40, 301]] },
+  { heroId: 51, registryIndex: 47, provider: general41Path,
+    connections: [[510, 701, 41, 305], [511, 702, 42, 306], [512, 805, 43, 307], [513, 803, 44, 308], [514, 704, 45, 309], [515, 818, 46, 310]] },
+  { heroId: 54, registryIndex: 50, provider: general41Path,
+    connections: [[540, 1011, 47, 324], [541, 1012, 48, 325], [542, 1013, 49, 326], [543, 1002, 50, 327], [544, 1014, 51, 328], [545, 1015, 52, 329]] },
+  { heroId: 57, registryIndex: 53, provider: general41Path,
+    connections: [[570, 824, 53, 344], [571, 102, 54, 345], [572, 825, 55, 346], [573, 806, 56, 347], [574, 826, 57, 348], [575, 811, 58, 349]] },
+  { heroId: 58, registryIndex: 54, provider: general41Path,
+    connections: [[580, 101, 59, 350], [581, 203, 60, 351], [582, 103, 61, 352], [583, 302, 62, 353], [584, 215, 63, 354], [585, 105, 64, 355]] },
+  { heroId: 59, registryIndex: 55, provider: general41Path,
+    connections: [[590, 701, 65, 356], [591, 713, 66, 357], [592, 715, 67, 358], [593, 702, 68, 359], [594, 714, 69, 360], [595, 716, 70, 361]] },
+  { heroId: 61, registryIndex: 57, provider: general41Path,
+    connections: [[610, 701, 71, 369], [611, 702, 72, 370], [612, 822, 73, 371], [613, 805, 74, 372], [614, 704, 75, 373], [615, 823, 76, 374]] },
+  { heroId: 62, registryIndex: 58, provider: general41Path,
+    connections: [[620, 201, 77, 375], [621, 202, 78, 376], [622, 502, 79, 377], [623, 1103, 80, 378], [624, 204, 81, 379], [625, 503, 82, 380]] },
+  { heroId: 63, registryIndex: 59, provider: general41Path,
+    connections: [[630, 1112, 83, 381], [631, 202, 84, 382], [632, 1113, 85, 383], [633, 602, 86, 384], [634, 207, 87, 385], [635, 1114, 88, 386]] },
+  { heroId: 64, registryIndex: 60, provider: general41Path,
+    connections: [[640, 301, 89, 387], [641, 116, 90, 388], [642, 302, 91, 389], [643, 1103, 92, 390], [644, 117, 93, 391], [645, 306, 94, 392]] },
+  { heroId: 65, registryIndex: 61, provider: general41Path,
+    connections: [[650, 201, 95, 393], [651, 504, 96, 394], [652, 202, 97, 395], [653, 103, 98, 396], [654, 505, 99, 397], [655, 204, 100, 398]] },
 ];
 
 function check(condition, code, message) {
@@ -216,12 +336,14 @@ function checkRewards(row, record, rank, pairs, propertyIds, target) {
 
 async function loadProviders(root) {
   const paths = new Set([advancementPath, talentPath]);
-  for (const group of [...nextGroups, ...thirdGroups]) {
+  for (const group of [...nextGroups, ...thirdGroups, ...generalGroups]) {
     if (group.provider) paths.add(group.provider);
   }
+  const generalBytes = new Map();
   const entries = await Promise.all([...paths].map(async path => {
     const bytes = await readFile(resolve(root, path));
     const doc = JSON.parse(bytes);
+    if (generalProviderHashes.has(path)) generalBytes.set(path, bytes);
     if (path === advancementPath || path === talentPath) {
       const isAdvancement = path === advancementPath;
       const digest = isAdvancement
@@ -237,7 +359,7 @@ async function loadProviders(root) {
     }
     return [path, doc];
   }));
-  return new Map(entries);
+  return { providers: new Map(entries), generalBytes };
 }
 
 function relationProvenance(group, connection, sourceField, providers) {
@@ -259,7 +381,7 @@ function relationProvenance(group, connection, sourceField, providers) {
   check(row?.heroId === heroId && row.connectionId === connectionId && row.sourceField === sourceField
     && rows.filter(link => link.heroId === heroId && link.connectionId === connectionId).length === 1,
   'NORMAL_RELATION', diagnostic);
-  if (provider === generalPath) {
+  if (generalProviderHashes.has(provider)) {
     check(row.Job_ID === jobId && row.IsJobOpen === true && row.recordIndex === recordIndex, 'NORMAL_RELATION', diagnostic);
   } else {
     check(row.jobId === jobId, 'NORMAL_RELATION', diagnostic);
@@ -290,12 +412,14 @@ function checkBatchRelations(groups, witnesses, relations, registry, providers) 
 
 export async function validateNormalJobMasteryRewards(root = process.cwd()) {
   const read = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [owner, pilotBytes, bytes, relations, nextBytes, third, registry, providers] = await Promise.all([
+  const [owner, pilotBytes, bytes, relations, nextBytes, thirdBytes, general, registry, { providers, generalBytes }] = await Promise.all([
     read(ownerPath), readFile(resolve(root, evidencePath)), readFile(resolve(root, excerptPath)),
-    read(relationPath), readFile(resolve(root, nextEvidencePath)), read(thirdEvidencePath), read(registryPath), loadProviders(root),
+    read(relationPath), readFile(resolve(root, nextEvidencePath)), readFile(resolve(root, thirdEvidencePath)),
+    read(generalEvidencePath), read(registryPath), loadProviders(root),
   ]);
   const evidence = JSON.parse(pilotBytes);
   const next = JSON.parse(nextBytes);
+  const third = JSON.parse(thirdBytes);
   keys(owner, ['schemaVersion', 'scope', 'records'], 'SCHEMA', 'Canonical fields differ');
   keys(evidence, ['schemaVersion', 'source', 'targetExcerpt', 'jobRecords', 'propertyEndpoints'], 'SCHEMA', 'Evidence fields differ');
   check(owner.schemaVersion === 1 && evidence.schemaVersion === 1 && owner.scope === scope, 'SCOPE', 'Normal Job scope differs');
@@ -306,6 +430,7 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
   const batches = [
     { path: nextEvidencePath, doc: next, jobs: nextJobs, groups: nextGroups },
     { path: thirdEvidencePath, doc: third, jobs: thirdJobs, groups: thirdGroups },
+    { path: generalEvidencePath, doc: general, jobs: generalJobs, groups: generalGroups },
   ];
   for (const batch of batches) {
     keys(batch.doc, ['schemaVersion', 'source', 'jobRecords', 'normalRelations'], 'SCHEMA', 'Next evidence fields differ');
@@ -351,6 +476,16 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
     'SOURCE_PIN', 'Second evidence bytes differ');
   check(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 35))).digest('hex')
     === '06176e49cd91a964f05c15370f924110483207bf0d5876dc5e8d3aeccee06bde', 'CANONICAL_VALUE', 'First 35 ordered records differ');
+  check(createHash('sha256').update(thirdBytes).digest('hex') === '76b05c4306813013339c7d1038a1512741c576d846e4147a347bcf58f6483daf',
+    'SOURCE_PIN', 'Third evidence bytes differ');
+  check(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 57))).digest('hex')
+    === 'a238240706c5b5bcb33fbe3067242a0e50ae1ffd49901e8af843d918f0da2bb1', 'CANONICAL_VALUE', 'First 57 ordered records differ');
+  // Check the bytes parsed by loadProviders after all per-row diagnostics have run.
+  for (const [path, expected] of generalProviderHashes) {
+    const bytes = generalBytes.get(path);
+    check(bytes && createHash('sha256').update(bytes).digest('hex') === expected,
+      'GENERAL_PROVIDER_SOURCE', `General provider bytes differ for ${path}`);
+  }
   return { jobs: owner.records.length, pairs: pairCount };
 }
 
