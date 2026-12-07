@@ -130,7 +130,7 @@ export function validateHero15AwakeningReferencesData({ evidence, canonical }) {
 const PILOT_PATH = 'evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json';
 const NEXT_PATH = 'evidence/source/awakening/hero-awakening-references-1-3-5-6-7.v1.json';
 const REGISTRY_PATH = 'canonical/hero-identities.v1.json';
-const OWNER_SCOPE = 'Internal source-linked Awakening references for Heroes 15, 4, 19, 44, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, and 18. Stage, Skill, and Goods values are ordered source references.';
+const OWNER_SCOPE = 'Internal source-linked Awakening references for the existing 19 Heroes and the 50 Heroes in the 20-73 packet. Stage, Skill, and Goods values are ordered source references.';
 
 // Physical rows in the pinned files. Each Goods entry is [Item ID, Count, ItemInfo row].
 const pilotHeroes = [
@@ -193,7 +193,59 @@ const followupPacket = { name: 'followup', path: 'evidence/source/awakening/hero
   { heroId: 17, registryIndex: 15, awakenIndex: 15, Awaken2Unlock: true, skill: [12209, 2286], levels: [[1017, 15], [2017, 298]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
   { heroId: 18, registryIndex: 16, awakenIndex: 16, Awaken2Unlock: true, skill: [12131, 2187], levels: [[1018, 16], [2018, 299]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
 ] };
-const approvedPackets = [pilotPacket, nextPacket, followupPacket];
+const raw50Packet = { name: 'raw50', path: 'evidence/source/awakening/hero-awakening-references-20-73.v1.json', heroes: [
+  { heroId: 20, registryIndex: 18, awakenIndex: 18, Awaken2Unlock: true, skill: [12085, 2133], levels: [[1020, 18], [2020, 301]], goods: [[[3253, 5, 444], [3248, 8, 439], [3252, 8, 443]], [[3260, 5, 451], [3255, 12, 446], [3259, 12, 450]]] },
+  { heroId: 21, registryIndex: 19, awakenIndex: 19, Awaken2Unlock: true, skill: [12277, 2396], levels: [[1021, 19], [2021, 302]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 22, registryIndex: 20, awakenIndex: 20, levels: [[1022, 20], [2022, 303]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 23, registryIndex: 21, awakenIndex: 21, levels: [[1023, 21], [2023, 304]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 24, registryIndex: 22, awakenIndex: 22, levels: [[1024, 22], [2024, 305]], goods: [[[3253, 5, 444], [3248, 8, 439], [3252, 8, 443]], [[3260, 5, 451], [3255, 12, 446], [3259, 12, 450]]] },
+  { heroId: 25, registryIndex: 23, awakenIndex: 23, Awaken2Unlock: true, skill: [12154, 2217], levels: [[1025, 23], [2025, 306]], goods: [[[3253, 5, 444], [3247, 8, 438], [3250, 8, 441]], [[3260, 5, 451], [3254, 12, 445], [3257, 12, 448]]] },
+  { heroId: 26, registryIndex: 24, awakenIndex: 24, Awaken2Unlock: true, skill: [12054, 2097], levels: [[1026, 24], [2026, 307]], goods: [[[3253, 5, 444], [3247, 8, 438], [3250, 8, 441]], [[3260, 5, 451], [3254, 12, 445], [3257, 12, 448]]] },
+  { heroId: 27, registryIndex: 25, awakenIndex: 25, Awaken2Unlock: true, skill: [12120, 2175], levels: [[1027, 25], [2027, 308]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 28, registryIndex: 26, awakenIndex: 26, Awaken2Unlock: true, skill: [12207, 2283], levels: [[1028, 26], [2028, 309]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 29, registryIndex: 27, awakenIndex: 27, Awaken2Unlock: true, skill: [12370, 2513], levels: [[1029, 27], [2029, 310]], goods: [[[3253, 5, 444], [3249, 8, 440], [3247, 8, 438]], [[3260, 5, 451], [3256, 12, 447], [3254, 12, 445]]] },
+  { heroId: 30, registryIndex: 28, awakenIndex: 28, Awaken2Unlock: true, skill: [12089, 2138], levels: [[1030, 28], [2030, 311]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 31, registryIndex: 29, awakenIndex: 29, Awaken2Unlock: true, skill: [12334, 2469], levels: [[1031, 29], [2031, 312]], goods: [[[3253, 5, 444], [3249, 8, 440], [3247, 8, 438]], [[3260, 5, 451], [3256, 12, 447], [3254, 12, 445]]] },
+  { heroId: 32, registryIndex: 30, awakenIndex: 30, Awaken2Unlock: true, skill: [12264, 2376], levels: [[1032, 30], [2032, 313]], goods: [[[3253, 5, 444], [3248, 8, 439], [3252, 8, 443]], [[3260, 5, 451], [3255, 12, 446], [3259, 12, 450]]] },
+  { heroId: 33, registryIndex: 31, awakenIndex: 31, Awaken2Unlock: true, skill: [12345, 2486], levels: [[1033, 31], [2033, 314]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 34, registryIndex: 32, awakenIndex: 32, Awaken2Unlock: true, skill: [12317, 2445], levels: [[1034, 32], [2034, 315]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 35, registryIndex: 33, awakenIndex: 33, Awaken2Unlock: true, skill: [12396, 2541], levels: [[1035, 33], [2035, 316]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 36, registryIndex: 34, awakenIndex: 34, Awaken2Unlock: true, skill: [12323, 2453], levels: [[1036, 34], [2036, 317]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 37, registryIndex: 35, awakenIndex: 35, Awaken2Unlock: true, skill: [12082, 2130], levels: [[1037, 35], [2037, 318]], goods: [[[3253, 5, 444], [3247, 8, 438], [3250, 8, 441]], [[3260, 5, 451], [3254, 12, 445], [3257, 12, 448]]] },
+  { heroId: 38, registryIndex: 36, awakenIndex: 36, Awaken2Unlock: true, skill: [12065, 2109], levels: [[1038, 36], [2038, 319]], goods: [[[3253, 5, 444], [3248, 8, 439], [3252, 8, 443]], [[3260, 5, 451], [3255, 12, 446], [3259, 12, 450]]] },
+  { heroId: 39, registryIndex: 37, awakenIndex: 37, Awaken2Unlock: true, skill: [12161, 2227], levels: [[1039, 37], [2039, 320]], goods: [[[3253, 5, 444], [3247, 8, 438], [3250, 8, 441]], [[3260, 5, 451], [3254, 12, 445], [3257, 12, 448]]] },
+  { heroId: 40, registryIndex: 38, awakenIndex: 38, Awaken2Unlock: true, skill: [12397, 2542], levels: [[1040, 38], [2040, 321]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 41, registryIndex: 39, awakenIndex: 39, levels: [[1041, 39], [2041, 322]], goods: [[[3253, 5, 444], [3247, 8, 438], [3250, 8, 441]], [[3260, 5, 451], [3254, 12, 445], [3257, 12, 448]]] },
+  { heroId: 42, registryIndex: 40, awakenIndex: 40, levels: [[1042, 40], [2042, 323]], goods: [[[3253, 5, 444], [3248, 8, 439], [3252, 8, 443]], [[3260, 5, 451], [3255, 12, 446], [3259, 12, 450]]] },
+  { heroId: 43, registryIndex: 41, awakenIndex: 41, levels: [[1043, 41], [2043, 324]], goods: [[[3253, 5, 444], [3249, 8, 440], [3247, 8, 438]], [[3260, 5, 451], [3256, 12, 447], [3254, 12, 445]]] },
+  { heroId: 45, registryIndex: 43, awakenIndex: 43, levels: [[1045, 43], [2045, 326]], goods: [[[3253, 5, 444], [3247, 8, 438], [3250, 8, 441]], [[3260, 5, 451], [3254, 12, 445], [3257, 12, 448]]] },
+  { heroId: 47, registryIndex: 44, awakenIndex: 45, levels: [[1047, 45], [2047, 328]], goods: [[[3253, 5, 444], [3248, 8, 439], [3252, 8, 443]], [[3260, 5, 451], [3255, 12, 446], [3259, 12, 450]]] },
+  { heroId: 48, registryIndex: 45, awakenIndex: 46, levels: [[1048, 46], [2048, 329]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 49, registryIndex: 46, awakenIndex: 47, Awaken2Unlock: true, skill: [12371, 2514], levels: [[1049, 47], [2049, 330]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 51, registryIndex: 47, awakenIndex: 49, Awaken2Unlock: true, skill: [12212, 2292], levels: [[1051, 49], [2051, 332]], goods: [[[3253, 5, 444], [3249, 8, 440], [3247, 8, 438]], [[3260, 5, 451], [3256, 12, 447], [3254, 12, 445]]] },
+  { heroId: 52, registryIndex: 48, awakenIndex: 50, Awaken2Unlock: true, skill: [12087, 2135], levels: [[1052, 50], [2052, 333]], goods: [[[3253, 5, 444], [3247, 8, 438], [3250, 8, 441]], [[3260, 5, 451], [3254, 12, 445], [3257, 12, 448]]] },
+  { heroId: 53, registryIndex: 49, awakenIndex: 51, Awaken2Unlock: true, skill: [12170, 2238], levels: [[1053, 51], [2053, 334]], goods: [[[3253, 5, 444], [3248, 8, 439], [3252, 8, 443]], [[3260, 5, 451], [3255, 12, 446], [3259, 12, 450]]] },
+  { heroId: 54, registryIndex: 50, awakenIndex: 52, Awaken2Unlock: true, skill: [12285, 2410], levels: [[1054, 52], [2054, 335]], goods: [[[3253, 5, 444], [3249, 8, 440], [3247, 8, 438]], [[3260, 5, 451], [3256, 12, 447], [3254, 12, 445]]] },
+  { heroId: 55, registryIndex: 51, awakenIndex: 53, Awaken2Unlock: true, skill: [12086, 2134], levels: [[1055, 53], [2055, 336]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 56, registryIndex: 52, awakenIndex: 54, Awaken2Unlock: true, skill: [12067, 2111], levels: [[1056, 54], [2056, 337]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 57, registryIndex: 53, awakenIndex: 55, Awaken2Unlock: true, skill: [12083, 2131], levels: [[1057, 55], [2057, 338]], goods: [[[3253, 5, 444], [3249, 8, 440], [3247, 8, 438]], [[3260, 5, 451], [3256, 12, 447], [3254, 12, 445]]] },
+  { heroId: 58, registryIndex: 54, awakenIndex: 56, Awaken2Unlock: true, skill: [12335, 2470], levels: [[1058, 56], [2058, 339]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 59, registryIndex: 55, awakenIndex: 57, Awaken2Unlock: true, skill: [12146, 2207], levels: [[1059, 57], [2059, 340]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 60, registryIndex: 56, awakenIndex: 58, Awaken2Unlock: true, skill: [12159, 2222], levels: [[1060, 58], [2060, 341]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 61, registryIndex: 57, awakenIndex: 59, Awaken2Unlock: true, skill: [12233, 2323], levels: [[1061, 59], [2061, 342]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 62, registryIndex: 58, awakenIndex: 60, Awaken2Unlock: true, skill: [12274, 2392], levels: [[1062, 60], [2062, 343]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 63, registryIndex: 59, awakenIndex: 61, Awaken2Unlock: true, skill: [12130, 2186], levels: [[1063, 61], [2063, 344]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 64, registryIndex: 60, awakenIndex: 62, Awaken2Unlock: true, skill: [12208, 2285], levels: [[1064, 62], [2064, 345]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 65, registryIndex: 61, awakenIndex: 63, Awaken2Unlock: true, skill: [12254, 2356], levels: [[1065, 63], [2065, 346]], goods: [[[3253, 5, 444], [3248, 8, 439], [3252, 8, 443]], [[3260, 5, 451], [3255, 12, 446], [3259, 12, 450]]] },
+  { heroId: 66, registryIndex: 62, awakenIndex: 64, Awaken2Unlock: true, skill: [12193, 2264], levels: [[1066, 64], [2066, 347]], goods: [[[3253, 5, 444], [3247, 8, 438], [3250, 8, 441]], [[3260, 5, 451], [3254, 12, 445], [3257, 12, 448]]] },
+  { heroId: 67, registryIndex: 63, awakenIndex: 65, Awaken2Unlock: true, skill: [12236, 2331], levels: [[1067, 65], [2067, 348]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 69, registryIndex: 64, awakenIndex: 67, Awaken2Unlock: true, skill: [12077, 2124], levels: [[1069, 67], [2069, 350]], goods: [[[3253, 5, 444], [3251, 8, 442], [3248, 8, 439]], [[3260, 5, 451], [3258, 12, 449], [3255, 12, 446]]] },
+  { heroId: 70, registryIndex: 65, awakenIndex: 68, Awaken2Unlock: true, skill: [12160, 2226], levels: [[1070, 68], [2070, 351]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+  { heroId: 71, registryIndex: 66, awakenIndex: 69, Awaken2Unlock: true, skill: [12110, 2165], levels: [[1071, 69], [2071, 352]], goods: [[[3253, 5, 444], [3250, 8, 441], [3251, 8, 442]], [[3260, 5, 451], [3257, 12, 448], [3258, 12, 449]]] },
+  { heroId: 72, registryIndex: 67, awakenIndex: 70, Awaken2Unlock: true, skill: [12336, 2471], levels: [[1072, 70], [2072, 353]], goods: [[[3253, 5, 444], [3248, 8, 439], [3252, 8, 443]], [[3260, 5, 451], [3255, 12, 446], [3259, 12, 450]]] },
+  { heroId: 73, registryIndex: 68, awakenIndex: 71, Awaken2Unlock: true, skill: [12235, 2330], levels: [[1073, 71], [2073, 354]], goods: [[[3253, 5, 444], [3252, 8, 443], [3249, 8, 440]], [[3260, 5, 451], [3259, 12, 450], [3256, 12, 447]]] },
+] };
+const approvedPackets = [pilotPacket, nextPacket, followupPacket, raw50Packet];
 
 const endpoint = ([ID, sourceArrayIndex]) => ({ ID, sourceArrayIndex });
 
