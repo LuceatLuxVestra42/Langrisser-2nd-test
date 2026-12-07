@@ -212,7 +212,7 @@ export async function validateHeroTalentStarSkills(root = process.cwd()) {
 }
 
 const internalCanonical = 'canonical/hero-talent-star-skills-internal.v1.json';
-const internalScope = 'Internal Normal talent Skill references for Heroes 1, 3–5, 7, 9–14, 17–45, 47–49, 51, 52, 54–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99271 from initial star through star 6.';
+const internalScope = 'Internal Normal talent Skill references for Heroes 1, 3–5, 7, 9–14, 17–45, 47–49, 51, 52, 54–67, 69–89, 91–106, 108–116, 118–127, 129–148, and 99161–99287 from initial star through star 6.';
 const internalPilot = {
   evidence: 'evidence/source/hero-talent-star-skills-internal-5-7.v1.json',
   heroes: [
@@ -2441,7 +2441,156 @@ const internalEighth = {
     },
   ],
 };
-const internalPackets = [internalPilot, internalNext, internalThird, internalFourth, internalFifth, internalSixth, internalSeventh, internalEighth];
+const internalNinth = {
+  evidence: 'evidence/source/hero-talent-star-skills-internal-99272-99287.v1.json',
+  heroes: [
+    {
+      id: 99272, provider: 'evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json',
+      providerKind: 'normal',
+      heroHash: 'a90c09a97f3076ac403db1ca83d3c786dcbf5f2decbeef7de350b2ddcafb86e7',
+      connectionHash: 'b193555da621ad358617307232ddd06f5cd5f803293a09a5c2b370c1c933b837',
+      skillHash: 'f27571b2a0f0c679bd4c67d0728934a85a85256ade14e0f6bb2493a1acf61551',
+      locatorHash: 'eca81ef4e02f034822545c0bfece06d084663a2fd51a052638b421c09bfebc9c',
+      starHash: '5d931c377a40b4b42096ca3d0842cea0de9476f4a2f905d83d0b40265c2bbc60',
+    },
+    {
+      id: 99273, provider: 'evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json',
+      providerKind: 'normal',
+      heroHash: 'b002e357c6c9813f205df5c4b4a5bf0a7d43d0a0aa46f48cfbe7335137a90475',
+      connectionHash: '704b455d5d602e08e01c9915bd742b9848cf5d22fddb62e6a4755749f0117af2',
+      skillHash: '857c01bbc5529e10f5bca579bfe0200c672bede753d9573ec337d86577989f57',
+      locatorHash: '185bac5cb389820780a18e301270b751c7f972461314eb3234440f3094c003e4',
+      starHash: '701ed446ec3922affd63ad372c46a559483274e9ee3ed6d3d9b9e130a863b167',
+    },
+    {
+      id: 99274, provider: 'evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json',
+      providerKind: 'normal',
+      heroHash: '65284354df181f052af4f7ff6d40d7f97330d1a1864c6b601904eb8da5553063',
+      connectionHash: '1cb52c0014cb1793e8fa0caec0c113dcac848cd80af72ae85d1b3c6cf7077a77',
+      skillHash: '3dfeacc5c26260334e956aeb973e76590117b88f3261da641ad1464cc602311f',
+      locatorHash: '9274c042cce7c607d61d0995c9ba08c8a5e8aa3509f3fbcfbfe383514af8e167',
+      starHash: 'c8f35597648de9de6eb4c761bc6a476f841f4eb387c2dff2504c01448842bfc8',
+    },
+    {
+      id: 99275, provider: 'evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json',
+      providerKind: 'normal',
+      heroHash: '0d143b84727a48efefc29ea3f071f753854601dd4d93a7c94b4b3b62e45f74c1',
+      connectionHash: 'ea80a8b7c679271fd6df3b1ebcd6ffaaaf4d0f7e593cf1eb3d72c18a95d94919',
+      skillHash: 'ecd8b20ca8b0d1f4176490bd54dfc385ce21487e57bae51278315fc2317ef582',
+      locatorHash: '79a5e7f38044df1bff3e2fac98dc945dccbd833d0b7e02a3eb2d228a7f2d1442',
+      starHash: 'f85b000d24cc99792719eee019172eb41240f42d0d3554ccca1b3a10a4080f7c',
+    },
+    {
+      id: 99276, provider: 'evidence/source/jobs/hero-job-connection-normal-99247-99276.v1.json',
+      providerKind: 'normal',
+      heroHash: '0d286ce98f4a68c5817115d215321a4abeec3d0a009930a143e9efd250a30eed',
+      connectionHash: '7fa277f274a557279274740d9cd3061c83c6deee70b4c5d5717f61212785fbe2',
+      skillHash: 'b47994fe7dfc16345c68c505467149747b7968be3796070b0533ea9527cea75c',
+      locatorHash: 'c2ac00d663cdd34920cdc86384dca6ea78552e30712b3b64cfe0f2d5fdc336e7',
+      starHash: '81cfd3c250cf4ed14760bfcb3aab5f46c1762ef07b3e259cf68fd9667e7c4e7b',
+    },
+    {
+      id: 99277, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: 'b30760622d265f6cba8275af1b8424477d318a80935ffa4afa42711c0fe293b6',
+      connectionHash: 'b5954342311bc9cab838230c96dd475baff8958e4f6c6ffff2f9bc737747834a',
+      skillHash: '7f52c2df41269b4c72edf86092d8b616ba1d70372586344533c290b1f6aa34f8',
+      locatorHash: '19853383a2a4112a874cb1ee6964590ecbe39db1be89c82b2b221b61fd4dd506',
+      starHash: '05e405c883be9cdfb1076ca9649d9b2e826203d68fcb6903612440c2db5dab28',
+    },
+    {
+      id: 99278, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: '203888c755c41fad2f203edd0d258b2285735e6a3e206db77fe1c4052649af09',
+      connectionHash: 'b4f6ae209d770ea4b14d671b5ee9d0e7fcaa0156abb7d2468cacfd98f84a0cbc',
+      skillHash: '58af35909198bc9fa88e28160fe23e9146b60924c1ac0e3147cd089548b76a1a',
+      locatorHash: '3584b0bb507fdc612d6edd1c930476a13b6b29dce8040928568f25060f349185',
+      starHash: '3863eb51e9a956f0b360b17e29f5923007b135aa38765f3ce8ef23566ddf7bcd',
+    },
+    {
+      id: 99279, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: 'a823e743b951acc6666325d9d4d6ac6881ff4c3de6a19ceed1320827034d41ab',
+      connectionHash: 'e33655483a217efe032ca8ea5591d453dd86e758534e2cf063520c013e641af5',
+      skillHash: 'f5e3ff7f98f82db61ade46f88e907cfa47c822547686fe5f819cfc0346344b95',
+      locatorHash: '709d6749646a99810ce8627fc2048d4913e2171aa52c4741c8924b4747fe6377',
+      starHash: '9faab205a0db1749641a2f0e33af7d3905a9c8479bea6338fe6dcb359fa670a1',
+    },
+    {
+      id: 99280, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: '9e5b9262e7f31251ddf4882f9d29cc33ea91c4dc8f23b466eebc789edf0cfa00',
+      connectionHash: 'da49d5606fe7ef2efc3ae523aa9324cc5446c4a4beda4eec16104a1070cb4aaa',
+      skillHash: '291ce47f0729f5e5d0990dee621bb8af0af201b9b95979ab003499a6983034de',
+      locatorHash: 'eedabd47a2917dd2391d4985d74ba91d5f881572aba96e2957bb5ed83345b63a',
+      starHash: '1c7672bfb92940cf2f7cc19a9387ea86838c456157e215db56fd94808445ef33',
+    },
+    {
+      id: 99281, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: '5d33b8e8cf85aec804ef8e292c012565a2bb89c44156414bb217e1c7cd5bb736',
+      connectionHash: '799df3c1fa03100e73a6969a744db5f33ed0428ae6096e168650b9848c9b3ae8',
+      skillHash: '47aca09b92c7705c9a94bf888755aeeffd6332fa4acc15897cc136abb87ab996',
+      locatorHash: '68854c7025db0e47b229a68247dc3f624284486067e6713094b3aee2de04ef3d',
+      starHash: '3d05cb3d661111b510e5bb04aa18cbda8d835baf0ff6613d9ec3e8fc279f84ab',
+    },
+    {
+      id: 99282, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: 'dc0e167f84024984f804370c381d7cf95897d85a74fd3e2a97dd722f418ac05d',
+      connectionHash: '911461bd3c93eef8f59687a4c19e4462c1943abc719ad4a490eedaa02b9d7c4c',
+      skillHash: '287f35331ddf38cd8b73f8c5dbc3801a1f6b02d04c5b29565eb7fa4761d2b836',
+      locatorHash: '4cad6c2702c407d775159b9ba787d629322c325dd333c059d7648161e4b245a3',
+      starHash: 'e84893cfc6b9df05de74e44002b7086a30fd777b1635c98129e61a5494f82a08',
+    },
+    {
+      id: 99283, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: 'be4c4e024b85706a8c2b9da28394bb23979b5681577f6cf4a16e6d6b0ec0a37d',
+      connectionHash: '1d07a1d1150e63d008c30d636f6e5a5314f8fb2f37998189ff1c159173885b5c',
+      skillHash: 'd5f45dd6e0dbb34a2f11ae391c48ba82ce24444ba557b99f56de5ffc9677fa40',
+      locatorHash: 'e7fbbd81ba18615e8a6730e3cf3535386ee8721edf8c727e40ad1312aa6c7d2a',
+      starHash: '87c842441e597de5cc695507bda3c063db0ce52539c50cab1579d1577352d343',
+    },
+    {
+      id: 99284, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: '80ab6304ae5497f5f440b381dcce13c179ee3e8fd85bca8257d6cb2811eb90c1',
+      connectionHash: '84b86dd56f497aa20fd07933adc0ec4f66fedde35793c39ec97fd17876e0c5a3',
+      skillHash: '6339f865aeb86973de6573af40f7713f2dcc47c4073557932e0190b0323001ae',
+      locatorHash: '6398715d07183167daed862f27b9d671688589998f5932f90f602ed1da98d993',
+      starHash: '9cd2e7aee75b20c5910dc0e94239f350bd6aad13877a0b8a5e59fcfd2afbc470',
+    },
+    {
+      id: 99285, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: 'ee7766411c85e4a7dd40a4be7d49f3cf5e5e97e17961c76c552f16c15c829b4c',
+      connectionHash: '6f6370c084f3716f880a0b4ba5e4781310b507659db5f9d73e6b1d2fc7da78d1',
+      skillHash: 'fcbda7e9dd9b7130f3f75b2383586f8712f360934651dbf92b0b1eae9fdee42d',
+      locatorHash: '0b6a3fa0bac3b17a402e419dd4804b18f3e1d51657c8a1ef05e7da1e92c9c44f',
+      starHash: '704ee1a6c0a181b5cc98e39805d1f9515962cbf83d79e84334e5639b08148316',
+    },
+    {
+      id: 99286, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: '22108778d6ab3d971edaa2dae0c5d1384ae7f244e0d529d1a00b3d70275e0237',
+      connectionHash: '5f164cbc0a9509fd4db1e1f1b938ab21e3e2d6cf90d2a6388c5cb8c7d795462c',
+      skillHash: 'aa34512bf93aa25dafe833082c4765bf3d72e90ebdf3c27c1482fa96142e0592',
+      locatorHash: 'a9f735e72466de053ab4658aeac67371dfe74622f2c9d79847362fc740c76d3a',
+      starHash: 'b9146a6d2aafb001688af1c365d9dc596c0924881a6669d5bb52bb62102542fd',
+    },
+    {
+      id: 99287, provider: 'evidence/source/jobs/hero-job-connection-normal-99277-99287.v1.json',
+      providerKind: 'normal',
+      heroHash: 'c4d949d690f83fd45d806c99e109480ee99aeea20a3acce014435ff7355f1a8b',
+      connectionHash: '0cdfe94fd9a422ba85170b96e20e9cc52813ccb2e15298029d094f10cbcaf0fd',
+      skillHash: 'bdd93a8d5b89d89fa88a1ebc383607ba2b7d8dcfc53ef9c1694dc447b487651f',
+      locatorHash: '167c519f217b20352e04eb0fd9affaa18ba2ff5a4862af215e49f44e55b5a80e',
+      starHash: 'c6ca323aaa611e3ddf819592dabd4251b7570d2af23fbd04010a6e6f30b1413b',
+    },
+  ],
+};
+const internalPackets = [internalPilot, internalNext, internalThird, internalFourth, internalFifth, internalSixth, internalSeventh, internalEighth, internalNinth];
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const frozenSource = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide', commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
