@@ -1,0 +1,141 @@
+name: Home Actions log read probe
+on:
+  push:
+    branches: [probe-home-actions-log-read]
+permissions:
+  actions: read
+jobs:
+  read:
+    if: >-
+      github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' &&
+      github.repository_id == '1382541829' &&
+      github.ref == 'refs/heads/probe-home-actions-log-read' &&
+      github.event_name == 'push' && github.event.created &&
+      !github.event.deleted &&
+      github.event.before == '0000000000000000000000000000000000000000' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read fixed attempt logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os, re, time, urllib.error, urllib.parse, urllib.request
+
+          api = "https://api.github.com/repos/LuceatLuxVestra42/Langrisser-2nd-test"
+          host = "results-receiver.actions.githubusercontent.com"
+          limit = 8 * 1024 * 1024
+          headers = {"Authorization": "Bearer " + os.environ.pop("GH_TOKEN")}
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          class Hold(Exception):
+              pass
+
+          client = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+
+          def need(ok, label):
+              if not ok:
+                  raise Hold(label)
+
+          def fetch(url, auth, timeout):
+              try:
+                  return client.open(urllib.request.Request(url, headers=auth), timeout=timeout)
+              except urllib.error.HTTPError as exc:
+                  return exc
+
+          def metadata(path):
+              with fetch(api + path, headers, 8) as response:
+                  need(response.status == 200, "metadata HTTP")
+                  raw = response.read(limit + 1)
+              need(len(raw) <= limit, "metadata size")
+              return json.loads(raw)
+
+          def identity(run, job, sha):
+              root = f"/actions/runs/{run}"
+              for record in (metadata(root), metadata(root + "/attempts/1")):
+                  need((record["id"], record["run_attempt"], record["head_sha"], record["head_branch"],
+                        record["event"], record["path"], record["status"], record["conclusion"],
+                        record["repository"]["id"], record["head_repository"]["id"]) ==
+                       (run, 1, sha, "main", "workflow_dispatch", ".github/workflows/public-byte-parity.yml",
+                        "completed", "success", 1382541829, 1382541829), "run identity")
+              listing = metadata(root + "/attempts/1/jobs?per_page=100")
+              need(listing["total_count"] == len(listing["jobs"]), "job inventory")
+              rows = [r for r in listing["jobs"] if r["name"] == "Compare public bytes" or r["id"] == job]
+              need(len(rows) == 1, "job count")
+              row = rows[0]
+              need((row["name"], row["id"], row["run_id"], row["run_attempt"], row["head_sha"],
+                    row["status"], row["conclusion"]) ==
+                   ("Compare public bytes", job, run, 1, sha, "completed", "success"), "job identity")
+              steps = sorted((s["number"], s["name"], s["status"], s["conclusion"]) for s in row["steps"])
+              target = [s for s in steps if s[0] == 3 or s[1] == "Verify published bytes"]
+              need(target == [(3, "Verify published bytes", "completed", "success")], "step identity")
+              return steps
+
+          def download(run):
+              deadline = time.monotonic() + 50
+              path = f"/actions/runs/{run}/attempts/1/logs"
+              with fetch(api + path, headers, 8) as response:
+                  print(run, "API HTTP", response.status, flush=True)
+                  need(response.status == 302, "attempt redirect")
+                  locations = response.headers.get_all("Location", [])
+              need(len(locations) == 1, "redirect location")
+              location = locations[0]
+              need(all(32 < ord(c) < 127 for c in location), "redirect characters")
+              target = urllib.parse.urlsplit(location)
+              need(target.scheme == "https" and target.netloc in (host, host + ":443")
+                   and not target.username and not target.password and not target.fragment
+                   and target.path.startswith("/rest/runs/") and target.query, "redirect policy")
+              remaining = deadline - time.monotonic()
+              need(remaining > 0, "redirect TTL")
+              total, digest = 0, hashlib.sha256()
+              with fetch(location, {}, min(8, remaining)) as response:
+                  print(run, "download HTTP", response.status, flush=True)
+                  need(response.status == 200, "download HTTP")
+                  lengths = response.headers.get_all("Content-Length", [])
+                  need(not response.headers.get_all("Transfer-Encoding") and len(lengths) == 1
+                       and re.fullmatch(r"[1-9][0-9]{0,6}", lengths[0]), "download framing")
+                  length = int(lengths[0])
+                  need(4 <= length <= limit, "download size")
+                  first = response.read(4)
+                  need(first == b"PK\x03\x04", "body signature")
+                  total += len(first)
+                  digest.update(first)
+                  while True:
+                      need(time.monotonic() < deadline, "download deadline")
+                      block = response.read1(min(65536, length + 1 - total))
+                      if not block:
+                          break
+                      total += len(block)
+                      need(total <= length, "download size")
+                      digest.update(block)
+              need(time.monotonic() < deadline, "download deadline")
+              need(total == length, "incomplete download")
+              return total, digest.hexdigest()
+
+          complete = True
+          for run, job, sha in (
+              (48015611015, 147303813410, "87eebff4d226e3916d45b994dfd18d88d4ee446b"),
+              (48018525939, 147313498948, "62a433726c93e48f1e804c20767a6ae38f923241"),
+          ):
+              stage = "initial identity"
+              try:
+                  steps = identity(run, job, sha)
+                  stage = "transport"
+                  count, digest = download(run)
+                  stage = "final identity"
+                  need(identity(run, job, sha) == steps, "step inventory changed")
+                  print(run, "transport received", count, digest, "attempt 1 step 3 confirmed", flush=True)
+              except Hold as exc:
+                  print(run, "HOLD", stage, str(exc), flush=True)
+                  complete = False
+              except Exception as exc:
+                  print(run, "HOLD", stage, type(exc).__name__, flush=True)
+                  complete = False
+          print("Archive structure and receipt attribution: HOLD", flush=True)
+          raise SystemExit(0 if complete else 1)
+          PY
