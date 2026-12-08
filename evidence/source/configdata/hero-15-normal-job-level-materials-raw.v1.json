@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a",
+    "files": {
+      "connection": {
+        "path": "data/configdata/ConfigDataJobConnectionInfo.json",
+        "blob": "cdad8d6fda6edd30c92fbcda53e0f63af1903139",
+        "sha256": "990009e6d751920173a7ec5aea47a8c89954aa7dacb7ef13c9ab40bbc6b6bb3a",
+        "bytes": 11498868,
+        "count": 30066
+      },
+      "level": {
+        "path": "data/configdata/ConfigDataJobLevelInfo.json",
+        "blob": "e9c978f78a96372db6e7b142512b69a8d0ab3182",
+        "sha256": "0f02531a2b4244683b6a56f7d7b8ce607bf454f324a45312f20569983d2ed948",
+        "bytes": 4177994,
+        "count": 7459
+      },
+      "material": {
+        "path": "data/configdata/ConfigDataJobMaterialInfo.json",
+        "blob": "3f9efcb9672210280a56b95d4474750b89971da1",
+        "sha256": "3e2d687ed2b870960a1016e80e6fa7112dd883f9e001a4b76fc6ac26bbf1d485",
+        "bytes": 45509,
+        "count": 53
+      }
+    }
+  },
+  "connections": [
+    {
+      "ID": 150,
+      "recordIndex": 98
+    },
+    {
+      "ID": 151,
+      "recordIndex": 99
+    },
+    {
+      "ID": 152,
+      "recordIndex": 100
+    },
+    {
+      "ID": 153,
+      "recordIndex": 101
+    },
+    {
+      "ID": 154,
+      "recordIndex": 102
+    },
+    {
+      "ID": 155,
+      "recordIndex": 103
+    }
+  ],
+  "levels": [
+    {
+      "ID": 1501,
+      "recordIndex": 568,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 4,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "ID": 1502,
+      "recordIndex": 569,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 4,
+          "Count": 5
+        }
+      ]
+    },
+    {
+      "ID": 1503,
+      "recordIndex": 570,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "ID": 1511,
+      "recordIndex": 573,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 10,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 5,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 4,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "ID": 1512,
+      "recordIndex": 574,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 44,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 45,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 10,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 9,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "ID": 1513,
+      "recordIndex": 575,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 52,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 51,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 44,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 45,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "ID": 1514,
+      "recordIndex": 576,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "ID": 1521,
+      "recordIndex": 578,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 10,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 5,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 4,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "ID": 1522,
+      "recordIndex": 579,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 44,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 45,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 10,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 9,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "ID": 1523,
+      "recordIndex": 580,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 52,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 51,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 44,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 45,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "ID": 1524,
+      "recordIndex": 581,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "ID": 1531,
+      "recordIndex": 583,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 9,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 5,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 4,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "ID": 1532,
+      "recordIndex": 584,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 45,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 9,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 10,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "ID": 1533,
+      "recordIndex": 585,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 51,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 52,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 45,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "ID": 1534,
+      "recordIndex": 586,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "ID": 1541,
+      "recordIndex": 588,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 15,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 16,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 52,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 51,
+          "Count": 10
+        }
+      ]
+    },
+    {
+      "ID": 1542,
+      "recordIndex": 589,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 24,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 23,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 15,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 16,
+          "Count": 12
+        }
+      ]
+    },
+    {
+      "ID": 1543,
+      "recordIndex": 590,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 29,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 30,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 24,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 23,
+          "Count": 15
+        }
+      ]
+    },
+    {
+      "ID": 1544,
+      "recordIndex": 591,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 37,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 35,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 29,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 30,
+          "Count": 20
+        }
+      ]
+    },
+    {
+      "ID": 1545,
+      "recordIndex": 592,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "ID": 1551,
+      "recordIndex": 593,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 16,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 15,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 51,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 52,
+          "Count": 10
+        }
+      ]
+    },
+    {
+      "ID": 1552,
+      "recordIndex": 594,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 23,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 21,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 16,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 15,
+          "Count": 12
+        }
+      ]
+    },
+    {
+      "ID": 1553,
+      "recordIndex": 595,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 30,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 29,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 23,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 21,
+          "Count": 15
+        }
+      ]
+    },
+    {
+      "ID": 1554,
+      "recordIndex": 596,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 35,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 39,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 30,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        }
+      ]
+    },
+    {
+      "ID": 1555,
+      "recordIndex": 597,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "ID": 4,
+      "recordIndex": 3
+    },
+    {
+      "ID": 5,
+      "recordIndex": 4
+    },
+    {
+      "ID": 9,
+      "recordIndex": 8
+    },
+    {
+      "ID": 10,
+      "recordIndex": 9
+    },
+    {
+      "ID": 15,
+      "recordIndex": 14
+    },
+    {
+      "ID": 16,
+      "recordIndex": 15
+    },
+    {
+      "ID": 21,
+      "recordIndex": 20
+    },
+    {
+      "ID": 23,
+      "recordIndex": 22
+    },
+    {
+      "ID": 24,
+      "recordIndex": 23
+    },
+    {
+      "ID": 28,
+      "recordIndex": 27
+    },
+    {
+      "ID": 29,
+      "recordIndex": 28
+    },
+    {
+      "ID": 30,
+      "recordIndex": 29
+    },
+    {
+      "ID": 35,
+      "recordIndex": 34
+    },
+    {
+      "ID": 37,
+      "recordIndex": 36
+    },
+    {
+      "ID": 39,
+      "recordIndex": 38
+    },
+    {
+      "ID": 40,
+      "recordIndex": 39
+    },
+    {
+      "ID": 44,
+      "recordIndex": 43
+    },
+    {
+      "ID": 45,
+      "recordIndex": 44
+    },
+    {
+      "ID": 46,
+      "recordIndex": 45
+    },
+    {
+      "ID": 51,
+      "recordIndex": 50
+    },
+    {
+      "ID": 52,
+      "recordIndex": 51
+    }
+  ]
+}
