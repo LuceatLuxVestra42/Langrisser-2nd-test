@@ -1941,7 +1941,7 @@ async function validateInternalStatsFromCheckout(root, sharedPackets) {
 const MATERIAL_OWNER_PATH = 'canonical/hero-job-level-materials-raw-internal.v1.json';
 const MATERIAL_EVIDENCE_PATH = 'evidence/source/configdata/hero-15-normal-job-level-materials-raw.v1.json';
 const MATERIAL_RELATION_PATH = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
-const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, for Hero 11, for Heroes 12 and 55, for Heroes 13, 14, and 26, for Heroes 27 and 67, for Heroes 29, 33, 37, 40, 56, and 89, and for Hero 60.';
+const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, for Hero 11, for Heroes 12 and 55, for Heroes 13, 14, and 26, for Heroes 27 and 67, for Heroes 29, 33, 37, 40, 56, and 89, for Hero 60, and the approved archived-subset Presentation Normal batch for Heroes 28, 32, 52, and 53.';
 const MATERIAL_SOURCE = {
   repository: PIN.repository, commit: PIN.commit, tree: '08e1e6c2773730e60b258940e31494f68d65f86a',
   files: {
@@ -2411,6 +2411,18 @@ const PRESENTATION_MATERIAL_PILOT = {
   },
 };
 
+const ARCHIVED_BATCH_ID = 'presentation-archived-28-32-52-53';
+const ARCHIVED_PROVIDER = 'evidence/source/jobs/hero-job-connection-expansion.v1.json';
+const ARCHIVED_HEROES = [28, 32, 52, 53];
+const ARCHIVED_SUBSETS = {
+  HeroInfo: { path: 'evidence/source/configdata/ConfigDataHeroInfo.records-hero-expansion.v1.json', count: 4,
+    hash: '360cf54ab6d9d694f8005ff8944bb5eb8cc78e4b73605fdc149a3058e081b7e4' },
+  Connection: { path: 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-expansion.v1.json', count: 23,
+    hash: '78da82cfe44a0754d8087e6e23c5564739b0e3804e0e21c372aa79f4f0f7d41d' },
+  JobInfo: { path: 'evidence/source/configdata/ConfigDataJobInfo.records-hero-expansion.v1.json', count: 18,
+    hash: '787cff2c111c85c77cdfc76436f3da8f9ebadb5d728cc62c97d390632ab4dc65' },
+};
+
 const GENERAL_MATERIAL_BATCHES = [
   {
     id: '17-84',
@@ -2632,6 +2644,19 @@ const GENERAL_MATERIAL_BATCHES = [
     counts: { heroes: 1, connections: 6, levels: 25, tuples: 73, endpoints: 24, terminals: 6 },
     digests: { heroes: 'baa96ac5e7dc10325c82e888f7fc0fd2dc14afc886af4936a167af976517f148', connections: '6a90109348ce33ca86a976633b99c16b43ad44bc5db4d1be0171503be91fe4ef', levels: 'aeda948ee7bc93f19f6fcae44388eee7cc02e550fc37c36ab45aa407eb42039f', endpoints: 'b039d0fb2388a1963359b45898647e38e2499357b00a3e2ae61b037263614eb9' },
   },
+  {
+    id: ARCHIVED_BATCH_ID,
+    evidencePath: 'evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-archived-28-32-52-53.v1.json',
+    groups: [{ path: ARCHIVED_PROVIDER, hash: 'e895819005bfa176d0ca653d4d2a67e9f5db2efb3f16e91c4d7faf4503c4ce11', heroes: ARCHIVED_HEROES }],
+    stats: [{ path: NEXT_THIRTY_PACKET.path, hash: 'b2dab78c2df56ab39419d5d5e52a2ac8639e0ca39d5dffcd7592c88604d4c633' }],
+    counts: { heroes: 4, connections: 23, levels: 96, tuples: 280, endpoints: 43, terminals: 23 },
+    digests: {
+      heroes: '6a37c3f18726045a2d6cd4b3df16fcadd1f2133c4c64d2ed87bf046c44d4b4b8',
+      connections: 'ee6720810ba026ccf4895aed2c78a76c4d0315848bee3df802eb49d22c108731',
+      levels: 'aef045ef501c5f63b7a9fcd8033736ca38afb8ec6130c2bd9237b6a55d95ef4e',
+      endpoints: '658258e0f7bbd1f1331a3f5542ea17c72f7b6b0343c606eb61f1777376f6d813',
+    },
+  },
 ];
 
 // Each admitted batch binds its provider population and the physical JobInfo rows and ranks it can use.
@@ -2682,6 +2707,14 @@ const PRESENTATION_PROVIDERS = new Map([
     path: 'evidence/source/jobs/hero-job-connection-presentation-hero-60.v1.json', heroes: [60], selection: [60], recordCount: 6,
     jobs: new Map([[601, [324, 2]], [213, [57, 3]], [602, [325, 3]], [1103, [740, 3]], [214, [58, 4]], [604, [327, 4]]]),
   }],
+  [ARCHIVED_BATCH_ID, {
+    path: ARCHIVED_PROVIDER, heroes: ARCHIVED_HEROES, selection: ARCHIVED_HEROES, recordCount: 23,
+    jobs: new Map([
+      [1101, [738, 2]], [1102, [739, 3]], [1006, [624, 3]], [1104, [741, 4]], [1007, [625, 4]],
+      [301, [190, 2]], [102, [1, 3]], [302, [191, 3]], [603, [326, 3]], [304, [193, 4]], [104, [3, 4]],
+      [402, [253, 2]], [502, [304, 3]], [403, [254, 3]], [202, [46, 3]], [503, [305, 4]], [405, [256, 4]], [207, [51, 4]],
+    ]),
+  }],
 ]);
 
 export function generalMaterialInputs(batches = GENERAL_MATERIAL_BATCHES) {
@@ -2711,6 +2744,9 @@ export function generalMaterialInputs(batches = GENERAL_MATERIAL_BATCHES) {
       }
     }
     for (const { path, hash } of batch.stats) register(path, hash, 'stats packet');
+    if (batch.id === ARCHIVED_BATCH_ID) {
+      for (const { path, hash } of Object.values(ARCHIVED_SUBSETS)) register(path, hash, 'archived subset');
+    }
   }
   return inputs;
 }
@@ -2734,17 +2770,48 @@ function resolveGeneralStatRow(reference, path, packet, array, id, identity, fie
 function checkPresentationProviderHeader(id, config, provider) {
   check(provider.version === 1 && !Object.hasOwn(provider, 'schemaVersion') && Array.isArray(provider.records) && provider.records.length === config.recordCount
     && isDeepStrictEqual(provider.selection?.heroIds, config.selection), `Presentation material provider header differs for ${id}`);
-  check(isDeepStrictEqual(provider.source, {
+  const source = {
     repository: MATERIAL_SOURCE.repository, commit: MATERIAL_SOURCE.commit, commitTree: MATERIAL_SOURCE.tree,
     configDataSubtree: 'b18983f60cb054c2e6e094d64cdb98979211d7fc',
-  }), 'Presentation material provider source differs');
+  };
+  if (id === ARCHIVED_BATCH_ID) {
+    source.commitDate = '2026-09-02T01:45:21Z';
+    source.releaseArchive = { name: 'configdata-source-v1-6475e63e.tar', bytes: 308871680,
+      sha256: '65855321776cba9523669a2d486c2edbd2908006cf854572b7a87b0b63405c84' };
+    const paths = Object.values(ARCHIVED_SUBSETS).map(subset => subset.path);
+    check(isDeepStrictEqual(Object.keys(provider.preservedSubsets ?? {}).sort(), paths.sort()), 'Archived material subset paths differ');
+  }
+  check(isDeepStrictEqual(provider.source, source), 'Presentation material provider source differs');
   for (const pin of INTERNAL_SOURCE_PINS.slice(0, 3)) {
     const name = pin.path.split('/').at(-1);
     check(provider.sourceFiles?.[name]?.gitBlob === pin.blob, `Presentation material provider source blob differs for ${name}`);
   }
 }
 
-function presentationConnection({ packet, relations, group, heroId, connectionId, sourceField, link, uniqueLink, evidenceRow }, jobRows) {
+function resolveArchivedSubset(sharedPackets, kind, locator, id, name) {
+  const { path } = ARCHIVED_SUBSETS[kind];
+  check(locator === `${path}#ID=${id}`, `Archived material ${kind} locator attribution differs for ${name}`);
+  const subset = sharedPackets.get(path).doc;
+  check(Array.isArray(subset), `Archived material ${kind} subset is not an array`);
+  const matches = subset.filter(row => row.ID === id);
+  check(matches.length === 1, `Archived material ${kind} subset ID ${id} missing or nonunique for ${name}`);
+  return matches[0];
+}
+
+function checkArchivedConnection(sharedPackets, link, hero, sourceConnection, endpoint, name) {
+  const heroRow = resolveArchivedSubset(sharedPackets, 'HeroInfo', link.sourceHeroInfoLocator, hero.ID, name);
+  check(heroRow.JobConnection_ID === hero.JobConnection_ID, `Archived material HeroInfo subset ID ${hero.ID} default differs`);
+  check(isDeepStrictEqual(heroRow.UseableJobConnections_ID, hero.UseableJobConnections_ID),
+    `Archived material HeroInfo subset ID ${hero.ID} usable order differs`);
+  const connection = resolveArchivedSubset(sharedPackets, 'Connection', link.jobConnectionInfoLocator, sourceConnection.ID, name);
+  check(connection.IsJobOpen === true && connection.Job_ID === sourceConnection.Job_ID
+    && isDeepStrictEqual(connection.JobLevels_ID, sourceConnection.JobLevels_ID),
+  `Archived material Connection subset attribution or level order differs for ${name}`);
+  const job = resolveArchivedSubset(sharedPackets, 'JobInfo', link.jobInfoLocator, connection.Job_ID, name);
+  check(job.Rank === endpoint?.[1], `Archived material JobInfo subset ID ${job.ID} Rank differs for ${name}`);
+}
+
+function presentationConnection({ packet, relations, group, hero, heroId, connectionId, sourceField, link, uniqueLink, evidenceRow }, jobRows, archivedPackets) {
   const matches = packet.connections.filter(row => row.ID === connectionId);
   const sourceConnection = matches[0];
   check(matches.length === 1 && sourceConnection.IsJobOpen === true
@@ -2753,16 +2820,21 @@ function presentationConnection({ packet, relations, group, heroId, connectionId
   const jobId = sourceConnection.Job_ID;
   const name = `${heroId}/${connectionId}/${jobId}`;
   const canonical = relations.records.filter(row => row.heroId === heroId && row.jobId === jobId);
-  check(uniqueLink && canonical.length === 1 && canonical[0].provenance === `${group.path}#heroId=${heroId}&connectionId=${connectionId}`
-    && link?.jobId === jobId, `Presentation material provider attribution differs for ${name}`);
+  const authority = canonical.length === 1 && canonical[0].provenance === `${group.path}#heroId=${heroId}&connectionId=${connectionId}`;
+  if (archivedPackets) check(authority, `Archived material canonical owner provenance differs for ${name}`);
+  check(uniqueLink && authority && link?.jobId === jobId, `Presentation material provider attribution differs for ${name}`);
   check(link.sourceField === sourceField, `Presentation material sourceField attribution differs for ${name}`);
-  check(link.sourceHeroInfoLocator === `data/configdata/ConfigDataHeroInfo.json#[ID=${heroId}].${sourceField}`,
-    `Presentation material HeroInfo locator attribution differs for ${name}`);
-  check(link.jobConnectionInfoLocator === `data/configdata/ConfigDataJobConnectionInfo.json#[ID=${connectionId}]`,
-    `Presentation material Connection locator attribution differs for ${name}`);
-  check(link.jobInfoLocator === `data/configdata/ConfigDataJobInfo.json#[ID=${jobId}]`,
-    `Presentation material JobInfo locator attribution differs for ${name}`);
   const endpoint = jobRows.get(jobId);
+  if (archivedPackets) {
+    checkArchivedConnection(archivedPackets, link, hero, sourceConnection, endpoint, name);
+  } else {
+    check(link.sourceHeroInfoLocator === `data/configdata/ConfigDataHeroInfo.json#[ID=${heroId}].${sourceField}`,
+      `Presentation material HeroInfo locator attribution differs for ${name}`);
+    check(link.jobConnectionInfoLocator === `data/configdata/ConfigDataJobConnectionInfo.json#[ID=${connectionId}]`,
+      `Presentation material Connection locator attribution differs for ${name}`);
+    check(link.jobInfoLocator === `data/configdata/ConfigDataJobInfo.json#[ID=${jobId}]`,
+      `Presentation material JobInfo locator attribution differs for ${name}`);
+  }
   check(endpoint, `Presentation material Job endpoint missing for ${name}`);
   return { jobId, sourceConnection, jobEndpoint: { recordIndex: endpoint[0], rank: endpoint[1] } };
 }
@@ -2842,10 +2914,10 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
         const providerIndex = provider.records.findIndex(row => row.heroId === heroId && row.connectionId === connectionId);
         const link = provider.records[providerIndex];
         const uniqueLink = provider.records.filter(row => row.heroId === heroId && row.connectionId === connectionId).length === 1;
-        const args = { packet, relations, group, heroId, connectionId, sourceField, link, uniqueLink,
+        const args = { packet, relations, group, hero, heroId, connectionId, sourceField, link, uniqueLink,
           evidenceRow: evidence.connections[connections.length] };
         const { jobId, sourceConnection, jobEndpoint } = presentation
-          ? presentationConnection(args, presentation.jobs)
+          ? presentationConnection(args, presentation.jobs, batch.id === ARCHIVED_BATCH_ID ? sharedPackets : undefined)
           : generalConnection({ ...args, stat: statsRows[levels.length], path, provider, slot, hero });
         const name = `${heroId}/${connectionId}/${jobId}`;
         const ids = sourceConnection.JobLevels_ID;
@@ -2887,6 +2959,13 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
         }
       }
     }
+  }
+  if (batch.id === ARCHIVED_BATCH_ID) {
+    for (const [kind, { path, count }] of Object.entries(ARCHIVED_SUBSETS)) {
+      check(sharedPackets.get(path).doc.length === count, `Archived material ${kind} subset population differs`);
+    }
+    const authorities = relations.records.filter(row => row.provenance?.startsWith(ARCHIVED_PROVIDER + '#'));
+    check(authorities.length === connections.length, 'Archived material canonical authority population differs');
   }
   if (presentation) check(pendingStats.size === 0, 'Presentation material stats rows remain unconsumed');
   check(digest(heroRows) === batch.digests.heroes, 'General material Hero order or physical rows differ');

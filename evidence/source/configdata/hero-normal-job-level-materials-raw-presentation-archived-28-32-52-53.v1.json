@@ -1,0 +1,2565 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a",
+    "files": {
+      "connection": {
+        "path": "data/configdata/ConfigDataJobConnectionInfo.json",
+        "blob": "cdad8d6fda6edd30c92fbcda53e0f63af1903139",
+        "sha256": "990009e6d751920173a7ec5aea47a8c89954aa7dacb7ef13c9ab40bbc6b6bb3a",
+        "bytes": 11498868,
+        "count": 30066
+      },
+      "level": {
+        "path": "data/configdata/ConfigDataJobLevelInfo.json",
+        "blob": "e9c978f78a96372db6e7b142512b69a8d0ab3182",
+        "sha256": "0f02531a2b4244683b6a56f7d7b8ce607bf454f324a45312f20569983d2ed948",
+        "bytes": 4177994,
+        "count": 7459
+      },
+      "material": {
+        "path": "data/configdata/ConfigDataJobMaterialInfo.json",
+        "blob": "3f9efcb9672210280a56b95d4474750b89971da1",
+        "sha256": "3e2d687ed2b870960a1016e80e6fa7112dd883f9e001a4b76fc6ac26bbf1d485",
+        "bytes": 45509,
+        "count": 53
+      }
+    }
+  },
+  "connections": [
+    {
+      "ID": 280,
+      "recordIndex": 175
+    },
+    {
+      "ID": 281,
+      "recordIndex": 176
+    },
+    {
+      "ID": 282,
+      "recordIndex": 177
+    },
+    {
+      "ID": 284,
+      "recordIndex": 179
+    },
+    {
+      "ID": 285,
+      "recordIndex": 180
+    },
+    {
+      "ID": 320,
+      "recordIndex": 200
+    },
+    {
+      "ID": 321,
+      "recordIndex": 201
+    },
+    {
+      "ID": 322,
+      "recordIndex": 202
+    },
+    {
+      "ID": 323,
+      "recordIndex": 203
+    },
+    {
+      "ID": 324,
+      "recordIndex": 204
+    },
+    {
+      "ID": 325,
+      "recordIndex": 205
+    },
+    {
+      "ID": 520,
+      "recordIndex": 311
+    },
+    {
+      "ID": 521,
+      "recordIndex": 312
+    },
+    {
+      "ID": 522,
+      "recordIndex": 313
+    },
+    {
+      "ID": 523,
+      "recordIndex": 314
+    },
+    {
+      "ID": 524,
+      "recordIndex": 315
+    },
+    {
+      "ID": 525,
+      "recordIndex": 316
+    },
+    {
+      "ID": 530,
+      "recordIndex": 317
+    },
+    {
+      "ID": 531,
+      "recordIndex": 318
+    },
+    {
+      "ID": 532,
+      "recordIndex": 319
+    },
+    {
+      "ID": 533,
+      "recordIndex": 320
+    },
+    {
+      "ID": 534,
+      "recordIndex": 321
+    },
+    {
+      "ID": 535,
+      "recordIndex": 322
+    }
+  ],
+  "levels": [
+    {
+      "heroId": 28,
+      "jobConnectionId": 280,
+      "jobId": 1101,
+      "ID": 2801,
+      "recordIndex": 941,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 280,
+      "jobId": 1101,
+      "ID": 2802,
+      "recordIndex": 942,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 5
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 280,
+      "jobId": 1101,
+      "ID": 2803,
+      "recordIndex": 943,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 281,
+      "jobId": 1102,
+      "ID": 2811,
+      "recordIndex": 946,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 11,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 281,
+      "jobId": 1102,
+      "ID": 2812,
+      "recordIndex": 947,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 11,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 281,
+      "jobId": 1102,
+      "ID": 2813,
+      "recordIndex": 948,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 50,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 281,
+      "jobId": 1102,
+      "ID": 2814,
+      "recordIndex": 949,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 282,
+      "jobId": 1006,
+      "ID": 2821,
+      "recordIndex": 951,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 5,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 282,
+      "jobId": 1006,
+      "ID": 2822,
+      "recordIndex": 952,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 45,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 10,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 282,
+      "jobId": 1006,
+      "ID": 2823,
+      "recordIndex": 953,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 51,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 45,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 282,
+      "jobId": 1006,
+      "ID": 2824,
+      "recordIndex": 954,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 284,
+      "jobId": 1104,
+      "ID": 2841,
+      "recordIndex": 961,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 50,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 284,
+      "jobId": 1104,
+      "ID": 2842,
+      "recordIndex": 962,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 20,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 284,
+      "jobId": 1104,
+      "ID": 2843,
+      "recordIndex": 963,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 30,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 20,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 284,
+      "jobId": 1104,
+      "ID": 2844,
+      "recordIndex": 964,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 39,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 36,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 30,
+          "Count": 20
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 284,
+      "jobId": 1104,
+      "ID": 2845,
+      "recordIndex": 965,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 285,
+      "jobId": 1007,
+      "ID": 2851,
+      "recordIndex": 966,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 16,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 50,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 285,
+      "jobId": 1007,
+      "ID": 2852,
+      "recordIndex": 967,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 20,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 16,
+          "Count": 12
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 285,
+      "jobId": 1007,
+      "ID": 2853,
+      "recordIndex": 968,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 30,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 20,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 285,
+      "jobId": 1007,
+      "ID": 2854,
+      "recordIndex": 969,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 39,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 34,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 30,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 285,
+      "jobId": 1007,
+      "ID": 2855,
+      "recordIndex": 970,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 320,
+      "jobId": 301,
+      "ID": 3201,
+      "recordIndex": 1062,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 320,
+      "jobId": 301,
+      "ID": 3202,
+      "recordIndex": 1063,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 5
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 320,
+      "jobId": 301,
+      "ID": 3203,
+      "recordIndex": 1064,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 321,
+      "jobId": 102,
+      "ID": 3211,
+      "recordIndex": 1067,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 321,
+      "jobId": 102,
+      "ID": 3212,
+      "recordIndex": 1068,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 321,
+      "jobId": 102,
+      "ID": 3213,
+      "recordIndex": 1069,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 321,
+      "jobId": 102,
+      "ID": 3214,
+      "recordIndex": 1070,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 322,
+      "jobId": 302,
+      "ID": 3221,
+      "recordIndex": 1072,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 322,
+      "jobId": 302,
+      "ID": 3222,
+      "recordIndex": 1073,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 322,
+      "jobId": 302,
+      "ID": 3223,
+      "recordIndex": 1074,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 322,
+      "jobId": 302,
+      "ID": 3224,
+      "recordIndex": 1075,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 323,
+      "jobId": 603,
+      "ID": 3231,
+      "recordIndex": 1077,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 5,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 323,
+      "jobId": 603,
+      "ID": 3232,
+      "recordIndex": 1078,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 11,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 323,
+      "jobId": 603,
+      "ID": 3233,
+      "recordIndex": 1079,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 50,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 323,
+      "jobId": 603,
+      "ID": 3234,
+      "recordIndex": 1080,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 324,
+      "jobId": 304,
+      "ID": 3241,
+      "recordIndex": 1082,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 324,
+      "jobId": 304,
+      "ID": 3242,
+      "recordIndex": 1083,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 22,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 324,
+      "jobId": 304,
+      "ID": 3243,
+      "recordIndex": 1084,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 22,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 324,
+      "jobId": 304,
+      "ID": 3244,
+      "recordIndex": 1085,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 38,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 34,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 20
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 324,
+      "jobId": 304,
+      "ID": 3245,
+      "recordIndex": 1086,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 325,
+      "jobId": 104,
+      "ID": 3251,
+      "recordIndex": 1087,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 47,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 325,
+      "jobId": 104,
+      "ID": 3252,
+      "recordIndex": 1088,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 47,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 325,
+      "jobId": 104,
+      "ID": 3253,
+      "recordIndex": 1089,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 325,
+      "jobId": 104,
+      "ID": 3254,
+      "recordIndex": 1090,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 33,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 32,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 20
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 325,
+      "jobId": 104,
+      "ID": 3255,
+      "recordIndex": 1091,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 520,
+      "jobId": 402,
+      "ID": 5201,
+      "recordIndex": 1605,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 520,
+      "jobId": 402,
+      "ID": 5202,
+      "recordIndex": 1606,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 5
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 520,
+      "jobId": 402,
+      "ID": 5203,
+      "recordIndex": 1607,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 521,
+      "jobId": 502,
+      "ID": 5211,
+      "recordIndex": 1610,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 521,
+      "jobId": 502,
+      "ID": 5212,
+      "recordIndex": 1611,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 521,
+      "jobId": 502,
+      "ID": 5213,
+      "recordIndex": 1612,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 521,
+      "jobId": 502,
+      "ID": 5214,
+      "recordIndex": 1613,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 522,
+      "jobId": 403,
+      "ID": 5221,
+      "recordIndex": 1615,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 522,
+      "jobId": 403,
+      "ID": 5222,
+      "recordIndex": 1616,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 522,
+      "jobId": 403,
+      "ID": 5223,
+      "recordIndex": 1617,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 522,
+      "jobId": 403,
+      "ID": 5224,
+      "recordIndex": 1618,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 523,
+      "jobId": 202,
+      "ID": 5231,
+      "recordIndex": 1620,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 523,
+      "jobId": 202,
+      "ID": 5232,
+      "recordIndex": 1621,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 523,
+      "jobId": 202,
+      "ID": 5233,
+      "recordIndex": 1622,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 523,
+      "jobId": 202,
+      "ID": 5234,
+      "recordIndex": 1623,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 524,
+      "jobId": 503,
+      "ID": 5241,
+      "recordIndex": 1625,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 50,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 524,
+      "jobId": 503,
+      "ID": 5242,
+      "recordIndex": 1626,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 22,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 524,
+      "jobId": 503,
+      "ID": 5243,
+      "recordIndex": 1627,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 22,
+          "Count": 15
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 524,
+      "jobId": 503,
+      "ID": 5244,
+      "recordIndex": 1628,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 34,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 33,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 20
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 524,
+      "jobId": 503,
+      "ID": 5245,
+      "recordIndex": 1629,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 525,
+      "jobId": 405,
+      "ID": 5251,
+      "recordIndex": 1630,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 51,
+          "Count": 10
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 525,
+      "jobId": 405,
+      "ID": 5252,
+      "recordIndex": 1631,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 21,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 525,
+      "jobId": 405,
+      "ID": 5253,
+      "recordIndex": 1632,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 21,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 525,
+      "jobId": 405,
+      "ID": 5254,
+      "recordIndex": 1633,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 34,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 33,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 20
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 525,
+      "jobId": 405,
+      "ID": 5255,
+      "recordIndex": 1634,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 530,
+      "jobId": 301,
+      "ID": 5301,
+      "recordIndex": 1635,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 530,
+      "jobId": 301,
+      "ID": 5302,
+      "recordIndex": 1636,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 5
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 530,
+      "jobId": 301,
+      "ID": 5303,
+      "recordIndex": 1637,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 531,
+      "jobId": 202,
+      "ID": 5311,
+      "recordIndex": 1640,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 531,
+      "jobId": 202,
+      "ID": 5312,
+      "recordIndex": 1641,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 531,
+      "jobId": 202,
+      "ID": 5313,
+      "recordIndex": 1642,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 531,
+      "jobId": 202,
+      "ID": 5314,
+      "recordIndex": 1643,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 532,
+      "jobId": 302,
+      "ID": 5321,
+      "recordIndex": 1645,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 532,
+      "jobId": 302,
+      "ID": 5322,
+      "recordIndex": 1646,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 532,
+      "jobId": 302,
+      "ID": 5323,
+      "recordIndex": 1647,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 532,
+      "jobId": 302,
+      "ID": 5324,
+      "recordIndex": 1648,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 533,
+      "jobId": 403,
+      "ID": 5331,
+      "recordIndex": 1650,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 533,
+      "jobId": 403,
+      "ID": 5332,
+      "recordIndex": 1651,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 533,
+      "jobId": 403,
+      "ID": 5333,
+      "recordIndex": 1652,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 533,
+      "jobId": 403,
+      "ID": 5334,
+      "recordIndex": 1653,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 534,
+      "jobId": 207,
+      "ID": 5341,
+      "recordIndex": 1655,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 50,
+          "Count": 10
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 534,
+      "jobId": 207,
+      "ID": 5342,
+      "recordIndex": 1656,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 534,
+      "jobId": 207,
+      "ID": 5343,
+      "recordIndex": 1657,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 26,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 534,
+      "jobId": 207,
+      "ID": 5344,
+      "recordIndex": 1658,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 32,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 36,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 26,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 534,
+      "jobId": 207,
+      "ID": 5345,
+      "recordIndex": 1659,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 535,
+      "jobId": 304,
+      "ID": 5351,
+      "recordIndex": 1660,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 535,
+      "jobId": 304,
+      "ID": 5352,
+      "recordIndex": 1661,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 22,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 535,
+      "jobId": 304,
+      "ID": 5353,
+      "recordIndex": 1662,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 22,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 535,
+      "jobId": 304,
+      "ID": 5354,
+      "recordIndex": 1663,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 38,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 34,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 20
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 535,
+      "jobId": 304,
+      "ID": 5355,
+      "recordIndex": 1664,
+      "Materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "ID": 1,
+      "recordIndex": 0
+    },
+    {
+      "ID": 2,
+      "recordIndex": 1
+    },
+    {
+      "ID": 3,
+      "recordIndex": 2
+    },
+    {
+      "ID": 5,
+      "recordIndex": 4
+    },
+    {
+      "ID": 6,
+      "recordIndex": 5
+    },
+    {
+      "ID": 7,
+      "recordIndex": 6
+    },
+    {
+      "ID": 8,
+      "recordIndex": 7
+    },
+    {
+      "ID": 10,
+      "recordIndex": 9
+    },
+    {
+      "ID": 11,
+      "recordIndex": 10
+    },
+    {
+      "ID": 12,
+      "recordIndex": 11
+    },
+    {
+      "ID": 13,
+      "recordIndex": 12
+    },
+    {
+      "ID": 14,
+      "recordIndex": 13
+    },
+    {
+      "ID": 16,
+      "recordIndex": 15
+    },
+    {
+      "ID": 17,
+      "recordIndex": 16
+    },
+    {
+      "ID": 18,
+      "recordIndex": 17
+    },
+    {
+      "ID": 19,
+      "recordIndex": 18
+    },
+    {
+      "ID": 20,
+      "recordIndex": 19
+    },
+    {
+      "ID": 21,
+      "recordIndex": 20
+    },
+    {
+      "ID": 22,
+      "recordIndex": 21
+    },
+    {
+      "ID": 25,
+      "recordIndex": 24
+    },
+    {
+      "ID": 26,
+      "recordIndex": 25
+    },
+    {
+      "ID": 27,
+      "recordIndex": 26
+    },
+    {
+      "ID": 28,
+      "recordIndex": 27
+    },
+    {
+      "ID": 30,
+      "recordIndex": 29
+    },
+    {
+      "ID": 31,
+      "recordIndex": 30
+    },
+    {
+      "ID": 32,
+      "recordIndex": 31
+    },
+    {
+      "ID": 33,
+      "recordIndex": 32
+    },
+    {
+      "ID": 34,
+      "recordIndex": 33
+    },
+    {
+      "ID": 36,
+      "recordIndex": 35
+    },
+    {
+      "ID": 38,
+      "recordIndex": 37
+    },
+    {
+      "ID": 39,
+      "recordIndex": 38
+    },
+    {
+      "ID": 40,
+      "recordIndex": 39
+    },
+    {
+      "ID": 41,
+      "recordIndex": 40
+    },
+    {
+      "ID": 42,
+      "recordIndex": 41
+    },
+    {
+      "ID": 43,
+      "recordIndex": 42
+    },
+    {
+      "ID": 45,
+      "recordIndex": 44
+    },
+    {
+      "ID": 46,
+      "recordIndex": 45
+    },
+    {
+      "ID": 47,
+      "recordIndex": 46
+    },
+    {
+      "ID": 48,
+      "recordIndex": 47
+    },
+    {
+      "ID": 49,
+      "recordIndex": 48
+    },
+    {
+      "ID": 50,
+      "recordIndex": 49
+    },
+    {
+      "ID": 51,
+      "recordIndex": 50
+    },
+    {
+      "ID": 53,
+      "recordIndex": 52
+    }
+  ]
+}
