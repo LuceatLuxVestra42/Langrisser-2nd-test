@@ -11,7 +11,9 @@ const leonLanaScope = 'Ordered raw LevelUpMaterials for Hero 16 ordinary Fetter 
 const fiveScope = leonLanaScope + ' Includes ordinary Fetter slots 0–2 for Heroes 3, 4, 5, 7, and 9.';
 const tenScope = fiveScope + ' Includes ordinary Fetter slots 0–2 for Heroes 1, 10, 11, 12, 13, 14, 17, 18, 19, and 20.';
 const thirtyScope = tenScope + ' Includes ordinary Fetter slots 0–2 for Heroes 21–45, 47–49, and 51–52.';
-const ownerScope = thirtyScope + ' Includes ordinary Fetter slots 0–2 for Heroes 53–67, 69–89, and 91–104.';
+const fiftyScope = thirtyScope + ' Includes ordinary Fetter slots 0–2 for Heroes 53–67, 69–89, and 91–104.';
+const ownerScope = fiftyScope + ' Includes ordinary Fetter slots 0–2 for Heroes 105–106, 108–116, 118–127, 129–148, and 99161–99169.';
+const fiftyBPath = 'evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json';
 const fiftyPath = 'evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json';
 const thirtyPath = 'evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json';
 const tenPath = 'evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json';
@@ -31,6 +33,7 @@ const pins = new Map([
   [evidencePath, 'e7705f205dbd3dda5dedc59336114ad334e8f01e8eb90eee8c082976a0461c84'],
   [leonLanaPath, '51e9111802b85cc206fe1e9697d18fd0a016fc091ad706009281ec8eee9a9c55'],
   [excerptPath, 'ed43541bb4a9265f9b05c73b39bcc1afa03c1c1f8e063d231822f7755a421999'],
+  [fiftyBPath, '80c8f6428ebf27e133e1a0ba1590af82f0a1dcfaea21753dfc28a1a8caf08935'],
   [fiftyPath, '6553c5172af77c75c582cbe720037fa9f0c987276a480debe1610b6b015a0c4b'],
   [thirtyPath, '315653904457aca60d0ac810eefdec19de32632ff00703028cef7528e07fd7a1'],
   [tenPath, '6507f88df02fe53a9715c4a7b6e853777ffd6b6c8d817a8bfdc7ca934180cbbb'],
@@ -38,7 +41,7 @@ const pins = new Map([
   [registryPath, '6cb710d09df61cbc31d2021fd41b9e1e1b5899377991d14af7a4a5d89e7fe11c'],
   [projectionPath, '5b85b7bd554ec3876cea90d2853e046e8ac31120637599a9c03d52c320503925'],
   [manifestPath, '9b57dd38df1df258b35016615559eb04aa50a05b5178fd130a904d89f61d5c93'],
-  [ownerPath, 'fceaa686b36e1190b43b10edbec80fe952c9a6ec7b2e5bdc27d0f762ed02f0b6'],
+  [ownerPath, 'ff00f599f8df4a3738697609847f39700e053d666181ba11925bf73a9ca2b530'],
 ]);
 const itemNamespace = 'ConfigDataItemInfo.ID';
 const sourceDirectory = 'data/configdata/';
@@ -160,6 +163,58 @@ const fiftyHeroes = [
   { id:103, heroRow:100, informationId:103, informationRow:103, projectionRow:100, fetters:[506,507,508,509,510], acceptedRows:[505,506,507] },
   { id:104, heroRow:101, informationId:104, informationRow:104, projectionRow:101, fetters:[511,512,513,514,515], acceptedRows:[510,511,512] },
 ];
+const fiftyBHeroes = [
+  { id:105, heroRow:102, informationId:105, informationRow:105, projectionRow:102, fetters:[516,517,518,519,520], acceptedRows:[515,516,517] },
+  { id:106, heroRow:103, informationId:106, informationRow:106, projectionRow:103, fetters:[521,522,523,524,525], acceptedRows:[520,521,522] },
+  { id:108, heroRow:104, informationId:108, informationRow:108, projectionRow:104, fetters:[531,532,533,534,535], acceptedRows:[530,531,532] },
+  { id:109, heroRow:105, informationId:109, informationRow:109, projectionRow:105, fetters:[536,537,538,539,540], acceptedRows:[535,536,537] },
+  { id:110, heroRow:106, informationId:110, informationRow:111, projectionRow:106, fetters:[541,542,543,544,545], acceptedRows:[540,541,542] },
+  { id:111, heroRow:107, informationId:111, informationRow:112, projectionRow:107, fetters:[546,547,548,549,550], acceptedRows:[545,546,547] },
+  { id:112, heroRow:108, informationId:112, informationRow:113, projectionRow:108, fetters:[551,552,553,554,555], acceptedRows:[550,551,552] },
+  { id:113, heroRow:109, informationId:113, informationRow:114, projectionRow:109, fetters:[556,557,558,559,560], acceptedRows:[555,556,557] },
+  { id:114, heroRow:110, informationId:114, informationRow:115, projectionRow:110, fetters:[561,562,563,564,565], acceptedRows:[560,561,562] },
+  { id:115, heroRow:111, informationId:115, informationRow:116, projectionRow:111, fetters:[566,567,568,569,570], acceptedRows:[565,566,567] },
+  { id:116, heroRow:112, informationId:116, informationRow:117, projectionRow:112, fetters:[571,572,573,574,575], acceptedRows:[570,571,572] },
+  { id:118, heroRow:113, informationId:118, informationRow:119, projectionRow:113, fetters:[581,582,583,584,585], acceptedRows:[580,581,582] },
+  { id:119, heroRow:114, informationId:119, informationRow:120, projectionRow:114, fetters:[586,587,588,589,590], acceptedRows:[585,586,587] },
+  { id:120, heroRow:115, informationId:120, informationRow:121, projectionRow:115, fetters:[591,592,593,594,595], acceptedRows:[590,591,592] },
+  { id:121, heroRow:116, informationId:121, informationRow:122, projectionRow:116, fetters:[596,597,598,599,600], acceptedRows:[595,596,597] },
+  { id:122, heroRow:117, informationId:122, informationRow:123, projectionRow:117, fetters:[601,602,603,604,605], acceptedRows:[600,601,602] },
+  { id:123, heroRow:118, informationId:123, informationRow:124, projectionRow:118, fetters:[606,607,608,609,610], acceptedRows:[605,606,607] },
+  { id:124, heroRow:119, informationId:124, informationRow:125, projectionRow:119, fetters:[611,612,613,614,615], acceptedRows:[610,611,612] },
+  { id:125, heroRow:120, informationId:125, informationRow:126, projectionRow:120, fetters:[616,617,618,619,620], acceptedRows:[615,616,617] },
+  { id:126, heroRow:121, informationId:126, informationRow:127, projectionRow:121, fetters:[621,622,623,624,625], acceptedRows:[620,621,622] },
+  { id:127, heroRow:122, informationId:127, informationRow:128, projectionRow:122, fetters:[626,627,628,629,630], acceptedRows:[625,626,627] },
+  { id:129, heroRow:123, informationId:129, informationRow:130, projectionRow:123, fetters:[636,637,638,639,640], acceptedRows:[635,636,637] },
+  { id:130, heroRow:124, informationId:130, informationRow:131, projectionRow:124, fetters:[641,642,643,644,645], acceptedRows:[640,641,642] },
+  { id:131, heroRow:125, informationId:131, informationRow:132, projectionRow:125, fetters:[646,647,648,649,650], acceptedRows:[645,646,647] },
+  { id:132, heroRow:126, informationId:132, informationRow:133, projectionRow:126, fetters:[651,652,653,654,655], acceptedRows:[650,651,652] },
+  { id:133, heroRow:127, informationId:133, informationRow:134, projectionRow:127, fetters:[656,657,658,659,660], acceptedRows:[655,656,657] },
+  { id:134, heroRow:128, informationId:134, informationRow:135, projectionRow:128, fetters:[661,662,663,664,665], acceptedRows:[660,661,662] },
+  { id:135, heroRow:129, informationId:135, informationRow:136, projectionRow:129, fetters:[666,667,668,669,670], acceptedRows:[665,666,667] },
+  { id:136, heroRow:130, informationId:136, informationRow:137, projectionRow:130, fetters:[671,672,673,674,675], acceptedRows:[670,671,672] },
+  { id:137, heroRow:131, informationId:137, informationRow:138, projectionRow:131, fetters:[676,677,678,679,680], acceptedRows:[675,676,677] },
+  { id:138, heroRow:132, informationId:138, informationRow:139, projectionRow:132, fetters:[681,682,683,684,685], acceptedRows:[680,681,682] },
+  { id:139, heroRow:133, informationId:139, informationRow:140, projectionRow:133, fetters:[686,687,688,689,690], acceptedRows:[685,686,687] },
+  { id:140, heroRow:134, informationId:140, informationRow:141, projectionRow:134, fetters:[691,692,693,694,695], acceptedRows:[690,691,692] },
+  { id:141, heroRow:135, informationId:141, informationRow:142, projectionRow:135, fetters:[696,697,698,699,700], acceptedRows:[695,696,697] },
+  { id:142, heroRow:136, informationId:142, informationRow:143, projectionRow:136, fetters:[701,702,703,704,705], acceptedRows:[700,701,702] },
+  { id:143, heroRow:137, informationId:143, informationRow:144, projectionRow:137, fetters:[706,707,708,709,710], acceptedRows:[705,706,707] },
+  { id:144, heroRow:138, informationId:144, informationRow:145, projectionRow:138, fetters:[711,712,713,714,715], acceptedRows:[710,711,712] },
+  { id:145, heroRow:139, informationId:145, informationRow:146, projectionRow:139, fetters:[716,717,718,719,720], acceptedRows:[715,716,717] },
+  { id:146, heroRow:140, informationId:146, informationRow:147, projectionRow:140, fetters:[721,722,723,724,725], acceptedRows:[720,721,722] },
+  { id:147, heroRow:141, informationId:147, informationRow:148, projectionRow:141, fetters:[726,727,728,729,730], acceptedRows:[725,726,727] },
+  { id:148, heroRow:142, informationId:148, informationRow:149, projectionRow:142, fetters:[731,732,733,734,735], acceptedRows:[730,731,732] },
+  { id:99161, heroRow:143, informationId:99161, informationRow:162, projectionRow:143, fetters:[796,797,798,799,800], acceptedRows:[795,796,797] },
+  { id:99162, heroRow:144, informationId:99162, informationRow:163, projectionRow:144, fetters:[801,802,803,804,805], acceptedRows:[800,801,802] },
+  { id:99163, heroRow:145, informationId:99163, informationRow:164, projectionRow:145, fetters:[806,807,808,809,810], acceptedRows:[805,806,807] },
+  { id:99164, heroRow:146, informationId:99164, informationRow:165, projectionRow:146, fetters:[811,812,813,814,815], acceptedRows:[810,811,812] },
+  { id:99165, heroRow:147, informationId:99165, informationRow:166, projectionRow:147, fetters:[816,817,818,819,820], acceptedRows:[815,816,817] },
+  { id:99166, heroRow:148, informationId:99166, informationRow:167, projectionRow:148, fetters:[821,822,823,824,825], acceptedRows:[820,821,822] },
+  { id:99167, heroRow:149, informationId:99167, informationRow:168, projectionRow:149, fetters:[826,827,828,829,830], acceptedRows:[825,826,827] },
+  { id:99168, heroRow:150, informationId:99168, informationRow:169, projectionRow:150, fetters:[831,832,833,834,835], acceptedRows:[830,831,832] },
+  { id:99169, heroRow:151, informationId:99169, informationRow:170, projectionRow:151, fetters:[836,837,838,839,840], acceptedRows:[835,836,837] },
+];
 const firstThreeCounts = [14,18,18];
 const fiveRecords = projectedHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
   [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
@@ -168,6 +223,8 @@ const tenRecords = tenHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =
 const thirtyRecords = thirtyHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
   [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
 const fiftyRecords = fiftyHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
+  [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
+const fiftyBRecords = fiftyBHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
   [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
 const orderedTupleDigest = '7c46378525c69f723afcb05445d6f558a45c19d7a04d0124159102a59ca791fd';
 
@@ -339,6 +396,7 @@ function validate() {
   const ten = read(tenPath);
   const thirty = read(thirtyPath);
   const fifty = read(fiftyPath);
+  const fiftyB = read(fiftyBPath);
   const registry = read(registryPath), projection = read(projectionPath), manifest = read(manifestPath);
   const excerpt = read(excerptPath);
   const gold = read(goldPath);
@@ -384,11 +442,19 @@ function validate() {
   checkEvidenceHeader(fifty, fiftyRecords, 'Heroes 53–67/69–89/91–104 Fetter');
   checkProjectedSources(fifty, registry, projection, manifest, fiftyHeroes, 'Heroes 53–67/69–89/91–104 Fetter');
   checkReusedItems(fifty, relations, 'Heroes 53–67/69–89/91–104 Fetter');
-  const end = checkOrdinaryBatch(owner.records, afterThirty, fifty, fiftyPath, fiftyRecords,
+  const afterFifty = checkOrdinaryBatch(owner.records, afterThirty, fifty, fiftyPath, fiftyRecords,
     'Heroes 53–67/69–89/91–104 Fetter', 'e063b8cdd49a912ac8ab5d5ad1d73fa08ea66838f5b79245fef3a27a55661507');
   const thirtyOwner = { ...owner, scope:thirtyScope, records:owner.records.slice(0,afterThirty) };
   check(sha(JSON.stringify(thirtyOwner, null, 2) + '\n'), '22ec83f9ba14b45349d6859ed55e06124b41463174c330b4b33bfd8b37e7e226',
     'Thirty heroes Fetter preserved owner byte pin mismatch');
+  checkEvidenceHeader(fiftyB, fiftyBRecords, 'Heroes 105–106/108–116/118–127/129–148/99161–99169 Fetter');
+  checkProjectedSources(fiftyB, registry, projection, manifest, fiftyBHeroes, 'Heroes 105–106/108–116/118–127/129–148/99161–99169 Fetter');
+  checkReusedItems(fiftyB, relations, 'Heroes 105–106/108–116/118–127/129–148/99161–99169 Fetter');
+  const end = checkOrdinaryBatch(owner.records, afterFifty, fiftyB, fiftyBPath, fiftyBRecords,
+    'Heroes 105–106/108–116/118–127/129–148/99161–99169 Fetter', '4a044059bf76fb3747083f5e5c737ef2c2ac214a6974f7e2eb0e256f59ac576a');
+  const fiftyOwner = { ...owner, scope:fiftyScope, records:owner.records.slice(0,afterFifty) };
+  check(sha(JSON.stringify(fiftyOwner, null, 2) + '\n'), 'fceaa686b36e1190b43b10edbec80fe952c9a6ec7b2e5bdc27d0f762ed02f0b6',
+    'Fifty heroes Fetter preserved owner byte pin mismatch');
   check(end, owner.records.length, 'Hero Fetter approved owner record population mismatch');
   const oldOwner = { ...owner, scope:lanceScope, records:owner.records.slice(0,afterLance) };
   check(sha(JSON.stringify(oldOwner, null, 2) + '\n'), 'e9f6738ad271e48f547c04978b67387ea3f7fa7d7367e3b64a079cdc76d468bb',
@@ -407,6 +473,7 @@ try {
   console.log('Heroes 1/10/11/12/13/14/17/18/19/20 Fetter 1–3 internal raw materials: PASS (30 Fetter endpoints; 500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
   console.log('Heroes 21–45/47–49/51–52 Fetter 1–3 internal raw materials: PASS (90 Fetter endpoints; 1500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
   console.log('Heroes 53–67/69–89/91–104 Fetter 1–3 internal raw materials: PASS (150 Fetter endpoints; 2500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
+  console.log('Heroes 105–106/108–116/118–127/129–148/99161–99169 Fetter 1–3 internal raw materials: PASS (150 Fetter endpoints; 2500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
