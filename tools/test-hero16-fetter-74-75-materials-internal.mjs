@@ -20,7 +20,7 @@ const projection = 'evidence/source/configdata/ConfigDataHeroInfo.records-playab
 const manifest = 'evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.source-manifest.v1.json';
 const success = 'Hero 16 Fetter 74/75 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 1 reused, 5 new)\n' +
   'Heroes 6/8 Fetter 1–3 internal raw materials: PASS (6 Fetter endpoints; 100 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\n' +
-  'Heroes 3/4/5/7/9 Fetter 1–3 internal raw materials: PASS (15 Fetter endpoints; 250 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\nHeroes 1/10/11/12/13/14/17/18/19/20 Fetter 1–3 internal raw materials: PASS (30 Fetter endpoints; 500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\nHeroes 21–45/47–49/51–52 Fetter 1–3 internal raw materials: PASS (90 Fetter endpoints; 1500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\nHeroes 53–67/69–89/91–104 Fetter 1–3 internal raw materials: PASS (150 Fetter endpoints; 2500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\nHeroes 105–106/108–116/118–127/129–148/99161–99169 Fetter 1–3 internal raw materials: PASS (150 Fetter endpoints; 2500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\n';
+  'Heroes 3/4/5/7/9 Fetter 1–3 internal raw materials: PASS (15 Fetter endpoints; 250 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\nHeroes 1/10/11/12/13/14/17/18/19/20 Fetter 1–3 internal raw materials: PASS (30 Fetter endpoints; 500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\nHeroes 21–45/47–49/51–52 Fetter 1–3 internal raw materials: PASS (90 Fetter endpoints; 1500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\nHeroes 53–67/69–89/91–104 Fetter 1–3 internal raw materials: PASS (150 Fetter endpoints; 2500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\nHeroes 105–106/108–116/118–127/129–148/99161–99169 Fetter 1–3 internal raw materials: PASS (150 Fetter endpoints; 2500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\nHeroes 99170–99219 Fetter 1–3 internal raw materials: PASS (150 Fetter endpoints; 2500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\n';
 function run(cwd) {
   const result = spawnSync(process.execPath, [cli], {cwd, encoding:'utf8'});
   if (result.error) throw result.error;
@@ -50,8 +50,9 @@ const ten = 'evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-l
 const thirty = 'evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json';
 const fifty = 'evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json';
 const fiftyB = 'evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json';
+const fiftyC = 'evidence/source/bonds/hero99170-99219-fetter-1-3-levelup-materials-raw.v1.json';
 const fixture = mkdtempSync(join(tmpdir(), 'hero16-fetter-materials-'));
-const paths = [cli,owner,evidence,leonLana,excerpt,five,ten,thirty,fifty,fiftyB,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
+const paths = [cli,owner,evidence,leonLana,excerpt,five,ten,thirty,fifty,fiftyB,fiftyC,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
 function restore(path) {
   copyFileSync(join(root,path), join(fixture,path));
 }
@@ -157,6 +158,14 @@ try {
     [registry, d => { d.records.find(r => r.heroId === 99161).provenance = projection + '#ID=99162'; }]);
   reject('Hero 99161 Fetter 796 evidence owner attribution mismatch',
     [owner, d => { d.records[416].provenance = d.records[419].provenance; }]);
+  reject('Hero 99170 Fetter HeroInformation_ID foreign key mismatch: expected 99170, got 99171',
+    [fiftyC, d => { d.heroInfo[0].HeroInformation_ID = 99171; }]);
+  reject('Hero 99170 Fetter HeroInformation_ID source locator mismatch',
+    [fiftyC, d => { d.heroInfo[0].foreignKeySourceLocator = d.heroInfo[1].foreignKeySourceLocator; }]);
+  reject('Hero 99170 Fetter registry provenance locator mismatch',
+    [registry, d => { d.records.find(r => r.heroId === 99170).provenance = projection + '#ID=99171'; }]);
+  reject('Hero 99170 Fetter 841 evidence owner attribution mismatch',
+    [owner, d => { d.records[443].provenance = d.records[446].provenance; }]);
   writeFileSync(join(fixture,evidence), Buffer.concat([readFileSync(join(root,evidence)),Buffer.from(' ')]));
   const bytes = run(fixture);
   assert.equal(bytes.status, 1);
