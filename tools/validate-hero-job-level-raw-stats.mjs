@@ -1941,7 +1941,7 @@ async function validateInternalStatsFromCheckout(root, sharedPackets) {
 const MATERIAL_OWNER_PATH = 'canonical/hero-job-level-materials-raw-internal.v1.json';
 const MATERIAL_EVIDENCE_PATH = 'evidence/source/configdata/hero-15-normal-job-level-materials-raw.v1.json';
 const MATERIAL_RELATION_PATH = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
-const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal pilot for Heroes 1, 10, and 25.';
+const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, and for Hero 11.';
 const MATERIAL_SOURCE = {
   repository: PIN.repository, commit: PIN.commit, tree: '08e1e6c2773730e60b258940e31494f68d65f86a',
   files: {
@@ -2067,6 +2067,7 @@ const MATERIAL_68_ENDPOINTS = [
 
 const MATERIAL_NEXT5_PATH = 'evidence/source/configdata/hero-3-4-5-7-9-normal-job-level-materials-raw.v1.json';
 const PRESENTATION_PILOT_PROVIDER = 'evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json';
+const PRESENTATION_HERO_11_PROVIDER = 'evidence/source/jobs/hero-job-connection-presentation-hero-11.v1.json';
 const PRESENTATION_PILOT_PROVIDER_HASH = '658f77aaa49f938a0184ca30a4e02b09eec0d02cac0ad12ebfb5464ed29444d4';
 const MATERIAL_NEXT5_HEROES = [
   { heroId: 3, registryIndex: 1, legacyIndex: 2, path: PRESENTATION_PILOT_PROVIDER,
@@ -2392,6 +2393,8 @@ function checkNextMaterialConnections(registry, relations, providers, packet) {
 
 const PRESENTATION_MATERIAL_PILOT = {
   id: 'presentation-1-10-25',
+  evidenceHash: '9c33290a42d6ab26ed3036e4c59980c3824300c294d1e4ef4179eee88ddb2d16',
+  prefixHash: '4360c20fa63f67ce92c9b73042afa1dcf36e183f1cc2ed91c2f9ac5f8b8034b6',
   evidencePath: 'evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json',
   groups: [{ path: PRESENTATION_PILOT_PROVIDER, hash: PRESENTATION_PILOT_PROVIDER_HASH, heroes: [1, 10, 25] }],
   stats: [
@@ -2536,7 +2539,39 @@ const GENERAL_MATERIAL_BATCHES = [
     },
   },
   PRESENTATION_MATERIAL_PILOT,
+  {
+    id: 'presentation-11',
+    evidencePath: 'evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-11.v1.json',
+    groups: [{ path: PRESENTATION_HERO_11_PROVIDER, hash: '59ad8ff9e7f2e4340d2e1a71a77cf7a2aa414b51d19b0bf233362ff98b6db16d', heroes: [11] }],
+    stats: [{ path: NEXT_TEN_PACKET.path, hash: '2d8639aee10fec062807aebaf0ad31bdc32188ff1548b3ef24fe21242ad5f9ef' }],
+    counts: { heroes: 1, connections: 6, levels: 25, tuples: 73, endpoints: 32, terminals: 6 },
+    digests: {
+      heroes: '1b6762ae38b7fb3cd775f18f78565813b2cc79cd6ae4a77375ba5f74289fc639',
+      connections: '99edd6ad1db137d703a176924544e66d28fe680f0cae83fa55196d20333b7e21',
+      levels: '4a586bef038c147735e515ec6fa1aaf5e6a0a49e685bf101372e99a9537f0b62',
+      endpoints: '46881fbcc9a710063fabe84ea320f0840bd12c524b8fa0d9b94f086c649eaf99',
+    },
+  },
 ];
+
+// Each admitted batch binds its provider population and the physical JobInfo rows and ranks it can use.
+const PRESENTATION_PROVIDERS = new Map([
+  ['presentation-1-10-25', {
+    path: PRESENTATION_PILOT_PROVIDER, heroes: [1, 10, 25], selection: [1, 3, 10, 25], recordCount: 31,
+    jobs: new Map([
+      [102, [1, 3]], [104, [3, 4]], [201, [45, 2]], [202, [46, 3]], [203, [47, 3]],
+      [206, [50, 4]], [209, [53, 4]], [299, [189, 1]], [302, [191, 3]], [303, [192, 3]], [307, [196, 4]],
+      [401, [252, 2]], [403, [254, 3]], [405, [256, 4]], [602, [325, 3]], [604, [327, 4]],
+      [804, [492, 3]], [809, [497, 4]], [1102, [739, 3]], [1104, [741, 4]],
+    ]),
+  }],
+  ['presentation-11', {
+    path: PRESENTATION_HERO_11_PROVIDER, heroes: [11], selection: [11], recordCount: 6,
+    jobs: new Map([
+      [601, [324, 2]], [102, [1, 3]], [602, [325, 3]], [404, [255, 3]], [604, [327, 4]], [406, [257, 4]],
+    ]),
+  }],
+]);
 
 export function generalMaterialInputs(batches = GENERAL_MATERIAL_BATCHES) {
   const inputs = new Map();
@@ -2548,6 +2583,11 @@ export function generalMaterialInputs(batches = GENERAL_MATERIAL_BATCHES) {
     inputs.set(path, { hash, kind });
   }
   for (const batch of batches) {
+    const presentation = PRESENTATION_PROVIDERS.get(batch.id);
+    if (presentation) {
+      check(batch.groups.length === 1 && batch.groups[0].path === presentation.path
+        && isDeepStrictEqual(batch.groups[0].heroes, presentation.heroes), `Presentation material registration differs for ${batch.id}`);
+    }
     check(!ids.has(batch.id), `Duplicate General material batch ID ${batch.id}`);
     ids.add(batch.id);
     check(!inputs.has(batch.evidencePath), `Duplicate General material evidence path ${batch.evidencePath}`);
@@ -2580,9 +2620,9 @@ function resolveGeneralStatRow(reference, path, packet, array, id, identity, fie
   return row;
 }
 
-function checkPilotProviderHeader(provider) {
-  check(provider.version === 1 && !Object.hasOwn(provider, 'schemaVersion') && Array.isArray(provider.records) && provider.records.length === 31
-    && isDeepStrictEqual(provider.selection?.heroIds, [1, 3, 10, 25]), 'Presentation material provider header differs');
+function checkPresentationProviderHeader(id, config, provider) {
+  check(provider.version === 1 && !Object.hasOwn(provider, 'schemaVersion') && Array.isArray(provider.records) && provider.records.length === config.recordCount
+    && isDeepStrictEqual(provider.selection?.heroIds, config.selection), `Presentation material provider header differs for ${id}`);
   check(isDeepStrictEqual(provider.source, {
     repository: MATERIAL_SOURCE.repository, commit: MATERIAL_SOURCE.commit, commitTree: MATERIAL_SOURCE.tree,
     configDataSubtree: 'b18983f60cb054c2e6e094d64cdb98979211d7fc',
@@ -2593,15 +2633,7 @@ function checkPilotProviderHeader(provider) {
   }
 }
 
-// JobInfo physical row and Rank for each Job referenced by the Presentation pilot.
-const PRESENTATION_JOB_ROWS = new Map([
-  [102, [1, 3]], [104, [3, 4]], [201, [45, 2]], [202, [46, 3]], [203, [47, 3]],
-  [206, [50, 4]], [209, [53, 4]], [299, [189, 1]], [302, [191, 3]], [303, [192, 3]], [307, [196, 4]],
-  [401, [252, 2]], [403, [254, 3]], [405, [256, 4]], [602, [325, 3]], [604, [327, 4]],
-  [804, [492, 3]], [809, [497, 4]], [1102, [739, 3]], [1104, [741, 4]],
-]);
-
-function presentationConnection({ packet, relations, group, heroId, connectionId, sourceField, link, uniqueLink, evidenceRow }) {
+function presentationConnection({ packet, relations, group, heroId, connectionId, sourceField, link, uniqueLink, evidenceRow }, jobRows) {
   const matches = packet.connections.filter(row => row.ID === connectionId);
   const sourceConnection = matches[0];
   check(matches.length === 1 && sourceConnection.IsJobOpen === true
@@ -2619,7 +2651,7 @@ function presentationConnection({ packet, relations, group, heroId, connectionId
     `Presentation material Connection locator attribution differs for ${name}`);
   check(link.jobInfoLocator === `data/configdata/ConfigDataJobInfo.json#[ID=${jobId}]`,
     `Presentation material JobInfo locator attribution differs for ${name}`);
-  const endpoint = PRESENTATION_JOB_ROWS.get(jobId);
+  const endpoint = jobRows.get(jobId);
   check(endpoint, `Presentation material Job endpoint missing for ${name}`);
   return { jobId, sourceConnection, jobEndpoint: { recordIndex: endpoint[0], rank: endpoint[1] } };
 }
@@ -2649,9 +2681,9 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
   const selected = new Set(batch.groups.flatMap(group => group.heroes));
   const statsRows = internalStats.records.filter(row => selected.has(row.heroId));
   check(statsRows.length === batch.counts.levels && ownerRows.length === batch.counts.levels, 'General material owner or stats population differs');
-  const pilot = batch === PRESENTATION_MATERIAL_PILOT;
+  const presentation = PRESENTATION_PROVIDERS.get(batch.id);
   const pendingStats = new Map();
-  if (pilot) {
+  if (presentation) {
     for (const { heroId } of ownerRows) check(selected.has(heroId), `Presentation material unapproved Hero ${heroId}`);
     for (const row of statsRows) {
       const key = `${row.heroId}/${row.jobConnectionId}/${row.jobId}/${row.jobLevelId}`;
@@ -2676,7 +2708,7 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
   let tuples = 0;
   for (const group of batch.groups) {
     const provider = sharedPackets.get(group.path).doc;
-    if (!pilot) check(provider.schemaVersion === 1 && Array.isArray(provider.records), 'General material provider schema differs');
+    if (!presentation) check(provider.schemaVersion === 1 && Array.isArray(provider.records), 'General material provider schema differs');
     for (const heroId of group.heroes) {
       const packets = batch.stats.filter(({ path }) => sharedPackets.get(path).doc.heroInfo.some(row => row.ID === heroId));
       check(packets.length === 1, `General material stats packet selection differs for Hero ${heroId}`);
@@ -2686,7 +2718,7 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
       const ordered = [hero.JobConnection_ID, ...hero.UseableJobConnections_ID];
       check(hero.heroId === heroId && registry.records[hero.registryIndex]?.heroId === heroId,
         `General material HeroInfo identity or connection order differs for Hero ${heroId}`);
-      if (!pilot) {
+      if (!presentation) {
         const providerHero = provider.heroInfo.find(row => row.heroId === heroId);
         check(providerHero?.registryIndex === hero.registryIndex && providerHero.recordIndex === hero.recordIndex
           && providerHero.JobConnection_ID === hero.JobConnection_ID
@@ -2701,8 +2733,8 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
         const uniqueLink = provider.records.filter(row => row.heroId === heroId && row.connectionId === connectionId).length === 1;
         const args = { packet, relations, group, heroId, connectionId, sourceField, link, uniqueLink,
           evidenceRow: evidence.connections[connections.length] };
-        const { jobId, sourceConnection, jobEndpoint } = pilot
-          ? presentationConnection(args)
+        const { jobId, sourceConnection, jobEndpoint } = presentation
+          ? presentationConnection(args, presentation.jobs)
           : generalConnection({ ...args, stat: statsRows[levels.length], path, provider, slot, hero });
         const name = `${heroId}/${connectionId}/${jobId}`;
         const ids = sourceConnection.JobLevels_ID;
@@ -2711,8 +2743,8 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
           const index = levels.length;
           const identity = { heroId, jobConnectionId: connectionId, jobId, jobLevelId };
           const label = `${name}/${jobLevelId}`;
-          const ownerStat = pilot ? pendingStats.get(label) : statsRows[index];
-          if (pilot) check(pendingStats.delete(label), `Presentation material stats identity missing or reused for ${label}`);
+          const ownerStat = presentation ? pendingStats.get(label) : statsRows[index];
+          if (presentation) check(pendingStats.delete(label), `Presentation material stats identity missing or reused for ${label}`);
           check(ownerStat?.heroId === heroId && ownerStat.jobConnectionId === connectionId && ownerStat.jobId === jobId
             && ownerStat.jobLevelId === jobLevelId, `General material stats identity or source level order differs for ${label}`);
           const origin = ownerStat.provenance;
@@ -2745,7 +2777,7 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
       }
     }
   }
-  if (pilot) check(pendingStats.size === 0, 'Presentation material stats rows remain unconsumed');
+  if (presentation) check(pendingStats.size === 0, 'Presentation material stats rows remain unconsumed');
   check(digest(heroRows) === batch.digests.heroes, 'General material Hero order or physical rows differ');
   check(digest(connections) === batch.digests.connections, 'General material connection order, attribution or physical rows differ');
   check(digest(levels) === batch.digests.levels, `General material ordered source tuples or level rows differ for ${batch.id}`);
@@ -2801,7 +2833,9 @@ async function loadAndValidateMaterials(root, sharedPackets, inputs) {
   check(sha256(excerptBytes) === 'a0c15a5514cc29c792e2ef2f3d72cddf151fdeeadd3625ee2aa7707cb615a265', 'Hero 6/8 material Connection excerpt bytes differ');
   const { raw: packetBytes, doc: packet } = sharedPackets.get(PILOT_PACKET.path);
   const nextEvidence = JSON.parse(nextBytes);
-  checkPilotProviderHeader(providers.get(PRESENTATION_PILOT_PROVIDER).doc);
+  for (const [id, config] of PRESENTATION_PROVIDERS) {
+    checkPresentationProviderHeader(id, config, providers.get(config.path).doc);
+  }
   const nextConnections = checkNextMaterialConnections(registry, relations, providers, packet);
   checkMaterialEvidence(nextEvidence, MATERIAL_NEXT5_CONNECTION_ROWS, MATERIAL_NEXT5_ENDPOINTS, 'Next five Heroes');
   const heroIds = new Set(MATERIAL_NEXT5_HEROES.map(hero => hero.heroId));
