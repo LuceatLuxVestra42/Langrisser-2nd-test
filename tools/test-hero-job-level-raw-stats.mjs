@@ -166,7 +166,7 @@ const cli = execFileSync(process.execPath, ['tools/validate-hero-job-level-raw-s
 assert.match(cli, /Hero JobLevel raw stats: PASS \(18 normal JobConnections, 75 JobLevel records/);
 assert.match(cli, /Internal Hero JobLevel raw stats: PASS \(1370 normal JobConnections, 5712 JobLevel records\)/);
 const materialSummary = 'Hero 15 Normal JobLevel raw materials: PASS (6 connections, 25 levels, 73 tuples, 21 endpoints, 6 terminal markers)';
-const totalMaterialSummary = 'Internal Normal JobLevel raw materials: PASS (158 heroes, 852 connections, 3551 levels, 10307 tuples, 53 endpoints, 852 terminal markers)';
+const totalMaterialSummary = 'Internal Normal JobLevel raw materials: PASS (208 heroes, 1090 connections, 4547 levels, 13183 tuples, 53 endpoints, 1090 terminal markers)';
 assert.deepEqual(cli.trimEnd().split('\n').slice(0, 2), [
   'Hero JobLevel raw stats: PASS (18 normal JobConnections, 75 JobLevel records; public projection remains Heroes 6/8 only; no derived stats)',
   'Internal Hero JobLevel raw stats: PASS (1370 normal JobConnections, 5712 JobLevel records)',
@@ -248,6 +248,7 @@ const hero4Presentation = 'evidence/source/jobs/hero-job-connection-presentation
 const generalMaterialEvidence = 'evidence/source/configdata/hero-normal-job-level-materials-raw-general-17-84.v1.json';
 const secondGeneralEvidence = 'evidence/source/configdata/hero-normal-job-level-materials-raw-general-85-139.v1.json';
 const thirdGeneralEvidence = 'evidence/source/configdata/hero-normal-job-level-materials-raw-general-140-99201.v1.json';
+const fourthGeneralEvidence = 'evidence/source/configdata/hero-normal-job-level-materials-raw-general-99202-99251.v1.json';
 const sharedGeneralProvider = 'evidence/source/jobs/hero-job-connection-normal-80-112.v1.json';
 const generalProvider = 'evidence/source/jobs/hero-job-connection-normal-17-21.v1.json';
 const sliceProvider = 'evidence/source/jobs/hero-job-connection-slice.v1.json';
@@ -369,6 +370,7 @@ try {
     [nextMaterialEvidence, 'Next five Heroes material evidence bytes differ'],
     [generalMaterialEvidence, `General material evidence bytes differ for ${generalMaterialEvidence}`],
     [sharedGeneralProvider, `General material provider bytes differ for ${sharedGeneralProvider}`],
+    [thirdGeneralEvidence, `General material evidence bytes differ for ${thirdGeneralEvidence}`],
   ]) {
     const priorEvidenceBytes = await readFile(resolve(root, path));
     const spacedEvidence = Buffer.concat([priorEvidenceBytes, Buffer.from([0x20])]);
@@ -527,9 +529,21 @@ try {
     assert.deepEqual(source.materials, other.materials);
     source.provenance = other.provenance;
   }, 'General material owner evidence locator differs for 140/1400/244/14001');
+  await mutateMaterials(materialOwner, data => { data.records.length = 3551; }, 'General material owner or stats population differs');
+  await mutateMaterials(materialOwner, data => {
+    const source = data.records.find(row => row.jobLevelId === 9925101);
+    const other = data.records.find(row => row.jobLevelId === 9924901);
+    assert.deepEqual(source.materials, other.materials);
+    source.provenance = other.provenance;
+  }, 'General material owner evidence locator differs for 99251/992510/1089/9925101');
+  await mutateMaterials(internalCanonical, data => {
+    const source = data.records.find(row => row.jobLevelId === 9925101);
+    const other = data.records.find(row => row.jobLevelId === 9924901);
+    source.provenance.jobLevel = other.provenance.jobLevel;
+  }, 'General material stats jobLevel pointer attribution differs for 99251/992510/1089/9925101');
   await mutateMaterials(materialOwner, data => { data.records.pop(); }, 'General material owner or stats population differs');
   await mutateMaterials(materialOwner, data => { data.records.push(data.records.at(-1)); }, 'General material owner has unexpected trailing rows');
-  for (const path of [materialOwner, materialEvidence, leonLanaEvidence, nextMaterialEvidence, generalMaterialEvidence, secondGeneralEvidence, thirdGeneralEvidence]) {
+  for (const path of [materialOwner, materialEvidence, leonLanaEvidence, nextMaterialEvidence, generalMaterialEvidence, secondGeneralEvidence, thirdGeneralEvidence, fourthGeneralEvidence]) {
     await unlink(resolve(scratch, path));
     rejectMaterialCli(`ENOENT: no such file or directory, open '${resolve(scratch, path)}'`);
     await copyFile(resolve(root, path), resolve(scratch, path));
