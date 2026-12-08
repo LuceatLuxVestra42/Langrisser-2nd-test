@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { copyFile, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { isHero15TerminalMaterialLevel, loadAndValidateInternalJobLevelRawStats, validateHero15JobLevelRawStats, validateHeroJobLevelRawStats } from './validate-hero-job-level-raw-stats.mjs';
+import { generalMaterialInputs, isHero15TerminalMaterialLevel, loadAndValidateInternalJobLevelRawStats, validateHero15JobLevelRawStats, validateHeroJobLevelRawStats } from './validate-hero-job-level-raw-stats.mjs';
 import { load as loadHero15JobLevels, render as renderHero15JobLevels, OUTPUT as hero15JobLevelOutput } from './hero-15-job-level-internal.mjs';
 import { projectHeroJobLevelSourceStats } from './generate.mjs';
 import { extractFunction } from './test-app-function-source.mjs';
@@ -166,7 +166,7 @@ const cli = execFileSync(process.execPath, ['tools/validate-hero-job-level-raw-s
 assert.match(cli, /Hero JobLevel raw stats: PASS \(18 normal JobConnections, 75 JobLevel records/);
 assert.match(cli, /Internal Hero JobLevel raw stats: PASS \(1370 normal JobConnections, 5712 JobLevel records\)/);
 const materialSummary = 'Hero 15 Normal JobLevel raw materials: PASS (6 connections, 25 levels, 73 tuples, 21 endpoints, 6 terminal markers)';
-const totalMaterialSummary = 'Internal Normal JobLevel raw materials: PASS (58 heroes, 322 connections, 1331 levels, 3847 tuples, 53 endpoints, 322 terminal markers)';
+const totalMaterialSummary = 'Internal Normal JobLevel raw materials: PASS (108 heroes, 594 connections, 2469 levels, 7161 tuples, 53 endpoints, 594 terminal markers)';
 assert.deepEqual(cli.trimEnd().split('\n').slice(0, 2), [
   'Hero JobLevel raw stats: PASS (18 normal JobConnections, 75 JobLevel records; public projection remains Heroes 6/8 only; no derived stats)',
   'Internal Hero JobLevel raw stats: PASS (1370 normal JobConnections, 5712 JobLevel records)',
@@ -246,18 +246,32 @@ const leonLanaEvidence = 'evidence/source/configdata/hero-6-8-normal-job-level-m
 const nextMaterialEvidence = 'evidence/source/configdata/hero-3-4-5-7-9-normal-job-level-materials-raw.v1.json';
 const hero4Presentation = 'evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json';
 const generalMaterialEvidence = 'evidence/source/configdata/hero-normal-job-level-materials-raw-general-17-84.v1.json';
+const secondGeneralEvidence = 'evidence/source/configdata/hero-normal-job-level-materials-raw-general-85-139.v1.json';
+const sharedGeneralProvider = 'evidence/source/jobs/hero-job-connection-normal-80-112.v1.json';
 const generalProvider = 'evidence/source/jobs/hero-job-connection-normal-17-21.v1.json';
 const sliceProvider = 'evidence/source/jobs/hero-job-connection-slice.v1.json';
 const materialConnectionExcerpt = 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-5-6-8.json';
 const materialOwner = 'canonical/hero-job-level-materials-raw-internal.v1.json';
 const materialProvider = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
 const materialRelationPath = 'canonical/hero-job-relations.v1.json';
+// Registration conflicts must be rejected before reading any files.
+const firstRegistration = { id: 'first', evidencePath: 'first.json', groups: [{ path: 'provider', hash: 'common', heroes: [1] }], stats: [] };
+const secondRegistration = { id: 'second', evidencePath: 'second.json', groups: [{ path: 'provider', hash: 'common', heroes: [2] }], stats: [] };
+assert.equal(generalMaterialInputs([firstRegistration, secondRegistration]).size, 3);
+for (const [change, diagnostic] of [
+  [{ id: 'first' }, /Duplicate General material batch ID/],
+  [{ evidencePath: 'first.json' }, /Duplicate General material evidence path/],
+  [{ groups: firstRegistration.groups }, /Duplicate General material Hero/],
+  [{ groups: [{ path: 'provider', hash: 'conflict', heroes: [2] }] }, /Conflicting General material input pin/],
+]) {
+  assert.throws(() => generalMaterialInputs([firstRegistration, { ...secondRegistration, ...change }]), diagnostic);
+  rejected++;
+}
 const scratch = await mkdtemp(join(tmpdir(), 'raw-joblevel-'));
 try {
-  for (const path of [internalCanonical, internalEvidence, nextEvidence, thirtyEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence, eighthEvidence, ninthEvidence, lanceEvidence, lanceAdvancement, lanceTalent, 'canonical/hero-job-level-raw-stats.v1.json',
+  for (const path of new Set([internalCanonical, internalEvidence, nextEvidence, thirtyEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence, eighthEvidence, ninthEvidence, lanceEvidence, lanceAdvancement, lanceTalent, 'canonical/hero-job-level-raw-stats.v1.json',
     'canonical/hero-identities.v1.json', materialRelationPath, materialEvidence, materialOwner, materialProvider, leonLanaEvidence, sliceProvider,
-    generalMaterialEvidence, generalProvider, 'evidence/source/jobs/hero-job-connection-normal-22-24-30-31-34-36-38-39.v1.json',
-    'evidence/source/jobs/hero-job-connection-normal-41-79.v1.json', 'evidence/source/jobs/hero-job-connection-normal-80-112.v1.json',
+    ...generalMaterialInputs().keys(),
     nextMaterialEvidence, hero4Presentation, 'evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json',
     'evidence/source/jobs/hero-job-connection-presentation-hero-7.v1.json', 'evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json',
     'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-6-8-raw-stats.source-manifest.v1.json',
@@ -267,7 +281,7 @@ try {
     'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-15-raw-stats.source-manifest.v1.json',
     'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-15-raw-stats.v1.json',
     'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-15-job-level-raw-stats.v1.json',
-    'evidence/source/configdata/ConfigDataJobInfo.records-hero-15-job-level-raw-stats.v1.json']) {
+    'evidence/source/configdata/ConfigDataJobInfo.records-hero-15-job-level-raw-stats.v1.json'])) {
     const target = resolve(scratch, path);
     await mkdir(dirname(target), { recursive: true });
     await copyFile(resolve(root, path), target);
@@ -352,6 +366,8 @@ try {
     [materialEvidence, 'Hero 15 material evidence bytes differ'],
     [leonLanaEvidence, 'Hero 6/8 material evidence bytes differ'],
     [nextMaterialEvidence, 'Next five Heroes material evidence bytes differ'],
+    [generalMaterialEvidence, `General material evidence bytes differ for ${generalMaterialEvidence}`],
+    [sharedGeneralProvider, `General material provider bytes differ for ${sharedGeneralProvider}`],
   ]) {
     const priorEvidenceBytes = await readFile(resolve(root, path));
     const spacedEvidence = Buffer.concat([priorEvidenceBytes, Buffer.from([0x20])]);
@@ -473,7 +489,39 @@ try {
     [row.Materials[0], row.Materials[1]] = [row.Materials[1], row.Materials[0]];
   }, 'General material ordered source tuples or owner attribution differ for 17/171/702/1711');
   await mutateMaterials(materialOwner, data => { data.records.length = 204; }, 'General material owner or stats population differs');
-  for (const path of [materialOwner, materialEvidence, leonLanaEvidence, nextMaterialEvidence, generalMaterialEvidence]) {
+  await mutateMaterials(sharedGeneralProvider, data => {
+    const row = data.records.find(row => row.heroId === 85 && row.connectionId === 851);
+    assert.equal(row.sourceArrayIndex, 0);
+    row.sourceArrayIndex = 1;
+  }, 'General material usable sourceArrayIndex differs for 85/851');
+  await mutateMaterials(materialOwner, data => {
+    const row = data.records[1331];
+    assert.equal(row.jobLevelId, 8501);
+    assert.equal(row.provenance, secondGeneralEvidence + '#/levels/0');
+    row.provenance = generalMaterialEvidence + '#/levels/0';
+  }, 'General material owner evidence locator differs for 85/850/360/8501');
+  await mutateMaterials(materialOwner, data => {
+    const source = data.records.find(row => row.jobLevelId === 8511);
+    const other = data.records.find(row => row.jobLevelId === 8521);
+    assert.deepEqual(source.materials, other.materials);
+    source.provenance = other.provenance;
+  }, 'General material owner evidence locator differs for 85/851/1025/8511');
+  const alteredEvidence = await json(secondGeneralEvidence);
+  const alteredOwner = await json(materialOwner);
+  const firstLevel = alteredEvidence.levels[0];
+  assert.deepEqual([firstLevel.heroId, firstLevel.jobConnectionId, firstLevel.jobId, firstLevel.ID, firstLevel.recordIndex], [85, 850, 360, 8501, 2490]);
+  assert.deepEqual(firstLevel.Materials, [{ GoodsType: 5, Id: 3, Count: 3 }]);
+  assert.deepEqual(alteredOwner.records[1331].materials, firstLevel.Materials);
+  firstLevel.Materials[0].Count = 4;
+  alteredOwner.records[1331].materials[0].Count = 4;
+  await writeFile(resolve(scratch, secondGeneralEvidence), JSON.stringify(alteredEvidence));
+  await writeFile(resolve(scratch, materialOwner), JSON.stringify(alteredOwner));
+  rejectMaterialCli('General material ordered source tuples or level rows differ for 85-139');
+  for (const path of [secondGeneralEvidence, materialOwner]) await copyFile(resolve(root, path), resolve(scratch, path));
+  await mutateMaterials(materialOwner, data => { data.records.length = 1331; }, 'General material owner or stats population differs');
+  await mutateMaterials(materialOwner, data => { data.records.pop(); }, 'General material owner or stats population differs');
+  await mutateMaterials(materialOwner, data => { data.records.push(data.records.at(-1)); }, 'General material owner has unexpected trailing rows');
+  for (const path of [materialOwner, materialEvidence, leonLanaEvidence, nextMaterialEvidence, generalMaterialEvidence, secondGeneralEvidence]) {
     await unlink(resolve(scratch, path));
     rejectMaterialCli(`ENOENT: no such file or directory, open '${resolve(scratch, path)}'`);
     await copyFile(resolve(root, path), resolve(scratch, path));
