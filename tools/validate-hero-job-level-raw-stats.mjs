@@ -1941,7 +1941,7 @@ async function validateInternalStatsFromCheckout(root, sharedPackets) {
 const MATERIAL_OWNER_PATH = 'canonical/hero-job-level-materials-raw-internal.v1.json';
 const MATERIAL_EVIDENCE_PATH = 'evidence/source/configdata/hero-15-normal-job-level-materials-raw.v1.json';
 const MATERIAL_RELATION_PATH = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
-const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, for Hero 11, for Heroes 12 and 55, and for Heroes 13, 14, and 26.';
+const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, for Hero 11, for Heroes 12 and 55, for Heroes 13, 14, and 26, for Heroes 27 and 67, for Heroes 29, 33, 37, 40, 56, and 89, and for Hero 60.';
 const MATERIAL_SOURCE = {
   repository: PIN.repository, commit: PIN.commit, tree: '08e1e6c2773730e60b258940e31494f68d65f86a',
   files: {
@@ -2602,6 +2602,36 @@ const GENERAL_MATERIAL_BATCHES = [
     counts: { heroes: 1, connections: 6, levels: 25, tuples: 73, endpoints: 29, terminals: 6 },
     digests: { heroes: '76c8eb41e7f07499f3208e0e09b66b586e5b1810fcd954a79bf7b7cd669b4b11', connections: '0338801f57492557c38ad91b05b8144544b262016e9a18687c113304caec6c28', levels: '43d1c152f8967e1dc76b6fb3fc8cc54c6a36a5dbe0cacbfe309592c5631c4b69', endpoints: '005a7ad7366880d433c83df2c1b19fb29efaa1f810286f77698bd8bab9ae135f' },
   },
+  {
+    id: 'presentation-27-67',
+    evidenceHash: '3cbee8fc73ed989976bc5a28e1ca854d75d7beb265913e35b0968ddb17ded6bf',
+    prefixHash: 'c8f105a47e6cb78e9a84c14bbe21fac1d6ada3c103a8c9bbe5720a65a9aede60',
+    evidencePath: 'evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-27-67.v1.json',
+    groups: [{ path: 'evidence/source/jobs/hero-job-connection-presentation-heroes-27-67.v1.json', hash: 'fe944dc906836da5fa921e40e3479f89636bad10a636f586359d0b2caa53c342', heroes: [27, 67] }],
+    stats: [{ path: NEXT_THIRTY_PACKET.path, hash: 'b2dab78c2df56ab39419d5d5e52a2ac8639e0ca39d5dffcd7592c88604d4c633' }, { path: NEXT_THIRTY_B_PACKET.path, hash: '88cd1ef45a97b50043829780e625e7d6be8c71f5931b7edfe939257ea035ae02' }],
+    counts: { heroes: 2, connections: 12, levels: 50, tuples: 146, endpoints: 34, terminals: 12 },
+    digests: { heroes: '0cc4e2ed40708beba48ecddbb1b3e32a73e3f5a92cb577e58d8bfd5650c83e47', connections: '60113fe159f1c52fa43d5420d4734157e9cc96f9998e106ea4336acc191e135c', levels: 'd36af61bddb367ca9770bd6409222f32cfdad91479fdeeeed6eebdc3b733e630', endpoints: '88b814c63fa68983548e5cd07dec7c9e0883ae8d8d8634e71c23c6f6aa9a48f0' },
+  },
+  {
+    id: 'presentation-29-33-37-40-56-89',
+    evidenceHash: '31b522ac49224d0912e08c431d0ef164301ab2e507e3a1166951c609e4803b9d',
+    prefixHash: '42453f0f4f68b77b17323e630862d093694816701cc5cfc65b0edf81e617d1eb',
+    evidencePath: 'evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-29-33-37-40-56-89.v1.json',
+    groups: [{ path: 'evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json', hash: 'dca648deaf3a17a90048388cda3a06a18df061578934608b152ad63849d25c41', heroes: [29, 33, 37, 40, 56, 89] }],
+    stats: [{ path: NEXT_THIRTY_PACKET.path, hash: 'b2dab78c2df56ab39419d5d5e52a2ac8639e0ca39d5dffcd7592c88604d4c633' }, { path: NEXT_THIRTY_B_PACKET.path, hash: '88cd1ef45a97b50043829780e625e7d6be8c71f5931b7edfe939257ea035ae02' }, { path: NEXT_FIFTY_PACKET.path, hash: 'c25cba21c24ce9c205cac08d52b61a5d3a23722b08e5a46514c9e1c79d320470' }],
+    counts: { heroes: 6, connections: 35, levels: 146, tuples: 426, endpoints: 53, terminals: 35 },
+    digests: { heroes: '28e51abb9476465724a35d51fae2379ffbb671c715960f3e87d38fd4231f8adc', connections: '14088570eb699a08a5351fdf33cb2c3d4b3e88ca78a874c18d9cec77fd54bcff', levels: '2307007a468be36726ba7584fa4efc852b06d38216b8b06f204dc57ceeef17df', endpoints: '0fe5e33c7d377a2740c01fdf2f16746a53c544b046880f0fce459350e74ae743' },
+  },
+  {
+    id: 'presentation-60',
+    evidenceHash: '931ba809ca931e04108dd5619e894ee903f443519befb6a5171418035ed8a204',
+    prefixHash: 'e25ce18243bd04d20906e045ea9ef22029cec755cff5bf1d15d0592760ee3043',
+    evidencePath: 'evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-60.v1.json',
+    groups: [{ path: 'evidence/source/jobs/hero-job-connection-presentation-hero-60.v1.json', hash: 'dceb945bed2e17393d7537d8d4cd95e280c1df858ddc7a3d46ee4e6a8e77d24e', heroes: [60] }],
+    stats: [{ path: NEXT_THIRTY_B_PACKET.path, hash: '88cd1ef45a97b50043829780e625e7d6be8c71f5931b7edfe939257ea035ae02' }],
+    counts: { heroes: 1, connections: 6, levels: 25, tuples: 73, endpoints: 24, terminals: 6 },
+    digests: { heroes: 'baa96ac5e7dc10325c82e888f7fc0fd2dc14afc886af4936a167af976517f148', connections: '6a90109348ce33ca86a976633b99c16b43ad44bc5db4d1be0171503be91fe4ef', levels: 'aeda948ee7bc93f19f6fcae44388eee7cc02e550fc37c36ab45aa407eb42039f', endpoints: 'b039d0fb2388a1963359b45898647e38e2499357b00a3e2ae61b037263614eb9' },
+  },
 ];
 
 // Each admitted batch binds its provider population and the physical JobInfo rows and ranks it can use.
@@ -2639,6 +2669,18 @@ const PRESENTATION_PROVIDERS = new Map([
   ['presentation-26', {
     path: 'evidence/source/jobs/hero-job-connection-presentation-hero-26.v1.json', heroes: [26], selection: [26], recordCount: 6,
     jobs: new Map([[402, [253, 2]], [603, [326, 3]], [404, [255, 3]], [351, [198, 3]], [605, [328, 4]], [406, [257, 4]]]),
+  }],
+  ['presentation-27-67', {
+    path: 'evidence/source/jobs/hero-job-connection-presentation-heroes-27-67.v1.json', heroes: [27, 67], selection: [27, 67], recordCount: 12,
+    jobs: new Map([[301, [190, 2]], [302, [191, 3]], [1103, [740, 3]], [202, [46, 3]], [306, [195, 4]], [1105, [742, 4]], [1101, [738, 2]], [602, [325, 3]], [502, [304, 3]], [604, [327, 4]]]),
+  }],
+  ['presentation-29-33-37-40-56-89', {
+    path: 'evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json', heroes: [29, 33, 37, 40, 56, 89], selection: [9, 29, 33, 37, 40, 56, 89], recordCount: 41,
+    jobs: new Map([[802, [490, 2]], [803, [491, 3]], [815, [503, 3]], [351, [198, 3]], [814, [502, 4]], [352, [199, 4]], [101, [0, 2]], [807, [495, 3]], [103, [2, 3]], [105, [4, 4]], [812, [500, 4]], [1201, [814, 2]], [1202, [815, 3]], [1203, [816, 3]], [1204, [817, 3]], [1205, [818, 4]], [1206, [819, 4]], [1207, [820, 4]], [201, [45, 2]], [102, [1, 3]], [202, [46, 3]], [302, [191, 3]], [204, [48, 4]], [711, [385, 3]], [805, [493, 3]], [712, [386, 4]], [808, [496, 4]], [219, [63, 2]], [220, [64, 3]], [829, [517, 3]], [221, [65, 4]], [830, [518, 4]]]),
+  }],
+  ['presentation-60', {
+    path: 'evidence/source/jobs/hero-job-connection-presentation-hero-60.v1.json', heroes: [60], selection: [60], recordCount: 6,
+    jobs: new Map([[601, [324, 2]], [213, [57, 3]], [602, [325, 3]], [1103, [740, 3]], [214, [58, 4]], [604, [327, 4]]]),
   }],
 ]);
 
