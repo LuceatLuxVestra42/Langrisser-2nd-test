@@ -12,7 +12,10 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const cli = 'tools/validate-hero16-fetter-74-75-materials-internal.mjs';
 const owner = 'canonical/hero-fetter-levelup-materials-raw-internal.v1.json';
 const evidence = 'evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json';
-const success = 'Hero 16 Fetter 74/75 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 1 reused, 5 new)\n';
+const leonLana = 'evidence/source/bonds/hero6-8-fetter-1-3-levelup-materials-raw.v1.json';
+const excerpt = 'evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json';
+const success = 'Hero 16 Fetter 74/75 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 1 reused, 5 new)\n' +
+  'Heroes 6/8 Fetter 1–3 internal raw materials: PASS (6 Fetter endpoints; 100 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\n';
 function run(cwd) {
   const result = spawnSync(process.execPath, [cli], {cwd, encoding:'utf8'});
   if (result.error) throw result.error;
@@ -39,7 +42,7 @@ const keyGroups = readLanceKeyDisplay({
 assert.deepEqual(keyGroups.map(g => g.totals.map(([id]) => id)), [[3200,3201],[3200,3201,3202],[3201,3202,3203]]);
 
 const fixture = mkdtempSync(join(tmpdir(), 'hero16-fetter-materials-'));
-const paths = [cli,owner,evidence,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
+const paths = [cli,owner,evidence,leonLana,excerpt,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
 function restore(path) {
   copyFileSync(join(root,path), join(fixture,path));
 }
@@ -84,6 +87,27 @@ try {
     [evidence, d => { d.records[0].materials[0].value.Count++; }]);
   reject('Hero 16 Fetter reused ItemInfo 3203 locator mismatch',
     [owner, d => { d.reusedItemEndpoint = materialPath + '#/itemEndpoints/2'; }]);
+  reject('Hero 6 Fetter HeroInformation_ID foreign key mismatch: expected 6, got 8',
+    [leonLana, d => { d.heroInfo[0].HeroInformation_ID = 8; }]);
+  reject('Hero 6 Fetter 21 evidence owner attribution mismatch',
+    [owner, d => { d.records[2].provenance = d.records[5].provenance; }]);
+  reject('Hero 6 Fetter 21 frozen physical row mismatch',
+    [leonLana, d => { d.records[0].sourceRecordLocator = d.records[3].sourceRecordLocator; }]);
+  reject('Hero 8 Fetter 31 source slot mismatch',
+    [leonLana, d => { d.records[3].heroFetterSlot = 1; }]);
+  reject('Heroes 6/8 Fetter approved record population mismatch',
+    [leonLana, d => { d.records.pop(); }]);
+  reject('Hero 6 Fetter 22 identity mismatch',
+    [leonLana, d => { d.records[1] = d.records[0]; }]);
+  reject('Hero 6 Fetter 21 identity mismatch',
+    [owner, d => { [d.records[2],d.records[5]] = [d.records[5],d.records[2]]; }]);
+  reject('Hero 6 Fetter 21 source order mismatch',
+    [leonLana, d => { const rows = d.records[0].materials; [rows[0],rows[1]] = [rows[1],rows[0]]; }]);
+  reject('Heroes 6/8 Fetter ordered tuples differ from frozen source',
+    [owner, d => { d.records[2].LevelUpMaterials[0].Count++; }],
+    [leonLana, d => { d.records[0].materials[0].value.Count++; }]);
+  reject('Hero 6/8 Fetter reused ItemInfo 3200 locator mismatch',
+    [leonLana, d => { d.reusedItemEndpoints[0].ownerLocator = d.reusedItemEndpoints[1].ownerLocator; }]);
   writeFileSync(join(fixture,evidence), Buffer.concat([readFileSync(join(root,evidence)),Buffer.from(' ')]));
   const bytes = run(fixture);
   assert.equal(bytes.status, 1);
