@@ -1789,11 +1789,12 @@ const LANCE_RELATION_HASHES = new Map([
   [LANCE_TALENT, '97e03748acffe3ffcdd52b44c488f421bb7e15ac49b2affb15029ebbdb393cb9'],
 ]);
 
-async function loadLanceRelationEvidence(root) {
+async function loadLanceRelationEvidence(root, sharedPackets) {
   const documents = new Map();
   for (const path of LANCE_RELATION_HASHES.keys()) {
-    const bytes = await readFile(resolve(root, path));
-    const doc = JSON.parse(bytes);
+    const shared = sharedPackets?.get(path);
+    const bytes = shared?.raw ?? await readFile(resolve(root, path));
+    const doc = shared?.doc ?? JSON.parse(bytes);
     check(doc.repository === PIN.repository && doc.commit === PIN.commit, 'Lance relation source mismatch for ' + path);
     check(doc.hero?.ID === 16 && doc.hero.recordIndex === 15 && doc.hero.JobConnection_ID === 160
       && Array.isArray(doc.connections), 'Lance relation Hero mismatch for ' + path);
@@ -1929,7 +1930,7 @@ async function validateInternalStatsFromCheckout(root, sharedPackets) {
   let connectionCount = 0;
   for (const packet of INTERNAL_PACKETS) {
     const evidence = await json(packet.path);
-    const lanceDocuments = packet === LANCE_PACKET ? await loadLanceRelationEvidence(root) : undefined;
+    const lanceDocuments = packet === LANCE_PACKET ? await loadLanceRelationEvidence(root, sharedPackets) : undefined;
     const rows = validateInternalPacket(packet, evidence, registry, relations, usedLevelIds, lanceDocuments);
     expected.push(...rows);
     connectionCount += evidence.connections.length;
@@ -1941,7 +1942,7 @@ async function validateInternalStatsFromCheckout(root, sharedPackets) {
 const MATERIAL_OWNER_PATH = 'canonical/hero-job-level-materials-raw-internal.v1.json';
 const MATERIAL_EVIDENCE_PATH = 'evidence/source/configdata/hero-15-normal-job-level-materials-raw.v1.json';
 const MATERIAL_RELATION_PATH = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
-const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, for Hero 11, for Heroes 12 and 55, for Heroes 13, 14, and 26, for Heroes 27 and 67, for Heroes 29, 33, 37, 40, 56, and 89, for Hero 60, and the approved archived-subset Presentation Normal batch for Heroes 28, 32, 52, and 53.';
+const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, for Hero 11, for Heroes 12 and 55, for Heroes 13, 14, and 26, for Heroes 27 and 67, for Heroes 29, 33, 37, 40, 56, and 89, for Hero 60, the approved archived-subset Presentation Normal batch for Heroes 28, 32, 52, and 53, and the approved split-authority Normal batch for Hero 16.';
 const MATERIAL_SOURCE = {
   repository: PIN.repository, commit: PIN.commit, tree: '08e1e6c2773730e60b258940e31494f68d65f86a',
   files: {
@@ -2423,6 +2424,21 @@ const ARCHIVED_SUBSETS = {
     hash: '787cff2c111c85c77cdfc76436f3da8f9ebadb5d728cc62c97d390632ab4dc65' },
 };
 
+const LANCE_MATERIAL_BATCH = {
+  id: 'lance-16-split',
+  evidencePath: 'evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json',
+  groups: [{ heroes: [16] }],
+  jobs: new Map([[401, [252, 2]], [403, [254, 3]], [302, [191, 3]], [202, [46, 3]], [405, [256, 4]], [306, [195, 4]]]),
+  stats: [{ path: LANCE_PACKET.path, hash: '0c65b5435753524d736564264ecc13304a782a987118cfd977482f19b5bf5728' }],
+  counts: { heroes: 1, connections: 6, levels: 25, tuples: 73, endpoints: 29, terminals: 6 },
+  digests: {
+    heroes: '51d609cb77388c05e7330d4bd74da24b2ca3c7f2a6319c144bcac29042e8602b',
+    connections: '0aa2d50f4542b028ef554a5c7dc7d9b55b896284884e7edab477c078346184ab',
+    levels: 'c395e37cc912505c168071ef1fafe28fbc99e16df40c77271c7dd5440cb8db0d',
+    endpoints: 'bf572fbb28d8056a0db1d6654a6b5fbaca6e6a3c54e538509d35e4275182bdf1',
+  },
+};
+
 const GENERAL_MATERIAL_BATCHES = [
   {
     id: '17-84',
@@ -2646,6 +2662,8 @@ const GENERAL_MATERIAL_BATCHES = [
   },
   {
     id: ARCHIVED_BATCH_ID,
+    prefixHash: '2350e74db2ab738f810c8cf1664f2bdedd188cffe1233802533adcfcf0466a70',
+    evidenceHash: '209ed053e7e04b8d257c104729fa06b93254626d937e58234aea4f35fc3c610c',
     evidencePath: 'evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-archived-28-32-52-53.v1.json',
     groups: [{ path: ARCHIVED_PROVIDER, hash: 'e895819005bfa176d0ca653d4d2a67e9f5db2efb3f16e91c4d7faf4503c4ce11', heroes: ARCHIVED_HEROES }],
     stats: [{ path: NEXT_THIRTY_PACKET.path, hash: 'b2dab78c2df56ab39419d5d5e52a2ac8639e0ca39d5dffcd7592c88604d4c633' }],
@@ -2657,6 +2675,7 @@ const GENERAL_MATERIAL_BATCHES = [
       endpoints: '658258e0f7bbd1f1331a3f5542ea17c72f7b6b0343c606eb61f1777376f6d813',
     },
   },
+  LANCE_MATERIAL_BATCH,
 ];
 
 // Each admitted batch binds its provider population and the physical JobInfo rows and ranks it can use.
@@ -2736,8 +2755,12 @@ export function generalMaterialInputs(batches = GENERAL_MATERIAL_BATCHES) {
     ids.add(batch.id);
     check(!inputs.has(batch.evidencePath), `Duplicate General material evidence path ${batch.evidencePath}`);
     register(batch.evidencePath, batch.evidenceHash, 'evidence');
+    if (batch.id === LANCE_MATERIAL_BATCH.id) {
+      check(batch === LANCE_MATERIAL_BATCH, 'Lance material split registration differs');
+      for (const [path, hash] of LANCE_RELATION_HASHES) register(path, hash, 'provider');
+    }
     for (const group of batch.groups) {
-      register(group.path, group.hash, 'provider');
+      if (batch !== LANCE_MATERIAL_BATCH) register(group.path, group.hash, 'provider');
       for (const heroId of group.heroes) {
         check(!heroes.has(heroId), `Duplicate General material Hero ${heroId}`);
         heroes.add(heroId);
@@ -2860,17 +2883,54 @@ function generalConnection({ stat, path, packet, relations, group, provider, lin
   return { jobId, sourceConnection, jobEndpoint };
 }
 
-function validateGeneralMaterials(batch, { sharedPackets, registry, relations, internalStats, evidence, ownerRows }) {
+function lanceMaterialConnection({ packet, relations, connectionId, evidenceRow }, documents) {
+  const matches = packet.connections.filter(row => row.ID === connectionId);
+  const sourceConnection = matches[0];
+  check(matches.length === 1 && sourceConnection.IsJobOpen === true && LANCE_PACKET.relationPointers.has(connectionId)
+    && isDeepStrictEqual(evidenceRow, { ID: connectionId, recordIndex: sourceConnection.recordIndex }),
+  `Lance material source connection attribution differs for ${connectionId}`);
+  const jobId = sourceConnection.Job_ID;
+  const links = relations.records.filter(row => row.heroId === 16 && row.jobId === jobId);
+  check(links.length === 1, `Lance material canonical relation differs for ${connectionId}`);
+  const provenance = links[0].provenance;
+  try {
+    validateLanceRelation(provenance, sourceConnection, documents);
+  } catch (cause) {
+    const authorityError = /^Hero JobLevel raw stats validation failed: (Lance relation (?:evidence path|pointer format|parent row|pointer index) mismatch for \d+)$/;
+    const diagnostic = cause instanceof Error && authorityError.exec(cause.message);
+    if (!diagnostic) throw cause;
+    throw new Error('Normal JobLevel materials Lance split authority: ' + diagnostic[1], { cause });
+  }
+  const endpoint = LANCE_MATERIAL_BATCH.jobs.get(jobId);
+  check(endpoint, `Lance material Job endpoint missing for ${connectionId}`);
+  return { jobId, sourceConnection, jobEndpoint: { recordIndex: endpoint[0], rank: endpoint[1] }, authority: [provenance] };
+}
+
+function materialConnection(args, presentation, sharedPackets, batch, lanceDocuments) {
+  if (lanceDocuments) return lanceMaterialConnection(args, lanceDocuments);
+  const { provider, group, heroId, connectionId } = args;
+  const matches = provider.records.filter(row => row.heroId === heroId && row.connectionId === connectionId);
+  const link = matches[0];
+  const providerArgs = { ...args, link, uniqueLink: matches.length === 1 };
+  const result = presentation
+    ? presentationConnection(providerArgs, presentation.jobs, batch.id === ARCHIVED_BATCH_ID ? sharedPackets : undefined)
+    : generalConnection(providerArgs);
+  return { ...result, authority: [group.path, provider.records.indexOf(link)] };
+}
+
+function validateGeneralMaterials(batch, { sharedPackets, registry, relations, internalStats, evidence, ownerRows, lanceDocuments }) {
   const selected = new Set(batch.groups.flatMap(group => group.heroes));
   const statsRows = internalStats.records.filter(row => selected.has(row.heroId));
   check(statsRows.length === batch.counts.levels && ownerRows.length === batch.counts.levels, 'General material owner or stats population differs');
   const presentation = PRESENTATION_PROVIDERS.get(batch.id);
+  const keyed = Boolean(presentation || lanceDocuments);
+  const keyedLabel = lanceDocuments ? 'Lance' : 'Presentation';
   const pendingStats = new Map();
-  if (presentation) {
-    for (const { heroId } of ownerRows) check(selected.has(heroId), `Presentation material unapproved Hero ${heroId}`);
+  if (keyed) {
+    for (const { heroId } of ownerRows) check(selected.has(heroId), `${keyedLabel} material unapproved Hero ${heroId}`);
     for (const row of statsRows) {
       const key = `${row.heroId}/${row.jobConnectionId}/${row.jobId}/${row.jobLevelId}`;
-      check(!pendingStats.has(key), `Duplicate Presentation material stats identity ${key}`);
+      check(!pendingStats.has(key), `Duplicate ${keyedLabel} material stats identity ${key}`);
       pendingStats.set(key, row);
     }
   }
@@ -2890,8 +2950,8 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
   let terminals = 0;
   let tuples = 0;
   for (const group of batch.groups) {
-    const provider = sharedPackets.get(group.path).doc;
-    if (!presentation) check(provider.schemaVersion === 1 && Array.isArray(provider.records), 'General material provider schema differs');
+    const provider = lanceDocuments ? undefined : sharedPackets.get(group.path).doc;
+    if (!keyed) check(provider.schemaVersion === 1 && Array.isArray(provider.records), 'General material provider schema differs');
     for (const heroId of group.heroes) {
       const packets = batch.stats.filter(({ path }) => sharedPackets.get(path).doc.heroInfo.some(row => row.ID === heroId));
       check(packets.length === 1, `General material stats packet selection differs for Hero ${heroId}`);
@@ -2901,7 +2961,7 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
       const ordered = [hero.JobConnection_ID, ...hero.UseableJobConnections_ID];
       check(hero.heroId === heroId && registry.records[hero.registryIndex]?.heroId === heroId,
         `General material HeroInfo identity or connection order differs for Hero ${heroId}`);
-      if (!presentation) {
+      if (!keyed) {
         const providerHero = provider.heroInfo.find(row => row.heroId === heroId);
         check(providerHero?.registryIndex === hero.registryIndex && providerHero.recordIndex === hero.recordIndex
           && providerHero.JobConnection_ID === hero.JobConnection_ID
@@ -2911,23 +2971,18 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
       heroRows.push([heroId, hero.registryIndex, hero.recordIndex, ordered]);
       for (const [slot, connectionId] of ordered.entries()) {
         const sourceField = slot === 0 ? 'JobConnection_ID' : 'UseableJobConnections_ID';
-        const providerIndex = provider.records.findIndex(row => row.heroId === heroId && row.connectionId === connectionId);
-        const link = provider.records[providerIndex];
-        const uniqueLink = provider.records.filter(row => row.heroId === heroId && row.connectionId === connectionId).length === 1;
-        const args = { packet, relations, group, hero, heroId, connectionId, sourceField, link, uniqueLink,
-          evidenceRow: evidence.connections[connections.length] };
-        const { jobId, sourceConnection, jobEndpoint } = presentation
-          ? presentationConnection(args, presentation.jobs, batch.id === ARCHIVED_BATCH_ID ? sharedPackets : undefined)
-          : generalConnection({ ...args, stat: statsRows[levels.length], path, provider, slot, hero });
+        const args = { packet, relations, group, hero, heroId, connectionId, sourceField, provider, slot, path,
+          stat: statsRows[levels.length], evidenceRow: evidence.connections[connections.length] };
+        const { jobId, sourceConnection, jobEndpoint, authority } = materialConnection(args, presentation, sharedPackets, batch, lanceDocuments);
         const name = `${heroId}/${connectionId}/${jobId}`;
         const ids = sourceConnection.JobLevels_ID;
-        connections.push([heroId, connectionId, jobId, sourceConnection.recordIndex, group.path, providerIndex, sourceField, ids]);
+        connections.push([heroId, connectionId, jobId, sourceConnection.recordIndex, ...authority, sourceField, ids]);
         for (const jobLevelId of ids) {
           const index = levels.length;
           const identity = { heroId, jobConnectionId: connectionId, jobId, jobLevelId };
           const label = `${name}/${jobLevelId}`;
-          const ownerStat = presentation ? pendingStats.get(label) : statsRows[index];
-          if (presentation) check(pendingStats.delete(label), `Presentation material stats identity missing or reused for ${label}`);
+          const ownerStat = keyed ? pendingStats.get(label) : statsRows[index];
+          if (keyed) check(pendingStats.delete(label), `${keyedLabel} material stats identity missing or reused for ${label}`);
           check(ownerStat?.heroId === heroId && ownerStat.jobConnectionId === connectionId && ownerStat.jobId === jobId
             && ownerStat.jobLevelId === jobLevelId, `General material stats identity or source level order differs for ${label}`);
           const origin = ownerStat.provenance;
@@ -2967,7 +3022,7 @@ function validateGeneralMaterials(batch, { sharedPackets, registry, relations, i
     const authorities = relations.records.filter(row => row.provenance?.startsWith(ARCHIVED_PROVIDER + '#'));
     check(authorities.length === connections.length, 'Archived material canonical authority population differs');
   }
-  if (presentation) check(pendingStats.size === 0, 'Presentation material stats rows remain unconsumed');
+  if (keyed) check(pendingStats.size === 0, `${keyedLabel} material stats rows remain unconsumed`);
   check(digest(heroRows) === batch.digests.heroes, 'General material Hero order or physical rows differ');
   check(digest(connections) === batch.digests.connections, 'General material connection order, attribution or physical rows differ');
   check(digest(levels) === batch.digests.levels, `General material ordered source tuples or level rows differ for ${batch.id}`);
@@ -3056,7 +3111,8 @@ async function loadAndValidateMaterials(root, sharedPackets, inputs) {
     const start = end;
     end += batch.counts.levels;
     const evidence = sharedPackets.get(batch.evidencePath).doc;
-    const result = validateGeneralMaterials(batch, { sharedPackets, registry, relations, internalStats, evidence,
+    const lanceDocuments = batch === LANCE_MATERIAL_BATCH ? await loadLanceRelationEvidence(root, sharedPackets) : undefined;
+    const result = validateGeneralMaterials(batch, { sharedPackets, registry, relations, internalStats, evidence, lanceDocuments,
       ownerRows: owner.records.slice(start, end) });
     if (batch.prefixHash) check(digest(owner.records.slice(0, end)) === batch.prefixHash, `General material owner prefix differs after ${batch.id}`);
     for (const key of Object.keys(total)) total[key] += result[key];

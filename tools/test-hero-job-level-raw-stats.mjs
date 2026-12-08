@@ -166,7 +166,7 @@ const cli = execFileSync(process.execPath, ['tools/validate-hero-job-level-raw-s
 assert.match(cli, /Hero JobLevel raw stats: PASS \(18 normal JobConnections, 75 JobLevel records/);
 assert.match(cli, /Internal Hero JobLevel raw stats: PASS \(1370 normal JobConnections, 5712 JobLevel records\)/);
 const materialSummary = 'Hero 15 Normal JobLevel raw materials: PASS (6 connections, 25 levels, 73 tuples, 21 endpoints, 6 terminal markers)';
-const totalMaterialSummary = 'Internal Normal JobLevel raw materials: PASS (266 heroes, 1382 connections, 5762 levels, 16690 tuples, 53 endpoints, 1382 terminal markers)';
+const totalMaterialSummary = 'Internal Normal JobLevel raw materials: PASS (267 heroes, 1388 connections, 5787 levels, 16763 tuples, 53 endpoints, 1388 terminal markers)';
 assert.deepEqual(cli.trimEnd().split('\n').slice(0, 2), [
   'Hero JobLevel raw stats: PASS (18 normal JobConnections, 75 JobLevel records; public projection remains Heroes 6/8 only; no derived stats)',
   'Internal Hero JobLevel raw stats: PASS (1370 normal JobConnections, 5712 JobLevel records)',
@@ -260,6 +260,7 @@ const presentation26Evidence = 'evidence/source/configdata/hero-normal-job-level
 const presentation13Provider = 'evidence/source/jobs/hero-job-connection-presentation-hero-13.v1.json';
 const remainderEvidence = ['27-67', '29-33-37-40-56-89', '60'].map(name => `evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-${name}.v1.json`);
 const archivedEvidence = 'evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-archived-28-32-52-53.v1.json';
+const lanceMaterialEvidence = 'evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json';
 const archivedProvider = 'evidence/source/jobs/hero-job-connection-expansion.v1.json';
 const archivedHeroInfo = 'evidence/source/configdata/ConfigDataHeroInfo.records-hero-expansion.v1.json';
 const archivedConnections = 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-expansion.v1.json';
@@ -391,6 +392,7 @@ try {
   for (const [path, diagnostic] of [
     ...[batch1255Evidence, presentation13Evidence, presentation14Evidence, presentation26Evidence].map(path => [path, `General material evidence bytes differ for ${path}`]),
     [archivedConnections, `General material archived subset bytes differ for ${archivedConnections}`],
+    [archivedEvidence, `General material evidence bytes differ for ${archivedEvidence}`],
     ...remainderEvidence.map(path => [path, `General material evidence bytes differ for ${path}`]),
     [hero11Evidence, `General material evidence bytes differ for ${hero11Evidence}`],
     [materialEvidence, 'Hero 15 material evidence bytes differ'],
@@ -789,12 +791,22 @@ try {
     assert.equal(other.provenance, archivedEvidence + '#/levels/33');
     source.provenance = other.provenance;
   }, 'General material owner evidence locator differs for 28/281/1102/2812');
-  for (const n of [5445, 5495, 5641, 5666]) {
+  await mutateMaterials(internalCanonical, data => {
+    const row = data.records.find(row => row.heroId === 16 && row.jobLevelId === 1621);
+    assert.equal(row.provenance.jobLevel, lanceEvidence + '#/levels/7');
+    row.provenance.jobLevel = lanceEvidence + '#/levels/0';
+  }, 'General material stats jobLevel pointer attribution differs for 16/162/302/1621');
+  await mutateMaterials(materialOwner, data => {
+    const row = data.records.find(row => row.heroId === 16 && row.jobLevelId === 1621);
+    assert.equal(row.provenance, lanceMaterialEvidence + '#/levels/7');
+    row.provenance = lanceMaterialEvidence + '#/levels/0';
+  }, 'General material owner evidence locator differs for 16/162/302/1621');
+  for (const n of [5445, 5495, 5641, 5666, 5762]) {
     await mutateMaterials(materialOwner, data => { data.records.length = n; }, 'General material owner or stats population differs');
   }
   await mutateMaterials(materialOwner, data => { data.records.pop(); }, 'General material owner or stats population differs');
   await mutateMaterials(materialOwner, data => { data.records.push(data.records.at(-1)); }, 'General material owner has unexpected trailing rows');
-  for (const path of [materialOwner, materialEvidence, leonLanaEvidence, nextMaterialEvidence, generalMaterialEvidence, secondGeneralEvidence, thirdGeneralEvidence, fourthGeneralEvidence, tailEvidence, pilotEvidence, hero11Evidence, batch1255Evidence, presentation13Evidence, presentation14Evidence, presentation26Evidence, ...remainderEvidence, archivedEvidence]) {
+  for (const path of [materialOwner, materialEvidence, leonLanaEvidence, nextMaterialEvidence, generalMaterialEvidence, secondGeneralEvidence, thirdGeneralEvidence, fourthGeneralEvidence, tailEvidence, pilotEvidence, hero11Evidence, batch1255Evidence, presentation13Evidence, presentation14Evidence, presentation26Evidence, ...remainderEvidence, archivedEvidence, lanceMaterialEvidence]) {
     await unlink(resolve(scratch, path));
     rejectMaterialCli(`ENOENT: no such file or directory, open '${resolve(scratch, path)}'`);
     await copyFile(resolve(root, path), resolve(scratch, path));
@@ -1129,11 +1141,36 @@ try {
     assert.equal(relation.provenance, lanceAdvancement + '#/connections/0/Job_ID');
     relation.provenance = lanceAdvancement + '#/connections/1/Job_ID';
   }, /Lance relation parent row mismatch for 160/);
-  await rejectLanceMutation(relationPath, input => {
-    const relation = input.records.find(row => row.heroId === 16 && row.jobId === 302);
-    assert.equal(relation.provenance, lanceAdvancement + '#/connections/1/Job_ID');
-    relation.provenance = lanceTalent + '#/connections/2/Job_ID';
-  }, /Lance relation evidence path mismatch for 162/);
+  // Both parents resolve the same values. Only advancement owns this connection.
+  const parentIdentity = ({ ID, Job_ID, recordIndex }) => [ID, Job_ID, recordIndex];
+  assert.deepEqual(parentIdentity((await json(lanceAdvancement)).connections[1]), [162, 302, 106]);
+  assert.deepEqual(parentIdentity((await json(lanceTalent)).connections[2]), [162, 302, 106]);
+  const lanceRelations = await json(relationPath);
+  const relation162 = lanceRelations.records.find(row => row.heroId === 16 && row.jobId === 302);
+  assert.equal(relation162.provenance, lanceAdvancement + '#/connections/1/Job_ID');
+  relation162.provenance = lanceTalent + '#/connections/2/Job_ID';
+  await writeFile(resolve(scratch, relationPath), JSON.stringify(lanceRelations));
+  const sharedFailure = 'Lance relation evidence path mismatch for 162';
+  const statsFailure = 'Hero JobLevel raw stats validation failed: ' + sharedFailure;
+  const topError = result => {
+    assert.ifError(result.error);
+    assert.equal(result.status, 1);
+    assert.equal(result.stdout, '');
+    return result.stderr.match(/^Error: ([^\r\n]+)$/m)?.[1];
+  };
+  const assertMaterialFailure = result => assert.equal(topError(result), 'Normal JobLevel materials Lance split authority: ' + sharedFailure);
+  const materialFailure = runMaterialCli();
+  assertMaterialFailure(materialFailure);
+  assert.ok(materialFailure.stderr.includes('[cause]: Error: ' + statsFailure));
+  rejected++;
+  const statsModule = new URL('./validate-hero-job-level-raw-stats.mjs', import.meta.url);
+  const statsOnly = spawnSync(process.execPath, ['--input-type=module', '--eval',
+    `import { loadAndValidateInternalJobLevelRawStats } from ${JSON.stringify(statsModule.href)}; await loadAndValidateInternalJobLevelRawStats();`],
+  { cwd: scratch, encoding: 'utf8' });
+  assert.equal(topError(statsOnly), statsFailure);
+  assert.throws(() => assertMaterialFailure(statsOnly), assert.AssertionError);
+  rejected++;
+  await copyFile(resolve(root, relationPath), resolve(scratch, relationPath));
   await rejectLanceMutation(lanceAdvancement, input => {
     assert.equal(input.connections[0].ID, 160);
     input.connections[0].ID = 162;
