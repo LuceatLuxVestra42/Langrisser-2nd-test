@@ -166,8 +166,10 @@ const cli = execFileSync(process.execPath, ['tools/validate-hero-job-level-raw-s
 assert.match(cli, /Hero JobLevel raw stats: PASS \(18 normal JobConnections, 75 JobLevel records/);
 assert.match(cli, /Internal Hero JobLevel raw stats: PASS \(1370 normal JobConnections, 5712 JobLevel records\)/);
 const materialSummary = 'Hero 15 Normal JobLevel raw materials: PASS (6 connections, 25 levels, 73 tuples, 21 endpoints, 6 terminal markers)';
-assert.equal(cli.trimEnd().split('\n').length, 3);
+const totalMaterialSummary = 'Internal Normal JobLevel raw materials: PASS (3 heroes, 18 connections, 75 levels, 219 tuples, 44 endpoints, 18 terminal markers)';
+assert.equal(cli.trimEnd().split('\n').length, 4);
 assert.equal(cli.trimEnd().split('\n')[2], materialSummary);
+assert.equal(cli.trimEnd().split('\n')[3], totalMaterialSummary);
 process.stdout.write(cli);
 
 const marker = { GoodsType: 5, Id: 40, Count: 999 };
@@ -236,16 +238,19 @@ assert.equal(hero15Bytes, await readFile(hero15JobLevelOutput, 'utf8'));
 assert.equal(digest(hero15Bytes), '6a37f381de0f12c9a0a1a1bea15fe5127906e96441758f9885bce222369a9792');
 
 const materialEvidence = 'evidence/source/configdata/hero-15-normal-job-level-materials-raw.v1.json';
+const leonLanaEvidence = 'evidence/source/configdata/hero-6-8-normal-job-level-materials-raw.v1.json';
+const sliceProvider = 'evidence/source/jobs/hero-job-connection-slice.v1.json';
+const materialConnectionExcerpt = 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-5-6-8.json';
 const materialOwner = 'canonical/hero-job-level-materials-raw-internal.v1.json';
 const materialProvider = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
 const materialRelationPath = 'canonical/hero-job-relations.v1.json';
 const scratch = await mkdtemp(join(tmpdir(), 'raw-joblevel-'));
 try {
   for (const path of [internalCanonical, internalEvidence, nextEvidence, thirtyEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence, eighthEvidence, ninthEvidence, lanceEvidence, lanceAdvancement, lanceTalent, 'canonical/hero-job-level-raw-stats.v1.json',
-    'canonical/hero-identities.v1.json', materialRelationPath, materialEvidence, materialOwner, materialProvider,
+    'canonical/hero-identities.v1.json', materialRelationPath, materialEvidence, materialOwner, materialProvider, leonLanaEvidence, sliceProvider,
     'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-6-8-raw-stats.source-manifest.v1.json',
     'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-6-8-raw-stats.v1.json',
-    'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-5-6-8.json',
+    materialConnectionExcerpt,
     'evidence/source/configdata/ConfigDataJobInfo.records-hero-5-6-8.json',
     'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-15-raw-stats.source-manifest.v1.json',
     'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-15-raw-stats.v1.json',
@@ -267,6 +272,7 @@ try {
     assert.equal(result.status, 1, result.stdout);
     assert.ok(result.stderr.includes(message), result.stderr);
     assert.ok(!result.stdout.includes(materialSummary), result.stdout);
+    assert.ok(!result.stdout.includes(totalMaterialSummary), result.stdout);
     rejected++;
   }
   async function mutateMaterials(path, change, diagnostic) {
@@ -330,7 +336,42 @@ try {
     'Hero 15 ordered source materials differ for level 1502');
   await mutateMaterials(materialEvidence, data => { data.levels[2].Materials.push({ GoodsType: 5, Id: 4, Count: 3 }); },
     'Hero 15 ordered source materials differ for level 1503');
-  for (const path of [materialOwner, materialEvidence]) {
+  const priorEvidenceBytes = await readFile(resolve(root, materialEvidence));
+  const spacedEvidence = Buffer.concat([priorEvidenceBytes, Buffer.from([0x20])]);
+  assert.deepEqual(JSON.parse(spacedEvidence), JSON.parse(priorEvidenceBytes));
+  await writeFile(resolve(scratch, materialEvidence), spacedEvidence);
+  rejectMaterialCli('Hero 15 material evidence bytes differ');
+  await writeFile(resolve(scratch, materialEvidence), priorEvidenceBytes);
+
+  await mutateMaterials(materialRelationPath, data => {
+    const row = data.records.find(row => row.heroId === 6 && row.jobId === 303);
+    assert.equal(row.provenance, sliceProvider + '#heroId=6&connectionId=61');
+    row.provenance = sliceProvider + '#heroId=6&connectionId=62';
+  }, 'Hero 6 material provider attribution differs for Connection 61, Job 303');
+  await mutateMaterials(sliceProvider, data => {
+    const row = data.records[7];
+    assert.deepEqual([row.heroId, row.connectionId, row.jobId], [6, 61, 303]);
+    row.jobId = 302;
+  }, 'Hero 6 material provider attribution differs for Connection 61, Job 303');
+  await mutateMaterials(materialConnectionExcerpt, data => {
+    const row = data[7];
+    assert.equal(row.ID, 61);
+    assert.equal(row.IsJobOpen, true);
+    row.IsJobOpen = false;
+  }, 'Hero 6 material Connection source row is not open for Connection 61');
+  await mutateMaterials(materialOwner, data => {
+    const source = data.records.find(row => row.jobLevelId === 611);
+    const other = data.records.find(row => row.jobLevelId === 621);
+    assert.deepEqual(source.materials, other.materials);
+    source.provenance = other.provenance;
+  }, 'Hero 6 material evidence locator differs for level 611');
+  await mutateMaterials(materialOwner, data => {
+    const lana = data.records.find(row => row.heroId === 8 && row.jobConnectionId === 83 && row.jobId === 703 && row.jobLevelId === 831);
+    const liana = data.records.find(row => row.heroId === 15 && row.jobConnectionId === 153 && row.jobId === 703 && row.jobLevelId === 1531);
+    assert.deepEqual(lana.materials, liana.materials);
+    lana.provenance = liana.provenance;
+  }, 'Hero 8 material evidence locator differs for level 831');
+  for (const path of [materialOwner, materialEvidence, leonLanaEvidence]) {
     await unlink(resolve(scratch, path));
     rejectMaterialCli(`ENOENT: no such file or directory, open '${resolve(scratch, path)}'`);
     await copyFile(resolve(root, path), resolve(scratch, path));
