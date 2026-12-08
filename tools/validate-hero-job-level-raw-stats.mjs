@@ -1937,7 +1937,7 @@ export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd
 const MATERIAL_OWNER_PATH = 'canonical/hero-job-level-materials-raw-internal.v1.json';
 const MATERIAL_EVIDENCE_PATH = 'evidence/source/configdata/hero-15-normal-job-level-materials-raw.v1.json';
 const MATERIAL_RELATION_PATH = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
-const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, and 8.';
+const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9.';
 const MATERIAL_SOURCE = {
   repository: PIN.repository, commit: PIN.commit, tree: '08e1e6c2773730e60b258940e31494f68d65f86a',
   files: {
@@ -2061,6 +2061,196 @@ const MATERIAL_68_ENDPOINTS = [
   [53, 52],
 ];
 
+const MATERIAL_NEXT5_PATH = 'evidence/source/configdata/hero-3-4-5-7-9-normal-job-level-materials-raw.v1.json';
+const MATERIAL_NEXT5_HEROES = [
+  { heroId: 3, registryIndex: 1, legacyIndex: 2, path: 'evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json',
+    hash: '658f77aaa49f938a0184ca30a4e02b09eec0d02cac0ad12ebfb5464ed29444d4' },
+  { heroId: 4, registryIndex: 2, legacyIndex: 3, path: 'evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json',
+    hash: '852b3bbeab2d9b5829b8e4072d31d97980b58d5f5ba465d1f6c85a9bf996f786' },
+  { heroId: 5, registryIndex: 3, legacyIndex: 4, path: MATERIAL_68_PROVIDER_PATH,
+    hash: '800dfa3e3869cc1f70f325141947d4eea19f4acac53a3ee6bf0e171537133075' },
+  { heroId: 7, registryIndex: 5, legacyIndex: 6, path: 'evidence/source/jobs/hero-job-connection-presentation-hero-7.v1.json',
+    hash: '7fb248fa2a1ed42805376a2db0537b8819a29ee9c1407683c5b26b646357f61b' },
+  { heroId: 9, registryIndex: 7, legacyIndex: 8, path: 'evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json',
+    hash: 'dca648deaf3a17a90048388cda3a06a18df061578934608b152ad63849d25c41' },
+];
+// Connection ID, physical JobConnectionInfo index, Hero ID, Job ID, and provider record index.
+const MATERIAL_NEXT5_CONNECTION_ROWS = [
+  [30, 13, 3, 199, 12],
+  [31, 14, 3, 101, 13],
+  [32, 15, 3, 302, 14],
+  [33, 16, 3, 102, 15],
+  [34, 17, 3, 603, 16],
+  [35, 18, 3, 104, 17],
+  [36, 19, 3, 605, 18],
+  [40, 21, 4, 899, 0],
+  [41, 22, 4, 802, 1],
+  [42, 23, 4, 803, 2],
+  [43, 24, 4, 805, 3],
+  [44, 25, 4, 806, 4],
+  [45, 26, 4, 810, 5],
+  [46, 27, 4, 808, 6],
+  [50, 29, 5, 817, 0],
+  [51, 30, 5, 806, 1],
+  [52, 31, 5, 807, 2],
+  [53, 32, 5, 803, 3],
+  [54, 33, 5, 812, 4],
+  [55, 34, 5, 813, 5],
+  [70, 42, 7, 201, 0],
+  [71, 43, 7, 202, 1],
+  [72, 44, 7, 203, 2],
+  [73, 45, 7, 102, 3],
+  [74, 46, 7, 205, 4],
+  [75, 47, 7, 208, 5],
+  [90, 56, 9, 701, 0],
+  [91, 57, 9, 902, 1],
+  [92, 58, 9, 1002, 2],
+  [93, 59, 9, 703, 3],
+  [94, 60, 9, 903, 4],
+  [95, 61, 9, 1003, 5],
+];
+const MATERIAL_NEXT5_LEVELS = [
+  [301, 187, [[2, 1]]],
+  [302, 188, [[40, 999]]],
+  [311, 192, [[2, 3]]],
+  [312, 193, [[2, 5]]],
+  [313, 194, [[40, 999]]],
+  [321, 197, [[8, 6], [3, 3], [1, 3]]],
+  [322, 198, [[43, 8], [42, 8], [8, 6], [6, 6]]],
+  [323, 199, [[53, 10], [48, 10], [43, 8], [42, 8]]],
+  [324, 200, [[40, 999]]],
+  [331, 202, [[7, 6], [2, 3], [1, 3]]],
+  [332, 203, [[46, 8], [41, 8], [7, 6], [6, 6]]],
+  [333, 204, [[49, 10], [53, 10], [46, 8], [41, 8]]],
+  [334, 205, [[40, 999]]],
+  [341, 207, [[8, 6], [3, 3], [5, 3]]],
+  [342, 208, [[42, 8], [41, 8], [8, 6], [11, 6]]],
+  [343, 209, [[50, 10], [53, 10], [42, 8], [41, 8]]],
+  [344, 210, [[40, 999]]],
+  [351, 212, [[47, 12], [14, 12], [49, 10], [53, 10]]],
+  [352, 213, [[18, 15], [17, 15], [47, 12], [14, 12]]],
+  [353, 214, [[25, 18], [31, 18], [18, 15], [17, 15]]],
+  [354, 215, [[33, 22], [32, 22], [25, 20], [31, 20]]],
+  [355, 216, [[40, 999]]],
+  [361, 217, [[13, 12], [14, 12], [50, 10], [53, 10]]],
+  [362, 218, [[19, 15], [22, 15], [13, 12], [14, 12]]],
+  [363, 219, [[31, 18], [27, 18], [19, 15], [22, 15]]],
+  [364, 220, [[38, 22], [36, 22], [31, 20], [27, 20]]],
+  [365, 221, [[40, 999]]],
+  [401, 223, [[4, 1]]],
+  [402, 224, [[40, 999]]],
+  [411, 228, [[4, 3]]],
+  [412, 229, [[4, 5]]],
+  [413, 230, [[40, 999]]],
+  [421, 233, [[10, 6], [5, 3], [4, 3]]],
+  [422, 234, [[44, 8], [45, 8], [10, 6], [9, 6]]],
+  [423, 235, [[52, 10], [51, 10], [44, 8], [45, 8]]],
+  [424, 236, [[40, 999]]],
+  [431, 238, [[10, 6], [5, 3], [4, 3]]],
+  [432, 239, [[44, 8], [45, 8], [10, 6], [9, 6]]],
+  [433, 240, [[52, 10], [51, 10], [44, 8], [45, 8]]],
+  [434, 241, [[40, 999]]],
+  [441, 243, [[10, 6], [5, 3], [4, 3]]],
+  [442, 244, [[44, 8], [45, 8], [10, 6], [9, 6]]],
+  [443, 245, [[52, 10], [51, 10], [44, 8], [45, 8]]],
+  [444, 246, [[40, 999]]],
+  [451, 248, [[15, 12], [16, 12], [52, 10], [51, 10]]],
+  [452, 249, [[24, 15], [23, 15], [15, 12], [16, 12]]],
+  [453, 250, [[29, 18], [30, 18], [24, 15], [23, 15]]],
+  [454, 251, [[37, 22], [35, 22], [29, 20], [30, 20]]],
+  [455, 252, [[40, 999]]],
+  [461, 253, [[15, 12], [16, 12], [52, 10], [51, 10]]],
+  [462, 254, [[24, 15], [23, 15], [15, 12], [16, 12]]],
+  [463, 255, [[29, 18], [30, 18], [24, 15], [23, 15]]],
+  [464, 256, [[37, 22], [35, 22], [29, 20], [30, 20]]],
+  [465, 257, [[40, 999]]],
+  [501, 259, [[4, 3]]],
+  [502, 260, [[4, 5]]],
+  [503, 261, [[40, 999]]],
+  [511, 264, [[10, 6], [5, 3], [4, 3]]],
+  [512, 265, [[44, 8], [45, 8], [10, 6], [9, 6]]],
+  [513, 266, [[52, 10], [51, 10], [44, 8], [45, 8]]],
+  [514, 267, [[40, 999]]],
+  [521, 269, [[6, 6], [1, 3], [4, 3]]],
+  [522, 270, [[41, 8], [44, 8], [6, 6], [10, 6]]],
+  [523, 271, [[48, 10], [52, 10], [41, 8], [44, 8]]],
+  [524, 272, [[40, 999]]],
+  [531, 274, [[10, 6], [5, 3], [4, 3]]],
+  [532, 275, [[44, 8], [45, 8], [10, 6], [9, 6]]],
+  [533, 276, [[52, 10], [51, 10], [44, 8], [45, 8]]],
+  [534, 277, [[40, 999]]],
+  [541, 279, [[12, 12], [15, 12], [52, 10], [48, 10]]],
+  [542, 280, [[21, 15], [23, 15], [12, 12], [15, 12]]],
+  [543, 281, [[29, 18], [25, 18], [21, 15], [23, 15]]],
+  [544, 282, [[37, 22], [32, 22], [29, 20], [30, 20]]],
+  [545, 283, [[40, 999]]],
+  [551, 284, [[15, 12], [16, 12], [52, 10], [51, 10]]],
+  [552, 285, [[24, 15], [23, 15], [15, 12], [16, 12]]],
+  [553, 286, [[29, 18], [30, 18], [24, 15], [23, 15]]],
+  [554, 287, [[37, 22], [40, 22], [29, 20], [30, 20]]],
+  [555, 288, [[40, 999]]],
+  [701, 320, [[1, 3]]],
+  [702, 321, [[1, 5]]],
+  [703, 322, [[40, 999]]],
+  [711, 325, [[6, 6], [1, 3], [2, 3]]],
+  [712, 326, [[41, 8], [46, 8], [6, 6], [7, 6]]],
+  [713, 327, [[48, 10], [49, 10], [41, 8], [46, 8]]],
+  [714, 328, [[40, 999]]],
+  [721, 330, [[6, 6], [1, 3], [2, 3]]],
+  [722, 331, [[41, 8], [46, 8], [6, 6], [11, 6]]],
+  [723, 332, [[48, 10], [49, 10], [41, 8], [46, 8]]],
+  [724, 333, [[40, 999]]],
+  [731, 335, [[7, 6], [2, 3], [1, 3]]],
+  [732, 336, [[46, 8], [41, 8], [7, 6], [6, 6]]],
+  [733, 337, [[49, 10], [53, 10], [46, 8], [41, 8]]],
+  [734, 338, [[40, 999]]],
+  [741, 340, [[12, 12], [47, 12], [48, 10], [49, 10]]],
+  [742, 341, [[17, 15], [18, 15], [12, 12], [47, 12]]],
+  [743, 342, [[26, 18], [25, 18], [17, 15], [18, 15]]],
+  [744, 343, [[33, 22], [32, 22], [25, 20], [31, 20]]],
+  [745, 344, [[40, 999]]],
+  [751, 345, [[12, 12], [47, 12], [48, 10], [49, 10]]],
+  [752, 346, [[17, 15], [18, 15], [12, 12], [47, 12]]],
+  [753, 347, [[26, 18], [25, 18], [17, 15], [18, 15]]],
+  [754, 348, [[32, 22], [38, 22], [26, 20], [28, 20]]],
+  [755, 349, [[40, 999]]],
+  [901, 382, [[5, 3]]],
+  [902, 383, [[5, 5]]],
+  [903, 384, [[40, 999]]],
+  [911, 387, [[9, 6], [5, 3], [1, 3]]],
+  [912, 388, [[45, 8], [44, 8], [9, 6], [11, 6]]],
+  [913, 389, [[51, 10], [52, 10], [45, 8], [44, 8]]],
+  [914, 390, [[40, 999]]],
+  [921, 392, [[9, 6], [5, 3], [1, 3]]],
+  [922, 393, [[45, 8], [44, 8], [9, 6], [11, 6]]],
+  [923, 394, [[51, 10], [52, 10], [45, 8], [44, 8]]],
+  [924, 395, [[40, 999]]],
+  [931, 397, [[9, 6], [5, 3], [4, 3]]],
+  [932, 398, [[45, 8], [46, 8], [9, 6], [10, 6]]],
+  [933, 399, [[51, 10], [52, 10], [45, 8], [46, 8]]],
+  [934, 400, [[40, 999]]],
+  [941, 402, [[16, 12], [15, 12], [51, 10], [52, 10]]],
+  [942, 403, [[20, 15], [21, 15], [16, 12], [15, 12]]],
+  [943, 404, [[30, 18], [28, 18], [20, 15], [21, 15]]],
+  [944, 405, [[39, 22], [34, 22], [30, 20], [28, 20]]],
+  [945, 406, [[40, 999]]],
+  [951, 407, [[16, 12], [15, 12], [51, 10], [52, 10]]],
+  [952, 408, [[20, 15], [21, 15], [16, 12], [15, 12]]],
+  [953, 409, [[30, 18], [28, 18], [20, 15], [21, 15]]],
+  [954, 410, [[39, 22], [34, 22], [30, 20], [28, 20]]],
+  [955, 411, [[40, 999]]],
+];
+const MATERIAL_NEXT5_ENDPOINTS = [
+  [1, 0], [2, 1], [3, 2], [4, 3], [5, 4], [6, 5], [7, 6],
+  [8, 7], [9, 8], [10, 9], [11, 10], [12, 11], [13, 12], [14, 13],
+  [15, 14], [16, 15], [17, 16], [18, 17], [19, 18], [20, 19], [21, 20],
+  [22, 21], [23, 22], [24, 23], [25, 24], [26, 25], [27, 26], [28, 27],
+  [29, 28], [30, 29], [31, 30], [32, 31], [33, 32], [34, 33], [35, 34],
+  [36, 35], [37, 36], [38, 37], [39, 38], [40, 39], [41, 40], [42, 41],
+  [43, 42], [44, 43], [45, 44], [46, 45], [47, 46], [48, 47], [49, 48],
+  [50, 49], [51, 50], [52, 51], [53, 52],
+];
+
 export function isHero15TerminalMaterialLevel(materials, jobLevelId, orderedLevelIds) {
   return orderedLevelIds.length > 0 && jobLevelId === orderedLevelIds.at(-1)
     && isDeepStrictEqual(materials, [{ GoodsType: 5, Id: 40, Count: 999 }]);
@@ -2151,13 +2341,62 @@ function checkLeonLanaMaterialConnections(relations, provider, excerpt) {
   });
 }
 
+function checkNextMaterialConnections(registry, relations, providers, packet) {
+  check(packet.heroInfo.length === MATERIAL_NEXT5_HEROES.length && packet.connections.length === MATERIAL_NEXT5_CONNECTION_ROWS.length
+    && packet.levels.length === MATERIAL_NEXT5_LEVELS.length, 'Next five Heroes material stats packet population differs');
+  const connections = [];
+  for (const [index, { heroId, registryIndex, legacyIndex, path }] of MATERIAL_NEXT5_HEROES.entries()) {
+    const hero = packet.heroInfo[index];
+    const rows = MATERIAL_NEXT5_CONNECTION_ROWS.filter(row => row[2] === heroId);
+    const connectionIds = rows.map(row => row[0]);
+    check(registry.records[registryIndex]?.heroId === heroId && hero?.heroId === heroId && hero.ID === heroId
+      && hero.registryIndex === registryIndex && hero.recordIndex === legacyIndex && hero.Useable === true
+      && hero.JobConnection_ID === connectionIds[0] && isDeepStrictEqual(hero.UseableJobConnections_ID, connectionIds.slice(1)),
+    `Hero ${heroId} material HeroInfo source or connection order differs`);
+    const provider = providers.get(path).doc;
+    check(provider.version === 1 && Array.isArray(provider.records), `Hero ${heroId} material provider shape differs`);
+    for (const [connectionId, recordIndex, , jobId, providerIndex] of rows) {
+      const sourceField = connectionId === hero.JobConnection_ID ? 'JobConnection_ID' : 'UseableJobConnections_ID';
+      const link = provider.records[providerIndex];
+      const canonical = relations.records.filter(row => row.heroId === heroId && row.jobId === jobId);
+      const diagnostic = `Hero ${heroId} material provider attribution differs for Connection ${connectionId}, Job ${jobId}`;
+      check(canonical.length === 1 && canonical[0].provenance === `${path}#heroId=${heroId}&connectionId=${connectionId}`
+        && provider.records.filter(row => row.heroId === heroId && row.connectionId === connectionId).length === 1
+        && link?.heroId === heroId && link.connectionId === connectionId && link.jobId === jobId && link.sourceField === sourceField, diagnostic);
+      if (path !== MATERIAL_68_PROVIDER_PATH) {
+        check(link.sourceHeroInfoLocator === `data/configdata/ConfigDataHeroInfo.json#[ID=${heroId}].${sourceField}`
+          && link.jobConnectionInfoLocator === `data/configdata/ConfigDataJobConnectionInfo.json#[ID=${connectionId}]`
+          && link.jobInfoLocator === `data/configdata/ConfigDataJobInfo.json#[ID=${jobId}]`, diagnostic);
+      }
+
+      const source = packet.connections[connections.length];
+      const jobLevelIds = PILOT_PACKET.levelSlots.get(connectionId).map(([id]) => id);
+      check(source?.ID === connectionId && source.recordIndex === recordIndex && source.Job_ID === jobId
+        && isDeepStrictEqual(source.JobLevels_ID, jobLevelIds), `Hero ${heroId} material source level order differs for Connection ${connectionId}`);
+      check(source.IsJobOpen === true, `Hero ${heroId} material Connection source row is not open for Connection ${connectionId}`);
+      connections.push({ heroId, connectionId, jobId, jobLevelIds });
+    }
+  }
+  for (const [index, [id, recordIndex]] of MATERIAL_NEXT5_LEVELS.entries()) {
+    const level = packet.levels[index];
+    check(level?.ID === id && level.recordIndex === recordIndex, `Material stats packet JobLevel physical row differs for level ${id}`);
+  }
+  return connections;
+}
+
 async function loadAndValidateMaterials(root = process.cwd()) {
   const bytes = path => readFile(resolve(root, path));
   const json = async path => JSON.parse(await bytes(path));
-  const [owner, lianaBytes, registry, relations, connectionEvidence, stats, providerBytes, leonLanaEvidence, sliceBytes, excerptBytes] = await Promise.all([
+  const providers = new Map(await Promise.all(MATERIAL_NEXT5_HEROES.map(async ({ path }) => {
+    const raw = await bytes(path);
+    return [path, { raw, doc: JSON.parse(raw) }];
+  })));
+  const [owner, lianaBytes, registry, relations, connectionEvidence, stats, providerBytes, leonLanaBytes, excerptBytes,
+    nextEvidence, packetBytes, internalStats] = await Promise.all([
     json(MATERIAL_OWNER_PATH), bytes(MATERIAL_EVIDENCE_PATH), json('canonical/hero-identities.v1.json'),
     json('canonical/hero-job-relations.v1.json'), json(HERO_15_CONNECTION_PATH), json(CANONICAL_PATH),
-    bytes(MATERIAL_RELATION_PATH), json(MATERIAL_68_EVIDENCE_PATH), bytes(MATERIAL_68_PROVIDER_PATH), bytes(CONNECTION_PATH),
+    bytes(MATERIAL_RELATION_PATH), bytes(MATERIAL_68_EVIDENCE_PATH), bytes(CONNECTION_PATH),
+    json(MATERIAL_NEXT5_PATH), bytes(PILOT_PACKET.path), json(INTERNAL_CANONICAL),
   ]);
   checkMaterialRelations(relations, JSON.parse(providerBytes));
   check(sha256(providerBytes) === 'e5737aa02fb2d0c2909813c00685f8623e4d6a0642ff2ce8ca53c4bdeba925b9',
@@ -2182,19 +2421,37 @@ async function loadAndValidateMaterials(root = process.cwd()) {
   check(sha256(lianaBytes) === '7d3b71da22ba22a4f53191bc54ad30df20c53259d5a81e1d09b0ac631101d90a', 'Hero 15 material evidence bytes differ');
 
   check(registry.records[4]?.heroId === 6 && registry.records[6]?.heroId === 8, 'Hero 6/8 material registry positions differ');
-  const connections = checkLeonLanaMaterialConnections(relations, JSON.parse(sliceBytes), JSON.parse(excerptBytes));
+  const leonLanaEvidence = JSON.parse(leonLanaBytes);
+  const connections = checkLeonLanaMaterialConnections(relations, providers.get(MATERIAL_68_PROVIDER_PATH).doc, JSON.parse(excerptBytes));
+  const priorLevelCount = prefix.length + MATERIAL_68_LEVELS.length;
   checkMaterialEvidence(leonLanaEvidence, MATERIAL_68_CONNECTION_ROWS, MATERIAL_68_ENDPOINTS, 'Hero 6/8');
   const leonLana = checkMaterialLevels({
-    ownerRows: owner.records.slice(prefix.length), statsRows: stats.records.filter(row => row.heroId === 6 || row.heroId === 8),
+    ownerRows: owner.records.slice(prefix.length, priorLevelCount), statsRows: stats.records.filter(row => row.heroId === 6 || row.heroId === 8),
     evidence: leonLanaEvidence, evidencePath: MATERIAL_68_EVIDENCE_PATH, expectedLevels: MATERIAL_68_LEVELS, connections, label: 'Hero 6/8',
   });
-  check(sha256(sliceBytes) === '800dfa3e3869cc1f70f325141947d4eea19f4acac53a3ee6bf0e171537133075', 'Hero 6/8 material provider bytes differ');
+  check(sha256(leonLanaBytes) === '1a68204c802b87bdd69df73a91378814b4a136ac0e9974831287aba3bd78206f', 'Hero 6/8 material evidence bytes differ');
+  check(digest(owner.records.slice(0, priorLevelCount)) === 'cdd205f57304f59a5641ba4c03969ac425a6c1546d83fc8a48d75cbb368f8a09', 'Prior material owner prefix differs');
   check(sha256(excerptBytes) === 'a0c15a5514cc29c792e2ef2f3d72cddf151fdeeadd3625ee2aa7707cb615a265', 'Hero 6/8 material Connection excerpt bytes differ');
+  const packet = JSON.parse(packetBytes);
+  const nextConnections = checkNextMaterialConnections(registry, relations, providers, packet);
+  checkMaterialEvidence(nextEvidence, MATERIAL_NEXT5_CONNECTION_ROWS, MATERIAL_NEXT5_ENDPOINTS, 'Next five Heroes');
+  const heroIds = new Set(MATERIAL_NEXT5_HEROES.map(hero => hero.heroId));
+  const nextFive = checkMaterialLevels({
+    ownerRows: owner.records.slice(priorLevelCount), statsRows: internalStats.records.filter(row => heroIds.has(row.heroId)),
+    evidence: nextEvidence, evidencePath: MATERIAL_NEXT5_PATH, expectedLevels: MATERIAL_NEXT5_LEVELS,
+    connections: nextConnections, label: 'Next five Heroes',
+  });
+  for (const { path, hash, heroId } of MATERIAL_NEXT5_HEROES) {
+    const label = path === MATERIAL_68_PROVIDER_PATH ? 'Hero 6/8' : `Hero ${heroId}`;
+    check(sha256(providers.get(path).raw) === hash, `${label} material provider bytes differ`);
+  }
+  check(sha256(packetBytes) === '91ce4188e13f9bdfe721a3361acf5bd39486b25ada324db10a16b8bab466f841', 'Next five Heroes material stats packet bytes differ');
   return { liana, total: {
     heroes: new Set(owner.records.map(row => row.heroId)).size,
-    connections: liana.connections + leonLana.connections, levels: liana.levels + leonLana.levels,
-    tuples: liana.tuples + leonLana.tuples, endpoints: new Set([...evidence.endpoints, ...leonLanaEvidence.endpoints].map(row => row.ID)).size,
-    terminals: liana.terminals + leonLana.terminals,
+    connections: liana.connections + leonLana.connections + nextFive.connections, levels: liana.levels + leonLana.levels + nextFive.levels,
+    tuples: liana.tuples + leonLana.tuples + nextFive.tuples,
+    endpoints: new Set([...evidence.endpoints, ...leonLanaEvidence.endpoints, ...nextEvidence.endpoints].map(row => row.ID)).size,
+    terminals: liana.terminals + leonLana.terminals + nextFive.terminals,
   } };
 }
 
