@@ -9,7 +9,9 @@ const excerptPath = 'evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8
 const lanceScope = 'Ordered raw LevelUpMaterials for Hero 16 ordinary Fetter IDs 74 and 75.';
 const leonLanaScope = 'Ordered raw LevelUpMaterials for Hero 16 ordinary Fetter IDs 74 and 75, Hero 6 ordinary Fetter IDs 21–23, and Hero 8 ordinary Fetter IDs 31–33.';
 const fiveScope = leonLanaScope + ' Includes ordinary Fetter slots 0–2 for Heroes 3, 4, 5, 7, and 9.';
-const ownerScope = fiveScope + ' Includes ordinary Fetter slots 0–2 for Heroes 1, 10, 11, 12, 13, 14, 17, 18, 19, and 20.';
+const tenScope = fiveScope + ' Includes ordinary Fetter slots 0–2 for Heroes 1, 10, 11, 12, 13, 14, 17, 18, 19, and 20.';
+const ownerScope = tenScope + ' Includes ordinary Fetter slots 0–2 for Heroes 21–45, 47–49, and 51–52.';
+const thirtyPath = 'evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json';
 const tenPath = 'evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json';
 const fivePath = 'evidence/source/bonds/hero3-4-5-7-9-fetter-1-3-levelup-materials-raw.v1.json';
 const registryPath = 'canonical/hero-identities.v1.json';
@@ -27,12 +29,13 @@ const pins = new Map([
   [evidencePath, 'e7705f205dbd3dda5dedc59336114ad334e8f01e8eb90eee8c082976a0461c84'],
   [leonLanaPath, '51e9111802b85cc206fe1e9697d18fd0a016fc091ad706009281ec8eee9a9c55'],
   [excerptPath, 'ed43541bb4a9265f9b05c73b39bcc1afa03c1c1f8e063d231822f7755a421999'],
+  [thirtyPath, '315653904457aca60d0ac810eefdec19de32632ff00703028cef7528e07fd7a1'],
   [tenPath, '6507f88df02fe53a9715c4a7b6e853777ffd6b6c8d817a8bfdc7ca934180cbbb'],
   [fivePath, '62d0113e18a9944396e2af752539449f041bea92c66e041dba5676207e35ee57'],
   [registryPath, '6cb710d09df61cbc31d2021fd41b9e1e1b5899377991d14af7a4a5d89e7fe11c'],
   [projectionPath, '5b85b7bd554ec3876cea90d2853e046e8ac31120637599a9c03d52c320503925'],
   [manifestPath, '9b57dd38df1df258b35016615559eb04aa50a05b5178fd130a904d89f61d5c93'],
-  [ownerPath, '4d7b35a68646f196839ffee5f84867e9f5393f4238954f3b077d4710efeccf1b'],
+  [ownerPath, '22ec83f9ba14b45349d6859ed55e06124b41463174c330b4b33bfd8b37e7e226'],
 ]);
 const itemNamespace = 'ConfigDataItemInfo.ID';
 const sourceDirectory = 'data/configdata/';
@@ -70,10 +73,44 @@ const tenHeroes = [
   { id:19, heroRow:18, informationId:19, informationRow:18, projectionRow:18, fetters:[86,87,88,89,90], acceptedRows:[85,86,87] },
   { id:20, heroRow:19, informationId:20, informationRow:19, projectionRow:19, fetters:[91,92,93,94,95], acceptedRows:[90,91,92] },
 ];
+const thirtyHeroes = [
+  { id:21, heroRow:20, informationId:21, informationRow:20, projectionRow:20, fetters:[96,97,98,99,100], acceptedRows:[95,96,97] },
+  { id:22, heroRow:21, informationId:22, informationRow:21, projectionRow:21, fetters:[101,102,103,104,105], acceptedRows:[100,101,102] },
+  { id:23, heroRow:22, informationId:23, informationRow:22, projectionRow:22, fetters:[106,107,108,109,110], acceptedRows:[105,106,107] },
+  { id:24, heroRow:23, informationId:24, informationRow:23, projectionRow:23, fetters:[111,112,113,114,115], acceptedRows:[110,111,112] },
+  { id:25, heroRow:24, informationId:25, informationRow:24, projectionRow:24, fetters:[116,117,118,119,120], acceptedRows:[115,116,117] },
+  { id:26, heroRow:25, informationId:26, informationRow:25, projectionRow:25, fetters:[121,122,123,124,125], acceptedRows:[120,121,122] },
+  { id:27, heroRow:26, informationId:27, informationRow:26, projectionRow:26, fetters:[126,127,128,129,130], acceptedRows:[125,126,127] },
+  { id:28, heroRow:27, informationId:28, informationRow:27, projectionRow:27, fetters:[131,132,133,134,135], acceptedRows:[130,131,132] },
+  { id:29, heroRow:28, informationId:29, informationRow:28, projectionRow:28, fetters:[136,137,138,139,140], acceptedRows:[135,136,137] },
+  { id:30, heroRow:29, informationId:30, informationRow:29, projectionRow:29, fetters:[141,142,143,144,145], acceptedRows:[140,141,142] },
+  { id:31, heroRow:30, informationId:31, informationRow:30, projectionRow:30, fetters:[146,147,148,149,150], acceptedRows:[145,146,147] },
+  { id:32, heroRow:31, informationId:32, informationRow:31, projectionRow:31, fetters:[151,152,153,154,155], acceptedRows:[150,151,152] },
+  { id:33, heroRow:32, informationId:33, informationRow:32, projectionRow:32, fetters:[156,157,158,159,160], acceptedRows:[155,156,157] },
+  { id:34, heroRow:33, informationId:34, informationRow:33, projectionRow:33, fetters:[161,162,163,164,165], acceptedRows:[160,161,162] },
+  { id:35, heroRow:34, informationId:35, informationRow:34, projectionRow:34, fetters:[166,167,168,169,170], acceptedRows:[165,166,167] },
+  { id:36, heroRow:35, informationId:36, informationRow:35, projectionRow:35, fetters:[171,172,173,174,175], acceptedRows:[170,171,172] },
+  { id:37, heroRow:36, informationId:37, informationRow:36, projectionRow:36, fetters:[176,177,178,179,180], acceptedRows:[175,176,177] },
+  { id:38, heroRow:37, informationId:38, informationRow:38, projectionRow:37, fetters:[181,182,183,184,185], acceptedRows:[180,181,182] },
+  { id:39, heroRow:38, informationId:39, informationRow:39, projectionRow:38, fetters:[186,187,188,189,190], acceptedRows:[185,186,187] },
+  { id:40, heroRow:39, informationId:40, informationRow:40, projectionRow:39, fetters:[191,192,193,194,195], acceptedRows:[190,191,192] },
+  { id:41, heroRow:40, informationId:41, informationRow:41, projectionRow:40, fetters:[196,197,198,199,200], acceptedRows:[195,196,197] },
+  { id:42, heroRow:41, informationId:42, informationRow:42, projectionRow:41, fetters:[201,202,203,204,205], acceptedRows:[200,201,202] },
+  { id:43, heroRow:42, informationId:43, informationRow:43, projectionRow:42, fetters:[206,207,208,209,210], acceptedRows:[205,206,207] },
+  { id:44, heroRow:43, informationId:44, informationRow:44, projectionRow:43, fetters:[211,212,213,214,215], acceptedRows:[210,211,212] },
+  { id:45, heroRow:44, informationId:45, informationRow:45, projectionRow:44, fetters:[216,217,218,219,220], acceptedRows:[215,216,217] },
+  { id:47, heroRow:46, informationId:47, informationRow:47, projectionRow:46, fetters:[226,227,228,229,230], acceptedRows:[225,226,227] },
+  { id:48, heroRow:47, informationId:48, informationRow:48, projectionRow:47, fetters:[231,232,233,234,235], acceptedRows:[230,231,232] },
+  { id:49, heroRow:48, informationId:49, informationRow:49, projectionRow:48, fetters:[236,237,238,239,240], acceptedRows:[235,236,237] },
+  { id:51, heroRow:50, informationId:51, informationRow:51, projectionRow:50, fetters:[246,247,248,249,250], acceptedRows:[245,246,247] },
+  { id:52, heroRow:51, informationId:52, informationRow:52, projectionRow:51, fetters:[251,252,253,254,255], acceptedRows:[250,251,252] },
+];
 const firstThreeCounts = [14,18,18];
 const fiveRecords = projectedHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
   [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
 const tenRecords = tenHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
+  [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
+const thirtyRecords = thirtyHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
   [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
 const orderedTupleDigest = '7c46378525c69f723afcb05445d6f558a45c19d7a04d0124159102a59ca791fd';
 
@@ -243,6 +280,7 @@ function validate() {
   const leonLana = read(leonLanaPath);
   const five = read(fivePath);
   const ten = read(tenPath);
+  const thirty = read(thirtyPath);
   const registry = read(registryPath), projection = read(projectionPath), manifest = read(manifestPath);
   const excerpt = read(excerptPath);
   const gold = read(goldPath);
@@ -272,11 +310,19 @@ function validate() {
   checkEvidenceHeader(ten, tenRecords, 'Heroes 1/10/11/12/13/14/17/18/19/20 Fetter');
   checkProjectedSources(ten, registry, projection, manifest, tenHeroes, 'Heroes 1/10/11/12/13/14/17/18/19/20 Fetter');
   checkReusedItems(ten, relations, 'Heroes 1/10/11/12/13/14/17/18/19/20 Fetter');
-  const end = checkOrdinaryBatch(owner.records, afterFive, ten, tenPath, tenRecords,
+  const afterTen = checkOrdinaryBatch(owner.records, afterFive, ten, tenPath, tenRecords,
     'Heroes 1/10/11/12/13/14/17/18/19/20 Fetter', '9aacdfd23a553a5e6692bbf3e14b6272b1d147cad8c337952619541454032bf9');
   const fiveOwner = { ...owner, scope:fiveScope, records:owner.records.slice(0,afterFive) };
   check(sha(JSON.stringify(fiveOwner, null, 2) + '\n'), 'e5d719eec384cf487fede6be5a74f541c9ddf45765f6f8049203753f19e05840',
     'Heroes 3/4/5/7/9 Fetter preserved owner byte pin mismatch');
+  checkEvidenceHeader(thirty, thirtyRecords, 'Heroes 21–45/47–49/51–52 Fetter');
+  checkProjectedSources(thirty, registry, projection, manifest, thirtyHeroes, 'Heroes 21–45/47–49/51–52 Fetter');
+  checkReusedItems(thirty, relations, 'Heroes 21–45/47–49/51–52 Fetter');
+  const end = checkOrdinaryBatch(owner.records, afterTen, thirty, thirtyPath, thirtyRecords,
+    'Heroes 21–45/47–49/51–52 Fetter', 'b58b05530450668ed806980e96bc753f0911bb7fce11d91fcbb943100c554cf3');
+  const tenOwner = { ...owner, scope:tenScope, records:owner.records.slice(0,afterTen) };
+  check(sha(JSON.stringify(tenOwner, null, 2) + '\n'), '4d7b35a68646f196839ffee5f84867e9f5393f4238954f3b077d4710efeccf1b',
+    'Ten heroes Fetter preserved owner byte pin mismatch');
   check(end, owner.records.length, 'Hero Fetter approved owner record population mismatch');
   const oldOwner = { ...owner, scope:lanceScope, records:owner.records.slice(0,afterLance) };
   check(sha(JSON.stringify(oldOwner, null, 2) + '\n'), 'e9f6738ad271e48f547c04978b67387ea3f7fa7d7367e3b64a079cdc76d468bb',
@@ -293,6 +339,7 @@ try {
   console.log('Heroes 6/8 Fetter 1–3 internal raw materials: PASS (6 Fetter endpoints; 100 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
   console.log('Heroes 3/4/5/7/9 Fetter 1–3 internal raw materials: PASS (15 Fetter endpoints; 250 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
   console.log('Heroes 1/10/11/12/13/14/17/18/19/20 Fetter 1–3 internal raw materials: PASS (30 Fetter endpoints; 500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
+  console.log('Heroes 21–45/47–49/51–52 Fetter 1–3 internal raw materials: PASS (90 Fetter endpoints; 1500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
