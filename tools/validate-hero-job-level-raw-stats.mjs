@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 
 const PIN = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide',
@@ -1933,9 +1934,141 @@ export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd
   return { connectionCount, jobLevelCount: expected.length };
 }
 
+const MATERIAL_OWNER_PATH = 'canonical/hero-job-level-materials-raw-internal.v1.json';
+const MATERIAL_EVIDENCE_PATH = 'evidence/source/configdata/hero-15-normal-job-level-materials-raw.v1.json';
+const MATERIAL_RELATION_PATH = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
+const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Hero 15.';
+const MATERIAL_SOURCE = {
+  repository: PIN.repository, commit: PIN.commit, tree: '08e1e6c2773730e60b258940e31494f68d65f86a',
+  files: {
+    connection: HERO_15_SOURCE_PINS.connection,
+    level: HERO_15_SOURCE_PINS.level,
+    material: { path: 'data/configdata/ConfigDataJobMaterialInfo.json', blob: '3f9efcb9672210280a56b95d4474750b89971da1',
+      sha256: '3e2d687ed2b870960a1016e80e6fa7112dd883f9e001a4b76fc6ac26bbf1d485', bytes: 45509, count: 53 },
+  },
+};
+const MATERIAL_CONNECTION_ROWS = [[150, 98], [151, 99], [152, 100], [153, 101], [154, 102], [155, 103]];
+// Each row fixes the JobLevel ID, its physical JobLevelInfo index, and the ordered type-5 [Id, Count] pairs.
+const MATERIAL_LEVELS = [
+  [1501, 568, [[4, 3]]],
+  [1502, 569, [[4, 5]]],
+  [1503, 570, [[40, 999]]],
+  [1511, 573, [[10, 6], [5, 3], [4, 3]]],
+  [1512, 574, [[44, 8], [45, 8], [10, 6], [9, 6]]],
+  [1513, 575, [[52, 10], [51, 10], [44, 8], [45, 8]]],
+  [1514, 576, [[40, 999]]],
+  [1521, 578, [[10, 6], [5, 3], [4, 3]]],
+  [1522, 579, [[44, 8], [45, 8], [10, 6], [9, 6]]],
+  [1523, 580, [[52, 10], [51, 10], [44, 8], [45, 8]]],
+  [1524, 581, [[40, 999]]],
+  [1531, 583, [[9, 6], [5, 3], [4, 3]]],
+  [1532, 584, [[45, 8], [46, 8], [9, 6], [10, 6]]],
+  [1533, 585, [[51, 10], [52, 10], [45, 8], [46, 8]]],
+  [1534, 586, [[40, 999]]],
+  [1541, 588, [[15, 12], [16, 12], [52, 10], [51, 10]]],
+  [1542, 589, [[24, 15], [23, 15], [15, 12], [16, 12]]],
+  [1543, 590, [[29, 18], [30, 18], [24, 15], [23, 15]]],
+  [1544, 591, [[37, 22], [35, 22], [29, 20], [30, 20]]],
+  [1545, 592, [[40, 999]]],
+  [1551, 593, [[16, 12], [15, 12], [51, 10], [52, 10]]],
+  [1552, 594, [[23, 15], [21, 15], [16, 12], [15, 12]]],
+  [1553, 595, [[30, 18], [29, 18], [23, 15], [21, 15]]],
+  [1554, 596, [[35, 22], [39, 22], [30, 20], [28, 20]]],
+  [1555, 597, [[40, 999]]],
+];
+const MATERIAL_ENDPOINTS = [
+  [4, 3], [5, 4], [9, 8], [10, 9], [15, 14], [16, 15], [21, 20],
+  [23, 22], [24, 23], [28, 27], [29, 28], [30, 29], [35, 34], [37, 36],
+  [39, 38], [40, 39], [44, 43], [45, 44], [46, 45], [51, 50], [52, 51],
+];
+
+export function isHero15TerminalMaterialLevel(materials, jobLevelId, orderedLevelIds) {
+  return orderedLevelIds.length > 0 && jobLevelId === orderedLevelIds.at(-1)
+    && isDeepStrictEqual(materials, [{ GoodsType: 5, Id: 40, Count: 999 }]);
+}
+
+function checkMaterialRelations(relations, provider) {
+  const canonical = relations.records.filter(row => row.heroId === 15);
+  const selected = provider.selectedRelations;
+  check(canonical.length === HERO_15_CONNECTIONS.length && Array.isArray(selected)
+    && selected.length === HERO_15_CONNECTIONS.length, 'Hero 15 material relation population differs');
+  for (const [index, { connectionId, jobId }] of HERO_15_CONNECTIONS.entries()) {
+    const matches = canonical.filter(row => row.jobId === jobId);
+    const link = selected[index];
+    const provenance = `${MATERIAL_RELATION_PATH}#heroId=15&connectionId=${connectionId}`;
+    check(matches.length === 1 && matches[0].provenance === provenance
+      && selected.filter(row => row?.heroId === 15 && row.connectionId === connectionId).length === 1
+      && link?.heroId === 15 && link.connectionId === connectionId && link.jobId === jobId
+      && link.sourceField === (index === 0 ? 'JobConnection_ID' : 'UseableJobConnections_ID'),
+    `Hero 15 material relation attribution differs for Connection ${connectionId}, Job ${jobId}`);
+  }
+}
+
+async function loadAndValidateHero15Materials(root = process.cwd()) {
+  const json = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
+  const [owner, evidence, registry, relations, connectionEvidence, stats, providerBytes] = await Promise.all([
+    json(MATERIAL_OWNER_PATH), json(MATERIAL_EVIDENCE_PATH), json('canonical/hero-identities.v1.json'),
+    json('canonical/hero-job-relations.v1.json'), json(HERO_15_CONNECTION_PATH), json(CANONICAL_PATH),
+    readFile(resolve(root, MATERIAL_RELATION_PATH)),
+  ]);
+  checkMaterialRelations(relations, JSON.parse(providerBytes));
+  check(sha256(providerBytes) === 'e5737aa02fb2d0c2909813c00685f8623e4d6a0642ff2ce8ca53c4bdeba925b9',
+    'Hero 15 material relation provider bytes differ');
+  check(registry.records[13]?.heroId === 15, 'Hero 15 material registry position differs');
+  exactKeys(owner, ['schemaVersion', 'scope', 'records'], 'Hero 15 materials owner');
+  exactKeys(evidence, ['schemaVersion', 'source', 'connections', 'levels', 'endpoints'], 'Hero 15 materials evidence');
+  check(owner.schemaVersion === 1 && owner.scope === MATERIAL_SCOPE && evidence.schemaVersion === 1, 'Hero 15 material scope differs');
+  check(isDeepStrictEqual(evidence.source, MATERIAL_SOURCE), 'Hero 15 material source table or pin differs');
+  check(isDeepStrictEqual(evidence.endpoints, MATERIAL_ENDPOINTS.map(([ID, recordIndex]) => ({ ID, recordIndex }))),
+    'Hero 15 JobMaterialInfo endpoint ID or physical row differs');
+  check(isDeepStrictEqual(evidence.connections, MATERIAL_CONNECTION_ROWS.map(([ID, recordIndex]) => ({ ID, recordIndex }))),
+    'Hero 15 material Connection ID or physical row differs');
+
+  const statsRows = stats.records.filter(row => row.heroId === 15);
+  check(Array.isArray(owner.records) && Array.isArray(evidence.levels) && owner.records.length === MATERIAL_LEVELS.length
+    && evidence.levels.length === MATERIAL_LEVELS.length && statsRows.length === MATERIAL_LEVELS.length,
+  'Hero 15 material level population differs');
+  const endpoints = new Set(evidence.endpoints.map(row => row.ID));
+  let index = 0;
+  let tupleCount = 0;
+  let terminalCount = 0;
+  for (const [position, { connectionId, jobId, jobLevelIds }] of HERO_15_CONNECTIONS.entries()) {
+    const connection = connectionEvidence.records[position];
+    check(connection?.ID === connectionId && connection.Job_ID === jobId && isDeepStrictEqual(connection.JobLevels_ID, jobLevelIds),
+      `Hero 15 material source level order differs for Connection ${connectionId}`);
+    for (const jobLevelId of connection.JobLevels_ID) {
+      const [ID, recordIndex, pairs] = MATERIAL_LEVELS[index];
+      const row = owner.records[index];
+      const level = evidence.levels[index];
+      const stat = statsRows[index];
+      const identity = { heroId: 15, jobConnectionId: connectionId, jobId, jobLevelId };
+      check(stat.jobConnectionId === connectionId && stat.jobId === jobId && stat.jobLevelId === jobLevelId,
+        `Hero 15 material stat attribution differs for level ${jobLevelId}`);
+      const materials = pairs.map(([Id, Count]) => ({ GoodsType: 5, Id, Count }));
+      check(ID === jobLevelId && level?.ID === ID && level.recordIndex === recordIndex,
+        `Hero 15 material JobLevel physical row differs for level ${jobLevelId}`);
+      exactKeys(level, ['ID', 'recordIndex', 'Materials'], `Hero 15 material evidence level ${jobLevelId}`);
+      check(isDeepStrictEqual(level.Materials, materials) && level.Materials.every(tuple => endpoints.has(tuple.Id)),
+        `Hero 15 ordered source materials differ for level ${jobLevelId}`);
+      const provenance = `${MATERIAL_EVIDENCE_PATH}#/levels/${index}`;
+      check(row?.provenance === provenance, `Hero 15 material evidence locator differs for level ${jobLevelId}`);
+      check(isDeepStrictEqual(row, { ...identity, materials: level.Materials, provenance }),
+        `Hero 15 ordered owner materials or attribution differ for level ${jobLevelId}`);
+      const terminal = isHero15TerminalMaterialLevel(row.materials, jobLevelId, connection.JobLevels_ID);
+      check(terminal === (jobLevelId === connection.JobLevels_ID.at(-1)), `Hero 15 material terminal profile differs for level ${jobLevelId}`);
+      if (terminal) terminalCount++;
+      tupleCount += row.materials.length;
+      index++;
+    }
+  }
+  return { connections: evidence.connections.length, levels: index, tuples: tupleCount, endpoints: endpoints.size, terminals: terminalCount };
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const materials = await loadAndValidateHero15Materials();
   const result = await loadAndValidateHeroJobLevelRawStats();
   const internal = await loadAndValidateInternalJobLevelRawStats();
   process.stdout.write(`Hero JobLevel raw stats: PASS (${result.connectionCount + result.hero15.connectionCount} normal JobConnections, ${result.totalJobLevelCount} JobLevel records; public projection remains Heroes 6/8 only; no derived stats)\n`);
   process.stdout.write(`Internal Hero JobLevel raw stats: PASS (${internal.connectionCount} normal JobConnections, ${internal.jobLevelCount} JobLevel records)\n`);
+  process.stdout.write(`Hero 15 Normal JobLevel raw materials: PASS (${materials.connections} connections, ${materials.levels} levels, ${materials.tuples} tuples, ${materials.endpoints} endpoints, ${materials.terminals} terminal markers)\n`);
 }
