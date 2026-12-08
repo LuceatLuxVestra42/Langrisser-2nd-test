@@ -20,7 +20,7 @@ const projection = 'evidence/source/configdata/ConfigDataHeroInfo.records-playab
 const manifest = 'evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.source-manifest.v1.json';
 const success = 'Hero 16 Fetter 74/75 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 1 reused, 5 new)\n' +
   'Heroes 6/8 Fetter 1–3 internal raw materials: PASS (6 Fetter endpoints; 100 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\n' +
-  'Heroes 3/4/5/7/9 Fetter 1–3 internal raw materials: PASS (15 Fetter endpoints; 250 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\n';
+  'Heroes 3/4/5/7/9 Fetter 1–3 internal raw materials: PASS (15 Fetter endpoints; 250 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\nHeroes 1/10/11/12/13/14/17/18/19/20 Fetter 1–3 internal raw materials: PASS (30 Fetter endpoints; 500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\n';
 function run(cwd) {
   const result = spawnSync(process.execPath, [cli], {cwd, encoding:'utf8'});
   if (result.error) throw result.error;
@@ -46,8 +46,9 @@ const keyGroups = readLanceKeyDisplay({
 }, bondKeyAssets);
 assert.deepEqual(keyGroups.map(g => g.totals.map(([id]) => id)), [[3200,3201],[3200,3201,3202],[3201,3202,3203]]);
 
+const ten = 'evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json';
 const fixture = mkdtempSync(join(tmpdir(), 'hero16-fetter-materials-'));
-const paths = [cli,owner,evidence,leonLana,excerpt,five,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
+const paths = [cli,owner,evidence,leonLana,excerpt,five,ten,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
 function restore(path) {
   copyFileSync(join(root,path), join(fixture,path));
 }
@@ -121,6 +122,14 @@ try {
     [five, d => { d.heroInfo[0].foreignKeySourceLocator = d.heroInfo[1].foreignKeySourceLocator; }]);
   reject('Hero 3 Fetter registry provenance locator mismatch',
     [registry, d => { d.records.find(r => r.heroId === 3).provenance = projection + '#ID=4'; }]);
+  reject('Hero 1 Fetter HeroInformation_ID foreign key mismatch: expected 1, got 10',
+    [ten, d => { d.heroInfo[0].HeroInformation_ID = 10; }]);
+  reject('Hero 1 Fetter HeroInformation_ID source locator mismatch',
+    [ten, d => { d.heroInfo[0].foreignKeySourceLocator = d.heroInfo[1].foreignKeySourceLocator; }]);
+  reject('Hero 1 Fetter registry provenance locator mismatch',
+    [registry, d => { d.records.find(r => r.heroId === 1).provenance = projection + '#ID=10'; }]);
+  reject('Hero 1 Fetter 1 evidence owner attribution mismatch',
+    [owner, d => { d.records[23].provenance = d.records[26].provenance; }]);
   writeFileSync(join(fixture,evidence), Buffer.concat([readFileSync(join(root,evidence)),Buffer.from(' ')]));
   const bytes = run(fixture);
   assert.equal(bytes.status, 1);
