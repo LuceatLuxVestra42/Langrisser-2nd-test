@@ -14,8 +14,13 @@ const owner = 'canonical/hero-fetter-levelup-materials-raw-internal.v1.json';
 const evidence = 'evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json';
 const leonLana = 'evidence/source/bonds/hero6-8-fetter-1-3-levelup-materials-raw.v1.json';
 const excerpt = 'evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json';
+const five = 'evidence/source/bonds/hero3-4-5-7-9-fetter-1-3-levelup-materials-raw.v1.json';
+const registry = 'canonical/hero-identities.v1.json';
+const projection = 'evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json';
+const manifest = 'evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.source-manifest.v1.json';
 const success = 'Hero 16 Fetter 74/75 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 1 reused, 5 new)\n' +
-  'Heroes 6/8 Fetter 1–3 internal raw materials: PASS (6 Fetter endpoints; 100 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\n';
+  'Heroes 6/8 Fetter 1–3 internal raw materials: PASS (6 Fetter endpoints; 100 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\n' +
+  'Heroes 3/4/5/7/9 Fetter 1–3 internal raw materials: PASS (15 Fetter endpoints; 250 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)\n';
 function run(cwd) {
   const result = spawnSync(process.execPath, [cli], {cwd, encoding:'utf8'});
   if (result.error) throw result.error;
@@ -42,7 +47,7 @@ const keyGroups = readLanceKeyDisplay({
 assert.deepEqual(keyGroups.map(g => g.totals.map(([id]) => id)), [[3200,3201],[3200,3201,3202],[3201,3202,3203]]);
 
 const fixture = mkdtempSync(join(tmpdir(), 'hero16-fetter-materials-'));
-const paths = [cli,owner,evidence,leonLana,excerpt,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
+const paths = [cli,owner,evidence,leonLana,excerpt,five,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
 function restore(path) {
   copyFileSync(join(root,path), join(fixture,path));
 }
@@ -108,6 +113,14 @@ try {
     [leonLana, d => { d.records[0].materials[0].value.Count++; }]);
   reject('Hero 6/8 Fetter reused ItemInfo 3200 locator mismatch',
     [leonLana, d => { d.reusedItemEndpoints[0].ownerLocator = d.reusedItemEndpoints[1].ownerLocator; }]);
+  reject('Hero 3 Fetter HeroInformation_ID foreign key mismatch: expected 3, got 4',
+    [five, d => { d.heroInfo[0].HeroInformation_ID = 4; }]);
+  reject('Hero 3 Fetter 6 evidence owner attribution mismatch',
+    [owner, d => { d.records[8].provenance = d.records[11].provenance; }]);
+  reject('Hero 3 Fetter HeroInformation_ID source locator mismatch',
+    [five, d => { d.heroInfo[0].foreignKeySourceLocator = d.heroInfo[1].foreignKeySourceLocator; }]);
+  reject('Hero 3 Fetter registry provenance locator mismatch',
+    [registry, d => { d.records.find(r => r.heroId === 3).provenance = projection + '#ID=4'; }]);
   writeFileSync(join(fixture,evidence), Buffer.concat([readFileSync(join(root,evidence)),Buffer.from(' ')]));
   const bytes = run(fixture);
   assert.equal(bytes.status, 1);
