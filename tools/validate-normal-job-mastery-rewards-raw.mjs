@@ -13,12 +13,13 @@ const general50EvidencePath = 'evidence/source/configdata/normal-job-mastery-rew
 const general122EvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-122-99184.v1.json';
 const general99185EvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-99185-99234.v1.json';
 const general99235EvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-99235-99284.v1.json';
+const general99285EvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-99285-99287.v1.json';
 const registryPath = 'canonical/hero-identities.v1.json';
 const excerptPath = 'evidence/source/configdata/ConfigDataJobInfo.records-hero-5-6-8.json';
 const excerptHash = 'c9bae5656a25d040154009b2af545a1582b412f92ecd7ed600b64d86b3460775';
 const relationPath = 'canonical/hero-job-relations.v1.json';
 const providerPath = 'evidence/source/jobs/hero-job-connection-slice.v1.json';
-const scope = 'Ordered ConfigDataJobInfo property ID and value fields for the approved Normal Job relations in the existing batches and the General 66-121, General 122-99184, General 99185-99234, and General 99235-99284 packets.';
+const scope = 'Ordered ConfigDataJobInfo property ID and value fields for the approved Normal Job relations in the existing batches and the General 66-121, General 122-99184, General 99185-99234, General 99235-99284, and General 99285-99287 packets.';
 const source = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide',
   commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
@@ -1378,6 +1379,29 @@ const general99235Groups = [
     connections: [[992840, 20244, 31, 1408], [992841, 20245, 32, 1409], [992842, 20246, 33, 1410]] },
 ];
 
+const general99285Jobs = [
+  [451, 301, 3, [[87, 80], [92, 5]]],
+  [452, 302, 4, [[88, 25], [87, 90], [89, 10]]],
+  [20247, 188, 2, [[87, 60], [88, 5]]],
+  [20715, 486, 2, [[90, 9], [87, 36]]],
+  [20716, 487, 3, [[90, 12], [87, 48]]],
+  [20717, 488, 4, [[90, 25], [87, 90], [91, 10]]],
+  [20828, 614, 2, [[90, 9], [91, 4]]],
+  [20829, 615, 3, [[90, 12], [87, 48]]],
+  [20830, 616, 4, [[90, 25], [91, 10], [87, 90]]],
+  [201019, 736, 3, [[87, 80], [90, 7]]],
+  [201020, 737, 4, [[90, 25], [87, 90], [91, 10]]],
+];
+
+const general99285Groups = [
+  { heroId: 99285, registryIndex: 264, provider: general99277Path,
+    connections: [[992850, 20828, 34, 1411], [992851, 20829, 35, 1412], [992852, 20830, 36, 1413]] },
+  { heroId: 99286, registryIndex: 265, provider: general99277Path,
+    connections: [[992860, 20247, 37, 1414], [992861, 451, 38, 1415], [992862, 452, 39, 1416]] },
+  { heroId: 99287, registryIndex: 266, provider: general99277Path,
+    connections: [[992870, 20715, 40, 1417], [992871, 20716, 41, 1418], [992872, 201019, 42, 1419], [992873, 20717, 43, 1420], [992874, 201020, 44, 1421]] },
+];
+
 function check(condition, code, message) {
   if (!condition) throw new Error(`[${code}] ${message}`);
 }
@@ -1451,7 +1475,7 @@ function checkRewards(row, record, rank, pairs, propertyIds, target) {
 
 async function loadProviders(root) {
   const paths = new Set([advancementPath, talentPath]);
-  for (const group of [...nextGroups, ...thirdGroups, ...generalGroups, ...general50Groups, ...general122Groups, ...general99185Groups, ...general99235Groups]) {
+  for (const group of [...nextGroups, ...thirdGroups, ...generalGroups, ...general50Groups, ...general122Groups, ...general99185Groups, ...general99235Groups, ...general99285Groups]) {
     if (group.provider) paths.add(group.provider);
   }
   const generalBytes = new Map();
@@ -1528,11 +1552,12 @@ function checkBatchRelations(groups, witnesses, relations, registry, providers) 
 export async function validateNormalJobMasteryRewards(root = process.cwd()) {
   const read = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
   const [owner, pilotBytes, bytes, relations, nextBytes, thirdBytes, generalBytes20,
-    general66Bytes, general122Bytes, general99185Bytes, general99235, registry, { providers, generalBytes }] = await Promise.all([
+    general66Bytes, general122Bytes, general99185Bytes, general99235Bytes, general99285, registry, { providers, generalBytes }] = await Promise.all([
     read(ownerPath), readFile(resolve(root, evidencePath)), readFile(resolve(root, excerptPath)),
     read(relationPath), readFile(resolve(root, nextEvidencePath)), readFile(resolve(root, thirdEvidencePath)),
     readFile(resolve(root, generalEvidencePath)), readFile(resolve(root, general50EvidencePath)),
-    readFile(resolve(root, general122EvidencePath)), readFile(resolve(root, general99185EvidencePath)), read(general99235EvidencePath), read(registryPath), loadProviders(root),
+    readFile(resolve(root, general122EvidencePath)), readFile(resolve(root, general99185EvidencePath)), readFile(resolve(root, general99235EvidencePath)),
+    read(general99285EvidencePath), read(registryPath), loadProviders(root),
   ]);
   const evidence = JSON.parse(pilotBytes);
   const next = JSON.parse(nextBytes);
@@ -1541,6 +1566,7 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
   const general50 = JSON.parse(general66Bytes);
   const general122 = JSON.parse(general122Bytes);
   const general99185 = JSON.parse(general99185Bytes);
+  const general99235 = JSON.parse(general99235Bytes);
   keys(owner, ['schemaVersion', 'scope', 'records'], 'SCHEMA', 'Canonical fields differ');
   keys(evidence, ['schemaVersion', 'source', 'targetExcerpt', 'jobRecords', 'propertyEndpoints'], 'SCHEMA', 'Evidence fields differ');
   check(owner.schemaVersion === 1 && evidence.schemaVersion === 1 && owner.scope === scope, 'SCOPE', 'Normal Job scope differs');
@@ -1556,6 +1582,7 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
     { path: general122EvidencePath, doc: general122, jobs: general122Jobs, groups: general122Groups },
     { path: general99185EvidencePath, doc: general99185, jobs: general99185Jobs, groups: general99185Groups },
     { path: general99235EvidencePath, doc: general99235, jobs: general99235Jobs, groups: general99235Groups },
+    { path: general99285EvidencePath, doc: general99285, jobs: general99285Jobs, groups: general99285Groups },
   ];
   for (const batch of batches) {
     keys(batch.doc, ['schemaVersion', 'source', 'jobRecords', 'normalRelations'], 'SCHEMA', 'Next evidence fields differ');
@@ -1621,6 +1648,10 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
     'SOURCE_PIN', 'General 99185-99234 evidence bytes differ');
   check(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 559))).digest('hex')
     === 'ff81cf80ee3cea34a448099ac41965abf9748ca3b45c21aa82d940e20e88b25f', 'CANONICAL_VALUE', 'First 559 ordered records differ');
+  check(createHash('sha256').update(general99235Bytes).digest('hex') === 'bf6309fb4d66562d8ab413e421bd25e6928ab0308ee58b2bededb3a2bf7dd125',
+    'SOURCE_PIN', 'General 99235-99284 evidence bytes differ');
+  check(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 774))).digest('hex')
+    === 'e4801b5ff7e99c0e7ccbaf85cd89555b59dc2ede5562e65b36fdf2cd7776b4ea', 'CANONICAL_VALUE', 'First 774 ordered records differ');
   // Check the bytes parsed by loadProviders after all per-row diagnostics have run.
   for (const [path, expected] of generalProviderHashes) {
     const bytes = generalBytes.get(path);
