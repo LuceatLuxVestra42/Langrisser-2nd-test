@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, for Hero 11, for Heroes 12 and 55, for Heroes 13, 14, and 26, for Heroes 27 and 67, for Heroes 29, 33, 37, 40, 56, and 89, for Hero 60, and the approved archived-subset Presentation Normal batch for Heroes 28, 32, 52, and 53.",
+  "scope": "Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, for Hero 11, for Heroes 12 and 55, for Heroes 13, 14, and 26, for Heroes 27 and 67, for Heroes 29, 33, 37, 40, 56, and 89, for Hero 60, the approved archived-subset Presentation Normal batch for Heroes 28, 32, 52, and 53, and the approved split-authority Normal batch for Hero 16.",
   "records": [
     {
       "heroId": 15,
@@ -135309,6 +135309,596 @@
         }
       ],
       "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-archived-28-32-52-53.v1.json#/levels/95"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 160,
+      "jobId": 401,
+      "jobLevelId": 1601,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/0"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 160,
+      "jobId": 401,
+      "jobLevelId": 1602,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 5
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/1"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 160,
+      "jobId": 401,
+      "jobLevelId": 1603,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/2"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 161,
+      "jobId": 403,
+      "jobLevelId": 1611,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/3"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 161,
+      "jobId": 403,
+      "jobLevelId": 1612,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/4"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 161,
+      "jobId": 403,
+      "jobLevelId": 1613,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/5"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 161,
+      "jobId": 403,
+      "jobLevelId": 1614,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/6"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 162,
+      "jobId": 302,
+      "jobLevelId": 1621,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/7"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 162,
+      "jobId": 302,
+      "jobLevelId": 1622,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/8"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 162,
+      "jobId": 302,
+      "jobLevelId": 1623,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/9"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 162,
+      "jobId": 302,
+      "jobLevelId": 1624,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/10"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 163,
+      "jobId": 202,
+      "jobLevelId": 1631,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/11"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 163,
+      "jobId": 202,
+      "jobLevelId": 1632,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/12"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 163,
+      "jobId": 202,
+      "jobLevelId": 1633,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/13"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 163,
+      "jobId": 202,
+      "jobLevelId": 1634,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/14"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 164,
+      "jobId": 405,
+      "jobLevelId": 1641,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 51,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/15"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 164,
+      "jobId": 405,
+      "jobLevelId": 1642,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 21,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/16"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 164,
+      "jobId": 405,
+      "jobLevelId": 1643,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 21,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/17"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 164,
+      "jobId": 405,
+      "jobLevelId": 1644,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 34,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 33,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/18"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 164,
+      "jobId": 405,
+      "jobLevelId": 1645,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/19"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 165,
+      "jobId": 306,
+      "jobLevelId": 1651,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/20"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 165,
+      "jobId": 306,
+      "jobLevelId": 1652,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 22,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/21"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 165,
+      "jobId": 306,
+      "jobLevelId": 1653,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 22,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/22"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 165,
+      "jobId": 306,
+      "jobLevelId": 1654,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 38,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 34,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/23"
+    },
+    {
+      "heroId": 16,
+      "jobConnectionId": 165,
+      "jobId": 306,
+      "jobLevelId": 1655,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-lance-16.v1.json#/levels/24"
     }
   ]
 }
