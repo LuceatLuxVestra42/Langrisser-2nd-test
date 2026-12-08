@@ -1913,7 +1913,11 @@ function validateInternalPacket(packet, evidence, registry, relations, usedLevel
 }
 
 export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd()) {
-  const json = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
+  return validateInternalStatsFromCheckout(root, new Map());
+}
+
+async function validateInternalStatsFromCheckout(root, sharedPackets) {
+  const json = async path => sharedPackets.has(path) ? sharedPackets.get(path).doc : JSON.parse(await readFile(resolve(root, path), 'utf8'));
   const [canonical, primary, registry, relations] = await Promise.all([
     INTERNAL_CANONICAL, CANONICAL_PATH, 'canonical/hero-identities.v1.json', 'canonical/hero-job-relations.v1.json',
   ].map(json));
@@ -1937,7 +1941,7 @@ export async function loadAndValidateInternalJobLevelRawStats(root = process.cwd
 const MATERIAL_OWNER_PATH = 'canonical/hero-job-level-materials-raw-internal.v1.json';
 const MATERIAL_EVIDENCE_PATH = 'evidence/source/configdata/hero-15-normal-job-level-materials-raw.v1.json';
 const MATERIAL_RELATION_PATH = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
-const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9.';
+const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, and the approved General Normal cohort 17-84.';
 const MATERIAL_SOURCE = {
   repository: PIN.repository, commit: PIN.commit, tree: '08e1e6c2773730e60b258940e31494f68d65f86a',
   files: {
@@ -2384,7 +2388,150 @@ function checkNextMaterialConnections(registry, relations, providers, packet) {
   return connections;
 }
 
-async function loadAndValidateMaterials(root = process.cwd()) {
+const GENERAL_MATERIAL_PATH = 'evidence/source/configdata/hero-normal-job-level-materials-raw-general-17-84.v1.json';
+const GENERAL_MATERIAL_GROUPS = [
+  { path: 'evidence/source/jobs/hero-job-connection-normal-17-21.v1.json',
+    hash: '15593b12225a25ee104f7bad6ae6d5678c0da0bcb1e983dcdeab0da629a615f4', heroes: [17, 18, 19, 20, 21] },
+  { path: 'evidence/source/jobs/hero-job-connection-normal-22-24-30-31-34-36-38-39.v1.json',
+    hash: '779065653e8a2124eec0855240105984e4d9815d90bcde42e29aa23e1e87c2c9', heroes: [22, 23, 24, 30, 31, 34, 35, 36, 38, 39] },
+  { path: 'evidence/source/jobs/hero-job-connection-normal-41-79.v1.json',
+    hash: '264fa349529437e4e4167cff9bb2b97a59da2887a435d8eb572ae89c9e0f4763', heroes: [41, 42, 43, 44, 45, 47, 48, 49, 51, 54, 57, 58, 59, 61, 62, 63, 64, 65, 66, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79] },
+  { path: 'evidence/source/jobs/hero-job-connection-normal-80-112.v1.json',
+    hash: '1e9fbc6d91ab79ddf57039e4b016922ad00006f171dc9b1f76048529d616462f', heroes: [80, 81, 82, 83, 84] },
+];
+const GENERAL_MATERIAL_STATS = [
+  { packet: NEXT_TEN_PACKET, hash: '2d8639aee10fec062807aebaf0ad31bdc32188ff1548b3ef24fe21242ad5f9ef' },
+  { packet: NEXT_THIRTY_PACKET, hash: 'b2dab78c2df56ab39419d5d5e52a2ac8639e0ca39d5dffcd7592c88604d4c633' },
+  { packet: NEXT_THIRTY_B_PACKET, hash: '88cd1ef45a97b50043829780e625e7d6be8c71f5931b7edfe939257ea035ae02' },
+];
+
+async function loadMaterialDocuments(root, paths) {
+  return new Map(await Promise.all(paths.map(async path => {
+    const raw = await readFile(resolve(root, path));
+    return [path, { raw, doc: JSON.parse(raw) }];
+  })));
+}
+
+function resolveGeneralStatRow(reference, path, packet, array, id, identity, field) {
+  const prefix = `${path}#/${array}/`;
+  const index = typeof reference === 'string' && reference.startsWith(prefix) ? Number(reference.slice(prefix.length)) : NaN;
+  const row = packet[array][index];
+  check(Number.isSafeInteger(index) && index >= 0 && reference === prefix + index && row?.ID === id,
+    `General material stats ${field} pointer attribution differs for ${identity}`);
+  return row;
+}
+
+function validateGeneralMaterials({ generalProviders, sharedPackets, registry, relations, internalStats, evidence, ownerRows }) {
+  const selected = new Set(GENERAL_MATERIAL_GROUPS.flatMap(group => group.heroes));
+  const statsRows = internalStats.records.filter(row => selected.has(row.heroId));
+  check(statsRows.length === 1127 && ownerRows.length === 1127, 'General material owner or stats population differs');
+  exactKeys(evidence, ['schemaVersion', 'source', 'connections', 'levels', 'endpoints'], 'General material evidence');
+  check(evidence.schemaVersion === 1 && isDeepStrictEqual(evidence.source, MATERIAL_SOURCE), 'General material source pins differ');
+  check(evidence.levels.length === 1127 && evidence.connections.length === 272 && evidence.endpoints.length === 53,
+    'General material evidence population differs');
+  const endpointRows = evidence.endpoints.map(row => {
+    exactKeys(row, ['ID', 'recordIndex'], 'General material endpoint');
+    return [row.ID, row.recordIndex];
+  });
+  check(digest(endpointRows) === '0fe5e33c7d377a2740c01fdf2f16746a53c544b046880f0fce459350e74ae743', 'General material endpoint physical rows differ');
+  const endpointIds = new Set(endpointRows.map(([id]) => id));
+  const heroRows = [];
+  const connections = [];
+  const levels = [];
+  let terminals = 0;
+  let tuples = 0;
+  for (const group of GENERAL_MATERIAL_GROUPS) {
+    const provider = generalProviders.get(group.path).doc;
+    check(provider.schemaVersion === 1 && Array.isArray(provider.records), 'General material provider schema differs');
+    for (const heroId of group.heroes) {
+      const packets = GENERAL_MATERIAL_STATS.filter(({ packet }) => sharedPackets.get(packet.path).doc.heroInfo.some(row => row.ID === heroId));
+      check(packets.length === 1, `General material stats packet selection differs for Hero ${heroId}`);
+      const path = packets[0].packet.path;
+      const packet = sharedPackets.get(path).doc;
+      const hero = packet.heroInfo.find(row => row.ID === heroId);
+      const providerHero = provider.heroInfo.find(row => row.heroId === heroId);
+      const ordered = [hero.JobConnection_ID, ...hero.UseableJobConnections_ID];
+      check(hero.heroId === heroId && registry.records[hero.registryIndex]?.heroId === heroId
+        && providerHero?.registryIndex === hero.registryIndex && providerHero.recordIndex === hero.recordIndex
+        && providerHero.JobConnection_ID === hero.JobConnection_ID
+        && isDeepStrictEqual(providerHero.UseableJobConnections_ID, hero.UseableJobConnections_ID),
+      `General material HeroInfo identity or connection order differs for Hero ${heroId}`);
+      heroRows.push([heroId, hero.registryIndex, hero.recordIndex, ordered]);
+      for (const [slot, connectionId] of ordered.entries()) {
+        const stat = statsRows[levels.length];
+        const jobId = stat?.jobId;
+        const name = `${heroId}/${connectionId}/${jobId}`;
+        const sourceField = slot === 0 ? 'JobConnection_ID' : 'UseableJobConnections_ID';
+        const providerIndex = provider.records.findIndex(row => row.heroId === heroId && row.connectionId === connectionId);
+        const link = provider.records[providerIndex];
+        const canonical = relations.records.filter(row => row.heroId === heroId && row.jobId === jobId);
+        check(stat?.heroId === heroId && stat.jobConnectionId === connectionId && link?.Job_ID === jobId && link.sourceField === sourceField
+          && provider.records.filter(row => row.heroId === heroId && row.connectionId === connectionId).length === 1
+          && canonical.length === 1 && canonical[0].provenance === `${group.path}#heroId=${heroId}&connectionId=${connectionId}`,
+        `General material provider attribution differs for ${name}`);
+        check(link.IsJobOpen === true, `General material provider connection is not open for ${name}`);
+        if (slot > 0) {
+          check(link.sourceArrayIndex === slot - 1 && hero.UseableJobConnections_ID[link.sourceArrayIndex] === connectionId,
+            `General material usable sourceArrayIndex differs for ${heroId}/${connectionId}`);
+        }
+        const sourceConnection = resolveGeneralStatRow(stat.provenance?.jobConnection, path, packet, 'connections', connectionId, name, 'jobConnection');
+        const ids = sourceConnection.JobLevels_ID;
+        check(sourceConnection.Job_ID === jobId && sourceConnection.IsJobOpen === true && sourceConnection.recordIndex === link.recordIndex
+          && isDeepStrictEqual(evidence.connections[connections.length], { ID: connectionId, recordIndex: link.recordIndex }),
+        `General material source connection attribution, physical row or open status differs for ${name}`);
+        const jobEndpoint = provider.jobEndpoints.find(row => row.jobId === jobId);
+        check(jobEndpoint, `General material Job endpoint missing for ${name}`);
+        connections.push([heroId, connectionId, jobId, link.recordIndex, group.path, providerIndex, sourceField, ids]);
+        for (const jobLevelId of ids) {
+          const index = levels.length;
+          const identity = { heroId, jobConnectionId: connectionId, jobId, jobLevelId };
+          const ownerStat = statsRows[index];
+          const label = `${name}/${jobLevelId}`;
+          check(ownerStat?.heroId === heroId && ownerStat.jobConnectionId === connectionId && ownerStat.jobId === jobId
+            && ownerStat.jobLevelId === jobLevelId, `General material stats identity or source level order differs for ${label}`);
+          const origin = ownerStat.provenance;
+          const connection = resolveGeneralStatRow(origin?.jobConnection, path, packet, 'connections', connectionId, label, 'jobConnection');
+          const job = resolveGeneralStatRow(origin?.job, path, packet, 'jobs', jobId, label, 'job');
+          const level = resolveGeneralStatRow(origin?.jobLevel, path, packet, 'levels', jobLevelId, label, 'jobLevel');
+          check(connection === sourceConnection && job.recordIndex === jobEndpoint.recordIndex && job.Rank === jobEndpoint.rank,
+            `General material stats physical Job or Connection attribution differs for ${label}`);
+          const item = evidence.levels[index];
+          check(item?.ID === jobLevelId && item.recordIndex === level.recordIndex && item.heroId === heroId
+            && item.jobConnectionId === connectionId && item.jobId === jobId, `General material evidence level attribution differs for ${label}`);
+          exactKeys(item, ['heroId', 'jobConnectionId', 'jobId', 'ID', 'recordIndex', 'Materials'], `General material evidence level ${jobLevelId}`);
+          const raw = item.Materials;
+          check(Array.isArray(raw) && raw.every(t => t.GoodsType === 5 && endpointIds.has(t.Id) && Number.isSafeInteger(t.Count)),
+            `General material tuple or endpoint differs for ${label}`);
+          const projection = raw.map(t => {
+            exactKeys(t, ['GoodsType', 'Id', 'Count'], `General material tuple for ${label}`);
+            return [t.GoodsType, t.Id, t.Count];
+          });
+          levels.push([heroId, connectionId, jobId, jobLevelId, level.recordIndex, projection]);
+          const provenance = `${GENERAL_MATERIAL_PATH}#/levels/${index}`;
+          check(ownerRows[index]?.provenance === provenance, `General material owner evidence locator differs for ${label}`);
+          check(isDeepStrictEqual(ownerRows[index], { ...identity, materials: raw, provenance }),
+            `General material ordered source tuples or owner attribution differ for ${label}`);
+          const terminal = isHero15TerminalMaterialLevel(raw, jobLevelId, ids);
+          check(terminal === (jobLevelId === ids.at(-1)), `General material terminal profile differs for ${label}`);
+          if (terminal) terminals++;
+          tuples += raw.length;
+        }
+      }
+    }
+  }
+  check(digest(heroRows) === '8ebec44b39e46014b3928cb0f06cf790bb7b99416b4e7e23b663391b91c758d5', 'General material Hero order or physical rows differ');
+  check(digest(connections) === '5dd03bbfd454ac10a84c80b5961430213f30b3990df64fc9ffc10d1c690f21af', 'General material connection order, attribution or physical rows differ');
+  check(digest(levels) === 'b5e925a43055c3056024f6f2823843019b601ed95e99c860b2fdbf19311566a8', 'General material ordered source tuples or level rows differ');
+  for (const group of GENERAL_MATERIAL_GROUPS) {
+    check(sha256(generalProviders.get(group.path).raw) === group.hash, `General material provider bytes differ for ${group.path}`);
+  }
+  for (const { packet, hash } of GENERAL_MATERIAL_STATS) {
+    check(sha256(sharedPackets.get(packet.path).raw) === hash, `General material stats packet bytes differ for ${packet.path}`);
+  }
+  return { connections: connections.length, levels: levels.length, tuples, terminals };
+}
+
+async function loadAndValidateMaterials(root, sharedPackets) {
   const bytes = path => readFile(resolve(root, path));
   const json = async path => JSON.parse(await bytes(path));
   const providers = new Map(await Promise.all(MATERIAL_NEXT5_HEROES.map(async ({ path }) => {
@@ -2392,11 +2539,11 @@ async function loadAndValidateMaterials(root = process.cwd()) {
     return [path, { raw, doc: JSON.parse(raw) }];
   })));
   const [owner, lianaBytes, registry, relations, connectionEvidence, stats, providerBytes, leonLanaBytes, excerptBytes,
-    nextEvidence, packetBytes, internalStats] = await Promise.all([
+    nextBytes, internalStats, generalEvidence] = await Promise.all([
     json(MATERIAL_OWNER_PATH), bytes(MATERIAL_EVIDENCE_PATH), json('canonical/hero-identities.v1.json'),
     json('canonical/hero-job-relations.v1.json'), json(HERO_15_CONNECTION_PATH), json(CANONICAL_PATH),
     bytes(MATERIAL_RELATION_PATH), bytes(MATERIAL_68_EVIDENCE_PATH), bytes(CONNECTION_PATH),
-    json(MATERIAL_NEXT5_PATH), bytes(PILOT_PACKET.path), json(INTERNAL_CANONICAL),
+    bytes(MATERIAL_NEXT5_PATH), sharedPackets.get(INTERNAL_CANONICAL).doc, json(GENERAL_MATERIAL_PATH),
   ]);
   checkMaterialRelations(relations, JSON.parse(providerBytes));
   check(sha256(providerBytes) === 'e5737aa02fb2d0c2909813c00685f8623e4d6a0642ff2ce8ca53c4bdeba925b9',
@@ -2432,12 +2579,13 @@ async function loadAndValidateMaterials(root = process.cwd()) {
   check(sha256(leonLanaBytes) === '1a68204c802b87bdd69df73a91378814b4a136ac0e9974831287aba3bd78206f', 'Hero 6/8 material evidence bytes differ');
   check(digest(owner.records.slice(0, priorLevelCount)) === 'cdd205f57304f59a5641ba4c03969ac425a6c1546d83fc8a48d75cbb368f8a09', 'Prior material owner prefix differs');
   check(sha256(excerptBytes) === 'a0c15a5514cc29c792e2ef2f3d72cddf151fdeeadd3625ee2aa7707cb615a265', 'Hero 6/8 material Connection excerpt bytes differ');
-  const packet = JSON.parse(packetBytes);
+  const { raw: packetBytes, doc: packet } = sharedPackets.get(PILOT_PACKET.path);
+  const nextEvidence = JSON.parse(nextBytes);
   const nextConnections = checkNextMaterialConnections(registry, relations, providers, packet);
   checkMaterialEvidence(nextEvidence, MATERIAL_NEXT5_CONNECTION_ROWS, MATERIAL_NEXT5_ENDPOINTS, 'Next five Heroes');
   const heroIds = new Set(MATERIAL_NEXT5_HEROES.map(hero => hero.heroId));
   const nextFive = checkMaterialLevels({
-    ownerRows: owner.records.slice(priorLevelCount), statsRows: internalStats.records.filter(row => heroIds.has(row.heroId)),
+    ownerRows: owner.records.slice(priorLevelCount, 204), statsRows: internalStats.records.filter(row => heroIds.has(row.heroId)),
     evidence: nextEvidence, evidencePath: MATERIAL_NEXT5_PATH, expectedLevels: MATERIAL_NEXT5_LEVELS,
     connections: nextConnections, label: 'Next five Heroes',
   });
@@ -2446,19 +2594,27 @@ async function loadAndValidateMaterials(root = process.cwd()) {
     check(sha256(providers.get(path).raw) === hash, `${label} material provider bytes differ`);
   }
   check(sha256(packetBytes) === '91ce4188e13f9bdfe721a3361acf5bd39486b25ada324db10a16b8bab466f841', 'Next five Heroes material stats packet bytes differ');
+  check(sha256(nextBytes) === '48e404165e7679c181a339af01e7307bde5a6cbad41890ed06031986b12aeefa', 'Next five Heroes material evidence bytes differ');
+  check(digest(owner.records.slice(0, 204)) === 'feed85dc0d78514e3b5ce7f5983bec9c83c0606ddbc48f93f3b5497d63a8d18c', 'Prior 204 material owner rows differ');
+  const generalProviders = await loadMaterialDocuments(root, GENERAL_MATERIAL_GROUPS.map(group => group.path));
+  const general = validateGeneralMaterials({ generalProviders, sharedPackets, registry, relations, internalStats,
+    evidence: generalEvidence, ownerRows: owner.records.slice(204) });
   return { liana, total: {
     heroes: new Set(owner.records.map(row => row.heroId)).size,
-    connections: liana.connections + leonLana.connections + nextFive.connections, levels: liana.levels + leonLana.levels + nextFive.levels,
-    tuples: liana.tuples + leonLana.tuples + nextFive.tuples,
-    endpoints: new Set([...evidence.endpoints, ...leonLanaEvidence.endpoints, ...nextEvidence.endpoints].map(row => row.ID)).size,
-    terminals: liana.terminals + leonLana.terminals + nextFive.terminals,
+    connections: liana.connections + leonLana.connections + nextFive.connections + general.connections,
+    levels: liana.levels + leonLana.levels + nextFive.levels + general.levels,
+    tuples: liana.tuples + leonLana.tuples + nextFive.tuples + general.tuples,
+    endpoints: new Set([...evidence.endpoints, ...leonLanaEvidence.endpoints, ...nextEvidence.endpoints, ...generalEvidence.endpoints].map(row => row.ID)).size,
+    terminals: liana.terminals + leonLana.terminals + nextFive.terminals + general.terminals,
   } };
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const { liana: materials, total } = await loadAndValidateMaterials();
+  const root = process.cwd();
+  const sharedPackets = await loadMaterialDocuments(root, [INTERNAL_CANONICAL, PILOT_PACKET.path, ...GENERAL_MATERIAL_STATS.map(({ packet }) => packet.path)]);
+  const { liana: materials, total } = await loadAndValidateMaterials(root, sharedPackets);
   const result = await loadAndValidateHeroJobLevelRawStats();
-  const internal = await loadAndValidateInternalJobLevelRawStats();
+  const internal = await validateInternalStatsFromCheckout(root, sharedPackets);
   process.stdout.write(`Hero JobLevel raw stats: PASS (${result.connectionCount + result.hero15.connectionCount} normal JobConnections, ${result.totalJobLevelCount} JobLevel records; public projection remains Heroes 6/8 only; no derived stats)\n`);
   process.stdout.write(`Internal Hero JobLevel raw stats: PASS (${internal.connectionCount} normal JobConnections, ${internal.jobLevelCount} JobLevel records)\n`);
   process.stdout.write(`Hero 15 Normal JobLevel raw materials: PASS (${materials.connections} connections, ${materials.levels} levels, ${materials.tuples} tuples, ${materials.endpoints} endpoints, ${materials.terminals} terminal markers)\n`);

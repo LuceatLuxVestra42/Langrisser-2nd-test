@@ -166,7 +166,11 @@ const cli = execFileSync(process.execPath, ['tools/validate-hero-job-level-raw-s
 assert.match(cli, /Hero JobLevel raw stats: PASS \(18 normal JobConnections, 75 JobLevel records/);
 assert.match(cli, /Internal Hero JobLevel raw stats: PASS \(1370 normal JobConnections, 5712 JobLevel records\)/);
 const materialSummary = 'Hero 15 Normal JobLevel raw materials: PASS (6 connections, 25 levels, 73 tuples, 21 endpoints, 6 terminal markers)';
-const totalMaterialSummary = 'Internal Normal JobLevel raw materials: PASS (8 heroes, 50 connections, 204 levels, 588 tuples, 53 endpoints, 50 terminal markers)';
+const totalMaterialSummary = 'Internal Normal JobLevel raw materials: PASS (58 heroes, 322 connections, 1331 levels, 3847 tuples, 53 endpoints, 322 terminal markers)';
+assert.deepEqual(cli.trimEnd().split('\n').slice(0, 2), [
+  'Hero JobLevel raw stats: PASS (18 normal JobConnections, 75 JobLevel records; public projection remains Heroes 6/8 only; no derived stats)',
+  'Internal Hero JobLevel raw stats: PASS (1370 normal JobConnections, 5712 JobLevel records)',
+]);
 assert.equal(cli.trimEnd().split('\n').length, 4);
 assert.equal(cli.trimEnd().split('\n')[2], materialSummary);
 assert.equal(cli.trimEnd().split('\n')[3], totalMaterialSummary);
@@ -241,6 +245,8 @@ const materialEvidence = 'evidence/source/configdata/hero-15-normal-job-level-ma
 const leonLanaEvidence = 'evidence/source/configdata/hero-6-8-normal-job-level-materials-raw.v1.json';
 const nextMaterialEvidence = 'evidence/source/configdata/hero-3-4-5-7-9-normal-job-level-materials-raw.v1.json';
 const hero4Presentation = 'evidence/source/jobs/hero-job-connection-presentation-hero-4.v1.json';
+const generalMaterialEvidence = 'evidence/source/configdata/hero-normal-job-level-materials-raw-general-17-84.v1.json';
+const generalProvider = 'evidence/source/jobs/hero-job-connection-normal-17-21.v1.json';
 const sliceProvider = 'evidence/source/jobs/hero-job-connection-slice.v1.json';
 const materialConnectionExcerpt = 'evidence/source/configdata/ConfigDataJobConnectionInfo.records-hero-5-6-8.json';
 const materialOwner = 'canonical/hero-job-level-materials-raw-internal.v1.json';
@@ -250,6 +256,8 @@ const scratch = await mkdtemp(join(tmpdir(), 'raw-joblevel-'));
 try {
   for (const path of [internalCanonical, internalEvidence, nextEvidence, thirtyEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence, eighthEvidence, ninthEvidence, lanceEvidence, lanceAdvancement, lanceTalent, 'canonical/hero-job-level-raw-stats.v1.json',
     'canonical/hero-identities.v1.json', materialRelationPath, materialEvidence, materialOwner, materialProvider, leonLanaEvidence, sliceProvider,
+    generalMaterialEvidence, generalProvider, 'evidence/source/jobs/hero-job-connection-normal-22-24-30-31-34-36-38-39.v1.json',
+    'evidence/source/jobs/hero-job-connection-normal-41-79.v1.json', 'evidence/source/jobs/hero-job-connection-normal-80-112.v1.json',
     nextMaterialEvidence, hero4Presentation, 'evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json',
     'evidence/source/jobs/hero-job-connection-presentation-hero-7.v1.json', 'evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json',
     'evidence/source/configdata/ConfigDataJobLevelInfo.records-hero-6-8-raw-stats.source-manifest.v1.json',
@@ -343,6 +351,7 @@ try {
   for (const [path, diagnostic] of [
     [materialEvidence, 'Hero 15 material evidence bytes differ'],
     [leonLanaEvidence, 'Hero 6/8 material evidence bytes differ'],
+    [nextMaterialEvidence, 'Next five Heroes material evidence bytes differ'],
   ]) {
     const priorEvidenceBytes = await readFile(resolve(root, path));
     const spacedEvidence = Buffer.concat([priorEvidenceBytes, Buffer.from([0x20])]);
@@ -423,7 +432,48 @@ try {
     assert.equal(endpoint.recordIndex, 39);
     endpoint.recordIndex = 40;
   }, 'Next five Heroes JobMaterialInfo endpoint ID or physical row differs');
-  for (const path of [materialOwner, materialEvidence, leonLanaEvidence, nextMaterialEvidence]) {
+  await mutateMaterials(generalProvider, data => {
+    const row = data.records[1];
+    assert.deepEqual([row.heroId, row.connectionId, row.sourceArrayIndex], [17, 171, 0]);
+    row.sourceArrayIndex = 1;
+  }, 'General material usable sourceArrayIndex differs for 17/171');
+
+  function firstSharedJobLevel(data, heroId) {
+    const levelId = heroId === 17 ? 1701 : 1801;
+    return data.records.find(row => row.heroId === heroId && row.jobConnectionId === heroId * 10
+      && row.jobId === 701 && row.jobLevelId === levelId);
+  }
+  await mutateMaterials(internalCanonical, data => {
+    const source = firstSharedJobLevel(data, 17);
+    const other = firstSharedJobLevel(data, 18);
+    assert.notEqual(source.provenance.jobLevel, other.provenance.jobLevel);
+    source.provenance.jobLevel = other.provenance.jobLevel;
+  }, 'General material stats jobLevel pointer attribution differs for 17/170/701/1701');
+  await mutateMaterials(materialOwner, data => {
+    const source = firstSharedJobLevel(data, 17);
+    const other = firstSharedJobLevel(data, 18);
+    assert.deepEqual(source.materials, [{ GoodsType: 5, Id: 5, Count: 3 }]);
+    assert.deepEqual(source.materials, other.materials);
+    source.provenance = other.provenance;
+  }, 'General material owner evidence locator differs for 17/170/701/1701');
+  await mutateMaterials(generalProvider, data => {
+    const row = data.records[0];
+    assert.deepEqual([row.heroId, row.connectionId, row.Job_ID], [17, 170, 701]);
+    row.Job_ID = 702;
+  }, 'General material provider attribution differs for 17/170/701');
+  await mutateMaterials(generalProvider, data => {
+    const row = data.records[0];
+    assert.equal(row.IsJobOpen, true);
+    row.IsJobOpen = false;
+  }, 'General material provider connection is not open for 17/170/701');
+  await mutateMaterials(generalMaterialEvidence, data => {
+    const row = data.levels.find(row => row.ID === 1711);
+    assert.equal(row.recordIndex, 633);
+    assert.deepEqual(row.Materials.map(t => [t.GoodsType, t.Id, t.Count]), [[5, 9, 6], [5, 5, 3], [5, 4, 3]]);
+    [row.Materials[0], row.Materials[1]] = [row.Materials[1], row.Materials[0]];
+  }, 'General material ordered source tuples or owner attribution differ for 17/171/702/1711');
+  await mutateMaterials(materialOwner, data => { data.records.length = 204; }, 'General material owner or stats population differs');
+  for (const path of [materialOwner, materialEvidence, leonLanaEvidence, nextMaterialEvidence, generalMaterialEvidence]) {
     await unlink(resolve(scratch, path));
     rejectMaterialCli(`ENOENT: no such file or directory, open '${resolve(scratch, path)}'`);
     await copyFile(resolve(root, path), resolve(scratch, path));
