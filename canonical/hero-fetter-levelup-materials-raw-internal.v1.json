@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "scope": "Ordered raw LevelUpMaterials for Hero 16 ordinary Fetter IDs 74 and 75.",
+  "records": [
+    {
+      "heroId": 16,
+      "endpointKind": "FETTER",
+      "endpointId": 74,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/73",
+      "sourceField": "LevelUpMaterials",
+      "provenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/records/0",
+      "LevelUpMaterials": [
+        {
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 1
+        },
+        {
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3204,
+          "Count": 4
+        },
+        {
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 2
+        },
+        {
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3204,
+          "Count": 6
+        },
+        {
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 3
+        },
+        {
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3216,
+          "Count": 4
+        },
+        {
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 4
+        },
+        {
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3216,
+          "Count": 6
+        },
+        {
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 5
+        },
+        {
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3222,
+          "Count": 4
+        },
+        {
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 6
+        },
+        {
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3222,
+          "Count": 6
+        },
+        {
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 7
+        },
+        {
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3210,
+          "Count": 4
+        },
+        {
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 8
+        },
+        {
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3210,
+          "Count": 6
+        },
+        {
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 10
+        },
+        {
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3228,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 16,
+      "endpointKind": "FETTER",
+      "endpointId": 75,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/74",
+      "sourceField": "LevelUpMaterials",
+      "provenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/records/1",
+      "LevelUpMaterials": [
+        {
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 1
+        },
+        {
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3204,
+          "Count": 4
+        },
+        {
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 2
+        },
+        {
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3204,
+          "Count": 6
+        },
+        {
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 3
+        },
+        {
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3216,
+          "Count": 4
+        },
+        {
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 4
+        },
+        {
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3216,
+          "Count": 6
+        },
+        {
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 5
+        },
+        {
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3222,
+          "Count": 4
+        },
+        {
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 6
+        },
+        {
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3222,
+          "Count": 6
+        },
+        {
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 7
+        },
+        {
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3210,
+          "Count": 4
+        },
+        {
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 8
+        },
+        {
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3210,
+          "Count": 6
+        },
+        {
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 10
+        },
+        {
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3228,
+          "Count": 6
+        }
+      ]
+    }
+  ],
+  "reusedItemEndpoint": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/3",
+  "itemEndpoints": [
+    {
+      "itemType": 6,
+      "itemId": 3204,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataItemInfo.json#/395",
+      "provenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/itemEndpoints/0"
+    },
+    {
+      "itemType": 6,
+      "itemId": 3210,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataItemInfo.json#/401",
+      "provenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/itemEndpoints/1"
+    },
+    {
+      "itemType": 6,
+      "itemId": 3216,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataItemInfo.json#/407",
+      "provenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/itemEndpoints/2"
+    },
+    {
+      "itemType": 6,
+      "itemId": 3222,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataItemInfo.json#/413",
+      "provenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/itemEndpoints/3"
+    },
+    {
+      "itemType": 6,
+      "itemId": 3228,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataItemInfo.json#/419",
+      "provenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/itemEndpoints/4"
+    }
+  ]
+}

@@ -561,6 +561,9 @@ jobs:
       - name: Test Hero 15 Fetter material relation boundaries
         run: node tools/test-hero15-fetter-material-relations.mjs
 
+      - name: Test Hero 16 Fetter 74/75 internal raw materials
+        run: node tools/test-hero16-fetter-74-75-materials-internal.mjs
+
       - name: Validate Hero 15 Fetter SkillInfo level locators
         run: node tools/validate-hero15-fetter-skill-references.mjs
 
