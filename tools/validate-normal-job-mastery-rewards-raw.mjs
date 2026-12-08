@@ -14,12 +14,13 @@ const general122EvidencePath = 'evidence/source/configdata/normal-job-mastery-re
 const general99185EvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-99185-99234.v1.json';
 const general99235EvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-99235-99284.v1.json';
 const general99285EvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-general-99285-99287.v1.json';
+const heldEvidencePath = 'evidence/source/configdata/normal-job-mastery-rewards-raw-held-17.v1.json';
 const registryPath = 'canonical/hero-identities.v1.json';
 const excerptPath = 'evidence/source/configdata/ConfigDataJobInfo.records-hero-5-6-8.json';
 const excerptHash = 'c9bae5656a25d040154009b2af545a1582b412f92ecd7ed600b64d86b3460775';
 const relationPath = 'canonical/hero-job-relations.v1.json';
 const providerPath = 'evidence/source/jobs/hero-job-connection-slice.v1.json';
-const scope = 'Ordered ConfigDataJobInfo property ID and value fields for the approved Normal Job relations in the existing batches and the General 66-121, General 122-99184, General 99185-99234, General 99235-99284, and General 99285-99287 packets.';
+const scope = 'Ordered ConfigDataJobInfo property ID and value fields for the approved Normal Job relations in the existing batches, the General 66-121, General 122-99184, General 99185-99234, General 99235-99284, and General 99285-99287 packets, and the final held presentation packet.';
 const source = {
   repository: 'LuceatLuxVestra42/langrisser-future-guide',
   commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
@@ -1402,6 +1403,83 @@ const general99285Groups = [
     connections: [[992870, 20715, 40, 1417], [992871, 20716, 41, 1418], [992872, 201019, 42, 1419], [992873, 20717, 43, 1420], [992874, 201020, 44, 1421]] },
 ];
 
+const heldMatthewPath = 'evidence/source/jobs/hero-job-connection-presentation-1-3-10-25.v1.json';
+const held26Path = 'evidence/source/jobs/hero-job-connection-presentation-hero-26.v1.json';
+const heldExpansionPath = 'evidence/source/jobs/hero-job-connection-expansion.v1.json';
+const heldBatch2Path = 'evidence/source/jobs/hero-job-connection-presentation-batch-2.v1.json';
+const held27And67Path = 'evidence/source/jobs/hero-job-connection-presentation-heroes-27-67.v1.json';
+const held60Path = 'evidence/source/jobs/hero-job-connection-presentation-hero-60.v1.json';
+const heldBatch5Path = 'evidence/source/jobs/hero-job-connection-presentation-batch-5.v1.json';
+const heldProviderHashes = new Map([
+  [heldMatthewPath, '658f77aaa49f938a0184ca30a4e02b09eec0d02cac0ad12ebfb5464ed29444d4'],
+  [held26Path, '50564cc8485fcea9a5d36ddfa23ad6c4bbc9c55088b72e495c216459e4cf662a'],
+  [heldExpansionPath, 'e895819005bfa176d0ca653d4d2a67e9f5db2efb3f16e91c4d7faf4503c4ce11'],
+  [heldBatch2Path, '6d7d3141e24ce39bbfbc42e05e30276f9be74f82d6e8844ab64b730a5907c5c3'],
+  [held27And67Path, 'fe944dc906836da5fa921e40e3479f89636bad10a636f586359d0b2caa53c342'],
+  [held60Path, 'dceb945bed2e17393d7537d8d4cd95e280c1df858ddc7a3d46ee4e6a8e77d24e'],
+  [heldBatch5Path, 'dca648deaf3a17a90048388cda3a06a18df061578934608b152ad63849d25c41'],
+]);
+
+const heldJobs = [
+  [219, 63, 2, [[90, 9], [91, 4]]],
+  [220, 64, 3, [[90, 12], [87, 48]]],
+  [221, 65, 4, [[91, 16], [87, 90], [90, 15]]],
+  [299, 189, 1, [[88, 3], [87, 11]]],
+  [711, 385, 3, [[90, 12], [87, 48]]],
+  [712, 386, 4, [[90, 25], [91, 10], [87, 90]]],
+  [814, 502, 4, [[89, 16], [87, 90], [91, 10]]],
+  [815, 503, 3, [[89, 8], [87, 48]]],
+  [829, 517, 3, [[90, 12], [87, 48]]],
+  [830, 518, 4, [[90, 25], [91, 10], [87, 90]]],
+  [1006, 624, 3, [[88, 12], [91, 5], [89, 5]]],
+  [1007, 625, 4, [[91, 16], [88, 15], [92, 10]]],
+  [1201, 814, 2, [[88, 9], [87, 36]]],
+  [1202, 815, 3, [[88, 12], [92, 5]]],
+  [1203, 816, 3, [[87, 80], [89, 5]]],
+  [1204, 817, 3, [[92, 8], [91, 5]]],
+  [1205, 818, 4, [[87, 120], [91, 8], [92, 8]]],
+  [1206, 819, 4, [[89, 13], [88, 13], [91, 8]]],
+  [1207, 820, 4, [[91, 13], [87, 75], [89, 8]]],
+];
+
+// The HeroInfo index and the last connection tuple field pin the two Legacy physical rows.
+const heldGroups = [
+  { heroId: 1, registryIndex: 0, heroInfoIndex: 1, provider: heldMatthewPath,
+    connections: [[10, 299, 0, 0], [11, 201, 1, 1], [12, 303, 2, 2], [13, 202, 3, 3], [14, 403, 4, 4], [15, 1102, 5, 5], [16, 602, 6, 6], [17, 307, 7, 7], [18, 206, 8, 8], [19, 405, 9, 9], [20, 1104, 10, 10], [21, 604, 11, 11]] },
+  { heroId: 25, registryIndex: 23, heroInfoIndex: 24, provider: heldMatthewPath,
+    connections: [[250, 401, 25, 154], [251, 403, 26, 155], [252, 102, 27, 156], [253, 302, 28, 157], [254, 405, 29, 158], [255, 104, 30, 159]] },
+  { heroId: 26, registryIndex: 24, heroInfoIndex: 25, provider: held26Path,
+    connections: [[260, 402, 0, 161], [261, 603, 1, 162], [262, 404, 2, 163], [263, 351, 3, 164], [264, 605, 4, 165], [265, 406, 5, 166]] },
+  { heroId: 27, registryIndex: 25, heroInfoIndex: 26, provider: held27And67Path,
+    connections: [[270, 301, 0, 168], [271, 302, 1, 169], [272, 1103, 2, 170], [273, 202, 3, 171], [274, 306, 4, 172], [275, 1105, 5, 173]] },
+  { heroId: 28, registryIndex: 26, heroInfoIndex: 27, provider: heldExpansionPath,
+    connections: [[280, 1101, 0, 175], [281, 1102, 1, 176], [282, 1006, 2, 177], [284, 1104, 3, 179], [285, 1007, 4, 180]] },
+  { heroId: 29, registryIndex: 27, heroInfoIndex: 28, provider: heldBatch5Path,
+    connections: [[290, 802, 6, 181], [291, 803, 7, 182], [292, 815, 8, 183], [293, 351, 9, 184], [294, 814, 10, 185], [295, 352, 11, 186]] },
+  { heroId: 32, registryIndex: 30, heroInfoIndex: 31, provider: heldExpansionPath,
+    connections: [[320, 301, 5, 200], [321, 102, 6, 201], [322, 302, 7, 202], [323, 603, 8, 203], [324, 304, 9, 204], [325, 104, 10, 205]] },
+  { heroId: 33, registryIndex: 31, heroInfoIndex: 32, provider: heldBatch5Path,
+    connections: [[330, 101, 12, 206], [331, 807, 13, 207], [332, 103, 14, 208], [333, 351, 15, 209], [334, 105, 16, 210], [335, 812, 17, 211]] },
+  { heroId: 37, registryIndex: 35, heroInfoIndex: 36, provider: heldBatch5Path,
+    connections: [[370, 1201, 18, 231], [371, 1202, 19, 232], [372, 1203, 20, 233], [373, 1204, 21, 234], [374, 1205, 22, 235], [375, 1206, 23, 236], [376, 1207, 24, 237]] },
+  { heroId: 40, registryIndex: 38, heroInfoIndex: 39, provider: heldBatch5Path,
+    connections: [[400, 201, 25, 250], [401, 102, 26, 251], [402, 202, 27, 252], [403, 302, 28, 253], [404, 204, 29, 254]] },
+  { heroId: 52, registryIndex: 48, heroInfoIndex: 51, provider: heldExpansionPath,
+    connections: [[520, 402, 11, 311], [521, 502, 12, 312], [522, 403, 13, 313], [523, 202, 14, 314], [524, 503, 15, 315], [525, 405, 16, 316]] },
+  { heroId: 53, registryIndex: 49, heroInfoIndex: 52, provider: heldExpansionPath,
+    connections: [[530, 301, 17, 317], [531, 202, 18, 318], [532, 302, 19, 319], [533, 403, 20, 320], [534, 207, 21, 321], [535, 304, 22, 322]] },
+  { heroId: 55, registryIndex: 51, heroInfoIndex: 54, provider: heldBatch2Path,
+    connections: [[550, 301, 6, 330], [551, 102, 7, 331], [552, 302, 8, 332], [553, 202, 9, 333], [554, 104, 10, 334], [555, 306, 11, 335]] },
+  { heroId: 56, registryIndex: 52, heroInfoIndex: 55, provider: heldBatch5Path,
+    connections: [[560, 802, 30, 337], [561, 711, 31, 338], [562, 803, 32, 339], [563, 805, 33, 340], [564, 712, 34, 341], [565, 808, 35, 342]] },
+  { heroId: 60, registryIndex: 56, heroInfoIndex: 59, provider: held60Path,
+    connections: [[600, 601, 0, 362], [601, 213, 1, 363], [602, 602, 2, 364], [603, 1103, 3, 365], [604, 214, 4, 366], [605, 604, 5, 367]] },
+  { heroId: 67, registryIndex: 63, heroInfoIndex: 66, provider: held27And67Path,
+    connections: [[670, 1101, 6, 405], [671, 602, 7, 406], [672, 1103, 8, 407], [673, 502, 9, 408], [674, 604, 10, 409], [675, 1105, 11, 410]] },
+  { heroId: 89, registryIndex: 84, heroInfoIndex: 87, provider: heldBatch5Path,
+    connections: [[890, 219, 36, 513], [891, 220, 37, 514], [892, 829, 38, 515], [893, 221, 39, 516], [894, 830, 40, 517]] },
+];
+
 function check(condition, code, message) {
   if (!condition) throw new Error(`[${code}] ${message}`);
 }
@@ -1475,14 +1553,16 @@ function checkRewards(row, record, rank, pairs, propertyIds, target) {
 
 async function loadProviders(root) {
   const paths = new Set([advancementPath, talentPath]);
-  for (const group of [...nextGroups, ...thirdGroups, ...generalGroups, ...general50Groups, ...general122Groups, ...general99185Groups, ...general99235Groups, ...general99285Groups]) {
+  for (const group of [...nextGroups, ...thirdGroups, ...generalGroups, ...general50Groups, ...general122Groups, ...general99185Groups, ...general99235Groups, ...general99285Groups, ...heldGroups]) {
     if (group.provider) paths.add(group.provider);
   }
   const generalBytes = new Map();
+  const heldBytes = new Map();
   const entries = await Promise.all([...paths].map(async path => {
     const bytes = await readFile(resolve(root, path));
     const doc = JSON.parse(bytes);
     if (generalProviderHashes.has(path)) generalBytes.set(path, bytes);
+    if (heldProviderHashes.has(path)) heldBytes.set(path, bytes);
     if (path === advancementPath || path === talentPath) {
       const isAdvancement = path === advancementPath;
       const digest = isAdvancement
@@ -1498,10 +1578,23 @@ async function loadProviders(root) {
     }
     return [path, doc];
   }));
-  return { providers: new Map(entries), generalBytes };
+  return { providers: new Map(entries), generalBytes, heldBytes };
 }
 
-function relationProvenance(group, connection, sourceField, providers) {
+function checkHeldLocators(row, provider, heroId, connectionId, jobId, sourceField, diagnostic) {
+  keys(row, ['heroId', 'connectionId', 'jobId', 'sourceField', 'sourceHeroInfoLocator', 'jobConnectionInfoLocator', 'jobInfoLocator'],
+    'NORMAL_RELATION', diagnostic);
+  const expansion = provider === heldExpansionPath;
+  const locator = (file, id) => expansion
+    ? `evidence/source/configdata/ConfigData${file}.records-hero-expansion.v1.json#ID=${id}`
+    : `data/configdata/ConfigData${file}.json#[ID=${id}]`;
+  const heroLocator = locator('HeroInfo', heroId);
+  check(row.sourceHeroInfoLocator === (expansion ? heroLocator : `${heroLocator}.${sourceField}`)
+    && row.jobConnectionInfoLocator === locator('JobConnectionInfo', connectionId)
+    && row.jobInfoLocator === locator('JobInfo', jobId), 'NORMAL_RELATION', diagnostic);
+}
+
+function relationProvenance(group, connection, sourceField, providers, heldPresentation) {
   const { heroId, provider } = group;
   const [connectionId, jobId, providerIndex, recordIndex, pointerPath] = connection;
   const diagnostic = `Hero ${heroId} Connection ${connectionId} Normal relation differs`;
@@ -1524,11 +1617,12 @@ function relationProvenance(group, connection, sourceField, providers) {
     check(row.Job_ID === jobId && row.IsJobOpen === true && row.recordIndex === recordIndex, 'NORMAL_RELATION', diagnostic);
   } else {
     check(row.jobId === jobId, 'NORMAL_RELATION', diagnostic);
+    if (heldPresentation) checkHeldLocators(row, provider, heroId, connectionId, jobId, sourceField, diagnostic);
   }
   return `${provider}#heroId=${heroId}&connectionId=${connectionId}`;
 }
 
-function checkBatchRelations(groups, witnesses, relations, registry, providers) {
+function checkBatchRelations(groups, witnesses, relations, registry, providers, heldPresentation) {
   const expectedCount = groups.reduce((total, group) => total + group.connections.length, 0);
   check(Array.isArray(witnesses) && witnesses.length === expectedCount, 'NORMAL_RELATION', 'Normal witness population differs');
   let index = 0;
@@ -1539,7 +1633,7 @@ function checkBatchRelations(groups, witnesses, relations, registry, providers) 
     for (const [slot, connection] of connections.entries()) {
       const [connectionId, jobId, providerIndex] = connection;
       const sourceField = slot === 0 ? 'JobConnection_ID' : 'UseableJobConnections_ID';
-      const provenance = relationProvenance(group, connection, sourceField, providers);
+      const provenance = relationProvenance(group, connection, sourceField, providers, heldPresentation);
       const expected = { heroId, registryIndex, connectionId, jobId, sourceField, providerIndex, provenance };
       const matches = relations.records.filter(row => row.heroId === heroId && row.jobId === jobId);
       check(isDeepStrictEqual(witnesses[index], expected) && matches.length === 1 && matches[0].provenance === provenance,
@@ -1552,12 +1646,12 @@ function checkBatchRelations(groups, witnesses, relations, registry, providers) 
 export async function validateNormalJobMasteryRewards(root = process.cwd()) {
   const read = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
   const [owner, pilotBytes, bytes, relations, nextBytes, thirdBytes, generalBytes20,
-    general66Bytes, general122Bytes, general99185Bytes, general99235Bytes, general99285, registry, { providers, generalBytes }] = await Promise.all([
+    general66Bytes, general122Bytes, general99185Bytes, general99235Bytes, general99285Bytes, held, registry, { providers, generalBytes, heldBytes }] = await Promise.all([
     read(ownerPath), readFile(resolve(root, evidencePath)), readFile(resolve(root, excerptPath)),
     read(relationPath), readFile(resolve(root, nextEvidencePath)), readFile(resolve(root, thirdEvidencePath)),
     readFile(resolve(root, generalEvidencePath)), readFile(resolve(root, general50EvidencePath)),
     readFile(resolve(root, general122EvidencePath)), readFile(resolve(root, general99185EvidencePath)), readFile(resolve(root, general99235EvidencePath)),
-    read(general99285EvidencePath), read(registryPath), loadProviders(root),
+    readFile(resolve(root, general99285EvidencePath)), read(heldEvidencePath), read(registryPath), loadProviders(root),
   ]);
   const evidence = JSON.parse(pilotBytes);
   const next = JSON.parse(nextBytes);
@@ -1567,6 +1661,7 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
   const general122 = JSON.parse(general122Bytes);
   const general99185 = JSON.parse(general99185Bytes);
   const general99235 = JSON.parse(general99235Bytes);
+  const general99285 = JSON.parse(general99285Bytes);
   keys(owner, ['schemaVersion', 'scope', 'records'], 'SCHEMA', 'Canonical fields differ');
   keys(evidence, ['schemaVersion', 'source', 'targetExcerpt', 'jobRecords', 'propertyEndpoints'], 'SCHEMA', 'Evidence fields differ');
   check(owner.schemaVersion === 1 && evidence.schemaVersion === 1 && owner.scope === scope, 'SCOPE', 'Normal Job scope differs');
@@ -1583,6 +1678,7 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
     { path: general99185EvidencePath, doc: general99185, jobs: general99185Jobs, groups: general99185Groups },
     { path: general99235EvidencePath, doc: general99235, jobs: general99235Jobs, groups: general99235Groups },
     { path: general99285EvidencePath, doc: general99285, jobs: general99285Jobs, groups: general99285Groups },
+    { path: heldEvidencePath, doc: held, jobs: heldJobs, groups: heldGroups },
   ];
   for (const batch of batches) {
     keys(batch.doc, ['schemaVersion', 'source', 'jobRecords', 'normalRelations'], 'SCHEMA', 'Next evidence fields differ');
@@ -1621,7 +1717,7 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
       const record = checkJob(row, batch.path, batch.doc, index, jobId, physical);
       pairCount += checkRewards(row, record, rank, pairs, propertyIds);
     }
-    checkBatchRelations(batch.groups, batch.doc.normalRelations, relations, registry, providers);
+    checkBatchRelations(batch.groups, batch.doc.normalRelations, relations, registry, providers, batch.path === heldEvidencePath);
     offset += batch.jobs.length;
   }
   check(createHash('sha256').update(nextBytes).digest('hex') === 'fd87bc17acb4413d49d58595c803c27bf2b574159ab62b9515210cec85842568',
@@ -1652,11 +1748,22 @@ export async function validateNormalJobMasteryRewards(root = process.cwd()) {
     'SOURCE_PIN', 'General 99235-99284 evidence bytes differ');
   check(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 774))).digest('hex')
     === 'e4801b5ff7e99c0e7ccbaf85cd89555b59dc2ede5562e65b36fdf2cd7776b4ea', 'CANONICAL_VALUE', 'First 774 ordered records differ');
+  check(createHash('sha256').update(general99285Bytes).digest('hex') === '407faf01613e5ddd008bc1be61a006d15f732a4c1e747aea6b908ddaedfda44e',
+    'SOURCE_PIN', 'General 99285-99287 evidence bytes differ');
+  check(createHash('sha256').update(JSON.stringify(owner.records.slice(0, 785))).digest('hex')
+    === '4ae9adb41d9c004fc32b622be65cf07ef5453464a0d71f734235faf03fffcd88', 'CANONICAL_VALUE', 'First 785 ordered records differ');
   // Check the bytes parsed by loadProviders after all per-row diagnostics have run.
   for (const [path, expected] of generalProviderHashes) {
     const bytes = generalBytes.get(path);
     check(bytes && createHash('sha256').update(bytes).digest('hex') === expected,
       'GENERAL_PROVIDER_SOURCE', `General provider bytes differ for ${path}`);
+  }
+  for (const [path, expected] of heldProviderHashes) {
+    const bytes = heldBytes.get(path);
+    const doc = providers.get(path);
+    check(doc?.version === 1 && doc.source?.repository === source.repository && doc.source.commit === source.commit
+      && doc.source.commitTree === source.tree && bytes && createHash('sha256').update(bytes).digest('hex') === expected,
+    'HELD_PROVIDER_SOURCE', `Held provider source differs for ${path}`);
   }
   return { jobs: owner.records.length, pairs: pairCount };
 }
