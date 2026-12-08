@@ -1941,7 +1941,7 @@ async function validateInternalStatsFromCheckout(root, sharedPackets) {
 const MATERIAL_OWNER_PATH = 'canonical/hero-job-level-materials-raw-internal.v1.json';
 const MATERIAL_EVIDENCE_PATH = 'evidence/source/configdata/hero-15-normal-job-level-materials-raw.v1.json';
 const MATERIAL_RELATION_PATH = 'evidence/source/jobs/hero-job-connection-hero-15-inherited.v1.json';
-const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, and for Hero 11.';
+const MATERIAL_SCOPE = 'Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal batches for Heroes 1, 10, and 25, for Hero 11, and for Heroes 12 and 55.';
 const MATERIAL_SOURCE = {
   repository: PIN.repository, commit: PIN.commit, tree: '08e1e6c2773730e60b258940e31494f68d65f86a',
   files: {
@@ -2541,6 +2541,8 @@ const GENERAL_MATERIAL_BATCHES = [
   PRESENTATION_MATERIAL_PILOT,
   {
     id: 'presentation-11',
+    evidenceHash: 'cd397bc1f591dabae8cdd448c7b978c995fde71d66db610bef9d78d4a83b2f7c',
+    prefixHash: '21cb067f08b5f2eb4d9808566841c1d52fb847ef4fa5ee1b00912e2cf29d9f0a',
     evidencePath: 'evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-11.v1.json',
     groups: [{ path: PRESENTATION_HERO_11_PROVIDER, hash: '59ad8ff9e7f2e4340d2e1a71a77cf7a2aa414b51d19b0bf233362ff98b6db16d', heroes: [11] }],
     stats: [{ path: NEXT_TEN_PACKET.path, hash: '2d8639aee10fec062807aebaf0ad31bdc32188ff1548b3ef24fe21242ad5f9ef' }],
@@ -2550,6 +2552,22 @@ const GENERAL_MATERIAL_BATCHES = [
       connections: '99edd6ad1db137d703a176924544e66d28fe680f0cae83fa55196d20333b7e21',
       levels: '4a586bef038c147735e515ec6fa1aaf5e6a0a49e685bf101372e99a9537f0b62',
       endpoints: '46881fbcc9a710063fabe84ea320f0840bd12c524b8fa0d9b94f086c649eaf99',
+    },
+  },
+  {
+    id: 'presentation-12-55',
+    evidencePath: 'evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-12-55.v1.json',
+    groups: [{ path: 'evidence/source/jobs/hero-job-connection-presentation-batch-2.v1.json', hash: '6d7d3141e24ce39bbfbc42e05e30276f9be74f82d6e8844ab64b730a5907c5c3', heroes: [12, 55] }],
+    stats: [
+      { path: NEXT_TEN_PACKET.path, hash: '2d8639aee10fec062807aebaf0ad31bdc32188ff1548b3ef24fe21242ad5f9ef' },
+      { path: NEXT_THIRTY_B_PACKET.path, hash: '88cd1ef45a97b50043829780e625e7d6be8c71f5931b7edfe939257ea035ae02' },
+    ],
+    counts: { heroes: 2, connections: 12, levels: 50, tuples: 146, endpoints: 29, terminals: 12 },
+    digests: {
+      heroes: 'c17117130d41456912e293275378494b589453f794e7b19e5940670210b2c1cf',
+      connections: 'af1eaf472f8da05a0ea6ebd9a14c7c20216e7c2678ee1e5286af296425b76d22',
+      levels: '4b07aca93c61f02840d0784c91e8d6563db8628b8f8e7c0d24e0a1f7e4171fc2',
+      endpoints: '1ad02331ea5469a9885fd00936d1238067032e6080ebad020ccdba4761550208',
     },
   },
 ];
@@ -2569,6 +2587,13 @@ const PRESENTATION_PROVIDERS = new Map([
     path: PRESENTATION_HERO_11_PROVIDER, heroes: [11], selection: [11], recordCount: 6,
     jobs: new Map([
       [601, [324, 2]], [102, [1, 3]], [602, [325, 3]], [404, [255, 3]], [604, [327, 4]], [406, [257, 4]],
+    ]),
+  }],
+  ['presentation-12-55', {
+    path: 'evidence/source/jobs/hero-job-connection-presentation-batch-2.v1.json', heroes: [12, 55], selection: [12, 55], recordCount: 12,
+    jobs: new Map([
+      [201, [45, 2]], [302, [191, 3]], [202, [46, 3]], [102, [1, 3]],
+      [206, [50, 4]], [104, [3, 4]], [301, [190, 2]], [306, [195, 4]],
     ]),
   }],
 ]);
