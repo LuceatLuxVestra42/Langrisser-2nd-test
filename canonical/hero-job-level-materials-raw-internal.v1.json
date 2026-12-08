@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, and the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287.",
+  "scope": "Ordered raw Materials for the Normal JobLevels of Heroes 15, 6, 8, 3, 4, 5, 7, and 9, the approved General Normal cohorts 17-84, 85-139, 140-99201, 99202-99251, and 99252-99287, and the approved Presentation Normal pilot for Heroes 1, 10, and 25.",
   "records": [
     {
       "heroId": 15,
@@ -121911,6 +121911,2386 @@
         }
       ],
       "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-general-99252-99287.v1.json#/levels/647"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 10,
+      "jobId": 299,
+      "jobLevelId": 101,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 1
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/0"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 10,
+      "jobId": 299,
+      "jobLevelId": 102,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/1"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 11,
+      "jobId": 201,
+      "jobLevelId": 111,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/2"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 11,
+      "jobId": 201,
+      "jobLevelId": 112,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 5
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/3"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 11,
+      "jobId": 201,
+      "jobLevelId": 113,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/4"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 12,
+      "jobId": 303,
+      "jobLevelId": 121,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/5"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 12,
+      "jobId": 303,
+      "jobLevelId": 122,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/6"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 12,
+      "jobId": 303,
+      "jobLevelId": 123,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/7"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 12,
+      "jobId": 303,
+      "jobLevelId": 124,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/8"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 13,
+      "jobId": 202,
+      "jobLevelId": 131,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/9"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 13,
+      "jobId": 202,
+      "jobLevelId": 132,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/10"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 13,
+      "jobId": 202,
+      "jobLevelId": 133,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/11"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 13,
+      "jobId": 202,
+      "jobLevelId": 134,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/12"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 14,
+      "jobId": 403,
+      "jobLevelId": 141,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/13"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 14,
+      "jobId": 403,
+      "jobLevelId": 142,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/14"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 14,
+      "jobId": 403,
+      "jobLevelId": 143,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/15"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 14,
+      "jobId": 403,
+      "jobLevelId": 144,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/16"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 15,
+      "jobId": 1102,
+      "jobLevelId": 151,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 11,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/17"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 15,
+      "jobId": 1102,
+      "jobLevelId": 152,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 11,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/18"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 15,
+      "jobId": 1102,
+      "jobLevelId": 153,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 50,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/19"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 15,
+      "jobId": 1102,
+      "jobLevelId": 154,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/20"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 16,
+      "jobId": 602,
+      "jobLevelId": 161,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 11,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 5,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/21"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 16,
+      "jobId": 602,
+      "jobLevelId": 162,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 11,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/22"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 16,
+      "jobId": 602,
+      "jobLevelId": 163,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 50,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/23"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 16,
+      "jobId": 602,
+      "jobLevelId": 164,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/24"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 17,
+      "jobId": 307,
+      "jobLevelId": 171,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/25"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 17,
+      "jobId": 307,
+      "jobLevelId": 172,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 22,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/26"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 17,
+      "jobId": 307,
+      "jobLevelId": 173,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 22,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/27"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 17,
+      "jobId": 307,
+      "jobLevelId": 174,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 38,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 36,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/28"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 17,
+      "jobId": 307,
+      "jobLevelId": 175,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/29"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 18,
+      "jobId": 206,
+      "jobLevelId": 181,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 47,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/30"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 18,
+      "jobId": 206,
+      "jobLevelId": 182,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 47,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/31"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 18,
+      "jobId": 206,
+      "jobLevelId": 183,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 26,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/32"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 18,
+      "jobId": 206,
+      "jobLevelId": 184,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 32,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 36,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 26,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/33"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 18,
+      "jobId": 206,
+      "jobLevelId": 185,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/34"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 19,
+      "jobId": 405,
+      "jobLevelId": 191,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 51,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/35"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 19,
+      "jobId": 405,
+      "jobLevelId": 192,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 21,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/36"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 19,
+      "jobId": 405,
+      "jobLevelId": 193,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 21,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/37"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 19,
+      "jobId": 405,
+      "jobLevelId": 194,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 34,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 33,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/38"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 19,
+      "jobId": 405,
+      "jobLevelId": 195,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/39"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 20,
+      "jobId": 1104,
+      "jobLevelId": 201,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 50,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/40"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 20,
+      "jobId": 1104,
+      "jobLevelId": 202,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 20,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/41"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 20,
+      "jobId": 1104,
+      "jobLevelId": 203,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 30,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 20,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/42"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 20,
+      "jobId": 1104,
+      "jobLevelId": 204,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 39,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 36,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 30,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/43"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 20,
+      "jobId": 1104,
+      "jobLevelId": 205,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/44"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 21,
+      "jobId": 604,
+      "jobLevelId": 211,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 50,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/45"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 21,
+      "jobId": 604,
+      "jobLevelId": 212,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/46"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 21,
+      "jobId": 604,
+      "jobLevelId": 213,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 26,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/47"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 21,
+      "jobId": 604,
+      "jobLevelId": 214,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 34,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 36,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/48"
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 21,
+      "jobId": 604,
+      "jobLevelId": 215,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/49"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 100,
+      "jobId": 201,
+      "jobLevelId": 1001,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/50"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 100,
+      "jobId": 201,
+      "jobLevelId": 1002,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 5
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/51"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 100,
+      "jobId": 201,
+      "jobLevelId": 1003,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/52"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 101,
+      "jobId": 102,
+      "jobLevelId": 1011,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/53"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 101,
+      "jobId": 102,
+      "jobLevelId": 1012,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/54"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 101,
+      "jobId": 102,
+      "jobLevelId": 1013,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/55"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 101,
+      "jobId": 102,
+      "jobLevelId": 1014,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/56"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 102,
+      "jobId": 203,
+      "jobLevelId": 1021,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/57"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 102,
+      "jobId": 203,
+      "jobLevelId": 1022,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 11,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/58"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 102,
+      "jobId": 203,
+      "jobLevelId": 1023,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/59"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 102,
+      "jobId": 203,
+      "jobLevelId": 1024,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/60"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 103,
+      "jobId": 804,
+      "jobLevelId": 1031,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 11,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 4,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/61"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 103,
+      "jobId": 804,
+      "jobLevelId": 1032,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 10,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/62"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 103,
+      "jobId": 804,
+      "jobLevelId": 1033,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 52,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/63"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 103,
+      "jobId": 804,
+      "jobLevelId": 1034,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/64"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 104,
+      "jobId": 209,
+      "jobLevelId": 1041,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 47,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/65"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 104,
+      "jobId": 209,
+      "jobLevelId": 1042,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 12,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 47,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/66"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 104,
+      "jobId": 209,
+      "jobLevelId": 1043,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 26,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/67"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 104,
+      "jobId": 209,
+      "jobLevelId": 1044,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 32,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 33,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 26,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/68"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 104,
+      "jobId": 209,
+      "jobLevelId": 1045,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/69"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 105,
+      "jobId": 809,
+      "jobLevelId": 1051,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 15,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 52,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/70"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 105,
+      "jobId": 809,
+      "jobLevelId": 1052,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 24,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 23,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 15,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/71"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 105,
+      "jobId": 809,
+      "jobLevelId": 1053,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 29,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 24,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 23,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/72"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 105,
+      "jobId": 809,
+      "jobLevelId": 1054,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 37,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 38,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 29,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/73"
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 105,
+      "jobId": 809,
+      "jobLevelId": 1055,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/74"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 250,
+      "jobId": 401,
+      "jobLevelId": 2501,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/75"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 250,
+      "jobId": 401,
+      "jobLevelId": 2502,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 5
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/76"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 250,
+      "jobId": 401,
+      "jobLevelId": 2503,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/77"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 251,
+      "jobId": 403,
+      "jobLevelId": 2511,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/78"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 251,
+      "jobId": 403,
+      "jobLevelId": 2512,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/79"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 251,
+      "jobId": 403,
+      "jobLevelId": 2513,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/80"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 251,
+      "jobId": 403,
+      "jobLevelId": 2514,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/81"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 252,
+      "jobId": 102,
+      "jobLevelId": 2521,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 2,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/82"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 252,
+      "jobId": 102,
+      "jobLevelId": 2522,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 7,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/83"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 252,
+      "jobId": 102,
+      "jobLevelId": 2523,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 46,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 41,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/84"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 252,
+      "jobId": 102,
+      "jobLevelId": 2524,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/85"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 253,
+      "jobId": 302,
+      "jobLevelId": 2531,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 3,
+          "Count": 3
+        },
+        {
+          "GoodsType": 5,
+          "Id": 1,
+          "Count": 3
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/86"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 253,
+      "jobId": 302,
+      "jobLevelId": 2532,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 8,
+          "Count": 6
+        },
+        {
+          "GoodsType": 5,
+          "Id": 6,
+          "Count": 6
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/87"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 253,
+      "jobId": 302,
+      "jobLevelId": 2533,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 48,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 43,
+          "Count": 8
+        },
+        {
+          "GoodsType": 5,
+          "Id": 42,
+          "Count": 8
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/88"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 253,
+      "jobId": 302,
+      "jobLevelId": 2534,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/89"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 254,
+      "jobId": 405,
+      "jobLevelId": 2541,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 51,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/90"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 254,
+      "jobId": 405,
+      "jobLevelId": 2542,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 21,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 13,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/91"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 254,
+      "jobId": 405,
+      "jobLevelId": 2543,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 21,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 19,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/92"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 254,
+      "jobId": 405,
+      "jobLevelId": 2544,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 34,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 33,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 28,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 27,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/93"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 254,
+      "jobId": 405,
+      "jobLevelId": 2545,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/94"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 255,
+      "jobId": 104,
+      "jobLevelId": 2551,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 47,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 49,
+          "Count": 10
+        },
+        {
+          "GoodsType": 5,
+          "Id": 53,
+          "Count": 10
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/95"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 255,
+      "jobId": 104,
+      "jobLevelId": 2552,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 47,
+          "Count": 12
+        },
+        {
+          "GoodsType": 5,
+          "Id": 14,
+          "Count": 12
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/96"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 255,
+      "jobId": 104,
+      "jobLevelId": 2553,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 18
+        },
+        {
+          "GoodsType": 5,
+          "Id": 18,
+          "Count": 15
+        },
+        {
+          "GoodsType": 5,
+          "Id": 17,
+          "Count": 15
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/97"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 255,
+      "jobId": 104,
+      "jobLevelId": 2554,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 33,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 32,
+          "Count": 22
+        },
+        {
+          "GoodsType": 5,
+          "Id": 25,
+          "Count": 20
+        },
+        {
+          "GoodsType": 5,
+          "Id": 31,
+          "Count": 20
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/98"
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 255,
+      "jobId": 104,
+      "jobLevelId": 2555,
+      "materials": [
+        {
+          "GoodsType": 5,
+          "Id": 40,
+          "Count": 999
+        }
+      ],
+      "provenance": "evidence/source/configdata/hero-normal-job-level-materials-raw-presentation-1-10-25.v1.json#/levels/99"
     }
   ]
 }
