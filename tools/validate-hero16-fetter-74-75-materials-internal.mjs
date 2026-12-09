@@ -14,7 +14,9 @@ const thirtyScope = tenScope + ' Includes ordinary Fetter slots 0–2 for Heroes
 const fiftyScope = thirtyScope + ' Includes ordinary Fetter slots 0–2 for Heroes 53–67, 69–89, and 91–104.';
 const fiftyBScope = fiftyScope + ' Includes ordinary Fetter slots 0–2 for Heroes 105–106, 108–116, 118–127, 129–148, and 99161–99169.';
 const fiftyCScope = fiftyBScope + ' Includes ordinary Fetter slots 0–2 for Heroes 99170–99219.';
-const ownerScope = fiftyCScope + ' Includes ordinary Fetter slots 0–2 for Heroes 99220–99269.';
+const fiftyDScope = fiftyCScope + ' Includes ordinary Fetter slots 0–2 for Heroes 99220–99269.';
+const ownerScope = fiftyDScope + ' Includes ordinary Fetter slots 0–2 for Heroes 99270–99287.';
+const tailPath = 'evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json';
 const fiftyDPath = 'evidence/source/bonds/hero99220-99269-fetter-1-3-levelup-materials-raw.v1.json';
 const fiftyCPath = 'evidence/source/bonds/hero99170-99219-fetter-1-3-levelup-materials-raw.v1.json';
 const fiftyBPath = 'evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json';
@@ -37,6 +39,7 @@ const pins = new Map([
   [evidencePath, 'e7705f205dbd3dda5dedc59336114ad334e8f01e8eb90eee8c082976a0461c84'],
   [leonLanaPath, '51e9111802b85cc206fe1e9697d18fd0a016fc091ad706009281ec8eee9a9c55'],
   [excerptPath, 'ed43541bb4a9265f9b05c73b39bcc1afa03c1c1f8e063d231822f7755a421999'],
+  [tailPath, 'e53ecde6744f195519df98c89d3b2d1b9ab3d4da86944416149e75e6851a3055'],
   [fiftyDPath, '90926c29bab3ed7ebebbfa7a3014de3e6ae87f2a9b510d4662420df63c5a377a'],
   [fiftyCPath, '9d6d13075dcae8891f0d0006c6bd09c7b4991671d7a9b87c8981b34871167f60'],
   [fiftyBPath, '80c8f6428ebf27e133e1a0ba1590af82f0a1dcfaea21753dfc28a1a8caf08935'],
@@ -47,7 +50,7 @@ const pins = new Map([
   [registryPath, '6cb710d09df61cbc31d2021fd41b9e1e1b5899377991d14af7a4a5d89e7fe11c'],
   [projectionPath, '5b85b7bd554ec3876cea90d2853e046e8ac31120637599a9c03d52c320503925'],
   [manifestPath, '9b57dd38df1df258b35016615559eb04aa50a05b5178fd130a904d89f61d5c93'],
-  [ownerPath, 'c46c32aa5dbefc9a2fe30fb498c4f0f9a1b660795fb991839c2e468e76363d59'],
+  [ownerPath, '1276bdbcccc82e4c3b5021b8dc2c271a261a25061c843f0c257bbe637b4229c1'],
 ]);
 const itemNamespace = 'ConfigDataItemInfo.ID';
 const sourceDirectory = 'data/configdata/';
@@ -325,6 +328,26 @@ const fiftyDHeroes = [
   { id:99268, heroRow:250, informationId:99268, informationRow:271, projectionRow:250, fetters:[1331,1332,1333,1334,1335], acceptedRows:[1330,1331,1332] },
   { id:99269, heroRow:251, informationId:99269, informationRow:272, projectionRow:251, fetters:[1336,1337,1338,1339,1340], acceptedRows:[1335,1336,1337] },
 ];
+const tailHeroes = [
+  { id:99270, heroRow:252, informationId:99270, informationRow:273, projectionRow:252, fetters:[1341,1342,1343,1344,1345], acceptedRows:[1340,1341,1342] },
+  { id:99271, heroRow:253, informationId:99271, informationRow:274, projectionRow:253, fetters:[1346,1347,1348,1349,1350], acceptedRows:[1345,1346,1347] },
+  { id:99272, heroRow:254, informationId:99272, informationRow:275, projectionRow:254, fetters:[1351,1352,1353,1354,1355], acceptedRows:[1350,1351,1352] },
+  { id:99273, heroRow:255, informationId:99273, informationRow:276, projectionRow:255, fetters:[1356,1357,1358,1359,1360], acceptedRows:[1355,1356,1357] },
+  { id:99274, heroRow:256, informationId:99274, informationRow:277, projectionRow:256, fetters:[1361,1362,1363,1364,1365], acceptedRows:[1360,1361,1362] },
+  { id:99275, heroRow:257, informationId:99275, informationRow:278, projectionRow:257, fetters:[1366,1367,1368,1369,1370], acceptedRows:[1365,1366,1367] },
+  { id:99276, heroRow:258, informationId:99276, informationRow:279, projectionRow:258, fetters:[1371,1372,1373,1374,1375], acceptedRows:[1370,1371,1372] },
+  { id:99277, heroRow:259, informationId:99277, informationRow:280, projectionRow:259, fetters:[1376,1377,1378,1379,1380], acceptedRows:[1375,1376,1377] },
+  { id:99278, heroRow:260, informationId:99278, informationRow:281, projectionRow:260, fetters:[1381,1382,1383,1384,1385], acceptedRows:[1380,1381,1382] },
+  { id:99279, heroRow:261, informationId:99279, informationRow:282, projectionRow:261, fetters:[1386,1387,1388,1389,1390], acceptedRows:[1385,1386,1387] },
+  { id:99280, heroRow:262, informationId:99280, informationRow:283, projectionRow:262, fetters:[1391,1392,1393,1394,1395], acceptedRows:[1390,1391,1392] },
+  { id:99281, heroRow:263, informationId:99281, informationRow:284, projectionRow:263, fetters:[1396,1397,1398,1399,1400], acceptedRows:[1395,1396,1397] },
+  { id:99282, heroRow:264, informationId:99282, informationRow:285, projectionRow:264, fetters:[1401,1402,1403,1404,1405], acceptedRows:[1400,1401,1402] },
+  { id:99283, heroRow:265, informationId:99283, informationRow:286, projectionRow:265, fetters:[1406,1407,1408,1409,1410], acceptedRows:[1405,1406,1407] },
+  { id:99284, heroRow:266, informationId:99284, informationRow:287, projectionRow:266, fetters:[1411,1412,1413,1414,1415], acceptedRows:[1410,1411,1412] },
+  { id:99285, heroRow:267, informationId:99285, informationRow:288, projectionRow:267, fetters:[1416,1417,1418,1419,1420], acceptedRows:[1415,1416,1417] },
+  { id:99286, heroRow:268, informationId:99286, informationRow:289, projectionRow:268, fetters:[1421,1422,1423,1424,1425], acceptedRows:[1420,1421,1422] },
+  { id:99287, heroRow:269, informationId:99287, informationRow:290, projectionRow:269, fetters:[1426,1427,1428,1429,1430], acceptedRows:[1425,1426,1427] },
+];
 const firstThreeCounts = [14,18,18];
 const fiveRecords = projectedHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
   [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
@@ -339,6 +362,8 @@ const fiftyBRecords = fiftyBHeroes.flatMap(hero => hero.acceptedRows.map((row, s
 const fiftyCRecords = fiftyCHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
   [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
 const fiftyDRecords = fiftyDHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
+  [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
+const tailRecords = tailHeroes.flatMap(hero => hero.acceptedRows.map((row, slot) =>
   [hero.id,hero.fetters[slot],slot,row,firstThreeCounts[slot]]));
 const orderedTupleDigest = '7c46378525c69f723afcb05445d6f558a45c19d7a04d0124159102a59ca791fd';
 
@@ -513,6 +538,7 @@ function validate() {
   const fiftyB = read(fiftyBPath);
   const fiftyC = read(fiftyCPath);
   const fiftyD = read(fiftyDPath);
+  const tail = read(tailPath);
   const registry = read(registryPath), projection = read(projectionPath), manifest = read(manifestPath);
   const excerpt = read(excerptPath);
   const gold = read(goldPath);
@@ -582,11 +608,19 @@ function validate() {
   checkEvidenceHeader(fiftyD, fiftyDRecords, 'Heroes 99220–99269 Fetter');
   checkProjectedSources(fiftyD, registry, projection, manifest, fiftyDHeroes, 'Heroes 99220–99269 Fetter');
   checkReusedItems(fiftyD, relations, 'Heroes 99220–99269 Fetter');
-  const end = checkOrdinaryBatch(owner.records, afterFiftyC, fiftyD, fiftyDPath, fiftyDRecords,
+  const afterFiftyD = checkOrdinaryBatch(owner.records, afterFiftyC, fiftyD, fiftyDPath, fiftyDRecords,
     'Heroes 99220–99269 Fetter', '183da9a8fb2446d233e8dd006b6681b4401736f2b33506df4d9bfaaae691bbf5');
   const fiftyCOwner = { ...owner, scope:fiftyCScope, records:owner.records.slice(0,afterFiftyC) };
   check(sha(JSON.stringify(fiftyCOwner, null, 2) + '\n'), '3a6538f144f955cd96a46a1fde89eadfc7c034d132a4a5915299f5273d148faf',
     'Fifty C heroes Fetter preserved owner byte pin mismatch');
+  checkEvidenceHeader(tail, tailRecords, 'Heroes 99270–99287 Fetter');
+  checkProjectedSources(tail, registry, projection, manifest, tailHeroes, 'Heroes 99270–99287 Fetter');
+  checkReusedItems(tail, relations, 'Heroes 99270–99287 Fetter');
+  const end = checkOrdinaryBatch(owner.records, afterFiftyD, tail, tailPath, tailRecords,
+    'Heroes 99270–99287 Fetter', '8d69bc89fbdd7303cc240298c5a9f24cdb5d74fa71c226e410e11a70b8a2022a');
+  const fiftyDOwner = { ...owner, scope:fiftyDScope, records:owner.records.slice(0,afterFiftyD) };
+  check(sha(JSON.stringify(fiftyDOwner, null, 2) + '\n'), 'c46c32aa5dbefc9a2fe30fb498c4f0f9a1b660795fb991839c2e468e76363d59',
+    'Fifty D heroes Fetter preserved owner byte pin mismatch');
   check(end, owner.records.length, 'Hero Fetter approved owner record population mismatch');
   const oldOwner = { ...owner, scope:lanceScope, records:owner.records.slice(0,afterLance) };
   check(sha(JSON.stringify(oldOwner, null, 2) + '\n'), 'e9f6738ad271e48f547c04978b67387ea3f7fa7d7367e3b64a079cdc76d468bb',
@@ -608,6 +642,7 @@ try {
   console.log('Heroes 105–106/108–116/118–127/129–148/99161–99169 Fetter 1–3 internal raw materials: PASS (150 Fetter endpoints; 2500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
   console.log('Heroes 99170–99219 Fetter 1–3 internal raw materials: PASS (150 Fetter endpoints; 2500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
   console.log('Heroes 99220–99269 Fetter 1–3 internal raw materials: PASS (150 Fetter endpoints; 2500 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
+  console.log('Heroes 99270–99287 Fetter 1–3 internal raw materials: PASS (54 Fetter endpoints; 900 ordered tuples; 4 ItemInfo endpoints: 4 reused, 0 new)');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
