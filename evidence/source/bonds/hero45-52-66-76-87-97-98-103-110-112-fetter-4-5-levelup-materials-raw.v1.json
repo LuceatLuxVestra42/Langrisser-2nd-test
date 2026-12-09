@@ -1,0 +1,4084 @@
+{
+  "schemaVersion": 1,
+  "repository": "LuceatLuxVestra42/langrisser-future-guide",
+  "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+  "sourceDirectory": "data/configdata/",
+  "sourceFiles": {
+    "ConfigDataHeroInfo.json": {
+      "records": 28789,
+      "gitBlobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+    },
+    "ConfigDataHeroInformationInfo.json": {
+      "records": 291,
+      "gitBlobSha1": "49aef6be8ea1a65d5725c16a05dab94fffa73f92",
+      "sha256": "ee9f81f161f79939e771b16db97329bfaa45872edad0ecbf9dd9285587ebad7e"
+    },
+    "ConfigDataHeroFetterInfo.json": {
+      "records": 1430,
+      "gitBlobSha1": "1beec024e3d82e57923e59c70048c5abefd92d06",
+      "sha256": "1c058ddd7ad2fd038e8fae73391aafa85b3dea4fe49868a2c834a490497172a6"
+    },
+    "ConfigDataItemInfo.json": {
+      "records": 2250,
+      "gitBlobSha1": "fd34c0a83bd403c1fd01d34f3439e4c24a794f5e",
+      "sha256": "99a037c766aeb9f1342f8033897d6786b88060126495fd201c0db1fcac761683"
+    }
+  },
+  "heroInfo": [
+    {
+      "ID": 45,
+      "recordIndex": 44,
+      "HeroInformation_ID": 45,
+      "foreignKeySourceLocator": "data/configdata/ConfigDataHeroInfo.json#/44/HeroInformation_ID"
+    },
+    {
+      "ID": 52,
+      "recordIndex": 51,
+      "HeroInformation_ID": 52,
+      "foreignKeySourceLocator": "data/configdata/ConfigDataHeroInfo.json#/51/HeroInformation_ID"
+    },
+    {
+      "ID": 66,
+      "recordIndex": 65,
+      "HeroInformation_ID": 66,
+      "foreignKeySourceLocator": "data/configdata/ConfigDataHeroInfo.json#/65/HeroInformation_ID"
+    },
+    {
+      "ID": 76,
+      "recordIndex": 74,
+      "HeroInformation_ID": 76,
+      "foreignKeySourceLocator": "data/configdata/ConfigDataHeroInfo.json#/74/HeroInformation_ID"
+    },
+    {
+      "ID": 87,
+      "recordIndex": 85,
+      "HeroInformation_ID": 87,
+      "foreignKeySourceLocator": "data/configdata/ConfigDataHeroInfo.json#/85/HeroInformation_ID"
+    },
+    {
+      "ID": 97,
+      "recordIndex": 94,
+      "HeroInformation_ID": 97,
+      "foreignKeySourceLocator": "data/configdata/ConfigDataHeroInfo.json#/94/HeroInformation_ID"
+    },
+    {
+      "ID": 98,
+      "recordIndex": 95,
+      "HeroInformation_ID": 98,
+      "foreignKeySourceLocator": "data/configdata/ConfigDataHeroInfo.json#/95/HeroInformation_ID"
+    },
+    {
+      "ID": 103,
+      "recordIndex": 100,
+      "HeroInformation_ID": 103,
+      "foreignKeySourceLocator": "data/configdata/ConfigDataHeroInfo.json#/100/HeroInformation_ID"
+    },
+    {
+      "ID": 110,
+      "recordIndex": 106,
+      "HeroInformation_ID": 110,
+      "foreignKeySourceLocator": "data/configdata/ConfigDataHeroInfo.json#/106/HeroInformation_ID"
+    },
+    {
+      "ID": 112,
+      "recordIndex": 108,
+      "HeroInformation_ID": 112,
+      "foreignKeySourceLocator": "data/configdata/ConfigDataHeroInfo.json#/108/HeroInformation_ID"
+    }
+  ],
+  "heroInformation": [
+    {
+      "ID": 45,
+      "recordIndex": 45,
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/45",
+      "HeroFetters_ID": [
+        216,
+        217,
+        218,
+        219,
+        220
+      ]
+    },
+    {
+      "ID": 52,
+      "recordIndex": 52,
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/52",
+      "HeroFetters_ID": [
+        251,
+        252,
+        253,
+        254,
+        255
+      ]
+    },
+    {
+      "ID": 66,
+      "recordIndex": 66,
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/66",
+      "HeroFetters_ID": [
+        321,
+        322,
+        323,
+        324,
+        325
+      ]
+    },
+    {
+      "ID": 76,
+      "recordIndex": 76,
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/76",
+      "HeroFetters_ID": [
+        371,
+        372,
+        373,
+        374,
+        375
+      ]
+    },
+    {
+      "ID": 87,
+      "recordIndex": 87,
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/87",
+      "HeroFetters_ID": [
+        426,
+        427,
+        428,
+        429,
+        430
+      ]
+    },
+    {
+      "ID": 97,
+      "recordIndex": 97,
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/97",
+      "HeroFetters_ID": [
+        476,
+        477,
+        478,
+        479,
+        480
+      ]
+    },
+    {
+      "ID": 98,
+      "recordIndex": 98,
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/98",
+      "HeroFetters_ID": [
+        481,
+        482,
+        483,
+        484,
+        485
+      ]
+    },
+    {
+      "ID": 103,
+      "recordIndex": 103,
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/103",
+      "HeroFetters_ID": [
+        506,
+        507,
+        508,
+        509,
+        510
+      ]
+    },
+    {
+      "ID": 110,
+      "recordIndex": 111,
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/111",
+      "HeroFetters_ID": [
+        541,
+        542,
+        543,
+        544,
+        545
+      ]
+    },
+    {
+      "ID": 112,
+      "recordIndex": 113,
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/113",
+      "HeroFetters_ID": [
+        551,
+        552,
+        553,
+        554,
+        555
+      ]
+    }
+  ],
+  "records": [
+    {
+      "heroId": 45,
+      "endpointKind": "FETTER",
+      "endpointId": 219,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 3,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/218/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 45,
+      "endpointKind": "FETTER",
+      "endpointId": 220,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 4,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/219/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "endpointKind": "FETTER",
+      "endpointId": 254,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 3,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/253/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "endpointKind": "FETTER",
+      "endpointId": 255,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 4,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/254/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 66,
+      "endpointKind": "FETTER",
+      "endpointId": 324,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 3,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/323/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 66,
+      "endpointKind": "FETTER",
+      "endpointId": 325,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 4,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/324/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 76,
+      "endpointKind": "FETTER",
+      "endpointId": 374,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 3,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/373/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 76,
+      "endpointKind": "FETTER",
+      "endpointId": 375,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 4,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/374/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 87,
+      "endpointKind": "FETTER",
+      "endpointId": 429,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 3,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/428/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 87,
+      "endpointKind": "FETTER",
+      "endpointId": 430,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 4,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/429/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 97,
+      "endpointKind": "FETTER",
+      "endpointId": 479,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 3,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/478/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 97,
+      "endpointKind": "FETTER",
+      "endpointId": 480,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 4,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/479/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 98,
+      "endpointKind": "FETTER",
+      "endpointId": 484,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 3,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/483/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 98,
+      "endpointKind": "FETTER",
+      "endpointId": 485,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 4,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/484/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 103,
+      "endpointKind": "FETTER",
+      "endpointId": 509,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 3,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/508/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 103,
+      "endpointKind": "FETTER",
+      "endpointId": 510,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 4,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/509/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 110,
+      "endpointKind": "FETTER",
+      "endpointId": 544,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 3,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/543/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 110,
+      "endpointKind": "FETTER",
+      "endpointId": 545,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 4,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/544/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 112,
+      "endpointKind": "FETTER",
+      "endpointId": 554,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 3,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/553/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 112,
+      "endpointKind": "FETTER",
+      "endpointId": 555,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554",
+      "sourceField": "LevelUpMaterials",
+      "heroFetterSlot": 4,
+      "materials": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/0",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 1
+          }
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/1",
+          "value": {
+            "Level": 2,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/2",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 2
+          }
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/3",
+          "value": {
+            "Level": 3,
+            "ItemType": 6,
+            "ItemId": 3204,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/4",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 3
+          }
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/5",
+          "value": {
+            "Level": 4,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/6",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/7",
+          "value": {
+            "Level": 5,
+            "ItemType": 6,
+            "ItemId": 3216,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/8",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 5
+          }
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/9",
+          "value": {
+            "Level": 6,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/10",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 11,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/11",
+          "value": {
+            "Level": 7,
+            "ItemType": 6,
+            "ItemId": 3222,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 12,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/12",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 7
+          }
+        },
+        {
+          "sourceArrayIndex": 13,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/13",
+          "value": {
+            "Level": 8,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 4
+          }
+        },
+        {
+          "sourceArrayIndex": 14,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/14",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 8
+          }
+        },
+        {
+          "sourceArrayIndex": 15,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/15",
+          "value": {
+            "Level": 9,
+            "ItemType": 6,
+            "ItemId": 3210,
+            "Count": 6
+          }
+        },
+        {
+          "sourceArrayIndex": 16,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/16",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3203,
+            "Count": 10
+          }
+        },
+        {
+          "sourceArrayIndex": 17,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/554/LevelUpMaterials/17",
+          "value": {
+            "Level": 10,
+            "ItemType": 6,
+            "ItemId": 3228,
+            "Count": 6
+          }
+        }
+      ]
+    }
+  ],
+  "reusedItemEndpoints": [
+    {
+      "itemType": 6,
+      "itemId": 3203,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordIndex": 394,
+      "ownerLocator": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/3",
+      "evidenceProvenance": "evidence/source/bonds/hero15-fetter-material-relations.v1.json#claims/itemEndpoints/3"
+    },
+    {
+      "itemType": 6,
+      "itemId": 3204,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordIndex": 395,
+      "ownerLocator": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/0",
+      "evidenceProvenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/itemEndpoints/0"
+    },
+    {
+      "itemType": 6,
+      "itemId": 3210,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordIndex": 401,
+      "ownerLocator": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/1",
+      "evidenceProvenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/itemEndpoints/1"
+    },
+    {
+      "itemType": 6,
+      "itemId": 3216,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordIndex": 407,
+      "ownerLocator": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/2",
+      "evidenceProvenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/itemEndpoints/2"
+    },
+    {
+      "itemType": 6,
+      "itemId": 3222,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordIndex": 413,
+      "ownerLocator": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/3",
+      "evidenceProvenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/itemEndpoints/3"
+    },
+    {
+      "itemType": 6,
+      "itemId": 3228,
+      "endpointNamespace": "ConfigDataItemInfo.ID",
+      "sourceRecordIndex": 419,
+      "ownerLocator": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/4",
+      "evidenceProvenance": "evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json#/itemEndpoints/4"
+    }
+  ]
+}
