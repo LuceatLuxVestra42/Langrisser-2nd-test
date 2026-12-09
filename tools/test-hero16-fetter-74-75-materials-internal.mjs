@@ -24,7 +24,8 @@ const success = 'Hero 16 Fetter 74/75 internal raw materials: PASS (2 Fetter end
   'Hero 9 Fetter 4–5 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n' +
   'Heroes 19/25/26/39/41 Fetter 4–5 internal raw materials: PASS (10 Fetter endpoints; 180 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n' +
   'Heroes 45/52/66/76/87/97/98/103/110/112 Fetter 4–5 internal raw materials: PASS (20 Fetter endpoints; 360 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n' +
-  'Heroes 127/131/99202/99203/99212/99213/99216/99227/99241/99242/99246/99254/99255/99275/99277/99278/99287 Fetter 4–5 internal raw materials: PASS (34 Fetter endpoints; 612 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n';
+  'Heroes 127/131/99202/99203/99212/99213/99216/99227/99241/99242/99246/99254/99255/99275/99277/99278/99287 Fetter 4–5 internal raw materials: PASS (34 Fetter endpoints; 612 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n' +
+  'Hero 4 Fetter 4–5 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n';
 function run(cwd) {
   const result = spawnSync(process.execPath, [cli], {cwd, encoding:'utf8'});
   if (result.error) throw result.error;
@@ -61,8 +62,9 @@ const hero9 = 'evidence/source/bonds/hero9-fetter-4-5-levelup-materials-raw.v1.j
 const fiveFetter45 = 'evidence/source/bonds/hero19-25-26-39-41-fetter-4-5-levelup-materials-raw.v1.json';
 const same10 = 'evidence/source/bonds/hero45-52-66-76-87-97-98-103-110-112-fetter-4-5-levelup-materials-raw.v1.json';
 const same17 = 'evidence/source/bonds/hero127-99287-fetter-4-5-levelup-materials-raw.v1.json';
+const hero4 = 'evidence/source/bonds/hero4-fetter-4-5-levelup-materials-raw.v1.json';
 const fixture = mkdtempSync(join(tmpdir(), 'hero16-fetter-materials-'));
-const paths = [cli,owner,evidence,leonLana,excerpt,five,ten,thirty,fifty,fiftyB,fiftyC,fiftyD,tail,hero9,fiveFetter45,same10,same17,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
+const paths = [cli,owner,evidence,leonLana,excerpt,five,ten,thirty,fifty,fiftyB,fiftyC,fiftyD,tail,hero9,fiveFetter45,same10,same17,hero4,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
 function restore(path) {
   copyFileSync(join(root,path), join(fixture,path));
 }
@@ -254,6 +256,12 @@ try {
     [same17, d => { d.reusedItemEndpoints[4].evidenceProvenance = evidence + '#/itemEndpoints/2'; }]);
   reject('Hero 127 Fetter HeroInformation source attribution mismatch',
     [same17, d => { d.heroInformation[0].sourceRecordLocator = 'data/configdata/ConfigDataHeroInformationInfo.json#/127'; }]);
+  reject('Hero 4 Fetter reused ItemInfo 3206 relation owner locator mismatch',
+    [hero4, d => { d.reusedItemEndpoints[1].ownerLocator = owner + '#/itemEndpoints/4'; }]);
+  reject('Hero 4 Fetter 14 frozen physical row mismatch',
+    [hero4, d => { d.records[0].sourceRecordLocator = 'data/configdata/ConfigDataHeroFetterInfo.json#/68'; }]);
+  reject('Hero 4 Fetter reused ItemInfo 3206 endpoint evidence provenance mismatch',
+    [hero4, d => { d.reusedItemEndpoints[1].evidenceProvenance = 'evidence/source/bonds/hero15-fetter-material-relations.v1.json#claims/itemEndpoints/5'; }]);
   writeFileSync(join(fixture,evidence), Buffer.concat([readFileSync(join(root,evidence)),Buffer.from(' ')]));
   const bytes = run(fixture);
   assert.equal(bytes.status, 1);

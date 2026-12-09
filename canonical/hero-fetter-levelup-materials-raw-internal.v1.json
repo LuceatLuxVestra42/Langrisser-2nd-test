@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Ordered raw LevelUpMaterials for Hero 16 ordinary Fetter IDs 74 and 75, Hero 6 ordinary Fetter IDs 21–23, and Hero 8 ordinary Fetter IDs 31–33. Includes ordinary Fetter slots 0–2 for Heroes 3, 4, 5, 7, and 9. Includes ordinary Fetter slots 0–2 for Heroes 1, 10, 11, 12, 13, 14, 17, 18, 19, and 20. Includes ordinary Fetter slots 0–2 for Heroes 21–45, 47–49, and 51–52. Includes ordinary Fetter slots 0–2 for Heroes 53–67, 69–89, and 91–104. Includes ordinary Fetter slots 0–2 for Heroes 105–106, 108–116, 118–127, 129–148, and 99161–99169. Includes ordinary Fetter slots 0–2 for Heroes 99170–99219. Includes ordinary Fetter slots 0–2 for Heroes 99220–99269. Includes ordinary Fetter slots 0–2 for Heroes 99270–99287. Includes ordinary Fetter slots 3–4 for Hero 9. Includes ordinary Fetter slots 3–4 for Heroes 19, 25, 26, 39, and 41. Includes ordinary Fetter slots 3–4 for Heroes 45, 52, 66, 76, 87, 97, 98, 103, 110, and 112. Includes ordinary Fetter slots 3–4 for Heroes 127, 131, 99202, 99203, 99212, 99213, 99216, 99227, 99241, 99242, 99246, 99254, 99255, 99275, 99277, 99278, and 99287.",
+  "scope": "Ordered raw LevelUpMaterials for Hero 16 ordinary Fetter IDs 74 and 75, Hero 6 ordinary Fetter IDs 21–23, and Hero 8 ordinary Fetter IDs 31–33. Includes ordinary Fetter slots 0–2 for Heroes 3, 4, 5, 7, and 9. Includes ordinary Fetter slots 0–2 for Heroes 1, 10, 11, 12, 13, 14, 17, 18, 19, and 20. Includes ordinary Fetter slots 0–2 for Heroes 21–45, 47–49, and 51–52. Includes ordinary Fetter slots 0–2 for Heroes 53–67, 69–89, and 91–104. Includes ordinary Fetter slots 0–2 for Heroes 105–106, 108–116, 118–127, 129–148, and 99161–99169. Includes ordinary Fetter slots 0–2 for Heroes 99170–99219. Includes ordinary Fetter slots 0–2 for Heroes 99220–99269. Includes ordinary Fetter slots 0–2 for Heroes 99270–99287. Includes ordinary Fetter slots 3–4 for Hero 9. Includes ordinary Fetter slots 3–4 for Heroes 19, 25, 26, 39, and 41. Includes ordinary Fetter slots 3–4 for Heroes 45, 52, 66, 76, 87, 97, 98, 103, 110, and 112. Includes ordinary Fetter slots 3–4 for Heroes 127, 131, 99202, 99203, 99212, 99213, 99216, 99227, 99241, 99242, 99246, 99254, 99255, 99275, 99277, 99278, and 99287. Includes ordinary Fetter slots 3–4 for Hero 4.",
   "records": [
     {
       "heroId": 16,
@@ -96335,6 +96335,244 @@
           "Level": 10,
           "ItemType": 6,
           "ItemId": 3228,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 4,
+      "endpointKind": "FETTER",
+      "endpointId": 14,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/13",
+      "sourceField": "LevelUpMaterials",
+      "provenance": "evidence/source/bonds/hero4-fetter-4-5-levelup-materials-raw.v1.json#/records/0",
+      "LevelUpMaterials": [
+        {
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 1
+        },
+        {
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3206,
+          "Count": 4
+        },
+        {
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 2
+        },
+        {
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3206,
+          "Count": 6
+        },
+        {
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 3
+        },
+        {
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3218,
+          "Count": 4
+        },
+        {
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 4
+        },
+        {
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3218,
+          "Count": 6
+        },
+        {
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 5
+        },
+        {
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3224,
+          "Count": 4
+        },
+        {
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 6
+        },
+        {
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3224,
+          "Count": 6
+        },
+        {
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 7
+        },
+        {
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3212,
+          "Count": 4
+        },
+        {
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 8
+        },
+        {
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3212,
+          "Count": 6
+        },
+        {
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 10
+        },
+        {
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3230,
+          "Count": 6
+        }
+      ]
+    },
+    {
+      "heroId": 4,
+      "endpointKind": "FETTER",
+      "endpointId": 15,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/14",
+      "sourceField": "LevelUpMaterials",
+      "provenance": "evidence/source/bonds/hero4-fetter-4-5-levelup-materials-raw.v1.json#/records/1",
+      "LevelUpMaterials": [
+        {
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 1
+        },
+        {
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3206,
+          "Count": 4
+        },
+        {
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 2
+        },
+        {
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3206,
+          "Count": 6
+        },
+        {
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 3
+        },
+        {
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3218,
+          "Count": 4
+        },
+        {
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 4
+        },
+        {
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3218,
+          "Count": 6
+        },
+        {
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 5
+        },
+        {
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3224,
+          "Count": 4
+        },
+        {
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 6
+        },
+        {
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3224,
+          "Count": 6
+        },
+        {
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 7
+        },
+        {
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3212,
+          "Count": 4
+        },
+        {
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 8
+        },
+        {
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3212,
+          "Count": 6
+        },
+        {
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3203,
+          "Count": 10
+        },
+        {
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3230,
           "Count": 6
         }
       ]
