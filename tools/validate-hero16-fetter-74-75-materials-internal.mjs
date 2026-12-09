@@ -18,8 +18,10 @@ const fiftyDScope = fiftyCScope + ' Includes ordinary Fetter slots 0–2 for Her
 const tailScope = fiftyDScope + ' Includes ordinary Fetter slots 0–2 for Heroes 99270–99287.';
 const hero9Scope = tailScope + ' Includes ordinary Fetter slots 3–4 for Hero 9.';
 const fiveFetter45Scope = hero9Scope + ' Includes ordinary Fetter slots 3–4 for Heroes 19, 25, 26, 39, and 41.';
-const ownerScope = fiveFetter45Scope + ' Includes ordinary Fetter slots 3–4 for Heroes 45, 52, 66, 76, 87, 97, 98, 103, 110, and 112.';
+const same10Scope = fiveFetter45Scope + ' Includes ordinary Fetter slots 3–4 for Heroes 45, 52, 66, 76, 87, 97, 98, 103, 110, and 112.';
 const same10Path = 'evidence/source/bonds/hero45-52-66-76-87-97-98-103-110-112-fetter-4-5-levelup-materials-raw.v1.json';
+const ownerScope = same10Scope + ' Includes ordinary Fetter slots 3–4 for Heroes 127, 131, 99202, 99203, 99212, 99213, 99216, 99227, 99241, 99242, 99246, 99254, 99255, 99275, 99277, 99278, and 99287.';
+const same17Path = 'evidence/source/bonds/hero127-99287-fetter-4-5-levelup-materials-raw.v1.json';
 const hero9Path = 'evidence/source/bonds/hero9-fetter-4-5-levelup-materials-raw.v1.json';
 const fiveFetter45Path = 'evidence/source/bonds/hero19-25-26-39-41-fetter-4-5-levelup-materials-raw.v1.json';
 const tailPath = 'evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json';
@@ -59,7 +61,8 @@ const pins = new Map([
   [hero9Path, '18f508d944bf4d470085fda25e2701d03e7f40a49a958156daeebfac73beb478'],
   [fiveFetter45Path, '219eb2a4064cebe092ddcf730b6e14e978937a60c7ea4a6efdfbcda4e672980f'],
   [same10Path, '55550119248980a230fbcaddb0950c14c36208fd39c941d8f350434340156917'],
-  [ownerPath, '96e232814a1a9ad7a1fd4ed90145458467cef06986ea18bb6cfa2e25ea6dab67'],
+  [same17Path, '7a8524addb74ed6c93a327ccc6bb7c1383b3d53807b58e13cd5243ec321b1f5a'],
+  [ownerPath, 'fa858c4d91c77294acc1f86f67e0ad27abd52a9a5c998082d8251ce58f8fcb9c'],
 ]);
 const itemNamespace = 'ConfigDataItemInfo.ID';
 const sourceDirectory = 'data/configdata/';
@@ -93,6 +96,25 @@ const same10Records = [
   [103,509,3,508,18], [103,510,4,509,18],
   [110,544,3,543,18], [110,545,4,544,18],
   [112,554,3,553,18], [112,555,4,554,18],
+];
+const same17Records = [
+  [127,629,3,628,18], [127,630,4,629,18],
+  [131,649,3,648,18], [131,650,4,649,18],
+  [99202,1004,3,1003,18], [99202,1005,4,1004,18],
+  [99203,1009,3,1008,18], [99203,1010,4,1009,18],
+  [99212,1054,3,1053,18], [99212,1055,4,1054,18],
+  [99213,1059,3,1058,18], [99213,1060,4,1059,18],
+  [99216,1074,3,1073,18], [99216,1075,4,1074,18],
+  [99227,1129,3,1128,18], [99227,1130,4,1129,18],
+  [99241,1199,3,1198,18], [99241,1200,4,1199,18],
+  [99242,1204,3,1203,18], [99242,1205,4,1204,18],
+  [99246,1224,3,1223,18], [99246,1225,4,1224,18],
+  [99254,1264,3,1263,18], [99254,1265,4,1264,18],
+  [99255,1269,3,1268,18], [99255,1270,4,1269,18],
+  [99275,1369,3,1368,18], [99275,1370,4,1369,18],
+  [99277,1379,3,1378,18], [99277,1380,4,1379,18],
+  [99278,1384,3,1383,18], [99278,1385,4,1384,18],
+  [99287,1429,3,1428,18], [99287,1430,4,1429,18],
 ];
 const leonLanaRecords = [
   [6,21,0,20,14], [6,22,1,21,18], [6,23,2,22,18],
@@ -598,6 +620,7 @@ function validate() {
   const hero9 = read(hero9Path);
   const fiveFetter45 = read(fiveFetter45Path);
   const same10 = read(same10Path);
+  const same17 = read(same17Path);
   const registry = read(registryPath), projection = read(projectionPath), manifest = read(manifestPath);
   const excerpt = read(excerptPath);
   const gold = read(goldPath);
@@ -705,7 +728,15 @@ function validate() {
   checkEvidenceHeader(same10, same10Records, same10Label);
   checkProjectedSources(same10, registry, projection, manifest, same10Heroes, same10Label);
   checkFetter45ReusedItems(same10, owner, relations, same10Label);
-  const end = checkOrdinaryBatch(owner.records, afterFiveFetter45, same10, same10Path, same10Records, same10Label, '6c492c31da6d6cac905ae0cb99e2e297914c3d79dd8c36e66dc131c72377ed47');
+  const afterSame10 = checkOrdinaryBatch(owner.records, afterFiveFetter45, same10, same10Path, same10Records, same10Label, '6c492c31da6d6cac905ae0cb99e2e297914c3d79dd8c36e66dc131c72377ed47');
+  const same10Owner = { ...owner, scope:same10Scope, records:owner.records.slice(0,afterSame10) };
+  check(sha(JSON.stringify(same10Owner, null, 2) + '\n'), '96e232814a1a9ad7a1fd4ed90145458467cef06986ea18bb6cfa2e25ea6dab67', 'Same 10 Fetter preserved owner byte pin mismatch');
+  const same17Label = 'Heroes 127/131/99202/99203/99212/99213/99216/99227/99241/99242/99246/99254/99255/99275/99277/99278/99287 Fetter';
+  const same17Heroes = [...fiftyBHeroes, ...fiftyCHeroes, ...fiftyDHeroes, ...tailHeroes].filter(hero => [127,131,99202,99203,99212,99213,99216,99227,99241,99242,99246,99254,99255,99275,99277,99278,99287].includes(hero.id));
+  checkEvidenceHeader(same17, same17Records, same17Label);
+  checkProjectedSources(same17, registry, projection, manifest, same17Heroes, same17Label);
+  checkFetter45ReusedItems(same17, owner, relations, same17Label);
+  const end = checkOrdinaryBatch(owner.records, afterSame10, same17, same17Path, same17Records, same17Label, '887aab7e5c1874c98facf6b3bd5150cce54aec0cfcc12000c55940015be69862');
   check(end, owner.records.length, 'Hero Fetter approved owner record population mismatch');
   const oldOwner = { ...owner, scope:lanceScope, records:owner.records.slice(0,afterLance) };
   check(sha(JSON.stringify(oldOwner, null, 2) + '\n'), 'e9f6738ad271e48f547c04978b67387ea3f7fa7d7367e3b64a079cdc76d468bb',
@@ -731,6 +762,7 @@ try {
   console.log('Hero 9 Fetter 4–5 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
   console.log('Heroes 19/25/26/39/41 Fetter 4–5 internal raw materials: PASS (10 Fetter endpoints; 180 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
   console.log('Heroes 45/52/66/76/87/97/98/103/110/112 Fetter 4–5 internal raw materials: PASS (20 Fetter endpoints; 360 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
+  console.log('Heroes 127/131/99202/99203/99212/99213/99216/99227/99241/99242/99246/99254/99255/99275/99277/99278/99287 Fetter 4–5 internal raw materials: PASS (34 Fetter endpoints; 612 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
