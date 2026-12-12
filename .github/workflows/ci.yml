@@ -13,6 +13,16 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      INFRA_CANDIDATE: >-
+        ${{ github.repository_id == '1382541829' &&
+        github.event_name == 'pull_request' &&
+        github.event.pull_request.number > 585 &&
+        github.head_ref == 'infra/expired-pages-recovery-585' &&
+        github.event.pull_request.head.repo.id == github.event.repository.id &&
+        github.base_ref == 'main' &&
+        github.event.pull_request.base.sha == 'f74acb12ae78b00c374ac0d6d102e6c2b782c300' &&
+        github.event.pull_request.head.sha != 'b4f68e08000d03e14b1165f323fc20038882e319' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -300,6 +310,41 @@ jobs:
 
       - name: Test Hero Talent presentation
         run: node tools/test-hero-talent-presentation.mjs
+
+      - name: Test expired Pages baseline recovery boundaries
+        run: python3 -I tools/test-expired-pages-baseline.py
+
+      - name: Build infrastructure candidate package
+        if: env.INFRA_CANDIDATE == 'true'
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git cat-file -p HEAD | sed '/^$/q' | sed -n 's/^parent //p' | paste -sd ' ')" = "$PR_BASE $PR_HEAD"
+          echo "Infrastructure candidate $GITHUB_SHA $(git rev-parse HEAD^{tree})"
+          node tools/build.mjs --output-dir "$RUNNER_TEMP/infra-public" --manifest "$RUNNER_TEMP/public-site-manifest.json"
+          node tools/build.mjs --verify-dir "$RUNNER_TEMP/infra-public"
+          tar -cf "$RUNNER_TEMP/artifact.tar" -C "$RUNNER_TEMP/infra-public" .
+
+      - name: Preserve infrastructure candidate archive
+        if: env.INFRA_CANDIDATE == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: infra-public-archive-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/artifact.tar
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Preserve infrastructure candidate manifest
+        if: env.INFRA_CANDIDATE == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: infra-public-manifest-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-site-manifest.json
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Build static site
         run: node tools/build.mjs
