@@ -1,6 +1,6 @@
 import { remainingRarityEvidencePath, remainingRarityDecisionPath, validateRemainingRarityOwner, validateRemainingRarityDecision } from './hero-99197-and-forty-rarity-contract.mjs';
 import { subsetRarityEvidencePath, subsetRarityDecisionPath, validateSubsetRarityOwner, validateSubsetRarityDecision } from './hero-twenty-and-thirty-one-subset-rarity-contract.mjs';
-import { ordinaryCanonical, ordinaryDecision, ordinaryEvidence, ordinaryPublic, ordinaryPublicV2, ordinaryDecisionV2, ordinaryDecisionV3, ordinaryPublicV3, ordinaryDecisionV4, ordinaryPublicV4, ordinaryDecisionV5, ordinaryPublicV5 } from './hero-16-ordinary-skills-publication-contract.mjs';
+import { generateOrdinarySkills, validateOrdinaryPublic, ordinaryCanonical, ordinaryDecision, ordinaryEvidence, ordinaryPublic, ordinaryPublicV2, ordinaryDecisionV2, ordinaryDecisionV3, ordinaryPublicV3, ordinaryDecisionV4, ordinaryPublicV4, ordinaryDecisionV5, ordinaryPublicV5 } from './hero-16-ordinary-skills-publication-contract.mjs';
 import { lanceTalentDecision, lanceTalentPublic } from './hero-16-talent-publication-contract.mjs';
 import { HERO_15_SOLDIER_TEXT_DECISION, HERO_15_SOLDIER_TEXT_PUBLIC } from './hero-15-soldier-text-publication-contract.mjs';
 import assert from 'node:assert/strict';
@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile, mkdtemp, mkdir, rm, cp, writeFile, symlink, copyFile, rename } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { checkBatchRarityCandidates, checkPackagedBatchRarity, buildSite, checkPackagedJobPathText, renderPackagedLanceSoldierText, publicSitePaths, validatePublicSiteDirectory } from './build.mjs';
 import { TRAINING_TECH_DECISION_RECORD_PATH } from './soldier-training-tech-presentation-contract.mjs';
 import { EXCLUSIVE_EQUIPMENT_HERO_NAVIGATION_PATH, EXCLUSIVE_EQUIPMENT_HERO_PUBLICATION_PATH } from './exclusive-equipment-hero-navigation-contract.mjs';
@@ -1183,7 +1183,117 @@ function lianaFetterInput(path, union) {
       [second.comparisonWebp, third.comparisonWebp] = [third.comparisonWebp, second.comparisonWebp];
     }, error: () => 'Error: Bond 2 key comparison WebP source mismatch for ID 3201' },
   ];
+  // These named cases change one JSON value. New cases default to both real CLIs.
+  const directOrdinaryCases = new Set([
+    "10418 decision description",
+    "10418 decision other Hero",
+    "10418 decision other Skill",
+    "1641 grants a different skill",
+    "v4 decision Hero",
+    "v4 decision rows",
+    "Skill 10305: Connection 165 [0] only",
+    "Skill 10105: Connection 164 [2] only",
+    "Skill 11819: Connection 164 [0] only",
+    "1651 and 1653 acquisitions exchanged",
+    "new source descriptions exchanged",
+    "passive 10305 invalid TypeText",
+    "passive 10305 invalid CDText",
+    "passive 10105 invalid DistanceText",
+    "passive 10105 invalid RangeText",
+    "v3 decision admits 10418",
+    "v3 decision admits 11819",
+    "defense threat decision omits 행동 종료 시",
+    "defense threat decision omits 1턴 지속",
+    "10403 direct reference missing",
+    "5025 substituted with direct acquisition",
+    "10303 JobLevels_ID index changed",
+    "10403 and 5025 cooldowns exchanged",
+    "Skill 5025 invalid TypeText",
+    "Skill 10303 invalid TypeText",
+    "Skill 10403 invalid DistanceText",
+    "Skill 10303 invalid CDText",
+    "v2 decision path",
+    "v2 decision out of scope 10418",
+    "v2 decision wind area label",
+    "ordinary GotSkill_ID swapped",
+    "ordinary decision third skill",
+    "10418 package row order",
+    "10418 package duplicate",
+    "10418 package cooldownLabelKo",
+    "10418 package distanceLabelKo",
+    "10418 package areaLabelKo",
+    "v4 passive",
+    "v4 cooldown and duration exchanged",
+    "v4 faction omitted",
+    "v4 non-stacking omitted",
+    "v4 unapproved percentage",
+    "v4 duplicate",
+    "v4 misordered rows",
+    "v3 passive area published",
+    "v2 iconPath",
+    "v2 passive cooldown",
+    "v2 heal lacks cooldown",
+    "v2 altered description",
+    "final ordinary third skill",
+    "final ordinary iconPath",
+  ]);
+  const sourceFiles = [
+    ordinaryEvidence, ordinaryCanonical, 'canonical/hero-job-relations.v1.json',
+    'canonical/skills.v1.json', ordinaryDecision, ordinaryDecisionV2,
+    ordinaryDecisionV3, ordinaryDecisionV4, ordinaryDecisionV5,
+  ];
+  const expectedSkills = await generateOrdinarySkills(normalSource);
+  const expectedPackages = new Map([
+    [ordinaryPublic, expectedSkills.v1], [ordinaryPublicV2, expectedSkills.v2],
+    [ordinaryPublicV3, expectedSkills.v3], [ordinaryPublicV4, expectedSkills.v4],
+    [ordinaryPublicV5, expectedSkills.v5],
+  ]);
+  for (const [file, expected] of expectedPackages) {
+    validateOrdinaryPublic(await readFile(join(normalPackage, file), 'utf8'), expected);
+  }
+  // A stale v5 version must be reported before a missing skill row.
+  const invalidV5 = JSON.parse(await readFile(join(normalPackage, ordinaryPublicV5), 'utf8'));
+  invalidV5.schemaVersion = 4;
+  invalidV5.ordinarySkills.pop();
+  assert.throws(() => validateOrdinaryPublic(JSON.stringify(invalidV5, null, 2) + '\n', expectedSkills.v5),
+    { code: 'ERR_ASSERTION', message: /^10418 public v5 schema version(?:\n|$)/ });
+
+  async function checkOrdinaryCase(test) {
+    const file = test.decisionPath;
+    assert.ok(test.mutate && !test.mutateSource, test.name);
+    assert.ok(test.finalFile ? expectedPackages.has(file) : sourceFiles.includes(file), test.name);
+    const baseline = await readFile(join(test.finalFile ? normalPackage : normalSource, file), 'utf8');
+    const mutated = JSON.parse(baseline);
+    test.mutate(mutated);
+    const changedText = JSON.stringify(mutated, null, 2) + '\n';
+    assert.notEqual(changedText, baseline, test.name);
+    const expectedError = error => error instanceof assert.AssertionError
+      && error.code === 'ERR_ASSERTION'
+      && error.toString().split('\n')[0] === test.error(file);
+    if (test.finalFile) {
+      assert.throws(() => validateOrdinaryPublic(changedText, expectedPackages.get(file)), expectedError);
+      return;
+    }
+    const root = await mkdtemp(join(temp, 'ordinary-source-'));
+    try {
+      for (const input of sourceFiles) {
+        const path = join(root, input);
+        await mkdir(dirname(path), { recursive: true });
+        if (input === file) await writeFile(path, changedText);
+        else await copyFile(join(normalSource, input), path);
+      }
+      await assert.rejects(() => generateOrdinarySkills(root), expectedError);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  }
+
   for (const test of cases) {
+    if (directOrdinaryCases.delete(test.name)) {
+      await checkOrdinaryCase(test);
+      console.log('Hero detail ordinary contract: rejected ' + test.name);
+      continue;
+    }
     for (const mode of modes) {
       const fixture = await mkdtemp(join(temp, `keys-${test.name}-`));
       const source = join(fixture, 'source');
@@ -1208,6 +1318,8 @@ function lianaFetterInput(path, union) {
       await rm(fixture, { recursive: true });
     }
   }
+
+  assert.equal(directOrdinaryCases.size, 0, 'Every named ordinary contract case must run');
 
   for (const file of [lanceTalentPublic,ordinaryPublic,ordinaryPublicV2,ordinaryPublicV3,ordinaryPublicV4,ordinaryPublicV5]) for (const mode of modes) {
     const root = await mkdtemp(join(temp, 'lance-json-missing-'));
