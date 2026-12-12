@@ -214,13 +214,13 @@ def verify_core(api, revision):
     return dict(run=run["id"], attempt=run["run_attempt"], validate=validate["id"])
 
 
-def artifact(api, ident, name, run):
+def artifact(api, ident, name, run, branch="main"):
     data = api.get(f"/actions/artifacts/{number(ident)}")
     source = data["workflow_run"]
     need(data["id"] == ident and data["name"] == name and data["expired"] is False
          and datetime.fromisoformat(data["expires_at"].replace("Z", "+00:00")) > datetime.now(timezone.utc)
          and source["id"] == run["id"] and source["head_sha"] == run["head_sha"]
-         and source["head_branch"] == "main" and source["repository_id"] == source["head_repository_id"] == REPO_ID,
+         and source["head_branch"] == branch and source["repository_id"] == source["head_repository_id"] == REPO_ID,
          f"artifact {ident} provenance or expiry")
     need(re.fullmatch("sha256:[0-9a-f]{64}", data["digest"]) and data["size_in_bytes"] > 0,
          f"artifact {ident} digest/size")
@@ -332,7 +332,268 @@ def inputs(data):
                 W=sha(data["base"] if phase == "premerge" else data["merged"]))
 
 
+# Recovery of the #584 baseline is distinct from both normal receipts and #417.
+BASE_584 = "f74acb12ae78b00c374ac0d6d102e6c2b782c300"
+DATA_HEAD_585 = "b4f68e08000d03e14b1165f323fc20038882e319"
+DATA_TREE_585 = "8bc8bc4bcbe80aa357ee8cad2c7013d6642329d9"
+POST_584 = dict(run=48243698521, attempt=1, job=148096809687)
+PRE_584 = dict(run=48240822214, attempt=1, job=148087162766)
+MANIFEST_584 = dict(id=16254169960, name="pages-source-manifest-" + BASE_584,
+                    size=4243, digest="sha256:b7ddb187bcf2f89597ab50090740ef1e8b914f947d7f49256cb5b9a43f642d41",
+                    expired=False, expires_at="2026-12-23T06:24:34Z", run=48243396364)
+MEMBER_584 = "781a93b8b6ca4f073a97a12274252f61fd6835676a83a627d1a2f92fcfc1c8da"
+BASELINE_TYPE = "expired-pages-baseline/v1"
+BASELINE_LINE = "EXPIRED_PAGES_BASELINE_PASS "
+INFRA_PATHS = {".github/workflows/ci.yml", "tools/verify-public-byte-parity.py",
+               "tools/test-expired-pages-baseline.py"}
+
+
+def require_hour(expiries, now):
+    need(expiries and all((datetime.fromisoformat(value) - now).total_seconds() >= 3600
+                          for value in expiries), "recovery evidence has less than 60 minutes")
+
+
+def original_manifest(api, now):
+    """Read only the authenticated original manifest. Never substitute an archive."""
+    post, job = pass_record(api, POST_584["run"], "postdeploy", BASE_584)
+    start = exact_one((parse(line.split(" Starting evidence ", 1)[1])
+                       for line in api.logs(job).splitlines() if " Starting evidence {" in line),
+                      "original POST starting evidence")
+    active = post["end"]["active"]
+    need(job == POST_584["job"] and post["attempt"] == 1 and post["pr"] == 584
+         and post["W"] == post["M"] == active["sha"] == BASE_584 and post["end"] == start
+         and post["prior"] == PRE_584 and (post["files"], post["http200"], post["differences"]) == (78, 78, 0),
+         "original POST receipt")
+    pre, pre_job = pass_record(api, PRE_584["run"], "premerge", post["B"])
+    need(pre_job == PRE_584["job"] and pre["attempt"] == 1 and pre["pr"] == 584
+         and pre["H"] == post["H"] and pre["B"] == post["B"], "original PRE linkage")
+    need([active[k] for k in ("pages", "attempt", "build", "deploy", "deployment", "status")] ==
+         [48243396364, 1, 148095772783, 148096171372, 8401582450, 24325366987]
+         and active["manifest"] == MANIFEST_584, "original POST Pages or manifest pin")
+    run = api.get(f"/actions/runs/{MANIFEST_584['run']}")
+    run_identity(run, ".github/workflows/pages.yml", BASE_584, {"workflow_run"})
+    finished(run, "original Pages result")
+    need(run["run_attempt"] == 1 and artifact(api, MANIFEST_584["id"], MANIFEST_584["name"], run)
+         == MANIFEST_584, "original manifest metadata")
+    require_hour([MANIFEST_584["expires_at"]], now)
+    raw = unzip(api.download(f"/actions/artifacts/{MANIFEST_584['id']}/zip"),
+                MANIFEST_584, "public-site-manifest.json")
+    need(digest(raw) == MEMBER_584, "original manifest member digest")
+    rows = table(raw, BASE_584)
+    need(len(rows) == 78, "original manifest population")
+    return rows
+
+
+def compare_recovery_bytes(api, grant, approved_paths, observe, clock, *, installed=False):
+    """Both snapshots come from the independent observer, including artifact and authority pins."""
+    before = observe()
+    revision = installed_revision(api, grant) if installed else BASE_584
+    evidence = deployment(api, revision) if installed else infrastructure_package(api, grant)
+    need(before["main"] == revision and before["package"] == evidence, "recovery package binding")
+    rows = original_manifest(api, clock())
+    files = package(api, evidence)
+    need(len(approved_paths) == len(rows) == 78 and set(rows) == set(approved_paths)
+         and rows == fingerprint(files), "recovery allowlist or package bytes")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(live_file, files.items()))
+    after = observe()
+    same_state(before, after)
+    require_hour([grant["expires_at"], MANIFEST_584["expires_at"], evidence["archive"]["expires_at"],
+                  evidence["manifest"]["expires_at"], *after["expiries"]], clock())
+    return after
+
+
+def external_baseline_authority():
+    # No authenticated, independently administered source for an install grant,
+    # E's result and the accepted #585 PRE has been provisioned. A PR input,
+    # repository file, environment string or this verifier's own output cannot supply it.
+    raise Failure("HOLD: independent install authority and read-only checker E are unavailable")
+
+
+def infrastructure_pr(api, grant):
+    need(grant["repository"] == REPO_ID and grant["ref"] == "refs/heads/main"
+         and grant["base"] == BASE_584 and grant["consumer"] == 585
+         and grant["purpose"] == BASELINE_TYPE, "recovery approval scope")
+    n, head = number(grant["infra_pr"]), sha(grant["head"])
+    need(n > 585 and head not in (DATA_HEAD_585, BASE_584)
+         and grant["tested"] != "cdb6df7877013d8e119348fcb7e78d88486c96c3"
+         and grant["tree"] != DATA_TREE_585, "ineligible infrastructure identity")
+    pr = api.get(f"/pulls/{n}")
+    need(pr["number"] == n
+         and pr["base"]["repo"]["id"] == pr["head"]["repo"]["id"] == REPO_ID
+         and pr["base"]["ref"] == "main" and pr["base"]["sha"] == BASE_584
+         and pr["head"]["sha"] == head, "approved infrastructure merge")
+    infrastructure_commit(api, grant["tested"], grant)
+    changed = api.get(f"/pulls/{n}/files?per_page=100")
+    need(pr["changed_files"] == len(changed) == len(INFRA_PATHS)
+         and {f["filename"]: f["sha"] for f in changed} == grant["blobs"]
+         and set(grant["blobs"]) == INFRA_PATHS
+         and all(f["status"] in ("added", "modified") for f in changed), "infrastructure paths/blobs")
+    tree = api.get("/git/trees/" + sha(grant["tree"]) + "?recursive=1")
+    need(tree["sha"] == grant["tree"] and tree["truncated"] is False and
+         {f["path"]: f["sha"] for f in tree["tree"]
+          if f["path"] in INFRA_PATHS and f["type"] == "blob" and f["mode"] == "100644"} == grant["blobs"],
+         "installed infrastructure blobs")
+    return pr
+
+
+def infrastructure_commit(api, commit, grant):
+    obj = api.get("/git/commits/" + sha(commit))
+    need(obj["sha"] == commit and [p["sha"] for p in obj["parents"]] == [BASE_584, grant["head"]]
+         and obj["tree"]["sha"] == grant["tree"], "infrastructure merge parents/tree")
+
+
+def installed_revision(api, grant):
+    pr = infrastructure_pr(api, grant)
+    need(pr["merged"] and pr["state"] == "closed", "infrastructure installation pending")
+    revision = sha(pr["merge_commit_sha"])
+    infrastructure_commit(api, revision, grant)
+    return revision
+
+
+def infrastructure_package(api, grant):
+    """Resolve the open PR's exact CI uploads for an independently authorized observer."""
+    pr = infrastructure_pr(api, grant)
+    need(pr["state"] == "open" and not pr["merged"] and pr["merge_commit_sha"] == grant["tested"],
+         "infrastructure trial identity")
+    branch = pr["head"]["ref"]
+    run = api.get("/actions/workflows/ci.yml/runs?event=pull_request&branch=" + quote(branch, safe="")
+                  + "&head_sha=" + grant["head"] + "&per_page=1")["workflow_runs"]
+    run = exact_one(run, "latest infrastructure CI")
+    need(run["repository"]["id"] == run["head_repository"]["id"] == REPO_ID
+         and run["path"] == ".github/workflows/ci.yml" and run["head_branch"] == branch
+         and run["head_sha"] == grant["head"] and run["event"] == "pull_request", "infrastructure CI identity")
+    finished(run, "infrastructure CI result")
+    job = successful_job(jobs(api, run), run, "validate")
+    step = exact_one((s for s in job["steps"] if s["name"] == "Test expired Pages baseline recovery boundaries"),
+                     "infrastructure regression step")
+    finished(step, "infrastructure regression result")
+    log = api.logs(job["id"])
+    branch_state = api.get("/branches/main")
+    rules = api.get("/rules/branches/main")
+    need(branch_state["protected"] and branch_state["commit"]["sha"] == BASE_584
+         and any(rule["type"] == "required_status_checks" and rule["parameters"]["strict_required_status_checks_policy"]
+                 and {"context": "validate", "integration_id": 15368} in rule["parameters"]["required_status_checks"]
+                 for rule in rules), "strict infrastructure validate rule")
+    check_url = job["check_run_url"]
+    check_prefix = API + "/check-runs/"
+    need(check_url.startswith(check_prefix), "validate check URL")
+    check = api.get("/check-runs/" + str(number(check_url[len(check_prefix):])))
+    need(check["app"]["id"] == 15368 and check["name"] == "validate" and check["head_sha"] == grant["head"]
+         and check["conclusion"] == "success", "native validate provenance")
+    marker = "Infrastructure candidate " + grant["tested"] + " " + grant["tree"]
+    need(len(re.findall(r"(?m)^\S+ " + marker + r"\r?$", log)) == 1, "packaged infrastructure trial")
+    evidence = dict(sha=grant["tested"], run=run["id"], attempt=run["run_attempt"], job=job["id"])
+    for kind in ("archive", "manifest"):
+        name = f"infra-public-{kind}-{grant['head']}-{run['id']}-{run['run_attempt']}"
+        evidence[kind] = artifact(api, uploaded(log, name), name, run, branch)
+    return evidence
+
+
+def official_baseline_record(api, run_id, revision, grant):
+    # This dedicated workflow and issuer must be named by the external grant.
+    path = grant["workflow"]
+    listing = api.get(f"/actions/workflows/{number(grant['workflow_id'])}/runs"
+                      f"?event=workflow_dispatch&branch=main&head_sha={revision}&per_page=100")
+    runs = listing["workflow_runs"]
+    need(listing["total_count"] == len(runs) and runs, "incomplete recovery run history")
+    successes = []
+    for item in runs:
+        rid = number(item["id"])
+        for attempt in range(1, number(item["run_attempt"]) + 1):
+            run = api.get(f"/actions/runs/{rid}/attempts/{attempt}")
+            run_identity(run, path, revision, {"workflow_dispatch"})
+            need(run["id"] == rid and run["run_attempt"] == attempt and run["workflow_id"] == grant["workflow_id"]
+                 and run["actor"]["id"] == run["triggering_actor"]["id"] == grant["issuer"]
+                 and run["status"] == "completed", "unresolved recovery attempt or issuer")
+            rows = jobs(api, run)
+            job = exact_one((j for j in rows if j["name"] == grant["job_name"]), "recovery job identity")
+            need(job["run_id"] == rid and job["run_attempt"] == attempt and job["head_sha"] == revision
+                 and job["status"] == "completed", "recovery job attribution")
+            log = api.logs(job["id"])
+            requests = re.findall(r"(?m)^\S+ EXPIRED_PAGES_REQUEST ([0-9a-f]{64})\r?$", log)
+            need(requests == [grant["request_sha256"]], "ambiguous recovery request")
+            lines = re.findall(r"(?m)^\S+ " + BASELINE_LINE + r"(\{[^\r\n]*\})\r?$", log)
+            if run["conclusion"] == "success":
+                finished(job, "recovery job result")
+                step = exact_one((s for s in job["steps"] if s["name"] == grant["step"]), "recovery step")
+                finished(step, "recovery step result")
+                record = parse(exact_one(lines, "unique recovery success line"))
+                successes.append((dict(run=rid, attempt=attempt, job=job["id"]), record))
+            else:
+                need(not lines and run["conclusion"] in ("failure", "cancelled", "timed_out"),
+                     "ambiguous previous recovery result")
+    identity, receipt = exact_one(successes, "unique successful recovery attempt")
+    need(identity["run"] == run_id, "recovery run reference")
+    return identity, receipt
+
+
+def recovered_baseline(api, spec, run_id, accepted_pre=None):
+    need(spec["pr"] == 585 and spec["phase"] == ("postdeploy" if accepted_pre else "premerge")
+         and spec["H"] != DATA_HEAD_585, "recovery consumer scope")
+    # The adapter must independently authenticate the immutable grant (including
+    # its signers, version, expiry and reviewed packet), the approved request and
+    # E's measured code, read-only runner, actor, inputs and immutable output.
+    # It cannot be selected via a workflow input. Production currently fails closed.
+    authority = external_baseline_authority()
+    grant = authority.install_grant()
+    revision = installed_revision(api, grant)
+    need(spec["B"] == revision and spec["W"] == (spec["M"] if accepted_pre else revision)
+         and refs(api, spec)["main"] == spec["W"], "recovery Main or installation")
+    identity, receipt = official_baseline_record(api, number(run_id), revision, grant)
+    # Digest is independently authenticated, not a digest declared by the receipt.
+    need(document_digest(receipt) == authority.receipt_digest(identity)
+         and receipt["type"] == BASELINE_TYPE and receipt["purpose"] == BASELINE_TYPE
+         and receipt["consumer"] == 585 and receipt["grant"] == grant["identity"]
+         and receipt["request_sha256"] == grant["request_sha256"] and receipt["issuer"] == identity
+         and receipt["infra_pr"] == grant["infra_pr"] and receipt["B"] == BASE_584 and receipt["I"] == revision
+         and receipt["H_infra"] == grant["head"] and receipt["tested"] == grant["tested"]
+         and receipt["tree"] == grant["tree"] and receipt["E"] == grant["checker_evidence"]
+         and receipt["original"] == dict(post=POST_584, pre=PRE_584, manifest=MANIFEST_584)
+         and receipt["start"] == receipt["end"] and receipt["end"]["core"] == verify_core(api, revision)
+         and (receipt["files"], receipt["http200"], receipt["differences"]) == (78, 78, 0),
+         "recovery receipt authority or lineage")
+    pin = receipt["end"]["active"]
+    need(pin["sha"] == revision and deployment(api, revision, pin if accepted_pre else None) == pin,
+         "recovery active deployment changed")
+    link = dict(type=BASELINE_TYPE, **identity, request_sha256=grant["request_sha256"],
+                grant=grant["identity"], receipt_sha256=document_digest(receipt), I=revision)
+    if not accepted_pre:
+        pr = api.get("/pulls/585")
+        trial = api.get("/git/commits/" + sha(pr["merge_commit_sha"]))
+        need([parent["sha"] for parent in trial["parents"]] == [revision, spec["H"]],
+             "consumer trial parents")
+        observation = authority.consumer_observation(spec)
+        need(observation["tested"] == trial["sha"] == pr["merge_commit_sha"]
+             and observation["tree"] == trial["tree"]["sha"] and observation["head"] == spec["H"]
+             and observation["base"] == revision, "consumer CI/review observation")
+        link["consumer"] = observation
+    if accepted_pre:
+        pre, prior = accepted_pre
+        link["consumer"] = authority.accepted_observation(prior)
+        need(pre["prior"] == link and pre["end"]["active"] == pre["end"]["baseline"] == pin
+             and pre["end"]["refs"]["main"] == revision
+             and authority.accepted_pre(spec["M"]) == dict(**prior, receipt_sha256=document_digest(pre)),
+             "recovery accepted PRE binding")
+        cm = api.get("/git/commits/" + spec["M"])
+        need([p["sha"] for p in cm["parents"]] == [revision, spec["H"]]
+             and cm["tree"]["sha"] == link["consumer"]["tree"], "consumer merge parents/tree")
+    require_hour([grant["expires_at"], receipt["expires_at"], pin["archive"]["expires_at"],
+                  pin["manifest"]["expires_at"]], datetime.now(timezone.utc))
+    return pin, link
+
+
+def recheck_recovered_pre(api, spec, record):
+    link = record["prior"]
+    pin, current = recovered_baseline(api, spec, link["run"])
+    need(link == current and record["end"]["baseline"] == record["end"]["active"] == pin,
+         "recovery PRE origin or pin")
+
+
 def prior_pin(api, spec, proof):
+    if isinstance(proof, str) and proof.startswith(BASELINE_TYPE + ":"):
+        need(spec["phase"] == "premerge", "recovery reference only for PRE")
+        return recovered_baseline(api, spec, number(proof.split(":", 1)[1]))
     if not proof:
         need(spec["phase"] == "postdeploy" and spec["B"] == BOOT_SHA, "missing prior formal PASS")
         return BOOT, None
@@ -342,7 +603,12 @@ def prior_pin(api, spec, proof):
         need(prior["M"] == spec["B"], "previous postdeploy Main")
     else:
         need(all(prior[k] == spec[k] for k in ("B", "H", "pr")), "previous premerge Base/Head/PR")
-    return prior["end"]["active"], dict(run=prior["run"], attempt=prior["attempt"], job=job)
+    identity = dict(run=prior["run"], attempt=prior["attempt"], job=job)
+    link = prior.get("prior") or {}
+    if not pre and link.get("type") == BASELINE_TYPE:
+        recovered_baseline(api, spec, link["run"], (prior, identity))
+        identity["baseline_receipt"] = link
+    return prior["end"]["active"], identity
 
 
 def refs(api, spec):
@@ -702,6 +968,12 @@ def compare():
         count = compare_packages(api, start, candidate)
         end = snapshot(api, spec, pin)
         same_state(start, end)
+        if pre and (prior or {}).get("type") == BASELINE_TYPE:
+            recheck_recovered_pre(api, spec, dict(prior=prior, end=end))
+        elif not pre and "baseline_receipt" in (prior or {}):
+            need(prior_pin(api, spec, data["proof_run"]) == (pin, prior), "final PRE lineage")
+            require_hour([end[side][kind]["expires_at"] for side in ("active", "baseline")
+                          for kind in ("archive", "manifest")], datetime.now(timezone.utc))
     result = dict(**spec, repo=REPO_ID, ref=env["GITHUB_REF"], run=run["id"], attempt=run["run_attempt"],
                   prior=prior, candidate_sha256=digest(raw) if pre else None, end=end, files=count,
                   http200=count, differences=0, completed_utc=datetime.now(timezone.utc).isoformat())
@@ -770,6 +1042,15 @@ def accept(args):
         # same-SHA redeploy must produce a new premerge receipt.
         end = record["end"]
         same_state(end, snapshot(api, spec, end["baseline"]))
+        if (record["prior"] or {}).get("type") == BASELINE_TYPE:
+            recheck_recovered_pre(api, spec, record)
+    elif "baseline_receipt" in (record["prior"] or {}):
+        end = record["end"]
+        pin, prior = prior_pin(api, spec, record["prior"]["run"])
+        need(prior == record["prior"] and pin == end["baseline"], "accepted POST recovery lineage")
+        same_state(end, snapshot(api, spec, pin))
+        require_hour([end[side][kind]["expires_at"] for side in ("active", "baseline")
+                      for kind in ("archive", "manifest")], datetime.now(timezone.utc))
     print(f"{WEB}/actions/runs/{record['run']}/job/{job_id}")
     print(compact(record))
 
