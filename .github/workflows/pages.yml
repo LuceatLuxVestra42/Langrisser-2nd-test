@@ -45,6 +45,11 @@ jobs:
           test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$SOURCE_SHA"
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SOURCE_SHA&event=push" \
             --jq '.workflow_runs | any(.head_branch == "main" and .status == "completed" and .conclusion == "success")' | grep -qx true
+      - name: Bind Pages checkout to upstream push attempt
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/verify-public-byte-parity.py pages-cause
       - uses: actions/configure-pages@v5
       - name: Build only approved files and preserve private byte manifest
         env:
