@@ -1,6 +1,8 @@
-"""Read-only public byte comparison. Use --help for Cloud and Actions entry points."""
+"""Public comparison and separately gated one-time Pages proof issuance."""
 
 import argparse
+import base64
+import tempfile
 import hashlib
 import io
 import json
@@ -673,10 +675,548 @@ def recovery_result(args):
     print("First dispatch resolved without PASS. One identical new dispatch is eligible.")
 
 
+# One-shot transition. Never accepted by pass_record(), prior_pin() or #417.
+FIRST_BASE = 'f74acb12ae78b00c374ac0d6d102e6c2b782c300'
+FIRST_MEMBER = '781a93b8b6ca4f073a97a12274252f61fd6835676a83a627d1a2f92fcfc1c8da'
+FIRST_ZIP = 'b7ddb187bcf2f89597ab50090740ef1e8b914f947d7f49256cb5b9a43f642d41'
+FIRST_FILES = {WORKFLOW, '.github/workflows/pages.yml', 'tools/verify-public-byte-parity.py'}
+FIRST_JOB = 'First Pages proof'
+FIRST_MARK = 'PAGES_BOOTSTRAP_POST '
+SUBJECT = 'public-deployment-manifest.json'
+BUNDLE = 'attestation.jsonl'
+OWNER = 'LuceatLuxVestra42'
+OWNER_ID = 306511590
+OWNER_KEY = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDy182M9VBbvVsBVuhnDldw+zc+M1me4BPD6z2jBiFQ1'
+OWNER_FP = 'SHA256:lZ9ZUc52JQqutKv1St2fFQuurw6TCS4oYIc6eodiY1Q'
+GH_PIN = '65e098a13a11574c11336202c5fb2bf7dea32988af63786a9f70ce9e12ac7514'
+MAIN_REF = 'refs/heads/main'
+
+
+def encode_bytes(raw):
+    return base64.b64encode(raw).decode('ascii')
+
+
+def decode_bytes(value, limit):
+    need(isinstance(value, str) and 0 < len(value) <= 4*((limit+2)//3), 'encoded size')
+    try:
+        raw = base64.b64decode(value, validate=True)
+    except ValueError:
+        raise Failure('invalid base64') from None
+    need(0 < len(raw) <= limit and encode_bytes(raw) == value, 'decoded size or encoding')
+    return raw
+
+
+def remaining(ts):
+    dt = datetime.fromisoformat(ts.replace('Z', '+00:00'))
+    need((dt - datetime.now(timezone.utc)).total_seconds() >= 3600, 'less than one hour remaining')
+
+
+def verify_owner(raw, signature):
+    # Reject appended text and opaque reserved bytes, even if OpenSSH ignores them.
+    armor = signature.splitlines()
+    need(len(armor)>=3 and armor[0]==b'-----BEGIN SSH SIGNATURE-----' and armor[-1]==b'-----END SSH SIGNATURE-----',
+         'owner signature armor')
+    wire = decode_bytes(b''.join(armor[1:-1]).decode('ascii'),1024)
+    def field(value):
+        return len(value).to_bytes(4,'big')+value
+    key = base64.b64decode(OWNER_KEY.split()[1])
+    prefix = (b'SSHSIG'+(1).to_bytes(4,'big')+field(key)+field(b'pages-bootstrap-v1')+
+              field(b'')+field(b'sha512')+(83).to_bytes(4,'big')+field(b'ssh-ed25519')+(64).to_bytes(4,'big'))
+    need(wire.startswith(prefix) and len(wire)==len(prefix)+64, 'owner key or namespace')
+    fp = encode_bytes(hashlib.sha256(base64.b64decode(OWNER_KEY.split()[1])).digest()).rstrip('=')
+    need('SHA256:' + fp == OWNER_FP, 'owner fingerprint')
+    with tempfile.TemporaryDirectory() as tmp:
+        allowed, sig = Path(tmp)/'allowed_signers', Path(tmp)/'signature'
+        allowed.write_text(f'{OWNER} namespaces="pages-bootstrap-v1" {OWNER_KEY}\n')
+        sig.write_bytes(signature)
+        result = subprocess.run(['/usr/bin/ssh-keygen','-Y','verify','-f',str(allowed),'-I',OWNER,
+                                 '-n','pages-bootstrap-v1','-s',str(sig)], input=raw, capture_output=True)
+        need(result.returncode == 0, 'owner SSH signature')
+
+
+def bootstrap_input(data, historical=False):
+    need(data.get('phase') == 'bootstrap' and not data.get('proof_run') and not data.get('candidate'),
+         'first POST phase')
+    need(len(compact(data).encode()) <= 65535, 'dispatch size')
+    raw = decode_bytes(data['record'], 44000)
+    sig = decode_bytes(data['signature'], 2048)
+    verify_owner(raw, sig)  # Never parse or canonicalize first.
+    doc = parse(raw.decode('utf-8'))
+    need(set(doc) == {'purpose','schema','repo','ref','expires','pr','B','H','trial','tree','blobs',
+                      'toolRevision','toolSha256','verifier','reviewSha256','ci','original','candidate',
+                      'live','policySha256'} and doc['purpose']=='pages-bootstrap' and type(doc['schema']) is int
+         and doc['schema']==1 and doc['repo']==REPO_ID and doc['ref']==MAIN_REF, 'public record schema')
+    # A fixed set of public scalar fields only. No free-form metadata or encoded private content.
+    need(compact(doc).encode() == raw, 'record encoding')
+    need(re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ',doc['expires']), 'record expiry')
+    if not historical:
+        remaining(doc['expires'])
+    spec = inputs(dict(data,phase='postdeploy'))
+    need(spec['B']==doc['B']==FIRST_BASE and doc['pr']==spec['pr'] and spec['pr']>586
+         and doc['H']==spec['H'] and doc['H']!='b4f68e08000d03e14b1165f323fc20038882e319', 'approved PR Base Head')
+    for k in ('trial','tree','toolRevision'):
+        sha(doc[k])
+    for k in ('reviewSha256','toolSha256','policySha256','candidate','live'):
+        hex_digest(doc[k])
+    need(type(doc['verifier']) is int and number(doc['verifier'])>0 and type(doc['pr']) is int,
+         'verifier identity')
+    need(set(doc['blobs'])==FIRST_FILES and all(sha(s) for s in doc['blobs'].values()), 'approved paths')
+    need(set(doc['ci'])=={'run','attempt','job'} and all(type(x) is int and number(x) for x in doc['ci'].values()),
+         'Head CI schema')
+    need(type(doc['original'].get('attempt')) is int and doc['original']==dict(post=48243698521,attempt=1,job=148096809687,manifest=16254169960,
+                               zip=FIRST_ZIP,member=FIRST_MEMBER), '#584 record')
+    return spec, doc, dict(record=data['record'],signature=data['signature'],
+                           recordSha256=digest(raw),signatureSha256=digest(sig))
+
+
+def table_hash(rows):
+    return document_digest({p:list(v) for p,v in rows.items()})
+
+
+def original_584(api):
+    post, job = pass_record(api,48243698521,'postdeploy',FIRST_BASE)
+    start = exact_one(re.findall(r'(?m)^\S+ Starting evidence (\{[^\r\n]*\})\r?$',api.logs(job)), '#584 start')
+    active = post['end']['active']
+    need(job==148096809687 and post['attempt']==1 and post['pr']==584 and post['M']==FIRST_BASE
+         and post['files']==78 and post['end']==parse(start)
+         and post['prior']==dict(run=48240822214,attempt=1,job=148087162766)
+         and [active[k] for k in ('sha','pages','attempt','build','deploy','deployment','status')]==
+         [FIRST_BASE,48243396364,1,148095772783,148096171372,8401582450,24325366987], '#584 POST')
+    run = api.get('/actions/runs/48243396364')
+    run_identity(run,'.github/workflows/pages.yml',FIRST_BASE,{'workflow_run'})
+    finished(run,'#584 Pages')
+    rows = jobs(api,run)
+    need(run['run_attempt']==1 and successful_job(rows,run,'build')['id']==active['build']
+         and successful_job(rows,run,'deploy')['id']==active['deploy'], '#584 jobs')
+    meta = artifact(api,16254169960,'pages-source-manifest-'+FIRST_BASE,run)
+    need(meta==active['manifest'] and meta['expires_at']=='2026-12-23T06:24:34Z'
+         and meta['digest']=='sha256:'+FIRST_ZIP, '#584 manifest pin')
+    remaining(meta['expires_at'])
+    # Never request the expired #584 Pages archive, including metadata.
+    raw = unzip(api.download('/actions/artifacts/16254169960/zip'),meta,'public-site-manifest.json')
+    need(digest(raw)==FIRST_MEMBER,'#584 member')
+    return table(raw,FIRST_BASE),meta['expires_at']
+
+
+def strict_main(api):
+    rules = api.get('/rules/branches/main')
+    required = exact_one((x for x in rules if x['type']=='required_status_checks'), 'required checks')
+    params = required['parameters']
+    need(required['ruleset_id']==25198308 and params['strict_required_status_checks_policy'] is True
+         and dict(context='validate',integration_id=15368) in params['required_status_checks']
+         and {'non_fast_forward','deletion'} <= {x['type'] for x in rules}, 'strict validate')
+    tag = api.get('/rulesets/29398230')
+    need(tag['target']=='tag' and tag['enforcement']=='active' and tag.get('bypass_actors')==[]
+         and tag['conditions']==dict(ref_name=dict(exclude=[],include=['refs/tags/pages-proof-bootstrap-v1-*']))
+         and {x['type'] for x in tag['rules']}=={'deletion','non_fast_forward','update'}, 'tag protection')
+
+
+def checkout_sha(log):
+    return exact_one(re.findall(r'(?m)^\S+ \[command\]/usr/bin/git log -1 --format=%H\r?\n\S+ ([0-9a-f]{40})\r?$',log),
+                     'checkout log')
+
+
+def installation(api,spec,doc):
+    strict_main(api)
+    refs(api,spec)
+    pr = api.get(f"/pulls/{spec['pr']}")
+    need(pr['user']['id']!=doc['verifier'], 'independent verifier')
+    # Only the independently authorized owner record binds the external verifier
+    # and review hashes. Neither can be inferred from a successful Actions run.
+    for rev in (doc['trial'],spec['M']):
+        obj = api.get('/git/commits/'+rev)
+        need(obj['sha']==rev and [p['sha'] for p in obj['parents']]==[spec['B'],spec['H']]
+             and obj['tree']['sha']==doc['tree'], 'merge parents or trial tree')
+    diff = api.get(f"/compare/{spec['B']}...{spec['M']}")
+    files = diff['files']
+    need(len(files)==len(FIRST_FILES) and all(f['status']=='modified' for f in files)
+         and {f['filename']:f['sha'] for f in files}==doc['blobs'], 'installation blobs')
+    ci = doc['ci']
+    path = f"/actions/workflows/ci.yml/runs?head_sha={spec['H']}&event=pull_request&per_page=1"
+    run = exact_one(api.get(path)['workflow_runs'],'latest Head CI')
+    need(run['id']==ci['run'] and run['run_attempt']==ci['attempt'] and run['head_sha']==spec['H']
+         and run['path']=='.github/workflows/ci.yml' and run['event']=='pull_request'
+         and run['repository']['id']==run['head_repository']['id']==REPO_ID, 'approved Head CI')
+    finished(run,'Head CI')
+    job = successful_job(jobs(api,run),run,'validate')
+    log = api.logs(job['id']).split('##[group]Run actions/setup-node@',1)[0]
+    need(job['id']==ci['job'] and checkout_sha(log)==doc['trial']
+         and f"+{doc['trial']}:refs/remotes/pull/{doc['pr']}/merge" in log, 'Head trial checkout')
+    check_id = number(job['check_run_url'].removeprefix(API+'/check-runs/'))
+    check = api.get(f'/check-runs/{check_id}')
+    finished(check,'required Head check')
+    need(check['id']==check_id and check['app']['id']==15368 and check['head_sha']==spec['H'] and check['name']=='validate'
+         and check['details_url']==f"{WEB}/actions/runs/{run['id']}/job/{job['id']}", 'Head integration')
+
+
+def signing_job(api,spec,run_id,attempt,completed=False):
+    run = api.get(f'/actions/runs/{number(run_id)}')
+    run_identity(run,WORKFLOW,spec['M'],{'workflow_dispatch'})
+    need(run['id']==run_id and run['run_attempt']==attempt==1 and run['actor']['id']==OWNER_ID
+         and run['triggering_actor']['id']==OWNER_ID, 'first signer attempt or actor')
+    job = exact_one((j for j in jobs(api,run) if j['name']==FIRST_JOB), 'unique first signer')
+    need(job['run_id']==run_id and job['run_attempt']==attempt and job['head_sha']==spec['M']
+         and job['runner_group_name']=='GitHub Actions' and job['labels']==['ubuntu-latest']
+         and job['runner_name'].startswith('GitHub Actions '), 'signer job identity')
+    if completed:
+        finished(run,'first POST result')
+        finished(job,'signer job result')
+        need(checkout_sha(api.logs(job['id']))==spec['M'],'signer checkout')
+    else:
+        need(job['status']==run['status']=='in_progress','signer not running')
+    return dict(run=run_id,attempt=attempt,job=number(job['id']),revision=spec['M'],actor=OWNER_ID)
+
+
+def bootstrap_state(api,spec,doc,signer):
+    installation(api,spec,doc)
+    need(signing_job(api,spec,signer['run'],signer['attempt'])==signer, 'signer job changed')
+    current = deployment(api,spec['M'])
+    run = api.get(f"/actions/runs/{current['pages']}")
+    need(run['event']=='workflow_run' and run['run_attempt']==current['attempt'], 'Pages event or attempt')
+    log = api.logs(current['build'])
+    cause = parse(exact_one(re.findall(r'(?m)^\S+ PAGES_PUSH_CAUSE (\{[^\r\n]*\})\r?$',log), 'Pages cause'))
+    need(checkout_sha(log)==spec['M'] and cause['revision']==cause['checkout']==spec['M']
+         and cause['pages']==current['pages'] and cause['attempt']==current['attempt'], 'Pages checkout or revision')
+    core = verify_core(api,spec['M'])
+    need(cause['ci']==core, 'Pages cause is not current push CI')
+    validate = api.get(f"/actions/jobs/{number(core['validate'])}")
+    check_id = number(validate['check_run_url'].removeprefix(API+'/check-runs/'))
+    current_check = api.get(f'/check-runs/{check_id}')
+    finished(current_check,'push check conclusion')
+    need(validate['run_id']==core['run'] and validate['run_attempt']==core['attempt']
+         and current_check['id']==check_id and current_check['app']['id']==15368 and current_check['name']=='validate'
+         and current_check['head_sha']==spec['M'] and current_check['details_url']==
+         f"{WEB}/actions/runs/{core['run']}/job/{core['validate']}", 'push integration')
+    for key in ('archive','manifest'):
+        remaining(current[key]['expires_at'])
+    return dict(active=current,core=core,signer=signer)
+
+
+def five_sets(api,spec,doc,state,inner=None):
+    original,expires = original_584(api)
+    active = state['active']
+    meta = active['manifest']
+    source = unzip(api.download(f"/actions/artifacts/{meta['id']}/zip"),meta,'public-site-manifest.json')
+    archive = active['archive']
+    need(archive['id']!=16254174905, 'historical Pages archive forbidden')
+    files = unpack(unzip(api.download(f"/actions/artifacts/{archive['id']}/zip"),archive,'artifact.tar'))
+    rows = fingerprint(files)
+    need(rows==table(source,spec['M']), 'upload or Pages manifest')
+    if inner is not None:
+        need(inner==source and table(inner,spec['M'])==rows,'signed manifest bytes')
+    need(rows==original and len(rows)==78, '#584 approved public bytes')
+    need(table_hash(rows)==doc['candidate']==doc['live'], 'independent candidate or live digest')
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(live_file,files.items()))
+    for ref in (meta,archive):
+        remaining(ref['expires_at'])
+    remaining(expires)
+    remaining(doc['expires'])
+    return source
+
+
+def result_tag(spec):
+    return f"pages-proof-bootstrap-v1-{REPO_ID}-{spec['pr']}-{spec['M']}"
+
+
+def tag_message(spec,transport,signer):
+    return compact(dict(result=result_tag(spec),recordSha256=transport['recordSha256'],
+                        signatureSha256=transport['signatureSha256'],signer=signer))
+
+
+def read_tag(api,spec,message):
+    tag = result_tag(spec)
+    ref = api.get('/git/ref/tags/'+tag)
+    need(ref['ref']=='refs/tags/'+tag and ref['object']['type']=='tag','annotated tag ref')
+    obj = api.get('/git/tags/'+sha(ref['object']['sha']))
+    need(obj['sha']==ref['object']['sha'] and obj['tag']==tag and obj['message'].rstrip('\n')==message
+         and obj['object']['type']=='commit' and obj['object']['sha']==spec['M'],'tag ownership')
+    return obj['sha']
+
+
+def no_draft(api,spec):
+    releases = api.get('/releases?per_page=100')
+    need(len(releases)<100 and all(r['tag_name']!=result_tag(spec) for r in releases),
+         'existing release or incomplete history')
+
+
+def claim(api,spec,message):
+    tag = result_tag(spec)
+    no_draft(api,spec)
+    need(not api.get('/git/matching-refs/tags/'+tag), 'existing result ref')
+    obj = api.create('/git/tags', dict(tag=tag,message=message,object=spec['M'],type='commit'))
+    oid = sha(obj['sha'])
+    # Never PATCH a ref. A conflict or timeout here terminates this invocation.
+    ref = api.create('/git/refs',dict(ref='refs/tags/'+tag,sha=oid))
+    need(ref['object']['sha']==oid==read_tag(api,spec,message),'tag create confirmation')
+    return oid
+
+
+class FirstPostAPI(GitHub):
+    """Only called by the first POST job. No retry, ref update, overwrite or delete."""
+    def request_once(self, method, path, body, status, upload=False):
+        origin = 'https://uploads.github.com/repos/'+REPO if upload else API
+        headers = dict(self.headers)
+        headers['Content-Type'] = 'application/octet-stream' if upload else 'application/json'
+        payload = body if upload else compact(body).encode()
+        req = Request(origin+path, headers=headers, method=method, data=payload)
+        try:
+            with build_opener(NoRedirect).open(req,timeout=45) as response:
+                need(response.status==status, 'unconfirmed GitHub write')
+                return parse(response.read())
+        except OSError:
+            raise Failure('GitHub write conflict or unknown outcome; read only') from None
+
+    def create(self,path,body):
+        return self.request_once('POST',path,body,201)
+
+    def upload(self,ident,name,raw):
+        return self.request_once('POST',f'/releases/{number(ident)}/assets?name={name}',raw,201,True)
+
+    def publish(self,ident):
+        return self.request_once('PATCH',f'/releases/{number(ident)}',dict(draft=False,make_latest='false'),200)
+
+    def asset(self,ident):
+        old = self.headers
+        try:
+            self.headers = dict(old, Accept='application/octet-stream')
+            return self.download(f'/releases/assets/{number(ident)}')
+        finally:
+            self.headers = old
+
+
+def gh_attestation(raw,bundle,spec,signer):
+    gh = Path(os.environ['RUNNER_TEMP'])/'proof-gh'
+    need(digest(gh.read_bytes())==GH_PIN,'gh executable pin')
+    need(subprocess.check_output([gh,'--version']).startswith(b'gh version 2.107.0 '),'gh version')
+    with tempfile.TemporaryDirectory() as tmp:
+        subject = Path(tmp)/SUBJECT
+        proof = Path(tmp)/BUNDLE
+        subject.write_bytes(raw)
+        proof.write_bytes(bundle)
+        args = [gh,'attestation','verify',subject,'--repo',REPO,'--bundle',proof,
+                '--signer-workflow',REPO+'/'+WORKFLOW,'--signer-digest',spec['M'],
+                '--source-ref',MAIN_REF,'--source-digest',spec['M'],'--deny-self-hosted-runners',
+                '--predicate-type','https://slsa.dev/provenance/v1','--format','json']
+        result = subprocess.run(args,capture_output=True)
+    need(result.returncode==0,'attestation verification')
+    item = exact_one(parse(result.stdout),'unique attestation')
+    verified = item['verificationResult']
+    cert = verified['signature']['certificate']
+    signed = item['attestation']['bundle']
+    need(signed==parse(bundle),'verified bundle binding')
+    sub = exact_one(verified['statement']['subject'],'one signed subject')
+    need(sub['name']==SUBJECT and sub['digest']==dict(sha256=digest(raw)),'final subject digest')
+    uri = f"{WEB}/actions/runs/{signer['run']}/attempts/{signer['attempt']}"
+    der = decode_bytes(signed['verificationMaterial']['certificate']['rawBytes'],32768)
+    lines = subprocess.check_output(['openssl','asn1parse','-inform','DER'],input=der).decode().splitlines()
+    for oid,key,value in [(15,'sourceRepositoryIdentifier',str(REPO_ID)),(20,'buildTrigger','workflow_dispatch'),
+                          (21,'runInvocationURI',uri)]:
+        index = exact_one((i for i,line in enumerate(lines) if line.endswith(f':1.3.6.1.4.1.57264.1.{oid}')),
+                          'verified certificate extension')
+        expected = bytes([12,len(value)])+value.encode()
+        need(cert[key]==value and lines[index+1].endswith('[HEX DUMP]:'+expected.hex().upper()),
+             'first signer certificate identity')
+
+
+def first_envelope(spec,state,transport,manifest):
+    return compact(dict(schemaVersion=1,repositoryId=REPO_ID,sourceSha=spec['M'],sourceRef=MAIN_REF,
+                        purpose='pages-bootstrap',bootstrap=transport,epoch=state,
+                        manifestBytesBase64=encode_bytes(manifest),manifestSha256=digest(manifest))).encode()
+
+
+def verified_inner(raw,bundle,spec,state,transport):
+    gh_attestation(raw,bundle,spec,state['signer'])
+    data = parse(raw)
+    inner = decode_bytes(data['manifestBytesBase64'],1024*1024)
+    need(raw==first_envelope(spec,state,transport,inner),'signed envelope binding')
+    return inner
+
+
+def assets(api,release,pair):
+    ident = number(release['id'])
+    rows = api.get(f'/releases/{ident}/assets?per_page=100')
+    need(len(rows)==2 and {a['name'] for a in rows}==set(pair),'exact release assets')
+    ids = {}
+    for a in rows:
+        name = a['name']
+        need(a['state']=='uploaded' and a['size']==len(pair[name])
+             and a['digest']=='sha256:'+digest(pair[name]) and api.asset(a['id'])==pair[name], 'asset byte binding')
+        ids[name] = dict(id=number(a['id']),digest=a['digest'])
+    return ids
+
+
+def publish_pair(api,spec,pair,message,oid):
+    tag = result_tag(spec)
+    no_draft(api,spec)
+    draft = api.create('/releases',dict(tag_name=tag,target_commitish=spec['M'],name=tag,draft=True,
+                                        generate_release_notes=False))
+    need(draft['draft'] is True and draft['tag_name']==tag and not draft['assets'],'new release draft')
+    ident = number(draft['id'])
+    uploaded_ids = {n:api.upload(ident,n,pair[n])['id'] for n in (SUBJECT,BUNDLE)}
+    pins = assets(api,draft,pair)
+    existing = api.get('/releases?per_page=100')
+    need(len(existing)<100 and [r['id'] for r in existing if r['tag_name']==tag]==[ident], 'ambiguous draft')
+    need(uploaded_ids=={n:v['id'] for n,v in pins.items()},'draft asset IDs')
+    strict_main(api)
+    need(read_tag(api,spec,message)==oid,'tag before publication')
+    result = api.publish(ident)
+    need(result['id']==ident and result['immutable'] is True and not result['draft'],'immutable publication')
+    return ident,pins
+
+
+def read_release(api,spec,ident,pair,pins):
+    release = api.get(f'/releases/{number(ident)}')
+    need(release['id']==ident and release['immutable'] is True and release['draft'] is False
+         and release['tag_name']==result_tag(spec) and assets(api,release,pair)==pins, 'immutable readback')
+
+
+def first_post(api,data,run_id,attempt,folder,publish=False):
+    spec,doc,transport = bootstrap_input(data)
+    signer = signing_job(api,spec,run_id,attempt)
+    message = tag_message(spec,transport,signer)
+    path = folder/SUBJECT
+    lock = folder/'claim.json'
+    if not publish:
+        need(not path.exists() and not lock.exists(), 'prior local issuance')
+        start = bootstrap_state(api,spec,doc,signer)
+        source = five_sets(api,spec,doc,start)
+        need(bootstrap_state(api,spec,doc,signer)==start,'epoch before claim')
+        remaining(doc['expires'])
+        remaining('2026-12-23T06:24:34Z')
+        oid = claim(api,spec,message)
+        raw = first_envelope(spec,start,transport,source)
+        with lock.open('xb') as out:
+            out.write(compact(dict(oid=oid,digest=digest(raw),signer=signer)).encode())
+        with path.open('xb') as out:
+            out.write(raw)
+        need(digest(path.read_bytes())==digest(raw) and read_tag(api,spec,message)==oid,'pre-sign ownership')
+        print('First POST subject SHA256 '+digest(raw))
+        return
+    prior = parse(lock.read_bytes())
+    raw = path.read_bytes()
+    need(prior['signer']==signer and prior['oid']==read_tag(api,spec,message),'claiming signer only')
+    need(digest(raw)==prior['digest'],'final subject digest')
+    bundle = (folder/BUNDLE).read_bytes()
+    state = bootstrap_state(api,spec,doc,signer)
+    inner = verified_inner(raw,bundle,spec,state,transport)
+    five_sets(api,spec,doc,state,inner)
+    need(state==bootstrap_state(api,spec,doc,signer) and read_tag(api,spec,message)==prior['oid'],'prepublish epoch')
+    remaining(doc['expires'])
+    remaining('2026-12-23T06:24:34Z')
+    pair = {SUBJECT:raw,BUNDLE:bundle}
+    ident,pins = publish_pair(api,spec,pair,message,prior['oid'])
+    read_release(api,spec,ident,pair,pins)
+    verified_inner(raw,bundle,spec,state,transport)
+    five_sets(api,spec,doc,state,inner)
+    need(state==bootstrap_state(api,spec,doc,signer) and read_tag(api,spec,message)==prior['oid'],'final epoch')
+    remaining(doc['expires'])
+    remaining('2026-12-23T06:24:34Z')
+    receipt = dict(**spec,signer=signer,tag=result_tag(spec),object=prior['oid'],release=ident,assets=pins,
+                   recordSha256=transport['recordSha256'],signatureSha256=transport['signatureSha256'],
+                   envelopeSha256=prior['digest'],state=state,files=78,http200=78,differences=0)
+    print(FIRST_MARK+compact(receipt))
+
+
+def pages_cause(api,env,event):
+    cause = event['workflow_run']
+    revision = sha(env['GITHUB_SHA'])
+    need(env['GITHUB_EVENT_NAME']=='workflow_run' and event['action']=='completed'
+         and env['GITHUB_WORKFLOW_SHA']==revision and env['GITHUB_REF']==MAIN_REF
+         and env['GITHUB_REF_PROTECTED']=='true' and env['GITHUB_REPOSITORY']==REPO
+         and env['GITHUB_WORKFLOW_REF']==REPO+'/.github/workflows/pages.yml@'+MAIN_REF
+         and event['repository']['id']==REPO_ID, 'protected Pages revision')
+    run_identity(cause,'.github/workflows/ci.yml',revision,{'push'})
+    finished(cause,'Pages cause failed')
+    checkout = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+    core = verify_core(api,revision)
+    need(checkout==revision and core['run']==cause['id'] and core['attempt']==cause['run_attempt'],
+         'Pages actual push cause')
+    return dict(revision=revision,checkout=checkout,pages=number(env['GITHUB_RUN_ID']),
+                attempt=number(env['GITHUB_RUN_ATTEMPT']),ci=core)
+
+
+def read_completed(api,run_id):
+    # A read cannot produce a new receipt or rescue a partially completed attempt.
+    run = api.get(f'/actions/runs/{number(run_id)}')
+    revision = sha(run['head_sha'])
+    signer = signing_job(api,dict(M=revision),run_id,1,completed=True)
+    log = api.logs(signer['job'])
+    line = exact_one(re.findall(r'(?m)^\S+ '+FIRST_MARK+r'(\{[^\r\n]*\})\r?$',log),'first POST receipt')
+    record = parse(line)
+    need(record['signer']==signer and record['M']==record['W']==revision and record['phase']=='postdeploy'
+         and (record['files'],record['http200'],record['differences'])==(78,78,0), 'completed first POST')
+    pins = record['assets']
+    need(set(pins)=={SUBJECT,BUNDLE}, 'two asset pins')
+    pair = {n:api.asset(pins[n]['id']) for n in pins}
+    raw = pair[SUBJECT]
+    need(digest(raw)==record['envelopeSha256'],'recorded envelope digest')
+    gh_attestation(raw,pair[BUNDLE],record,signer)
+    env = parse(raw)
+    data = dict(phase='bootstrap',pr=record['pr'],base=record['B'],head=record['H'],merged=revision,
+                record=env['bootstrap']['record'],signature=env['bootstrap']['signature'])
+    spec,doc,transport = bootstrap_input(data,historical=True)
+    state = record['state']
+    need(record['recordSha256']==transport['recordSha256'] and record['signatureSha256']==transport['signatureSha256']
+         and state['signer']==signer and record['tag']==result_tag(spec),'completed lineage')
+    inner = decode_bytes(env['manifestBytesBase64'],1024*1024)
+    need(raw==first_envelope(spec,state,transport,inner),'recorded signed envelope')
+    rows = table(inner,revision)
+    need(table_hash(rows)==doc['candidate']==doc['live'] and len(rows)==78,'recorded baseline')
+    def reread():
+        installation(api,spec,doc)
+        need(signing_job(api,spec,run_id,1,completed=True)==signer,'completed signer')
+        need(record['object']==read_tag(api,spec,tag_message(spec,transport,signer)), 'completed tag')
+        read_release(api,spec,record['release'],pair,pins)
+        active = state['active']
+        dep = exact_one(api.get('/deployments?environment=github-pages&per_page=1'),'latest deployment')
+        status = exact_one(api.get(f"/deployments/{active['deployment']}/statuses?per_page=1"),'latest status')
+        need(dep['sha']==revision and dep['id']==active['deployment'] and status['id']==active['status']
+             and status['state']=='success' and status['environment_url']==SITE
+             and status['log_url']==f"{WEB}/actions/runs/{active['pages']}/job/{active['deploy']}",'current deployment')
+        pages = api.get(f"/actions/runs/{active['pages']}")
+        run_identity(pages,'.github/workflows/pages.yml',revision,{'workflow_run'})
+        finished(pages,'current Pages')
+        job_list = jobs(api,pages)
+        need(pages['run_attempt']==active['attempt'] and successful_job(job_list,pages,'build')['id']==active['build']
+             and successful_job(job_list,pages,'deploy')['id']==active['deploy']
+             and verify_core(api,revision)==state['core'],'current Pages and push CI')
+    def measure(item):
+        name,(length,expected) = item
+        body = read_ok(SITE+quote(name,safe='/'),{'Accept-Encoding':'identity','Cache-Control':'no-cache'},
+                       'readback live',length)
+        need(len(body)==length and digest(body)==expected,'readback bytes')
+    reread()
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(measure,rows.items()))
+    reread()
+    print('Read-only first POST verification '+digest(line.encode()))
+
+
+def bootstrap_command(command):
+    env = os.environ
+    event = parse(Path(env['GITHUB_EVENT_PATH']).read_bytes())
+    if command=='pages-cause':
+        print('PAGES_PUSH_CAUSE '+compact(pages_cause(GitHub(),env,event)))
+        return
+    data = event['inputs']
+    revision = sha(data['merged'])
+    need(env['GITHUB_REPOSITORY']==REPO and env['GITHUB_REPOSITORY_ID']==str(REPO_ID)
+         and env['GITHUB_EVENT_NAME']=='workflow_dispatch' and env['GITHUB_JOB']=='bootstrap'
+         and event['repository']['id']==REPO_ID and event['repository']['default_branch']=='main'
+         and event['ref'] in ('main',MAIN_REF) and env['GITHUB_REF']==MAIN_REF
+         and env['GITHUB_WORKFLOW_REF']==f'{REPO}/{WORKFLOW}@{MAIN_REF}' and env['GITHUB_REF_PROTECTED']=='true'
+         and env['GITHUB_SHA']==env['GITHUB_WORKFLOW_SHA']==revision
+         and subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==revision, 'first POST execution')
+    first_post(FirstPostAPI(),data,number(env['GITHUB_RUN_ID']),number(env['GITHUB_RUN_ATTEMPT']),
+               Path(env['RUNNER_TEMP']),command=='bootstrap-publish')
+
+
 def compare():
     env = os.environ
     event = parse(Path(env["GITHUB_EVENT_PATH"]).read_bytes())
     data = event["inputs"]
+    need(not data.get('record') and not data.get('signature'), 'bootstrap input in normal phase')
     spec = inputs(data)
     need(env["GITHUB_REPOSITORY"] == REPO and env["GITHUB_REPOSITORY_ID"] == str(REPO_ID)
          and env["GITHUB_EVENT_NAME"] == "workflow_dispatch" and event["repository"]["default_branch"] == "main"
@@ -1056,6 +1596,9 @@ def test_recovery():
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="cmd", required=True)
+    for name in ('pages-cause','bootstrap-prepare','bootstrap-publish'):
+        commands.add_parser(name)
+    commands.add_parser('bootstrap-read').add_argument('--run',type=int,required=True)
     commands.add_parser("test-recovery", help="offline #417 recovery integration regression")
     commands.add_parser("compare", help="trusted workflow_dispatch comparison")
     c = commands.add_parser("candidate", help="serialize independently enumerated clean Head output")
@@ -1077,7 +1620,11 @@ def main():
     r.add_argument("--candidate", required=True, type=Path, help="exact input saved before the first dispatch")
     r.add_argument("--job-logs", type=Path)
     args = cli.parse_args()
-    if args.cmd == "test-recovery":
+    if args.cmd == 'bootstrap-read':
+        read_completed(FirstPostAPI(),args.run)
+    elif args.cmd in ('pages-cause','bootstrap-prepare','bootstrap-publish'):
+        bootstrap_command(args.cmd)
+    elif args.cmd == "test-recovery":
         test_recovery()
     elif args.cmd == "candidate":
         candidate_input(args)

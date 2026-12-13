@@ -5,7 +5,7 @@ on:
     inputs:
       phase:
         type: choice
-        options: [postdeploy, premerge]
+        options: [postdeploy, premerge, bootstrap]
         required: true
         description: Comparison phase
       pr:
@@ -22,7 +22,7 @@ on:
         description: Verified pull request Head SHA
       merged:
         type: string
-        description: Actual merged Main SHA (postdeploy only)
+        description: Actual merged Main SHA (postdeploy or bootstrap)
       proof_run:
         type: string
         description: Prior postdeploy (premerge) or premerge (postdeploy) run ID. Empty only for initial adoption.
@@ -30,12 +30,20 @@ on:
         type: string
         description: Exact Cloud candidate manifest JSON (premerge only)
 
+      record:
+        type: string
+        description: Public owner-approved transition bytes (Base64, bootstrap only)
+      signature:
+        type: string
+        description: Detached signature (Base64, bootstrap only)
+
 permissions: {}
 
 jobs:
   compare:
     name: Compare public bytes
     if: >-
+      inputs.phase != 'bootstrap' &&
       github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' &&
       github.repository_id == '1382541829' &&
       github.event_name == 'workflow_dispatch' &&
@@ -59,3 +67,60 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_WORKFLOW_SHA"
           python3 -I tools/verify-public-byte-parity.py compare
+
+  bootstrap:
+    name: First Pages proof
+    if: >-
+      inputs.phase == 'bootstrap' && github.event_name == 'workflow_dispatch' &&
+      github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' &&
+      github.repository_id == '1382541829' && github.actor_id == '306511590' &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      github.sha == inputs.merged && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: pages-first-proof-${{ github.sha }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+      deployments: read
+      checks: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Pin GitHub attestation verifier
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --proto '=https' --proto-redir '=https' https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz -o proof-gh.tgz
+          echo '3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270  proof-gh.tgz' | sha256sum -c -
+          tar -xOf proof-gh.tgz gh_2.107.0_linux_amd64/bin/gh > proof-gh
+          echo '65e098a13a11574c11336202c5fb2bf7dea32988af63786a9f70ce9e12ac7514  proof-gh' | sha256sum -c -
+          chmod 500 proof-gh
+          ./proof-gh --version | grep '^gh version 2\.107\.0 '
+      - name: Authenticate transition and create protected result ref once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/verify-public-byte-parity.py bootstrap-prepare
+      - name: Attest final envelope once
+        id: proof
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/public-deployment-manifest.json
+          push-to-registry: false
+          create-storage-record: false
+          show-summary: false
+      - name: Publish and verify first Pages proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF_BUNDLE: ${{ steps.proof.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          cp -- "$PROOF_BUNDLE" "$RUNNER_TEMP/attestation.jsonl"
+          python3 -I tools/verify-public-byte-parity.py bootstrap-publish
