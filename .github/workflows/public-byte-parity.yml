@@ -1,0 +1,188 @@
+name: Proof only - 584 transport
+run-name: Proof only - 584 transport - 2xv733
+on:
+  workflow_dispatch:
+    inputs:
+      phase: {type: string, required: true, description: Transport purpose}
+      pr: {type: string, required: true, description: Historical reference}
+      base: {type: string, required: true, description: Frozen deployed target}
+      head: {type: string, required: true, description: Independently reviewed trial SHA}
+      candidate: {type: string, required: true, description: Reviewed workflow SHA-256}
+permissions: {}
+jobs:
+  transport:
+    name: Transport 584 only
+    if: >-
+      github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' &&
+      github.repository_id == '1382541829' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/proof-only-584-2xv733' &&
+      github.actor_id == '306511590' &&
+      github.run_attempt == '1' && github.sha == inputs.head
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      deployments: read
+    steps:
+      - name: Checkout trial
+        id: trial
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Compare historical public inventory
+        shell: bash
+        env:
+          READ_TOKEN: ${{ github.token }}
+          CHECKED: ${{ steps.trial.outputs.commit }}
+          HOST: ${{ runner.environment }}
+        run: |
+          python3 -I -B - <<'PY'
+          import concurrent.futures, datetime, hashlib, http.client, io, json, os, re, subprocess, sys, zipfile
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          R = 'LuceatLuxVestra42/Langrisser-2nd-test'
+          I = 1382541829
+          F = '.github/workflows/public-byte-parity.yml'
+          T = 'proof-only-584-2xv733'
+          B = 'f74acb12ae78b00c374ac0d6d102e6c2b782c300'
+          Z = 'b7ddb187bcf2f89597ab50090740ef1e8b914f947d7f49256cb5b9a43f642d41'
+          P = '781a93b8b6ca4f073a97a12274252f61fd6835676a83a627d1a2f92fcfc1c8da'
+          SITE = 'https://luceatluxvestra42.github.io/Langrisser-2nd-test/'
+          A = '/actions/artifacts/16254169960'
+          token = os.environ.pop('READ_TOKEN')
+          def check(ok, label):
+              if not ok:
+                  sys.exit('STOP ' + label)
+          def sha(b):
+              return hashlib.sha256(b).hexdigest()
+          def git(*args):
+              return subprocess.check_output(['git', *args], stderr=subprocess.DEVNULL).decode().strip()
+          def read(path, limit=2000000, live=False):
+              host = 'luceatluxvestra42.github.io' if live else 'api.github.com'
+              target = '/Langrisser-2nd-test/' + path if live else '/repos/' + R + path
+              headers = {'Accept-Encoding':'identity', 'Cache-Control':'no-cache'}
+              if not live:
+                  headers['User-Agent'] = 'Langrisser-Pages-Transport/1.0'
+                  headers['Authorization'] = 'Bearer ' + token
+              for hop in range(2):
+                  c = http.client.HTTPSConnection(host, timeout=22)
+                  try:
+                      c.request('GET', target, headers=headers)
+                      r = c.getresponse()
+                      if not live and path == A+'/zip' and hop == 0 and r.status == 302:
+                          u = urlsplit(r.getheader('Location'))
+                          check(u.scheme == 'https' and u.hostname and not u.username and not u.password
+                                and u.port in (None,443) and u.hostname.endswith(('.blob.core.windows.net','.actions.githubusercontent.com')), 'artifact origin')
+                          host, target = u.hostname, u.path + '?' + u.query
+                          headers = {'Accept-Encoding':'identity'}
+                          continue
+                      check(r.status == 200 and r.getheader('Content-Encoding','identity') == 'identity', 'HTTP')
+                      b = r.read(limit+1)
+                      check(len(b) <= limit, 'byte limit')
+                      return b
+                  finally:
+                      c.close()
+          def api(path):
+              return json.loads(read(path))
+          def observe(s, run):
+              check(api('/git/ref/heads/'+T)['object']['sha'] == s, 'trial ref')
+              main = api('/branches/main')
+              check(main['protected'] and main['commit']['sha'] == B, 'main')
+              runs = api('/actions/workflows/436648932/runs?branch='+T+'&per_page=2')
+              check(runs['total_count'] == 1 and len(runs['workflow_runs']) == 1, 'trial history')
+              x = runs['workflow_runs'][0]
+              check(x['id'] == run and x['run_attempt'] == 1 and x['workflow_id'] == 436648932
+                    and x['event'] == 'workflow_dispatch' and x['path'] == F and x['head_sha'] == s
+                    and x['head_branch'] == T and x['repository']['id'] == x['head_repository']['id'] == I
+                    and x['actor']['id'] == x['triggering_actor']['id'] == 306511590, 'run')
+              jobs = api(f'/actions/runs/{run}/attempts/1/jobs?per_page=2')
+              check(jobs['total_count'] == 1, 'job count')
+              job, = jobs['jobs']
+              check(job['run_id'] == run and job['run_attempt'] == 1 and job['head_sha'] == s
+                    and job['name'] == 'Transport 584 only' and job['status'] == 'in_progress'
+                    and job['runner_group_name'] == 'GitHub Actions', 'job')
+              dep, = api('/deployments?environment=github-pages&per_page=1')
+              check(dep['id'] == 8401582450 and dep['sha'] == B and dep['ref'] == 'main'
+                    and dep['performed_via_github_app']['id'] == 15368, 'deployment')
+              st, = api('/deployments/8401582450/statuses?per_page=1')
+              check(st['id'] == 24325366987 and st['state'] == 'success' and st['environment_url'] == SITE
+                    and st['log_url'] == 'https://github.com/'+R+'/actions/runs/48243396364/job/148096171372', 'status')
+              p = api('/actions/runs/48243396364')
+              check(p['id'] == 48243396364 and p['run_attempt'] == 1 and p['head_sha'] == B
+                    and p['path'] == '.github/workflows/pages.yml' and p['event'] == 'workflow_run'
+                    and p['status'] == 'completed' and p['conclusion'] == 'success', 'pages')
+              a = api(A)
+              w = a['workflow_run']
+              check(a['id'] == 16254169960 and a['name'] == 'pages-source-manifest-'+B
+                    and a['digest'] == 'sha256:'+Z and a['size_in_bytes'] == 4243 and a['expired'] is False
+                    and a['expires_at'] == '2026-12-23T06:24:34Z' and w['id'] == 48243396364 and w['head_sha'] == B
+                    and w['repository_id'] == w['head_repository_id'] == I and w['head_branch'] == 'main', 'manifest provenance')
+              check((datetime.datetime.fromisoformat(a['expires_at'])-datetime.datetime.now(datetime.timezone.utc)).total_seconds() >= 3600, 'expiry')
+              return job['id']
+          def compare(row):
+              name = row['path']
+              check(re.fullmatch('[a-zA-Z0-9_./-]+', name) and not {'','.','..'}.intersection(name.split('/')), 'path')
+              b = read(name, row['bytes'], True)
+              check(len(b) == row['bytes'] and sha(b) == row['sha256'], 'live bytes')
+          def main():
+              e = os.environ
+              s, run = git('rev-parse','HEAD'), int(e['GITHUB_RUN_ID'])
+              check(e['HOST'] == 'github-hosted' and e['GITHUB_REPOSITORY'] == R and e['GITHUB_REPOSITORY_ID'] == str(I)
+                    and e['GITHUB_EVENT_NAME'] == 'workflow_dispatch' and e['GITHUB_RUN_ATTEMPT'] == '1'
+                    and e['GITHUB_REF'] == 'refs/heads/'+T and e['GITHUB_WORKFLOW_REF'] == R+'/'+F+'@refs/heads/'+T
+                    and e['GITHUB_SHA'] == e['CHECKED'] == e['GITHUB_WORKFLOW_SHA'] == s, 'checkout')
+              blob = git('rev-parse','HEAD:'+F)
+              y = sha(Path(F).read_bytes())
+              check(git('ls-tree','-r','HEAD') == '100644 blob '+blob+'\t'+F and git('hash-object',F) == blob, 'tree')
+              event = json.loads(Path(e['GITHUB_EVENT_PATH']).read_bytes())
+              check(event['ref'] in (T,'refs/heads/'+T) and event['inputs'] ==
+                    dict(phase='transport-only',pr='584',base=B,head=s,candidate=y), 'approved inputs')
+              job = observe(s,run)
+              z = read(A+'/zip',4243)
+              check(len(z) == 4243 and sha(z) == Z, 'manifest ZIP')
+              with zipfile.ZipFile(io.BytesIO(z)) as f:
+                  check(f.namelist() == ['public-site-manifest.json'], 'member')
+                  raw = f.read('public-site-manifest.json')
+              check(len(raw) == 13490 and sha(raw) == P, 'source hash')
+              doc = json.loads(raw)
+              rows = doc['files']
+              check(doc['sourceSha'] == B and doc['schemaVersion'] == 1 and len(rows) == len({r['path'] for r in rows}) == 78
+                    and sum(r['bytes'] for r in rows) == 11007940, 'inventory')
+              with concurrent.futures.ThreadPoolExecutor(6) as pool:
+                  list(pool.map(compare,rows))
+              check(observe(s,run) == job, 'job changed')
+              result = dict(kind='transport-only-584-v1',repo=I,workflow=436648932,ref=T,sha=s,tree=git('rev-parse','HEAD^{tree}'),
+                            yaml_blob=blob,yaml_sha256=y,run=run,attempt=1,job=job,target=B,pages=48243396364,pages_attempt=1,
+                            deployment=8401582450,status=24325366987,manifest=16254169960,zip_sha256=Z,source_sha256=P,
+                            files=78,http200=78,bytes=11007940,differences=0)
+              b = json.dumps(result,sort_keys=True,separators=(',',':')).encode()
+              with open('transport584.json','xb') as out:
+                  out.write(b)
+              print('TRANSPORT584_RESULT '+sha(b))
+          try:
+              main()
+          except Exception:
+              sys.exit('STOP transport unavailable')
+          PY
+      - name: Upload only transport result
+        id: record
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: proof-only-584-2xv733
+          path: transport584.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: false
+          archive: true
+      - name: Bind upload identity
+        env:
+          ART: ${{ steps.record.outputs.artifact-id }}
+          HASH: ${{ steps.record.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          [[ "$ART" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          printf 'TRANSPORT584_ARTIFACT %s %s\n' "$ART" "$HASH"
