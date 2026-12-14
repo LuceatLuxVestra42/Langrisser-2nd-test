@@ -221,8 +221,18 @@ class Transition584Tests(unittest.TestCase):
         n, anchor, rev = v.ANCHOR
         self.history = [dict(run_number=n+i, id=rid, head_sha=commit, run_attempt=1, workflow_id=436648932,
                              path=v.WORKFLOW, event="workflow_dispatch", status="completed", conclusion="success")
-                        for i, (rid, commit) in enumerate(((anchor, rev), (10, v.PROOF_PINS["sha"]),
-                                                           (11, v.PROOF_PINS["sha"]), (12, M)))]
+                        for i, (rid, commit) in enumerate(((anchor, rev), (49302386549, v.FAILED_SHA),
+                                                           (10, v.PROOF_PINS["sha"]), (11, v.PROOF_PINS["sha"]),
+                                                           (12, M)))]
+        self.history[1]["conclusion"] = "failure"
+
+    def test_only_original_396_failure(self):
+        self.assertEqual((v.FAILED_SLOT, v.VERIFY_SLOT, v.RECHECK_SLOT, v.POST_SLOT), (396, 397, 398, 399))
+        for key, value in (("id", 42), ("head_sha", H), ("run_attempt", 2),
+                           ("conclusion", "success"), ("status", "in_progress")):
+            with self.subTest(key=key), patch.dict(self.history[1], {key: value}):
+                with self.assertRaisesRegex(v.Failure, "396 history"):
+                    v.sequence584(self.history, self.loc, 12, M)
 
     def test_locator(self):
         self.assertEqual(v.locator584(v.compact(self.loc).encode()), self.loc)
@@ -249,7 +259,7 @@ class Transition584Tests(unittest.TestCase):
     def test_terminal_failed_pre_is_history_only(self):
         pin = dict(sha=M, deployment=5)
         state = dict(active=pin, core=dict(run=75))
-        run = dict(id=13, run_number=399, workflow_id=436648932, run_attempt=1, event="workflow_dispatch",
+        run = dict(id=13, run_number=400, workflow_id=436648932, run_attempt=1, event="workflow_dispatch",
                    head_sha=M, path=v.WORKFLOW, head_branch="main", repository=dict(id=v.REPO_ID),
                    head_repository=dict(id=v.REPO_ID), actor=dict(id=v.RECORDER), triggering_actor=dict(id=v.RECORDER))
         failure = dict(status="completed", conclusion="failure", started_at="2026-12-13T15:00:00Z",
@@ -276,12 +286,12 @@ class Transition584Tests(unittest.TestCase):
 
     def test_sequence(self):
         v.sequence584(self.history, self.loc, 12, M)
-        for i in range(4):
+        for i in range(5):
             with self.subTest(gap=i), self.assertRaisesRegex(v.Failure, "transition history gap"):
                 v.sequence584(self.history[:i] + self.history[i+1:], self.loc, 12, M)
 
     def test_deleted_first_success(self):
-        self.history[-1].update(id=13, run_number=v.ANCHOR[0]+4)
+        self.history[-1].update(id=13, run_number=v.POST_SLOT+1)
         with self.assertRaisesRegex(v.Failure, "transition history gap"):
             v.sequence584(self.history, self.loc, 13, M)
 

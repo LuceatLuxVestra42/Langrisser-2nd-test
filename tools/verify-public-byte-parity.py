@@ -732,12 +732,12 @@ def validate584(api, run, name):
 
 # One-time machine evidence only. No human approval is inferred from dispatch.
 APPROVED_PR, OPERATOR = 588, 306511590
-PROOF_PINS = dict(sha="6b37fd20b11cf639ec89b883f412b4196db90301",
-                  workflow="4d37020e75efa826e1ab94d51e6b249de681fcdf26d03043b0193a85e0786881",
-                  tool="af5796fc9b3629070f4694dcff1703010019421afedd0dce386223add1b0ea79")
+PROOF_PINS = dict(sha="1bf9caac68444f3946ceaeb2fc227610fe9ff93f",
+                  workflow="8257f8e076681a3051f640a9cd49549e029f66f4d365baa2e980389d9209ce1b",
+                  tool="190a12846f938553b8d184d7d6d00a07c23032b7a65cac8bcc924397d45e9559")
 
 BASE_TREE = "fc175dc33892c01ac622f86e62aa10f47e6db38e"
-S_REF = "proof-584-technical-bj7vln"
+S_REF = "proof-584-technical-after396-v1"
 S_TOOL = "proof584.py"
 PROOF_MODES = ("verify-transition", "recheck-transition")
 ALLOW = {"tools/verify-public-byte-parity.py": "14b2d9135a678c2c212f8873622527ad023240a7",
@@ -745,6 +745,42 @@ ALLOW = {"tools/verify-public-byte-parity.py": "14b2d9135a678c2c212f8873622527ad
 ANCHOR = (395, 49126790357, "0ca4a831b91f0c9e8a783eca80aa606a8d6e07b3")
 PROOF_NAME = "Technical 584 comparison"
 SOURCE_ZIP = "b7ddb187bcf2f89597ab50090740ef1e8b914f947d7f49256cb5b9a43f642d41"
+
+
+# 395 remains the last successful anchor. A single, known failure has no proof authority.
+FAILED_SLOT = 396
+VERIFY_SLOT, RECHECK_SLOT, POST_SLOT = 397, 398, 399
+FAILED_RUN = 49302386549
+FAILED_JOB = 151697814387
+FAILED_SHA = "6b37fd20b11cf639ec89b883f412b4196db90301"
+# Both existing log readers decode UTF-8-SIG before this check. No line rewriting.
+FAILED_LOG = "154ea00c3b1029719d1370c19bea3cacbce3d30d4951028f76ec038f03b5185f"
+
+
+def closed396(api, listed):
+    path = f"/actions/runs/{FAILED_RUN}"
+    for r in (listed, api.get(path), api.get(path + "/attempts/1")):
+        need(r["id"] == FAILED_RUN and r["run_number"] == FAILED_SLOT and r["run_attempt"] == 1
+             and r["workflow_id"] == 436648932 and r["path"] == WORKFLOW
+             and r["repository"]["id"] == r["head_repository"]["id"] == REPO_ID
+             and r["head_branch"] == "proof-584-technical-bj7vln" and r["head_sha"] == FAILED_SHA
+             and r["event"] == "workflow_dispatch" and r["actor"]["id"] == r["triggering_actor"]["id"] == OPERATOR
+             and r["status"] == "completed" and r["conclusion"] == "failure", "396 failed run identity")
+    j = exact_one(jobs(api, r), "396 job count")
+    need(j["id"] == FAILED_JOB and j["name"] == PROOF_NAME and j["run_id"] == FAILED_RUN
+         and j["run_attempt"] == 1 and j["head_sha"] == FAILED_SHA and j["runner_group_name"] == "GitHub Actions"
+         and "ubuntu-24.04" in j["labels"] and j["status"] == "completed" and j["conclusion"] == "failure",
+         "396 failed job identity")
+    for name, outcome in (("Checkout proof", "success"), ("Checkout baseline", "success"),
+                          ("Technical proof", "failure"), ("Upload proof", "skipped"), ("Bind proof", "skipped")):
+        step = exact_one((s for s in j["steps"] if s["name"] == name), "396 step count")
+        need(step["status"] == "completed" and step["conclusion"] == outcome, "396 step outcome")
+    artifacts = api.get(path + "/artifacts?per_page=2")
+    need(artifacts["total_count"] == 0 and artifacts["artifacts"] == [], "396 unexpected artifact")
+    log = api.logs(FAILED_JOB)
+    need(digest(log.encode("utf-8")) == FAILED_LOG
+         and re.findall(r"(?m)^\S+ FAIL: (.*)$", log) == ["live assets/portraits/hero-67.png HTTP 503"]
+         and "PROOF584_RESULT " not in log and "PROOF584_UPLOAD " not in log, "396 failure log")
 
 
 def configured584():
@@ -790,17 +826,28 @@ INACTIVE_BLOBS = {
 }
 
 
+H1 = "d235ead5524e1d7e98181e464aa26ab4f10ed541"
+H1_TREE = "c19e8c1f35a834f4a894bb911694cfc6304fe74a"
+H1_VERIFIER = "698dd9f78e23f08759bfd9aff4ab8edf04208e7b"
+
+
 def scope584(api, trial_tree):
     old, draft, new = (whole_tree584(api, t) for t in (BASE_TREE, INACTIVE_TREE, trial_tree))
     need(set(old) == set(draft) and {p for p in old if old[p] != draft[p]} == set(ALLOW) | {"tools"}
          and {p: draft[p] for p in ALLOW} == INACTIVE_BLOBS, "transition inactive scope")
     # Only the tools directory itself may have a different subtree ID.
+    h1 = whole_tree584(api, H1_TREE)
+    need(set(h1) == set(draft) and h1["tools/verify-public-byte-parity.py"] == H1_VERIFIER
+         and {p for p in draft if h1[p] != draft[p]} == {"tools", "tools/verify-public-byte-parity.py"},
+         "transition H1 scope")
     need(set(old) == set(new) and {p for p in old if old[p] != new[p]} == set(ALLOW) | {"tools"},
          "transition path or build input")
     need(all(old[p] == blob for p, blob in ALLOW.items()) and
          old["tools/build.mjs"] == "302214e0bd4e14fbddaeadb397746935bbe6960b", "transition build pin")
-    need({p for p in draft if draft[p] != new[p]} == {"tools", "tools/verify-public-byte-parity.py"},
+    need(new["tools/test-verify-public-byte-parity.py"] == "ead7e34b406e74c1a99ce549453c74ef69d6e2c9",
          "transition activation delta")
+    need({p for p in h1 if h1[p] != new[p]} == set(ALLOW) | {"tools"},
+         "transition H2 delta")
     return {p: new[p] for p in ALLOW}
 
 
@@ -812,8 +859,11 @@ def trial584(api, pr):
          and type(pr["user"]["id"]) is int and number(pr["user"]["id"]) > 0,
          "transition PR authority")
     tip = api.get("/git/commits/" + head)
-    need(tip["sha"] == head and head not in (BASE_584, INACTIVE_HEAD)
-         and [p["sha"] for p in tip["parents"]] == [INACTIVE_HEAD], "transition activation parent")
+    need(tip["sha"] == head and head not in (BASE_584, INACTIVE_HEAD, H1)
+         and [p["sha"] for p in tip["parents"]] == [H1], "transition activation parent")
+    h1 = api.get("/git/commits/" + H1)
+    need(h1["sha"] == H1 and [p["sha"] for p in h1["parents"]] == [INACTIVE_HEAD]
+         and h1["tree"]["sha"] == H1_TREE, "transition H1 parent/tree")
     draft = api.get("/git/commits/" + INACTIVE_HEAD)
     need(draft["sha"] == INACTIVE_HEAD and [p["sha"] for p in draft["parents"]] == [BASE_584]
          and draft["tree"]["sha"] == INACTIVE_TREE, "transition inactive parent/tree")
@@ -839,6 +889,7 @@ def trial584(api, pr):
          "transition parents")
     need(tested["tree"]["sha"] == tree, "transition tested tree")
     return dict(repo=REPO_ID, pr=APPROVED_PR, base=BASE_584, head=head, trial=trial, tree=tree,
+                h1=dict(sha=H1, parent=INACTIVE_HEAD, tree=H1_TREE, verifier=H1_VERIFIER),
                 inactive=dict(sha=INACTIVE_HEAD, parent=BASE_584, tree=INACTIVE_TREE, blobs=INACTIVE_BLOBS),
                 parents=[BASE_584, head], blobs=blobs, build_tree=BASE_TREE,
                 ci=dict(run=ci["id"], attempt=ci["run_attempt"], job=job["id"], completed=job["completed_at"]))
@@ -860,7 +911,7 @@ def proof_run584(api, ident, mode, pins, running=False):
          and r["event"] == "workflow_dispatch" and r["head_branch"] == S_REF and r["head_sha"] == pins["sha"]
          and r["repository"]["id"] == r["head_repository"]["id"] == REPO_ID
          and r["actor"]["id"] == r["triggering_actor"]["id"] == actor
-         and r["run_attempt"] == 1 and r["run_number"] == ANCHOR[0] + 1 + PROOF_MODES.index(mode),
+         and r["run_attempt"] == 1 and r["run_number"] == VERIFY_SLOT + PROOF_MODES.index(mode),
          "transition proof execution")
     j = exact_one(jobs(api, r), "transition proof job count")
     need(j["run_id"] == ident and j["head_sha"] == pins["sha"] and j["run_attempt"] == 1
@@ -957,17 +1008,20 @@ def sequence584(runs, loc, post, revision):
     # A frozen slot for each of the three operations. Never infer the first
     # unused slot from a filtered listing or renumber after a deletion.
     n, ident, rev = ANCHOR
-    expected = {n: (ident, rev), n+1: (loc["candidate"]["run"], PROOF_PINS["sha"]),
-                n+2: (loc["recheck"]["run"], PROOF_PINS["sha"]), n+3: (post, revision)}
+    expected = {n: (ident, rev), VERIFY_SLOT: (loc["candidate"]["run"], PROOF_PINS["sha"]),
+                RECHECK_SLOT: (loc["recheck"]["run"], PROOF_PINS["sha"]), POST_SLOT: (post, revision)}
     by_number = {r["run_number"]: r for r in runs}
     need(len(by_number) == len(runs) and len({r["id"] for r in runs}) == len(runs)
-         and set(by_number) == set(range(n, n + len(runs))) and len(runs) >= 4,
+         and set(by_number) == set(range(n, n + len(runs))) and len(runs) >= POST_SLOT - n + 1,
          "transition history gap")
+    failed = by_number[FAILED_SLOT]
+    need(failed["id"] == FAILED_RUN and failed["head_sha"] == FAILED_SHA and failed["run_attempt"] == 1
+         and failed["status"] == "completed" and failed["conclusion"] == "failure", "396 history")
     for seq, (i, h) in expected.items():
         r = by_number[seq]
         need(r["id"] == i and r["head_sha"] == h and r["workflow_id"] == 436648932
              and r["event"] == "workflow_dispatch" and r["path"] == WORKFLOW, "transition sequence identity")
-        if seq != n+3:
+        if seq != POST_SLOT:
             need(r["run_attempt"] == 1 and r["status"] == "completed" and r["conclusion"] == "success",
                  "transition origin attempt")
     return by_number
@@ -979,10 +1033,11 @@ def continuity584(api, state, history, ident, revision):
     need(len(runs) == min(listing["total_count"], 100), "incomplete transition window")
     recent = [r for r in runs if r["run_number"] >= ANCHOR[0]]
     entries = sequence584(recent, state["checkpoint"]["locator"], ident, revision)
+    closed396(api, entries[FAILED_SLOT])
     same = [r for r in recent if r["head_sha"] == revision]
     need(sorted(map(run_key584, same)) == sorted(map(run_key584, history)), "transition history disagreement")
     for seq, item in entries.items():
-        if seq > ANCHOR[0]+3:
+        if seq > POST_SLOT:
             need(item["head_sha"] == revision and item["run_attempt"] == 1, "unresolved later attempt")
 
 
@@ -1039,7 +1094,7 @@ def intent584(spec, raw, state, run, job):
 def failed584(api, spec, ident, raw, state):
     old = api.get(f"/actions/runs/{number(ident)}/attempts/1")
     actor584(old, spec, ident, 1)
-    need(old["run_number"] == ANCHOR[0] + 3, "transition failed attempt number")
+    need(old["run_number"] == POST_SLOT, "transition failed attempt number")
     job = job584(api, old)
     step = exact_one((s for s in job["steps"] if s["name"] == STEP), "transition failed step")
     need(all(x["status"] == "completed" and x["conclusion"] == "failure" for x in (old, job, step)),
@@ -1058,7 +1113,7 @@ def failed_pre584(api, item, state):
     path = f"/actions/runs/{ident}"
     for run in (item, api.get(path), api.get(path + "/attempts/1")):
         actor584(run, dict(M=revision), ident, 1)
-        need(run_key584(run) == run_key584(item) and run["run_number"] > ANCHOR[0]+3
+        need(run_key584(run) == run_key584(item) and run["run_number"] > POST_SLOT
              and run["status"] == "completed" and run["conclusion"] == "failure", "failed PRE run")
     job = job584(api, item)
     step = exact_one((s for s in job["steps"] if s["name"] == STEP), "failed PRE step")
@@ -1334,7 +1389,10 @@ class CloudGitHub:
 
     def logs(self, job):
         if self.log_dir:
-            return (self.log_dir / f"{number(job)}.log").read_text(encoding="utf-8-sig")
+            path = self.log_dir / f"{number(job)}.log"
+            if number(job) == FAILED_JOB:
+                return path.read_bytes().decode("utf-8-sig")
+            return path.read_text(encoding="utf-8-sig")
         return GitHub().logs(job)
 
 
