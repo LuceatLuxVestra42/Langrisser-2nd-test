@@ -1,0 +1,60 @@
+name: Technical 584 comparison
+on:
+  workflow_dispatch:
+    inputs:
+      pr: {required: true, type: string, description: Approved transition PR number}
+permissions: {}
+jobs:
+  proof:
+    if: >-
+      github.repository_id == '1382541829' &&
+      github.ref == 'refs/heads/proof-584-technical-bj7vln' &&
+      github.event_name == 'workflow_dispatch' && github.run_attempt == '1'
+    name: Technical 584 comparison
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pull-requests: read
+      checks: read
+    steps:
+      - name: Checkout proof
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: proof
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Checkout baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: baseline
+          ref: f74acb12ae78b00c374ac0d6d102e6c2b782c300
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.0'
+      - name: Technical proof
+        id: prove
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF_HOST: ${{ runner.environment }}
+        run: python3 -I -B proof/proof584.py
+      - name: Upload proof
+        id: uploaded
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ steps.prove.outputs.mode }}
+          path: proof.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: false
+          archive: true
+      - name: Bind proof
+        env:
+          ART: ${{ steps.uploaded.outputs.artifact-id }}
+          HASH: ${{ steps.uploaded.outputs.artifact-digest }}
+        run: |
+          [[ "$ART" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          printf 'PROOF584_UPLOAD %s %s\n' "$ART" "$HASH"
