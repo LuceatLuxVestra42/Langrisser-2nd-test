@@ -731,10 +731,10 @@ def validate584(api, run, name):
 
 
 # One-time machine evidence only. No human approval is inferred from dispatch.
-APPROVED_PR, OPERATOR = None, None
-PROOF_PINS = dict(sha="5424cd7bd8a9e76e88947ab9e5ee13ebc9257558",
+APPROVED_PR, OPERATOR = 588, 306511590
+PROOF_PINS = dict(sha="6b37fd20b11cf639ec89b883f412b4196db90301",
                   workflow="4d37020e75efa826e1ab94d51e6b249de681fcdf26d03043b0193a85e0786881",
-                  tool="38da430fd61aeac246173fae8729614bd8ab79a8dad04a0940bb1fd1a21df528")
+                  tool="af5796fc9b3629070f4694dcff1703010019421afedd0dce386223add1b0ea79")
 
 BASE_TREE = "fc175dc33892c01ac622f86e62aa10f47e6db38e"
 S_REF = "proof-584-technical-bj7vln"
@@ -782,13 +782,25 @@ def whole_tree584(api, tree):
     return result
 
 
+INACTIVE_HEAD = "10dba9fd09dded07a78326d8695fde52c8b5e161"
+INACTIVE_TREE = "0697a184c97c94a5b58434b4c52a1fc7aff1421d"
+INACTIVE_BLOBS = {
+    "tools/verify-public-byte-parity.py": "d747a87b48fe816bc7ae9e5b3014d8fb1e8e0789",
+    "tools/test-verify-public-byte-parity.py": "3a52a18084cd29bd86166a4349cf1c667ee13289",
+}
+
+
 def scope584(api, trial_tree):
-    old, new = (whole_tree584(api, t) for t in (BASE_TREE, trial_tree))
+    old, draft, new = (whole_tree584(api, t) for t in (BASE_TREE, INACTIVE_TREE, trial_tree))
+    need(set(old) == set(draft) and {p for p in old if old[p] != draft[p]} == set(ALLOW) | {"tools"}
+         and {p: draft[p] for p in ALLOW} == INACTIVE_BLOBS, "transition inactive scope")
     # Only the tools directory itself may have a different subtree ID.
     need(set(old) == set(new) and {p for p in old if old[p] != new[p]} == set(ALLOW) | {"tools"},
          "transition path or build input")
     need(all(old[p] == blob for p, blob in ALLOW.items()) and
          old["tools/build.mjs"] == "302214e0bd4e14fbddaeadb397746935bbe6960b", "transition build pin")
+    need({p for p in draft if draft[p] != new[p]} == {"tools", "tools/verify-public-byte-parity.py"},
+         "transition activation delta")
     return {p: new[p] for p in ALLOW}
 
 
@@ -800,7 +812,11 @@ def trial584(api, pr):
          and type(pr["user"]["id"]) is int and number(pr["user"]["id"]) > 0,
          "transition PR authority")
     tip = api.get("/git/commits/" + head)
-    need(tip["sha"] == head and [p["sha"] for p in tip["parents"]] == [BASE_584], "single transition commit")
+    need(tip["sha"] == head and head not in (BASE_584, INACTIVE_HEAD)
+         and [p["sha"] for p in tip["parents"]] == [INACTIVE_HEAD], "transition activation parent")
+    draft = api.get("/git/commits/" + INACTIVE_HEAD)
+    need(draft["sha"] == INACTIVE_HEAD and [p["sha"] for p in draft["parents"]] == [BASE_584]
+         and draft["tree"]["sha"] == INACTIVE_TREE, "transition inactive parent/tree")
     tree = sha(tip["tree"]["sha"])
     blobs = scope584(api, tree)
     rules = api.get("/rules/branches/main")
@@ -823,6 +839,7 @@ def trial584(api, pr):
          "transition parents")
     need(tested["tree"]["sha"] == tree, "transition tested tree")
     return dict(repo=REPO_ID, pr=APPROVED_PR, base=BASE_584, head=head, trial=trial, tree=tree,
+                inactive=dict(sha=INACTIVE_HEAD, parent=BASE_584, tree=INACTIVE_TREE, blobs=INACTIVE_BLOBS),
                 parents=[BASE_584, head], blobs=blobs, build_tree=BASE_TREE,
                 ci=dict(run=ci["id"], attempt=ci["run_attempt"], job=job["id"], completed=job["completed_at"]))
 
