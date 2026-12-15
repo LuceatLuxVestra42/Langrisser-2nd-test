@@ -33,7 +33,8 @@ const success = 'Hero 16 Fetter 74/75 internal raw materials: PASS (2 Fetter end
   'Heroes 6/20/24/32/38/42/44/47/53/65/72/79/80/85/101/106/115/122/123/135/137/99198/99206/99215/99225/99259/99260/99262/99265/99273/99282/99284/99286 Fetter 4–5 internal raw materials: PASS (66 Fetter endpoints; 1188 ordered tuples; 6 ItemInfo endpoints: 1 reused, 5 new)\n' +
   'Heroes 8/13/17/18/22/30/35/56/59/61/63/71/83/93/94/99/100/102/108/113/116/119/125/129/134/99161/99163/99196/99197/99199/99205/99209/99210/99219/99220/99222/99231/99234/99240/99244/99257/99261/99274/99280/99285 Fetter 4–5 internal raw materials: PASS (90 Fetter endpoints; 1620 ordered tuples; 6 ItemInfo endpoints: 1 reused, 5 new)\n' +
   'Heroes 11/14/23/27/33/36/49/55/67/70/73/78/88/95/105/121/136/138/141/142/143/144/145/146/147/148/99162/99164/99165/99166/99167/99168/99169/99170/99171/99172/99173/99174/99175/99176/99177/99178/99179/99180/99181/99182/99183/99184/99185/99186 Fetter 4–5 internal raw materials: PASS (100 Fetter endpoints; 1800 ordered tuples; 6 ItemInfo endpoints: 1 reused, 5 new)\n' +
-  'Heroes 99187/99188/99189/99190/99191/99192/99193/99200/99204/99214/99230/99233/99236/99243/99247/99249/99251/99272/99276/99281 Fetter 4–5 internal raw materials: PASS (40 Fetter endpoints; 720 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n';
+  'Heroes 99187/99188/99189/99190/99191/99192/99193/99200/99204/99214/99230/99233/99236/99243/99247/99249/99251/99272/99276/99281 Fetter 4–5 internal raw materials: PASS (40 Fetter endpoints; 720 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n' +
+  'Heroes 1/28/37/84/89/99228/99248 Fetter 4–5 internal raw materials: PASS (14 Fetter endpoints; 252 ordered tuples; 26 ItemInfo endpoints: 26 reused, 0 new)\n';
 function run(cwd) {
   const result = spawnSync(process.execPath, [cli], {cwd, encoding:'utf8'});
   if (result.error) throw result.error;
@@ -79,8 +80,9 @@ const profile33 = 'evidence/source/bonds/hero6-to-99286-selected33-fetter-4-5-le
 const profile8 = 'evidence/source/bonds/hero8-to-99285-selected45-fetter-4-5-levelup-materials-raw.v1.json';
 const profile11 = 'evidence/source/bonds/hero11-to-99186-selected50-fetter-4-5-levelup-materials-raw.v1.json';
 const final20 = 'evidence/source/bonds/hero99187-to-99281-selected20-fetter-4-5-levelup-materials-raw.v1.json';
+const shared = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json';
 const fixture = mkdtempSync(join(tmpdir(), 'hero16-fetter-materials-'));
-const paths = [cli,owner,evidence,leonLana,excerpt,five,ten,thirty,fifty,fiftyB,fiftyC,fiftyD,tail,hero9,fiveFetter45,same10,same17,hero4,relationFive,relation21,pilot,batch45,profile33,profile8,profile11,final20,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
+const paths = [cli,owner,evidence,leonLana,excerpt,five,ten,thirty,fifty,fiftyB,fiftyC,fiftyD,tail,hero9,fiveFetter45,same10,same17,hero4,relationFive,relation21,pilot,batch45,profile33,profile8,profile11,final20,shared,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
 function restore(path) {
   copyFileSync(join(root,path), join(fixture,path));
 }
@@ -377,6 +379,29 @@ try {
   reject('Hero 99187 Fetter 929 frozen physical row mismatch', [final20, d => { d.records[0].sourceRecordLocator = 'data/configdata/ConfigDataHeroFetterInfo.json#/933'; }]);
   reject('Hero 99281 Fetter 1400 evidence owner attribution mismatch', [owner, d => { d.records[1312].provenance = final20 + '#/records/38'; }]);
   reject('Heroes 99187/99188/99189/99190/99191/99192/99193/99200/99204/99214/99230/99233/99236/99243/99247/99249/99251/99272/99276/99281 Fetter ordered tuples differ from frozen source', [owner, d => { d.records[1273].LevelUpMaterials[1].Count = 5; }], [final20, d => { d.records[0].materials[1].value.Count = 5; }]);
+  reject('Hero 28 Fetter shared peer source authority mismatch', [shared, d => {
+    d.sharedSources[1].peer.sourceRecordLocator = 'data/configdata/ConfigDataHeroInfo.json#/49';
+  }]);
+  reject('Hero 1 Fetter shared peer attribution mismatch', [shared, d => {
+    const sources = d.sharedSources;
+    [sources[0].peer,sources[5].peer] = [sources[5].peer,sources[0].peer];
+  }]);
+  reject('Hero 28 Fetter prior ordinary provenance mismatch', [shared, d => {
+    d.sharedSources[1].priorProvenance[0] = thirty + '#/records/48';
+  }]);
+  assert.equal(materials.itemEndpoints[15].itemId, 3240);
+  reject('Hero 84 Fetter ItemInfo 3207 internal owner locator mismatch', [shared, d => {
+    d.heroItemReferences[3].itemReferences[1].ownerLocator = materialPath + '#/itemEndpoints/15';
+  }]);
+  reject('Heroes 1/28/37/84/89/99228/99248 Fetter ordered tuples differ from frozen source',
+    [owner, d => { d.records[1321].LevelUpMaterials[0].Count += 1; }],
+    [shared, d => { d.records[8].materials[0].value.Count += 1; }]);
+  // Only the shared evidence copy at #/sharedSources/1/peer/HeroFetters_ID is edited.
+  reject('Hero 28 Fetter shared peer slot attribution mismatch', [shared, d => {
+    const ids = d.sharedSources[1].peer.HeroFetters_ID;
+    assert.deepEqual(ids.slice(3), [134,135]);
+    [ids[3],ids[4]] = [ids[4],ids[3]];
+  }]);
   writeFileSync(join(fixture,evidence), Buffer.concat([readFileSync(join(root,evidence)),Buffer.from(' ')]));
   const bytes = run(fixture);
   assert.equal(bytes.status, 1);
