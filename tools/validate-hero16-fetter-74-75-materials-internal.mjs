@@ -23,7 +23,9 @@ const same10Path = 'evidence/source/bonds/hero45-52-66-76-87-97-98-103-110-112-f
 const same17Scope = same10Scope + ' Includes ordinary Fetter slots 3–4 for Heroes 127, 131, 99202, 99203, 99212, 99213, 99216, 99227, 99241, 99242, 99246, 99254, 99255, 99275, 99277, 99278, and 99287.';
 const hero4Scope = same17Scope + ' Includes ordinary Fetter slots 3–4 for Hero 4.';
 const relationFiveScope = hero4Scope + ' Includes ordinary Fetter slots 3–4 for Heroes 5, 29, 31, 43, and 51.';
-const ownerScope = relationFiveScope + ' Includes ordinary Fetter slots 3–4 for Heroes 54, 57, 74, 81, 92, 96, 104, 109, 111, 114, 120, 132, 99207, 99229, 99232, 99237, 99238, 99239, 99258, 99279, and 99283.';
+const relation21Scope = relationFiveScope + ' Includes ordinary Fetter slots 3–4 for Heroes 54, 57, 74, 81, 92, 96, 104, 109, 111, 114, 120, 132, 99207, 99229, 99232, 99237, 99238, 99239, 99258, 99279, and 99283.';
+const ownerScope = relation21Scope + ' Includes ordinary Fetter slots 3–4 for Heroes 3, 7, 10, 12, and 21.';
+const pilotPath = 'evidence/source/bonds/hero3-7-10-12-21-fetter-4-5-levelup-materials-raw.v1.json';
 const relation21Path = 'evidence/source/bonds/hero54-to-99283-selected21-fetter-4-5-levelup-materials-raw.v1.json';
 const relationFivePath = 'evidence/source/bonds/hero5-29-31-43-51-fetter-4-5-levelup-materials-raw.v1.json';
 const hero4Path = 'evidence/source/bonds/hero4-fetter-4-5-levelup-materials-raw.v1.json';
@@ -71,7 +73,8 @@ const pins = new Map([
   [hero4Path, '6957db83f3550f2c0d0541491cee9540b04159b505c3fe98ea1f3e47282e3a1c'],
   [relationFivePath, '398db9e2b20276a7d475ae435b2be1e795ad5a30436eeb64207f1981c96e9625'],
   [relation21Path, '5867d33c656d108f0dd48fada23db0e75354b936739e185c5b3e755864510e71'],
-  [ownerPath, 'f733f6dce4ffa7cd3516a57e140b02309c3c9d2dc6a5d33b5d99a081458823db'],
+  [pilotPath, 'fafa4787d8dbdb5f0b09ef33d0fd87f7eb2357acf64457867ffb0df523d19710'],
+  [ownerPath, 'e55e7eaf663c6eb095816310a0d283de53c3e3592875bfdfbbd6110c1871e22a'],
 ]);
 const itemNamespace = 'ConfigDataItemInfo.ID';
 const sourceDirectory = 'data/configdata/';
@@ -83,6 +86,7 @@ const sourceFiles = [
   ['ConfigDataHeroFetterInfo.json', 1430, '1beec024e3d82e57923e59c70048c5abefd92d06', '1c058ddd7ad2fd038e8fae73391aafa85b3dea4fe49868a2c834a490497172a6'],
   ['ConfigDataItemInfo.json', 2250, 'fd34c0a83bd403c1fd01d34f3439e4c24a794f5e', '99a037c766aeb9f1342f8033897d6786b88060126495fd201c0db1fcac761683'],
 ];
+const pilotItems = [[3208,399], [3214,405], [3220,411], [3226,417], [3232,423]];
 const newItems = [[3204,395], [3210,401], [3216,407], [3222,413], [3228,419]];
 // Each admitted record specifies its Hero, Fetter ID, source slot, physical row and tuple count.
 const lanceRecords = [[16,74,3,73,18], [16,75,4,74,18]];
@@ -112,6 +116,13 @@ const relationFiveRecords = [
   [31,149,3,148,18], [31,150,4,149,18],
   [43,209,3,208,18], [43,210,4,209,18],
   [51,249,3,248,18], [51,250,4,249,18],
+];
+const pilotRecords = [
+  [3,9,3,8,18], [3,10,4,9,18],
+  [7,29,3,28,18], [7,30,4,29,18],
+  [10,44,3,43,18], [10,45,4,44,18],
+  [12,54,3,53,18], [12,55,4,54,18],
+  [21,99,3,98,18], [21,100,4,99,18],
 ];
 const relation21Records = [
   [54,264,3,263,18], [54,265,4,264,18],
@@ -610,6 +621,37 @@ function checkRelationReusedItems(references, relations, heroLabel) {
   }
 }
 
+function checkPilotItems(owner, evidence, relations, heroes) {
+  check(evidence.itemEndpoints.length, pilotItems.length, 'Fetter pilot ItemInfo population mismatch');
+  // checkItems has already authenticated the relation endpoint and its original provenance.
+  const expected = [{ itemType:6, itemId:3203, endpointNamespace:itemNamespace, sourceRecordIndex:394,
+    ownerLocator:owner.reusedItemEndpoint, evidenceProvenance:relations.itemEndpoints[3].evidenceProvenance }];
+  for (const [i, [itemId, row]] of pilotItems.entries()) {
+    const label = 'Fetter ItemInfo ' + itemId;
+    const identity = { itemType:6, itemId, endpointNamespace:itemNamespace };
+    const index = newItems.length + i;
+    const provenance = pilotPath + '#/itemEndpoints/' + i;
+    check(evidence.itemEndpoints[i], { ...identity, sourceRecordIndex:row }, label + ' frozen physical row mismatch');
+    check(owner.itemEndpoints[index], { ...identity, sourceRecordLocator:itemFile + '#/' + row, provenance },
+      label + ' owner attribution mismatch');
+    expected.push({ ...evidence.itemEndpoints[i], ownerLocator:ownerPath + '#/itemEndpoints/' + index,
+      evidenceProvenance:provenance });
+  }
+  check(evidence.heroItemReferences.length, heroes.length, 'Fetter pilot reference group population mismatch');
+  for (const [index, heroId] of heroes.entries()) {
+    const group = evidence.heroItemReferences[index];
+    const label = 'Hero ' + heroId + ' Fetter';
+    check(group.heroId, heroId, label + ' item reference group attribution mismatch');
+    check(group.itemReferences.length, expected.length, label + ' item reference population mismatch');
+    for (const [i, endpoint] of expected.entries()) {
+      const itemLabel = label + ' ItemInfo ' + endpoint.itemId;
+      const reference = group.itemReferences[i];
+      check(reference.ownerLocator, endpoint.ownerLocator, itemLabel + (i === 0 ? ' relation' : ' internal') + ' owner locator mismatch');
+      check(reference, endpoint, itemLabel + ' reference attribution mismatch');
+    }
+  }
+}
+
 function checkEvidenceHeader(evidence, selection, label) {
   check([evidence.schemaVersion,evidence.repository,evidence.commit,evidence.sourceDirectory],
     [1,'LuceatLuxVestra42/langrisser-future-guide','6475e63ee23d18adf733756c26a14fa9e3ed662c',sourceDirectory],
@@ -664,7 +706,11 @@ function validate() {
     inputs.set(path, bytes);
     return JSON.parse(bytes);
   }
-  const owner = read(ownerPath);
+  const fullOwner = read(ownerPath);
+  const pilot = read(pilotPath);
+  check(fullOwner.itemEndpoints.length, newItems.length + pilotItems.length, 'Fetter internal ItemInfo population mismatch');
+  // Historical snapshots include only the original internal definitions.
+  const owner = { ...fullOwner, itemEndpoints:fullOwner.itemEndpoints.slice(0, newItems.length) };
   const evidence = read(evidencePath);
   const leonLana = read(leonLanaPath);
   const five = read(fivePath);
@@ -844,13 +890,30 @@ function validate() {
     check([...references, ...details, ...relations.materials].some(row => row.heroId === id), false,
       label + ' existing ownership overlap');
   }
-  const end = checkOrdinaryBatch(owner.records, afterRelationFive, relation21, relation21Path, relation21Records,
+  const afterRelation21 = checkOrdinaryBatch(owner.records, afterRelationFive, relation21, relation21Path, relation21Records,
     relation21Label, '6d2908c66162230d4b56982666720ca23c26f1fd70073b36a5f8808e8c0919b2');
   const pattern = relationFiveOwner.records.find(r => r.heroId === 5 && r.endpointId === 19).LevelUpMaterials;
-  for (const record of owner.records.slice(afterRelationFive, end)) {
+  for (const record of owner.records.slice(afterRelationFive, afterRelation21)) {
     check(record.LevelUpMaterials, pattern, 'Hero ' + record.heroId + ' Fetter relation material pattern mismatch');
   }
-  check(end, owner.records.length, 'Hero Fetter approved owner record population mismatch');
+  const relation21Owner = { ...owner, scope:relation21Scope, records:owner.records.slice(0, afterRelation21) };
+  check(sha(JSON.stringify(relation21Owner, null, 2) + '\n'), 'f733f6dce4ffa7cd3516a57e140b02309c3c9d2dc6a5d33b5d99a081458823db',
+    'Relation 21 Fetter preserved owner byte pin mismatch');
+  const pilotLabel = 'Heroes 3/7/10/12/21 Fetter';
+  const pilotIds = [3,7,10,12,21];
+  const pilotHeroes = [...projectedHeroes, ...tenHeroes, ...thirtyHeroes].filter(hero => pilotIds.includes(hero.id));
+  check(pilotHeroes.map(hero => hero.id), pilotIds, pilotLabel + ' approved order mismatch');
+  checkEvidenceHeader(pilot, pilotRecords, pilotLabel);
+  checkProjectedSources(pilot, registry, projection, manifest, pilotHeroes, pilotLabel);
+  checkPilotItems(fullOwner, pilot, relations, pilotIds);
+  for (const id of pilotIds) {
+    check([...references, ...details, ...relations.materials].some(row => row.heroId === id), false,
+      'Hero ' + id + ' Fetter existing ownership overlap');
+  }
+  // Compare paired raw values first, then authenticate their order and contents against the frozen digest.
+  const end = checkOrdinaryBatch(fullOwner.records, afterRelation21, pilot, pilotPath, pilotRecords,
+    pilotLabel, '094c24afadcecfd653d4a1370c23ecaf22974fd4e96b5c8a9b3b0891cb5f391f');
+  check(end, fullOwner.records.length, 'Hero Fetter approved owner record population mismatch');
   const oldOwner = { ...owner, scope:lanceScope, records:owner.records.slice(0,afterLance) };
   check(sha(JSON.stringify(oldOwner, null, 2) + '\n'), 'e9f6738ad271e48f547c04978b67387ea3f7fa7d7367e3b64a079cdc76d468bb',
     'Hero 16 Fetter preserved owner byte pin mismatch');
@@ -879,6 +942,7 @@ try {
   console.log('Hero 4 Fetter 4–5 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
   console.log('Heroes 5/29/31/43/51 Fetter 4–5 internal raw materials: PASS (10 Fetter endpoints; 180 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
   console.log('Heroes 54/57/74/81/92/96/104/109/111/114/120/132/99207/99229/99232/99237/99238/99239/99258/99279/99283 Fetter 4–5 internal raw materials: PASS (42 Fetter endpoints; 756 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
+  console.log('Heroes 3/7/10/12/21 Fetter 4–5 internal raw materials: PASS (10 Fetter endpoints; 180 ordered tuples; 6 ItemInfo endpoints: 1 reused, 5 new)');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
