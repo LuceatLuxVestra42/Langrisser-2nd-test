@@ -332,7 +332,7 @@ def inputs(data):
                 W=sha(data["base"] if phase == "premerge" else data["merged"]))
 
 
-def prior_pin(api, spec, proof):
+def prior_pin(api, spec, proof, consumer=None):
     if not proof:
         need(spec["phase"] == "postdeploy" and spec["B"] == BOOT_SHA, "missing prior formal PASS")
         return BOOT, None
@@ -340,6 +340,10 @@ def prior_pin(api, spec, proof):
     prior, job = pass_record(api, proof, "postdeploy" if pre else "premerge", spec["B"])
     if pre:
         need(prior["M"] == spec["B"], "previous postdeploy Main")
+        if prior.get("B") == BASE_584 and prior.get("pr") == APPROVED_PR:
+            need((prior.get("prior") or {}).get("kind") == TRANSITION_584, "transition proof type")
+            need(prior["run"] == number(proof), "transition prior run")
+            return prior["end"]["active"], read584(api, prior, job, consumer)
     else:
         need(all(prior[k] == spec[k] for k in ("B", "H", "pr")), "previous premerge Base/Head/PR")
     return prior["end"]["active"], dict(run=prior["run"], attempt=prior["attempt"], job=job)
@@ -673,6 +677,627 @@ def recovery_result(args):
     print("First dispatch resolved without PASS. One identical new dispatch is eligible.")
 
 
+# A single transition from #584, only AFTER an independently checked protected
+# merge. This never issues a premerge receipt. The following PRE uses M's ZIP.
+BASE_584 = "f74acb12ae78b00c374ac0d6d102e6c2b782c300"
+POST_584 = dict(run=48243698521, attempt=1, job=148096809687)
+POST_584_SHA256 = "6a9dbef9c7d15c3bf1ae06fcfb16a2b0d0a5e4b5101d491d8b0408400fb14680"
+SOURCE_584 = "781a93b8b6ca4f073a97a12274252f61fd6835676a83a627d1a2f92fcfc1c8da"
+TRANSITION_584 = "pages-584-technical-v1"
+
+
+def margin584(meta):
+    remaining = datetime.fromisoformat(meta["expires_at"]) - datetime.now(timezone.utc)
+    need(remaining.total_seconds() >= 3600, "transition artifact expiry margin")
+
+
+def checkout584(log):
+    checkout, separator, _ = log.partition("##[group]Run actions/setup-node@")
+    need(separator and "##[group]Run actions/checkout@" in checkout, "transition checkout boundary")
+    pattern = r"(?m)^\S+ \[command\]/usr/bin/git log -1 --format=%H\r?\n\S+ ([0-9a-f]{40})\r?$"
+    return exact_one(re.findall(pattern, checkout), "transition checkout SHA")
+
+
+def source584(api):
+    prior, job = pass_record(api, POST_584["run"], "postdeploy", BASE_584)
+    need(job == POST_584["job"] and document_digest(prior) == POST_584_SHA256, "#584 POST pin")
+    pin = prior["end"]["active"]
+    pages = api.get(f"/actions/runs/{pin['pages']}")
+    run_identity(pages, ".github/workflows/pages.yml", BASE_584, {"workflow_run"})
+    finished(pages, "#584 Pages")
+    tasks = jobs(api, pages)
+    need(pages["id"] == pin["pages"] and pages["run_attempt"] == pin["attempt"]
+         and all(successful_job(tasks, pages, k)["id"] == pin[k] for k in ("build", "deploy")),
+         "#584 Pages jobs")
+    build = api.logs(pin["build"])
+    name = "pages-source-manifest-" + BASE_584
+    need(checkout584(build) == BASE_584 and uploaded(build, name) == 16254169960, "#584 source upload")
+    meta = artifact(api, 16254169960, name, pages)
+    need(meta == pin["manifest"], "#584 manifest metadata")
+    margin584(meta)
+    return meta
+
+
+def validate584(api, run, name):
+    finished(run, name)
+    job = successful_job(jobs(api, run), run, "validate")
+    check_id = number(job["check_run_url"].removeprefix(API + "/check-runs/"))
+    check = parse(read_ok(f"{API}/check-runs/{check_id}", {}, "public transition check"))
+    finished(check, "transition check conclusion")
+    need(check["id"] == check_id and check["app"]["id"] == 15368 and check["name"] == "validate"
+         and check["head_sha"] == run["head_sha"] and check["details_url"] ==
+         f"{WEB}/actions/runs/{run['id']}/job/{job['id']}", "transition validate integration")
+    return job
+
+
+# One-time machine evidence only. No human approval is inferred from dispatch.
+APPROVED_PR, OPERATOR = 588, 306511590
+PROOF_PINS = dict(sha="1bf9caac68444f3946ceaeb2fc227610fe9ff93f",
+                  workflow="8257f8e076681a3051f640a9cd49549e029f66f4d365baa2e980389d9209ce1b",
+                  tool="190a12846f938553b8d184d7d6d00a07c23032b7a65cac8bcc924397d45e9559")
+
+BASE_TREE = "fc175dc33892c01ac622f86e62aa10f47e6db38e"
+S_REF = "proof-584-technical-after396-v1"
+S_TOOL = "proof584.py"
+PROOF_MODES = ("verify-transition", "recheck-transition")
+ALLOW = {"tools/verify-public-byte-parity.py": "14b2d9135a678c2c212f8873622527ad023240a7",
+         "tools/test-verify-public-byte-parity.py": "a07b2dd657ae3c3dcbabb4f72408ae35b07ef23e"}
+ANCHOR = (395, 49126790357, "0ca4a831b91f0c9e8a783eca80aa606a8d6e07b3")
+PROOF_NAME = "Technical 584 comparison"
+SOURCE_ZIP = "b7ddb187bcf2f89597ab50090740ef1e8b914f947d7f49256cb5b9a43f642d41"
+
+
+# 395 remains the last successful anchor. A single, known failure has no proof authority.
+FAILED_SLOT = 396
+VERIFY_SLOT, RECHECK_SLOT, POST_SLOT = 397, 398, 399
+FAILED_RUN = 49302386549
+FAILED_JOB = 151697814387
+FAILED_SHA = "6b37fd20b11cf639ec89b883f412b4196db90301"
+# Both existing log readers decode UTF-8-SIG before this check. No line rewriting.
+FAILED_LOG = "154ea00c3b1029719d1370c19bea3cacbce3d30d4951028f76ec038f03b5185f"
+
+
+def closed396(api, listed):
+    path = f"/actions/runs/{FAILED_RUN}"
+    for r in (listed, api.get(path), api.get(path + "/attempts/1")):
+        need(r["id"] == FAILED_RUN and r["run_number"] == FAILED_SLOT and r["run_attempt"] == 1
+             and r["workflow_id"] == 436648932 and r["path"] == WORKFLOW
+             and r["repository"]["id"] == r["head_repository"]["id"] == REPO_ID
+             and r["head_branch"] == "proof-584-technical-bj7vln" and r["head_sha"] == FAILED_SHA
+             and r["event"] == "workflow_dispatch" and r["actor"]["id"] == r["triggering_actor"]["id"] == OPERATOR
+             and r["status"] == "completed" and r["conclusion"] == "failure", "396 failed run identity")
+    j = exact_one(jobs(api, r), "396 job count")
+    need(j["id"] == FAILED_JOB and j["name"] == PROOF_NAME and j["run_id"] == FAILED_RUN
+         and j["run_attempt"] == 1 and j["head_sha"] == FAILED_SHA and j["runner_group_name"] == "GitHub Actions"
+         and "ubuntu-24.04" in j["labels"] and j["status"] == "completed" and j["conclusion"] == "failure",
+         "396 failed job identity")
+    for name, outcome in (("Checkout proof", "success"), ("Checkout baseline", "success"),
+                          ("Technical proof", "failure"), ("Upload proof", "skipped"), ("Bind proof", "skipped")):
+        step = exact_one((s for s in j["steps"] if s["name"] == name), "396 step count")
+        need(step["status"] == "completed" and step["conclusion"] == outcome, "396 step outcome")
+    artifacts = api.get(path + "/artifacts?per_page=2")
+    need(artifacts["total_count"] == 0 and artifacts["artifacts"] == [], "396 unexpected artifact")
+    log = api.logs(FAILED_JOB)
+    need(digest(log.encode("utf-8")) == FAILED_LOG
+         and re.findall(r"(?m)^\S+ FAIL: (.*)$", log) == ["live assets/portraits/hero-67.png HTTP 503"]
+         and "PROOF584_RESULT " not in log and "PROOF584_UPLOAD " not in log, "396 failure log")
+
+
+def configured584():
+    need(type(APPROVED_PR) is int and APPROVED_PR > 587 and
+         type(OPERATOR) is int and OPERATOR > 0,
+         "transition authority not configured")
+
+
+def located584(value):
+    need(type(value) is dict and set(value) == {"run", "attempt", "job", "artifact"}
+         and all(type(i) is int and number(i) == i for i in value.values())
+         and value["attempt"] == 1 and value["artifact"] != 16681715321, "transition locator identity")
+    return value
+
+
+def locator584(raw):
+    need(0 < len(raw) <= 1024, "transition locator size")
+    loc = parse(raw)
+    need(set(loc) == {"kind", "candidate", "recheck"} and loc["kind"] == TRANSITION_584
+         and compact(loc).encode() == raw, "transition locator")
+    first, second = (located584(loc[k]) for k in ("candidate", "recheck"))
+    need(all(first[k] != second[k] for k in ("run", "job", "artifact")), "transition locator reuse")
+    return loc
+
+
+def whole_tree584(api, tree):
+    data = api.get(f"/git/trees/{sha(tree)}?recursive=1")
+    need(data["sha"] == tree and data["truncated"] is False, "transition incomplete tree")
+    result = {}
+    for item in data["tree"]:
+        p = path_name(item["path"])
+        need(p not in result and (item["type"], item["mode"]) in
+             (("blob", "100644"), ("tree", "040000")), "transition tree mode")
+        result[p] = sha(item["sha"])
+    return result
+
+
+INACTIVE_HEAD = "10dba9fd09dded07a78326d8695fde52c8b5e161"
+INACTIVE_TREE = "0697a184c97c94a5b58434b4c52a1fc7aff1421d"
+INACTIVE_BLOBS = {
+    "tools/verify-public-byte-parity.py": "d747a87b48fe816bc7ae9e5b3014d8fb1e8e0789",
+    "tools/test-verify-public-byte-parity.py": "3a52a18084cd29bd86166a4349cf1c667ee13289",
+}
+
+
+H1 = "d235ead5524e1d7e98181e464aa26ab4f10ed541"
+H1_TREE = "c19e8c1f35a834f4a894bb911694cfc6304fe74a"
+H1_VERIFIER = "698dd9f78e23f08759bfd9aff4ab8edf04208e7b"
+
+
+def scope584(api, trial_tree):
+    old, draft, new = (whole_tree584(api, t) for t in (BASE_TREE, INACTIVE_TREE, trial_tree))
+    need(set(old) == set(draft) and {p for p in old if old[p] != draft[p]} == set(ALLOW) | {"tools"}
+         and {p: draft[p] for p in ALLOW} == INACTIVE_BLOBS, "transition inactive scope")
+    # Only the tools directory itself may have a different subtree ID.
+    h1 = whole_tree584(api, H1_TREE)
+    need(set(h1) == set(draft) and h1["tools/verify-public-byte-parity.py"] == H1_VERIFIER
+         and {p for p in draft if h1[p] != draft[p]} == {"tools", "tools/verify-public-byte-parity.py"},
+         "transition H1 scope")
+    need(set(old) == set(new) and {p for p in old if old[p] != new[p]} == set(ALLOW) | {"tools"},
+         "transition path or build input")
+    need(all(old[p] == blob for p, blob in ALLOW.items()) and
+         old["tools/build.mjs"] == "302214e0bd4e14fbddaeadb397746935bbe6960b", "transition build pin")
+    need(new["tools/test-verify-public-byte-parity.py"] == "ead7e34b406e74c1a99ce549453c74ef69d6e2c9",
+         "transition activation delta")
+    need({p for p in h1 if h1[p] != new[p]} == set(ALLOW) | {"tools"},
+         "transition H2 delta")
+    return {p: new[p] for p in ALLOW}
+
+
+def trial584(api, pr):
+    configured584()
+    head = sha(pr["head"]["sha"])
+    need(pr["number"] == APPROVED_PR and pr["base"]["sha"] == BASE_584 and pr["base"]["ref"] == "main"
+         and pr["base"]["repo"]["id"] == pr["head"]["repo"]["id"] == REPO_ID
+         and type(pr["user"]["id"]) is int and number(pr["user"]["id"]) > 0,
+         "transition PR authority")
+    tip = api.get("/git/commits/" + head)
+    need(tip["sha"] == head and head not in (BASE_584, INACTIVE_HEAD, H1)
+         and [p["sha"] for p in tip["parents"]] == [H1], "transition activation parent")
+    h1 = api.get("/git/commits/" + H1)
+    need(h1["sha"] == H1 and [p["sha"] for p in h1["parents"]] == [INACTIVE_HEAD]
+         and h1["tree"]["sha"] == H1_TREE, "transition H1 parent/tree")
+    draft = api.get("/git/commits/" + INACTIVE_HEAD)
+    need(draft["sha"] == INACTIVE_HEAD and [p["sha"] for p in draft["parents"]] == [BASE_584]
+         and draft["tree"]["sha"] == INACTIVE_TREE, "transition inactive parent/tree")
+    tree = sha(tip["tree"]["sha"])
+    blobs = scope584(api, tree)
+    rules = api.get("/rules/branches/main")
+    strict = exact_one((r for r in rules if r["type"] == "required_status_checks"), "transition main rules")
+    need(strict["ruleset_id"] == 25198308 and strict["parameters"]["strict_required_status_checks_policy"] is True
+         and dict(context="validate", integration_id=15368) in strict["parameters"]["required_status_checks"]
+         and {"deletion", "non_fast_forward"} <= {r["type"] for r in rules}, "transition strict validate")
+    ci, job = ci584(api, head, "pull_request")
+    need(ci["head_branch"] == pr["head"]["ref"], "transition PR branch")
+    if ci["pull_requests"]:
+        link = exact_one(ci["pull_requests"], "transition PR link")
+        need(link["number"] == APPROVED_PR and link["base"]["sha"] == BASE_584 and link["head"]["sha"] == head
+             and link["base"]["repo"]["id"] == link["head"]["repo"]["id"] == REPO_ID, "transition PR origin")
+    log = api.logs(job["id"])
+    trial = checkout584(log)
+    need(f"+{trial}:refs/remotes/pull/{APPROVED_PR}/merge" in log.partition("##[group]Run actions/setup-node@")[0],
+         "transition tested PR")
+    tested = api.get("/git/commits/" + trial)
+    need(tested["sha"] == trial and [p["sha"] for p in tested["parents"]] == [BASE_584, head],
+         "transition parents")
+    need(tested["tree"]["sha"] == tree, "transition tested tree")
+    return dict(repo=REPO_ID, pr=APPROVED_PR, base=BASE_584, head=head, trial=trial, tree=tree,
+                h1=dict(sha=H1, parent=INACTIVE_HEAD, tree=H1_TREE, verifier=H1_VERIFIER),
+                inactive=dict(sha=INACTIVE_HEAD, parent=BASE_584, tree=INACTIVE_TREE, blobs=INACTIVE_BLOBS),
+                parents=[BASE_584, head], blobs=blobs, build_tree=BASE_TREE,
+                ci=dict(run=ci["id"], attempt=ci["run_attempt"], job=job["id"], completed=job["completed_at"]))
+
+
+def source_rows584(api, meta):
+    need(meta["digest"] == "sha256:" + SOURCE_ZIP, "#584 original ZIP pin")
+    raw = unzip(api.download("/actions/artifacts/16254169960/zip"), meta, "public-site-manifest.json")
+    need(digest(raw) == SOURCE_584, "#584 original member")
+    rows = table(raw, BASE_584)
+    need(len(rows) == 78 and sum(size for size, _ in rows.values()) == 11007940, "#584 public inventory")
+    return rows
+
+
+def proof_run584(api, ident, mode, pins, running=False):
+    r = api.get(f"/actions/runs/{number(ident)}")
+    actor = OPERATOR
+    need(r["id"] == ident and r["workflow_id"] == 436648932 and r["path"] == WORKFLOW
+         and r["event"] == "workflow_dispatch" and r["head_branch"] == S_REF and r["head_sha"] == pins["sha"]
+         and r["repository"]["id"] == r["head_repository"]["id"] == REPO_ID
+         and r["actor"]["id"] == r["triggering_actor"]["id"] == actor
+         and r["run_attempt"] == 1 and r["run_number"] == VERIFY_SLOT + PROOF_MODES.index(mode),
+         "transition proof execution")
+    j = exact_one(jobs(api, r), "transition proof job count")
+    need(j["run_id"] == ident and j["head_sha"] == pins["sha"] and j["run_attempt"] == 1
+         and j["name"] == PROOF_NAME and j["runner_group_name"] == "GitHub Actions"
+         and "ubuntu-24.04" in j["labels"], "transition proof job")
+    if running:
+        need(j["status"] == r["status"] == "in_progress", "transition proof not running")
+    else:
+        for x in (r, j):
+            finished(x, "transition proof success")
+        for name in ("Checkout proof", "Checkout baseline", "Technical proof", "Upload proof", "Bind proof"):
+            step = exact_one((s for s in j["steps"] if s["name"] == name), "transition proof step")
+            finished(step, "transition proof step failure")
+            need(step["started_at"] and step["completed_at"], "transition proof step time")
+    return dict(run=ident, attempt=1, job=number(j["id"]), actor=actor), j
+
+
+def proof_doc584(mode, origin, pins, state, rows, selected):
+    return dict(kind=TRANSITION_584, mode=mode, origin=origin, verifier=pins,
+                start=state, end=state, files=parse(candidate_bytes(BASE_584, rows))["files"],
+                http200=78, differences=0, selected=selected)
+
+
+def read_proof584(api, loc, mode, pins, state, rows, selected, deadline=None):
+    located584(loc)
+    origin, j = proof_run584(api, loc["run"], mode, pins)
+    need(origin["job"] == loc["job"], "transition selected job")
+    listing = api.get(f"/actions/runs/{loc['run']}/artifacts?per_page=2")
+    need(listing["total_count"] == 1 and [a["id"] for a in listing["artifacts"]] == [loc["artifact"]],
+         "transition selected artifact")
+    path = f"/actions/artifacts/{loc['artifact']}"
+    a = api.get(path)
+    w = a["workflow_run"]
+    need(a["id"] == loc["artifact"] and a["name"] == mode and a["expired"] is False
+         and 0 < a["size_in_bytes"] <= 65536 and w["id"] == loc["run"] and w["head_sha"] == pins["sha"]
+         and w["repository_id"] == w["head_repository_id"] == REPO_ID and w["head_branch"] == S_REF,
+         "transition proof artifact provenance")
+    margin584(a)
+    log = api.logs(j["id"])
+    checkout = dict(**pins, baseline=BASE_584, mode=mode, **origin)
+    need(re.findall(r"(?m)^\S+ PROOF584_CHECKOUT ([^\r\n]*)\r?$", log) == [compact(checkout)],
+         "transition proof checkout")
+    need(re.findall(r"(?m)^\S+ Artifact " + re.escape(mode) + r" successfully finalized\. Artifact ID (\d+)\r?$", log) == [str(a["id"])] and
+         re.findall(r"(?m)^\S+ PROOF584_UPLOAD (\d+) ([a-f0-9]{64})\r?$", log) ==
+         [(str(a["id"]), a["digest"].removeprefix("sha256:"))], "transition upload binding")
+    raw = unzip(api.download(path + "/zip"), dict(size=a["size_in_bytes"], digest=a["digest"]), "proof.json")
+    expected = proof_doc584(mode, origin, pins, state, rows, selected)
+    need(raw == compact(expected).encode(), "transition technical proof bytes")
+    need(re.findall(r"(?m)^\S+ PROOF584_RESULT ([a-f0-9]{64})\r?$", log) == [digest(raw)],
+         "transition proof log digest")
+    need(datetime.fromisoformat(state["trial"]["ci"]["completed"]) <= datetime.fromisoformat(j["started_at"])
+         and (deadline is None or datetime.fromisoformat(j["completed_at"]) <= deadline),
+         "transition proof time")
+    return dict(**loc, started=j["started_at"], zip_sha256=a["digest"], json_sha256=digest(raw), expires_at=a["expires_at"],
+                completed=j["completed_at"])
+
+
+def state_doc584(trial, meta):
+    return dict(trial=trial, source=meta, source_sha256=SOURCE_584, post=POST_584,
+                deployment=8401582450, status=24325366987, pages=48243396364, attempt=1,
+                build=148095772783, deploy=148096171372)
+
+
+def merged584(api, spec, raw):
+    loc = locator584(raw)
+    pr = api.get(f"/pulls/{spec['pr']}")
+    obj = api.get("/commits/" + spec["M"])
+    info = obj["commit"]
+    need(obj["sha"] == spec["M"] and pr["merged_by"]["id"] == obj["author"]["id"] == RECORDER
+         and obj["committer"]["id"] == 19864447 and info["verification"]["verified"] is True
+         and info["verification"]["reason"] == "valid", "transition owner merge")
+    prefix = "Pages-584-Locator: "
+    lines = [s for s in info["message"].splitlines() if s.strip().startswith("Pages-584-Locator:")]
+    need(lines == [prefix + raw.decode()], "merge locator")
+    trial = trial584(api, pr)
+    need(trial["head"] == spec["H"] and [p["sha"] for p in obj["parents"]] == trial["parents"]
+         and info["tree"]["sha"] == trial["tree"], "transition merged tree")
+    return dict(locator=loc, trial=trial, merged_at=pr["merged_at"], verifier=PROOF_PINS)
+
+
+def checked584(api, doc, meta):
+    rows = source_rows584(api, meta)
+    state = state_doc584(doc["trial"], meta)
+    loc = doc["locator"]
+    deadline = datetime.fromisoformat(doc["merged_at"])
+    first = read_proof584(api, loc["candidate"], PROOF_MODES[0], PROOF_PINS, state, rows, None, deadline)
+    recheck = read_proof584(api, loc["recheck"], PROOF_MODES[1], PROOF_PINS, state, rows, first, deadline)
+    need(datetime.fromisoformat(first["completed"]) <= datetime.fromisoformat(recheck["started"]),
+         "transition recheck order")
+    return dict(candidate=first, recheck=recheck, inventory=document_digest(rows))
+
+
+def sequence584(runs, loc, post, revision):
+    # A frozen slot for each of the three operations. Never infer the first
+    # unused slot from a filtered listing or renumber after a deletion.
+    n, ident, rev = ANCHOR
+    expected = {n: (ident, rev), VERIFY_SLOT: (loc["candidate"]["run"], PROOF_PINS["sha"]),
+                RECHECK_SLOT: (loc["recheck"]["run"], PROOF_PINS["sha"]), POST_SLOT: (post, revision)}
+    by_number = {r["run_number"]: r for r in runs}
+    need(len(by_number) == len(runs) and len({r["id"] for r in runs}) == len(runs)
+         and set(by_number) == set(range(n, n + len(runs))) and len(runs) >= POST_SLOT - n + 1,
+         "transition history gap")
+    failed = by_number[FAILED_SLOT]
+    need(failed["id"] == FAILED_RUN and failed["head_sha"] == FAILED_SHA and failed["run_attempt"] == 1
+         and failed["status"] == "completed" and failed["conclusion"] == "failure", "396 history")
+    for seq, (i, h) in expected.items():
+        r = by_number[seq]
+        need(r["id"] == i and r["head_sha"] == h and r["workflow_id"] == 436648932
+             and r["event"] == "workflow_dispatch" and r["path"] == WORKFLOW, "transition sequence identity")
+        if seq != POST_SLOT:
+            need(r["run_attempt"] == 1 and r["status"] == "completed" and r["conclusion"] == "success",
+                 "transition origin attempt")
+    return by_number
+
+
+def continuity584(api, state, history, ident, revision):
+    listing = api.get("/actions/workflows/436648932/runs?per_page=100")
+    runs = listing["workflow_runs"]
+    need(len(runs) == min(listing["total_count"], 100), "incomplete transition window")
+    recent = [r for r in runs if r["run_number"] >= ANCHOR[0]]
+    entries = sequence584(recent, state["checkpoint"]["locator"], ident, revision)
+    closed396(api, entries[FAILED_SLOT])
+    same = [r for r in recent if r["head_sha"] == revision]
+    need(sorted(map(run_key584, same)) == sorted(map(run_key584, history)), "transition history disagreement")
+    for seq, item in entries.items():
+        if seq > POST_SLOT:
+            need(item["head_sha"] == revision and item["run_attempt"] == 1, "unresolved later attempt")
+
+
+def run_key584(item):
+    return tuple(item[k] for k in ("id", "run_number", "run_attempt", "head_sha", "status", "conclusion"))
+
+
+def runs584(api, workflow, query):
+    # Reject a partial page, duplicate IDs, or a history too long to reconcile.
+    data = api.get(f"/actions/workflows/{workflow}/runs?{query}&per_page=100")
+    runs = data["workflow_runs"]
+    need(0 < len(runs) == data["total_count"] == len({r["id"] for r in runs}) <= 100,
+         "incomplete transition history")
+    return runs
+
+
+def ci584(api, revision, event):
+    # Conservative for this single change: multiple runs, even successes, need review.
+    runs = runs584(api, "ci.yml", f"head_sha={revision}&event={event}")
+    selected = exact_one(runs, "ambiguous transition CI")
+    run = api.get(f"/actions/runs/{number(selected['id'])}")
+    keys = ("id", "run_attempt", "workflow_id", "head_sha", "head_branch", "event", "path", "status", "conclusion")
+    need(all(selected[k] == run[k] for k in keys) and run["workflow_id"] == 370684184
+         and run["path"] == ".github/workflows/ci.yml" and run["event"] == event
+         and run["head_sha"] == revision and run["repository"]["id"] == run["head_repository"]["id"] == REPO_ID,
+         "transition CI selection")
+    job = validate584(api, run, "transition validate")
+    for name in ("Build static site", "Test public artifact allowlist and publication gates"):
+        step = exact_one((s for s in job["steps"] if s["name"] == name), "transition build step")
+        finished(step, "transition build result")
+        need(step["started_at"] and step["completed_at"], "transition build times")
+    return run, job
+
+
+def actor584(run, spec, ident, attempt):
+    run_identity(run, WORKFLOW, spec["M"], {"workflow_dispatch"})
+    need(run["id"] == ident and run["run_attempt"] == attempt and attempt in (1, 2)
+         and run["actor"]["id"] == run["triggering_actor"]["id"] == RECORDER
+         and run["workflow_id"] == 436648932, "transition dispatch")
+
+
+def job584(api, run):
+    job = exact_one(jobs(api, run), "transition job count")
+    need(job["name"] == JOB and job["head_sha"] == run["head_sha"] and job["run_id"] == run["id"]
+         and job["run_attempt"] == run["run_attempt"], "transition job attribution")
+    return job
+
+
+def intent584(spec, raw, state, run, job):
+    return dict(**spec, run=run["id"], attempt=run["run_attempt"], job=job["id"], actor=RECORDER,
+                workflow=436648932, proof=POST_584, input_sha256=digest(raw), state_sha256=document_digest(state))
+
+
+def failed584(api, spec, ident, raw, state):
+    old = api.get(f"/actions/runs/{number(ident)}/attempts/1")
+    actor584(old, spec, ident, 1)
+    need(old["run_number"] == POST_SLOT, "transition failed attempt number")
+    job = job584(api, old)
+    step = exact_one((s for s in job["steps"] if s["name"] == STEP), "transition failed step")
+    need(all(x["status"] == "completed" and x["conclusion"] == "failure" for x in (old, job, step)),
+         "transition unresolved first attempt")
+    log = api.logs(job["id"])
+    marker = re.findall(r"(?m)^\S+ Transition retry eligible (\{[^\r\n]*\})\r?$", log)
+    intent = intent584(spec, raw, state, old, job)
+    need(RECEIPT not in log and marker == [compact(intent)], "transition first failure evidence")
+    return dict(attempt=1, job=job["id"], intent_sha256=document_digest(intent))
+
+
+def failed_pre584(api, item, state):
+    """Classify a later failure only. It grants neither a receipt nor a retry."""
+    revision = state["active"]["sha"]
+    ident = number(item["id"])
+    path = f"/actions/runs/{ident}"
+    for run in (item, api.get(path), api.get(path + "/attempts/1")):
+        actor584(run, dict(M=revision), ident, 1)
+        need(run_key584(run) == run_key584(item) and run["run_number"] > POST_SLOT
+             and run["status"] == "completed" and run["conclusion"] == "failure", "failed PRE run")
+    job = job584(api, item)
+    step = exact_one((s for s in job["steps"] if s["name"] == STEP), "failed PRE step")
+    need(job["runner_group_name"] == "GitHub Actions"
+         and all(x["status"] == "completed" and x["conclusion"] == "failure"
+                 and x["started_at"] and x["completed_at"] for x in (job, step)), "failed PRE result")
+    log = api.logs(number(job["id"]))
+    need(RECEIPT not in log and "Transition retry eligible " not in log
+         and log.count("Comparison request ") == log.count("Starting evidence ") == 1,
+         "ambiguous failed PRE log")
+    markers = re.findall(r"(?m)^\S+ (Comparison request|Starting evidence) (\{[^\r\n]*\})\r?$", log)
+    need([k for k, _ in markers] == ["Comparison request", "Starting evidence"], "failed PRE markers")
+    request = parse(markers[0][1])
+    pr, head = number(request["pr"]), sha(request["H"])
+    expected = dict(phase="premerge", pr=pr, B=revision, H=head, M="", W=revision, run=ident, attempt=1)
+    need(pr != APPROVED_PR and head != revision and markers[0][1] == compact(expected), "failed PRE request")
+    # This second marker follows the ordinary PRE candidate, prior and snapshot checks.
+    refs = dict(repo=REPO_ID, pr=pr, base=revision, head=head, main=revision, merged=False)
+    start = dict(refs=refs, baseline=state["active"], active=state["active"], core=state["core"])
+    need(markers[1][1] == compact(start), "failed PRE starting evidence")
+
+
+def dispatch584(api, spec, ident, raw, state, mode, consumer=None):
+    # Reconciliation is read-only. Only the first
+    # visible workflow run on M can issue. A retry MUST reuse that run ID.
+    run = api.get(f"/actions/runs/{number(ident)}")
+    actor584(run, spec, ident, run["run_attempt"])
+    history = runs584(api, "public-byte-parity.yml", f"head_sha={spec['M']}")
+    item = exact_one((r for r in history if r["id"] == ident), "transition run missing")
+    need(run_key584(item) == run_key584(run),
+         "transition superseded run")
+    for other in history:
+        if other["id"] == ident:
+            continue
+        need(mode == "read" and other["run_number"] > run["run_number"], "ambiguous transition dispatch")
+        if other["id"] == consumer:
+            continue
+        # Later regular PREs must not invalidate the earlier transition.
+        need(other["status"] == "completed", "unresolved later comparison")
+        if other["conclusion"] == "failure":
+            failed_pre584(api, other, state)
+        else:
+            need(other["conclusion"] == "success", "unclassified later comparison")
+            later, _ = pass_record(api, other["id"], "premerge", spec["M"])
+            need(later["B"] == spec["M"], "conflicting transition result")
+    continuity584(api, state, history, ident, spec["M"])
+    job = job584(api, run)
+    prior = None
+    if mode == "read":
+        finished(run, "transition POST completion")
+        finished(job, "transition POST job")
+    elif mode == "issue":
+        need(run["status"] == job["status"] == "in_progress"
+             and run["run_attempt"] == number(os.environ["GITHUB_RUN_ATTEMPT"]), "transition issuing job")
+    else:
+        need(mode == "retry" and run["run_attempt"] == 1 and run["status"] == "completed"
+             and run["conclusion"] == "failure", "transition retry exhausted or unresolved")
+    if run["run_attempt"] == 2 or mode == "retry":
+        prior = failed584(api, spec, ident, raw, state)
+        need((job["id"] == prior["job"]) == (mode == "retry"), "transition retry job identity")
+    return dict(intent=intent584(spec, raw, state, run, job), previous=prior)
+
+
+def state584(api, spec, raw):
+    merged = spec["M"]
+    current = refs(api, spec)
+    doc = merged584(api, spec, raw)
+    meta = source584(api)
+    accepted = checked584(api, doc, meta)
+    active = deployment(api, merged)
+    margin584(active["archive"])
+    margin584(active["manifest"])
+    need(checkout584(api.logs(active["build"])) == merged, "transition Pages checkout")
+    push, job = ci584(api, merged, "push")
+    need(push["head_branch"] == "main" and checkout584(api.logs(job["id"])) == merged,
+         "transition current push")
+    core = dict(run=push["id"], attempt=push["run_attempt"], validate=job["id"])
+    return dict(refs=current, baseline=dict(sha=BASE_584, manifest=meta, post=POST_584),
+                active=active, core=core, checkpoint=doc, accepted=accepted)
+
+
+def transition584(api, spec, data, run, raw):
+    need(spec["phase"] == "postdeploy" and spec["B"] == BASE_584 and spec["M"] != BASE_584
+         and data.get("proof_run") == str(POST_584["run"]) and 0 < len(raw) <= 2048, "transition dispatch")
+    actor584(run, spec, number(os.environ["GITHUB_RUN_ID"]), number(os.environ["GITHUB_RUN_ATTEMPT"]))
+    start = state584(api, spec, raw)
+    binding = dispatch584(api, spec, run["id"], raw, start, "issue")
+    print("Starting evidence " + compact(start), flush=True)
+    rows = source_rows584(api, start["baseline"]["manifest"])
+    need(document_digest(rows) == start["accepted"]["inventory"], "transition candidate inventory")
+
+    files = package(api, start["active"])
+    need(fingerprint(files) == rows, "transition M archive vs #584")
+
+    def live(item):
+        try:
+            live_file(item)
+        except Failure as exc:
+            if str(exc) not in {f"live {item[0]} HTTP {status}" for status in (502, 503, 504)}:
+                raise
+            return False
+        return True
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        matched = list(pool.map(live, files.items()))
+    end = state584(api, spec, raw)
+    same_state(start, end)
+    need(binding == dispatch584(api, spec, run["id"], raw, end, "issue"), "transition dispatch changed")
+    for meta in (end["baseline"]["manifest"], end["active"]["archive"], end["active"]["manifest"]):
+        margin584(meta)
+    for meta in end["accepted"]["candidate"], end["accepted"]["recheck"]:
+        margin584(meta)
+    if not all(matched):
+        if run["run_attempt"] == 1:
+            print("Transition retry eligible " + compact(binding["intent"]), flush=True)
+        raise Failure("transition transient live HTTP")
+    return end, dict(kind=TRANSITION_584, checkpoint_sha256=digest(raw), source=POST_584,
+                     binding=binding, accepted=end["accepted"]), len(files)
+
+
+def read584(api, post, job, consumer=None, supplied=None):
+    # Recheck the protected result, not the historical source artifact.
+    spec = {k: post[k] for k in ("phase", "pr", "B", "H", "M", "W")}
+    end, prior = post["end"], post["prior"]
+    raw = compact(end["checkpoint"]["locator"]).encode()
+    need(spec["phase"] == "postdeploy" and spec["B"] == BASE_584 and spec["M"] == spec["W"]
+         and prior["kind"] == TRANSITION_584 and prior["source"] == POST_584 and prior["accepted"] == end["accepted"]
+         and post["files"] == post["http200"] == 78 and prior["checkpoint_sha256"] == digest(raw)
+         and (supplied is None or raw == supplied), "transition POST input")
+    need(refs(api, spec) == end["refs"] and merged584(api, spec, raw) == end["checkpoint"],
+         "transition merge changed")
+    for key in ("candidate", "recheck"):
+        link = end["checkpoint"]["locator"][key]
+        need(all(end["accepted"][key][k] == n for k, n in link.items()), "transition checked lineage")
+    binding = dispatch584(api, spec, post["run"], raw, end, "read", consumer)
+    need(binding == prior["binding"] and binding["intent"]["attempt"] == post["attempt"]
+         and binding["intent"]["job"] == job, "transition POST binding")
+    pin = end["active"]
+    need(pin["sha"] == spec["M"] and deployment(api, spec["M"]) == pin
+         and verify_core(api, spec["M"]) == end["core"], "transition active pin changed")
+    for key in ("archive", "manifest"):
+        margin584(pin[key])
+    return dict(run=post["run"], attempt=post["attempt"], job=job,
+                kind=TRANSITION_584, receipt_sha256=document_digest(post))
+
+
+def transition_pin584(api, spec, proof, consumer):
+    post, job = pass_record(api, proof, "postdeploy", spec["B"])
+    need(post["run"] == number(proof) and post["M"] == spec["B"], "transition proof run")
+    return post["end"]["active"], read584(api, post, job, consumer)
+
+
+def fresh584(api, spec, prior, consumer):
+    pin, binding = transition_pin584(api, spec, prior["run"], consumer)
+    need(prior == binding, "transition prior receipt changed")
+    state = snapshot(api, spec, pin)
+    need(state["active"] == state["baseline"] == pin, "transition PRE deployment changed")
+    return state
+
+
+def reconcile584(args):
+    class Reader(CloudGitHub):
+        def download(self, path):
+            need(re.fullmatch(r"/actions/artifacts/[1-9][0-9]*/zip", path), "transition download route")
+            return subprocess.check_output(["gh", "api", "repos/" + REPO + path],
+                                           stderr=subprocess.DEVNULL, timeout=60)
+
+    api = Reader(args.job_logs)
+    spec = inputs(vars(args))
+    raw = args.candidate.read_bytes()
+    ident = number(args.run)
+    run = api.get(f"/actions/runs/{ident}")
+    if run["conclusion"] == "success":
+        accept(args)
+        return
+    configured584()
+    need(spec["M"] != BASE_584 and spec["pr"] == APPROVED_PR and 0 < len(raw) <= 1024, "transition retry input")
+    state = state584(api, spec, raw)
+    bound = dispatch584(api, spec, ident, raw, state, "retry")
+    same_state(state, state584(api, spec, raw))
+    need(bound == dispatch584(api, spec, ident, raw, state, "retry"), "transition retry evidence changed")
+    print("Eligible only for attempt 2 of the same run " + compact(bound))
+
+
 def compare():
     env = os.environ
     event = parse(Path(env["GITHUB_EVENT_PATH"]).read_bytes())
@@ -691,16 +1316,26 @@ def compare():
     pre = spec["phase"] == "premerge"
     print("Comparison request " + compact(dict(**spec, run=run["id"], attempt=run["run_attempt"])), flush=True)
     recovery = None
-    if not pre and raw and spec["pr"] == 417 and spec["B"] == MERGE_416:
+    if raw and TRANSITION_584.encode() in raw:
+        need(not pre and spec["B"] == BASE_584 and spec["pr"] == APPROVED_PR, "transition route")
+    if not pre and raw and spec["B"] == BASE_584:
+        configured584()
+        need(spec["pr"] == APPROVED_PR, "transition PR")
+        locator584(raw)
+        end, prior, count = transition584(api, spec, data, run, raw)
+    elif not pre and raw and spec["pr"] == 417 and spec["B"] == MERGE_416:
         end, prior, count, recovery = recovery_run(api, spec, data, run, raw)
     else:
         need(not data.get("merged") if pre else not raw, "unexpected phase input")
         candidate = table(raw, spec["H"]) if pre else None
-        pin, prior = prior_pin(api, spec, data.get("proof_run"))
+        pin, prior = prior_pin(api, spec, data.get("proof_run"), run["id"])
+        transition = pre and (prior or {}).get("kind") == TRANSITION_584
         start = snapshot(api, spec, pin)
+        if transition:
+            need(start["active"] == start["baseline"] == pin, "transition PRE deployment changed")
         print("Starting evidence " + compact(start), flush=True)
         count = compare_packages(api, start, candidate)
-        end = snapshot(api, spec, pin)
+        end = fresh584(api, spec, prior, run["id"]) if transition else snapshot(api, spec, pin)
         same_state(start, end)
     result = dict(**spec, repo=REPO_ID, ref=env["GITHUB_REF"], run=run["id"], attempt=run["run_attempt"],
                   prior=prior, candidate_sha256=digest(raw) if pre else None, end=end, files=count,
@@ -754,7 +1389,10 @@ class CloudGitHub:
 
     def logs(self, job):
         if self.log_dir:
-            return (self.log_dir / f"{number(job)}.log").read_text(encoding="utf-8-sig")
+            path = self.log_dir / f"{number(job)}.log"
+            if number(job) == FAILED_JOB:
+                return path.read_bytes().decode("utf-8-sig")
+            return path.read_text(encoding="utf-8-sig")
         return GitHub().logs(job)
 
 
@@ -769,7 +1407,17 @@ def accept(args):
         # Immediately before submitting a merge guarded by full H. Even a
         # same-SHA redeploy must produce a new premerge receipt.
         end = record["end"]
-        same_state(end, snapshot(api, spec, end["baseline"]))
+        prior = record["prior"] or {}
+        if prior.get("kind") == TRANSITION_584:
+            for _ in range(2):
+                same_state(end, fresh584(api, spec, prior, record["run"]))
+        else:
+            same_state(end, snapshot(api, spec, end["baseline"]))
+    elif spec["B"] == BASE_584 and (record.get("prior") or {}).get("kind") == TRANSITION_584:
+        need(args.candidate and number(args.run) == record["run"], "transition exact handoff")
+        raw = args.candidate.read_bytes()
+        for _ in range(2):
+            read584(api, record, job_id, supplied=raw)
     print(f"{WEB}/actions/runs/{record['run']}/job/{job_id}")
     print(compact(record))
 
@@ -1076,6 +1724,12 @@ def main():
     r.add_argument("--second-run", help="actual second dispatch ID if consumed; never permits another request")
     r.add_argument("--candidate", required=True, type=Path, help="exact input saved before the first dispatch")
     r.add_argument("--job-logs", type=Path)
+    t = commands.add_parser("reconcile-584", help="read the official result or check same-run retry eligibility")
+    t.set_defaults(phase="postdeploy", base=BASE_584)
+    for name in ("pr", "head", "merged", "run"):
+        t.add_argument("--" + name, required=True)
+    t.add_argument("--candidate", required=True, type=Path, help="exact original checkpoint bytes")
+    t.add_argument("--job-logs", type=Path)
     args = cli.parse_args()
     if args.cmd == "test-recovery":
         test_recovery()
@@ -1083,6 +1737,8 @@ def main():
         candidate_input(args)
     elif args.cmd == "recovery-result":
         recovery_result(args)
+    elif args.cmd == "reconcile-584":
+        reconcile584(args)
     elif args.cmd == "accept":
         accept(args)
     else:

@@ -214,5 +214,92 @@ class EvidenceTests(unittest.TestCase):
                 v.prior_pin(None, spec, "4")
 
 
+class Transition584Tests(unittest.TestCase):
+    def setUp(self):
+        self.loc = dict(kind=v.TRANSITION_584, candidate=dict(run=10, attempt=1, job=20, artifact=30),
+                        recheck=dict(run=11, attempt=1, job=21, artifact=31))
+        n, anchor, rev = v.ANCHOR
+        self.history = [dict(run_number=n+i, id=rid, head_sha=commit, run_attempt=1, workflow_id=436648932,
+                             path=v.WORKFLOW, event="workflow_dispatch", status="completed", conclusion="success")
+                        for i, (rid, commit) in enumerate(((anchor, rev), (49302386549, v.FAILED_SHA),
+                                                           (10, v.PROOF_PINS["sha"]), (11, v.PROOF_PINS["sha"]),
+                                                           (12, M)))]
+        self.history[1]["conclusion"] = "failure"
+
+    def test_only_original_396_failure(self):
+        self.assertEqual((v.FAILED_SLOT, v.VERIFY_SLOT, v.RECHECK_SLOT, v.POST_SLOT), (396, 397, 398, 399))
+        for key, value in (("id", 42), ("head_sha", H), ("run_attempt", 2),
+                           ("conclusion", "success"), ("status", "in_progress")):
+            with self.subTest(key=key), patch.dict(self.history[1], {key: value}):
+                with self.assertRaisesRegex(v.Failure, "396 history"):
+                    v.sequence584(self.history, self.loc, 12, M)
+
+    def test_locator(self):
+        self.assertEqual(v.locator584(v.compact(self.loc).encode()), self.loc)
+        for field, value in (("artifact", 16681715321), ("job", 20), ("attempt", 2), ("run", 10)):
+            with self.subTest(field=field), patch.dict(self.loc["recheck"], {field: value}):
+                with self.assertRaisesRegex(v.Failure, "transition locator"):
+                    v.locator584(v.compact(self.loc).encode())
+
+    def test_technical_operator(self):
+        with patch.multiple(v, APPROVED_PR=None, OPERATOR=None), self.assertRaisesRegex(v.Failure, "not configured"):
+            v.configured584()
+        with patch.multiple(v, APPROVED_PR=990001, OPERATOR=333):
+            v.configured584()
+            pr = dict(number=990001, base=dict(sha=v.BASE_584, ref="main", repo=dict(id=v.REPO_ID)),
+                      head=dict(sha=H, repo=dict(id=v.REPO_ID)), user=dict(id=333))
+            api = Mock()
+            api.get.side_effect = v.Failure("reached official head check")
+            with self.assertRaisesRegex(v.Failure, "reached official head check"):
+                v.trial584(api, pr)
+            api.get.assert_called_once_with("/git/commits/" + H)
+            with self.assertRaisesRegex(v.Failure, "transition locator"):
+                v.locator584(v.compact(dict(self.loc, kind="pages-584-independent-v1")).encode())
+
+    def test_terminal_failed_pre_is_history_only(self):
+        pin = dict(sha=M, deployment=5)
+        state = dict(active=pin, core=dict(run=75))
+        run = dict(id=13, run_number=400, workflow_id=436648932, run_attempt=1, event="workflow_dispatch",
+                   head_sha=M, path=v.WORKFLOW, head_branch="main", repository=dict(id=v.REPO_ID),
+                   head_repository=dict(id=v.REPO_ID), actor=dict(id=v.RECORDER), triggering_actor=dict(id=v.RECORDER))
+        failure = dict(status="completed", conclusion="failure", started_at="2026-12-13T15:00:00Z",
+                       completed_at="2026-12-13T15:01:00Z")
+        run.update(failure)
+        job = dict(failure, id=50, run_id=13, run_attempt=1, head_sha=M, name=v.JOB,
+                   runner_group_name="GitHub Actions", steps=[dict(failure, name=v.STEP)])
+        req = dict(phase="premerge", pr=99, B=M, H=H, M="", W=M, run=13, attempt=1)
+        refs = dict(repo=v.REPO_ID, pr=99, base=M, head=H, main=M, merged=False)
+        start = dict(refs=refs, active=pin, baseline=pin, core=state["core"])
+        def classify(extra=""):
+            api = Mock()
+            api.get.side_effect = [run, run, dict(total_count=1, jobs=[job])]
+            api.logs.return_value = ("t Comparison request " + v.compact(req) + "\n"
+                                     "t Starting evidence " + v.compact(start) + "\n" + extra)
+            return v.failed_pre584(api, run, state)
+        self.assertIsNone(classify())
+        for key, value in (("phase", "postdeploy"), ("run", 14), ("attempt", 2), ("B", B)):
+            with patch.dict(req, {key: value}), self.assertRaisesRegex(v.Failure, "failed PRE request"):
+                classify()
+        for line in ("t " + v.RECEIPT + "{}", "t Comparison request {}", "t Transition retry eligible {}"):
+            with self.assertRaisesRegex(v.Failure, "ambiguous failed PRE log"):
+                classify(line)
+
+    def test_sequence(self):
+        v.sequence584(self.history, self.loc, 12, M)
+        for i in range(5):
+            with self.subTest(gap=i), self.assertRaisesRegex(v.Failure, "transition history gap"):
+                v.sequence584(self.history[:i] + self.history[i+1:], self.loc, 12, M)
+
+    def test_deleted_first_success(self):
+        self.history[-1].update(id=13, run_number=v.POST_SLOT+1)
+        with self.assertRaisesRegex(v.Failure, "transition history gap"):
+            v.sequence584(self.history, self.loc, 13, M)
+
+    def test_attempt_gap(self):
+        self.history[2].update(run_attempt=3)
+        with self.assertRaisesRegex(v.Failure, "transition origin attempt"):
+            v.sequence584(self.history, self.loc, 12, M)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
