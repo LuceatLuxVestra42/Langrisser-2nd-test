@@ -1,0 +1,918 @@
+name: Isolated 442 validation timing
+on:
+  push:
+    branches: ['bench/442-8501f3c-abba-01']
+permissions:
+  contents: read
+jobs:
+  A1:
+    name: measure-A1
+    if: >-
+      github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' &&
+      github.event.repository.id == 1382541829 &&
+      github.ref == 'refs/heads/bench/442-8501f3c-abba-01' &&
+      github.event.created && !github.event.deleted &&
+      github.event.before == '0000000000000000000000000000000000000000' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      TRIAL: 'A1'
+      FIXED_SHA: '8501f3c7bede3d5eb5159fb110212ff5fc91ea20'
+      FIXED_TREE: 'cd0f67dfc61027292829a71528fc06729c0fad34'
+      SCRIPT_BLOB: 'dbcde4b5d3fd37ecfadbd32d46ef2f5f9b1976c3'
+    steps: &suite
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.FIXED_SHA }}
+          persist-credentials: false
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+
+      - name: Validate M01 Skin identity owner
+        run: node tools/validate-skin-identities.mjs
+
+      - name: Test M01 Skin identity failure boundaries
+        run: node tools/test-skin-identities.mjs
+
+      - name: Validate M02 Skin-to-Hero ownership
+        run: node tools/validate-skin-hero-relations-m02.mjs
+
+      - name: Test M02 Skin-to-Hero ownership failure boundaries
+        run: node tools/test-skin-hero-relations-m02.mjs
+
+      - name: Validate M02 Skin source array positions
+        run: node tools/validate-skin-source-orders-m02.mjs
+
+      - name: Test M02 Skin source array position failure boundaries
+        run: node tools/test-skin-source-orders-m02.mjs
+
+      - name: Validate M03 Skin Generated consumer
+        run: node tools/validate-skin-generated.mjs
+
+      - name: Test M03 Skin Generated consumer failure boundaries
+        run: node tools/test-skin-generated.mjs
+
+      - name: Set up Python for Skin fullart Asset validation
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.16'
+
+      - name: Install Skin fullart image validator dependency
+        run: python -m pip install Pillow==13.0.0
+
+      - name: Validate M04 Skin fullart Assets
+        run: python tools/validate-skin-fullart-m04.py
+
+      - name: Test M04 Skin fullart Asset failure boundaries
+        run: python tools/test-skin-fullart-m04.py
+
+      - name: Validate M04 Skin fullart presentation contract
+        run: node tools/validate-skin-fullart-presentation-m04.mjs
+
+      - name: Test M04 Skin fullart presentation failure boundaries
+        run: node tools/test-skin-fullart-presentation-m04.mjs
+
+      - name: Validate M05-C Skin 601 independent admission and internal Consumer
+        run: node tools/validate-skin-admission-m05-c.mjs
+      - name: Test M05-C Skin 601 admission failure boundaries
+        run: node tools/test-skin-admission-m05-c.mjs
+
+      - name: Validate Skin 3701 independent semantic admission
+        run: node tools/validate-skin-admission-3701.mjs
+      - name: Test Skin 3701 admission failure boundaries
+        run: node tools/test-skin-admission-3701.mjs
+
+      - name: Generate M05-G dynamic Skin projections
+        run: node tools/generate-skin-m05-g.mjs
+
+      - name: Fail if committed M05-G projections were stale
+        run: git diff --exit-code -- generated/skin-consumer-composed-m05-g.v1.json generated/skin-consumer-public-m05-g.v1.json generated/skin-assets-public-m05-g.v1.json
+
+      - name: Validate M05-G composition, Asset Registry and publication intersection
+        run: node tools/validate-skin-m05-g.mjs
+
+      - name: Test M05-G composition and approval failure boundaries
+        run: node tools/test-skin-m05-g.mjs
+
+      - name: Validate M06 Hero 6 Skin 602-606 semantic admissions
+        run: node tools/validate-skin-admission-m06.mjs
+      - name: Test M06 Hero 6 semantic admission failure boundaries
+        run: node tools/test-skin-admission-m06.mjs
+
+      - name: Validate M05-D Skin 601 Fullart Asset Admission
+        run: python tools/validate-skin-fullart-m05-d.py
+
+      - name: Test M05-D Skin 601 Asset Admission failure boundaries
+        run: python tools/test-skin-fullart-m05-d.py
+
+      - name: Validate M06 Hero 6 Skin Fullart Asset Admission
+        run: python tools/validate-skin-fullart-m06.py
+      - name: Test M06 Fullart Asset Admission failure boundaries
+        run: python tools/test-skin-fullart-m06.py
+      - name: Validate Skin 3701 private Fullart Asset Admission
+        run: python tools/validate-skin-fullart-m07.py
+      - name: Test Skin 3701 Fullart Asset Admission failure boundaries
+        run: python tools/test-skin-fullart-m07.py
+
+      - name: Validate M05-E Skin publication and Hero Fullart
+        run: node tools/validate-skin-publication-m05-e.mjs
+
+      - name: Test M05-E publication path and approval failure boundaries
+        run: node tools/test-skin-publication-m05-e.mjs
+
+      - name: Validate M06 Skin 602-606 Publication Approval and Fullart projection
+        run: node tools/validate-skin-publication-m06-e.mjs
+      - name: Test M06 Skin 602-606 Publication failure boundaries
+        run: node tools/test-skin-publication-m06-e.mjs
+
+      - name: Validate Skin 3701 Publication Approval and Hero Fullart
+        run: node tools/validate-skin-publication-m07.mjs
+      - name: Test Skin 3701 Publication failure boundaries
+        run: node tools/test-skin-publication-m07.mjs
+
+      - name: Test read-only Skin Source Snapshot change classification
+        run: node tools/test-skin-source-diff-m05-g.mjs
+
+      - name: Test static resource cache-key contract
+        run: node tools/test-app-cache-key.mjs
+
+      - name: Validate static resource cache-key contract
+        run: node tools/validate-app-cache-key.mjs
+
+      - name: Test Hosted Browser QA infrastructure contracts
+        run: node tools/test-hosted-browser-qa.mjs --self-test
+
+      - name: Test hosted mobile Touch QA failure boundaries
+        run: node tools/test-hosted-browser-touch.mjs --self-test
+
+      - name: Validate Hero presentation slice
+        run: node tools/validate.mjs
+
+      - name: Validate approved Hero Index Consumer
+        run: node tools/validate-hero-index.mjs
+
+      - name: Test Hero Index approval and Generated failure boundaries
+        run: node tools/test-hero-index.mjs
+
+      - name: Validate Hero Full Detail population migration contract
+        run: node tools/validate-hero-full-detail-population-migration.mjs
+
+      - name: Test Hero Full Detail population migration contract boundaries
+        run: node tools/test-hero-full-detail-population-migration.mjs
+
+      - name: Validate Hero 15 Portrait Canonical Reference admission
+        run: node tools/validate-hero-15-portrait-canonical-reference.mjs
+
+      - name: Test Hero 15 Portrait Canonical Reference boundaries
+        run: node tools/test-hero-15-portrait-canonical-reference.mjs
+
+      - name: Validate Hero 15 Full Detail record field candidate
+        run: node tools/validate-hero-15-full-detail-record-field-candidate.mjs
+
+      - name: Test Hero 15 Full Detail record field candidate boundaries
+        run: node tools/test-hero-15-full-detail-record-field-candidate.mjs
+
+      - name: Validate Hero 15 Full Detail migration readiness
+        run: node tools/validate-hero-15-full-detail-migration-readiness.mjs
+
+      - name: Test Hero 15 Full Detail migration readiness boundaries
+        run: node tools/test-hero-15-full-detail-migration-readiness.mjs
+
+      - name: Validate Full Detail portrait projection contract
+        run: node tools/validate-full-detail-portrait-projection.mjs
+
+      - name: Test Full Detail portrait projection boundaries
+        run: node tools/test-full-detail-portrait-projection.mjs
+
+      - name: Validate Full Detail public population projection boundary
+        run: node tools/validate-full-detail-public-population.mjs
+
+      - name: Test Full Detail public population projection boundaries
+        run: node tools/test-full-detail-public-population.mjs
+
+      - name: Validate Hero 15 Soldier Command base modifiers
+        run: node tools/validate-hero-15-soldier-command-base.mjs
+
+      - name: Test Hero 15 Soldier Command base boundaries
+        run: node tools/test-hero-15-soldier-command-base.mjs
+
+      - name: Validate Hero 15 Soldier Command bond contribution
+        run: node tools/validate-hero-15-soldier-command-bond-contribution.mjs
+
+      - name: Test Hero 15 Soldier Command bond contribution boundaries
+        run: node tools/test-hero-15-soldier-command-bond-contribution.mjs
+
+      - name: Validate Hero 15 Full Detail Publication contract
+        run: node tools/validate-hero-15-full-detail-publication.mjs
+
+      - name: Test Hero 15 Full Detail Publication contract boundaries
+        run: node tools/test-hero-15-full-detail-publication.mjs
+
+      - name: Validate Hero 15 source-native profile CV internal claim
+        run: node tools/validate-hero-15-profile-cv-internal.mjs
+
+      - name: Test Hero 15 profile CV internal claim boundaries
+        run: node tools/test-hero-15-profile-cv-internal.mjs
+
+      - name: Test Hero JobLevel raw stats
+        run: node tools/test-hero-job-level-raw-stats.mjs
+
+      - name: Test Normal Job mastery raw rewards
+        run: node tools/test-normal-job-mastery-rewards-raw.mjs
+
+      - name: Test Hero 15 Job Tree internal boundaries
+        run: node tools/test-hero-15-job-tree-internal.mjs
+
+      - name: Validate Hero 15 Job advancement relations
+        run: node tools/validate-hero15-job-advancement.mjs
+
+      - name: Test Hero 15 Job advancement failure boundaries
+        run: node tools/test-hero15-job-advancement.mjs
+
+      - name: Validate Faction identity owner
+        run: node tools/validate-faction-identities.mjs
+
+      - name: Validate Hero-Faction relation owner
+        run: node tools/validate-hero-faction-relations.mjs
+
+      - name: Validate Faction Korean localization
+        run: node tools/validate-faction-ko-localization.mjs
+
+      - name: Test Faction Korean localization
+        run: node tools/test-faction-ko-localization.mjs
+
+      - name: Validate Production identity owner
+        run: node tools/validate-production-identities.mjs
+
+      - name: Test Production identity owner
+        run: node tools/test-production-identities.mjs
+
+      - name: Validate Production Korean localization
+        run: node tools/validate-production-ko-localization.mjs
+
+      - name: Test Production Korean localization
+        run: node tools/test-production-ko-localization.mjs
+
+      - name: Validate Hero-Production relation owner
+        run: node tools/validate-hero-production-relations.mjs
+
+      - name: Test Hero-Production relation owner
+        run: node tools/test-hero-production-relations.mjs
+
+      - name: Test Hero search presentation and hidden-target navigation
+        run: node tools/test-hero-search-presentation.mjs
+
+      - name: Test Hero Index search and presentation regressions
+        run: node tools/test-hero-index-presentation.mjs
+
+      - name: Validate Hero Talent star-skill relations
+        run: node tools/validate-hero-talent-star-skills.mjs
+
+      - name: Test Hero Talent star-skill relation admission
+        run: node tools/test-hero-talent-star-skills.mjs
+
+      - name: Validate scoped Skill identity and source details
+        run: node tools/validate-skill-identities.mjs
+
+      - name: Test scoped Skill identity admission
+        run: node tools/test-skill-identities.mjs
+
+      - name: Validate Hero 15 direct and JobLevel Skill references
+        run: node tools/validate-hero15-skill-references.mjs
+
+      - name: Test Hero 15 Skill reference semantic boundaries
+        run: node tools/test-hero15-skill-references.mjs
+
+      - name: Test Hero 15 Skill Detail internal projection boundaries
+        run: node tools/test-hero-15-skill-detail-internal.mjs
+
+      - name: Validate Hero 15 source-native Fetter references
+        run: node tools/validate-hero15-fetter-references.mjs
+
+      - name: Test Hero 15 Fetter reference semantic boundaries
+        run: node tools/test-hero15-fetter-references.mjs
+
+      - name: Validate Hero 15 Heart Fetter raw conditions
+        run: node tools/validate-hero15-heart-fetter-raw-conditions.mjs
+
+      - name: Test Hero 15 Heart Fetter raw-condition semantic boundaries
+        run: node tools/test-hero15-heart-fetter-raw-conditions.mjs
+
+      - name: Validate Hero Talent Korean localization
+        run: node tools/validate-hero-talent-localizations-ko.mjs
+
+      - name: Test Hero Talent Korean localization admission
+        run: node tools/test-hero-talent-localizations-ko.mjs
+
+      - name: Test Hero Talent presentation
+        run: node tools/test-hero-talent-presentation.mjs
+
+      - name: Build static site
+        run: node tools/build.mjs
+
+      - name: Test public artifact allowlist and publication gates
+        run: |
+          python -I -u - <<'BENCH442'
+          import json, re, hashlib
+          def check(ok,why):
+              if not ok: raise ValueError(why)
+          def enc(x):return json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def canonical(text,root):
+              lines=text.splitlines(keepends=True)
+              check(text.endswith('\n') and '\r' not in text,'output framing')
+              positions=[];site=0
+              for i,line in enumerate(lines):
+                  if line.startswith('Static build: PASS ('):
+                      check(line.startswith('Static build: PASS ('+root+'/site;'),'unexpected site')
+                      lines[i]=line.replace(root+'/site;', '<TEMP>/site;',1);site+=1
+                  if line.startswith('Hero 15 Fetter ') and not line.startswith('Hero 15 Fetter raw details:'): positions.append(i)
+              check(site==2 and len(positions)==10,'site or Fetter group count')
+              order=[]
+              for start in (positions[0],positions[5]):
+                  block=lines[start:start+5]
+                  check(all(x.startswith('Hero 15 Fetter ') for x in block),'noncontiguous group')
+                  order.append([sorted(block).index(x) for x in block])
+                  lines[start:start+5]=sorted(block)
+              return sha(''.join(lines).encode()),order
+          def evidence(arm,rec,root,names):
+              direct=rec['direct']; calls=rec['calls']; isA=arm=='A'
+              check(len(calls)==(996 if isA else 894) and len(direct)==(0 if isA else 51),'counts')
+              keep=[]; rows=[]
+              for i,x in enumerate(calls):
+                  check(x['signal'] is None and x['exit']==int(i>=2) and ((x['first'] is None)==(i<2)),'CLI status')
+                  if x.get('name') in names:
+                      check(isA and x['expected']==x['first'] and x['first'].startswith('AssertionError [ERR_ASSERTION]: '),'A first diagnostic')
+                      rows.append([x['name'],x['mode'],x['first']])
+                  else:
+                      for k in ('expected','first'):
+                          if not x.get(k):continue
+                          x[k]=re.sub(re.escape(root)+r'/(keys-[^/\n]+-|icons-|lance-json-missing-)[a-zA-Z0-9]{6}/',r'<TEMP>/\1<ID>/',x[k])
+                      keep.append(x)
+              check(len(keep)==894 and all(sum(x['mode']==m for x in keep)==447 for m in ('--output-dir','--verify-dir')),'retained')
+              if not isA:
+                  check(sum(d['fromPackage'] for d in direct)==19,'source/package')
+                  for d in direct:
+                      check(d['expected']==d['actual'] and d['code']=='ERR_ASSERTION','B first diagnostic')
+                      rows.extend([[d['name'],m,d['actual']] for m in ('--output-dir','--verify-dir')])
+              check([[n,m] for n,m,_ in rows]==[[n,m] for n in names for m in ('--output-dir','--verify-dir')],'diagnostic order')
+              return dict(retained=sha(enc(keep)),errors=sha(enc(rows)),direct=sha(enc(direct)))
+
+          expected={"A":{"direct":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","errors":"cdad44b6f23bcba0e66ccf67e4ffcdef000541c192636cd50c03e13a2918f267","package":"ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c","retained":"46ee6c9a244bfa362b7e8e331757337b70a65322c9fa9a68e65344e719f2a3c3","stdout":"cf9c06fe03eb32b7062bd583e1ded99025521ff3e538c80c3e283a9200d56d82"},"B":{"direct":"6a1e8a1fe05a63279541b66d38de2f7c97d55879b11dd0b0bf64a7c8c628c8dc","errors":"cdad44b6f23bcba0e66ccf67e4ffcdef000541c192636cd50c03e13a2918f267","package":"ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c","retained":"46ee6c9a244bfa362b7e8e331757337b70a65322c9fa9a68e65344e719f2a3c3","stdout":"2f870000df11319c344daaa3dd8af2b6a913d1a3d7b3b08548d76a9f9bead6b4"}}
+          names=['10418 decision description', '10418 decision other Hero', '10418 decision other Skill', '10418 package row order', '10418 package duplicate', '10418 package cooldownLabelKo', '10418 package distanceLabelKo', '10418 package areaLabelKo', '1641 grants a different skill', 'v4 decision Hero', 'v4 decision rows', 'v4 passive', 'v4 cooldown and duration exchanged', 'v4 faction omitted', 'v4 non-stacking omitted', 'v4 unapproved percentage', 'v4 duplicate', 'v4 misordered rows', 'Skill 10305: Connection 165 [0] only', 'Skill 10105: Connection 164 [2] only', 'Skill 11819: Connection 164 [0] only', '1651 and 1653 acquisitions exchanged', 'new source descriptions exchanged', 'passive 10305 invalid TypeText', 'passive 10305 invalid CDText', 'passive 10105 invalid DistanceText', 'passive 10105 invalid RangeText', 'v3 decision admits 10418', 'v3 decision admits 11819', 'defense threat decision omits 행동 종료 시', 'defense threat decision omits 1턴 지속', 'v3 passive area published', '10403 direct reference missing', '5025 substituted with direct acquisition', '10303 JobLevels_ID index changed', '10403 and 5025 cooldowns exchanged', 'Skill 5025 invalid TypeText', 'Skill 10303 invalid TypeText', 'Skill 10403 invalid DistanceText', 'Skill 10303 invalid CDText', 'v2 decision path', 'v2 decision out of scope 10418', 'v2 decision wind area label', 'v2 iconPath', 'v2 passive cooldown', 'v2 heal lacks cooldown', 'v2 altered description', 'ordinary GotSkill_ID swapped', 'ordinary decision third skill', 'final ordinary third skill', 'final ordinary iconPath']
+          messages=['AssertionError [ERR_ASSERTION]: 10418 Korean display decision or row order', 'AssertionError [ERR_ASSERTION]: 10418 boundary subject or source scope', 'AssertionError [ERR_ASSERTION]: JobLevel 1641 must grant Skill 11819', 'AssertionError [ERR_ASSERTION]: Lance Hero 16 direct skill or usable connection source mismatch', 'AssertionError [ERR_ASSERTION]: Lance ordinary Desc hash mismatch', 'AssertionError [ERR_ASSERTION]: Lance ordinary GotSkill_ID source mismatch', 'AssertionError [ERR_ASSERTION]: Lance ordinary Skill 10105 source metadata', 'AssertionError [ERR_ASSERTION]: Lance ordinary Skill 10303 source metadata', 'AssertionError [ERR_ASSERTION]: Lance ordinary Skill 10305 source metadata', 'AssertionError [ERR_ASSERTION]: Lance ordinary Skill 10403 source metadata', 'AssertionError [ERR_ASSERTION]: Lance ordinary Skill 5025 source metadata', 'AssertionError [ERR_ASSERTION]: Lance ordinary acquisition or metadata mismatch', 'AssertionError [ERR_ASSERTION]: Lance ordinary public row count', 'AssertionError [ERR_ASSERTION]: Lance ordinary public row fields', 'AssertionError [ERR_ASSERTION]: Lance ordinary public values', 'AssertionError [ERR_ASSERTION]: Lance ordinary publication scope mismatch', 'AssertionError [ERR_ASSERTION]: Lance ordinary v2 publication scope mismatch', 'AssertionError [ERR_ASSERTION]: Lance ordinary v3 publication scope mismatch', 'AssertionError [ERR_ASSERTION]: Lance v4 decision Hero', 'AssertionError [ERR_ASSERTION]: Lance v4 decision rows', 'AssertionError [ERR_ASSERTION]: Skill 10105 requires Connection 164 JobLevels_ID[2]=1643, found 1641', 'AssertionError [ERR_ASSERTION]: Skill 10303 requires Connection 165 JobLevels_ID[2]=1653, found undefined', 'AssertionError [ERR_ASSERTION]: Skill 10305 requires Connection 165 JobLevels_ID[0]=1651, found 1653', 'AssertionError [ERR_ASSERTION]: Skill 11819 requires Connection 164 JobLevels_ID[0]=1641, found 1643']
+          approved=[0, 1, 1, 13, 12, 13, 13, 13, 2, 18, 19, 14, 14, 14, 14, 14, 12, 14, 22, 20, 23, 5, 4, 8, 8, 6, 6, 17, 17, 17, 17, 13, 3, 11, 21, 9, 10, 7, 9, 7, 16, 16, 16, 13, 13, 13, 14, 5, 15, 12, 13]
+          observer='import { registerHooks } from \'node:module\';\nimport { readFileSync, writeFileSync, readdirSync } from \'node:fs\';\nimport { resolve, join } from \'node:path\';\nimport { pathToFileURL } from \'node:url\';\nimport { createHash } from \'node:crypto\';\nimport assert from \'node:assert/strict\';\nconst dir = process.env.PROBE_DIR;\nconst target = pathToFileURL(resolve(\'tools/test-build.mjs\')).href;\nconst calls=[], direct=[], samples=[];\nconst selected=new Set(JSON.parse(process.env.P442_NAMES));\nlet active, root, setupStart=0, setupMs=0;\n\nglobalThis.p442 = {\n  root(path){ root=path },\n  setup(){ setupStart=performance.now() },\n  enterDirect(){active.mode="direct"},\n  ready(){ setupMs=performance.now()-setupStart },\n  start(name){active={name,mode:"fixture"};return selected.has(name)?performance.now():null},\n  stop(name,t){active=null;if(t!==null)samples.push([name,performance.now()-t])},\n  cli(mode, result) {\n    const first = result.stderr?.split(\'\\n\').find(line => /^(?:[\\w.]*Error|Error)(?:\\s+\\[[^\\]]+\\])?: /.test(line));\n    active={name:active?.name,mode,index:calls.length};\n    calls.push({ mode, exit:result.status, signal:result.signal, first:first ?? null });\n  },\n  expect(name, expected) { Object.assign(calls.at(-1),{name,expected}); },\n  direct(name,file,fromPackage,expected,error) {\n    active={name,mode:"direct",index:direct.length};\n    direct.push({name,file,fromPackage,expected,actual:error.toString().split(\'\\n\')[0],code:error.code});\n  },\n  public(path) {\n    const rows=[];\n    function list(dir,relative=\'\') {\n      for (const entry of readdirSync(dir,{withFileTypes:true})) {\n        const file=join(dir,entry.name);\n        const key=relative+entry.name;\n        if (entry.isDirectory()) list(file,key+\'/\');\n        else {\n          assert.ok(entry.isFile());\n          const bytes=readFileSync(file);\n          rows.push([key,bytes.length,createHash(\'sha256\').update(bytes).digest(\'hex\')]);\n        }\n      }\n    }\n    list(path);\n    rows.sort((a,b)=>a[0].localeCompare(b[0],\'en\'));\n    assert.equal(rows.length,78);\n    writeFileSync(join(process.env.PROBE_DIR,\'public.json\'),JSON.stringify(rows));\n  },\n};\nprocess.on(\'exit\',()=>writeFileSync(join(dir,\'evidence.json\'),JSON.stringify({calls,direct,samples,setupMs,root,active})));\nregisterHooks({load(url,context,next) {\n  const loaded=next(url,context);\n  if (url!==target) return loaded;\n  let source=loaded.source.toString();\n  function change(from,to) {\n    assert.equal(source.split(from).length,2,from);\n    source=source.replace(from,()=>to);\n  }\n  change(\'    assert.ifError(result.error);\',\'    globalThis.p442.cli(mode, result);\\n    assert.ifError(result.error);\');\n  change("      assert.ok(result.stderr.split(\'\\\\n\').includes(test.error(path)), result.stderr);",\n    "      globalThis.p442.expect(test.name, test.error(path));\\n      assert.ok(result.stderr.split(\'\\\\n\').includes(test.error(path)), result.stderr);");\n  change("const output = join(temp, \'site\');","globalThis.p442.root(temp);\\nconst output = join(temp, \'site\');");\n  change(\'  for (const test of cases) {\',\'  for (const test of cases) {\\n    const tick442=globalThis.p442.start(test.name);\');\n  const endLoop=source.indexOf(\'      await rm(fixture, { recursive: true });\\n    }\\n  }\',source.indexOf(\'const tick442=\'));\n  assert.ok(endLoop>0 && endLoop<source.indexOf(\'  for (const file of [lanceTalentPublic,\'));\n  const i=source.indexOf(\'\\n  }\',endLoop);\n  source=source.slice(0,i)+\'\\n    globalThis.p442.stop(test.name,tick442);\'+source.slice(i);\n  if (source.includes(\'const directOrdinaryCases\')) {\n    change(\'      await checkOrdinaryCase(test);\',\'      globalThis.p442.enterDirect();\\n      await checkOrdinaryCase(test);\');\n    change(\'  const directOrdinaryCases =\',\'  globalThis.p442.setup();\\n  const directOrdinaryCases =\');\n    change(\'  for (const test of cases) {\',\'  globalThis.p442.ready();\\n  for (const test of cases) {\');\n    change("      console.log(\'Hero detail ordinary contract: rejected \' + test.name);","      console.log(\'Hero detail ordinary contract: rejected \' + test.name);\\n      globalThis.p442.stop(test.name,tick442);");\n    change(\'const expectedError = error => error instanceof assert.AssertionError\',\n      \'const expectedError = error => (globalThis.p442.direct(test.name, file, Boolean(test.finalFile), test.error(file), error), error) instanceof assert.AssertionError\');\n  }\n  change(\'  await buildSite({ verifyDir: output });\',\'  await buildSite({ verifyDir: output });\\n  globalThis.p442.public(output);\');\n  return {...loaded,source};\n}});\n'
+          from pathlib import Path
+          import os,platform,tempfile,time,subprocess,sys
+          env=os.environ
+          arm=env['TRIAL'][0]
+          def cmd(*a):return subprocess.check_output(a,text=True).strip()
+          def rev(ref):return cmd('git','rev-parse',ref)
+          check(rev('HEAD')==env['FIXED_SHA'] and rev('HEAD^{tree}')==env['FIXED_TREE'],'wrong checkout')
+          check(rev('HEAD:tools/test-build.mjs')==env['SCRIPT_BLOB'] and not cmd('git','status','--porcelain','--untracked-files=all'),'source drift')
+          check(cmd('node','-v')=='v22.23.5' and platform.python_version()=='3.12.16','toolchain drift')
+          host=[env['ImageOS'],env['ImageVersion'],platform.release(),platform.machine(),cmd('nproc'),next(x.split(':',1)[1].strip() for x in Path('/proc/cpuinfo').read_text().splitlines() if x.startswith('model name')),cmd('stat','-f','-c','%T','/tmp'),cmd('node','-v'),platform.python_version()]
+          check(not env.get('NODE_OPTIONS'),'unexpected Node options')
+          def failinfo(p,rec,stage,detail):
+              calls=rec.get('calls',[]);direct=rec.get('direct',[])
+              out=dict(check=stage,trial=env['TRIAL'],exit=p.returncode,stderr_bytes=len(p.stderr),
+                       calls=[996 if arm=='A' else 894,len(calls)],direct=[0 if arm=='A' else 51,len(direct)],
+                       lines=[1038 if arm=='A' else 987,len(p.stdout.splitlines())],**detail)
+              def record(key,line):
+                  if not line:return
+                  kind=line.split(':',1)[0]
+                  out[key+'_sha']=sha(line.encode())
+                  out[key]=line if line in messages else (kind if kind in ('Error','SyntaxError','TypeError','ReferenceError','RangeError','AssertionError [ERR_ASSERTION]') else 'unlisted')
+              stderr=p.stderr.decode(errors='replace').splitlines()
+              record('suite_first',next((l for l in stderr if re.match(r'^\w*Error[: ]',l)),next((l for l in stderr if l.strip()),'')))
+              active=(rec.get('active') or {}) if p.returncode else {}
+              mode=active.get('mode')
+              name=active.get('name')
+              idx=None
+              row={}
+              for j,x in enumerate(calls):
+                  if x['signal'] is not None or x['exit']!=int(j>=2) or (x.get('name') in names and x.get('first')!=messages[approved[names.index(x['name'])]]):
+                      idx,row,mode,name=j,x,x['mode'],x.get('name') or (name if active.get('index')==j and mode==x['mode'] else None)
+                      break
+              for j,x in enumerate(direct):
+                  if x['name'] in names and (x['code']!='ERR_ASSERTION' or x['actual']!=messages[approved[names.index(x['name'])]]):
+                      idx,row,mode,name=j,x,'direct',x['name']
+                      break
+              if idx is None:
+                  if mode in ('fixture','direct') and active.get('index') is None and name in names:
+                      out.update(context_case=name,context_mode=mode)
+                  return out
+              if name in names:
+                  out.update(case=name,want=messages[approved[names.index(name)]])
+              elif name:out['case_sha']=sha(enc(name))
+              if mode in ('--output-dir','--verify-dir','direct','fixture'):out['mode']=mode
+              if type(idx)==int:out['ordinal']=idx+1
+              if mode in ('--output-dir','--verify-dir'):
+                  out['child_exit']=row['exit'] if type(row.get('exit'))==int else None
+                  if row.get('signal'):out['signal']='other'
+              if row.get('signal') in ('SIGINT','SIGTERM','SIGKILL','SIGABRT','SIGSEGV'):out['signal']=row['signal']
+              if mode=='direct':record('direct_first',row.get('actual'))
+              else:record('child_first',row.get('first'))
+              return out
+          def report(p,rec,stage,detail):
+              try:
+                  line=enc(failinfo(p,rec,stage,detail))
+                  if len(line)>1500:raise ValueError()
+              except Exception:
+                  line=enc(dict(check=stage,exit=p.returncode,stderr_bytes=len(p.stderr),**detail))
+              print('P442_FAIL',line.decode(),flush=True)
+          with tempfile.TemporaryDirectory(dir=env['RUNNER_TEMP']) as d:
+              folder=Path(d); hook=folder/'observe.mjs'; hook.write_text(observer)
+              start=time.monotonic_ns()
+              p=subprocess.run(['node','--import',str(hook),'tools/test-build.mjs'],env=dict(env,PROBE_DIR=d,P442_NAMES=enc(names).decode()),stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+              ns=time.monotonic_ns()-start
+              stage='evidence'; rec={}; detail={}
+              try:
+                  rec=json.loads((folder/'evidence.json').read_bytes())
+                  stage='suite exit or stderr'
+                  check(p.returncode==0 and not p.stderr,stage)
+                  root=rec['root']
+                  stage='cleanup'
+                  check(re.fullmatch(r'.*/public-build-test-[A-Za-z0-9]{6}',root) and Path(root).parent==Path(tempfile.gettempdir()) and not Path(root).exists(),stage)
+                  stage='CLI or direct evidence'
+                  proof=evidence(arm,rec,root,names)
+                  stage='stdout framing'
+                  proof['stdout'],order=canonical(p.stdout.decode(),root)
+                  stage='public manifest'
+                  proof['package']=sha((folder/'public.json').read_bytes())
+                  for key in ('errors','direct','retained','stdout','package'):
+                      stage=key
+                      if proof[key]!=expected[arm][key]:
+                          detail=dict(expected=expected[arm][key],actual=proof[key])
+                          raise ValueError()
+                  check(proof==expected[arm],'digest set')
+                  stage='51 timers'
+                  check([x[0] for x in rec['samples']]==names and all(x[1]>0 for x in rec['samples']),stage)
+                  ms=rec['setupMs']+sum(x[1] for x in rec['samples'])
+                  stage='clock'
+                  check(0<ms<ns/1e6 and ((rec['setupMs']==0)==(arm=='A')),stage)
+              except Exception as exc:
+                  if type(exc)==ValueError and str(exc) in ('counts','CLI status','A first diagnostic','retained','source/package','B first diagnostic','diagnostic order','digest set'):
+                      stage=str(exc)
+                  report(p,rec,stage,detail)
+                  raise SystemExit(1) from None
+              sys.stdout.buffer.write(p.stdout);sys.stdout.flush()
+              print('P442_MS',enc(rec['samples']).decode())
+              print('P442_RESULT',enc(dict(trial=env['TRIAL'],commit=env['FIXED_SHA'],tree=env['FIXED_TREE'],head=env['GITHUB_SHA'],run=env['GITHUB_RUN_ID'],attempt=env['GITHUB_RUN_ATTEMPT'],host=host,proof=proof,raw_sha=sha(p.stdout),order=order,ns=ns,ms=ms,setup=rec['setupMs'])).decode())
+          BENCH442
+
+      - name: Validate Job glossary presentation
+        run: node tools/validate-job-glossary.mjs
+
+      - name: Test Job glossary presentation
+        run: node tools/test-job-glossary.mjs
+
+      - name: Validate SP Soldier generated presentation
+        run: node tools/validate-sp-soldier-presentation.mjs
+
+      - name: Test SP Soldier presentation regressions
+        run: node tools/test-sp-soldier-presentation.mjs
+
+      - name: Validate NORMAL Soldier generated presentation
+        run: node tools/validate-normal-soldier-presentation.mjs
+
+      - name: Test NORMAL Soldier presentation regressions
+        run: node tools/test-normal-soldier-presentation.mjs
+
+      - name: Validate Soldier TrainingTech presentation proposal
+        run: node tools/validate-soldier-training-tech-presentation.mjs
+
+      - name: Test Soldier TrainingTech presentation scope and runtime gate
+        run: node tools/test-soldier-training-tech-presentation.mjs
+
+      - name: Test Hero and Job relations
+        run: node tools/test-job-validation.mjs
+
+      - name: Validate Job localization
+        run: node tools/validate-job-localization.mjs
+
+      - name: Test Job localization
+        run: node tools/test-job-localization-validation.mjs
+
+      - name: Test SP Job source preservation
+        run: node tools/test-sp-job-source-validation.mjs
+
+      - name: Test SP Job namespace evidence
+        run: node tools/test-sp-job-namespace-evidence.mjs
+
+      - name: Test Hero semantic canonicals
+        run: node tools/test-hero-semantic-canonicals.mjs
+
+      - name: Validate additive Hero portrait expansion
+        run: node tools/validate-hero-portrait-expansion.mjs
+
+      - name: Test additive Hero portrait expansion
+        run: node tools/test-hero-portrait-expansion.mjs
+
+      - name: Validate Hero 15 internal portrait asset admission
+        run: node tools/validate-hero-15-portrait-admission.mjs
+
+      - name: Test Hero 15 internal portrait asset admission
+        run: node tools/test-hero-15-portrait-admission.mjs
+
+
+      - name: Validate Hero Korean localization
+        run: node tools/validate-hero-ko-localization.mjs
+
+      - name: Test Hero Korean localization
+        run: node tools/test-hero-ko-localization.mjs
+
+      - name: Test Soldier identity
+        run: node tools/test-soldier-identity.mjs
+
+      - name: Validate NORMAL Soldier base stats
+        run: node tools/validate-normal-soldier-base-stats.mjs
+
+      - name: Test NORMAL Soldier base stats
+        run: node tools/test-normal-soldier-base-stats.mjs
+
+      - name: Validate Soldier BF_MovePoint facts
+        run: node tools/validate-soldier-bf-move-points.mjs
+
+      - name: Test Soldier BF_MovePoint validation and migration scope
+        run: node tools/test-soldier-bf-move-points.mjs
+
+      - name: Validate NORMAL Soldier Korean localization
+        run: node tools/validate-normal-soldier-ko-localization.mjs
+
+      - name: Test NORMAL Soldier Korean localization
+        run: node tools/test-normal-soldier-ko-localization.mjs
+
+
+      - name: Test Hero-Soldier direct-source validation
+        run: node tools/test-hero-soldier-direct-source.mjs
+
+      - name: Validate Hero 15 Soldier internal projection
+        run: node tools/validate-hero-15-soldier-internal.mjs
+
+      - name: Test Hero 15 Soldier internal projection boundaries
+        run: node tools/test-hero-15-soldier-internal.mjs
+
+      - name: Validate Hero-Soldier generated presentation
+        run: node tools/validate-hero-soldier-presentation.mjs
+
+      - name: Test Hero-Soldier generated presentation regressions
+        run: node tools/test-hero-soldier-presentation.mjs
+
+      - name: Test Soldier-to-Hero navigation and exact pair parity
+        run: node tools/test-soldier-hero-navigation.mjs
+
+      - name: Test SP-to-NORMAL Soldier navigation and exact pair parity
+        run: node tools/test-sp-normal-soldier-navigation.mjs
+
+      - name: Test Hero-to-Soldier navigation and exact pair parity
+        run: node tools/test-hero-soldier-navigation.mjs
+
+      - name: Test NORMAL and SP Soldier search and filtered navigation
+        run: node tools/test-soldier-search-presentation.mjs
+
+      - name: Test SP Soldier relations
+        run: node tools/test-sp-soldier-relation.mjs
+
+      - name: Test SP Soldier base stats
+        run: node tools/test-sp-soldier-base-stats.mjs
+
+      - name: Test SP Soldier Korean localization
+        run: node tools/test-sp-soldier-ko-localization.mjs
+
+      - name: Validate Soldier provenance integrity
+        run: node tools/validate-soldier-provenance.mjs
+
+      - name: Test Soldier provenance integrity
+        run: node tools/test-soldier-provenance.mjs
+
+      - name: Validate Soldier raw growth stats
+        run: node tools/validate-soldier-raw-growth-stats.mjs
+
+      - name: Test Soldier raw growth stats admission
+        run: node tools/test-soldier-raw-growth-stats.mjs
+
+      - name: Validate Soldier raw Skills_ID references
+        run: node tools/validate-soldier-raw-skill-references.mjs
+
+      - name: Test Soldier raw Skills_ID reference admission
+        run: node tools/test-soldier-raw-skill-references.mjs
+
+      - name: Validate Soldier-to-Skill direct relations
+        run: node tools/validate-soldier-skill-relations.mjs
+
+      - name: Test Soldier-to-Skill direct relation admission
+        run: node tools/test-soldier-skill-relations.mjs
+
+      - name: Validate Soldier Skill Target source evidence
+        run: node tools/validate-soldier-skill-target-source-evidence.mjs
+
+      - name: Test Soldier Skill Target source evidence
+        run: node tools/test-soldier-skill-target-source-evidence.mjs
+
+      - name: Validate Soldier TrainingTech description claims
+        run: node tools/validate-soldier-training-tech-descriptions.mjs
+
+      - name: Test Soldier TrainingTech description claim boundaries
+        run: node tools/test-soldier-training-tech-descriptions.mjs
+
+      - name: Validate Soldier TrainingTech 223 raw costs
+        run: node tools/validate-soldier-training-tech-level-costs.mjs
+
+      - name: Test Soldier TrainingTech 223 raw cost admission
+        run: node tools/test-soldier-training-tech-level-costs.mjs
+
+      - name: Validate TrainingTech raw SoldierSkill fields
+        run: node tools/validate-training-tech-raw-soldier-skill-fields.mjs
+
+      - name: Test TrainingTech raw SoldierSkill field admission
+        run: node tools/test-training-tech-raw-soldier-skill-fields.mjs
+
+      - name: Validate General SSR Equipment identity
+        run: node tools/validate-general-ssr-equipment-identity.mjs
+
+      - name: Test General SSR Equipment identity
+        run: node tools/test-general-ssr-equipment-identity.mjs
+
+      - name: Test General SSR Equipment increment screening boundaries
+        run: node tools/test-general-ssr-equipment-increment.mjs
+
+      - name: Generate approved General SSR public consumer
+        run: node tools/generate.mjs
+
+      - name: Generate approved Hero 15 Talent public consumer
+        run: node tools/generate-hero-15-talent-publication.mjs
+
+      - name: Fail if Generated artifacts are stale after generation
+        run: git diff --exit-code -- generated
+
+      - name: Validate approved General SSR publication
+        run: node tools/validate-general-ssr-equipment-publication.mjs
+
+      - name: Test approved General SSR publication boundaries
+        run: node tools/test-general-ssr-equipment-publication.mjs
+
+      - name: Validate General SSR Equipment Korean localization
+        run: node tools/validate-general-ssr-equipment-ko-localization.mjs
+
+      - name: Test General SSR Equipment Korean localization
+        run: node tools/test-general-ssr-equipment-ko-localization.mjs
+
+      - name: Validate Exclusive Equipment identity
+        run: node tools/validate-exclusive-equipment-identity.mjs
+
+      - name: Test Exclusive Equipment identity negatives
+        run: node tools/test-exclusive-equipment-identity.mjs
+
+      - name: Test Exclusive Equipment incremental candidate screening
+        run: node tools/test-exclusive-equipment-increment.mjs
+
+      - name: Validate Exclusive Equipment Korean localization
+        run: node tools/validate-exclusive-equipment-ko-localization.mjs
+
+      - name: Test Exclusive Equipment Korean localization
+        run: node tools/test-exclusive-equipment-ko-localization.mjs
+
+      - name: Validate Exclusive Equipment presentation consumer
+        run: node tools/validate-exclusive-equipment-presentation.mjs
+
+      - name: Test Exclusive Equipment presentation regressions
+        run: node tools/test-exclusive-equipment-presentation.mjs
+
+      - name: Validate Hero-Exclusive Equipment relations
+        run: node tools/validate-hero-exclusive-equipment-relations.mjs
+
+      - name: Test Hero-Exclusive Equipment relation admission
+        run: node tools/test-hero-exclusive-equipment-relations.mjs
+
+      - name: Validate Exclusive Equipment Hero Navigation publication
+        run: node tools/validate-exclusive-equipment-hero-navigation.mjs
+
+      - name: Test Exclusive Equipment Hero Navigation boundaries
+        run: node tools/test-exclusive-equipment-hero-navigation.mjs
+
+      - name: Validate Hero 15 Minimal Detail publication
+        run: node tools/validate-hero-15-minimal-detail.mjs
+
+      - name: Test Hero 15 Minimal Detail boundaries
+        run: node tools/test-hero-15-minimal-detail.mjs
+
+      - name: Validate Hero 15 Fetter raw details
+        run: node tools/validate-hero15-fetter-raw-details.mjs
+
+      - name: Test Hero 15 Fetter raw detail failure boundaries
+        run: node tools/test-hero15-fetter-raw-details.mjs
+
+      - name: Validate Hero 15 Heart Fetter raw details
+        run: node tools/validate-hero15-heart-fetter-raw-details.mjs
+
+      - name: Test Hero 15 Heart Fetter raw detail failure boundaries
+        run: node tools/test-hero15-heart-fetter-raw-details.mjs
+
+      - name: Validate Hero 15 Fetter material endpoints and gold locators
+        run: node tools/validate-hero15-fetter-material-relations.mjs
+
+      - name: Test Hero 15 Fetter material relation boundaries
+        run: node tools/test-hero15-fetter-material-relations.mjs
+
+      - name: Test Hero 16 Fetter 74/75 internal raw materials
+        run: node tools/test-hero16-fetter-74-75-materials-internal.mjs
+
+      - name: Validate Hero 15 Fetter SkillInfo level locators
+        run: node tools/validate-hero15-fetter-skill-references.mjs
+
+      - name: Test Hero 15 Fetter Skill reference boundaries
+        run: node tools/test-hero15-fetter-skill-references.mjs
+
+      - name: Validate Hero 15 Fetter condition type references
+        run: node tools/validate-hero15-fetter-condition-type-references.mjs
+
+      - name: Test Hero 15 Fetter condition type boundaries
+        run: node tools/test-hero15-fetter-condition-type-references.mjs
+
+      - name: Validate Hero 15 Fetter Reward GoodsType references
+        run: node tools/validate-hero15-fetter-reward-type-references.mjs
+
+      - name: Test Hero 15 Fetter Reward type boundaries
+        run: node tools/test-hero15-fetter-reward-type-references.mjs
+
+      - name: Test Hero 15 Fetter internal Consumer boundaries
+        run: node tools/test-hero15-fetter-internal.mjs
+
+      - name: Validate Hero 15 Casting Law template references
+        run: node tools/validate-hero15-casting-law-template-references.mjs
+
+      - name: Test Hero 15 Casting Law reference boundaries
+        run: node tools/test-hero15-casting-law-template-references.mjs
+
+      - name: Validate shared Casting Law Template raw details
+        run: node tools/validate-casting-law-template-raw-details.mjs
+
+      - name: Test shared Casting Law Template raw-detail boundaries
+        run: node tools/test-casting-law-template-raw-details.mjs
+
+      - name: Validate shared Casting Law Template-LevelUp references
+        run: node tools/validate-casting-law-template-level-references.mjs
+
+      - name: Test Casting Law Template-LevelUp relation boundaries
+        run: node tools/test-casting-law-template-level-references.mjs
+
+      - name: Validate Casting Law LevelUp material references
+        run: node tools/validate-casting-law-levelup-material-references.mjs
+
+      - name: Test Casting Law LevelUp material-reference boundaries
+        run: node tools/test-casting-law-levelup-material-references.mjs
+
+      - name: Validate Casting Law LevelUp raw details
+        run: node tools/validate-casting-law-levelup-raw-details.mjs
+
+      - name: Test Casting Law LevelUp raw-detail boundaries
+        run: node tools/test-casting-law-levelup-raw-details.mjs
+
+      - name: Validate Casting Law LevelUp Previous-Level references
+        run: node tools/validate-casting-law-levelup-previous-level-references.mjs
+
+      - name: Test Casting Law LevelUp Previous-Level reference boundaries
+        run: node tools/test-casting-law-levelup-previous-level-references.mjs
+
+      - name: Validate Casting Law LevelUp Property raw details
+        run: node tools/validate-casting-law-levelup-property-raw-details.mjs
+
+      - name: Test Casting Law LevelUp Property raw-detail boundaries
+        run: node tools/test-casting-law-levelup-property-raw-details.mjs
+
+      - name: Validate Hero 15 Awakening raw references
+        run: node tools/validate-hero15-awakening-references.mjs
+
+      - name: Test Hero 15 Awakening reference boundaries
+        run: node tools/test-hero15-awakening-references.mjs
+
+      - name: Test Hero 15 Awakening internal consumer failure boundaries
+        run: node tools/test-hero-15-awakening-internal.mjs
+
+      - name: Validate Awakening Level raw details
+        run: node tools/validate-awakening-level-raw-details.mjs
+
+      - name: Test Awakening Level raw-detail boundaries
+        run: node tools/test-awakening-level-raw-details.mjs
+
+      - name: Validate Hero 15 Talent Publication and Generated Consumer
+        run: node tools/validate-hero-15-talent-publication.mjs
+
+      - name: Test Hero 15 Talent Publication failure boundaries
+        run: node tools/test-hero-15-talent-publication.mjs
+
+      - name: Validate Hero 16 Minimal Detail publication
+        run: node tools/validate-hero-16-minimal-detail.mjs
+
+      - name: Test Hero 16 Minimal Detail boundaries
+        run: node tools/test-hero-16-minimal-detail.mjs
+
+      - name: Validate Five-Hero Minimal Detail publication
+        run: node tools/validate-hero-minimal-detail-batch.mjs
+
+      - name: Test Five-Hero Minimal Detail boundaries
+        run: node tools/test-hero-minimal-detail-batch.mjs
+
+      - name: Validate Ten-Hero Minimal Detail publication
+        run: node tools/validate-hero-minimal-detail-ten-batch.mjs
+
+      - name: Test Ten-Hero Minimal Detail boundaries
+        run: node tools/test-hero-minimal-detail-ten-batch.mjs
+
+      - name: Validate Twenty-Hero Minimal Detail publication
+        run: node tools/validate-hero-minimal-detail-twenty-batch.mjs
+
+      - name: Test Twenty-Hero Minimal Detail boundaries
+        run: node tools/test-hero-minimal-detail-twenty-batch.mjs
+
+      - name: Validate Thirty-Hero Minimal Detail publication
+        run: node tools/validate-hero-minimal-detail-thirty-batch.mjs
+
+      - name: Test Thirty-Hero Minimal Detail boundaries
+        run: node tools/test-hero-minimal-detail-thirty-batch.mjs
+
+      - name: Validate Thirty-One-Hero Minimal Detail publication
+        run: node tools/validate-hero-minimal-detail-thirty-one-batch.mjs
+
+      - name: Test Thirty-One-Hero Minimal Detail boundaries
+        run: node tools/test-hero-minimal-detail-thirty-one-batch.mjs
+
+      - name: Validate Forty-Hero Minimal Detail publication
+        run: node tools/validate-hero-minimal-detail-forty-batch.mjs
+
+      - name: Test Forty-Hero Minimal Detail boundaries
+        run: node tools/test-hero-minimal-detail-forty-batch.mjs
+
+      - name: Validate Hero 15 Casting Law internal consumer
+        run: node tools/validate-hero-15-casting-law-internal.mjs
+
+      - name: Test Hero 15 Casting Law internal boundaries
+        run: node tools/test-hero-15-casting-law-internal.mjs
+
+      - name: Validate Hero 15 JobLevel internal consumer
+        run: node tools/validate-hero-15-job-level-internal.mjs
+
+      - name: Test Hero 15 JobLevel internal boundaries
+        run: node tools/test-hero-15-job-level-internal.mjs
+
+  B1:
+    name: measure-B1
+    needs: A1
+    if: >-
+      github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' &&
+      github.event.repository.id == 1382541829 &&
+      github.ref == 'refs/heads/bench/442-8501f3c-abba-01' &&
+      github.event.created && !github.event.deleted &&
+      github.event.before == '0000000000000000000000000000000000000000' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      TRIAL: 'B1'
+      FIXED_SHA: '394519d49b4eabbf17bc3f767575ad4d90624fd2'
+      FIXED_TREE: '67b8167d02a914d184674d52f8257f766d968d7f'
+      SCRIPT_BLOB: 'ac5912b5c5c0e9e39b40f640ddd1793bbae343e7'
+    steps: *suite
+  B2:
+    name: measure-B2
+    needs: B1
+    if: >-
+      github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' &&
+      github.event.repository.id == 1382541829 &&
+      github.ref == 'refs/heads/bench/442-8501f3c-abba-01' &&
+      github.event.created && !github.event.deleted &&
+      github.event.before == '0000000000000000000000000000000000000000' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      TRIAL: 'B2'
+      FIXED_SHA: '394519d49b4eabbf17bc3f767575ad4d90624fd2'
+      FIXED_TREE: '67b8167d02a914d184674d52f8257f766d968d7f'
+      SCRIPT_BLOB: 'ac5912b5c5c0e9e39b40f640ddd1793bbae343e7'
+    steps: *suite
+  A2:
+    name: measure-A2
+    needs: B2
+    if: >-
+      github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' &&
+      github.event.repository.id == 1382541829 &&
+      github.ref == 'refs/heads/bench/442-8501f3c-abba-01' &&
+      github.event.created && !github.event.deleted &&
+      github.event.before == '0000000000000000000000000000000000000000' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      TRIAL: 'A2'
+      FIXED_SHA: '8501f3c7bede3d5eb5159fb110212ff5fc91ea20'
+      FIXED_TREE: 'cd0f67dfc61027292829a71528fc06729c0fad34'
+      SCRIPT_BLOB: 'dbcde4b5d3fd37ecfadbd32d46ef2f5f9b1976c3'
+    steps: *suite
