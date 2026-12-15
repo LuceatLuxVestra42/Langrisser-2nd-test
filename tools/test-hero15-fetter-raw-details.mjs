@@ -131,7 +131,8 @@ try {
   // New controls use two independently altered copies and inspect the actual CLI.
   const next = extra.at(-1);
   const cases50 = [
-    ['Hero 6 LevelUpGold FK evidence uniqueness mismatch', (d,e,f) => { const x=f.heroInfo.findIndex(x=>x.ID===6); f.heroInfo[x]={...f.heroInfo.find(x=>x.ID===8)}; }, 'F'],
+    ['Hero 6 LevelUpGold FK mismatch', (d,e,f) => { const row=f.heroInfo.find(x=>x.ID===6); assert.deepEqual([row.ID,row.recordIndex,row.HeroInformation_ID,row.foreignKeySourceLocator],[6,5,6,'data/configdata/ConfigDataHeroInfo.json#/5/HeroInformation_ID']); row.HeroInformation_ID=8; }, 'F'],
+    ['Hero 6 LevelUpGold FK evidence uniqueness mismatch', (d,e,f) => { f.heroInfo = f.heroInfo.filter(x=>x.ID!==6); }, 'F'],
     ['Hero 6 LevelUpGold Fetter 24 owner locator mismatch', (d) => { const r=d.internalLevelUpGold.records; [r[10].sourceRecordLocator,r[12].sourceRecordLocator]=[r[12].sourceRecordLocator,r[10].sourceRecordLocator]; }],
     ['Duplicate internal LevelUpGold ownership', (d) => {d.internalLevelUpGold.records[10]=structuredClone(d.internalLevelUpGold.records[0]);}],
     ['Hero 6 LevelUpGold Fetter 24 owner namespace mismatch', (d) => {d.internalLevelUpGold.records[10].endpointNamespace='ConfigDataHeroHeartFetterInfo.ID';}],
@@ -145,7 +146,7 @@ try {
     writeFileSync(fixture(detail),pretty(d));
     writeFileSync(fixture(next),pretty(e));
     if(kind==='F') writeFileSync(fixture(extra.find(x=>x.includes('hero6-to-99286'))),pretty(fk));
-    // Fixed prior evidence bytes are authenticated before their contents are read.
+    // Attribution diagnostics precede the fixed prior evidence byte-hash check.
     verify([cli],oldPass,diagnostic);
     if(kind==='F') restore(extra.find(x=>x.includes('hero6-to-99286')));
   }
