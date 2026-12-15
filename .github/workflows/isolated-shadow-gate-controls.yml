@@ -1,0 +1,127 @@
+name: Isolated shadow gate controls
+'on':
+  push:
+    branches:
+    - bench/shadow-gate-controls-ebc7fed-01
+permissions:
+  contents: read
+jobs:
+  ok_public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    if: github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-gate-controls-ebc7fed-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1'
+    outputs:
+      head: ${{ steps.fixture.outputs.head }}
+      digest: ${{ steps.fixture.outputs.digest }}
+    steps:
+    - name: Synthetic upstream
+      id: fixture
+      run: 'printf ''head=2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d\ndigest=ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c\n'' >> "$GITHUB_OUTPUT"
+
+        '
+  ok_remaining:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    if: github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-gate-controls-ebc7fed-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1'
+    outputs:
+      head: ${{ steps.fixture.outputs.head }}
+      digest: ${{ steps.fixture.outputs.digest }}
+    steps:
+    - name: Synthetic upstream
+      id: fixture
+      run: 'printf ''head=2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d\ndigest=ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c\n'' >> "$GITHUB_OUTPUT"
+
+        '
+  ok_aggregate:
+    needs:
+    - ok_public
+    - ok_remaining
+    if: ${{ always() && github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-gate-controls-ebc7fed-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+    - name: Require all exact-source successes
+      env:
+        SPLIT_NEEDS: ${{ toJSON(needs) }}
+        CASE_PREFIX: ok
+      run: "set -eu\nSPLIT_NEEDS=\"$(python3 -c 'import json,os; n=json.loads(os.environ[\"SPLIT_NEEDS\"]); p=os.environ[\"CASE_PREFIX\"]; assert set(n)=={p+\"_public\",p+\"_remaining\"}; print(json.dumps({k:n[p+\"_\"+k] for k in (\"public\",\"remaining\")}))')\"\nexport SPLIT_NEEDS\npython3 - <<'SHADOW_AGGREGATE'\nimport json,os,re\nn=json.loads(os.environ['SPLIT_NEEDS']);h='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d';expected='ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c'\nif set(n)!={'public','remaining'}:raise SystemExit('unexpected job set')\nfor k in ('public','remaining'):\n x=n[k];o=x.get('outputs',{})\n if x.get('result')!='success' or o.get('head')!=h or o.get('digest')!=expected:raise SystemExit('missing, failed, skipped, wrong source or public digest: '+k)\nprint('SHADOW_SUCCESS',h,expected,78)\nSHADOW_AGGREGATE\n"
+  failed_public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    if: github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-gate-controls-ebc7fed-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1'
+    outputs:
+      head: ${{ steps.fixture.outputs.head }}
+      digest: ${{ steps.fixture.outputs.digest }}
+    steps:
+    - name: Synthetic upstream
+      id: fixture
+      run: 'echo ''Intentional failure fixture''
+
+        exit 1
+
+        '
+  failed_remaining:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    if: github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-gate-controls-ebc7fed-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1'
+    outputs:
+      head: ${{ steps.fixture.outputs.head }}
+      digest: ${{ steps.fixture.outputs.digest }}
+    steps:
+    - name: Synthetic upstream
+      id: fixture
+      run: 'printf ''head=2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d\ndigest=ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c\n'' >> "$GITHUB_OUTPUT"
+
+        '
+  failed_aggregate:
+    needs:
+    - failed_public
+    - failed_remaining
+    if: ${{ always() && github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-gate-controls-ebc7fed-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+    - name: Require all exact-source successes
+      env:
+        SPLIT_NEEDS: ${{ toJSON(needs) }}
+        CASE_PREFIX: failed
+      run: "set -eu\nSPLIT_NEEDS=\"$(python3 -c 'import json,os; n=json.loads(os.environ[\"SPLIT_NEEDS\"]); p=os.environ[\"CASE_PREFIX\"]; assert set(n)=={p+\"_public\",p+\"_remaining\"}; print(json.dumps({k:n[p+\"_\"+k] for k in (\"public\",\"remaining\")}))')\"\nexport SPLIT_NEEDS\npython3 - <<'SHADOW_AGGREGATE'\nimport json,os,re\nn=json.loads(os.environ['SPLIT_NEEDS']);h='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d';expected='ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c'\nif set(n)!={'public','remaining'}:raise SystemExit('unexpected job set')\nfor k in ('public','remaining'):\n x=n[k];o=x.get('outputs',{})\n if x.get('result')!='success' or o.get('head')!=h or o.get('digest')!=expected:raise SystemExit('missing, failed, skipped, wrong source or public digest: '+k)\nprint('SHADOW_SUCCESS',h,expected,78)\nSHADOW_AGGREGATE\n"
+  skipped_public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    if: ${{ github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-gate-controls-ebc7fed-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1' && false }}
+    outputs:
+      head: ${{ steps.fixture.outputs.head }}
+      digest: ${{ steps.fixture.outputs.digest }}
+    steps:
+    - name: Synthetic upstream
+      id: fixture
+      run: 'printf ''head=2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d\ndigest=ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c\n'' >> "$GITHUB_OUTPUT"
+
+        '
+  skipped_remaining:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    if: github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-gate-controls-ebc7fed-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1'
+    outputs:
+      head: ${{ steps.fixture.outputs.head }}
+      digest: ${{ steps.fixture.outputs.digest }}
+    steps:
+    - name: Synthetic upstream
+      id: fixture
+      run: 'printf ''head=2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d\ndigest=ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c\n'' >> "$GITHUB_OUTPUT"
+
+        '
+  skipped_aggregate:
+    needs:
+    - skipped_public
+    - skipped_remaining
+    if: ${{ always() && github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-gate-controls-ebc7fed-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+    - name: Require all exact-source successes
+      env:
+        SPLIT_NEEDS: ${{ toJSON(needs) }}
+        CASE_PREFIX: skipped
+      run: "set -eu\nSPLIT_NEEDS=\"$(python3 -c 'import json,os; n=json.loads(os.environ[\"SPLIT_NEEDS\"]); p=os.environ[\"CASE_PREFIX\"]; assert set(n)=={p+\"_public\",p+\"_remaining\"}; print(json.dumps({k:n[p+\"_\"+k] for k in (\"public\",\"remaining\")}))')\"\nexport SPLIT_NEEDS\npython3 - <<'SHADOW_AGGREGATE'\nimport json,os,re\nn=json.loads(os.environ['SPLIT_NEEDS']);h='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d';expected='ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c'\nif set(n)!={'public','remaining'}:raise SystemExit('unexpected job set')\nfor k in ('public','remaining'):\n x=n[k];o=x.get('outputs',{})\n if x.get('result')!='success' or o.get('head')!=h or o.get('digest')!=expected:raise SystemExit('missing, failed, skipped, wrong source or public digest: '+k)\nprint('SHADOW_SUCCESS',h,expected,78)\nSHADOW_AGGREGATE\n"
