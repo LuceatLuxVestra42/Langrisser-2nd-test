@@ -1,0 +1,564 @@
+name: Non-required PR 600 CI split shadow
+'on':
+  push:
+    branches:
+    - bench/shadow-ci-split-pr600-2597fee-01
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs: &id001
+      head: ${{ steps.source_pin.outputs.head }}
+      digest: ${{ steps.output_receipt.outputs.digest }}
+    steps:
+    - &id002
+      name: Checkout
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: 2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d
+        persist-credentials: 'false'
+    - &id003
+      name: Verify exact checkout
+      id: source_pin
+      run: 'test "$(git rev-parse HEAD)" = 2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d
+
+        printf ''head=%s\n'' ''2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d'' >> "$GITHUB_OUTPUT"
+
+        '
+    - name: Capture pristine source
+      run: "python3 - capture <<'SPLIT_SNAPSHOT'\nimport pathlib,os,sys,stat,hashlib,json,subprocess\nroot=pathlib.Path.cwd()\nrows=[]\nfor base,dirs,files in os.walk(root,followlinks=False):\n dirs.sort();files.sort()\n if pathlib.Path(base)==root and '.git' in dirs:dirs.remove('.git')\n for name in dirs+files:\n  p=pathlib.Path(base)/name\n  st=p.lstat();mode=stat.S_IMODE(st.st_mode);rel=p.relative_to(root).as_posix()\n  if stat.S_ISREG(st.st_mode):\n   h=hashlib.sha256()\n   with p.open('rb') as f:\n    for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)\n   rows.append([rel,'file',mode,st.st_size,h.hexdigest()])\n  elif stat.S_ISDIR(st.st_mode):rows.append([rel,'dir',mode])\n  elif stat.S_ISLNK(st.st_mode):rows.append([rel,'link',mode,os.readlink(p)])\n  else:raise SystemExit('unsupported entry '+rel)\nrows.sort()\nraw=json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()\nif subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()!='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d':raise SystemExit('wrong HEAD')\nif subprocess.check_output(['git','status','--porcelain','--untracked-files=all']):raise SystemExit('git state differs')\nf=pathlib.Path(os.environ['RUNNER_TEMP'])/'split-input.json'\nif sys.argv[1]=='capture':\n with f.open('xb') as w:w.write(raw)\nelif sys.argv[1]=='verify':\n if f.read_bytes()!=raw:raise SystemExit('workspace tree differs from initial checkout')\nelse:raise SystemExit('bad mode')\nprint('SPLIT_INPUT',sys.argv[1],len(rows),hashlib.sha256(raw).hexdigest())\nSPLIT_SNAPSHOT\n"
+    - &id004
+      name: Use Node.js 22
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: 22.23.5
+    - &id005
+      name: Set up Python for Skin fullart Asset validation
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: 3.12.16
+    - &id006
+      name: Record fixed runner profile
+      run: 'node --version
+
+        python --version
+
+        cat /etc/os-release | head -n 1
+
+        uname -sr
+
+        nproc
+
+        lscpu | grep -m 1 ''Model name''
+
+        printf ''ImageOS=%s ImageVersion=%s\n'' "$ImageOS" "$ImageVersion"
+
+        stat -f -c ''RUNNER_TEMP_FS=%T'' "$RUNNER_TEMP"
+
+        stat -f -c ''RUNNER_TEMP_FS=%T'' "$RUNNER_TEMP"
+
+        '
+    - &id007
+      name: Generate M05-G dynamic Skin projections
+      run: node tools/generate-skin-m05-g.mjs
+    - &id008
+      name: Fail if committed M05-G projections were stale
+      run: git diff --exit-code -- generated/skin-consumer-composed-m05-g.v1.json generated/skin-consumer-public-m05-g.v1.json generated/skin-assets-public-m05-g.v1.json
+    - name: Verify reproduced generated inputs
+      run: "python3 - verify <<'SPLIT_SNAPSHOT'\nimport pathlib,os,sys,stat,hashlib,json,subprocess\nroot=pathlib.Path.cwd()\nrows=[]\nfor base,dirs,files in os.walk(root,followlinks=False):\n dirs.sort();files.sort()\n if pathlib.Path(base)==root and '.git' in dirs:dirs.remove('.git')\n for name in dirs+files:\n  p=pathlib.Path(base)/name\n  st=p.lstat();mode=stat.S_IMODE(st.st_mode);rel=p.relative_to(root).as_posix()\n  if stat.S_ISREG(st.st_mode):\n   h=hashlib.sha256()\n   with p.open('rb') as f:\n    for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)\n   rows.append([rel,'file',mode,st.st_size,h.hexdigest()])\n  elif stat.S_ISDIR(st.st_mode):rows.append([rel,'dir',mode])\n  elif stat.S_ISLNK(st.st_mode):rows.append([rel,'link',mode,os.readlink(p)])\n  else:raise SystemExit('unsupported entry '+rel)\nrows.sort()\nraw=json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()\nif subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()!='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d':raise SystemExit('wrong HEAD')\nif subprocess.check_output(['git','status','--porcelain','--untracked-files=all']):raise SystemExit('git state differs')\nf=pathlib.Path(os.environ['RUNNER_TEMP'])/'split-input.json'\nif sys.argv[1]=='capture':\n with f.open('xb') as w:w.write(raw)\nelif sys.argv[1]=='verify':\n if f.read_bytes()!=raw:raise SystemExit('workspace tree differs from initial checkout')\nelse:raise SystemExit('bad mode')\nprint('SPLIT_INPUT',sys.argv[1],len(rows),hashlib.sha256(raw).hexdigest())\nSPLIT_SNAPSHOT\n"
+    - name: Test public artifact allowlist and publication gates
+      run: node tools/test-build.mjs
+    - name: Verify source after public test
+      run: "python3 - verify <<'SPLIT_SNAPSHOT'\nimport pathlib,os,sys,stat,hashlib,json,subprocess\nroot=pathlib.Path.cwd()\nrows=[]\nfor base,dirs,files in os.walk(root,followlinks=False):\n dirs.sort();files.sort()\n if pathlib.Path(base)==root and '.git' in dirs:dirs.remove('.git')\n for name in dirs+files:\n  p=pathlib.Path(base)/name\n  st=p.lstat();mode=stat.S_IMODE(st.st_mode);rel=p.relative_to(root).as_posix()\n  if stat.S_ISREG(st.st_mode):\n   h=hashlib.sha256()\n   with p.open('rb') as f:\n    for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)\n   rows.append([rel,'file',mode,st.st_size,h.hexdigest()])\n  elif stat.S_ISDIR(st.st_mode):rows.append([rel,'dir',mode])\n  elif stat.S_ISLNK(st.st_mode):rows.append([rel,'link',mode,os.readlink(p)])\n  else:raise SystemExit('unsupported entry '+rel)\nrows.sort()\nraw=json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()\nif subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()!='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d':raise SystemExit('wrong HEAD')\nif subprocess.check_output(['git','status','--porcelain','--untracked-files=all']):raise SystemExit('git state differs')\nf=pathlib.Path(os.environ['RUNNER_TEMP'])/'split-input.json'\nif sys.argv[1]=='capture':\n with f.open('xb') as w:w.write(raw)\nelif sys.argv[1]=='verify':\n if f.read_bytes()!=raw:raise SystemExit('workspace tree differs from initial checkout')\nelse:raise SystemExit('bad mode')\nprint('SPLIT_INPUT',sys.argv[1],len(rows),hashlib.sha256(raw).hexdigest())\nSPLIT_SNAPSHOT\n"
+    - name: Verify final source
+      run: "python3 - verify <<'SPLIT_SNAPSHOT'\nimport pathlib,os,sys,stat,hashlib,json,subprocess\nroot=pathlib.Path.cwd()\nrows=[]\nfor base,dirs,files in os.walk(root,followlinks=False):\n dirs.sort();files.sort()\n if pathlib.Path(base)==root and '.git' in dirs:dirs.remove('.git')\n for name in dirs+files:\n  p=pathlib.Path(base)/name\n  st=p.lstat();mode=stat.S_IMODE(st.st_mode);rel=p.relative_to(root).as_posix()\n  if stat.S_ISREG(st.st_mode):\n   h=hashlib.sha256()\n   with p.open('rb') as f:\n    for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)\n   rows.append([rel,'file',mode,st.st_size,h.hexdigest()])\n  elif stat.S_ISDIR(st.st_mode):rows.append([rel,'dir',mode])\n  elif stat.S_ISLNK(st.st_mode):rows.append([rel,'link',mode,os.readlink(p)])\n  else:raise SystemExit('unsupported entry '+rel)\nrows.sort()\nraw=json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()\nif subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()!='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d':raise SystemExit('wrong HEAD')\nif subprocess.check_output(['git','status','--porcelain','--untracked-files=all']):raise SystemExit('git state differs')\nf=pathlib.Path(os.environ['RUNNER_TEMP'])/'split-input.json'\nif sys.argv[1]=='capture':\n with f.open('xb') as w:w.write(raw)\nelif sys.argv[1]=='verify':\n if f.read_bytes()!=raw:raise SystemExit('workspace tree differs from initial checkout')\nelse:raise SystemExit('bad mode')\nprint('SPLIT_INPUT',sys.argv[1],len(rows),hashlib.sha256(raw).hexdigest())\nSPLIT_SNAPSHOT\n"
+    - name: Generate public output evidence
+      id: output_receipt
+      run: "set -eu\nroot=$(mktemp -d \"$RUNNER_TEMP/split-public.XXXXXXXX\")\ntrap 'rm -rf \"$root\"' EXIT\nnode tools/build.mjs --output-dir \"$root/site\" >\"$root/build.log\" 2>&1 || { echo 'separate public build failed'; exit 1; }\npython3 - \"$root/site\" <<'SPLIT_PUBLIC'\nimport os,sys,pathlib,stat,hashlib,json\nroot=pathlib.Path(sys.argv[1])\nrows=[]\nfor base,dirs,files in os.walk(root,followlinks=False):\n for n in dirs:\n  if (pathlib.Path(base)/n).is_symlink():raise SystemExit('unexpected directory symlink')\n for n in files:\n  p=pathlib.Path(base)/n\n  s=p.lstat()\n  if not stat.S_ISREG(s.st_mode):raise SystemExit('unexpected nonregular file')\n  b=p.read_bytes()\n  rows.append([p.relative_to(root).as_posix(),len(b),hashlib.sha256(b).hexdigest()])\nrows.sort()\nif len(rows)!=78 or len({r[0] for r in rows})!=78:raise SystemExit('unexpected public path count')\ndigest=hashlib.sha256(json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()\nif digest != 'ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c':raise SystemExit('unexpected baseline public fingerprint')\nwith open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('digest='+digest+'\\n')\nprint('SPLIT_PUBLIC_OUTPUT',json.dumps({'source':'2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d','files':len(rows),'sha256':digest},sort_keys=True))\nSPLIT_PUBLIC\n"
+    - name: Verify source after evidence
+      run: "python3 - verify <<'SPLIT_SNAPSHOT'\nimport pathlib,os,sys,stat,hashlib,json,subprocess\nroot=pathlib.Path.cwd()\nrows=[]\nfor base,dirs,files in os.walk(root,followlinks=False):\n dirs.sort();files.sort()\n if pathlib.Path(base)==root and '.git' in dirs:dirs.remove('.git')\n for name in dirs+files:\n  p=pathlib.Path(base)/name\n  st=p.lstat();mode=stat.S_IMODE(st.st_mode);rel=p.relative_to(root).as_posix()\n  if stat.S_ISREG(st.st_mode):\n   h=hashlib.sha256()\n   with p.open('rb') as f:\n    for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)\n   rows.append([rel,'file',mode,st.st_size,h.hexdigest()])\n  elif stat.S_ISDIR(st.st_mode):rows.append([rel,'dir',mode])\n  elif stat.S_ISLNK(st.st_mode):rows.append([rel,'link',mode,os.readlink(p)])\n  else:raise SystemExit('unsupported entry '+rel)\nrows.sort()\nraw=json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()\nif subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()!='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d':raise SystemExit('wrong HEAD')\nif subprocess.check_output(['git','status','--porcelain','--untracked-files=all']):raise SystemExit('git state differs')\nf=pathlib.Path(os.environ['RUNNER_TEMP'])/'split-input.json'\nif sys.argv[1]=='capture':\n with f.open('xb') as w:w.write(raw)\nelif sys.argv[1]=='verify':\n if f.read_bytes()!=raw:raise SystemExit('workspace tree differs from initial checkout')\nelse:raise SystemExit('bad mode')\nprint('SPLIT_INPUT',sys.argv[1],len(rows),hashlib.sha256(raw).hexdigest())\nSPLIT_SNAPSHOT\n"
+    if: github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-ci-split-pr600-2597fee-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1'
+  remaining:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs: *id001
+    steps:
+    - *id002
+    - *id003
+    - name: Capture pristine source
+      run: "python3 - capture <<'SPLIT_SNAPSHOT'\nimport pathlib,os,sys,stat,hashlib,json,subprocess\nroot=pathlib.Path.cwd()\nrows=[]\nfor base,dirs,files in os.walk(root,followlinks=False):\n dirs.sort();files.sort()\n if pathlib.Path(base)==root and '.git' in dirs:dirs.remove('.git')\n for name in dirs+files:\n  p=pathlib.Path(base)/name\n  st=p.lstat();mode=stat.S_IMODE(st.st_mode);rel=p.relative_to(root).as_posix()\n  if stat.S_ISREG(st.st_mode):\n   h=hashlib.sha256()\n   with p.open('rb') as f:\n    for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)\n   rows.append([rel,'file',mode,st.st_size,h.hexdigest()])\n  elif stat.S_ISDIR(st.st_mode):rows.append([rel,'dir',mode])\n  elif stat.S_ISLNK(st.st_mode):rows.append([rel,'link',mode,os.readlink(p)])\n  else:raise SystemExit('unsupported entry '+rel)\nrows.sort()\nraw=json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()\nif subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()!='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d':raise SystemExit('wrong HEAD')\nif subprocess.check_output(['git','status','--porcelain','--untracked-files=all']):raise SystemExit('git state differs')\nf=pathlib.Path(os.environ['RUNNER_TEMP'])/'split-input.json'\nif sys.argv[1]=='capture':\n with f.open('xb') as w:w.write(raw)\nelif sys.argv[1]=='verify':\n if f.read_bytes()!=raw:raise SystemExit('workspace tree differs from initial checkout')\nelse:raise SystemExit('bad mode')\nprint('SPLIT_INPUT',sys.argv[1],len(rows),hashlib.sha256(raw).hexdigest())\nSPLIT_SNAPSHOT\n"
+    - *id004
+    - name: Validate M01 Skin identity owner
+      run: node tools/validate-skin-identities.mjs
+    - name: Test M01 Skin identity failure boundaries
+      run: node tools/test-skin-identities.mjs
+    - name: Validate M02 Skin-to-Hero ownership
+      run: node tools/validate-skin-hero-relations-m02.mjs
+    - name: Test M02 Skin-to-Hero ownership failure boundaries
+      run: node tools/test-skin-hero-relations-m02.mjs
+    - name: Validate M02 Skin source array positions
+      run: node tools/validate-skin-source-orders-m02.mjs
+    - name: Test M02 Skin source array position failure boundaries
+      run: node tools/test-skin-source-orders-m02.mjs
+    - name: Validate M03 Skin Generated consumer
+      run: node tools/validate-skin-generated.mjs
+    - name: Test M03 Skin Generated consumer failure boundaries
+      run: node tools/test-skin-generated.mjs
+    - *id005
+    - *id006
+    - name: Install Skin fullart image validator dependency
+      run: python -m pip install Pillow==13.0.0
+    - name: Validate M04 Skin fullart Assets
+      run: python tools/validate-skin-fullart-m04.py
+    - name: Test M04 Skin fullart Asset failure boundaries
+      run: python tools/test-skin-fullart-m04.py
+    - name: Validate M04 Skin fullart presentation contract
+      run: node tools/validate-skin-fullart-presentation-m04.mjs
+    - name: Test M04 Skin fullart presentation failure boundaries
+      run: node tools/test-skin-fullart-presentation-m04.mjs
+    - name: Validate M05-C Skin 601 independent admission and internal Consumer
+      run: node tools/validate-skin-admission-m05-c.mjs
+    - name: Test M05-C Skin 601 admission failure boundaries
+      run: node tools/test-skin-admission-m05-c.mjs
+    - name: Validate Skin 3701 independent semantic admission
+      run: node tools/validate-skin-admission-3701.mjs
+    - name: Test Skin 3701 admission failure boundaries
+      run: node tools/test-skin-admission-3701.mjs
+    - *id007
+    - *id008
+    - name: Validate M05-G composition, Asset Registry and publication intersection
+      run: node tools/validate-skin-m05-g.mjs
+    - name: Test M05-G composition and approval failure boundaries
+      run: node tools/test-skin-m05-g.mjs
+    - name: Validate M06 Hero 6 Skin 602-606 semantic admissions
+      run: node tools/validate-skin-admission-m06.mjs
+    - name: Test M06 Hero 6 semantic admission failure boundaries
+      run: node tools/test-skin-admission-m06.mjs
+    - name: Validate M05-D Skin 601 Fullart Asset Admission
+      run: python tools/validate-skin-fullart-m05-d.py
+    - name: Test M05-D Skin 601 Asset Admission failure boundaries
+      run: python tools/test-skin-fullart-m05-d.py
+    - name: Validate M06 Hero 6 Skin Fullart Asset Admission
+      run: python tools/validate-skin-fullart-m06.py
+    - name: Test M06 Fullart Asset Admission failure boundaries
+      run: python tools/test-skin-fullart-m06.py
+    - name: Validate Skin 3701 private Fullart Asset Admission
+      run: python tools/validate-skin-fullart-m07.py
+    - name: Test Skin 3701 Fullart Asset Admission failure boundaries
+      run: python tools/test-skin-fullart-m07.py
+    - name: Validate M05-E Skin publication and Hero Fullart
+      run: node tools/validate-skin-publication-m05-e.mjs
+    - name: Test M05-E publication path and approval failure boundaries
+      run: node tools/test-skin-publication-m05-e.mjs
+    - name: Validate M06 Skin 602-606 Publication Approval and Fullart projection
+      run: node tools/validate-skin-publication-m06-e.mjs
+    - name: Test M06 Skin 602-606 Publication failure boundaries
+      run: node tools/test-skin-publication-m06-e.mjs
+    - name: Validate Skin 3701 Publication Approval and Hero Fullart
+      run: node tools/validate-skin-publication-m07.mjs
+    - name: Test Skin 3701 Publication failure boundaries
+      run: node tools/test-skin-publication-m07.mjs
+    - name: Test read-only Skin Source Snapshot change classification
+      run: node tools/test-skin-source-diff-m05-g.mjs
+    - name: Test static resource cache-key contract
+      run: node tools/test-app-cache-key.mjs
+    - name: Validate static resource cache-key contract
+      run: node tools/validate-app-cache-key.mjs
+    - name: Test Hosted Browser QA infrastructure contracts
+      run: node tools/test-hosted-browser-qa.mjs --self-test
+    - name: Test hosted mobile Touch QA failure boundaries
+      run: node tools/test-hosted-browser-touch.mjs --self-test
+    - name: Validate Hero presentation slice
+      run: node tools/validate.mjs
+    - name: Validate approved Hero Index Consumer
+      run: node tools/validate-hero-index.mjs
+    - name: Test Hero Index approval and Generated failure boundaries
+      run: node tools/test-hero-index.mjs
+    - name: Validate Hero Full Detail population migration contract
+      run: node tools/validate-hero-full-detail-population-migration.mjs
+    - name: Test Hero Full Detail population migration contract boundaries
+      run: node tools/test-hero-full-detail-population-migration.mjs
+    - name: Validate Hero 15 Portrait Canonical Reference admission
+      run: node tools/validate-hero-15-portrait-canonical-reference.mjs
+    - name: Test Hero 15 Portrait Canonical Reference boundaries
+      run: node tools/test-hero-15-portrait-canonical-reference.mjs
+    - name: Validate Hero 15 Full Detail record field candidate
+      run: node tools/validate-hero-15-full-detail-record-field-candidate.mjs
+    - name: Test Hero 15 Full Detail record field candidate boundaries
+      run: node tools/test-hero-15-full-detail-record-field-candidate.mjs
+    - name: Validate Hero 15 Full Detail migration readiness
+      run: node tools/validate-hero-15-full-detail-migration-readiness.mjs
+    - name: Test Hero 15 Full Detail migration readiness boundaries
+      run: node tools/test-hero-15-full-detail-migration-readiness.mjs
+    - name: Validate Full Detail portrait projection contract
+      run: node tools/validate-full-detail-portrait-projection.mjs
+    - name: Test Full Detail portrait projection boundaries
+      run: node tools/test-full-detail-portrait-projection.mjs
+    - name: Validate Full Detail public population projection boundary
+      run: node tools/validate-full-detail-public-population.mjs
+    - name: Test Full Detail public population projection boundaries
+      run: node tools/test-full-detail-public-population.mjs
+    - name: Validate Hero 15 Soldier Command base modifiers
+      run: node tools/validate-hero-15-soldier-command-base.mjs
+    - name: Test Hero 15 Soldier Command base boundaries
+      run: node tools/test-hero-15-soldier-command-base.mjs
+    - name: Validate Hero 15 Soldier Command bond contribution
+      run: node tools/validate-hero-15-soldier-command-bond-contribution.mjs
+    - name: Test Hero 15 Soldier Command bond contribution boundaries
+      run: node tools/test-hero-15-soldier-command-bond-contribution.mjs
+    - name: Validate Hero 15 Full Detail Publication contract
+      run: node tools/validate-hero-15-full-detail-publication.mjs
+    - name: Test Hero 15 Full Detail Publication contract boundaries
+      run: node tools/test-hero-15-full-detail-publication.mjs
+    - name: Validate Hero 15 source-native profile CV internal claim
+      run: node tools/validate-hero-15-profile-cv-internal.mjs
+    - name: Test Hero 15 profile CV internal claim boundaries
+      run: node tools/test-hero-15-profile-cv-internal.mjs
+    - name: Test Hero JobLevel raw stats
+      run: node tools/test-hero-job-level-raw-stats.mjs
+    - name: Test Normal Job mastery raw rewards
+      run: node tools/test-normal-job-mastery-rewards-raw.mjs
+    - name: Test Hero 15 Job Tree internal boundaries
+      run: node tools/test-hero-15-job-tree-internal.mjs
+    - name: Validate Hero 15 Job advancement relations
+      run: node tools/validate-hero15-job-advancement.mjs
+    - name: Test Hero 15 Job advancement failure boundaries
+      run: node tools/test-hero15-job-advancement.mjs
+    - name: Validate Faction identity owner
+      run: node tools/validate-faction-identities.mjs
+    - name: Validate Hero-Faction relation owner
+      run: node tools/validate-hero-faction-relations.mjs
+    - name: Validate Faction Korean localization
+      run: node tools/validate-faction-ko-localization.mjs
+    - name: Test Faction Korean localization
+      run: node tools/test-faction-ko-localization.mjs
+    - name: Validate Production identity owner
+      run: node tools/validate-production-identities.mjs
+    - name: Test Production identity owner
+      run: node tools/test-production-identities.mjs
+    - name: Validate Production Korean localization
+      run: node tools/validate-production-ko-localization.mjs
+    - name: Test Production Korean localization
+      run: node tools/test-production-ko-localization.mjs
+    - name: Validate Hero-Production relation owner
+      run: node tools/validate-hero-production-relations.mjs
+    - name: Test Hero-Production relation owner
+      run: node tools/test-hero-production-relations.mjs
+    - name: Test Hero search presentation and hidden-target navigation
+      run: node tools/test-hero-search-presentation.mjs
+    - name: Test Hero Index search and presentation regressions
+      run: node tools/test-hero-index-presentation.mjs
+    - name: Validate Hero Talent star-skill relations
+      run: node tools/validate-hero-talent-star-skills.mjs
+    - name: Test Hero Talent star-skill relation admission
+      run: node tools/test-hero-talent-star-skills.mjs
+    - name: Validate scoped Skill identity and source details
+      run: node tools/validate-skill-identities.mjs
+    - name: Test scoped Skill identity admission
+      run: node tools/test-skill-identities.mjs
+    - name: Validate Hero 15 direct and JobLevel Skill references
+      run: node tools/validate-hero15-skill-references.mjs
+    - name: Test Hero 15 Skill reference semantic boundaries
+      run: node tools/test-hero15-skill-references.mjs
+    - name: Test Hero 15 Skill Detail internal projection boundaries
+      run: node tools/test-hero-15-skill-detail-internal.mjs
+    - name: Validate Hero 15 source-native Fetter references
+      run: node tools/validate-hero15-fetter-references.mjs
+    - name: Test Hero 15 Fetter reference semantic boundaries
+      run: node tools/test-hero15-fetter-references.mjs
+    - name: Validate Hero 15 Heart Fetter raw conditions
+      run: node tools/validate-hero15-heart-fetter-raw-conditions.mjs
+    - name: Test Hero 15 Heart Fetter raw-condition semantic boundaries
+      run: node tools/test-hero15-heart-fetter-raw-conditions.mjs
+    - name: Validate Hero Talent Korean localization
+      run: node tools/validate-hero-talent-localizations-ko.mjs
+    - name: Test Hero Talent Korean localization admission
+      run: node tools/test-hero-talent-localizations-ko.mjs
+    - name: Test Hero Talent presentation
+      run: node tools/test-hero-talent-presentation.mjs
+    - name: Build static site
+      run: node tools/build.mjs
+    - name: Validate Job glossary presentation
+      run: node tools/validate-job-glossary.mjs
+    - name: Test Job glossary presentation
+      run: node tools/test-job-glossary.mjs
+    - name: Validate SP Soldier generated presentation
+      run: node tools/validate-sp-soldier-presentation.mjs
+    - name: Test SP Soldier presentation regressions
+      run: node tools/test-sp-soldier-presentation.mjs
+    - name: Validate NORMAL Soldier generated presentation
+      run: node tools/validate-normal-soldier-presentation.mjs
+    - name: Test NORMAL Soldier presentation regressions
+      run: node tools/test-normal-soldier-presentation.mjs
+    - name: Validate Soldier TrainingTech presentation proposal
+      run: node tools/validate-soldier-training-tech-presentation.mjs
+    - name: Test Soldier TrainingTech presentation scope and runtime gate
+      run: node tools/test-soldier-training-tech-presentation.mjs
+    - name: Test Hero and Job relations
+      run: node tools/test-job-validation.mjs
+    - name: Validate Job localization
+      run: node tools/validate-job-localization.mjs
+    - name: Test Job localization
+      run: node tools/test-job-localization-validation.mjs
+    - name: Test SP Job source preservation
+      run: node tools/test-sp-job-source-validation.mjs
+    - name: Test SP Job namespace evidence
+      run: node tools/test-sp-job-namespace-evidence.mjs
+    - name: Test Hero semantic canonicals
+      run: node tools/test-hero-semantic-canonicals.mjs
+    - name: Validate additive Hero portrait expansion
+      run: node tools/validate-hero-portrait-expansion.mjs
+    - name: Test additive Hero portrait expansion
+      run: node tools/test-hero-portrait-expansion.mjs
+    - name: Validate Hero 15 internal portrait asset admission
+      run: node tools/validate-hero-15-portrait-admission.mjs
+    - name: Test Hero 15 internal portrait asset admission
+      run: node tools/test-hero-15-portrait-admission.mjs
+    - name: Validate Hero Korean localization
+      run: node tools/validate-hero-ko-localization.mjs
+    - name: Test Hero Korean localization
+      run: node tools/test-hero-ko-localization.mjs
+    - name: Test Soldier identity
+      run: node tools/test-soldier-identity.mjs
+    - name: Validate NORMAL Soldier base stats
+      run: node tools/validate-normal-soldier-base-stats.mjs
+    - name: Test NORMAL Soldier base stats
+      run: node tools/test-normal-soldier-base-stats.mjs
+    - name: Validate Soldier BF_MovePoint facts
+      run: node tools/validate-soldier-bf-move-points.mjs
+    - name: Test Soldier BF_MovePoint validation and migration scope
+      run: node tools/test-soldier-bf-move-points.mjs
+    - name: Validate NORMAL Soldier Korean localization
+      run: node tools/validate-normal-soldier-ko-localization.mjs
+    - name: Test NORMAL Soldier Korean localization
+      run: node tools/test-normal-soldier-ko-localization.mjs
+    - name: Test Hero-Soldier direct-source validation
+      run: node tools/test-hero-soldier-direct-source.mjs
+    - name: Validate Hero 15 Soldier internal projection
+      run: node tools/validate-hero-15-soldier-internal.mjs
+    - name: Test Hero 15 Soldier internal projection boundaries
+      run: node tools/test-hero-15-soldier-internal.mjs
+    - name: Validate Hero-Soldier generated presentation
+      run: node tools/validate-hero-soldier-presentation.mjs
+    - name: Test Hero-Soldier generated presentation regressions
+      run: node tools/test-hero-soldier-presentation.mjs
+    - name: Test Soldier-to-Hero navigation and exact pair parity
+      run: node tools/test-soldier-hero-navigation.mjs
+    - name: Test SP-to-NORMAL Soldier navigation and exact pair parity
+      run: node tools/test-sp-normal-soldier-navigation.mjs
+    - name: Test Hero-to-Soldier navigation and exact pair parity
+      run: node tools/test-hero-soldier-navigation.mjs
+    - name: Test NORMAL and SP Soldier search and filtered navigation
+      run: node tools/test-soldier-search-presentation.mjs
+    - name: Test SP Soldier relations
+      run: node tools/test-sp-soldier-relation.mjs
+    - name: Test SP Soldier base stats
+      run: node tools/test-sp-soldier-base-stats.mjs
+    - name: Test SP Soldier Korean localization
+      run: node tools/test-sp-soldier-ko-localization.mjs
+    - name: Validate Soldier provenance integrity
+      run: node tools/validate-soldier-provenance.mjs
+    - name: Test Soldier provenance integrity
+      run: node tools/test-soldier-provenance.mjs
+    - name: Validate Soldier raw growth stats
+      run: node tools/validate-soldier-raw-growth-stats.mjs
+    - name: Test Soldier raw growth stats admission
+      run: node tools/test-soldier-raw-growth-stats.mjs
+    - name: Validate Soldier raw Skills_ID references
+      run: node tools/validate-soldier-raw-skill-references.mjs
+    - name: Test Soldier raw Skills_ID reference admission
+      run: node tools/test-soldier-raw-skill-references.mjs
+    - name: Validate Soldier-to-Skill direct relations
+      run: node tools/validate-soldier-skill-relations.mjs
+    - name: Test Soldier-to-Skill direct relation admission
+      run: node tools/test-soldier-skill-relations.mjs
+    - name: Validate Soldier Skill Target source evidence
+      run: node tools/validate-soldier-skill-target-source-evidence.mjs
+    - name: Test Soldier Skill Target source evidence
+      run: node tools/test-soldier-skill-target-source-evidence.mjs
+    - name: Validate Soldier TrainingTech description claims
+      run: node tools/validate-soldier-training-tech-descriptions.mjs
+    - name: Test Soldier TrainingTech description claim boundaries
+      run: node tools/test-soldier-training-tech-descriptions.mjs
+    - name: Validate Soldier TrainingTech 223 raw costs
+      run: node tools/validate-soldier-training-tech-level-costs.mjs
+    - name: Test Soldier TrainingTech 223 raw cost admission
+      run: node tools/test-soldier-training-tech-level-costs.mjs
+    - name: Validate TrainingTech raw SoldierSkill fields
+      run: node tools/validate-training-tech-raw-soldier-skill-fields.mjs
+    - name: Test TrainingTech raw SoldierSkill field admission
+      run: node tools/test-training-tech-raw-soldier-skill-fields.mjs
+    - name: Validate General SSR Equipment identity
+      run: node tools/validate-general-ssr-equipment-identity.mjs
+    - name: Test General SSR Equipment identity
+      run: node tools/test-general-ssr-equipment-identity.mjs
+    - name: Test General SSR Equipment increment screening boundaries
+      run: node tools/test-general-ssr-equipment-increment.mjs
+    - name: Generate approved General SSR public consumer
+      run: node tools/generate.mjs
+    - name: Generate approved Hero 15 Talent public consumer
+      run: node tools/generate-hero-15-talent-publication.mjs
+    - name: Fail if Generated artifacts are stale after generation
+      run: git diff --exit-code -- generated
+    - name: Validate approved General SSR publication
+      run: node tools/validate-general-ssr-equipment-publication.mjs
+    - name: Test approved General SSR publication boundaries
+      run: node tools/test-general-ssr-equipment-publication.mjs
+    - name: Validate General SSR Equipment Korean localization
+      run: node tools/validate-general-ssr-equipment-ko-localization.mjs
+    - name: Test General SSR Equipment Korean localization
+      run: node tools/test-general-ssr-equipment-ko-localization.mjs
+    - name: Validate Exclusive Equipment identity
+      run: node tools/validate-exclusive-equipment-identity.mjs
+    - name: Test Exclusive Equipment identity negatives
+      run: node tools/test-exclusive-equipment-identity.mjs
+    - name: Test Exclusive Equipment incremental candidate screening
+      run: node tools/test-exclusive-equipment-increment.mjs
+    - name: Validate Exclusive Equipment Korean localization
+      run: node tools/validate-exclusive-equipment-ko-localization.mjs
+    - name: Test Exclusive Equipment Korean localization
+      run: node tools/test-exclusive-equipment-ko-localization.mjs
+    - name: Validate Exclusive Equipment presentation consumer
+      run: node tools/validate-exclusive-equipment-presentation.mjs
+    - name: Test Exclusive Equipment presentation regressions
+      run: node tools/test-exclusive-equipment-presentation.mjs
+    - name: Validate Hero-Exclusive Equipment relations
+      run: node tools/validate-hero-exclusive-equipment-relations.mjs
+    - name: Test Hero-Exclusive Equipment relation admission
+      run: node tools/test-hero-exclusive-equipment-relations.mjs
+    - name: Validate Exclusive Equipment Hero Navigation publication
+      run: node tools/validate-exclusive-equipment-hero-navigation.mjs
+    - name: Test Exclusive Equipment Hero Navigation boundaries
+      run: node tools/test-exclusive-equipment-hero-navigation.mjs
+    - name: Validate Hero 15 Minimal Detail publication
+      run: node tools/validate-hero-15-minimal-detail.mjs
+    - name: Test Hero 15 Minimal Detail boundaries
+      run: node tools/test-hero-15-minimal-detail.mjs
+    - name: Validate Hero 15 Fetter raw details
+      run: node tools/validate-hero15-fetter-raw-details.mjs
+    - name: Test Hero 15 Fetter raw detail failure boundaries
+      run: node tools/test-hero15-fetter-raw-details.mjs
+    - name: Validate Hero 15 Heart Fetter raw details
+      run: node tools/validate-hero15-heart-fetter-raw-details.mjs
+    - name: Test Hero 15 Heart Fetter raw detail failure boundaries
+      run: node tools/test-hero15-heart-fetter-raw-details.mjs
+    - name: Validate Hero 15 Fetter material endpoints and gold locators
+      run: node tools/validate-hero15-fetter-material-relations.mjs
+    - name: Test Hero 15 Fetter material relation boundaries
+      run: node tools/test-hero15-fetter-material-relations.mjs
+    - name: Test Hero 16 Fetter 74/75 internal raw materials
+      run: node tools/test-hero16-fetter-74-75-materials-internal.mjs
+    - name: Validate Hero 15 Fetter SkillInfo level locators
+      run: node tools/validate-hero15-fetter-skill-references.mjs
+    - name: Test Hero 15 Fetter Skill reference boundaries
+      run: node tools/test-hero15-fetter-skill-references.mjs
+    - name: Validate Hero 15 Fetter condition type references
+      run: node tools/validate-hero15-fetter-condition-type-references.mjs
+    - name: Test Hero 15 Fetter condition type boundaries
+      run: node tools/test-hero15-fetter-condition-type-references.mjs
+    - name: Validate Hero 15 Fetter Reward GoodsType references
+      run: node tools/validate-hero15-fetter-reward-type-references.mjs
+    - name: Test Hero 15 Fetter Reward type boundaries
+      run: node tools/test-hero15-fetter-reward-type-references.mjs
+    - name: Test Hero 15 Fetter internal Consumer boundaries
+      run: node tools/test-hero15-fetter-internal.mjs
+    - name: Validate Hero 15 Casting Law template references
+      run: node tools/validate-hero15-casting-law-template-references.mjs
+    - name: Test Hero 15 Casting Law reference boundaries
+      run: node tools/test-hero15-casting-law-template-references.mjs
+    - name: Validate shared Casting Law Template raw details
+      run: node tools/validate-casting-law-template-raw-details.mjs
+    - name: Test shared Casting Law Template raw-detail boundaries
+      run: node tools/test-casting-law-template-raw-details.mjs
+    - name: Validate shared Casting Law Template-LevelUp references
+      run: node tools/validate-casting-law-template-level-references.mjs
+    - name: Test Casting Law Template-LevelUp relation boundaries
+      run: node tools/test-casting-law-template-level-references.mjs
+    - name: Validate Casting Law LevelUp material references
+      run: node tools/validate-casting-law-levelup-material-references.mjs
+    - name: Test Casting Law LevelUp material-reference boundaries
+      run: node tools/test-casting-law-levelup-material-references.mjs
+    - name: Validate Casting Law LevelUp raw details
+      run: node tools/validate-casting-law-levelup-raw-details.mjs
+    - name: Test Casting Law LevelUp raw-detail boundaries
+      run: node tools/test-casting-law-levelup-raw-details.mjs
+    - name: Validate Casting Law LevelUp Previous-Level references
+      run: node tools/validate-casting-law-levelup-previous-level-references.mjs
+    - name: Test Casting Law LevelUp Previous-Level reference boundaries
+      run: node tools/test-casting-law-levelup-previous-level-references.mjs
+    - name: Validate Casting Law LevelUp Property raw details
+      run: node tools/validate-casting-law-levelup-property-raw-details.mjs
+    - name: Test Casting Law LevelUp Property raw-detail boundaries
+      run: node tools/test-casting-law-levelup-property-raw-details.mjs
+    - name: Validate Hero 15 Awakening raw references
+      run: node tools/validate-hero15-awakening-references.mjs
+    - name: Test Hero 15 Awakening reference boundaries
+      run: node tools/test-hero15-awakening-references.mjs
+    - name: Test Hero 15 Awakening internal consumer failure boundaries
+      run: node tools/test-hero-15-awakening-internal.mjs
+    - name: Validate Awakening Level raw details
+      run: node tools/validate-awakening-level-raw-details.mjs
+    - name: Test Awakening Level raw-detail boundaries
+      run: node tools/test-awakening-level-raw-details.mjs
+    - name: Validate Hero 15 Talent Publication and Generated Consumer
+      run: node tools/validate-hero-15-talent-publication.mjs
+    - name: Test Hero 15 Talent Publication failure boundaries
+      run: node tools/test-hero-15-talent-publication.mjs
+    - name: Validate Hero 16 Minimal Detail publication
+      run: node tools/validate-hero-16-minimal-detail.mjs
+    - name: Test Hero 16 Minimal Detail boundaries
+      run: node tools/test-hero-16-minimal-detail.mjs
+    - name: Validate Five-Hero Minimal Detail publication
+      run: node tools/validate-hero-minimal-detail-batch.mjs
+    - name: Test Five-Hero Minimal Detail boundaries
+      run: node tools/test-hero-minimal-detail-batch.mjs
+    - name: Validate Ten-Hero Minimal Detail publication
+      run: node tools/validate-hero-minimal-detail-ten-batch.mjs
+    - name: Test Ten-Hero Minimal Detail boundaries
+      run: node tools/test-hero-minimal-detail-ten-batch.mjs
+    - name: Validate Twenty-Hero Minimal Detail publication
+      run: node tools/validate-hero-minimal-detail-twenty-batch.mjs
+    - name: Test Twenty-Hero Minimal Detail boundaries
+      run: node tools/test-hero-minimal-detail-twenty-batch.mjs
+    - name: Validate Thirty-Hero Minimal Detail publication
+      run: node tools/validate-hero-minimal-detail-thirty-batch.mjs
+    - name: Test Thirty-Hero Minimal Detail boundaries
+      run: node tools/test-hero-minimal-detail-thirty-batch.mjs
+    - name: Validate Thirty-One-Hero Minimal Detail publication
+      run: node tools/validate-hero-minimal-detail-thirty-one-batch.mjs
+    - name: Test Thirty-One-Hero Minimal Detail boundaries
+      run: node tools/test-hero-minimal-detail-thirty-one-batch.mjs
+    - name: Validate Forty-Hero Minimal Detail publication
+      run: node tools/validate-hero-minimal-detail-forty-batch.mjs
+    - name: Test Forty-Hero Minimal Detail boundaries
+      run: node tools/test-hero-minimal-detail-forty-batch.mjs
+    - name: Validate Hero 15 Casting Law internal consumer
+      run: node tools/validate-hero-15-casting-law-internal.mjs
+    - name: Test Hero 15 Casting Law internal boundaries
+      run: node tools/test-hero-15-casting-law-internal.mjs
+    - name: Validate Hero 15 JobLevel internal consumer
+      run: node tools/validate-hero-15-job-level-internal.mjs
+    - name: Test Hero 15 JobLevel internal boundaries
+      run: node tools/test-hero-15-job-level-internal.mjs
+    - name: Verify final source
+      run: "python3 - verify <<'SPLIT_SNAPSHOT'\nimport pathlib,os,sys,stat,hashlib,json,subprocess\nroot=pathlib.Path.cwd()\nrows=[]\nfor base,dirs,files in os.walk(root,followlinks=False):\n dirs.sort();files.sort()\n if pathlib.Path(base)==root and '.git' in dirs:dirs.remove('.git')\n for name in dirs+files:\n  p=pathlib.Path(base)/name\n  st=p.lstat();mode=stat.S_IMODE(st.st_mode);rel=p.relative_to(root).as_posix()\n  if stat.S_ISREG(st.st_mode):\n   h=hashlib.sha256()\n   with p.open('rb') as f:\n    for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)\n   rows.append([rel,'file',mode,st.st_size,h.hexdigest()])\n  elif stat.S_ISDIR(st.st_mode):rows.append([rel,'dir',mode])\n  elif stat.S_ISLNK(st.st_mode):rows.append([rel,'link',mode,os.readlink(p)])\n  else:raise SystemExit('unsupported entry '+rel)\nrows.sort()\nraw=json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()\nif subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()!='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d':raise SystemExit('wrong HEAD')\nif subprocess.check_output(['git','status','--porcelain','--untracked-files=all']):raise SystemExit('git state differs')\nf=pathlib.Path(os.environ['RUNNER_TEMP'])/'split-input.json'\nif sys.argv[1]=='capture':\n with f.open('xb') as w:w.write(raw)\nelif sys.argv[1]=='verify':\n if f.read_bytes()!=raw:raise SystemExit('workspace tree differs from initial checkout')\nelse:raise SystemExit('bad mode')\nprint('SPLIT_INPUT',sys.argv[1],len(rows),hashlib.sha256(raw).hexdigest())\nSPLIT_SNAPSHOT\n"
+    - name: Generate public output evidence
+      id: output_receipt
+      run: "set -eu\nroot=$(mktemp -d \"$RUNNER_TEMP/split-public.XXXXXXXX\")\ntrap 'rm -rf \"$root\"' EXIT\nnode tools/build.mjs --output-dir \"$root/site\" >\"$root/build.log\" 2>&1 || { echo 'separate public build failed'; exit 1; }\npython3 - \"$root/site\" <<'SPLIT_PUBLIC'\nimport os,sys,pathlib,stat,hashlib,json\nroot=pathlib.Path(sys.argv[1])\nrows=[]\nfor base,dirs,files in os.walk(root,followlinks=False):\n for n in dirs:\n  if (pathlib.Path(base)/n).is_symlink():raise SystemExit('unexpected directory symlink')\n for n in files:\n  p=pathlib.Path(base)/n\n  s=p.lstat()\n  if not stat.S_ISREG(s.st_mode):raise SystemExit('unexpected nonregular file')\n  b=p.read_bytes()\n  rows.append([p.relative_to(root).as_posix(),len(b),hashlib.sha256(b).hexdigest()])\nrows.sort()\nif len(rows)!=78 or len({r[0] for r in rows})!=78:raise SystemExit('unexpected public path count')\ndigest=hashlib.sha256(json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()\nif digest != 'ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c':raise SystemExit('unexpected baseline public fingerprint')\nwith open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('digest='+digest+'\\n')\nprint('SPLIT_PUBLIC_OUTPUT',json.dumps({'source':'2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d','files':len(rows),'sha256':digest},sort_keys=True))\nSPLIT_PUBLIC\n"
+    - name: Verify source after evidence
+      run: "python3 - verify <<'SPLIT_SNAPSHOT'\nimport pathlib,os,sys,stat,hashlib,json,subprocess\nroot=pathlib.Path.cwd()\nrows=[]\nfor base,dirs,files in os.walk(root,followlinks=False):\n dirs.sort();files.sort()\n if pathlib.Path(base)==root and '.git' in dirs:dirs.remove('.git')\n for name in dirs+files:\n  p=pathlib.Path(base)/name\n  st=p.lstat();mode=stat.S_IMODE(st.st_mode);rel=p.relative_to(root).as_posix()\n  if stat.S_ISREG(st.st_mode):\n   h=hashlib.sha256()\n   with p.open('rb') as f:\n    for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)\n   rows.append([rel,'file',mode,st.st_size,h.hexdigest()])\n  elif stat.S_ISDIR(st.st_mode):rows.append([rel,'dir',mode])\n  elif stat.S_ISLNK(st.st_mode):rows.append([rel,'link',mode,os.readlink(p)])\n  else:raise SystemExit('unsupported entry '+rel)\nrows.sort()\nraw=json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()\nif subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()!='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d':raise SystemExit('wrong HEAD')\nif subprocess.check_output(['git','status','--porcelain','--untracked-files=all']):raise SystemExit('git state differs')\nf=pathlib.Path(os.environ['RUNNER_TEMP'])/'split-input.json'\nif sys.argv[1]=='capture':\n with f.open('xb') as w:w.write(raw)\nelif sys.argv[1]=='verify':\n if f.read_bytes()!=raw:raise SystemExit('workspace tree differs from initial checkout')\nelse:raise SystemExit('bad mode')\nprint('SPLIT_INPUT',sys.argv[1],len(rows),hashlib.sha256(raw).hexdigest())\nSPLIT_SNAPSHOT\n"
+    if: github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-ci-split-pr600-2597fee-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1'
+  aggregate:
+    needs:
+    - public
+    - remaining
+    if: ${{ always() && github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' && github.event.repository.id == 1382541829 && github.ref == 'refs/heads/bench/shadow-ci-split-pr600-2597fee-01' && github.event.created && !github.event.deleted && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+    - name: Require all exact-source successes
+      env:
+        SPLIT_NEEDS: ${{ toJSON(needs) }}
+      run: "python3 - <<'SHADOW_AGGREGATE'\nimport json,os,re\nn=json.loads(os.environ['SPLIT_NEEDS']);h='2597fee55ad4d94ac0fc6be03f00e2a3a6980e2d';expected='ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c'\nif set(n)!={'public','remaining'}:raise SystemExit('unexpected job set')\nfor k in ('public','remaining'):\n x=n[k];o=x.get('outputs',{})\n if x.get('result')!='success' or o.get('head')!=h or o.get('digest')!=expected:raise SystemExit('missing, failed, skipped, wrong source or public digest: '+k)\nprint('SHADOW_SUCCESS',h,expected,78)\nSHADOW_AGGREGATE\n"
