@@ -1,3 +1,9 @@
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { lianaFetterInput } from './lance-fetter-gold.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -11,3 +17,118 @@ const cases=[
 ];
 for(const [mutate,label] of cases){const d=fresh();mutate(d);assert.throws(()=>validateHero15FetterRawDetailsData(d),undefined,`must reject ${label}`);}
 console.log(`Hero 15 Fetter detail negative controls: PASS (${cases.length})`);
+
+// Run the actual CLI against isolated inputs. The build imports only the legacy export.
+const cli = resolve('tools/validate-hero15-fetter-raw-details.mjs');
+const detail = 'canonical/hero-fetter-raw-details.v1.json';
+const gold = 'evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-levelup-gold-raw.v1.json';
+const material = 'canonical/hero-fetter-levelup-materials-raw-internal.v1.json';
+const relations = 'canonical/hero-fetter-material-relations.v1.json';
+const heart = 'canonical/hero-heart-fetter-raw-details.v1.json';
+const input = [
+  detail, gold, material, relations, heart, 'canonical/hero-identities.v1.json',
+  'canonical/hero-fetter-references.v1.json', 'evidence/source/bonds/hero15-fetter-raw-details.v1.json',
+  'evidence/source/bonds/hero3-4-5-7-9-fetter-1-3-levelup-materials-raw.v1.json',
+  'evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json',
+];
+const oldPass = 'Hero 15 Fetter raw details: PASS (5 endpoints; six raw fields each; no gameplay rules/publication)\n';
+const newPass = 'Heroes 3/4/5/7/9 Fetter 4–5 internal LevelUpGold: PASS (10 Fetter endpoints; 90 ordered raw values; no publication)\n';
+const pretty = data => JSON.stringify(data, null, 2) + '\n';
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const original = path => JSON.parse(readFileSync(path, 'utf8'));
+const {internalLevelUpGold, ...legacy} = original(detail);
+assert.equal(Buffer.byteLength(pretty(legacy)), 29088);
+assert.equal(sha(pretty(legacy)), 'd89c962ac5b805accb1f75dc7a715f90300405ac78bc90420341ef45934bbae9');
+assert.equal(sha(JSON.stringify(legacy.records)), '4fb44bfda16a15bfd61d2c32817d215b8fc952ed7e1544b6bc1ac8e6a38c4872');
+assert.deepEqual(lianaFetterInput(detail, legacy), canonical);
+assert.equal(Buffer.byteLength(pretty(canonical)), 19823);
+assert.equal(sha(pretty(canonical)), 'd3f79780ce4e8fb5f5326054a85e36b78e33f3e1002ab7afe6e7d530e4a0b2a2');
+assert.equal(sha(JSON.stringify(canonical.records)), '3c366be2ae33a31e7cc32a452cbc7a7ffa0eed5bac26438773b57224749a0e2f');
+const regular15 = internalLevelUpGold.records[3], heart15 = original(heart).records[0];
+assert.deepEqual([regular15.heroId, regular15.endpointId, regular15.endpointNamespace], [4,15,'ConfigDataHeroFetterInfo.ID']);
+assert.deepEqual([heart15.heroId, heart15.endpointId, heart15.endpointNamespace], [15,15,'ConfigDataHeroHeartFetterInfo.ID']);
+
+const cwd = mkdtempSync(join(tmpdir(), 'fetter-gold-'));
+const fixture = path => join(cwd, path);
+const restore = path => copyFileSync(path, fixture(path));
+const run = args => spawnSync(process.execPath, args, {cwd, encoding:'utf8'});
+const imported = ['--input-type=module', '-e', `
+  import { validateHero15FetterRawDetails } from ${JSON.stringify(pathToFileURL(cli).href)};
+  import assert from 'node:assert/strict';
+  try {
+    assert.deepEqual(await validateHero15FetterRawDetails(), {
+      endpoints:5, fieldsPerEndpoint:6, sourcePin:'1beec024e3d82e57923e59c70048c5abefd92d06',
+      gameplayRules:'NOT_ADMITTED', publication:false
+    });
+  } catch (error) { console.error(error.message); process.exitCode = 1; }
+`];
+function verify(args, stdout, diagnostic = '') {
+  const result = run(args);
+  assert.ifError(result.error);
+  assert.equal(result.status, diagnostic ? 1 : 0, result.stderr || diagnostic);
+  assert.equal(result.stderr, diagnostic ? diagnostic + '\n' : '');
+  assert.equal(result.stdout, stdout);
+}
+const label = 'Hero 3 Fetter 9 LevelUpGold ';
+const mutations = [
+  ['Missing internalLevelUpGold', d => delete d.internalLevelUpGold, true],
+  ['Lance Fetter shared owner keys mismatch', d => d.extra = true, false, true],
+  ['LevelUpGold section keys mismatch', d => d.internalLevelUpGold.extra = 1],
+  ['LevelUpGold section population mismatch', (d,r) => r.pop()],
+  [label+'owner keys or attribution mismatch', (d,r) => r[0].total = 1],
+  [label+'array length mismatch', (d,r) => r[0].LevelUpGold.pop()],
+  [label+'invalid raw value', (d,r) => r[0].LevelUpGold[0] = -1, true],
+  [label+'invalid raw value', (d,r) => r[0].LevelUpGold[0] = 1.5],
+  [label+'invalid raw value', (d,r) => r[0].LevelUpGold[0] = 2**53],
+  ['Duplicate internal LevelUpGold ownership', (d,r) => r[1] = r[0]],
+  ['LevelUpGold overlaps existing ownership', (d,r) => Object.assign(r[0], {heroId:15, endpointId:66})],
+  ['Hero 4 Fetter 15 LevelUpGold owner namespace mismatch', (d,r) => r[3].endpointNamespace = heart15.endpointNamespace],
+  [label+'owner provenance mismatch', (d,r) => r[0].provenance = r[6].provenance],
+  [label+'owner locator mismatch', (d,r) => [r[0],r[1]] = [r[1],r[0]]],
+  [label+'owner locator mismatch', (d,r) => {
+    [r[0].sourceRecordLocator,r[6].sourceRecordLocator] = [r[6].sourceRecordLocator,r[0].sourceRecordLocator];
+  }],
+  [label+'owner keys or attribution mismatch', (d,r) => r[0].heroFetterSlot = 4],
+  [label+'source claim mismatch', (d,r,e) => e.records[0].values[0].sourceLocator = e.records[6].values[0].sourceLocator],
+  [label+'source claim mismatch', (d,r) => [r[0].LevelUpGold,r[1].LevelUpGold] = [r[1].LevelUpGold,r[0].LevelUpGold]],
+  ['LevelUpGold source pins mismatch', (d,r,e) => e.commit = '0'.repeat(40), true],
+  ['LevelUpGold frozen tuple digest mismatch', (d,r,e) => {
+    r[0].LevelUpGold[0]++;
+    e.records[0].values[0].rawGold++;
+  }],
+  ['Fetter canonical population or values drift', d => d.records[0].fields.LevelUpGold[0]++, false, true],
+  ['Lance Fetter shared owner Lance rows mismatch', d => d.records[5].fields.LevelUpGold[0]++, false, true],
+  ['Lance Fetter shared owner scope mismatch', (d,r) => d.records.push(r[0]), false, true],
+];
+
+try {
+  for (const path of input) {
+    mkdirSync(dirname(fixture(path)), {recursive:true});
+    restore(path);
+  }
+  verify([cli], oldPass + newPass);
+  rmSync(fixture(gold));
+  verify(imported, oldPass);
+  verify([cli], oldPass, 'Missing LevelUpGold evidence');
+  for (const [diagnostic, mutate, exportValid, exportInvalid] of mutations) {
+    const d = original(detail), e = original(gold);
+    mutate(d, d.internalLevelUpGold.records, e);
+    writeFileSync(fixture(detail), pretty(d));
+    writeFileSync(fixture(gold), pretty(e));
+    verify([cli], exportInvalid ? '' : oldPass, diagnostic);
+    if (exportValid) verify(imported, oldPass);
+    if (exportInvalid) verify(imported, '', diagnostic);
+  }
+  restore(detail);
+  const m = original(material);
+  m.records[865].provenance = m.records[866].provenance;
+  writeFileSync(fixture(material), pretty(m));
+  verify([cli], oldPass, 'Hero 5 Fetter 19 LevelUpGold material attribution mismatch');
+  restore(material);
+  const rel = original(relations);
+  Object.assign(rel.goldLocators[0], {heroId:3, endpointId:9});
+  writeFileSync(fixture(relations), pretty(rel));
+  verify([cli], oldPass, 'LevelUpGold overlaps existing ownership');
+} finally {
+  rmSync(cwd, {recursive:true, force:true});
+}

@@ -78,6 +78,13 @@ export function lianaFetterInput(path, document, root = process.cwd()) {
   requireMatch(document.records.slice(rows.length), rows, 'shared owner Lance rows');
   const selected = document.records.slice(0, rows.length);
   if (path === fetterReferences) validateLianaReferenceRows(selected);
+  if (path === fetterDetails) {
+    // Historical fixtures have no internal section. Only the native CLI validates its contents.
+    const keys = ['schemaVersion', 'scope', 'records'];
+    if (Object.hasOwn(document, 'internalLevelUpGold')) keys.push('internalLevelUpGold');
+    requireMatch(Object.keys(document), keys, 'shared owner keys');
+    return { schemaVersion: document.schemaVersion, scope, records: selected };
+  }
   return { ...document, scope, records: selected };
 }
 
