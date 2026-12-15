@@ -22,7 +22,9 @@ const same10Scope = fiveFetter45Scope + ' Includes ordinary Fetter slots 3–4 f
 const same10Path = 'evidence/source/bonds/hero45-52-66-76-87-97-98-103-110-112-fetter-4-5-levelup-materials-raw.v1.json';
 const same17Scope = same10Scope + ' Includes ordinary Fetter slots 3–4 for Heroes 127, 131, 99202, 99203, 99212, 99213, 99216, 99227, 99241, 99242, 99246, 99254, 99255, 99275, 99277, 99278, and 99287.';
 const hero4Scope = same17Scope + ' Includes ordinary Fetter slots 3–4 for Hero 4.';
-const ownerScope = hero4Scope + ' Includes ordinary Fetter slots 3–4 for Heroes 5, 29, 31, 43, and 51.';
+const relationFiveScope = hero4Scope + ' Includes ordinary Fetter slots 3–4 for Heroes 5, 29, 31, 43, and 51.';
+const ownerScope = relationFiveScope + ' Includes ordinary Fetter slots 3–4 for Heroes 54, 57, 74, 81, 92, 96, 104, 109, 111, 114, 120, 132, 99207, 99229, 99232, 99237, 99238, 99239, 99258, 99279, and 99283.';
+const relation21Path = 'evidence/source/bonds/hero54-to-99283-selected21-fetter-4-5-levelup-materials-raw.v1.json';
 const relationFivePath = 'evidence/source/bonds/hero5-29-31-43-51-fetter-4-5-levelup-materials-raw.v1.json';
 const hero4Path = 'evidence/source/bonds/hero4-fetter-4-5-levelup-materials-raw.v1.json';
 const same17Path = 'evidence/source/bonds/hero127-99287-fetter-4-5-levelup-materials-raw.v1.json';
@@ -68,7 +70,8 @@ const pins = new Map([
   [same17Path, '7a8524addb74ed6c93a327ccc6bb7c1383b3d53807b58e13cd5243ec321b1f5a'],
   [hero4Path, '6957db83f3550f2c0d0541491cee9540b04159b505c3fe98ea1f3e47282e3a1c'],
   [relationFivePath, '398db9e2b20276a7d475ae435b2be1e795ad5a30436eeb64207f1981c96e9625'],
-  [ownerPath, '2725c13730d76416d574c6cf876672a4c65cc61179414ab43238008566fe57ed'],
+  [relation21Path, '5867d33c656d108f0dd48fada23db0e75354b936739e185c5b3e755864510e71'],
+  [ownerPath, 'f733f6dce4ffa7cd3516a57e140b02309c3c9d2dc6a5d33b5d99a081458823db'],
 ]);
 const itemNamespace = 'ConfigDataItemInfo.ID';
 const sourceDirectory = 'data/configdata/';
@@ -109,6 +112,29 @@ const relationFiveRecords = [
   [31,149,3,148,18], [31,150,4,149,18],
   [43,209,3,208,18], [43,210,4,209,18],
   [51,249,3,248,18], [51,250,4,249,18],
+];
+const relation21Records = [
+  [54,264,3,263,18], [54,265,4,264,18],
+  [57,279,3,278,18], [57,280,4,279,18],
+  [74,364,3,363,18], [74,365,4,364,18],
+  [81,399,3,398,18], [81,400,4,399,18],
+  [92,454,3,453,18], [92,455,4,454,18],
+  [96,474,3,473,18], [96,475,4,474,18],
+  [104,514,3,513,18], [104,515,4,514,18],
+  [109,539,3,538,18], [109,540,4,539,18],
+  [111,549,3,548,18], [111,550,4,549,18],
+  [114,564,3,563,18], [114,565,4,564,18],
+  [120,594,3,593,18], [120,595,4,594,18],
+  [132,654,3,653,18], [132,655,4,654,18],
+  [99207,1029,3,1028,18], [99207,1030,4,1029,18],
+  [99229,1139,3,1138,18], [99229,1140,4,1139,18],
+  [99232,1154,3,1153,18], [99232,1155,4,1154,18],
+  [99237,1179,3,1178,18], [99237,1180,4,1179,18],
+  [99238,1184,3,1183,18], [99238,1185,4,1184,18],
+  [99239,1189,3,1188,18], [99239,1190,4,1189,18],
+  [99258,1284,3,1283,18], [99258,1285,4,1284,18],
+  [99279,1389,3,1388,18], [99279,1390,4,1389,18],
+  [99283,1409,3,1408,18], [99283,1410,4,1409,18],
 ];
 const hero4Records = [[4,14,3,13,18], [4,15,4,14,18]];
 const same17Records = [
@@ -655,6 +681,7 @@ function validate() {
   const same17 = read(same17Path);
   const hero4 = read(hero4Path);
   const relationFive = read(relationFivePath);
+  const relation21 = read(relation21Path);
   const registry = read(registryPath), projection = read(projectionPath), manifest = read(manifestPath);
   const excerpt = read(excerptPath);
   const gold = read(goldPath);
@@ -794,8 +821,35 @@ function validate() {
     check(group.heroId, hero.id, label + ' relation endpoint reference group attribution mismatch');
     checkRelationReusedItems(group.reusedItemEndpoints, relations, label);
   }
-  const end = checkOrdinaryBatch(owner.records, afterHero4, relationFive, relationFivePath, relationFiveRecords,
+  const afterRelationFive = checkOrdinaryBatch(owner.records, afterHero4, relationFive, relationFivePath, relationFiveRecords,
     relationFiveLabel, 'a95a7a8745e2cdfcf83861e88a6b02859abc76952aeea25770048974a609b576');
+  const relationFiveOwner = { ...owner, scope:relationFiveScope, records:owner.records.slice(0, afterRelationFive) };
+  check(sha(JSON.stringify(relationFiveOwner, null, 2) + '\n'), '2725c13730d76416d574c6cf876672a4c65cc61179414ab43238008566fe57ed',
+    'Relation five Fetter preserved owner byte pin mismatch');
+  check(relationFiveOwner.records.reduce((n, r) => n + r.LevelUpMaterials.length, 0), 14690,
+    'Relation five Fetter preserved tuple population mismatch');
+  const relation21Label = 'Heroes 54/57/74/81/92/96/104/109/111/114/120/132/99207/99229/99232/99237/99238/99239/99258/99279/99283 Fetter';
+  const relation21Ids = [54,57,74,81,92,96,104,109,111,114,120,132,99207,99229,99232,99237,99238,99239,99258,99279,99283];
+  const relation21Heroes = [...fiftyHeroes, ...fiftyBHeroes, ...fiftyCHeroes, ...fiftyDHeroes, ...tailHeroes]
+    .filter(hero => relation21Ids.includes(hero.id));
+  check(relation21Heroes.map(hero => hero.id), relation21Ids, relation21Label + ' approved order mismatch');
+  checkEvidenceHeader(relation21, relation21Records, relation21Label);
+  checkProjectedSources(relation21, registry, projection, manifest, relation21Heroes, relation21Label);
+  check(relation21.heroItemReferences.length, relation21Ids.length, relation21Label + ' endpoint reference group population mismatch');
+  for (const [index, id] of relation21Ids.entries()) {
+    const group = relation21.heroItemReferences[index];
+    const label = 'Hero ' + id + ' Fetter';
+    check(group.heroId, id, label + ' relation endpoint reference group attribution mismatch');
+    checkRelationReusedItems(group.reusedItemEndpoints, relations, label);
+    check([...references, ...details, ...relations.materials].some(row => row.heroId === id), false,
+      label + ' existing ownership overlap');
+  }
+  const end = checkOrdinaryBatch(owner.records, afterRelationFive, relation21, relation21Path, relation21Records,
+    relation21Label, '6d2908c66162230d4b56982666720ca23c26f1fd70073b36a5f8808e8c0919b2');
+  const pattern = relationFiveOwner.records.find(r => r.heroId === 5 && r.endpointId === 19).LevelUpMaterials;
+  for (const record of owner.records.slice(afterRelationFive, end)) {
+    check(record.LevelUpMaterials, pattern, 'Hero ' + record.heroId + ' Fetter relation material pattern mismatch');
+  }
   check(end, owner.records.length, 'Hero Fetter approved owner record population mismatch');
   const oldOwner = { ...owner, scope:lanceScope, records:owner.records.slice(0,afterLance) };
   check(sha(JSON.stringify(oldOwner, null, 2) + '\n'), 'e9f6738ad271e48f547c04978b67387ea3f7fa7d7367e3b64a079cdc76d468bb',
@@ -824,6 +878,7 @@ try {
   console.log('Heroes 127/131/99202/99203/99212/99213/99216/99227/99241/99242/99246/99254/99255/99275/99277/99278/99287 Fetter 4–5 internal raw materials: PASS (34 Fetter endpoints; 612 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
   console.log('Hero 4 Fetter 4–5 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
   console.log('Heroes 5/29/31/43/51 Fetter 4–5 internal raw materials: PASS (10 Fetter endpoints; 180 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
+  console.log('Heroes 54/57/74/81/92/96/104/109/111/114/120/132/99207/99229/99232/99237/99238/99239/99258/99279/99283 Fetter 4–5 internal raw materials: PASS (42 Fetter endpoints; 756 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
