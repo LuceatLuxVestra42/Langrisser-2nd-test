@@ -26,7 +26,8 @@ const success = 'Hero 16 Fetter 74/75 internal raw materials: PASS (2 Fetter end
   'Heroes 45/52/66/76/87/97/98/103/110/112 Fetter 4–5 internal raw materials: PASS (20 Fetter endpoints; 360 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n' +
   'Heroes 127/131/99202/99203/99212/99213/99216/99227/99241/99242/99246/99254/99255/99275/99277/99278/99287 Fetter 4–5 internal raw materials: PASS (34 Fetter endpoints; 612 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n' +
   'Hero 4 Fetter 4–5 internal raw materials: PASS (2 Fetter endpoints; 36 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n' +
-  'Heroes 5/29/31/43/51 Fetter 4–5 internal raw materials: PASS (10 Fetter endpoints; 180 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n';
+  'Heroes 5/29/31/43/51 Fetter 4–5 internal raw materials: PASS (10 Fetter endpoints; 180 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n' +
+  'Heroes 54/57/74/81/92/96/104/109/111/114/120/132/99207/99229/99232/99237/99238/99239/99258/99279/99283 Fetter 4–5 internal raw materials: PASS (42 Fetter endpoints; 756 ordered tuples; 6 ItemInfo endpoints: 6 reused, 0 new)\n';
 function run(cwd) {
   const result = spawnSync(process.execPath, [cli], {cwd, encoding:'utf8'});
   if (result.error) throw result.error;
@@ -65,8 +66,9 @@ const same10 = 'evidence/source/bonds/hero45-52-66-76-87-97-98-103-110-112-fette
 const same17 = 'evidence/source/bonds/hero127-99287-fetter-4-5-levelup-materials-raw.v1.json';
 const hero4 = 'evidence/source/bonds/hero4-fetter-4-5-levelup-materials-raw.v1.json';
 const relationFive = 'evidence/source/bonds/hero5-29-31-43-51-fetter-4-5-levelup-materials-raw.v1.json';
+const relation21 = 'evidence/source/bonds/hero54-to-99283-selected21-fetter-4-5-levelup-materials-raw.v1.json';
 const fixture = mkdtempSync(join(tmpdir(), 'hero16-fetter-materials-'));
-const paths = [cli,owner,evidence,leonLana,excerpt,five,ten,thirty,fifty,fiftyB,fiftyC,fiftyD,tail,hero9,fiveFetter45,same10,same17,hero4,relationFive,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
+const paths = [cli,owner,evidence,leonLana,excerpt,five,ten,thirty,fifty,fiftyB,fiftyC,fiftyD,tail,hero9,fiveFetter45,same10,same17,hero4,relationFive,relation21,registry,projection,manifest,fetterDetails,fetterReferences,materialPath,lanceFetterEvidence];
 function restore(path) {
   copyFileSync(join(root,path), join(fixture,path));
 }
@@ -282,6 +284,24 @@ try {
     [relationFive, d => { d.records[2].sourceRecordLocator = 'data/configdata/ConfigDataHeroFetterInfo.json#/148'; }]);
   reject('Hero 43 Fetter 209 evidence owner attribution mismatch',
     [owner, d => { d.records[871].provenance = relationFive + '#/records/8'; }]);
+  reject('Hero 54 Fetter reused ItemInfo 3206 relation owner locator mismatch',
+    [relation21, d => { d.heroItemReferences[0].reusedItemEndpoints[1].ownerLocator = owner + '#/itemEndpoints/4'; }]);
+  reject('Hero 99283 Fetter reused ItemInfo 3206 endpoint evidence provenance mismatch',
+    [relation21, d => {
+      d.heroItemReferences[20].reusedItemEndpoints[1].evidenceProvenance =
+        'evidence/source/bonds/hero15-fetter-material-relations.v1.json#claims/itemEndpoints/5';
+    }]);
+  reject('Hero 74 Fetter relation endpoint reference group attribution mismatch',
+    [relation21, d => { d.heroItemReferences[2].heroId = 57; }]);
+  reject('Hero 57 Fetter relation endpoint reference group attribution mismatch',
+    [relation21, d => {
+      const groups = d.heroItemReferences;
+      [groups[1], groups[2]] = [groups[2], groups[1]];
+    }]);
+  reject('Hero 57 Fetter 279 frozen physical row mismatch',
+    [relation21, d => { d.records[2].sourceRecordLocator = 'data/configdata/ConfigDataHeroFetterInfo.json#/363'; }]);
+  reject('Hero 99279 Fetter 1389 evidence owner attribution mismatch',
+    [owner, d => { d.records[913].provenance = relation21 + '#/records/40'; }]);
   writeFileSync(join(fixture,evidence), Buffer.concat([readFileSync(join(root,evidence)),Buffer.from(' ')]));
   const bytes = run(fixture);
   assert.equal(bytes.status, 1);
