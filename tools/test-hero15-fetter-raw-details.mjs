@@ -33,7 +33,9 @@ const fifthExtra = ["evidence/source/bonds/hero127-99287-fetter-4-5-levelup-mate
 const finalEvidence = 'evidence/source/bonds/hero99285-99286-99287-fetter-4-5-levelup-gold-raw.v1.json';
 const sharedMaterial = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json';
 const sharedGold = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json';
+const hero4Gold = 'evidence/source/bonds/hero4-fetter-1-3-levelup-gold-raw.v1.json';
 const input = [
+  hero4Gold,
   sharedMaterial, sharedGold,
   finalEvidence,
   ...new Set(fifthExtra.filter(x=>!extra.includes(x)&&!batchExtra.includes(x)&&!thirdExtra.includes(x)&&!fourthExtra.includes(x))),
@@ -55,6 +57,7 @@ const fourthPass = "Heroes 99183/99184/99185/99186/99187/99188/99189/99190/99191
 const fifthPass = "Heroes 99234/99235/99236/99237/99238/99239/99240/99241/99242/99243/99244/99245/99246/99247/99249/99250/99251/99252/99253/99254/99255/99256/99257/99258/99259/99260/99261/99262/99263/99264/99265/99266/99267/99268/99269/99270/99271/99272/99273/99274/99275/99276/99277/99278/99279/99280/99281/99282/99283/99284 Fetter 4\u20135 internal LevelUpGold: PASS (100 Fetter endpoints; 900 ordered raw values; no publication)\n";
 const finalPass = 'Heroes 99285/99286/99287 Fetter 4–5 internal LevelUpGold: PASS (6 Fetter endpoints; 54 ordered raw values; no publication)\n';
 const sharedPass = 'Heroes 1/28/37/84/89/99228/99248 Fetter 4–5 internal LevelUpGold: PASS (14 Fetter endpoints; 126 ordered raw values; no publication)\n';
+const hero4Pass = 'Hero 4 Fetter 1–3 internal LevelUpGold: PASS (3 Fetter endpoints; 27 ordered raw values; no publication)\n';
 const pretty = data => JSON.stringify(data, null, 2) + '\n';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const original = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -128,7 +131,7 @@ try {
     mkdirSync(dirname(fixture(path)), {recursive:true});
     restore(path);
   }
-  verify([cli], oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass);
+  verify([cli], oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass + hero4Pass);
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -315,6 +318,31 @@ try {
     verify([cli], oldPass, diagnostic);
   }
   restore(sharedMaterial); restore(detail); restore(sharedGold);
+  const hero4Failures = [
+    ['Hero 4 Fetter 11 LevelUpGold frozen physical row mismatch', (_, claims) => {
+      claims[0].sourceRecordLocator = 'data/configdata/ConfigDataHeroFetterInfo.json#/15';
+    }],
+    ['Hero 4 Fetter 12 LevelUpGold slot attribution mismatch', (_, claims) => { claims[1].heroFetterSlot = 2; }],
+    ['Hero 4 Fetter 13 LevelUpGold evidence owner attribution mismatch', rows => {
+      rows[532].provenance = hero4Gold + '#/records/1';
+    }],
+    ['Hero 4 Fetter 11 LevelUpGold ordered source values mismatch', (rows, claims) => {
+      const values = rows[530].LevelUpGold;
+      [values[0], values[1]] = [values[1], values[0]];
+      [claims[0].values[0].rawGold, claims[0].values[1].rawGold] = values;
+    }],
+    ['Hero 4 Fetter 1–3 LevelUpGold endpoint set or order mismatch', rows => {
+      rows[532] = structuredClone(rows[531]);
+    }],
+  ];
+  for (const [diagnostic, mutate] of hero4Failures) {
+    const d = original(detail), e = original(hero4Gold);
+    mutate(d.internalLevelUpGold.records, e.records);
+    writeFileSync(fixture(detail), pretty(d));
+    writeFileSync(fixture(hero4Gold), pretty(e));
+    verify([cli], oldPass, diagnostic);
+  }
+  restore(detail); restore(hero4Gold);
   const rel = original(relations);
   Object.assign(rel.goldLocators[0], {heroId:3, endpointId:9});
   writeFileSync(fixture(relations), pretty(rel));
