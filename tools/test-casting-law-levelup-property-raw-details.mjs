@@ -1,6 +1,9 @@
 import { lianaCastingInput } from './liana-casting-input.mjs';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile, copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { validateCastingLawLevelUpPropertyRawDetailsData } from './validate-casting-law-levelup-property-raw-details.mjs';
 
 const read = async path => lianaCastingInput(path, JSON.parse(await readFile(path, 'utf8')));
@@ -73,3 +76,79 @@ replacement.references.records[0] = sharedLevels.records.find(row => row.templat
 assert.equal(replacement.references.records[0].levelUpInfoId, 1);
 assert.equal(replacement.references.records.length, 50);
 assert.throws(() => validateCastingLawLevelUpPropertyRawDetailsData(replacement), /SELECTION/);
+
+// Run the actual CLI against complete, isolated inputs. The original data
+// validator above intentionally sees only Liana's 50-record selection.
+const ownerPath = 'canonical/casting-law-levelup-property-raw-details.v1.json';
+const evidencePath = 'evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json';
+const heroPath = 'canonical/hero-casting-law-template-references.v1.json';
+const heroSource = 'evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json';
+const parse = async path => JSON.parse(await readFile(path, 'utf8'));
+const owner = await parse(ownerPath), claims = await parse(evidencePath);
+assert.deepEqual(original.canonical, {
+  ...owner, records: owner.records.slice(0,50), sourceOrder: owner.sourceOrder.slice(0,50),
+});
+const peer = (await parse(heroPath)).records[919];
+assert.deepEqual([peer.heroId, peer.templateId, peer.sourceArrayIndex, peer.evidenceProvenance],
+  [99209, 10, 1, heroSource + '#/heroRecords/41/fields/CastingLawTemplates_ID/1']);
+
+const both = (index, patch) => (d, e) => {
+  Object.assign(d.records[50].properties[index], patch);
+  Object.assign(e.records[0].propertyObservations[index], patch);
+};
+const mutations = [
+  ['T9_PROPERTY_TEMPLATE_LOCATOR', (_, e) => { e.templateLocator = e.templateSource.path + '#/9'; }],
+  ['T9_PROPERTY_LEVEL_LOCATOR', (_, e) => { e.records[0].levelLocator = e.levelSource.path + '#/45'; }],
+  ['T9_PROPERTY_LEVEL_LOCATOR', d => { d.records[50].sourceArrayIndex = 0; }],
+  ['T9_PROPERTY_HERO_ATTRIBUTION', (_, e) => { e.heroReference.evidenceProvenance = peer.evidenceProvenance; }],
+  ['T9_PROPERTY_PRESENCE', both(4, {keyPresent:true, state:'ZERO', sourceType:'number', rawValue:0})],
+  ['T9_PROPERTY_TYPE', both(1, {sourceType:'string', rawValue:'20'})],
+  ['T9_PROPERTY_SOURCE_PROJECTION', both(1, {rawValue:21})],
+  ['T9_PROPERTY_ORDER', d => {
+    d.records[51] = structuredClone(d.records[50]);
+    d.sourceOrder[51] = d.sourceOrder[50];
+  }],
+  ['T9_PROPERTY_POPULATION', d => { d.records.pop(); d.sourceOrder.pop(); }],
+  ['T9_PROPERTY_PARITY', d => { d.records[59].properties[11].evidenceProvenance = d.records[59].properties[10].evidenceProvenance; }],
+  ['T9_PROPERTY_EVIDENCE_BYTES', (_, e) => { e.extra = true; }],
+  ['CANONICAL_PARITY', d => { d.records[0].properties[0].rawValue++; }],
+];
+const cli = resolve('tools/validate-casting-law-levelup-property-raw-details.mjs');
+const cwd = await mkdtemp(join(tmpdir(), 'casting-law-property-'));
+const invoke = () => spawnSync(process.execPath, [cli], {cwd, encoding:'utf8'});
+try {
+  for (const path of [
+    ownerPath, evidencePath, heroPath, heroSource, 'canonical/hero-identities.v1.json',
+    'evidence/source/jobs/casting-law-levelup-property-raw-details.v1.json',
+    'canonical/casting-law-template-level-references.v1.json',
+    'canonical/casting-law-template-raw-details.v1.json',
+    'canonical/casting-law-levelup-raw-details.v1.json',
+    'evidence/source/jobs/casting-law-levelup-raw-details.v1.json',
+    'canonical/casting-law-levelup-previous-level-references.v1.json',
+    'canonical/casting-law-levelup-material-references.v1.json',
+  ]) {
+    await mkdir(dirname(join(cwd, path)), {recursive:true});
+    await copyFile(path, join(cwd, path));
+  }
+  const result = invoke();
+  const success = [
+    'Casting Law LevelUp Property raw details: PASS (selected=50; property fields=12; ID-only property pairs=7; existing claims preserved; no Property meaning/runtime/publication admitted)',
+    'Casting Law Template 9 LevelUp Property raw details: PASS (10 endpoints; 40 present; 80 absent; internal only)',
+    '',
+  ].join('\n');
+  assert.deepEqual([result.status, result.stderr, result.stdout], [0, '', success]);
+  for (const [code, mutate] of mutations) {
+    const d = structuredClone(owner), e = structuredClone(claims);
+    mutate(d, e);
+    await writeFile(join(cwd, ownerPath), JSON.stringify(d, null, 2) + '\n');
+    await writeFile(join(cwd, evidencePath), JSON.stringify(e, null, 2) + '\n');
+    const failure = invoke();
+    assert.equal(failure.status, 1, code);
+    assert.equal(failure.stdout, '', code);
+    assert.ok(failure.stderr.startsWith('Casting Law LevelUp Property raw-detail validation failed [' + code + ']: '),
+      code + ' received ' + failure.stderr);
+  }
+} finally {
+  await rm(cwd, {recursive:true, force:true});
+}
+console.log(`Casting Law Template 9 Property: PASS (${mutations.length} CLI mutations; original selection preserved)`);

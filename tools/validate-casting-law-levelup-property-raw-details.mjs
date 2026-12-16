@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { lianaCastingInput } from './liana-casting-input.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -136,13 +137,148 @@ export function validateCastingLawLevelUpPropertyRawDetailsData({ evidence, cano
   return { selectedRecords:50, propertyFields:12, fieldSummary:evidence.sourceFieldInventory.fieldSummary, propertyPairs:evidence.sourceFieldInventory.pairSummary, templateRawDetails:5, templateReferences:50, levelUpRawDetails:50, previousLevelReferences:45, materialRows:115, itemEndpoints:18 };
 }
 
-export async function validateCastingLawLevelUpPropertyRawDetails(root = process.cwd()) {
+async function checkOriginalSelection(root) {
   const [evidence, canonical, references, templates, rawDetails, rawEvidence, previous, materials] = await Promise.all([
     read(root,E), read(root,C), read(root,REF), read(root,TEMPLATE), read(root,RAW), read(root,RAW_EVIDENCE), read(root,PREVIOUS), read(root,MATERIALS),
   ]);
-  const result = validateCastingLawLevelUpPropertyRawDetailsData({ evidence, canonical, references, templates, rawDetails, rawEvidence, previous, materials });
+  return validateCastingLawLevelUpPropertyRawDetailsData({ evidence, canonical, references, templates, rawDetails, rawEvidence, previous, materials });
+}
+
+function reportOriginalSelection(result) {
   process.stdout.write(`Casting Law LevelUp Property raw details: PASS (selected=${result.selectedRecords}; property fields=${result.propertyFields}; ID-only property pairs=7; existing claims preserved; no Property meaning/runtime/publication admitted)\n`);
   return result;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-casting-law-levelup-property-raw-details.mjs')) await validateCastingLawLevelUpPropertyRawDetails();
+export async function validateCastingLawLevelUpPropertyRawDetails(root = process.cwd()) {
+  return reportOriginalSelection(await checkOriginalSelection(root));
+}
+
+// Only the native CLI checks the full owner. The exported reader and the
+// original inventory cross-check retain Liana's 50 selected endpoints.
+const T9 = 'evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json';
+const HERO = 'canonical/hero-casting-law-template-references.v1.json';
+const HERO_SOURCE = 'evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json';
+const REGISTRY = 'canonical/hero-identities.v1.json';
+const TEMPLATE_SOURCE = {
+  path: 'data/configdata/ConfigDataCastingLawTemplateInfo.json',
+  blobSha1: '3d3f403120324a258cc1e1d03dd4af3cf56ad10e',
+  sha256: '8e26a550cfb55757daa5221a674281eebea1a71e0993e30b136b98fcc98c459d',
+  byteLength: 14036, recordCount: 50,
+};
+const templateLocator = TEMPLATE_SOURCE.path + '#/8';
+const t9Ids = [41,42,43,44,45,10041,10042,10043,10044,10045];
+const t9Rows = [40,41,42,43,44,290,291,292,293,294];
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+
+function checkHero(evidence, heroes, source, registry) {
+  const expected = {
+    heroId: 99203, sourceField: 'ConfigDataHeroInfo.CastingLawTemplates_ID', sourceArrayIndex: 1,
+    templateId: 9, templateNamespace: 'ConfigDataCastingLawTemplateInfo.ID',
+    evidenceProvenance: HERO_SOURCE + '#/heroRecords/35/fields/CastingLawTemplates_ID/1',
+    endpointProvenance: HERO_SOURCE + '#/templateRecords/6/fields/ID',
+  };
+  check(isDeepStrictEqual(evidence.heroReference, expected) &&
+    isDeepStrictEqual(heroes.records[889], expected) &&
+    isDeepStrictEqual(heroes.records.filter(row => row.templateId === 9), [expected]) &&
+    isDeepStrictEqual(source.heroRecords[35], {
+      sourceArrayIndex: 185, registryEndpoint: REGISTRY + '#/records/182/heroId',
+      fields: { ID: 99203, CastingLawTemplates_ID: [12,9,36,39,41] },
+    }) && registry.records[182]?.heroId === 99203 &&
+    isDeepStrictEqual(source.templateRecords[6], {sourceArrayIndex: 8, fields: {ID: 9}}),
+    'T9_PROPERTY_HERO_ATTRIBUTION', 'expected Hero 99203 slot 1 at source row 185');
+}
+
+function checkObservation(claim, property, slot, index, recordLocator) {
+  const field = FIELDS[index];
+  const present = index < 4;
+  const provenance = T9 + '#/records/' + slot + '/propertyObservations/' + index;
+  for (const item of [claim, property]) {
+    check(item?.field === field && item.fieldLocator === recordLocator + '/' + field,
+      'T9_PROPERTY_LEVEL_LOCATOR', 'incorrect Property field locator');
+    check(item.keyPresent === present && Object.hasOwn(item, 'rawValue') === present,
+      'T9_PROPERTY_PRESENCE', 'Property key presence changed');
+    check(item.sourceType === (present ? 'number' : 'absent') &&
+      (!present || sourceType(item.rawValue) === 'number'),
+      'T9_PROPERTY_TYPE', 'Property JSON type changed');
+    check(item.state === (present ? 'PRESENT' : 'ABSENT') &&
+      (!present || sourceState(item.rawValue) === 'PRESENT'),
+      'T9_PROPERTY_STATE', 'Property state changed');
+  }
+  const keys = ['field','keyPresent','state','sourceType','fieldLocator'];
+  if (present) keys.push('rawValue');
+  exactKeys(claim, keys, 'Template 9 observation');
+  check(isDeepStrictEqual(property, {...claim, evidenceProvenance: provenance}),
+    'T9_PROPERTY_PARITY', 'Property observation or provenance differs');
+  const tuple = [field, present, claim.state, claim.sourceType];
+  if (present) tuple.push(claim.rawValue);
+  return tuple;
+}
+
+async function validateTemplate9() {
+  const files = new Map(await Promise.all([C, E, T9, REF, HERO, HERO_SOURCE, REGISTRY]
+    .map(async path => [path, await readFile(path)])));
+  const parse = path => JSON.parse(files.get(path));
+  const owner = parse(C), evidence = parse(T9), references = parse(REF);
+  check(owner.records.length === 60 && owner.sourceOrder.length === 60 && evidence.records.length === 10,
+    'T9_PROPERTY_POPULATION', 'expected 50 original and ten Template 9 endpoints');
+  check(new Set(owner.sourceOrder).size === 60 && isDeepStrictEqual(owner.sourceOrder, [...IDS, ...t9Ids]) &&
+    isDeepStrictEqual(owner.records.map(row => row.levelUpInfoId), owner.sourceOrder) &&
+    isDeepStrictEqual(evidence.records.map(row => row.levelUpInfoId), t9Ids),
+    'T9_PROPERTY_ORDER', 'duplicate or out-of-order LevelUp IDs');
+  check(evidence.schemaVersion === 1 && isDeepStrictEqual(evidence.sourceSnapshot, SNAPSHOT) &&
+    isDeepStrictEqual(evidence.templateSource, TEMPLATE_SOURCE) && isDeepStrictEqual(evidence.levelSource, SOURCE),
+    'T9_PROPERTY_SOURCE_PIN', 'frozen source metadata changed');
+  check(evidence.templateId === 9 && evidence.templateLocator === templateLocator && references.sourceOrder[23] === 9,
+    'T9_PROPERTY_TEMPLATE_LOCATOR', 'expected Template 9 at source row 8');
+  checkHero(evidence, parse(HERO), parse(HERO_SOURCE), parse(REGISTRY));
+
+  const tuples = t9Ids.map((id, slot) => {
+    const row = owner.records[50 + slot], claim = evidence.records[slot];
+    const physical = t9Rows[slot], recordLocator = 'ConfigDataCastingLawLevelUpInfo#ID=' + id;
+    check(claim.slot === slot && claim.slotLocator === templateLocator + '/CastingLawLevelUpInfoList/' + slot,
+      'T9_PROPERTY_TEMPLATE_LOCATOR', 'incorrect Template 9 slot');
+    // The reference index is a slot. Both Property documents use physical LevelUp rows.
+    check(row.sourceArrayIndex === physical && claim.sourceArrayIndex === physical &&
+      row.recordLocator === recordLocator && claim.recordLocator === recordLocator &&
+      claim.levelLocator === SOURCE.path + '#/' + physical &&
+      isDeepStrictEqual(references.records[230 + slot], {
+        templateId: 9, sourceField: 'ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList',
+        sourceArrayIndex: slot, levelUpInfoId: id, levelUpEndpointNamespace: 'ConfigDataCastingLawLevelUpInfo.ID',
+        levelUpSourceArrayIndex: physical, levelUpRecordLocator: recordLocator,
+      }), 'T9_PROPERTY_LEVEL_LOCATOR', 'incorrect LevelUp source row');
+    exactKeys(row, ['levelUpInfoId','sourceArrayIndex','recordLocator','properties'], 'Template 9 row');
+    check(row.properties.length === FIELDS.length && claim.propertyObservations.length === FIELDS.length,
+      'T9_PROPERTY_POPULATION', 'expected twelve observations per LevelUp');
+    const observations = FIELDS.map((_, i) =>
+      checkObservation(claim.propertyObservations[i], row.properties[i], slot, i, recordLocator));
+    return [9, slot, id, physical, observations];
+  });
+  check(digest(tuples) === '766be0c3ba6022920e10d7eacc2b2467245529d81debef4585bd0982a11c4cac',
+    'T9_PROPERTY_SOURCE_PROJECTION', 'frozen Property observations changed');
+
+  // Keep the original domain diagnostics ahead of the generic byte pins.
+  const original = await checkOriginalSelection(process.cwd());
+  const prefix = {...owner, sourceOrder: owner.sourceOrder.slice(0,50), records: owner.records.slice(0,50)};
+  const restored = JSON.stringify(prefix, null, 2) + '\n';
+  check(Buffer.byteLength(restored) === 261416 &&
+    sha256(restored) === '149e4a0ead9c057226c60c67ddaa1aad9a6fd90796219a3a63d4c30e35065ee1' &&
+    sha256(files.get(E)) === '5426872e5c56072ed80917e129be9d7eb47d4f15197a68db0142661ec9e60bc7',
+    'T9_PROPERTY_PRIOR_BYTES', 'original Property owner or evidence changed');
+  check(sha256(files.get(REF)) === 'b8c73fa07acfb4821bc48785977222ecdf687e0542d3ad36d2c64c7db6352e24' &&
+    sha256(files.get(HERO)) === 'f56d7be48557dd9665b797fc376a54e88b878821d0f9d981afe39fa55bc9004e' &&
+    sha256(files.get(HERO_SOURCE)) === 'e03214dee85eb55c68e22602acac66e273d17ec098a83f5df1d318a1ae8fc84f',
+    'T9_PROPERTY_REFERENCE_BYTES', 'existing reference evidence changed');
+  check(sha256(files.get(T9)) === 'd371a5d5932dd82f10f2e1a72583dcac943acb7ce563b37f4e2fc2a5a7389f4a',
+    'T9_PROPERTY_EVIDENCE_BYTES', 'Template 9 evidence changed');
+  return original;
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  try {
+    reportOriginalSelection(await validateTemplate9());
+    console.log('Casting Law Template 9 LevelUp Property raw details: PASS (10 endpoints; 40 present; 80 absent; internal only)');
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
