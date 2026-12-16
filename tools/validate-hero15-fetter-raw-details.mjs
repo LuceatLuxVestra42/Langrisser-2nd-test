@@ -91,6 +91,63 @@ const fifthEvidence = {"M1":["evidence/source/bonds/hero127-99287-fetter-4-5-lev
 const finalRows = [[99285,264,267,99285,288,[1419,1418,1171],[1420,1419,1172],"F","M1:88","M1:89"],[99286,265,268,99286,289,[1424,1423,1081],[1425,1424,1082],"F","M2:64","M2:65"],[99287,266,269,99287,290,[1429,1428,861],[1430,1429,862],"F","M3:32","M3:33"]];
 const finalEvidence = {"F":["evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json","e53ecde6744f195519df98c89d3b2d1b9ab3d4da86944416149e75e6851a3055"],"M1":["evidence/source/bonds/hero8-to-99285-selected45-fetter-4-5-levelup-materials-raw.v1.json","302fda652cabb1606b7540bf56b1d2b6b14d0beda0a1c4af0e1c0d287236a503"],"M2":["evidence/source/bonds/hero6-to-99286-selected33-fetter-4-5-levelup-materials-raw.v1.json","17e40cfe10b5aea9ab57411ca26faa372fb45e3a401e3dab593553ffd30001a7"],"M3":["evidence/source/bonds/hero127-99287-fetter-4-5-levelup-materials-raw.v1.json","7a8524addb74ed6c93a327ccc6bb7c1383b3d53807b58e13cd5243ec321b1f5a"]};
 
+// Frozen reverse references for shared Fetter IDs (source IDs, not slot numbers).
+// Hero, registry row, FK row, primary ID/row, peer ID/row, full slots,
+// prior evidence, first prior claim/owner, prior rows, and slot 3/4 [ID, physical row, owner].
+const sharedSources = [
+  [1, 0, 1, 1, 0, 1012, 1, [1, 2, 3, 4, 5], "A", 0, 23, [0, 1, 2], [4, 3, 1313], [5, 4, 1314]],
+  [28, 26, 27, 28, 27, 50, 50, [131, 132, 133, 134, 135], "B", 21, 74, [130, 131, 132], [134, 133, 1315], [135, 134, 1316]],
+  [37, 35, 36, 37, 36, 2004, 37, [176, 177, 178, 179, 180], "B", 48, 101, [175, 176, 177], [179, 178, 1317], [180, 179, 1318]],
+  [84, 79, 82, 84, 84, 2084, 110, [411, 412, 413, 414, 415], "C", 90, 233, [410, 411, 412], [414, 413, 1319], [415, 414, 1320]],
+  [89, 84, 87, 89, 89, 90, 90, [436, 437, 438, 439, 440], "C", 105, 248, [435, 436, 437], [439, 438, 1321], [440, 439, 1322]],
+  [99228, 207, 210, 99228, 229, 812, 230, [1131, 1132, 1133, 1134, 1135], "D", 24, 617, [1130, 1131, 1132], [1134, 1133, 1323], [1135, 1134, 1324]],
+  [99248, 227, 230, 99248, 250, 2005, 251, [1231, 1232, 1233, 1234, 1235], "D", 84, 677, [1230, 1231, 1232], [1234, 1233, 1325], [1235, 1234, 1326]],
+];
+const sharedRows = sharedSources.map((row, i) =>
+  [...row.slice(0, 5), ...row.slice(-2), 'S', 'S:' + (2*i), 'S:' + (2*i+1)]);
+const sharedEvidence = {S: ["evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json", "3185d50d3a7a4ebfa728668b383444d036e87d0996321e67915cb07609340914"]};
+const priorEvidence = {A: approvedEvidence.F1, B: approvedEvidence.F2, C: approvedEvidence.F3, D: fourthEvidence.F9};
+
+async function checkSharedGoldSources(materials) {
+  const bytes = await readFile(sharedEvidence.S[0]);
+  const shared = JSON.parse(bytes);
+  const sources = {};
+  for (const [key, [path]] of Object.entries(priorEvidence)) {
+    const raw = await readFile(path);
+    sources[key] = {raw, records: JSON.parse(raw).records};
+  }
+  const infoPath = 'data/configdata/ConfigDataHeroInformationInfo.json#/';
+  check(shared.sharedSources.length === sharedSources.length, 'LevelUpGold shared source population mismatch');
+  for (const [i, [id, , hr, info, ir, peerId, peerRow, slots, key, first, owner, priorRows]] of sharedSources.entries()) {
+    const label = 'Hero ' + id + ' LevelUpGold shared ';
+    const source = shared.sharedSources[i];
+    exact(source.heroId, id, label + 'source order mismatch');
+    exact(shared.heroInfo[i], {ID:id, recordIndex:hr, HeroInformation_ID:info,
+      foreignKeySourceLocator:'data/configdata/ConfigDataHeroInfo.json#/' + hr + '/HeroInformation_ID'}, label + 'FK mismatch');
+    exact(shared.heroInformation[i], {ID:info, recordIndex:ir, sourceRecordLocator:infoPath + ir,
+      HeroFetters_ID:slots}, label + 'primary attribution mismatch');
+    const peer = source.peer;
+    exact([peer.ID, peer.recordIndex], [peerId, peerRow], label + 'peer attribution mismatch');
+    exact(peer.sourceRecordLocator, infoPath + peerRow, label + 'peer source authority mismatch');
+    exact(peer.HeroFetters_ID, slots, label + 'peer slot attribution mismatch');
+    const links = [0,1,2].map(slot => priorEvidence[key][0] + '#/records/' + (first + slot));
+    exact(source.priorProvenance, links, label + 'prior provenance mismatch');
+    for (const slot of [0,1,2]) {
+      const endpoint = slots[slot];
+      const locator = 'data/configdata/ConfigDataHeroFetterInfo.json#/' + priorRows[slot];
+      const claim = sources[key].records[first + slot], row = materials[owner + slot];
+      exact([claim.heroId, claim.heroFetterSlot, claim.endpointId, claim.sourceRecordLocator],
+        [id, slot, endpoint, locator], label + 'prior claim mismatch');
+      exact([row.heroId, row.endpointId, row.sourceRecordLocator, row.provenance],
+        [id, endpoint, locator, links[slot]], label + 'prior owner mismatch');
+    }
+  }
+  for (const [key, [, digest]] of Object.entries(priorEvidence)) {
+    check(hashBytes(sources[key].raw) === digest, key + ' prior shared evidence bytes mismatch');
+  }
+  check(hashBytes(bytes) === sharedEvidence.S[1], 'Shared material evidence bytes mismatch');
+}
+
 async function validateNext50(rows, registry, projected, materials, batchRows, evidencePins, evidenceFile, tupleDigest, evidenceDigest) {
   const source = {}, evidenceBytes = {};
   for (const [key, [path, digest]] of Object.entries(evidencePins)) {
@@ -149,7 +206,7 @@ async function validateInternalGold() {
   const {schemaVersion, scope, records, internalLevelUpGold: section} = document;
   check(section, 'Missing internalLevelUpGold');
   exact(Object.keys(section), ['schemaVersion','records'], 'LevelUpGold section keys mismatch');
-  check(section.schemaVersion === 1 && Array.isArray(section.records) && section.records.length === (pilot.length + nextRows.length + nextBatchRows.length + thirdRows.length + fourthRows.length + fifthRows.length + finalRows.length) * 2,
+  check(section.schemaVersion === 1 && Array.isArray(section.records) && section.records.length === (pilot.length + nextRows.length + nextBatchRows.length + thirdRows.length + fourthRows.length + fifthRows.length + finalRows.length + sharedRows.length) * 2,
     'LevelUpGold section population mismatch');
   const legacy = pretty({schemaVersion, scope, records});
   check(Buffer.byteLength(legacy) === 29088 && hashBytes(legacy) === 'd89c962ac5b805accb1f75dc7a715f90300405ac78bc90420341ef45934bbae9',
@@ -241,9 +298,17 @@ async function validateInternalGold() {
     '91b484263238cbf74ff1f6c5bfe6220dcefab798f810ac3d00d4814541a55c74','bb702b16e40b533467cec675c4f5d2cf1b331c30cdb161079c6f4b54d0a4b3b2');
   const previous250 = {...document, internalLevelUpGold:{schemaVersion:section.schemaVersion, records:section.records.slice(0,510)}};
   check(Buffer.byteLength(pretty(previous250))===362196 && hashBytes(pretty(previous250))==='0e40297ec698a12bb21fcc4522c97f30f9ca673863166817b684e16e21f641d7', 'Previous 250 LevelUpGold owner projection drift');
-  await validateNext50(section.records.slice(510), registry, projected, materials, finalRows, finalEvidence,
+  await validateNext50(section.records.slice(510,516), registry, projected, materials, finalRows, finalEvidence,
     'evidence/source/bonds/hero99285-99286-99287-fetter-4-5-levelup-gold-raw.v1.json',
     '2acde649da15d36ae83f6d5134e564e2f3bb8c3907b98df471e3867481c18021','415942f81bebf03c0a52692644a0195833ca7cf80eb593e7361b2043ba4a2512');
+  const beforeShared = pretty({...document, internalLevelUpGold:{schemaVersion:section.schemaVersion, records:section.records.slice(0,516)}});
+  check(Buffer.byteLength(beforeShared) === 366105 && hashBytes(beforeShared) === '2c721dd845a5a4da1752f98d6ea48ff427c7700a4e8145e6b9a5df7aeb9a25de',
+    'Previous single-owner LevelUpGold projection drift');
+  await checkSharedGoldSources(materials);
+  await validateNext50(section.records.slice(516,530), registry, projected, materials, sharedRows, sharedEvidence,
+    'evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json',
+    'ef95b5e5d2b01a735278d02cc1c169e9df729b2f73216e0b012564bb576c1b64',
+    'e500c954cf85ee8d34665bcb70e99a6b8b9425035aafdd9c08f008f6e72e3d3b');
   check(ownerBytes.equals(Buffer.from(pretty(document))), 'LevelUpGold owner serialization mismatch');
   console.log('Heroes 3/4/5/7/9 Fetter 4–5 internal LevelUpGold: PASS (10 Fetter endpoints; 90 ordered raw values; no publication)');
   console.log('Heroes 6/8/10/11/12/13/14/17/18/19/20/21/22/23/24/25/26/27/29/30/31/32/33/34/35/36/38/39/40/41/42/43/44/45/47/48/49/51/52/53/54/55/56/57/58/59/60/61/62/63 Fetter 4–5 internal LevelUpGold: PASS (100 Fetter endpoints; 900 ordered raw values; no publication)');
@@ -252,6 +317,7 @@ async function validateInternalGold() {
   console.log("Heroes 99183/99184/99185/99186/99187/99188/99189/99190/99191/99192/99193/99194/99195/99196/99197/99198/99199/99200/99201/99202/99203/99204/99205/99206/99207/99208/99209/99210/99211/99212/99213/99214/99215/99216/99217/99218/99219/99220/99221/99222/99223/99224/99225/99226/99227/99229/99230/99231/99232/99233 Fetter 4\u20135 internal LevelUpGold: PASS (100 Fetter endpoints; 900 ordered raw values; no publication)");
   console.log("Heroes 99234/99235/99236/99237/99238/99239/99240/99241/99242/99243/99244/99245/99246/99247/99249/99250/99251/99252/99253/99254/99255/99256/99257/99258/99259/99260/99261/99262/99263/99264/99265/99266/99267/99268/99269/99270/99271/99272/99273/99274/99275/99276/99277/99278/99279/99280/99281/99282/99283/99284 Fetter 4\u20135 internal LevelUpGold: PASS (100 Fetter endpoints; 900 ordered raw values; no publication)");
   console.log("Heroes 99285/99286/99287 Fetter 4\u20135 internal LevelUpGold: PASS (6 Fetter endpoints; 54 ordered raw values; no publication)");
+  console.log('Heroes 1/28/37/84/89/99228/99248 Fetter 4–5 internal LevelUpGold: PASS (14 Fetter endpoints; 126 ordered raw values; no publication)');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
