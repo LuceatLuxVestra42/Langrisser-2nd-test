@@ -91,7 +91,17 @@
     10162,
     10163,
     10164,
-    10165
+    10165,
+    46,
+    47,
+    48,
+    49,
+    50,
+    10046,
+    10047,
+    10048,
+    10049,
+    10050
   ],
   "records": [
     {
@@ -863,6 +873,86 @@
         "LevelUpGoldCost": 400000
       },
       "provenance": "evidence/source/jobs/hero16-casting-law-gold.v1.json#/levels/39"
+    },
+    {
+      "levelUpInfoId": 46,
+      "rawFields": {
+        "ID": 46,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/0"
+    },
+    {
+      "levelUpInfoId": 47,
+      "rawFields": {
+        "ID": 47,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/1"
+    },
+    {
+      "levelUpInfoId": 48,
+      "rawFields": {
+        "ID": 48,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/2"
+    },
+    {
+      "levelUpInfoId": 49,
+      "rawFields": {
+        "ID": 49,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/3"
+    },
+    {
+      "levelUpInfoId": 50,
+      "rawFields": {
+        "ID": 50,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/4"
+    },
+    {
+      "levelUpInfoId": 10046,
+      "rawFields": {
+        "ID": 10046,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/5"
+    },
+    {
+      "levelUpInfoId": 10047,
+      "rawFields": {
+        "ID": 10047,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/6"
+    },
+    {
+      "levelUpInfoId": 10048,
+      "rawFields": {
+        "ID": 10048,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/7"
+    },
+    {
+      "levelUpInfoId": 10049,
+      "rawFields": {
+        "ID": 10049,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/8"
+    },
+    {
+      "levelUpInfoId": 10050,
+      "rawFields": {
+        "ID": 10050,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/9"
     }
   ]
 }

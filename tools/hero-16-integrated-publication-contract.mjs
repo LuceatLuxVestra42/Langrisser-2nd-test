@@ -563,9 +563,31 @@ const internalReferenceHeroes = new Set([
   99278, 99279, 99280, 99281, 99282, 99283, 99284, 99285, 99286, 99287,
 ]);
 
+// Template 10 is internal. Validate its exact suffix before exposing only the
+// original costs to Lance. His existing checks still diagnose historical costs.
+function lanceCostProjection(document, mode) {
+  const { records, sourceOrder } = document;
+  const historical = mode === 'historical' && records.length === 90;
+  const size = historical ? 90 : 100;
+  requireGold([records.length, sourceOrder.length, new Set(sourceOrder).size], [size, size, size], 'cost population');
+  requireGold(records.map(row => row.levelUpInfoId), sourceOrder, 'cost order');
+  requireGold(records.map(row => row.rawFields.ID), sourceOrder, 'cost identity');
+  if (historical) return document;
+
+  const ids = [46,47,48,49,50,10046,10047,10048,10049,10050];
+  const path = 'evidence/source/jobs/casting-law-template10-levelup-gold.v1.json';
+  requireGold(records.slice(90), ids.map((id, i) => ({
+    levelUpInfoId: id,
+    rawFields: { ID: id, LevelUpGoldCost: goldVector[i] },
+    provenance: path + '#/records/' + i,
+  })), 'Template 10 cost suffix');
+  return { ...document, sourceOrder: sourceOrder.slice(0, 90), records: records.slice(0, 90) };
+}
+
 export async function readLanceGoldSource(readJson, mode = 'production') {
-  const [hero, templates, fullReferences, costs, evidence] = await Promise.all([...goldInputs, goldEvidence].map(path => readJson(path)));
+  const [hero, templates, fullReferences, fullCosts, evidence] = await Promise.all([...goldInputs, goldEvidence].map(path => readJson(path)));
   if (mode !== 'production' && mode !== 'historical') throw new Error('Unknown Lance gold source mode');
+  const costs = lanceCostProjection(fullCosts, mode);
   const references = mode === 'historical' ? fullReferences : historicalLanceLevelReferences(fullReferences);
   requireGold(evidence.sourceBlobs, {
     ConfigDataHeroInfo:'728daab3370f0c7779449663ea02e638677944d4',

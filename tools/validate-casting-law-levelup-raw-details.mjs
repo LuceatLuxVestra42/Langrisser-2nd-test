@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { lianaCastingInput } from './liana-casting-input.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -55,4 +56,107 @@ export async function validateCastingLawLevelUpRawDetails(root = process.cwd()) 
   process.stdout.write(`Casting Law LevelUp raw details: PASS (records=${result.levelUpRecords}; reference rows=${result.templateReferences}; existing material rows=${result.materialRows}; ItemInfo endpoints=${result.itemEndpoints}; raw values only)\n`);
   return result;
 }
-if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-casting-law-levelup-raw-details.mjs')) await validateCastingLawLevelUpRawDetails();
+
+// The exported validator retains its original 50-record Name scope. Only the
+// native CLI authenticates the complete owner and Template 10's internal rows.
+const T10 = 'evidence/source/jobs/casting-law-template10-levelup-gold.v1.json';
+const HERO_REFS = 'canonical/hero-casting-law-template-references.v1.json';
+const HERO_SOURCE = 'evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json';
+const TEMPLATE = {
+  path: 'data/configdata/ConfigDataCastingLawTemplateInfo.json',
+  blobSha1: '3d3f403120324a258cc1e1d03dd4af3cf56ad10e',
+  sha256: '8e26a550cfb55757daa5221a674281eebea1a71e0993e30b136b98fcc98c459d',
+  byteLength: 14036, recordCount: 50,
+};
+const templateLocator = TEMPLATE.path + '#/9';
+const template10Ids = [46,47,48,49,50,10046,10047,10048,10049,10050];
+const physicalRows = [45,46,47,48,49,295,296,297,298,299];
+const hashBytes = bytes => createHash('sha256').update(bytes).digest('hex');
+
+function checkHeroAttribution(evidence, heroes, source) {
+  const expected = [99209, 99210].map((heroId, i) => ({
+    heroId, sourceField: 'ConfigDataHeroInfo.CastingLawTemplates_ID', sourceArrayIndex: 1,
+    templateId: 10, templateNamespace: 'ConfigDataCastingLawTemplateInfo.ID',
+    evidenceProvenance: HERO_SOURCE + '#/heroRecords/' + (41+i) + '/fields/CastingLawTemplates_ID/1',
+    endpointProvenance: HERO_SOURCE + '#/templateRecords/7/fields/ID',
+  }));
+  check(isDeepStrictEqual(evidence.heroReferences, expected) &&
+    isDeepStrictEqual(heroes.records.filter(row => row.templateId === 10), expected) &&
+    isDeepStrictEqual([heroes.records[919], heroes.records[924]], expected) &&
+    isDeepStrictEqual(source.templateRecords[7], {sourceArrayIndex:9, fields:{ID:10}}),
+    'T10_HERO_ATTRIBUTION', 'existing Hero references or provenance changed');
+  for (const [i, {heroId}] of expected.entries()) {
+    const row = source.heroRecords[41+i];
+    check(row.sourceArrayIndex === 191+i &&
+      isDeepStrictEqual(row.fields, {ID:heroId, CastingLawTemplates_ID:[14,10,37,40,41]}),
+      'T10_HERO_ATTRIBUTION', 'Hero source row or template slots changed');
+  }
+}
+
+async function validateTemplate10Gold() {
+  const [owner, references, heroes, heroSource] = await Promise.all(
+    [C, REL, HERO_REFS, HERO_SOURCE].map(async path => JSON.parse(await readFile(path, 'utf8'))));
+  const bytes = await readFile(T10);
+  const evidence = JSON.parse(bytes);
+  check(evidence.schemaVersion === 1 && isDeepStrictEqual(evidence.sourceSnapshot, SOURCE_SNAPSHOT) &&
+    isDeepStrictEqual(evidence.templateSource, TEMPLATE) && isDeepStrictEqual(evidence.levelSource, SOURCE),
+    'T10_SOURCE_PIN', 'frozen source metadata changed');
+  check(evidence.templateId === 10 && evidence.templateLocator === templateLocator,
+    'T10_TEMPLATE_LOCATOR', 'expected Template 10 at source row 9');
+  checkHeroAttribution(evidence, heroes, heroSource);
+  check(owner.records.length === 100 && owner.sourceOrder.length === 100 && evidence.records.length === 10,
+    'T10_POPULATION', 'expected 90 prior costs and ten additional costs');
+  check(new Set(owner.sourceOrder).size === 100 &&
+    isDeepStrictEqual(owner.records.map(row => row.levelUpInfoId), owner.sourceOrder) &&
+    isDeepStrictEqual(owner.sourceOrder.slice(90), template10Ids),
+    'T10_OWNER_ORDER', 'duplicate or out-of-order LevelUp IDs');
+  const previous = { ...owner, sourceOrder: owner.sourceOrder.slice(0,90), records: owner.records.slice(0,90) };
+  const priorBytes = JSON.stringify(previous, null, 2) + '\n';
+  check(Buffer.byteLength(priorBytes) === 22570 &&
+    hashBytes(priorBytes) === '0e561312958f1cf38ab6260022dddf20721ef896cf1449042e5a1c0b30ba1b35',
+    'T10_PRIOR_OWNER', 'original 90 costs or scope changed');
+
+  // The reference owner's order is independent of the physical Template row.
+  check(references.sourceOrder[21] === 10 &&
+    references.records.filter(row => row.templateId === 10 || template10Ids.includes(row.levelUpInfoId)).length === 10,
+    'T10_REFERENCE', 'expected ten existing Template 10 references');
+  const tuples = [];
+  for (const [slot, id] of template10Ids.entries()) {
+    const physical = physicalRows[slot];
+    const claim = evidence.records[slot];
+    const row = owner.records[90+slot];
+    check(isDeepStrictEqual(references.records[210+slot], {
+      templateId:10, sourceField:'ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList',
+      sourceArrayIndex:slot, levelUpInfoId:id, levelUpEndpointNamespace:'ConfigDataCastingLawLevelUpInfo.ID',
+      levelUpSourceArrayIndex:physical, levelUpRecordLocator:'ConfigDataCastingLawLevelUpInfo#ID='+id,
+    }), 'T10_REFERENCE', 'existing LevelUp slot or identity changed');
+    check(claim.slot === slot && claim.slotLocator === templateLocator + '/CastingLawLevelUpInfoList/' + slot,
+      'T10_TEMPLATE_LOCATOR', 'incorrect template slot');
+    check(claim.levelUpInfoId === id && claim.levelUpSourceArrayIndex === physical &&
+      claim.valueLocator === SOURCE.path + '#/' + physical + '/LevelUpGoldCost',
+      'T10_LEVEL_LOCATOR', 'incorrect LevelUp source row');
+    check(row.rawFields && isDeepStrictEqual(Object.keys(row.rawFields).sort(), ['ID','LevelUpGoldCost']) &&
+      isDeepStrictEqual(Object.keys(row).sort(), ['levelUpInfoId','provenance','rawFields']),
+      'T10_FIELD_SET', 'only ID and LevelUpGoldCost are admitted');
+    check(row.rawFields.ID === id && row.provenance === T10 + '#/records/' + slot,
+      'T10_OWNER_ORDER', 'owner ID or provenance changed');
+    const cost = row.rawFields.LevelUpGoldCost;
+    check(Number.isSafeInteger(cost) && claim.LevelUpGoldCost === cost, 'T10_SOURCE_PROJECTION', 'gold claim mismatch');
+    tuples.push([10, slot, id, physical, cost]);
+  }
+  check(digest(tuples) === 'd3901114e0325eb95dff2aafabf183485327e0f39f749f90c399a744bf092b99',
+    'T10_SOURCE_PROJECTION', 'frozen gold tuples changed');
+  check(hashBytes(bytes) === '67ff11fb79c8e8b0addc1ebe50aa6023cec11ffe0cf6b7f08e2cb9eb4281af76',
+    'T10_EVIDENCE_BYTES', 'evidence file changed');
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  try {
+    await validateTemplate10Gold();
+    await validateCastingLawLevelUpRawDetails();
+    console.log('Casting Law Template 10 LevelUpGoldCost: PASS (10 existing endpoints; 2 existing Hero references; internal only)');
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
