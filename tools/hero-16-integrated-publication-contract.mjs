@@ -563,24 +563,52 @@ const internalReferenceHeroes = new Set([
   99278, 99279, 99280, 99281, 99282, 99283, 99284, 99285, 99286, 99287,
 ]);
 
-// Template 10 is internal. Validate its exact suffix before exposing only the
+// Authenticate both internal suffixes before exposing only the
 // original costs to Lance. His existing checks still diagnose historical costs.
 function lanceCostProjection(document, mode) {
   const { records, sourceOrder } = document;
-  const historical = mode === 'historical' && records.length === 90;
-  const size = historical ? 90 : 100;
+  const size = mode === 'historical' && [90, 100].includes(records.length) ? records.length : 250;
   requireGold([records.length, sourceOrder.length, new Set(sourceOrder).size], [size, size, size], 'cost population');
   requireGold(records.map(row => row.levelUpInfoId), sourceOrder, 'cost order');
   requireGold(records.map(row => row.rawFields.ID), sourceOrder, 'cost identity');
-  if (historical) return document;
+  if (size === 90) return document;
 
   const ids = [46,47,48,49,50,10046,10047,10048,10049,10050];
   const path = 'evidence/source/jobs/casting-law-template10-levelup-gold.v1.json';
-  requireGold(records.slice(90), ids.map((id, i) => ({
+  requireGold(records.slice(90, 100), ids.map((id, i) => ({
     levelUpInfoId: id,
     rawFields: { ID: id, LevelUpGoldCost: goldVector[i] },
     provenance: path + '#/records/' + i,
   })), 'Template 10 cost suffix');
+  if (size === 250) {
+    // First LevelUp ID for slots 0–4 and 5–9, in approved Template order.
+    const groups = [
+      [11, 10011, goldVector], // Template 3
+      [16, 10016, goldVector], // Template 4
+      [21, 10021, goldVector], // Template 5
+      [26, 10026, goldVector], // Template 6
+      [41, 10041, goldVector], // Template 9
+      [91, 10091, armorVector], // Template 19
+      [136, 10136, armorVector], // Template 28
+      [141, 10141, goldVector], // Template 29
+      [156, 10156, goldVector], // Template 32
+      [171, 10171, goldVector], // Template 35
+      [176, 10176, armorVector], // Template 36
+      [186, 10186, goldVector], // Template 38
+      [191, 10191, goldVector], // Template 39
+      [226, 10226, armorVector], // Template 46
+      [246, 10246, armorVector], // Template 50
+    ];
+    const suffix = groups.flatMap(([low, high, vector], group) => vector.map((cost, slot) => {
+      const id = (slot < 5 ? low : high) + slot % 5;
+      return {
+        levelUpInfoId: id,
+        rawFields: { ID: id, LevelUpGoldCost: cost },
+        provenance: 'evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/' + (group * 10 + slot),
+      };
+    }));
+    requireGold(records.slice(100), suffix, 'remaining 15 cost suffix');
+  }
   return { ...document, sourceOrder: sourceOrder.slice(0, 90), records: records.slice(0, 90) };
 }
 
