@@ -46,6 +46,13 @@ export function lianaCastingInput(path, document) {
       const { template1Upper, template1Lower, template2Upper, template2Lower, template30Upper, template30Lower, template33Upper, template33Lower, template29Upper, template29Lower, template32Upper, template32Lower, template3Upper, template3Lower, template4Upper, template4Lower, template5Upper, template5Lower, template6Upper, template6Lower, template28Upper, template28Lower, template36Upper, template36Lower, template39Upper, template39Lower, template35Upper, template35Lower, template38Upper, template38Lower, template19Upper, template19Lower, template10Upper, template10Lower, template50Upper, template50Lower, template9Upper, template46Upper, template9Lower, template46Lower, ...original } = document;
       return original;
     }
+    case 'canonical/casting-law-levelup-previous-level-references.v1.json':
+      return {
+        ...document,
+        selectedLevelUpIds: document.selectedLevelUpIds.filter(id => levels.has(id)),
+        sourceOrder: document.sourceOrder.filter(id => levels.has(id)),
+        records: document.records.filter(row => levels.has(row.levelUpInfoId)),
+      };
     case 'canonical/casting-law-levelup-property-raw-details.v1.json':
       records = document.records.filter(row => levels.has(row.levelUpInfoId));
       sourceOrder = document.sourceOrder.filter(id => levels.has(id));

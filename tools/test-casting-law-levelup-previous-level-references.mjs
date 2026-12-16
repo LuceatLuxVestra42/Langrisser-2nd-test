@@ -1,3 +1,8 @@
+import { spawnSync } from 'node:child_process';
+import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { lianaCastingInput } from './liana-casting-input.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -66,3 +71,78 @@ replacement.references.records[0] = sharedLevels.records.find(row => row.templat
 assert.equal(replacement.references.records[0].levelUpInfoId, 1);
 assert.equal(replacement.references.records.length, 50);
 assert.throws(() => validateCastingLawLevelUpPreviousLevelReferencesData(replacement), /SELECTION/);
+
+const cli = fileURLToPath(new URL('./validate-casting-law-levelup-previous-level-references.mjs', import.meta.url));
+const file = 'casting-law-levelup-previous-level-references.v1.json';
+const ownerPath = 'canonical/' + file;
+const batchPath = 'evidence/source/jobs/casting-law-remaining20-templates-previous-level-references.v1.json';
+const fixtures = [ownerPath, batchPath, 'evidence/source/jobs/' + file,
+  'canonical/casting-law-template-level-references.v1.json',
+  'canonical/casting-law-levelup-raw-details.v1.json',
+  'canonical/casting-law-levelup-material-references.v1.json'];
+const controls = [
+  ['SOURCE_BINDING', (c, e) => {
+    // Exchange the complete targets of two valid cross-block references.
+    for (const [id, before, after, row] of [[10226,230,250,249], [10246,250,230,229]]) {
+      const at = item => item.levelUpInfoId === id;
+      const obs = e.observations.find(at), ep = e.endpointEvidence.find(at), relation = c.records.find(at);
+      assert.equal(obs.rawValue, before);
+      assert.equal(ep.endpointId, before);
+      assert.equal(relation.previousLevelUpInfoId, before);
+      obs.rawValue = after;
+      ep.endpointId = after;
+      ep.endpointSourceArrayIndex = row;
+      for (const item of [ep, relation]) {
+        item.previousLevelUpInfoId = after;
+        item.endpointRecordLocator = 'ConfigDataCastingLawLevelUpInfo#ID=' + after;
+      }
+    }
+    assert.equal(new Set(c.records.map(x => x.previousLevelUpInfoId)).size, 225);
+  }],
+  ['FIELD_STATE', (_, e) => {
+    const root = e.observations.find(o => o.levelUpInfoId === 226);
+    assert.equal(root.fieldState, 'ABSENT');
+    Object.assign(root, {fieldState:'PRESENT', sourceType:'number', rawValue:225, decision:'ADMITTED'});
+  }],
+  ['ENDPOINT_LOCATOR', (_, e) => {
+    const ep = e.endpointEvidence.find(x => x.levelUpInfoId === 10226);
+    assert.equal(ep.endpointSourceArrayIndex, 229);
+    ep.endpointSourceArrayIndex = 249;
+  }],
+  ['SOURCE_LOCATOR', (_, e) => { e.observations[0].slotLocator = e.observations[1].slotLocator; }],
+  ['ORDER', c => { c.selectedLevelUpIds[51] = c.selectedLevelUpIds[52]; }],
+  ['ORDER', c => { c.records[45] = c.records[46]; c.sourceOrder[45] = c.sourceOrder[46]; }],
+  ['ORDER', c => { for (const list of [c.records, c.sourceOrder]) [list[45],list[46]] = [list[46],list[45]]; }],
+  ['POPULATION', c => { c.selectedLevelUpIds.pop(); }],
+  ['POPULATION', c => { c.records.pop(); c.sourceOrder.pop(); }],
+  ['EVIDENCE_PIN', (_, e) => { e.admission.relationCount++; }],
+];
+const cwd = await mkdtemp(join(tmpdir(), 'previous-level-'));
+try {
+  for (const path of fixtures) {
+    await mkdir(dirname(join(cwd, path)), {recursive:true});
+    await copyFile(path, join(cwd, path));
+  }
+  const run = () => spawnSync(process.execPath, [cli], {cwd, encoding:'utf8'});
+  const clean = run();
+  assert.equal(clean.status, 0, clean.stderr);
+  assert.equal(clean.stderr, '');
+  assert.equal(clean.stdout,
+    'Casting Law LevelUp Previous-Level references: PASS (selected=50; PRESENT=45; ABSENT=5; directly verified endpoints=45; admitted relations=45; no runtime progression semantics)\n' +
+    'Casting Law remaining 20 templates Previous-Level references: PASS (200 selected; 180 source-present references; 20 absent; internal only)\n');
+  const base = await Promise.all([ownerPath, batchPath].map(async path => JSON.parse(await readFile(path, 'utf8'))));
+  for (const [code, mutate] of controls) {
+    const [c, e] = structuredClone(base);
+    mutate(c, e);
+    for (const [path, doc] of [[ownerPath,c], [batchPath,e]]) {
+      await writeFile(join(cwd, path), JSON.stringify(doc, null, 2) + '\n');
+    }
+    const result = run();
+    assert.equal(result.status, 1, result.stderr);
+    assert.equal(result.stdout, '');
+    assert.ok(result.stderr.startsWith('Casting Law LevelUp Previous-Level reference validation failed [B20_PREVIOUS_' + code + ']:'), result.stderr);
+  }
+} finally {
+  await rm(cwd, {recursive:true, force:true});
+}
+console.log('Casting Law remaining 20 templates Previous-Level CLI: PASS (' + controls.length + ' isolated negative controls)');
