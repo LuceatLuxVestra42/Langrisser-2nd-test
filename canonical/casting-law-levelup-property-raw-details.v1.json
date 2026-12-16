@@ -51,7 +51,17 @@
     10202,
     10203,
     10204,
-    10205
+    10205,
+    41,
+    42,
+    43,
+    44,
+    45,
+    10041,
+    10042,
+    10043,
+    10044,
+    10045
   ],
   "records": [
     {
@@ -5514,6 +5524,1076 @@
           "rawValue": 20,
           "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10205/Property6_Value",
           "evidenceProvenance": "evidence/source/jobs/casting-law-levelup-property-raw-details.v1.json#sourceFieldInventory/records/levelUpInfoId=10205/field=Property6_Value"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 41,
+      "sourceArrayIndex": 40,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=41",
+      "properties": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property1_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/0"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 20,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property1_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/1"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property2_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/2"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property2_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/3"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property3_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/4"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property3_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/5"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property4_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/6"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property4_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/7"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property5_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/8"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property5_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/9"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property6_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/10"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property6_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/0/propertyObservations/11"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 42,
+      "sourceArrayIndex": 41,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=42",
+      "properties": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property1_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/0"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 40,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property1_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/1"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property2_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/2"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 8,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property2_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/3"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property3_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/4"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property3_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/5"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property4_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/6"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property4_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/7"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property5_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/8"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property5_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/9"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property6_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/10"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property6_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/1/propertyObservations/11"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 43,
+      "sourceArrayIndex": 42,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=43",
+      "properties": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property1_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/0"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 60,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property1_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/1"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property2_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/2"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 12,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property2_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/3"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property3_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/4"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property3_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/5"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property4_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/6"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property4_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/7"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property5_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/8"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property5_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/9"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property6_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/10"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property6_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/2/propertyObservations/11"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 44,
+      "sourceArrayIndex": 43,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=44",
+      "properties": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property1_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/0"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 80,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property1_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/1"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property2_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/2"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 16,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property2_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/3"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property3_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/4"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property3_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/5"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property4_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/6"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property4_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/7"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property5_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/8"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property5_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/9"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property6_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/10"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property6_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/3/propertyObservations/11"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 45,
+      "sourceArrayIndex": 44,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=45",
+      "properties": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property1_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/0"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 100,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property1_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/1"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property2_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/2"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 20,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property2_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/3"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property3_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/4"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property3_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/5"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property4_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/6"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property4_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/7"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property5_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/8"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property5_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/9"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property6_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/10"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property6_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/4/propertyObservations/11"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 10041,
+      "sourceArrayIndex": 290,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041",
+      "properties": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property1_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/0"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 120,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property1_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/1"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property2_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/2"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 24,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property2_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/3"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property3_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/4"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property3_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/5"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property4_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/6"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property4_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/7"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property5_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/8"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property5_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/9"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property6_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/10"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property6_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/5/propertyObservations/11"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 10042,
+      "sourceArrayIndex": 291,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042",
+      "properties": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property1_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/0"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 140,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property1_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/1"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property2_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/2"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 28,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property2_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/3"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property3_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/4"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property3_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/5"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property4_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/6"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property4_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/7"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property5_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/8"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property5_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/9"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property6_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/10"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property6_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/6/propertyObservations/11"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 10043,
+      "sourceArrayIndex": 292,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043",
+      "properties": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property1_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/0"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 160,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property1_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/1"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property2_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/2"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 32,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property2_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/3"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property3_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/4"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property3_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/5"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property4_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/6"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property4_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/7"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property5_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/8"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property5_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/9"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property6_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/10"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property6_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/7/propertyObservations/11"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 10044,
+      "sourceArrayIndex": 293,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044",
+      "properties": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property1_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/0"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 180,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property1_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/1"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property2_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/2"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 36,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property2_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/3"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property3_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/4"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property3_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/5"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property4_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/6"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property4_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/7"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property5_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/8"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property5_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/9"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property6_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/10"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property6_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/8/propertyObservations/11"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 10045,
+      "sourceArrayIndex": 294,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045",
+      "properties": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property1_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/0"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 200,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property1_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/1"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property2_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/2"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 40,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property2_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/3"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property3_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/4"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property3_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/5"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property4_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/6"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property4_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/7"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property5_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/8"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property5_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/9"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property6_ID",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/10"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property6_Value",
+          "evidenceProvenance": "evidence/source/jobs/casting-law-template9-levelup-property-raw-details.v1.json#/records/9/propertyObservations/11"
         }
       ]
     }

@@ -1,0 +1,1016 @@
+{
+  "schemaVersion": 1,
+  "sourceSnapshot": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a",
+    "configDataSubtree": "b18983f60cb054c2e6e094d64cdb98979211d7fc"
+  },
+  "templateSource": {
+    "path": "data/configdata/ConfigDataCastingLawTemplateInfo.json",
+    "blobSha1": "3d3f403120324a258cc1e1d03dd4af3cf56ad10e",
+    "sha256": "8e26a550cfb55757daa5221a674281eebea1a71e0993e30b136b98fcc98c459d",
+    "byteLength": 14036,
+    "recordCount": 50
+  },
+  "levelSource": {
+    "path": "data/configdata/ConfigDataCastingLawLevelUpInfo.json",
+    "blobSha1": "83b99ebff9c54523d7f9476b92e8b3d59229179f",
+    "sha256": "07b91384b3dab506d501d74b4e70b6535b84f5d620e0082c3e557afec146e849",
+    "byteLength": 232171,
+    "recordCount": 500
+  },
+  "templateId": 9,
+  "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8",
+  "heroReference": {
+    "heroId": 99203,
+    "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+    "sourceArrayIndex": 1,
+    "templateId": 9,
+    "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+    "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/1",
+    "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/templateRecords/6/fields/ID"
+  },
+  "records": [
+    {
+      "levelUpInfoId": 41,
+      "sourceArrayIndex": 40,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=41",
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/0",
+      "levelLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/40",
+      "propertyObservations": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property1_ID"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 20,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property1_Value"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property2_ID"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property2_Value"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property3_ID"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property3_Value"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property4_ID"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property4_Value"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property5_ID"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property5_Value"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property6_ID"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=41/Property6_Value"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 42,
+      "sourceArrayIndex": 41,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=42",
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/1",
+      "levelLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/41",
+      "propertyObservations": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property1_ID"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 40,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property1_Value"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property2_ID"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 8,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property2_Value"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property3_ID"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property3_Value"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property4_ID"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property4_Value"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property5_ID"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property5_Value"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property6_ID"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=42/Property6_Value"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 43,
+      "sourceArrayIndex": 42,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=43",
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/2",
+      "levelLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/42",
+      "propertyObservations": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property1_ID"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 60,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property1_Value"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property2_ID"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 12,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property2_Value"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property3_ID"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property3_Value"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property4_ID"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property4_Value"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property5_ID"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property5_Value"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property6_ID"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=43/Property6_Value"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 44,
+      "sourceArrayIndex": 43,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=44",
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/3",
+      "levelLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/43",
+      "propertyObservations": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property1_ID"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 80,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property1_Value"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property2_ID"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 16,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property2_Value"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property3_ID"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property3_Value"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property4_ID"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property4_Value"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property5_ID"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property5_Value"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property6_ID"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=44/Property6_Value"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 45,
+      "sourceArrayIndex": 44,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=45",
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/4",
+      "levelLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/44",
+      "propertyObservations": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property1_ID"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 100,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property1_Value"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property2_ID"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 20,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property2_Value"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property3_ID"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property3_Value"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property4_ID"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property4_Value"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property5_ID"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property5_Value"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property6_ID"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=45/Property6_Value"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 10041,
+      "sourceArrayIndex": 290,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041",
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/5",
+      "levelLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/290",
+      "propertyObservations": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property1_ID"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 120,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property1_Value"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property2_ID"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 24,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property2_Value"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property3_ID"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property3_Value"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property4_ID"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property4_Value"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property5_ID"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property5_Value"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property6_ID"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10041/Property6_Value"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 10042,
+      "sourceArrayIndex": 291,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042",
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/6",
+      "levelLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/291",
+      "propertyObservations": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property1_ID"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 140,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property1_Value"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property2_ID"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 28,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property2_Value"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property3_ID"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property3_Value"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property4_ID"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property4_Value"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property5_ID"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property5_Value"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property6_ID"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10042/Property6_Value"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 10043,
+      "sourceArrayIndex": 292,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043",
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/7",
+      "levelLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/292",
+      "propertyObservations": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property1_ID"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 160,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property1_Value"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property2_ID"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 32,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property2_Value"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property3_ID"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property3_Value"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property4_ID"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property4_Value"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property5_ID"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property5_Value"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property6_ID"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10043/Property6_Value"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 10044,
+      "sourceArrayIndex": 293,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044",
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/8",
+      "levelLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/293",
+      "propertyObservations": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property1_ID"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 180,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property1_Value"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property2_ID"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 36,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property2_Value"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property3_ID"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property3_Value"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property4_ID"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property4_Value"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property5_ID"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property5_Value"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property6_ID"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10044/Property6_Value"
+        }
+      ]
+    },
+    {
+      "levelUpInfoId": 10045,
+      "sourceArrayIndex": 294,
+      "recordLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045",
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/9",
+      "levelLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/294",
+      "propertyObservations": [
+        {
+          "field": "Property1_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 1,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property1_ID"
+        },
+        {
+          "field": "Property1_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 200,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property1_Value"
+        },
+        {
+          "field": "Property2_ID",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 4,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property2_ID"
+        },
+        {
+          "field": "Property2_Value",
+          "keyPresent": true,
+          "state": "PRESENT",
+          "sourceType": "number",
+          "rawValue": 40,
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property2_Value"
+        },
+        {
+          "field": "Property3_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property3_ID"
+        },
+        {
+          "field": "Property3_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property3_Value"
+        },
+        {
+          "field": "Property4_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property4_ID"
+        },
+        {
+          "field": "Property4_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property4_Value"
+        },
+        {
+          "field": "Property5_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property5_ID"
+        },
+        {
+          "field": "Property5_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property5_Value"
+        },
+        {
+          "field": "Property6_ID",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property6_ID"
+        },
+        {
+          "field": "Property6_Value",
+          "keyPresent": false,
+          "state": "ABSENT",
+          "sourceType": "absent",
+          "fieldLocator": "ConfigDataCastingLawLevelUpInfo#ID=10045/Property6_Value"
+        }
+      ]
+    }
+  ]
+}
