@@ -12033,6 +12033,132 @@
           350000,
           530000
         ]
+      },
+      {
+        "heroId": 99285,
+        "heroInformationId": 99285,
+        "heroFetterSlot": 3,
+        "endpointId": 1419,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1418",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero99285-99286-99287-fetter-4-5-levelup-gold-raw.v1.json#/records/0",
+        "LevelUpGold": [
+          15000,
+          23000,
+          35000,
+          53000,
+          80000,
+          120000,
+          180000,
+          270000,
+          410000
+        ]
+      },
+      {
+        "heroId": 99285,
+        "heroInformationId": 99285,
+        "heroFetterSlot": 4,
+        "endpointId": 1420,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1419",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero99285-99286-99287-fetter-4-5-levelup-gold-raw.v1.json#/records/1",
+        "LevelUpGold": [
+          20000,
+          30000,
+          45000,
+          68000,
+          100000,
+          150000,
+          230000,
+          350000,
+          530000
+        ]
+      },
+      {
+        "heroId": 99286,
+        "heroInformationId": 99286,
+        "heroFetterSlot": 3,
+        "endpointId": 1424,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1423",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero99285-99286-99287-fetter-4-5-levelup-gold-raw.v1.json#/records/2",
+        "LevelUpGold": [
+          15000,
+          23000,
+          35000,
+          53000,
+          80000,
+          120000,
+          180000,
+          270000,
+          410000
+        ]
+      },
+      {
+        "heroId": 99286,
+        "heroInformationId": 99286,
+        "heroFetterSlot": 4,
+        "endpointId": 1425,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1424",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero99285-99286-99287-fetter-4-5-levelup-gold-raw.v1.json#/records/3",
+        "LevelUpGold": [
+          20000,
+          30000,
+          45000,
+          68000,
+          100000,
+          150000,
+          230000,
+          350000,
+          530000
+        ]
+      },
+      {
+        "heroId": 99287,
+        "heroInformationId": 99287,
+        "heroFetterSlot": 3,
+        "endpointId": 1429,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1428",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero99285-99286-99287-fetter-4-5-levelup-gold-raw.v1.json#/records/4",
+        "LevelUpGold": [
+          15000,
+          23000,
+          35000,
+          53000,
+          80000,
+          120000,
+          180000,
+          270000,
+          410000
+        ]
+      },
+      {
+        "heroId": 99287,
+        "heroInformationId": 99287,
+        "heroFetterSlot": 4,
+        "endpointId": 1430,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1429",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero99285-99286-99287-fetter-4-5-levelup-gold-raw.v1.json#/records/5",
+        "LevelUpGold": [
+          20000,
+          30000,
+          45000,
+          68000,
+          100000,
+          150000,
+          230000,
+          350000,
+          530000
+        ]
       }
     ]
   }
