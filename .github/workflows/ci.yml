@@ -10,14 +10,49 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  remaining:
+    outputs: &evidence
+      source: ${{ steps.source.outputs.head }}
+      tree: ${{ steps.source.outputs.tree }}
+      inputs: ${{ steps.source.outputs.inputs }}
+      run: ${{ steps.source.outputs.run }}
+      attempt: ${{ steps.source.outputs.attempt }}
+      public: ${{ steps.package.outputs.digest }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Checkout
+      - &checkout
+        name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Use Node.js 22
+      - &source
+        name: Bind checkout to this run and attempt
+        id: source
+        run: |
+          set -euo pipefail
+          # Check staged, modified, new and ignored files, including generated inputs.
+          cat > "$RUNNER_TEMP/check-source" <<'CHECK'
+          set -euo pipefail
+          head=$(git rev-parse HEAD)
+          test "$head" = "$GITHUB_SHA"
+          state=$(git status --porcelain --ignored --untracked-files=all)
+          test -z "$state" || { printf '%s\n' "$state"; exit 1; }
+          git ls-files -z | xargs -0 -r sha256sum --zero -- | sha256sum
+          CHECK
+          bash "$RUNNER_TEMP/check-source" > "$RUNNER_TEMP/inputs"
+          tree=$(git rev-parse HEAD^{tree})
+          {
+            echo "head=$GITHUB_SHA"
+            echo "tree=$tree"
+            echo "inputs=$(cut -c1-64 "$RUNNER_TEMP/inputs")"
+            echo "run=$GITHUB_RUN_ID"
+            echo "attempt=$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_OUTPUT"
+
+      - &node
+        name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -46,7 +81,8 @@ jobs:
       - name: Test M03 Skin Generated consumer failure boundaries
         run: node tools/test-skin-generated.mjs
 
-      - name: Set up Python for Skin fullart Asset validation
+      - &python
+        name: Set up Python for Skin fullart Asset validation
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -76,10 +112,12 @@ jobs:
       - name: Test Skin 3701 admission failure boundaries
         run: node tools/test-skin-admission-3701.mjs
 
-      - name: Generate M05-G dynamic Skin projections
+      - &generate
+        name: Generate M05-G dynamic Skin projections
         run: node tools/generate-skin-m05-g.mjs
 
-      - name: Fail if committed M05-G projections were stale
+      - &stale
+        name: Fail if committed M05-G projections were stale
         run: git diff --exit-code -- generated/skin-consumer-composed-m05-g.v1.json generated/skin-consumer-public-m05-g.v1.json generated/skin-assets-public-m05-g.v1.json
 
       - name: Validate M05-G composition, Asset Registry and publication intersection
@@ -304,8 +342,11 @@ jobs:
       - name: Build static site
         run: node tools/build.mjs
 
-      - name: Test public artifact allowlist and publication gates
-        run: node tools/test-build.mjs
+      - &unchanged
+        name: Verify checkout still matches original inputs
+        run: |
+          set -euo pipefail
+          bash "$RUNNER_TEMP/check-source" | cmp - "$RUNNER_TEMP/inputs"
 
       - name: Validate Job glossary presentation
         run: node tools/validate-job-glossary.mjs
@@ -701,3 +742,96 @@ jobs:
 
       - name: Test Hero 15 JobLevel internal boundaries
         run: node tools/test-hero-15-job-level-internal.mjs
+
+      - *unchanged
+      - &package
+        name: Compare a fresh public build with its source manifest
+        id: package
+        run: |
+          set -euo pipefail
+          root=$(mktemp -d "$RUNNER_TEMP/public.XXXXXXXX")
+          trap 'rm -rf "$root"' EXIT
+          node tools/build.mjs --output-dir "$root/site" --manifest "$root/manifest.json"
+          python3 -I - "$root" <<'PYTHON'
+          import hashlib, json, os, runpy, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          site = root / "site"
+          parity = runpy.run_path("tools/verify-public-byte-parity.py")
+          expected = parity["table"]((root / "manifest.json").read_bytes(), os.environ["GITHUB_SHA"])
+          if not site.is_dir() or site.is_symlink():
+              raise SystemExit("Invalid public root")
+          actual = {}
+          for path in site.rglob("*"):
+              if path.is_symlink() or not (path.is_dir() or path.is_file()):
+                  raise SystemExit("Non-regular public output")
+              if path.is_file():
+                  data = path.read_bytes()
+                  actual[path.relative_to(site).as_posix()] = (len(data), hashlib.sha256(data).hexdigest())
+          if actual != expected:
+              raise SystemExit("Published paths or bytes differ from build manifest")
+          rows = sorted((path, *entry) for path, entry in actual.items())
+          digest = hashlib.sha256(json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+          print("Public files", len(rows), digest)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("digest=" + digest, file=output)
+          PYTHON
+
+      - *unchanged
+
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs: *evidence
+    steps:
+      - *checkout
+      - *source
+      - *node
+      - *python
+      - *generate
+      - *stale
+      - *unchanged
+      - name: Test public artifact allowlist and publication gates
+        run: node tools/test-build.mjs
+      - *unchanged
+      - *package
+      - *unchanged
+
+  validate:
+    needs: [remaining, public]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Require both jobs on the same source, attempt and public bytes
+        if: ${{ always() }}
+        env:
+          SPLIT_NEEDS: ${{ toJSON(needs) }}
+        run: |
+          python3 -I - <<'PYTHON'
+          import json, os, re
+          jobs = json.loads(os.environ["SPLIT_NEEDS"])
+          if set(jobs) != {"remaining", "public"}:
+              raise SystemExit("Incomplete validation")
+          expected = dict(source=os.environ["GITHUB_SHA"], run=os.environ["GITHUB_RUN_ID"],
+                          attempt=os.environ["GITHUB_RUN_ATTEMPT"])
+          for name, job in jobs.items():
+              if job.get("result") != "success":
+                  raise SystemExit(f"{name} did not succeed")
+              out = job["outputs"]
+              if set(out) != {*expected, "tree", "inputs", "public"}:
+                  raise SystemExit(f"{name} incomplete evidence")
+              if any(out.get(key) != value for key, value in expected.items()):
+                  raise SystemExit(f"{name} source or run attempt mismatch")
+              for key, size in (("source", 40), ("tree", 40), ("inputs", 64), ("public", 64)):
+                  if not re.fullmatch("[0-9a-f]{%d}" % size, out.get(key, "")):
+                      raise SystemExit(f"{name} invalid {key}")
+          if jobs["remaining"]["outputs"] != jobs["public"]["outputs"]:
+              raise SystemExit("Different checkout, inputs or public bytes")
+          print("Validated", jobs["public"]["outputs"])
+          PYTHON
+
+      - name: Reject workflow cancellation
+        if: ${{ cancelled() }}
+        run: exit 1
