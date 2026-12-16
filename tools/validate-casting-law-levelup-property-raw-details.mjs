@@ -188,37 +188,130 @@ function checkHero(evidence, heroes, source, registry) {
     'T9_PROPERTY_HERO_ATTRIBUTION', 'expected Hero 99203 slot 1 at source row 185');
 }
 
-function checkObservation(claim, property, slot, index, recordLocator) {
+const B19 = 'evidence/source/jobs/casting-law-remaining19-levelup-property-raw-details.v1.json';
+// Append by Template ID, then slot. The third column is the original reference
+// order, independent of both the physical Template row and the append order.
+// ID, Template row, reference position, ID starts, LevelUp row starts, present keys.
+const remainingTemplates = [
+  [1, 0, 5, 1, 10001, 0, 250, 4],
+  [2, 1, 6, 6, 10006, 5, 255, 4],
+  [3, 2, 11, 11, 10011, 10, 260, 4],
+  [4, 3, 12, 16, 10016, 15, 265, 4],
+  [5, 4, 13, 21, 10021, 20, 270, 4],
+  [6, 5, 14, 26, 10026, 25, 275, 4],
+  [10, 9, 21, 46, 10046, 45, 295, 4],
+  [19, 18, 20, 91, 10091, 90, 340, 4],
+  [28, 27, 15, 136, 10136, 135, 385, 4],
+  [29, 28, 9, 141, 10141, 140, 390, 6],
+  [30, 29, 7, 146, 10146, 145, 395, 6],
+  [32, 31, 10, 156, 10156, 155, 405, 6],
+  [33, 32, 8, 161, 10161, 160, 410, 6],
+  [35, 34, 18, 171, 10171, 170, 420, 6],
+  [36, 35, 16, 176, 10176, 175, 425, 6],
+  [38, 37, 19, 186, 10186, 185, 435, 6],
+  [39, 38, 17, 191, 10191, 190, 440, 6],
+  [46, 45, 24, 226, 10226, 225, 475, 6],
+  [50, 49, 22, 246, 10246, 245, 495, 6],
+];
+const remainingLevels = remainingTemplates.flatMap(
+  ([templateId, templateRow, position, lowId, highId, lowRow, highRow, presentKeys]) =>
+    Array.from({length: 10}, (_, slot) => ({
+      templateId, templateRow, position, slot, presentKeys,
+      id: (slot < 5 ? lowId : highId) + slot % 5,
+      physical: (slot < 5 ? lowRow : highRow) + slot % 5,
+    })));
+const remainingIds = remainingLevels.map(level => level.id);
+
+function checkOwnerOrder(owner, batch) {
+  const {records, sourceOrder} = owner;
+  const priorIds = [...IDS, ...t9Ids];
+  // A deletion within the prior selection leaves the entire approved tail intact.
+  if (records.length !== 250 || sourceOrder.length !== 250) {
+    const intactTail = isDeepStrictEqual(sourceOrder.slice(-190), remainingIds) &&
+      isDeepStrictEqual(records.slice(-190).map(row => row.levelUpInfoId), remainingIds);
+    check(false, intactTail && records.length < 250 ? 'T9_PROPERTY_POPULATION' : 'B19_PROPERTY_POPULATION',
+      'expected 60 prior and 190 additional Property rows');
+  }
+  check(batch.records?.length === 190, 'B19_PROPERTY_POPULATION', 'expected 190 evidence rows');
+  check(isDeepStrictEqual(sourceOrder.slice(0,60), priorIds) &&
+    isDeepStrictEqual(records.slice(0,60).map(row => row.levelUpInfoId), priorIds),
+    'T9_PROPERTY_ORDER', 'duplicate or out-of-order LevelUp IDs');
+  check(new Set(sourceOrder).size === 250 &&
+    isDeepStrictEqual(sourceOrder.slice(60), remainingIds) &&
+    isDeepStrictEqual(records.map(row => row.levelUpInfoId), sourceOrder) &&
+    isDeepStrictEqual(batch.records.map(row => row.levelUpInfoId), remainingIds),
+    'B19_PROPERTY_ORDER', 'duplicate or out-of-order LevelUp IDs');
+}
+
+function checkRemainingProperties(owner, evidence, references) {
+  check(evidence.schemaVersion === 1 && isDeepStrictEqual(evidence.sourceSnapshot, SNAPSHOT) &&
+    isDeepStrictEqual(evidence.templateSource, TEMPLATE_SOURCE) && isDeepStrictEqual(evidence.levelSource, SOURCE),
+    'B19_PROPERTY_SOURCE_PIN', 'frozen source metadata changed');
+  const tuples = remainingLevels.map(({templateId, templateRow, position, slot, id, physical, presentKeys}, i) => {
+    const row = owner.records[60+i], claim = evidence.records[i];
+    const template = TEMPLATE_SOURCE.path + '#/' + templateRow;
+    const recordLocator = 'ConfigDataCastingLawLevelUpInfo#ID=' + id;
+    check(claim.templateId === templateId && claim.templateLocator === template && claim.slot === slot &&
+      claim.slotLocator === template + '/CastingLawLevelUpInfoList/' + slot,
+      'B19_PROPERTY_TEMPLATE_LOCATOR', 'incorrect Template source row or slot');
+    check(row.sourceArrayIndex === physical && claim.sourceArrayIndex === physical &&
+      row.recordLocator === recordLocator && claim.recordLocator === recordLocator &&
+      claim.levelLocator === SOURCE.path + '#/' + physical,
+      'B19_PROPERTY_LEVEL_LOCATOR', 'incorrect LevelUp source row');
+    check(references.sourceOrder[position] === templateId &&
+      isDeepStrictEqual(references.records[position * 10 + slot], {
+        templateId, sourceField: 'ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList',
+        sourceArrayIndex: slot, levelUpInfoId: id, levelUpEndpointNamespace: 'ConfigDataCastingLawLevelUpInfo.ID',
+        levelUpSourceArrayIndex: physical, levelUpRecordLocator: recordLocator,
+      }), 'B19_PROPERTY_REFERENCE', 'incorrect Template-Level reference position or attribution');
+    exactKeys(row, ['levelUpInfoId','sourceArrayIndex','recordLocator','properties'], 'Property row');
+    check(row.properties?.length === FIELDS.length && claim.propertyObservations?.length === FIELDS.length,
+      'B19_PROPERTY_POPULATION', 'expected twelve observations per LevelUp');
+    const observations = FIELDS.map((_, index) => checkObservation(
+      claim.propertyObservations[index], row.properties[index], i, index, recordLocator, B19, index < presentKeys));
+    return [templateId, slot, id, physical, observations];
+  });
+  check(digest(tuples) === '726f8042e2d9a793ba0bc2f4c141aa4781a3e499e5f399ca857fe209955d99bf',
+    'B19_PROPERTY_SOURCE_PROJECTION', 'frozen Property observations changed');
+}
+
+function checkObservation(claim, property, batchRow, index, recordLocator, path, present) {
   const field = FIELDS[index];
-  const present = index < 4;
-  const provenance = T9 + '#/records/' + slot + '/propertyObservations/' + index;
+  const code = path === T9 ? 'T9_PROPERTY_' : 'B19_PROPERTY_';
+  const provenance = path + '#/records/' + batchRow + '/propertyObservations/' + index;
   for (const item of [claim, property]) {
     check(item?.field === field && item.fieldLocator === recordLocator + '/' + field,
-      'T9_PROPERTY_LEVEL_LOCATOR', 'incorrect Property field locator');
+      code + 'LEVEL_LOCATOR', 'incorrect Property field locator');
     check(item.keyPresent === present && Object.hasOwn(item, 'rawValue') === present,
-      'T9_PROPERTY_PRESENCE', 'Property key presence changed');
+      code + 'PRESENCE', 'Property key presence changed');
     check(item.sourceType === (present ? 'number' : 'absent') &&
       (!present || sourceType(item.rawValue) === 'number'),
-      'T9_PROPERTY_TYPE', 'Property JSON type changed');
+      code + 'TYPE', 'Property JSON type changed');
     check(item.state === (present ? 'PRESENT' : 'ABSENT') &&
       (!present || sourceState(item.rawValue) === 'PRESENT'),
-      'T9_PROPERTY_STATE', 'Property state changed');
+      code + 'STATE', 'Property state changed');
   }
   const keys = ['field','keyPresent','state','sourceType','fieldLocator'];
   if (present) keys.push('rawValue');
-  exactKeys(claim, keys, 'Template 9 observation');
+  exactKeys(claim, keys, 'Property observation');
+  if (path === B19) {
+    check(property.evidenceProvenance === provenance,
+      'B19_PROPERTY_PROVENANCE', 'incorrect batch observation pointer');
+  }
   check(isDeepStrictEqual(property, {...claim, evidenceProvenance: provenance}),
-    'T9_PROPERTY_PARITY', 'Property observation or provenance differs');
+    code + 'PARITY', 'Property observation or provenance differs');
   const tuple = [field, present, claim.state, claim.sourceType];
   if (present) tuple.push(claim.rawValue);
   return tuple;
 }
 
-async function validateTemplate9() {
-  const files = new Map(await Promise.all([C, E, T9, REF, HERO, HERO_SOURCE, REGISTRY]
+async function validatePropertyOwner() {
+  const files = new Map(await Promise.all([C, E, T9, B19, REF, HERO, HERO_SOURCE, REGISTRY]
     .map(async path => [path, await readFile(path)])));
   const parse = path => JSON.parse(files.get(path));
-  const owner = parse(C), evidence = parse(T9), references = parse(REF);
+  const full = parse(C), batch = parse(B19), evidence = parse(T9), references = parse(REF);
+  checkOwnerOrder(full, batch);
+  const owner = {...full, sourceOrder: full.sourceOrder.slice(0,60), records: full.records.slice(0,60)};
   check(owner.records.length === 60 && owner.sourceOrder.length === 60 && evidence.records.length === 10,
     'T9_PROPERTY_POPULATION', 'expected 50 original and ten Template 9 endpoints');
   check(new Set(owner.sourceOrder).size === 60 && isDeepStrictEqual(owner.sourceOrder, [...IDS, ...t9Ids]) &&
@@ -250,11 +343,13 @@ async function validateTemplate9() {
     check(row.properties.length === FIELDS.length && claim.propertyObservations.length === FIELDS.length,
       'T9_PROPERTY_POPULATION', 'expected twelve observations per LevelUp');
     const observations = FIELDS.map((_, i) =>
-      checkObservation(claim.propertyObservations[i], row.properties[i], slot, i, recordLocator));
+      checkObservation(claim.propertyObservations[i], row.properties[i], slot, i, recordLocator, T9, i < 4));
     return [9, slot, id, physical, observations];
   });
   check(digest(tuples) === '766be0c3ba6022920e10d7eacc2b2467245529d81debef4585bd0982a11c4cac',
     'T9_PROPERTY_SOURCE_PROJECTION', 'frozen Property observations changed');
+
+  checkRemainingProperties(full, batch, references);
 
   // Keep the original domain diagnostics ahead of the generic byte pins.
   const original = await checkOriginalSelection(process.cwd());
@@ -270,13 +365,20 @@ async function validateTemplate9() {
     'T9_PROPERTY_REFERENCE_BYTES', 'existing reference evidence changed');
   check(sha256(files.get(T9)) === 'd371a5d5932dd82f10f2e1a72583dcac943acb7ce563b37f4e2fc2a5a7389f4a',
     'T9_PROPERTY_EVIDENCE_BYTES', 'Template 9 evidence changed');
+  const prior = JSON.stringify(owner, null, 2) + '\n';
+  check(Buffer.byteLength(prior) === 310120 &&
+    sha256(prior) === 'cd0be5dec2a248709f6bc09c90722fbea1d5340eb7f2024852a765efbac75a91',
+    'B19_PROPERTY_PRIOR_BYTES', 'previous 60 rows changed');
+  check(sha256(files.get(B19)) === '41aa838e4a8a545323551b49964567437dca4f696e76114039046937b6aea8f1',
+    'B19_PROPERTY_EVIDENCE_BYTES', 'remaining Property evidence changed');
   return original;
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   try {
-    reportOriginalSelection(await validateTemplate9());
+    reportOriginalSelection(await validatePropertyOwner());
     console.log('Casting Law Template 9 LevelUp Property raw details: PASS (10 endpoints; 40 present; 80 absent; internal only)');
+    console.log('Casting Law remaining 19 templates LevelUp Property raw details: PASS (190 endpoints; 960 present; 1320 absent; internal only)');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
