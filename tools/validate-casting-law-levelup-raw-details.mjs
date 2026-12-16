@@ -58,7 +58,7 @@ export async function validateCastingLawLevelUpRawDetails(root = process.cwd()) 
 }
 
 // The exported validator retains its original 50-record Name scope. Only the
-// native CLI authenticates the complete owner and Template 10's internal rows.
+// native CLI authenticates the complete owner and all internal gold rows.
 const T10 = 'evidence/source/jobs/casting-law-template10-levelup-gold.v1.json';
 const HERO_REFS = 'canonical/hero-casting-law-template-references.v1.json';
 const HERO_SOURCE = 'evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json';
@@ -93,10 +93,7 @@ function checkHeroAttribution(evidence, heroes, source) {
   }
 }
 
-async function validateTemplate10Gold() {
-  const [owner, references, heroes, heroSource] = await Promise.all(
-    [C, REL, HERO_REFS, HERO_SOURCE].map(async path => JSON.parse(await readFile(path, 'utf8'))));
-  const bytes = await readFile(T10);
+function checkTemplate10Locators(owner, references, heroes, heroSource, bytes) {
   const evidence = JSON.parse(bytes);
   check(evidence.schemaVersion === 1 && isDeepStrictEqual(evidence.sourceSnapshot, SOURCE_SNAPSHOT) &&
     isDeepStrictEqual(evidence.templateSource, TEMPLATE) && isDeepStrictEqual(evidence.levelSource, SOURCE),
@@ -110,12 +107,6 @@ async function validateTemplate10Gold() {
     isDeepStrictEqual(owner.records.map(row => row.levelUpInfoId), owner.sourceOrder) &&
     isDeepStrictEqual(owner.sourceOrder.slice(90), template10Ids),
     'T10_OWNER_ORDER', 'duplicate or out-of-order LevelUp IDs');
-  const previous = { ...owner, sourceOrder: owner.sourceOrder.slice(0,90), records: owner.records.slice(0,90) };
-  const priorBytes = JSON.stringify(previous, null, 2) + '\n';
-  check(Buffer.byteLength(priorBytes) === 22570 &&
-    hashBytes(priorBytes) === '0e561312958f1cf38ab6260022dddf20721ef896cf1449042e5a1c0b30ba1b35',
-    'T10_PRIOR_OWNER', 'original 90 costs or scope changed');
-
   // The reference owner's order is independent of the physical Template row.
   check(references.sourceOrder[21] === 10 &&
     references.records.filter(row => row.templateId === 10 || template10Ids.includes(row.levelUpInfoId)).length === 10,
@@ -141,20 +132,199 @@ async function validateTemplate10Gold() {
     check(row.rawFields.ID === id && row.provenance === T10 + '#/records/' + slot,
       'T10_OWNER_ORDER', 'owner ID or provenance changed');
     const cost = row.rawFields.LevelUpGoldCost;
-    check(Number.isSafeInteger(cost) && claim.LevelUpGoldCost === cost, 'T10_SOURCE_PROJECTION', 'gold claim mismatch');
     tuples.push([10, slot, id, physical, cost]);
   }
-  check(digest(tuples) === 'd3901114e0325eb95dff2aafabf183485327e0f39f749f90c399a744bf092b99',
-    'T10_SOURCE_PROJECTION', 'frozen gold tuples changed');
-  check(hashBytes(bytes) === '67ff11fb79c8e8b0addc1ebe50aa6023cec11ffe0cf6b7f08e2cb9eb4281af76',
-    'T10_EVIDENCE_BYTES', 'evidence file changed');
+  function checkValues() {
+    check(tuples.every((tuple, i) => Number.isSafeInteger(tuple[4]) && evidence.records[i].LevelUpGoldCost === tuple[4]),
+      'T10_SOURCE_PROJECTION', 'gold claim mismatch');
+    check(digest(tuples) === 'd3901114e0325eb95dff2aafabf183485327e0f39f749f90c399a744bf092b99',
+      'T10_SOURCE_PROJECTION', 'frozen gold tuples changed');
+  }
+  function checkPins() {
+    const previous = { ...owner, sourceOrder: owner.sourceOrder.slice(0,90), records: owner.records.slice(0,90) };
+    const priorBytes = JSON.stringify(previous, null, 2) + '\n';
+    check(Buffer.byteLength(priorBytes) === 22570 &&
+      hashBytes(priorBytes) === '0e561312958f1cf38ab6260022dddf20721ef896cf1449042e5a1c0b30ba1b35',
+      'T10_PRIOR_OWNER', 'original 90 costs or scope changed');
+    check(hashBytes(bytes) === '67ff11fb79c8e8b0addc1ebe50aa6023cec11ffe0cf6b7f08e2cb9eb4281af76',
+      'T10_EVIDENCE_BYTES', 'evidence file changed');
+  }
+  return {checkValues, checkPins};
+}
+
+const B15 = 'evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json';
+const registryPath = 'canonical/hero-identities.v1.json';
+const heroPins = new Map([
+  ['evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json', 'b42aa79cca9d033e9bb2d89e95c2a63fdc2ec00b889f3764efc5df836d113bf3'],
+  ['evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json', 'dcc1c7f9abeb4f957b4af003890d2dc68257608b5bcd6f2bfcb6a537abcabad8'],
+  ['evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json', '82f4f4ef40cb2f463dc9744f6d35f84c36b1ae0a5dfe9b7ab4213e0947553ae9'],
+  ['evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json', 'd6fe30e40a202b3c70d86e57cabbdea253c7f4ab883b4f865bba71dee4eea489'],
+  ['evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json', '032733de0c3e3afbad9488ae475678f6ba7fc12a52bd4558bd8e84b9c289266f'],
+  ['evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json', 'e03214dee85eb55c68e22602acac66e273d17ec098a83f5df1d318a1ae8fc84f'],
+  ['evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json', '5a2f6aa20a65e9e07acbd12f9d9747b9ac0ffd9dcd5b4f331b49b031357460df'],
+  ['evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json', '4c29be2342dd942a1218497434d51952305341784bf7f26254a0804ebc8617a1'],
+]);
+
+const A = [25000,35000,60000,100000,150000,190000,230000,280000,330000,400000];
+const B = [50000,70000,120000,200000,300000,380000,460000,560000,660000,800000];
+// Template ID, physical row, reference order, two ID starts, two physical
+// LevelUp starts, approved cost vector and number of existing Hero slots.
+const remaining = [
+  [3, 2, 11, 11, 10011, 10, 260, A, 87],
+  [4, 3, 12, 16, 10016, 15, 265, A, 75],
+  [5, 4, 13, 21, 10021, 20, 270, A, 19],
+  [6, 5, 14, 26, 10026, 25, 275, A, 40],
+  [9, 8, 23, 41, 10041, 40, 290, A, 1],
+  [19, 18, 20, 91, 10091, 90, 340, B, 3],
+  [28, 27, 15, 136, 10136, 135, 385, B, 23],
+  [29, 28, 9, 141, 10141, 140, 390, A, 102],
+  [32, 31, 10, 156, 10156, 155, 405, A, 102],
+  [35, 34, 18, 171, 10171, 170, 420, A, 5],
+  [36, 35, 16, 176, 10176, 175, 425, B, 6],
+  [38, 37, 19, 186, 10186, 185, 435, A, 5],
+  [39, 38, 17, 191, 10191, 190, 440, A, 6],
+  [46, 45, 24, 226, 10226, 225, 475, B, 1],
+  [50, 49, 22, 246, 10246, 245, 495, B, 2],
+];
+const approved = remaining.flatMap(([templateId, row, pos, low, high, early, late, costs]) =>
+  costs.map((cost, slot) => ({
+    templateId, slot, cost, templateLocator: TEMPLATE.path + '#/' + row,
+    referenceIndex: pos * 10 + slot,
+    id: (slot < 5 ? low : high) + slot % 5,
+    physical: (slot < 5 ? early : late) + slot % 5,
+  })));
+const prefix = (owner, n) => ({
+  ...owner, records: owner.records.slice(0, n), sourceOrder: owner.sourceOrder.slice(0, n),
+});
+
+function checkPopulationAndOrder(owner, evidence) {
+  const {records, sourceOrder} = owner;
+  const ids = approved.map(r => r.id);
+  // If all 150 appended IDs are intact, a missing/extra prior row still
+  // belongs to the original Template 10 population check.
+  const intactTail = isDeepStrictEqual(sourceOrder.slice(-150), ids) &&
+    isDeepStrictEqual(records.slice(-150).map(r => r.levelUpInfoId), ids);
+  check(records.length === 250 && sourceOrder.length === 250,
+    intactTail ? 'T10_POPULATION' : 'B15_POPULATION', 'expected 100 prior costs and 150 additional costs');
+  check(evidence.templates?.length === 15 && evidence.records?.length === 150,
+    'B15_POPULATION', 'expected 15 templates with ten costs each');
+  check(isDeepStrictEqual(sourceOrder.slice(100), ids) && records.slice(100).every((r, i) =>
+    r.levelUpInfoId === ids[i] && r.rawFields?.ID === ids[i] && r.provenance === B15 + '#/records/' + i),
+    'B15_OWNER_ORDER', 'unexpected LevelUp identity, order or provenance');
+  check(isDeepStrictEqual(records.slice(0,100).map(r => r.levelUpInfoId), sourceOrder.slice(0,100)) &&
+    isDeepStrictEqual(sourceOrder.slice(90,100), template10Ids) && new Set(sourceOrder.slice(0,100)).size === 100,
+    'T10_OWNER_ORDER', 'duplicate or out-of-order LevelUp IDs');
+  const priorIds = [...IDS, 1,2,3,4,5,10001,10002,10003,10004,10005,
+    6,7,8,9,10,10006,10007,10008,10009,10010,146,147,148,149,150,10146,10147,10148,10149,10150,
+    161,162,163,164,165,10161,10162,10163,10164,10165];
+  check(isDeepStrictEqual(sourceOrder.slice(0,90), priorIds), 'T10_PRIOR_OWNER', 'original ID order changed');
+  check(new Set(sourceOrder).size === 250, 'B15_OWNER_ORDER', 'duplicate LevelUp ID across batches');
+}
+
+function checkRemainingHeroes(evidence, heroes, registry, sources) {
+  const pairs = [];
+  const verify = ok => check(ok, 'B15_HERO_ATTRIBUTION', 'Hero registry, slot or endpoint mismatch');
+  for (const [i, [templateId, physical, , , , , , , count]] of remaining.entries()) {
+    const group = evidence.templates[i];
+    check(group.templateId === templateId && group.templateLocator === TEMPLATE.path + '#/' + physical,
+      'B15_TEMPLATE_LOCATOR', 'incorrect Template source row');
+    const matches = [...heroes.records.entries()].filter(([, row]) => row.templateId === templateId);
+    verify(matches.length === count && group.heroReferences?.length === count);
+    for (const [j, [index, row]] of matches.entries()) {
+      const {heroId, sourceArrayIndex:slot, evidenceProvenance, endpointProvenance} = row;
+      verify(isDeepStrictEqual(group.heroReferences[j], {index, evidenceProvenance}) &&
+        row.sourceField === 'ConfigDataHeroInfo.CastingLawTemplates_ID' &&
+        row.templateNamespace === 'ConfigDataCastingLawTemplateInfo.ID');
+      const [path, fragment] = evidenceProvenance.split('#');
+      const source = sources.get(path);
+      const heroIndex = fragment?.split('/')[2];
+      const templateIndex = endpointProvenance.split('/templateRecords/')[1]?.split('/')[0];
+      verify(source && evidenceProvenance === path + '#/heroRecords/' + heroIndex + '/fields/CastingLawTemplates_ID/' + slot &&
+        endpointProvenance === path + '#/templateRecords/' + templateIndex + '/fields/ID');
+      const hero = source.heroRecords[heroIndex];
+      const endpoint = source.templateRecords[templateIndex];
+      verify(hero?.fields.ID === heroId && hero.fields.CastingLawTemplates_ID[slot] === templateId &&
+        endpoint?.fields.ID === templateId && endpoint.sourceArrayIndex === physical);
+      const registryIndex = hero.registryEndpoint.split('/').at(-2);
+      verify(hero.registryEndpoint === registryPath + '#/records/' + registryIndex + '/heroId' &&
+        registry.records[registryIndex]?.heroId === heroId);
+      pairs.push([index, row]);
+    }
+  }
+  verify(pairs.length === 477 && new Set(pairs.map(([, row]) => row.heroId)).size === 188 &&
+    digest(pairs) === 'a63c80ac78e08460b25168293634aa3c727b4f8be4579e951495bb4100024f97');
+}
+
+function checkRemainingLocators(owner, evidence, references) {
+  for (const [i, {templateId, templateLocator, slot, referenceIndex, id, physical}] of approved.entries()) {
+    const claim = evidence.records[i];
+    check(claim.templateId === templateId && claim.slot === slot &&
+      claim.slotLocator === templateLocator + '/CastingLawLevelUpInfoList/' + slot,
+      'B15_TEMPLATE_LOCATOR', 'incorrect template slot');
+    check(claim.levelUpInfoId === id && claim.levelUpSourceArrayIndex === physical &&
+      claim.valueLocator === SOURCE.path + '#/' + physical + '/LevelUpGoldCost',
+      'B15_LEVEL_LOCATOR', 'incorrect LevelUp source row');
+    check(references.sourceOrder[Math.floor(referenceIndex / 10)] === templateId &&
+      isDeepStrictEqual(references.records[referenceIndex], {
+        templateId, sourceField:'ConfigDataCastingLawTemplateInfo.CastingLawLevelUpInfoList',
+        sourceArrayIndex:slot, levelUpInfoId:id, levelUpEndpointNamespace:'ConfigDataCastingLawLevelUpInfo.ID',
+        levelUpSourceArrayIndex:physical, levelUpRecordLocator:'ConfigDataCastingLawLevelUpInfo#ID='+id,
+      }), 'B15_REFERENCE', 'existing LevelUp attribution changed');
+    const row = owner.records[100+i];
+    check(isDeepStrictEqual(Object.keys(row).sort(), ['levelUpInfoId','provenance','rawFields']) &&
+      isDeepStrictEqual(Object.keys(row.rawFields).sort(), ['ID','LevelUpGoldCost']),
+      'B15_FIELD_SET', 'only ID and LevelUpGoldCost are admitted');
+  }
+}
+
+async function validateGoldOwner() {
+  const files = new Map(await Promise.all([C, T10, B15, REL, HERO_REFS, registryPath, ...heroPins.keys()]
+    .map(async path => [path, await readFile(path)])));
+  const parse = path => JSON.parse(files.get(path));
+  const owner = parse(C), evidence = parse(B15), heroes = parse(HERO_REFS), references = parse(REL);
+  checkPopulationAndOrder(owner, evidence);
+  const base = prefix(owner, 100);
+  const t10 = checkTemplate10Locators(base, references, heroes, parse(HERO_SOURCE), files.get(T10));
+  checkRemainingLocators(owner, evidence, references);
+  const sources = new Map([...heroPins.keys()].map(path => [path, parse(path)]));
+  checkRemainingHeroes(evidence, heroes, parse(registryPath), sources);
+
+  // All locators have been authenticated before comparing raw values.
+  t10.checkValues();
+  const tuples = approved.map(({templateId, slot, id, physical, cost}, i) => {
+    const value = owner.records[100+i].rawFields.LevelUpGoldCost;
+    check(evidence.records[i].LevelUpGoldCost === value && value === cost,
+      'B15_SOURCE_PROJECTION', 'gold differs from approved source');
+    return [templateId, slot, id, physical, value];
+  });
+  check(digest(tuples) === '39fcf385d2c22c6dc9035f0c3b73b601c0ad9cf643554537f2b2d97eaf12427c',
+    'B15_SOURCE_PROJECTION', 'frozen gold tuples changed');
+  t10.checkPins();
+  const restored = JSON.stringify(base, null, 2) + '\n';
+  check(Buffer.byteLength(restored) === 24892 &&
+    hashBytes(restored) === 'a215e7e14b2ec3b9cf4e3903a9fef6ea898caca67228000aa2914d71ab1af81f',
+    'B15_PRIOR_OWNER', 'original 100 costs or scope changed');
+  check(evidence.schemaVersion === 1 && isDeepStrictEqual(evidence.sourceSnapshot, SOURCE_SNAPSHOT) &&
+    isDeepStrictEqual(evidence.templateSource, TEMPLATE) && isDeepStrictEqual(evidence.levelSource, SOURCE),
+    'B15_SOURCE_PIN', 'frozen source metadata changed');
+  check(hashBytes(files.get(REL)) === 'b8c73fa07acfb4821bc48785977222ecdf687e0542d3ad36d2c64c7db6352e24' &&
+    hashBytes(files.get(HERO_REFS)) === 'f56d7be48557dd9665b797fc376a54e88b878821d0f9d981afe39fa55bc9004e' &&
+    [...heroPins].every(([path, sha]) => hashBytes(files.get(path)) === sha),
+    'B15_REFERENCE_BYTES', 'reference evidence changed');
+  check(files.get(B15).length === 160773 &&
+    hashBytes(files.get(B15)) === '0b64527aa72382ceb4aba90cb1cf9aec3bbf2d81632c83f0514c7113ecf5b8f6',
+    'B15_EVIDENCE_BYTES', 'remaining gold evidence changed');
+  check(files.get(C).length === 60202 &&
+    hashBytes(files.get(C)) === 'c324379da1d294214f089ce800a0e150d7b157ac2b2687d7f0dbb14a29bc8f52',
+    'B15_OWNER_BYTES', 'complete cost file changed');
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   try {
-    await validateTemplate10Gold();
+    await validateGoldOwner();
     await validateCastingLawLevelUpRawDetails();
     console.log('Casting Law Template 10 LevelUpGoldCost: PASS (10 existing endpoints; 2 existing Hero references; internal only)');
+    console.log('Casting Law remaining 15 templates LevelUpGoldCost: PASS (150 existing endpoints; 477 existing Hero references; internal only)');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

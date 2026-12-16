@@ -1,0 +1,3375 @@
+{
+  "schemaVersion": 1,
+  "sourceSnapshot": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a",
+    "configDataSubtree": "b18983f60cb054c2e6e094d64cdb98979211d7fc"
+  },
+  "templateSource": {
+    "path": "data/configdata/ConfigDataCastingLawTemplateInfo.json",
+    "blobSha1": "3d3f403120324a258cc1e1d03dd4af3cf56ad10e",
+    "sha256": "8e26a550cfb55757daa5221a674281eebea1a71e0993e30b136b98fcc98c459d",
+    "byteLength": 14036,
+    "recordCount": 50
+  },
+  "levelSource": {
+    "path": "data/configdata/ConfigDataCastingLawLevelUpInfo.json",
+    "blobSha1": "83b99ebff9c54523d7f9476b92e8b3d59229179f",
+    "sha256": "07b91384b3dab506d501d74b4e70b6535b84f5d620e0082c3e557afec146e849",
+    "byteLength": 232171,
+    "recordCount": 500
+  },
+  "templates": [
+    {
+      "templateId": 3,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2",
+      "heroReferences": [
+        {
+          "index": 19,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 39,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 82,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 102,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 107,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 122,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 131,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 160,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 190,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/22/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 205,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 225,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/29/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 235,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 250,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 255,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 266,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 285,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 289,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/12/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 294,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 319,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 328,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/20/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 347,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/24/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 352,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 362,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 396,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/34/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 401,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 464,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 479,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 489,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 503,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 513,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 527,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 536,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 556,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/17/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 561,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 566,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/19/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 590,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/24/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 604,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 613,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/29/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 623,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/31/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 633,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/33/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 638,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/34/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 653,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/37/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 658,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 663,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/39/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 698,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 728,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 757,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 772,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 787,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/14/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 806,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 844,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/26/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 849,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 863,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/30/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 878,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/33/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 903,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 928,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/43/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 933,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 948,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/47/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 953,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 963,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 976,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 985,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 990,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1000,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1010,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1020,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/12/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1034,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/15/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1044,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/17/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1094,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1119,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/32/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1129,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/34/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1134,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1139,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/36/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1149,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1158,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1163,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/41/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1179,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1184,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/45/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1189,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1198,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1217,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1227,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1232,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1242,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1257,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1262,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1287,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/0"
+        }
+      ]
+    },
+    {
+      "templateId": 4,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3",
+      "heroReferences": [
+        {
+          "index": 38,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 48,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 57,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 63,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 83,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 127,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/9/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 155,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/15/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 175,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/19/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 180,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/20/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 215,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 251,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 274,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/9/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 290,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/12/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 309,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 320,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 329,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/20/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 333,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/21/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 357,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/26/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 381,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/31/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 402,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 406,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/36/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 435,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/42/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 474,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 537,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 551,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 605,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 614,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/29/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 624,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/31/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 628,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/32/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 639,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/34/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 648,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/36/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 654,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/37/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 664,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/39/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 668,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 673,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/41/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 678,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/42/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 688,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 699,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 713,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/49/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 773,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 782,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 792,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/15/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 807,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 819,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/21/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 839,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 845,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/26/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 874,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/32/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 879,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/33/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 893,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/36/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 929,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/43/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 944,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 954,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 986,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 991,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1011,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1021,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/12/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1040,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1045,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/17/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1050,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1085,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1095,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1105,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/29/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1115,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/31/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1120,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/32/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1125,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/33/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1135,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1150,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1169,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/42/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1207,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1213,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1218,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1228,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1247,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1263,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1288,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/1"
+        }
+      ]
+    },
+    {
+      "templateId": 5,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4",
+      "heroReferences": [
+        {
+          "index": 25,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 108,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 121,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 146,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 201,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/24/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 206,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 211,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/26/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 490,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 581,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/22/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 600,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/26/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 739,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 850,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 934,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 938,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/45/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 977,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1075,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/23/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1194,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/47/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1199,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1273,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/1"
+        }
+      ]
+    },
+    {
+      "templateId": 6,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5",
+      "heroReferences": [
+        {
+          "index": 49,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 58,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 88,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 126,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/9/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 156,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/15/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 170,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 181,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/20/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 216,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 275,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/9/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 310,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 334,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/21/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 358,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/26/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 382,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/31/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 407,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/36/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 436,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/42/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 475,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 552,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 629,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/32/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 649,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/36/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 669,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 674,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/41/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 679,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/42/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 689,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 714,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/49/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 783,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 793,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/15/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 820,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/21/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 840,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 873,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/32/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 894,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/36/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 943,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1049,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1084,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1104,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/29/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1114,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/31/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1124,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/33/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1168,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/42/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1208,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 1212,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1248,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/1"
+        }
+      ]
+    },
+    {
+      "templateId": 9,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8",
+      "heroReferences": [
+        {
+          "index": 889,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/1"
+        }
+      ]
+    },
+    {
+      "templateId": 19,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18",
+      "heroReferences": [
+        {
+          "index": 377,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/30/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 523,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 748,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/0"
+        }
+      ]
+    },
+    {
+      "templateId": 28,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27",
+      "heroReferences": [
+        {
+          "index": 10,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 29,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 117,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 151,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/14/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 270,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 324,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/19/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 343,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/23/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 494,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 532,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/12/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 576,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/21/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 595,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 609,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/28/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 802,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/17/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 811,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/19/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 815,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/20/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 859,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/29/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 968,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 972,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 981,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1025,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1154,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/39/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1203,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/49/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 1302,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/19/fields/CastingLawTemplates_ID/0"
+        }
+      ]
+    },
+    {
+      "templateId": 29,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28",
+      "heroReferences": [
+        {
+          "index": 21,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 26,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 54,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 89,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 104,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 109,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 123,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 133,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 162,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 177,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/19/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 192,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/22/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 197,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/23/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 207,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 227,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/29/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 237,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 242,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 252,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 257,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 267,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 291,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/12/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 296,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 316,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/17/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 330,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/20/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 349,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/24/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 354,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 364,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 369,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/28/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 398,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/34/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 403,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 418,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 447,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 456,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 466,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 481,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 491,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 515,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 524,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 529,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 538,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 558,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/17/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 563,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 568,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/19/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 592,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/24/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 601,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/26/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 606,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 615,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/29/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 620,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/30/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 625,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/31/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 635,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/33/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 640,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/34/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 655,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/37/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 660,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 665,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/39/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 670,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 680,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/42/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 700,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 730,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 759,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 774,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 789,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/14/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 808,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 826,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/22/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 846,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/26/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 851,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 865,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/30/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 880,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/33/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 905,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 915,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 930,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/43/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 935,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 950,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/47/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 955,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 960,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/49/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 965,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 987,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 992,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1002,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1012,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1022,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/12/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1036,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/15/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1041,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1046,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/17/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1096,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1121,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/32/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1131,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/34/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1136,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1141,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/36/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1151,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1160,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1165,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/41/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1180,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1185,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/45/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1190,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1195,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/47/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1200,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1219,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1229,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1234,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1244,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1259,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1264,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 1289,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/2"
+        }
+      ]
+    },
+    {
+      "templateId": 32,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31",
+      "heroReferences": [
+        {
+          "index": 22,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 27,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 55,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 90,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 105,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 110,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 124,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 134,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 163,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 178,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/19/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 193,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/22/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 198,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/23/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 208,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 228,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/29/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 238,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 243,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 253,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 258,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 268,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 292,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/12/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 297,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 317,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/17/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 331,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/20/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 350,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/24/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 355,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 365,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 370,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/28/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 399,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/34/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 404,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 419,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 448,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 457,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 467,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 482,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/1/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 492,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 516,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 525,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 530,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 539,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/13/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 559,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/17/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 564,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 569,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/19/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 593,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/24/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 602,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/26/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 607,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 616,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/29/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 621,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/30/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 626,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/31/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 636,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/33/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 641,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/34/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 656,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/37/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 661,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 666,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/39/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 671,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 681,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/42/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 701,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 731,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 760,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 775,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 790,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/14/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 809,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/18/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 827,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/22/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 847,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/26/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 852,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 866,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/30/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 881,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/33/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 906,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 916,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 931,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/43/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 936,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 951,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/47/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 956,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 961,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/49/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 966,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/0/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 988,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 993,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/6/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1003,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1013,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1023,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/12/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1037,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/15/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1042,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1047,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/17/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1097,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/27/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1122,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/32/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1132,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/34/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1137,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1142,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/36/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1152,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/38/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1161,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1166,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/41/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1181,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/44/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1186,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/45/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1191,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1196,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/47/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1201,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99218-through-99267-fifty.v1.json#/heroRecords/48/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1220,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/2/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1230,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1235,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1245,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/7/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1260,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/10/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1265,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/11/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 1290,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99268-through-99287-twenty.v1.json#/heroRecords/16/fields/CastingLawTemplates_ID/3"
+        }
+      ]
+    },
+    {
+      "templateId": 35,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34",
+      "heroReferences": [
+        {
+          "index": 413,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/37/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 428,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 432,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/41/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 685,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/43/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 745,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/2"
+        }
+      ]
+    },
+    {
+      "templateId": 36,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35",
+      "heroReferences": [
+        {
+          "index": 74,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 99,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 577,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/21/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 596,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/1"
+        },
+        {
+          "index": 645,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 890,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/2"
+        }
+      ]
+    },
+    {
+      "templateId": 38,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37",
+      "heroReferences": [
+        {
+          "index": 414,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/37/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 429,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/40/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 433,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/41/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 686,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/43/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 746,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/5/fields/CastingLawTemplates_ID/3"
+        }
+      ]
+    },
+    {
+      "templateId": 39,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38",
+      "heroReferences": [
+        {
+          "index": 75,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/8/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 100,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-1-through-44-thirty.v1.json#/heroRecords/3/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 578,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/21/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 597,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/25/fields/CastingLawTemplates_ID/2"
+        },
+        {
+          "index": 646,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-103-through-99167-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/3"
+        },
+        {
+          "index": 891,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/35/fields/CastingLawTemplates_ID/3"
+        }
+      ]
+    },
+    {
+      "templateId": 46,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45",
+      "heroReferences": [
+        {
+          "index": 455,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/46/fields/CastingLawTemplates_ID/0"
+        }
+      ]
+    },
+    {
+      "templateId": 50,
+      "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49",
+      "heroReferences": [
+        {
+          "index": 53,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-31-34-35-36-38-39-49-51-54-57.v1.json#/heroRecords/4/fields/CastingLawTemplates_ID/0"
+        },
+        {
+          "index": 431,
+          "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-45-through-102-fifty.v1.json#/heroRecords/41/fields/CastingLawTemplates_ID/0"
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "templateId": 3,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 11,
+      "levelUpSourceArrayIndex": 10,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/10/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "templateId": 3,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 12,
+      "levelUpSourceArrayIndex": 11,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/11/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "templateId": 3,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 13,
+      "levelUpSourceArrayIndex": 12,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/12/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "templateId": 3,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 14,
+      "levelUpSourceArrayIndex": 13,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/13/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "templateId": 3,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 15,
+      "levelUpSourceArrayIndex": 14,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/14/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "templateId": 3,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10011,
+      "levelUpSourceArrayIndex": 260,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/260/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "templateId": 3,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10012,
+      "levelUpSourceArrayIndex": 261,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/261/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "templateId": 3,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10013,
+      "levelUpSourceArrayIndex": 262,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/262/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "templateId": 3,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10014,
+      "levelUpSourceArrayIndex": 263,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/263/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "templateId": 3,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/2/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10015,
+      "levelUpSourceArrayIndex": 264,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/264/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    },
+    {
+      "templateId": 4,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 16,
+      "levelUpSourceArrayIndex": 15,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/15/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "templateId": 4,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 17,
+      "levelUpSourceArrayIndex": 16,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/16/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "templateId": 4,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 18,
+      "levelUpSourceArrayIndex": 17,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/17/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "templateId": 4,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 19,
+      "levelUpSourceArrayIndex": 18,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/18/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "templateId": 4,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 20,
+      "levelUpSourceArrayIndex": 19,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/19/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "templateId": 4,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10016,
+      "levelUpSourceArrayIndex": 265,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/265/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "templateId": 4,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10017,
+      "levelUpSourceArrayIndex": 266,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/266/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "templateId": 4,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10018,
+      "levelUpSourceArrayIndex": 267,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/267/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "templateId": 4,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10019,
+      "levelUpSourceArrayIndex": 268,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/268/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "templateId": 4,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/3/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10020,
+      "levelUpSourceArrayIndex": 269,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/269/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    },
+    {
+      "templateId": 5,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 21,
+      "levelUpSourceArrayIndex": 20,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/20/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "templateId": 5,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 22,
+      "levelUpSourceArrayIndex": 21,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/21/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "templateId": 5,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 23,
+      "levelUpSourceArrayIndex": 22,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/22/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "templateId": 5,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 24,
+      "levelUpSourceArrayIndex": 23,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/23/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "templateId": 5,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 25,
+      "levelUpSourceArrayIndex": 24,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/24/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "templateId": 5,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10021,
+      "levelUpSourceArrayIndex": 270,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/270/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "templateId": 5,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10022,
+      "levelUpSourceArrayIndex": 271,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/271/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "templateId": 5,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10023,
+      "levelUpSourceArrayIndex": 272,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/272/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "templateId": 5,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10024,
+      "levelUpSourceArrayIndex": 273,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/273/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "templateId": 5,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/4/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10025,
+      "levelUpSourceArrayIndex": 274,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/274/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    },
+    {
+      "templateId": 6,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 26,
+      "levelUpSourceArrayIndex": 25,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/25/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "templateId": 6,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 27,
+      "levelUpSourceArrayIndex": 26,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/26/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "templateId": 6,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 28,
+      "levelUpSourceArrayIndex": 27,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/27/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "templateId": 6,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 29,
+      "levelUpSourceArrayIndex": 28,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/28/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "templateId": 6,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 30,
+      "levelUpSourceArrayIndex": 29,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/29/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "templateId": 6,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10026,
+      "levelUpSourceArrayIndex": 275,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/275/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "templateId": 6,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10027,
+      "levelUpSourceArrayIndex": 276,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/276/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "templateId": 6,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10028,
+      "levelUpSourceArrayIndex": 277,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/277/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "templateId": 6,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10029,
+      "levelUpSourceArrayIndex": 278,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/278/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "templateId": 6,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/5/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10030,
+      "levelUpSourceArrayIndex": 279,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/279/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    },
+    {
+      "templateId": 9,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 41,
+      "levelUpSourceArrayIndex": 40,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/40/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "templateId": 9,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 42,
+      "levelUpSourceArrayIndex": 41,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/41/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "templateId": 9,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 43,
+      "levelUpSourceArrayIndex": 42,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/42/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "templateId": 9,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 44,
+      "levelUpSourceArrayIndex": 43,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/43/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "templateId": 9,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 45,
+      "levelUpSourceArrayIndex": 44,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/44/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "templateId": 9,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10041,
+      "levelUpSourceArrayIndex": 290,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/290/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "templateId": 9,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10042,
+      "levelUpSourceArrayIndex": 291,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/291/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "templateId": 9,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10043,
+      "levelUpSourceArrayIndex": 292,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/292/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "templateId": 9,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10044,
+      "levelUpSourceArrayIndex": 293,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/293/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "templateId": 9,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/8/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10045,
+      "levelUpSourceArrayIndex": 294,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/294/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    },
+    {
+      "templateId": 19,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 91,
+      "levelUpSourceArrayIndex": 90,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/90/LevelUpGoldCost",
+      "LevelUpGoldCost": 50000
+    },
+    {
+      "templateId": 19,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 92,
+      "levelUpSourceArrayIndex": 91,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/91/LevelUpGoldCost",
+      "LevelUpGoldCost": 70000
+    },
+    {
+      "templateId": 19,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 93,
+      "levelUpSourceArrayIndex": 92,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/92/LevelUpGoldCost",
+      "LevelUpGoldCost": 120000
+    },
+    {
+      "templateId": 19,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 94,
+      "levelUpSourceArrayIndex": 93,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/93/LevelUpGoldCost",
+      "LevelUpGoldCost": 200000
+    },
+    {
+      "templateId": 19,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 95,
+      "levelUpSourceArrayIndex": 94,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/94/LevelUpGoldCost",
+      "LevelUpGoldCost": 300000
+    },
+    {
+      "templateId": 19,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10091,
+      "levelUpSourceArrayIndex": 340,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/340/LevelUpGoldCost",
+      "LevelUpGoldCost": 380000
+    },
+    {
+      "templateId": 19,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10092,
+      "levelUpSourceArrayIndex": 341,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/341/LevelUpGoldCost",
+      "LevelUpGoldCost": 460000
+    },
+    {
+      "templateId": 19,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10093,
+      "levelUpSourceArrayIndex": 342,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/342/LevelUpGoldCost",
+      "LevelUpGoldCost": 560000
+    },
+    {
+      "templateId": 19,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10094,
+      "levelUpSourceArrayIndex": 343,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/343/LevelUpGoldCost",
+      "LevelUpGoldCost": 660000
+    },
+    {
+      "templateId": 19,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/18/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10095,
+      "levelUpSourceArrayIndex": 344,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/344/LevelUpGoldCost",
+      "LevelUpGoldCost": 800000
+    },
+    {
+      "templateId": 28,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 136,
+      "levelUpSourceArrayIndex": 135,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/135/LevelUpGoldCost",
+      "LevelUpGoldCost": 50000
+    },
+    {
+      "templateId": 28,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 137,
+      "levelUpSourceArrayIndex": 136,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/136/LevelUpGoldCost",
+      "LevelUpGoldCost": 70000
+    },
+    {
+      "templateId": 28,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 138,
+      "levelUpSourceArrayIndex": 137,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/137/LevelUpGoldCost",
+      "LevelUpGoldCost": 120000
+    },
+    {
+      "templateId": 28,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 139,
+      "levelUpSourceArrayIndex": 138,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/138/LevelUpGoldCost",
+      "LevelUpGoldCost": 200000
+    },
+    {
+      "templateId": 28,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 140,
+      "levelUpSourceArrayIndex": 139,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/139/LevelUpGoldCost",
+      "LevelUpGoldCost": 300000
+    },
+    {
+      "templateId": 28,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10136,
+      "levelUpSourceArrayIndex": 385,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/385/LevelUpGoldCost",
+      "LevelUpGoldCost": 380000
+    },
+    {
+      "templateId": 28,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10137,
+      "levelUpSourceArrayIndex": 386,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/386/LevelUpGoldCost",
+      "LevelUpGoldCost": 460000
+    },
+    {
+      "templateId": 28,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10138,
+      "levelUpSourceArrayIndex": 387,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/387/LevelUpGoldCost",
+      "LevelUpGoldCost": 560000
+    },
+    {
+      "templateId": 28,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10139,
+      "levelUpSourceArrayIndex": 388,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/388/LevelUpGoldCost",
+      "LevelUpGoldCost": 660000
+    },
+    {
+      "templateId": 28,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/27/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10140,
+      "levelUpSourceArrayIndex": 389,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/389/LevelUpGoldCost",
+      "LevelUpGoldCost": 800000
+    },
+    {
+      "templateId": 29,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 141,
+      "levelUpSourceArrayIndex": 140,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/140/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "templateId": 29,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 142,
+      "levelUpSourceArrayIndex": 141,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/141/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "templateId": 29,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 143,
+      "levelUpSourceArrayIndex": 142,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/142/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "templateId": 29,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 144,
+      "levelUpSourceArrayIndex": 143,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/143/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "templateId": 29,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 145,
+      "levelUpSourceArrayIndex": 144,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/144/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "templateId": 29,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10141,
+      "levelUpSourceArrayIndex": 390,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/390/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "templateId": 29,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10142,
+      "levelUpSourceArrayIndex": 391,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/391/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "templateId": 29,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10143,
+      "levelUpSourceArrayIndex": 392,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/392/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "templateId": 29,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10144,
+      "levelUpSourceArrayIndex": 393,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/393/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "templateId": 29,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/28/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10145,
+      "levelUpSourceArrayIndex": 394,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/394/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    },
+    {
+      "templateId": 32,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 156,
+      "levelUpSourceArrayIndex": 155,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/155/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "templateId": 32,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 157,
+      "levelUpSourceArrayIndex": 156,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/156/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "templateId": 32,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 158,
+      "levelUpSourceArrayIndex": 157,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/157/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "templateId": 32,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 159,
+      "levelUpSourceArrayIndex": 158,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/158/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "templateId": 32,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 160,
+      "levelUpSourceArrayIndex": 159,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/159/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "templateId": 32,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10156,
+      "levelUpSourceArrayIndex": 405,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/405/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "templateId": 32,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10157,
+      "levelUpSourceArrayIndex": 406,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/406/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "templateId": 32,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10158,
+      "levelUpSourceArrayIndex": 407,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/407/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "templateId": 32,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10159,
+      "levelUpSourceArrayIndex": 408,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/408/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "templateId": 32,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/31/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10160,
+      "levelUpSourceArrayIndex": 409,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/409/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    },
+    {
+      "templateId": 35,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 171,
+      "levelUpSourceArrayIndex": 170,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/170/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "templateId": 35,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 172,
+      "levelUpSourceArrayIndex": 171,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/171/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "templateId": 35,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 173,
+      "levelUpSourceArrayIndex": 172,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/172/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "templateId": 35,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 174,
+      "levelUpSourceArrayIndex": 173,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/173/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "templateId": 35,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 175,
+      "levelUpSourceArrayIndex": 174,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/174/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "templateId": 35,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10171,
+      "levelUpSourceArrayIndex": 420,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/420/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "templateId": 35,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10172,
+      "levelUpSourceArrayIndex": 421,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/421/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "templateId": 35,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10173,
+      "levelUpSourceArrayIndex": 422,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/422/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "templateId": 35,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10174,
+      "levelUpSourceArrayIndex": 423,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/423/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "templateId": 35,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/34/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10175,
+      "levelUpSourceArrayIndex": 424,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/424/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    },
+    {
+      "templateId": 36,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 176,
+      "levelUpSourceArrayIndex": 175,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/175/LevelUpGoldCost",
+      "LevelUpGoldCost": 50000
+    },
+    {
+      "templateId": 36,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 177,
+      "levelUpSourceArrayIndex": 176,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/176/LevelUpGoldCost",
+      "LevelUpGoldCost": 70000
+    },
+    {
+      "templateId": 36,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 178,
+      "levelUpSourceArrayIndex": 177,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/177/LevelUpGoldCost",
+      "LevelUpGoldCost": 120000
+    },
+    {
+      "templateId": 36,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 179,
+      "levelUpSourceArrayIndex": 178,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/178/LevelUpGoldCost",
+      "LevelUpGoldCost": 200000
+    },
+    {
+      "templateId": 36,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 180,
+      "levelUpSourceArrayIndex": 179,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/179/LevelUpGoldCost",
+      "LevelUpGoldCost": 300000
+    },
+    {
+      "templateId": 36,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10176,
+      "levelUpSourceArrayIndex": 425,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/425/LevelUpGoldCost",
+      "LevelUpGoldCost": 380000
+    },
+    {
+      "templateId": 36,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10177,
+      "levelUpSourceArrayIndex": 426,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/426/LevelUpGoldCost",
+      "LevelUpGoldCost": 460000
+    },
+    {
+      "templateId": 36,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10178,
+      "levelUpSourceArrayIndex": 427,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/427/LevelUpGoldCost",
+      "LevelUpGoldCost": 560000
+    },
+    {
+      "templateId": 36,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10179,
+      "levelUpSourceArrayIndex": 428,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/428/LevelUpGoldCost",
+      "LevelUpGoldCost": 660000
+    },
+    {
+      "templateId": 36,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/35/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10180,
+      "levelUpSourceArrayIndex": 429,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/429/LevelUpGoldCost",
+      "LevelUpGoldCost": 800000
+    },
+    {
+      "templateId": 38,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 186,
+      "levelUpSourceArrayIndex": 185,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/185/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "templateId": 38,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 187,
+      "levelUpSourceArrayIndex": 186,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/186/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "templateId": 38,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 188,
+      "levelUpSourceArrayIndex": 187,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/187/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "templateId": 38,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 189,
+      "levelUpSourceArrayIndex": 188,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/188/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "templateId": 38,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 190,
+      "levelUpSourceArrayIndex": 189,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/189/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "templateId": 38,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10186,
+      "levelUpSourceArrayIndex": 435,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/435/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "templateId": 38,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10187,
+      "levelUpSourceArrayIndex": 436,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/436/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "templateId": 38,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10188,
+      "levelUpSourceArrayIndex": 437,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/437/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "templateId": 38,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10189,
+      "levelUpSourceArrayIndex": 438,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/438/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "templateId": 38,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/37/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10190,
+      "levelUpSourceArrayIndex": 439,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/439/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    },
+    {
+      "templateId": 39,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 191,
+      "levelUpSourceArrayIndex": 190,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/190/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "templateId": 39,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 192,
+      "levelUpSourceArrayIndex": 191,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/191/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "templateId": 39,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 193,
+      "levelUpSourceArrayIndex": 192,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/192/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "templateId": 39,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 194,
+      "levelUpSourceArrayIndex": 193,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/193/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "templateId": 39,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 195,
+      "levelUpSourceArrayIndex": 194,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/194/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "templateId": 39,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10191,
+      "levelUpSourceArrayIndex": 440,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/440/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "templateId": 39,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10192,
+      "levelUpSourceArrayIndex": 441,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/441/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "templateId": 39,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10193,
+      "levelUpSourceArrayIndex": 442,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/442/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "templateId": 39,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10194,
+      "levelUpSourceArrayIndex": 443,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/443/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "templateId": 39,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/38/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10195,
+      "levelUpSourceArrayIndex": 444,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/444/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    },
+    {
+      "templateId": 46,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 226,
+      "levelUpSourceArrayIndex": 225,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/225/LevelUpGoldCost",
+      "LevelUpGoldCost": 50000
+    },
+    {
+      "templateId": 46,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 227,
+      "levelUpSourceArrayIndex": 226,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/226/LevelUpGoldCost",
+      "LevelUpGoldCost": 70000
+    },
+    {
+      "templateId": 46,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 228,
+      "levelUpSourceArrayIndex": 227,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/227/LevelUpGoldCost",
+      "LevelUpGoldCost": 120000
+    },
+    {
+      "templateId": 46,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 229,
+      "levelUpSourceArrayIndex": 228,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/228/LevelUpGoldCost",
+      "LevelUpGoldCost": 200000
+    },
+    {
+      "templateId": 46,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 230,
+      "levelUpSourceArrayIndex": 229,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/229/LevelUpGoldCost",
+      "LevelUpGoldCost": 300000
+    },
+    {
+      "templateId": 46,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10226,
+      "levelUpSourceArrayIndex": 475,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/475/LevelUpGoldCost",
+      "LevelUpGoldCost": 380000
+    },
+    {
+      "templateId": 46,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10227,
+      "levelUpSourceArrayIndex": 476,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/476/LevelUpGoldCost",
+      "LevelUpGoldCost": 460000
+    },
+    {
+      "templateId": 46,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10228,
+      "levelUpSourceArrayIndex": 477,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/477/LevelUpGoldCost",
+      "LevelUpGoldCost": 560000
+    },
+    {
+      "templateId": 46,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10229,
+      "levelUpSourceArrayIndex": 478,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/478/LevelUpGoldCost",
+      "LevelUpGoldCost": 660000
+    },
+    {
+      "templateId": 46,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/45/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10230,
+      "levelUpSourceArrayIndex": 479,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/479/LevelUpGoldCost",
+      "LevelUpGoldCost": 800000
+    },
+    {
+      "templateId": 50,
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 246,
+      "levelUpSourceArrayIndex": 245,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/245/LevelUpGoldCost",
+      "LevelUpGoldCost": 50000
+    },
+    {
+      "templateId": 50,
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 247,
+      "levelUpSourceArrayIndex": 246,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/246/LevelUpGoldCost",
+      "LevelUpGoldCost": 70000
+    },
+    {
+      "templateId": 50,
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 248,
+      "levelUpSourceArrayIndex": 247,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/247/LevelUpGoldCost",
+      "LevelUpGoldCost": 120000
+    },
+    {
+      "templateId": 50,
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 249,
+      "levelUpSourceArrayIndex": 248,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/248/LevelUpGoldCost",
+      "LevelUpGoldCost": 200000
+    },
+    {
+      "templateId": 50,
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 250,
+      "levelUpSourceArrayIndex": 249,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/249/LevelUpGoldCost",
+      "LevelUpGoldCost": 300000
+    },
+    {
+      "templateId": 50,
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10246,
+      "levelUpSourceArrayIndex": 495,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/495/LevelUpGoldCost",
+      "LevelUpGoldCost": 380000
+    },
+    {
+      "templateId": 50,
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10247,
+      "levelUpSourceArrayIndex": 496,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/496/LevelUpGoldCost",
+      "LevelUpGoldCost": 460000
+    },
+    {
+      "templateId": 50,
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10248,
+      "levelUpSourceArrayIndex": 497,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/497/LevelUpGoldCost",
+      "LevelUpGoldCost": 560000
+    },
+    {
+      "templateId": 50,
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10249,
+      "levelUpSourceArrayIndex": 498,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/498/LevelUpGoldCost",
+      "LevelUpGoldCost": 660000
+    },
+    {
+      "templateId": 50,
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/49/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10250,
+      "levelUpSourceArrayIndex": 499,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/499/LevelUpGoldCost",
+      "LevelUpGoldCost": 800000
+    }
+  ]
+}

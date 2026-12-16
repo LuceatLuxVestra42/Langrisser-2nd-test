@@ -101,7 +101,157 @@
     10047,
     10048,
     10049,
-    10050
+    10050,
+    11,
+    12,
+    13,
+    14,
+    15,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    16,
+    17,
+    18,
+    19,
+    20,
+    10016,
+    10017,
+    10018,
+    10019,
+    10020,
+    21,
+    22,
+    23,
+    24,
+    25,
+    10021,
+    10022,
+    10023,
+    10024,
+    10025,
+    26,
+    27,
+    28,
+    29,
+    30,
+    10026,
+    10027,
+    10028,
+    10029,
+    10030,
+    41,
+    42,
+    43,
+    44,
+    45,
+    10041,
+    10042,
+    10043,
+    10044,
+    10045,
+    91,
+    92,
+    93,
+    94,
+    95,
+    10091,
+    10092,
+    10093,
+    10094,
+    10095,
+    136,
+    137,
+    138,
+    139,
+    140,
+    10136,
+    10137,
+    10138,
+    10139,
+    10140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    10141,
+    10142,
+    10143,
+    10144,
+    10145,
+    156,
+    157,
+    158,
+    159,
+    160,
+    10156,
+    10157,
+    10158,
+    10159,
+    10160,
+    171,
+    172,
+    173,
+    174,
+    175,
+    10171,
+    10172,
+    10173,
+    10174,
+    10175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    10176,
+    10177,
+    10178,
+    10179,
+    10180,
+    186,
+    187,
+    188,
+    189,
+    190,
+    10186,
+    10187,
+    10188,
+    10189,
+    10190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    10191,
+    10192,
+    10193,
+    10194,
+    10195,
+    226,
+    227,
+    228,
+    229,
+    230,
+    10226,
+    10227,
+    10228,
+    10229,
+    10230,
+    246,
+    247,
+    248,
+    249,
+    250,
+    10246,
+    10247,
+    10248,
+    10249,
+    10250
   ],
   "records": [
     {
@@ -953,6 +1103,1206 @@
         "LevelUpGoldCost": 400000
       },
       "provenance": "evidence/source/jobs/casting-law-template10-levelup-gold.v1.json#/records/9"
+    },
+    {
+      "levelUpInfoId": 11,
+      "rawFields": {
+        "ID": 11,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/0"
+    },
+    {
+      "levelUpInfoId": 12,
+      "rawFields": {
+        "ID": 12,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/1"
+    },
+    {
+      "levelUpInfoId": 13,
+      "rawFields": {
+        "ID": 13,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/2"
+    },
+    {
+      "levelUpInfoId": 14,
+      "rawFields": {
+        "ID": 14,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/3"
+    },
+    {
+      "levelUpInfoId": 15,
+      "rawFields": {
+        "ID": 15,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/4"
+    },
+    {
+      "levelUpInfoId": 10011,
+      "rawFields": {
+        "ID": 10011,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/5"
+    },
+    {
+      "levelUpInfoId": 10012,
+      "rawFields": {
+        "ID": 10012,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/6"
+    },
+    {
+      "levelUpInfoId": 10013,
+      "rawFields": {
+        "ID": 10013,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/7"
+    },
+    {
+      "levelUpInfoId": 10014,
+      "rawFields": {
+        "ID": 10014,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/8"
+    },
+    {
+      "levelUpInfoId": 10015,
+      "rawFields": {
+        "ID": 10015,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/9"
+    },
+    {
+      "levelUpInfoId": 16,
+      "rawFields": {
+        "ID": 16,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/10"
+    },
+    {
+      "levelUpInfoId": 17,
+      "rawFields": {
+        "ID": 17,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/11"
+    },
+    {
+      "levelUpInfoId": 18,
+      "rawFields": {
+        "ID": 18,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/12"
+    },
+    {
+      "levelUpInfoId": 19,
+      "rawFields": {
+        "ID": 19,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/13"
+    },
+    {
+      "levelUpInfoId": 20,
+      "rawFields": {
+        "ID": 20,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/14"
+    },
+    {
+      "levelUpInfoId": 10016,
+      "rawFields": {
+        "ID": 10016,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/15"
+    },
+    {
+      "levelUpInfoId": 10017,
+      "rawFields": {
+        "ID": 10017,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/16"
+    },
+    {
+      "levelUpInfoId": 10018,
+      "rawFields": {
+        "ID": 10018,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/17"
+    },
+    {
+      "levelUpInfoId": 10019,
+      "rawFields": {
+        "ID": 10019,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/18"
+    },
+    {
+      "levelUpInfoId": 10020,
+      "rawFields": {
+        "ID": 10020,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/19"
+    },
+    {
+      "levelUpInfoId": 21,
+      "rawFields": {
+        "ID": 21,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/20"
+    },
+    {
+      "levelUpInfoId": 22,
+      "rawFields": {
+        "ID": 22,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/21"
+    },
+    {
+      "levelUpInfoId": 23,
+      "rawFields": {
+        "ID": 23,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/22"
+    },
+    {
+      "levelUpInfoId": 24,
+      "rawFields": {
+        "ID": 24,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/23"
+    },
+    {
+      "levelUpInfoId": 25,
+      "rawFields": {
+        "ID": 25,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/24"
+    },
+    {
+      "levelUpInfoId": 10021,
+      "rawFields": {
+        "ID": 10021,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/25"
+    },
+    {
+      "levelUpInfoId": 10022,
+      "rawFields": {
+        "ID": 10022,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/26"
+    },
+    {
+      "levelUpInfoId": 10023,
+      "rawFields": {
+        "ID": 10023,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/27"
+    },
+    {
+      "levelUpInfoId": 10024,
+      "rawFields": {
+        "ID": 10024,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/28"
+    },
+    {
+      "levelUpInfoId": 10025,
+      "rawFields": {
+        "ID": 10025,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/29"
+    },
+    {
+      "levelUpInfoId": 26,
+      "rawFields": {
+        "ID": 26,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/30"
+    },
+    {
+      "levelUpInfoId": 27,
+      "rawFields": {
+        "ID": 27,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/31"
+    },
+    {
+      "levelUpInfoId": 28,
+      "rawFields": {
+        "ID": 28,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/32"
+    },
+    {
+      "levelUpInfoId": 29,
+      "rawFields": {
+        "ID": 29,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/33"
+    },
+    {
+      "levelUpInfoId": 30,
+      "rawFields": {
+        "ID": 30,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/34"
+    },
+    {
+      "levelUpInfoId": 10026,
+      "rawFields": {
+        "ID": 10026,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/35"
+    },
+    {
+      "levelUpInfoId": 10027,
+      "rawFields": {
+        "ID": 10027,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/36"
+    },
+    {
+      "levelUpInfoId": 10028,
+      "rawFields": {
+        "ID": 10028,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/37"
+    },
+    {
+      "levelUpInfoId": 10029,
+      "rawFields": {
+        "ID": 10029,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/38"
+    },
+    {
+      "levelUpInfoId": 10030,
+      "rawFields": {
+        "ID": 10030,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/39"
+    },
+    {
+      "levelUpInfoId": 41,
+      "rawFields": {
+        "ID": 41,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/40"
+    },
+    {
+      "levelUpInfoId": 42,
+      "rawFields": {
+        "ID": 42,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/41"
+    },
+    {
+      "levelUpInfoId": 43,
+      "rawFields": {
+        "ID": 43,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/42"
+    },
+    {
+      "levelUpInfoId": 44,
+      "rawFields": {
+        "ID": 44,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/43"
+    },
+    {
+      "levelUpInfoId": 45,
+      "rawFields": {
+        "ID": 45,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/44"
+    },
+    {
+      "levelUpInfoId": 10041,
+      "rawFields": {
+        "ID": 10041,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/45"
+    },
+    {
+      "levelUpInfoId": 10042,
+      "rawFields": {
+        "ID": 10042,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/46"
+    },
+    {
+      "levelUpInfoId": 10043,
+      "rawFields": {
+        "ID": 10043,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/47"
+    },
+    {
+      "levelUpInfoId": 10044,
+      "rawFields": {
+        "ID": 10044,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/48"
+    },
+    {
+      "levelUpInfoId": 10045,
+      "rawFields": {
+        "ID": 10045,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/49"
+    },
+    {
+      "levelUpInfoId": 91,
+      "rawFields": {
+        "ID": 91,
+        "LevelUpGoldCost": 50000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/50"
+    },
+    {
+      "levelUpInfoId": 92,
+      "rawFields": {
+        "ID": 92,
+        "LevelUpGoldCost": 70000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/51"
+    },
+    {
+      "levelUpInfoId": 93,
+      "rawFields": {
+        "ID": 93,
+        "LevelUpGoldCost": 120000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/52"
+    },
+    {
+      "levelUpInfoId": 94,
+      "rawFields": {
+        "ID": 94,
+        "LevelUpGoldCost": 200000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/53"
+    },
+    {
+      "levelUpInfoId": 95,
+      "rawFields": {
+        "ID": 95,
+        "LevelUpGoldCost": 300000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/54"
+    },
+    {
+      "levelUpInfoId": 10091,
+      "rawFields": {
+        "ID": 10091,
+        "LevelUpGoldCost": 380000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/55"
+    },
+    {
+      "levelUpInfoId": 10092,
+      "rawFields": {
+        "ID": 10092,
+        "LevelUpGoldCost": 460000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/56"
+    },
+    {
+      "levelUpInfoId": 10093,
+      "rawFields": {
+        "ID": 10093,
+        "LevelUpGoldCost": 560000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/57"
+    },
+    {
+      "levelUpInfoId": 10094,
+      "rawFields": {
+        "ID": 10094,
+        "LevelUpGoldCost": 660000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/58"
+    },
+    {
+      "levelUpInfoId": 10095,
+      "rawFields": {
+        "ID": 10095,
+        "LevelUpGoldCost": 800000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/59"
+    },
+    {
+      "levelUpInfoId": 136,
+      "rawFields": {
+        "ID": 136,
+        "LevelUpGoldCost": 50000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/60"
+    },
+    {
+      "levelUpInfoId": 137,
+      "rawFields": {
+        "ID": 137,
+        "LevelUpGoldCost": 70000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/61"
+    },
+    {
+      "levelUpInfoId": 138,
+      "rawFields": {
+        "ID": 138,
+        "LevelUpGoldCost": 120000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/62"
+    },
+    {
+      "levelUpInfoId": 139,
+      "rawFields": {
+        "ID": 139,
+        "LevelUpGoldCost": 200000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/63"
+    },
+    {
+      "levelUpInfoId": 140,
+      "rawFields": {
+        "ID": 140,
+        "LevelUpGoldCost": 300000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/64"
+    },
+    {
+      "levelUpInfoId": 10136,
+      "rawFields": {
+        "ID": 10136,
+        "LevelUpGoldCost": 380000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/65"
+    },
+    {
+      "levelUpInfoId": 10137,
+      "rawFields": {
+        "ID": 10137,
+        "LevelUpGoldCost": 460000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/66"
+    },
+    {
+      "levelUpInfoId": 10138,
+      "rawFields": {
+        "ID": 10138,
+        "LevelUpGoldCost": 560000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/67"
+    },
+    {
+      "levelUpInfoId": 10139,
+      "rawFields": {
+        "ID": 10139,
+        "LevelUpGoldCost": 660000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/68"
+    },
+    {
+      "levelUpInfoId": 10140,
+      "rawFields": {
+        "ID": 10140,
+        "LevelUpGoldCost": 800000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/69"
+    },
+    {
+      "levelUpInfoId": 141,
+      "rawFields": {
+        "ID": 141,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/70"
+    },
+    {
+      "levelUpInfoId": 142,
+      "rawFields": {
+        "ID": 142,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/71"
+    },
+    {
+      "levelUpInfoId": 143,
+      "rawFields": {
+        "ID": 143,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/72"
+    },
+    {
+      "levelUpInfoId": 144,
+      "rawFields": {
+        "ID": 144,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/73"
+    },
+    {
+      "levelUpInfoId": 145,
+      "rawFields": {
+        "ID": 145,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/74"
+    },
+    {
+      "levelUpInfoId": 10141,
+      "rawFields": {
+        "ID": 10141,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/75"
+    },
+    {
+      "levelUpInfoId": 10142,
+      "rawFields": {
+        "ID": 10142,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/76"
+    },
+    {
+      "levelUpInfoId": 10143,
+      "rawFields": {
+        "ID": 10143,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/77"
+    },
+    {
+      "levelUpInfoId": 10144,
+      "rawFields": {
+        "ID": 10144,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/78"
+    },
+    {
+      "levelUpInfoId": 10145,
+      "rawFields": {
+        "ID": 10145,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/79"
+    },
+    {
+      "levelUpInfoId": 156,
+      "rawFields": {
+        "ID": 156,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/80"
+    },
+    {
+      "levelUpInfoId": 157,
+      "rawFields": {
+        "ID": 157,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/81"
+    },
+    {
+      "levelUpInfoId": 158,
+      "rawFields": {
+        "ID": 158,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/82"
+    },
+    {
+      "levelUpInfoId": 159,
+      "rawFields": {
+        "ID": 159,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/83"
+    },
+    {
+      "levelUpInfoId": 160,
+      "rawFields": {
+        "ID": 160,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/84"
+    },
+    {
+      "levelUpInfoId": 10156,
+      "rawFields": {
+        "ID": 10156,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/85"
+    },
+    {
+      "levelUpInfoId": 10157,
+      "rawFields": {
+        "ID": 10157,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/86"
+    },
+    {
+      "levelUpInfoId": 10158,
+      "rawFields": {
+        "ID": 10158,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/87"
+    },
+    {
+      "levelUpInfoId": 10159,
+      "rawFields": {
+        "ID": 10159,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/88"
+    },
+    {
+      "levelUpInfoId": 10160,
+      "rawFields": {
+        "ID": 10160,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/89"
+    },
+    {
+      "levelUpInfoId": 171,
+      "rawFields": {
+        "ID": 171,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/90"
+    },
+    {
+      "levelUpInfoId": 172,
+      "rawFields": {
+        "ID": 172,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/91"
+    },
+    {
+      "levelUpInfoId": 173,
+      "rawFields": {
+        "ID": 173,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/92"
+    },
+    {
+      "levelUpInfoId": 174,
+      "rawFields": {
+        "ID": 174,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/93"
+    },
+    {
+      "levelUpInfoId": 175,
+      "rawFields": {
+        "ID": 175,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/94"
+    },
+    {
+      "levelUpInfoId": 10171,
+      "rawFields": {
+        "ID": 10171,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/95"
+    },
+    {
+      "levelUpInfoId": 10172,
+      "rawFields": {
+        "ID": 10172,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/96"
+    },
+    {
+      "levelUpInfoId": 10173,
+      "rawFields": {
+        "ID": 10173,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/97"
+    },
+    {
+      "levelUpInfoId": 10174,
+      "rawFields": {
+        "ID": 10174,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/98"
+    },
+    {
+      "levelUpInfoId": 10175,
+      "rawFields": {
+        "ID": 10175,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/99"
+    },
+    {
+      "levelUpInfoId": 176,
+      "rawFields": {
+        "ID": 176,
+        "LevelUpGoldCost": 50000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/100"
+    },
+    {
+      "levelUpInfoId": 177,
+      "rawFields": {
+        "ID": 177,
+        "LevelUpGoldCost": 70000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/101"
+    },
+    {
+      "levelUpInfoId": 178,
+      "rawFields": {
+        "ID": 178,
+        "LevelUpGoldCost": 120000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/102"
+    },
+    {
+      "levelUpInfoId": 179,
+      "rawFields": {
+        "ID": 179,
+        "LevelUpGoldCost": 200000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/103"
+    },
+    {
+      "levelUpInfoId": 180,
+      "rawFields": {
+        "ID": 180,
+        "LevelUpGoldCost": 300000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/104"
+    },
+    {
+      "levelUpInfoId": 10176,
+      "rawFields": {
+        "ID": 10176,
+        "LevelUpGoldCost": 380000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/105"
+    },
+    {
+      "levelUpInfoId": 10177,
+      "rawFields": {
+        "ID": 10177,
+        "LevelUpGoldCost": 460000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/106"
+    },
+    {
+      "levelUpInfoId": 10178,
+      "rawFields": {
+        "ID": 10178,
+        "LevelUpGoldCost": 560000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/107"
+    },
+    {
+      "levelUpInfoId": 10179,
+      "rawFields": {
+        "ID": 10179,
+        "LevelUpGoldCost": 660000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/108"
+    },
+    {
+      "levelUpInfoId": 10180,
+      "rawFields": {
+        "ID": 10180,
+        "LevelUpGoldCost": 800000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/109"
+    },
+    {
+      "levelUpInfoId": 186,
+      "rawFields": {
+        "ID": 186,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/110"
+    },
+    {
+      "levelUpInfoId": 187,
+      "rawFields": {
+        "ID": 187,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/111"
+    },
+    {
+      "levelUpInfoId": 188,
+      "rawFields": {
+        "ID": 188,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/112"
+    },
+    {
+      "levelUpInfoId": 189,
+      "rawFields": {
+        "ID": 189,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/113"
+    },
+    {
+      "levelUpInfoId": 190,
+      "rawFields": {
+        "ID": 190,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/114"
+    },
+    {
+      "levelUpInfoId": 10186,
+      "rawFields": {
+        "ID": 10186,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/115"
+    },
+    {
+      "levelUpInfoId": 10187,
+      "rawFields": {
+        "ID": 10187,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/116"
+    },
+    {
+      "levelUpInfoId": 10188,
+      "rawFields": {
+        "ID": 10188,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/117"
+    },
+    {
+      "levelUpInfoId": 10189,
+      "rawFields": {
+        "ID": 10189,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/118"
+    },
+    {
+      "levelUpInfoId": 10190,
+      "rawFields": {
+        "ID": 10190,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/119"
+    },
+    {
+      "levelUpInfoId": 191,
+      "rawFields": {
+        "ID": 191,
+        "LevelUpGoldCost": 25000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/120"
+    },
+    {
+      "levelUpInfoId": 192,
+      "rawFields": {
+        "ID": 192,
+        "LevelUpGoldCost": 35000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/121"
+    },
+    {
+      "levelUpInfoId": 193,
+      "rawFields": {
+        "ID": 193,
+        "LevelUpGoldCost": 60000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/122"
+    },
+    {
+      "levelUpInfoId": 194,
+      "rawFields": {
+        "ID": 194,
+        "LevelUpGoldCost": 100000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/123"
+    },
+    {
+      "levelUpInfoId": 195,
+      "rawFields": {
+        "ID": 195,
+        "LevelUpGoldCost": 150000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/124"
+    },
+    {
+      "levelUpInfoId": 10191,
+      "rawFields": {
+        "ID": 10191,
+        "LevelUpGoldCost": 190000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/125"
+    },
+    {
+      "levelUpInfoId": 10192,
+      "rawFields": {
+        "ID": 10192,
+        "LevelUpGoldCost": 230000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/126"
+    },
+    {
+      "levelUpInfoId": 10193,
+      "rawFields": {
+        "ID": 10193,
+        "LevelUpGoldCost": 280000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/127"
+    },
+    {
+      "levelUpInfoId": 10194,
+      "rawFields": {
+        "ID": 10194,
+        "LevelUpGoldCost": 330000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/128"
+    },
+    {
+      "levelUpInfoId": 10195,
+      "rawFields": {
+        "ID": 10195,
+        "LevelUpGoldCost": 400000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/129"
+    },
+    {
+      "levelUpInfoId": 226,
+      "rawFields": {
+        "ID": 226,
+        "LevelUpGoldCost": 50000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/130"
+    },
+    {
+      "levelUpInfoId": 227,
+      "rawFields": {
+        "ID": 227,
+        "LevelUpGoldCost": 70000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/131"
+    },
+    {
+      "levelUpInfoId": 228,
+      "rawFields": {
+        "ID": 228,
+        "LevelUpGoldCost": 120000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/132"
+    },
+    {
+      "levelUpInfoId": 229,
+      "rawFields": {
+        "ID": 229,
+        "LevelUpGoldCost": 200000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/133"
+    },
+    {
+      "levelUpInfoId": 230,
+      "rawFields": {
+        "ID": 230,
+        "LevelUpGoldCost": 300000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/134"
+    },
+    {
+      "levelUpInfoId": 10226,
+      "rawFields": {
+        "ID": 10226,
+        "LevelUpGoldCost": 380000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/135"
+    },
+    {
+      "levelUpInfoId": 10227,
+      "rawFields": {
+        "ID": 10227,
+        "LevelUpGoldCost": 460000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/136"
+    },
+    {
+      "levelUpInfoId": 10228,
+      "rawFields": {
+        "ID": 10228,
+        "LevelUpGoldCost": 560000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/137"
+    },
+    {
+      "levelUpInfoId": 10229,
+      "rawFields": {
+        "ID": 10229,
+        "LevelUpGoldCost": 660000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/138"
+    },
+    {
+      "levelUpInfoId": 10230,
+      "rawFields": {
+        "ID": 10230,
+        "LevelUpGoldCost": 800000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/139"
+    },
+    {
+      "levelUpInfoId": 246,
+      "rawFields": {
+        "ID": 246,
+        "LevelUpGoldCost": 50000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/140"
+    },
+    {
+      "levelUpInfoId": 247,
+      "rawFields": {
+        "ID": 247,
+        "LevelUpGoldCost": 70000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/141"
+    },
+    {
+      "levelUpInfoId": 248,
+      "rawFields": {
+        "ID": 248,
+        "LevelUpGoldCost": 120000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/142"
+    },
+    {
+      "levelUpInfoId": 249,
+      "rawFields": {
+        "ID": 249,
+        "LevelUpGoldCost": 200000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/143"
+    },
+    {
+      "levelUpInfoId": 250,
+      "rawFields": {
+        "ID": 250,
+        "LevelUpGoldCost": 300000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/144"
+    },
+    {
+      "levelUpInfoId": 10246,
+      "rawFields": {
+        "ID": 10246,
+        "LevelUpGoldCost": 380000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/145"
+    },
+    {
+      "levelUpInfoId": 10247,
+      "rawFields": {
+        "ID": 10247,
+        "LevelUpGoldCost": 460000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/146"
+    },
+    {
+      "levelUpInfoId": 10248,
+      "rawFields": {
+        "ID": 10248,
+        "LevelUpGoldCost": 560000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/147"
+    },
+    {
+      "levelUpInfoId": 10249,
+      "rawFields": {
+        "ID": 10249,
+        "LevelUpGoldCost": 660000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/148"
+    },
+    {
+      "levelUpInfoId": 10250,
+      "rawFields": {
+        "ID": 10250,
+        "LevelUpGoldCost": 800000
+      },
+      "provenance": "evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json#/records/149"
     }
   ]
 }

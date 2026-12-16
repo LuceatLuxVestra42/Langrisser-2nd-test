@@ -59,6 +59,7 @@ const cli = resolve('tools/validate-casting-law-levelup-raw-details.mjs');
 const success = [
   'Casting Law LevelUp raw details: PASS (records=50; reference rows=50; existing material rows=115; ItemInfo endpoints=18; raw values only)',
   'Casting Law Template 10 LevelUpGoldCost: PASS (10 existing endpoints; 2 existing Hero references; internal only)',
+  'Casting Law remaining 15 templates LevelUpGoldCost: PASS (150 existing endpoints; 477 existing Hero references; internal only)',
   '',
 ].join('\n');
 const mutations = [
@@ -75,29 +76,76 @@ const mutations = [
     d.records[91] = structuredClone(d.records[90]);
   }],
   ['T10_OWNER_ORDER', d => { d.records[90].provenance = d.records[91].provenance; }],
-  ['T10_POPULATION', d => { d.records.pop(); d.sourceOrder.pop(); }],
-  ['T10_POPULATION', d => { d.records.push(d.records[90]); d.sourceOrder.push(46); }],
+  ['T10_POPULATION', d => { d.records.splice(99, 1); d.sourceOrder.splice(99, 1); }],
+  ['T10_POPULATION', d => { d.records.splice(100, 0, d.records[90]); d.sourceOrder.splice(100, 0, 46); }],
   ['T10_FIELD_SET', d => { d.records[90].rawFields.Name = '智力剑LV 1'; }],
   ['T10_FIELD_SET', d => { d.records[90].rawFields.LevelupMaterialsCost = []; }],
   ['T10_PRIOR_OWNER', d => { d.records[89].rawFields.LevelUpGoldCost++; }],
   ['T10_EVIDENCE_BYTES', (_, e) => { e.extra = true; }],
 ];
+const batchPath = 'evidence/source/jobs/casting-law-remaining15-levelup-gold.v1.json';
+const batch = await parse(batchPath);
+const replaceId = (d, index, id) => {
+  d.sourceOrder[index] = d.records[index].levelUpInfoId = d.records[index].rawFields.ID = id;
+};
+const partial = d => { d.records.pop(); d.sourceOrder.pop(); };
+const extra = d => {
+  d.records.push(structuredClone(d.records[100]));
+  d.sourceOrder.push(31);
+  replaceId(d, 250, 31);
+};
+const hero20 = (e, id, slot) => {
+  const path = 'evidence/source/jobs/hero-casting-law-template-references-17-18-20-21-30.v1.json';
+  const hit = e.templates.find(t => t.templateId === id).heroReferences.find(
+    r => r.evidenceProvenance === path + '#/heroRecords/2/fields/CastingLawTemplates_ID/' + slot);
+  assert.ok(hit);
+  return hit;
+};
+const batchCases = [
+  ['B15_TEMPLATE_LOCATOR', (_, e) => { e.templates[0].templateLocator = e.templateSource.path + '#/9'; }],
+  ['B15_TEMPLATE_LOCATOR', (_, e) => { e.records[0].slotLocator = e.records[1].slotLocator; }],
+  ['B15_LEVEL_LOCATOR', (_, e) => { e.records[0].valueLocator = e.levelSource.path + '#/45/LevelUpGoldCost'; }],
+  ['B15_OWNER_ORDER', d => replaceId(d, 100, 46)],
+  ['B15_OWNER_ORDER', d => replaceId(d, 101, 11)],
+  ['B15_OWNER_ORDER', d => replaceId(d, 100, 31)],
+  ['B15_OWNER_ORDER', d => {
+    for (const list of [d.sourceOrder, d.records]) [list[100], list[101]] = [list[101], list[100]];
+  }],
+  ['B15_POPULATION', partial],
+  ['B15_POPULATION', extra],
+  ['B15_POPULATION', d => { d.sourceOrder.length = d.records.length = 100; }],
+  ['B15_HERO_ATTRIBUTION', (_, e) => {
+    hero20(e, 3, 0).evidenceProvenance = evidence.heroReferences[0].evidenceProvenance;
+  }],
+  ['B15_HERO_ATTRIBUTION', (_, e) => {
+    const a = hero20(e, 29, 2), b = hero20(e, 32, 3);
+    [a.evidenceProvenance, b.evidenceProvenance] = [b.evidenceProvenance, a.evidenceProvenance];
+  }],
+  ['B15_SOURCE_PROJECTION', (d, e) => { d.records[100].rawFields.LevelUpGoldCost++; e.records[0].LevelUpGoldCost++; }],
+  ['B15_FIELD_SET', d => { d.records[249].rawFields.Name = 'extra'; }],
+  ['B15_EVIDENCE_BYTES', (_, e) => { e.extra = true; }],
+];
 const cwd = await mkdtemp(join(tmpdir(), 'casting-law-t10-'));
 const invoke = () => spawnSync(process.execPath, [cli], { cwd, encoding:'utf8' });
 try {
-  for (const path of [ownerPath, claimPath, referencesPath,
+  const heroSources = new Set(batch.templates.flatMap(t =>
+    t.heroReferences.map(r => r.evidenceProvenance.split('#')[0])));
+  assert.equal(heroSources.size, 8);
+  for (const path of [ownerPath, claimPath, referencesPath, batchPath, ...heroSources,
     'canonical/hero-casting-law-template-references.v1.json',
     'canonical/casting-law-levelup-material-references.v1.json',
     'evidence/source/jobs/casting-law-levelup-raw-details.v1.json',
-    'evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json']) {
+    'canonical/hero-identities.v1.json']) {
     await mkdir(dirname(join(cwd, path)), { recursive:true });
     await copyFile(path, join(cwd, path));
   }
   const clean = invoke();
   assert.deepEqual([clean.status, clean.stdout, clean.stderr], [0, success, '']);
-  for (const [code, mutate] of mutations) {
+  for (const [code, mutate] of [...mutations, ...batchCases]) {
     const d = structuredClone(owner), e = structuredClone(evidence);
-    mutate(d, e);
+    const b = structuredClone(batch);
+    mutate(d, code.startsWith('B15_') ? b : e);
+    await writeFile(join(cwd, batchPath), JSON.stringify(b, null, 2) + '\n');
     await writeFile(join(cwd, ownerPath), JSON.stringify(d, null, 2) + '\n');
     await writeFile(join(cwd, claimPath), JSON.stringify(e, null, 2) + '\n');
     const result = invoke();
@@ -121,7 +169,8 @@ assert.deepEqual(await readLanceGoldSource(reader(past, true), 'historical'), sl
 assert.deepEqual(await readLanceGoldSource(reader(owner, true), 'historical'), slots);
 await assert.rejects(() => readLanceGoldSource(reader(past)), {message:'Lance gold cost population mismatch'});
 const wrong = structuredClone(owner);
-wrong.sourceOrder[90] = wrong.records[90].levelUpInfoId = wrong.records[90].rawFields.ID = 11;
+assert.ok(!owner.sourceOrder.includes(31));
+replaceId(wrong, 90, 31);
 const swapped = structuredClone(owner);
 const [a,b] = swapped.records.slice(50,52).map(row => row.rawFields);
 assert.notEqual(a.LevelUpGoldCost, b.LevelUpGoldCost);
@@ -133,3 +182,24 @@ for (const mode of ['historical', 'production']) {
     {message:'Lance gold level cost mismatch'});
 }
 console.log(`Casting Law Template 10: PASS (${mutations.length} CLI mutations; historical and production Lance costs)`);
+
+const base = { ...owner, sourceOrder:owner.sourceOrder.slice(0,100), records:owner.records.slice(0,100) };
+assert.deepEqual(await readLanceGoldSource(reader(base, true), 'historical'), slots);
+await assert.rejects(() => readLanceGoldSource(reader(base)), {message:'Lance gold cost population mismatch'});
+for (const mode of ['historical', 'production']) {
+  for (const [code, mutate] of [
+    ['cost population', partial],
+    ['cost population', extra],
+    ['cost population', d => replaceId(d, 100, 46)],
+    ['cost population', d => { d.records.length = d.sourceOrder.length = 99; }],
+    ['remaining 15 cost suffix', d => replaceId(d, 100, 31)],
+    ['remaining 15 cost suffix', d => { d.records[249].provenance = d.records[248].provenance; }],
+    ['remaining 15 cost suffix', d => { d.records[249].rawFields.LevelUpGoldCost++; }],
+  ]) {
+    const changed = structuredClone(owner);
+    mutate(changed);
+    await assert.rejects(() => readLanceGoldSource(reader(changed, mode === 'historical'), mode),
+      {message:'Lance gold ' + code + ' mismatch'});
+  }
+}
+console.log(`Casting Law remaining 15: PASS (${batchCases.length} CLI mutations; historical 90/100/250 and production 250)`);
