@@ -108,17 +108,72 @@ const mutations = [
     d.records[51] = structuredClone(d.records[50]);
     d.sourceOrder[51] = d.sourceOrder[50];
   }],
-  ['T9_PROPERTY_POPULATION', d => { d.records.pop(); d.sourceOrder.pop(); }],
+  ['T9_PROPERTY_POPULATION', d => { d.records.splice(59, 1); d.sourceOrder.splice(59, 1); }],
   ['T9_PROPERTY_PARITY', d => { d.records[59].properties[11].evidenceProvenance = d.records[59].properties[10].evidenceProvenance; }],
   ['T9_PROPERTY_EVIDENCE_BYTES', (_, e) => { e.extra = true; }],
   ['CANONICAL_PARITY', d => { d.records[0].properties[0].rawValue++; }],
+];
+const batchPath = 'evidence/source/jobs/casting-law-remaining19-levelup-property-raw-details.v1.json';
+const batch = await parse(batchPath);
+const referencePath = 'canonical/casting-law-template-level-references.v1.json';
+const t46 = 170, t50 = 180;
+assert.deepEqual([batch.records[t46].levelUpInfoId, batch.records[t50].levelUpInfoId], [226, 246]);
+const values = row => row.propertyObservations.map(({fieldLocator, ...observation}) => observation);
+assert.deepEqual(values(batch.records[t46]), values(batch.records[t50]));
+assert.equal(batch.records[t46].propertyObservations[5].rawValue, 8);
+
+const changeBoth = (row, field, change) => (d, _, b) => {
+  change(d.records[60+row].properties[field]);
+  change(b.records[row].propertyObservations[field]);
+};
+const additional = [
+  ['T9_PROPERTY_POPULATION', (_, e) => { e.records.pop(); }],
+  ['B19_PROPERTY_TEMPLATE_LOCATOR', (_, e, b) => {
+    b.records[t46].templateLocator = b.records[t50].templateLocator;
+  }],
+  ['B19_PROPERTY_LEVEL_LOCATOR', (_, e, b) => {
+    b.records[t46].levelLocator = b.records[t50].levelLocator;
+  }],
+  ['B19_PROPERTY_PRESENCE', changeBoth(0, 4, p => {
+    Object.assign(p, {keyPresent:true, state:'ZERO', sourceType:'number', rawValue:0});
+  })],
+  ['B19_PROPERTY_PRESENCE', changeBoth(t46, 5, p => {
+    Object.assign(p, {keyPresent:false, state:'ABSENT', sourceType:'absent'});
+    delete p.rawValue;
+  })],
+  ['B19_PROPERTY_TYPE', changeBoth(t46, 5, p => { p.sourceType = 'string'; p.rawValue = '8'; })],
+  ['B19_PROPERTY_SOURCE_PROJECTION', changeBoth(t46, 5, p => { p.rawValue = 9; })],
+  ['B19_PROPERTY_ORDER', d => {
+    d.records[60] = structuredClone(d.records[59]);
+    d.sourceOrder[60] = d.sourceOrder[59];
+  }],
+  ['B19_PROPERTY_ORDER', d => {
+    for (const list of [d.records, d.sourceOrder]) [list[60], list[61]] = [list[61], list[60]];
+  }],
+  ['B19_PROPERTY_POPULATION', d => { d.records.pop(); d.sourceOrder.pop(); }],
+  ['B19_PROPERTY_POPULATION', d => { d.records.push(d.records[60]); d.sourceOrder.push(d.sourceOrder[60]); }],
+  ['B19_PROPERTY_POPULATION', (_, e, b) => { b.records.pop(); }],
+  ['B19_PROPERTY_REFERENCE', (_, e, b, ref) => {
+    // Move both complete T46/T50 groups together with their sourceOrder entries.
+    const {sourceOrder, records} = ref;
+    assert.deepEqual([sourceOrder[24], sourceOrder[22]], [46,50]);
+    [sourceOrder[24], sourceOrder[22]] = [sourceOrder[22], sourceOrder[24]];
+    for (let i = 0; i < 10; i++) [records[240+i], records[220+i]] = [records[220+i], records[240+i]];
+  }],
+  ['B19_PROPERTY_REFERENCE', (_, e, b, ref) => {
+    [ref.records[240], ref.records[220]] = [ref.records[220], ref.records[240]];
+  }],
+  ['B19_PROPERTY_PROVENANCE', d => {
+    d.records[60+t46].properties[5].evidenceProvenance = d.records[60+t50].properties[5].evidenceProvenance;
+  }],
+  ['B19_PROPERTY_EVIDENCE_BYTES', (_, e, b) => { b.extra = true; }],
 ];
 const cli = resolve('tools/validate-casting-law-levelup-property-raw-details.mjs');
 const cwd = await mkdtemp(join(tmpdir(), 'casting-law-property-'));
 const invoke = () => spawnSync(process.execPath, [cli], {cwd, encoding:'utf8'});
 try {
   for (const path of [
-    ownerPath, evidencePath, heroPath, heroSource, 'canonical/hero-identities.v1.json',
+    ownerPath, evidencePath, batchPath, heroPath, heroSource, 'canonical/hero-identities.v1.json',
     'evidence/source/jobs/casting-law-levelup-property-raw-details.v1.json',
     'canonical/casting-law-template-level-references.v1.json',
     'canonical/casting-law-template-raw-details.v1.json',
@@ -134,12 +189,16 @@ try {
   const success = [
     'Casting Law LevelUp Property raw details: PASS (selected=50; property fields=12; ID-only property pairs=7; existing claims preserved; no Property meaning/runtime/publication admitted)',
     'Casting Law Template 9 LevelUp Property raw details: PASS (10 endpoints; 40 present; 80 absent; internal only)',
+    'Casting Law remaining 19 templates LevelUp Property raw details: PASS (190 endpoints; 960 present; 1320 absent; internal only)',
     '',
   ].join('\n');
   assert.deepEqual([result.status, result.stderr, result.stdout], [0, '', success]);
-  for (const [code, mutate] of mutations) {
+  for (const [code, mutate] of [...mutations, ...additional]) {
     const d = structuredClone(owner), e = structuredClone(claims);
-    mutate(d, e);
+    const b = structuredClone(batch), ref = structuredClone(sharedLevels);
+    mutate(d, e, b, ref);
+    await writeFile(join(cwd, batchPath), JSON.stringify(b, null, 2) + '\n');
+    await writeFile(join(cwd, referencePath), JSON.stringify(ref, null, 2) + '\n');
     await writeFile(join(cwd, ownerPath), JSON.stringify(d, null, 2) + '\n');
     await writeFile(join(cwd, evidencePath), JSON.stringify(e, null, 2) + '\n');
     const failure = invoke();
@@ -152,3 +211,4 @@ try {
   await rm(cwd, {recursive:true, force:true});
 }
 console.log(`Casting Law Template 9 Property: PASS (${mutations.length} CLI mutations; original selection preserved)`);
+console.log(`Casting Law Property additional controls: PASS (${additional.length} CLI mutations including Template 9 evidence population)`);
