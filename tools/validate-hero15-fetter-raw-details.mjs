@@ -199,6 +199,61 @@ async function validateNext50(rows, registry, projected, materials, batchRows, e
   check(hashBytes(proofBytes)===evidenceDigest,'Next LevelUpGold evidence bytes mismatch');
 }
 
+const hero4GoldFile = bonds + 'hero4-fetter-1-3-levelup-gold-raw.v1.json';
+// Fetter ID, physical row and ordered values from the frozen HeroFetter source.
+// These slots belong only to Hero 4 in the complete 291-row HeroInformation scan.
+const hero4Slots = [
+  [11, 10, [1500,2300,3500,5300,8000,12000,18000,27000,41000]],
+  [12, 11, [5000,7500,11000,17000,26000,39000,59000,89000,130000]],
+  [13, 12, [9000,14000,21000,32000,48000,72000,110000,170000,260000]],
+];
+function checkHero4Order(rows) {
+  check(Array.isArray(rows) && rows.length === hero4Slots.length &&
+    hero4Slots.every(([id], slot) => rows[slot]?.endpointId === id),
+    'Hero 4 Fetter 1–3 LevelUpGold endpoint set or order mismatch');
+}
+
+async function validateHero4Gold(rows, fk, materials, sourceHeader) {
+  const bytes = await readFile(hero4GoldFile);
+  const {records: claims, ...header} = JSON.parse(bytes);
+  checkHero4Order(claims);
+  exact(header, sourceHeader, 'Hero 4 LevelUpGold source pins mismatch');
+  exact(fk.heroInformation[1].HeroFetters_ID, [11,12,13,14,15], 'Hero 4 LevelUpGold Fetter slots mismatch');
+
+  // Resolve all identities before comparing amounts, including equal-value source rows.
+  for (const [slot, [id, physical]] of hero4Slots.entries()) {
+    const row = rows[slot], claim = claims[slot], mat = materials[11 + slot];
+    const label = 'Hero 4 Fetter ' + id + ' LevelUpGold ';
+    const locator = 'data/configdata/ConfigDataHeroFetterInfo.json#/' + physical;
+    check(claim.sourceRecordLocator === locator && row.sourceRecordLocator === locator,
+      label + 'frozen physical row mismatch');
+    check(claim.heroFetterSlot === slot && row.heroFetterSlot === slot, label + 'slot attribution mismatch');
+    check(row.provenance === hero4GoldFile + '#/records/' + slot, label + 'evidence owner attribution mismatch');
+    exact([mat.heroId, mat.endpointNamespace, mat.endpointId, mat.sourceField, mat.sourceRecordLocator, mat.provenance],
+      [4, namespace, id, 'LevelUpMaterials', locator, fkFile + '#/records/' + (3 + slot)], label + 'material attribution mismatch');
+    const identity = {heroId:4, heroInformationId:4, heroFetterSlot:slot, endpointId:id,
+      endpointNamespace:namespace, sourceRecordLocator:locator, sourceField:field};
+    exact(row, {...identity, provenance:row.provenance, LevelUpGold:row.LevelUpGold}, label + 'owner attribution mismatch');
+    exact(claim, {...identity, values:claim.values}, label + 'claim attribution mismatch');
+  }
+  const tuples = [];
+  for (const [slot, [id, physical, expected]] of hero4Slots.entries()) {
+    const label = 'Hero 4 Fetter ' + id + ' LevelUpGold ';
+    const row = rows[slot];
+    exact(row.LevelUpGold, expected, label + 'ordered source values mismatch');
+    exact(claims[slot].values, row.LevelUpGold.map((rawGold, index) => ({
+      sourceArrayIndex:index, targetLevel:index + 2,
+      sourceLocator:row.sourceRecordLocator + '/LevelUpGold/' + index, rawGold,
+    })), label + 'source claim mismatch');
+    row.LevelUpGold.forEach((value, index) => tuples.push([4,4,id,physical,slot,index,value]));
+  }
+  check(Buffer.byteLength(JSON.stringify(tuples)) === 591 &&
+    sha(tuples) === 'afdd452fe9b0d01976415b7358928a13e8133091e3f1fab39c3adea238c2bc39',
+    'Hero 4 LevelUpGold frozen tuple digest mismatch');
+  check(hashBytes(bytes) === 'df34ef6c9f13d36dbc97f4f869ddab7a8d1230b9d8ed20de7cbfe130869479bf',
+    'Hero 4 LevelUpGold evidence bytes mismatch');
+}
+
 async function validateInternalGold() {
   const read = async path => JSON.parse(await readFile(path, 'utf8'));
   const ownerBytes = await readFile(C);
@@ -206,7 +261,7 @@ async function validateInternalGold() {
   const {schemaVersion, scope, records, internalLevelUpGold: section} = document;
   check(section, 'Missing internalLevelUpGold');
   exact(Object.keys(section), ['schemaVersion','records'], 'LevelUpGold section keys mismatch');
-  check(section.schemaVersion === 1 && Array.isArray(section.records) && section.records.length === (pilot.length + nextRows.length + nextBatchRows.length + thirdRows.length + fourthRows.length + fifthRows.length + finalRows.length + sharedRows.length) * 2,
+  check(section.schemaVersion === 1 && Array.isArray(section.records) && section.records.length === (pilot.length + nextRows.length + nextBatchRows.length + thirdRows.length + fourthRows.length + fifthRows.length + finalRows.length + sharedRows.length) * 2 + hero4Slots.length,
     'LevelUpGold section population mismatch');
   const legacy = pretty({schemaVersion, scope, records});
   check(Buffer.byteLength(legacy) === 29088 && hashBytes(legacy) === 'd89c962ac5b805accb1f75dc7a715f90300405ac78bc90420341ef45934bbae9',
@@ -219,6 +274,8 @@ async function validateInternalGold() {
   check(hashBytes(fkBytes) === '62d0113e18a9944396e2af752539449f041bea92c66e041dba5676207e35ee57', 'LevelUpGold FK evidence drift');
   const fk = JSON.parse(fkBytes);
   const materials = JSON.parse(materialBytes).records;
+  const hero4Rows = section.records.slice(530);
+  checkHero4Order(hero4Rows);
   checkOwnership(section.records, records, heart.records, JSON.parse(relationBytes), materials);
   const proofBytes = await readFile(goldFile).catch(error => {
     if (error.code === 'ENOENT') throw new Error('Missing LevelUpGold evidence');
@@ -309,7 +366,13 @@ async function validateInternalGold() {
     'evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json',
     'ef95b5e5d2b01a735278d02cc1c169e9df729b2f73216e0b012564bb576c1b64',
     'e500c954cf85ee8d34665bcb70e99a6b8b9425035aafdd9c08f008f6e72e3d3b');
+  const beforeHero4 = pretty({...document, internalLevelUpGold:{schemaVersion:section.schemaVersion, records:section.records.slice(0,530)}});
+  check(Buffer.byteLength(beforeHero4) === 375152 && hashBytes(beforeHero4) === '683924423c5ef405306d209c17171196fbc4a6692f7cd836bb686e33feb36fa5',
+    'Previous Fetter 4–5 LevelUpGold owner projection drift');
+  await validateHero4Gold(hero4Rows, fk, materials, header);
   check(ownerBytes.equals(Buffer.from(pretty(document))), 'LevelUpGold owner serialization mismatch');
+  check(hashBytes(ownerBytes) === '188cfa0c67afa4a52e6924401c33623e73db6215a34e8ff37d9936af3ee12326',
+    'Hero 4 LevelUpGold owner bytes mismatch');
   console.log('Heroes 3/4/5/7/9 Fetter 4–5 internal LevelUpGold: PASS (10 Fetter endpoints; 90 ordered raw values; no publication)');
   console.log('Heroes 6/8/10/11/12/13/14/17/18/19/20/21/22/23/24/25/26/27/29/30/31/32/33/34/35/36/38/39/40/41/42/43/44/45/47/48/49/51/52/53/54/55/56/57/58/59/60/61/62/63 Fetter 4–5 internal LevelUpGold: PASS (100 Fetter endpoints; 900 ordered raw values; no publication)');
   console.log("Heroes 64/65/66/67/69/70/71/72/73/74/75/76/77/78/79/80/81/82/83/85/86/87/88/91/92/93/94/95/96/97/98/99/100/101/102/103/104/105/106/108/109/110/111/112/113/114/115/116/118/119 Fetter 4\u20135 internal LevelUpGold: PASS (100 Fetter endpoints; 900 ordered raw values; no publication)");
@@ -318,6 +381,7 @@ async function validateInternalGold() {
   console.log("Heroes 99234/99235/99236/99237/99238/99239/99240/99241/99242/99243/99244/99245/99246/99247/99249/99250/99251/99252/99253/99254/99255/99256/99257/99258/99259/99260/99261/99262/99263/99264/99265/99266/99267/99268/99269/99270/99271/99272/99273/99274/99275/99276/99277/99278/99279/99280/99281/99282/99283/99284 Fetter 4\u20135 internal LevelUpGold: PASS (100 Fetter endpoints; 900 ordered raw values; no publication)");
   console.log("Heroes 99285/99286/99287 Fetter 4\u20135 internal LevelUpGold: PASS (6 Fetter endpoints; 54 ordered raw values; no publication)");
   console.log('Heroes 1/28/37/84/89/99228/99248 Fetter 4–5 internal LevelUpGold: PASS (14 Fetter endpoints; 126 ordered raw values; no publication)');
+  console.log('Hero 4 Fetter 1–3 internal LevelUpGold: PASS (3 Fetter endpoints; 27 ordered raw values; no publication)');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
