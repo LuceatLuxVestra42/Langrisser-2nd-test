@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "sourceSnapshot": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a",
+    "configDataSubtree": "b18983f60cb054c2e6e094d64cdb98979211d7fc"
+  },
+  "templateSource": {
+    "path": "data/configdata/ConfigDataCastingLawTemplateInfo.json",
+    "blobSha1": "3d3f403120324a258cc1e1d03dd4af3cf56ad10e",
+    "sha256": "8e26a550cfb55757daa5221a674281eebea1a71e0993e30b136b98fcc98c459d",
+    "byteLength": 14036,
+    "recordCount": 50
+  },
+  "levelSource": {
+    "path": "data/configdata/ConfigDataCastingLawLevelUpInfo.json",
+    "blobSha1": "83b99ebff9c54523d7f9476b92e8b3d59229179f",
+    "sha256": "07b91384b3dab506d501d74b4e70b6535b84f5d620e0082c3e557afec146e849",
+    "byteLength": 232171,
+    "recordCount": 500
+  },
+  "templateId": 10,
+  "templateLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9",
+  "heroReferences": [
+    {
+      "heroId": 99209,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 10,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/41/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/templateRecords/7/fields/ID"
+    },
+    {
+      "heroId": 99210,
+      "sourceField": "ConfigDataHeroInfo.CastingLawTemplates_ID",
+      "sourceArrayIndex": 1,
+      "templateId": 10,
+      "templateNamespace": "ConfigDataCastingLawTemplateInfo.ID",
+      "evidenceProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/heroRecords/42/fields/CastingLawTemplates_ID/1",
+      "endpointProvenance": "evidence/source/jobs/hero-casting-law-template-references-99168-through-99217-fifty.v1.json#/templateRecords/7/fields/ID"
+    }
+  ],
+  "records": [
+    {
+      "slot": 0,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9/CastingLawLevelUpInfoList/0",
+      "levelUpInfoId": 46,
+      "levelUpSourceArrayIndex": 45,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/45/LevelUpGoldCost",
+      "LevelUpGoldCost": 25000
+    },
+    {
+      "slot": 1,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9/CastingLawLevelUpInfoList/1",
+      "levelUpInfoId": 47,
+      "levelUpSourceArrayIndex": 46,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/46/LevelUpGoldCost",
+      "LevelUpGoldCost": 35000
+    },
+    {
+      "slot": 2,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9/CastingLawLevelUpInfoList/2",
+      "levelUpInfoId": 48,
+      "levelUpSourceArrayIndex": 47,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/47/LevelUpGoldCost",
+      "LevelUpGoldCost": 60000
+    },
+    {
+      "slot": 3,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9/CastingLawLevelUpInfoList/3",
+      "levelUpInfoId": 49,
+      "levelUpSourceArrayIndex": 48,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/48/LevelUpGoldCost",
+      "LevelUpGoldCost": 100000
+    },
+    {
+      "slot": 4,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9/CastingLawLevelUpInfoList/4",
+      "levelUpInfoId": 50,
+      "levelUpSourceArrayIndex": 49,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/49/LevelUpGoldCost",
+      "LevelUpGoldCost": 150000
+    },
+    {
+      "slot": 5,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9/CastingLawLevelUpInfoList/5",
+      "levelUpInfoId": 10046,
+      "levelUpSourceArrayIndex": 295,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/295/LevelUpGoldCost",
+      "LevelUpGoldCost": 190000
+    },
+    {
+      "slot": 6,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9/CastingLawLevelUpInfoList/6",
+      "levelUpInfoId": 10047,
+      "levelUpSourceArrayIndex": 296,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/296/LevelUpGoldCost",
+      "LevelUpGoldCost": 230000
+    },
+    {
+      "slot": 7,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9/CastingLawLevelUpInfoList/7",
+      "levelUpInfoId": 10048,
+      "levelUpSourceArrayIndex": 297,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/297/LevelUpGoldCost",
+      "LevelUpGoldCost": 280000
+    },
+    {
+      "slot": 8,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9/CastingLawLevelUpInfoList/8",
+      "levelUpInfoId": 10049,
+      "levelUpSourceArrayIndex": 298,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/298/LevelUpGoldCost",
+      "LevelUpGoldCost": 330000
+    },
+    {
+      "slot": 9,
+      "slotLocator": "data/configdata/ConfigDataCastingLawTemplateInfo.json#/9/CastingLawLevelUpInfoList/9",
+      "levelUpInfoId": 10050,
+      "levelUpSourceArrayIndex": 299,
+      "valueLocator": "data/configdata/ConfigDataCastingLawLevelUpInfo.json#/299/LevelUpGoldCost",
+      "LevelUpGoldCost": 400000
+    }
+  ]
+}
