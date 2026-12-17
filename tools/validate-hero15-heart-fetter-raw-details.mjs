@@ -267,6 +267,81 @@ async function validateFinal4(rows, registry, projected, previousHeader) {
 
 
 
+const sharedGoldPath = 'evidence/source/bonds/hero1-to-99248-shared6-heart-fetter-levelup-gold-raw.v1.json';
+const sharedFkPath = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json';
+// Frozen HeroInfo ID/row, primary ID/row, peer ID/row, Heart ID/row, FK evidence index.
+// Hero 28 (FK index 1) has only one Heart reference and stays in the first 50.
+const sharedSources = [
+  [1, 1, 1, 0, 1012, 1, 1, 0, 0],
+  [37, 36, 37, 36, 2004, 37, 37, 35, 2],
+  [84, 82, 84, 84, 2084, 110, 84, 82, 3],
+  [89, 87, 89, 89, 90, 90, 89, 87, 4],
+  [99228, 210, 99228, 229, 812, 230, 99228, 226, 5],
+  [99248, 230, 99248, 250, 2005, 251, 99248, 246, 6],
+];
+
+async function validateSharedHeartGold(rows, registry, projected, expectedHeader) {
+  const [bytes, fkBytes] = await Promise.all([readFile(sharedGoldPath), readFile(sharedFkPath)]);
+  const {records: claims, ...header} = JSON.parse(bytes);
+  const {heroInfo} = JSON.parse(fkBytes);
+  const heroes = sharedSources.map(([id]) => id);
+  for (const list of [rows, claims]) {
+    exact(Array.isArray(list) && list.map(r => r?.heroId), heroes,
+      'Shared 6 Heart Fetter LevelUpGold endpoint set or order mismatch');
+  }
+  exact(header, expectedHeader, 'Shared 6 Heart Fetter source pins mismatch');
+  const locator = index => 'data/configdata/ConfigDataHeroInformationInfo.json#/' + index + '/HeroHeartFetterId';
+  const tuples = [];
+  for (const [i, source] of sharedSources.entries()) {
+    const [heroId, hr, heroInformationId, ir, peerId, pr, endpointId, physical, fkIndex] = source;
+    const label = 'Hero ' + heroId + ' Heart Fetter ' + endpointId + ' LevelUpGold ';
+    const row = rows[i], claim = claims[i], peer = claim.peer;
+    exact(registry.filter(r => r.heroId === heroId), [{heroId, provenance:projection+'#ID='+heroId}],
+      label+'registration mismatch');
+    exact(projected[hr], {ID:heroId, Useable:true}, label+'HeroInfo projection mismatch');
+    exact(heroInfo?.[fkIndex], {ID:heroId, recordIndex:hr, HeroInformation_ID:heroInformationId,
+      foreignKeySourceLocator:'data/configdata/ConfigDataHeroInfo.json#/'+hr+'/HeroInformation_ID'},
+      label+'HeroInfo FK mismatch');
+    const heroInfoProvenance = sharedFkPath+'#/heroInfo/'+fkIndex;
+    exact([claim.heroInfoProvenance, row.heroInformationId, claim.heroInformationId,
+      claim.heroInformationRecordIndex, claim.heartFetterReference?.sourceLocator],
+      [heroInfoProvenance, heroInformationId, heroInformationId, ir, locator(ir)],
+      label+'primary HeroInformation attribution mismatch');
+    const heartFetterReference = {sourceLocator:locator(ir), rawValue:endpointId};
+    exact(claim.heartFetterReference, heartFetterReference, label+'HeroHeartFetterId attribution mismatch');
+    exact([peer?.heroInformationId, peer?.heroInformationRecordIndex, peer?.heartFetterReference?.sourceLocator],
+      [peerId, pr, locator(pr)], label+'peer HeroInformation attribution mismatch');
+    const expectedPeer = {heroInformationId:peerId, heroInformationRecordIndex:pr,
+      heartFetterReference:{sourceLocator:locator(pr), rawValue:endpointId}};
+    exact(peer, expectedPeer, label+'peer HeroHeartFetterId attribution mismatch');
+    const loc = 'data/configdata/ConfigDataHeroHeartFetterInfo.json#/'+physical;
+    for (const entry of [row, claim]) {
+      check(entry.endpointId === endpointId, label+'endpoint mismatch');
+      check(entry.endpointNamespace === namespace, label+'endpoint namespace mismatch');
+      check(entry.sourceRecordLocator === loc, label+'frozen physical row mismatch');
+    }
+    const identity = {heroId, heroInformationId, endpointId, endpointNamespace:namespace,
+      sourceRecordLocator:loc, sourceField:field};
+    exact(row, {...identity, provenance:sharedGoldPath+'#/records/'+i, LevelUpGold:row.LevelUpGold},
+      label+'owner attribution mismatch');
+    exact(claim, {...identity, heroInfoProvenance, heroInformationRecordIndex:ir,
+      heartFetterReference, peer:expectedPeer, values:claim.values}, label+'source claim mismatch');
+    exact(row.LevelUpGold, orderedGold, label+'ordered source values mismatch');
+    const values = row.LevelUpGold.map((rawGold, j) => {
+      tuples.push([heroId, heroInformationId, ir, endpointId, physical, j, rawGold]);
+      return {sourceArrayIndex:j, targetLevel:j+2, sourceLocator:loc+'/LevelUpGold/'+j, rawGold};
+    });
+    exact(claim.values, values, label+'ordered source values mismatch');
+  }
+  check(Buffer.byteLength(JSON.stringify(tuples)) === 1522 &&
+    sha(tuples) === '0da691a2ca76023b00c131598044b8599f5611dc4951796c69a49fa105974704',
+    'Shared 6 Heart Fetter ordered tuple mismatch');
+  check(hashBytes(fkBytes) === '3185d50d3a7a4ebfa728668b383444d036e87d0996321e67915cb07609340914',
+    'Shared 6 Heart Fetter FK evidence bytes mismatch');
+  check(hashBytes(bytes) === 'f203e439d7fd5c294bd53d411034ac065ae72d10a5d8d68490d38c3d37df474b',
+    'Shared 6 Heart Fetter evidence bytes mismatch');
+}
+
 async function validateInternalHeartGold() {
   const [ownerBytes, proofBytes, fkBytes, registryBytes, projectedBytes] = await Promise.all(
     [C, goldPath, fkPath, 'canonical/hero-identities.v1.json', projection].map(path => readFile(path)));
@@ -282,7 +357,7 @@ async function validateInternalHeartGold() {
   const fourthRows = section?.records?.slice(155,205);
   const fifthRows = section?.records?.slice(205,255);
   const finalRows = section?.records?.slice(255,259);
-  check(section?.schemaVersion === 1 && Array.isArray(rows) && section.records.length === 259, 'Heart Fetter LevelUpGold section mismatch');
+  check(section?.schemaVersion === 1 && Array.isArray(rows) && section.records.length === 265, 'Heart Fetter LevelUpGold section mismatch');
   exact(Object.keys(section), ['schemaVersion','records'], 'Heart Fetter LevelUpGold section keys mismatch');
   const expected = approved.map(([hero, , info, , id]) => [hero, info, id]);
   for (const list of [rows, claims]) {
@@ -362,7 +437,12 @@ async function validateInternalHeartGold() {
   const priorFifth=JSON.stringify({...legacy,internalLevelUpGold:{schemaVersion:1,records:section.records.slice(0,255)}},null,2)+'\n';
   check(Buffer.byteLength(priorFifth)===167836 && hashBytes(priorFifth)==='b8201083c67c038f87b82bbc23fe62118e6766336ee2caa604526bbf2dc1e6bb','Fifth 50 Heart Fetter owner bytes mismatch');
   await validateFinal4(finalRows, registry, projected, header);
-  check(hashBytes(ownerBytes) === 'fd9e5d517a2524f4bdee576ef4f47aa7b95bcb19def5ccd808bf72c66f2a59c3', 'Final 4 Heart Fetter owner bytes mismatch');
+  const priorFinal = JSON.stringify({...legacy, internalLevelUpGold:{schemaVersion:1,
+    records:section.records.slice(0,259)}}, null, 2) + '\n';
+  check(Buffer.byteLength(priorFinal) === 170364 && hashBytes(priorFinal) === 'fd9e5d517a2524f4bdee576ef4f47aa7b95bcb19def5ccd808bf72c66f2a59c3', 'Final 4 Heart Fetter owner bytes mismatch');
+  await validateSharedHeartGold(section.records.slice(259), registry, projected, header);
+  check(hashBytes(ownerBytes) === 'f5e164741bf43eeec97cedba5cf03ce3d475b98b22122590b4a0db4c802a72c6',
+    'Shared 6 Heart Fetter owner bytes mismatch');
   console.log('Heroes 3/4/5/7/9 Heart Fetter internal LevelUpGold: PASS (5 Heart Fetter endpoints; 45 ordered raw values; no publication)');
   console.log('Heroes 6/8/10–14/17–36/38–45/47–49/51–62 Heart Fetter internal LevelUpGold: PASS (50 Heart Fetter endpoints; 450 ordered raw values; no publication)');
   console.log('Heroes 63–67/69–83/85–88/91–106/108–116/118 Heart Fetter internal LevelUpGold: PASS (50 Heart Fetter endpoints; 450 ordered raw values; no publication)');
@@ -370,6 +450,7 @@ async function validateInternalHeartGold() {
   console.log('Heroes 99182–99227/99229–99232 Heart Fetter internal LevelUpGold: PASS (50 Heart Fetter endpoints; 450 ordered raw values; no publication)');
   console.log('Heroes 99233–99247/99249–99283 Heart Fetter internal LevelUpGold: PASS (50 Heart Fetter endpoints; 450 ordered raw values; no publication)');
   console.log('Heroes 99284/99285/99286/99287 Heart Fetter internal LevelUpGold: PASS (4 Heart Fetter endpoints; 36 ordered raw values; no publication)');
+  console.log('Heroes 1/37/84/89/99228/99248 Heart Fetter internal LevelUpGold: PASS (6 Heart Fetter endpoints; 54 ordered raw values; no publication)');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
