@@ -17,6 +17,7 @@ const cases=[
 for(const [mutate,label] of cases){const d=fresh();mutate(d);assert.throws(()=>validateHero15HeartFetterRawDetailsData(d),undefined,`must reject ${label}`);}
 console.log(`Hero 15 Heart Fetter detail negative controls: PASS (${cases.length})`);
 
+const fifthGold = 'evidence/source/bonds/hero99233-to-99283-selected50-heart-fetter-levelup-gold-raw.v1.json';
 const fourthGold = 'evidence/source/bonds/hero99182-to-99232-selected50-heart-fetter-levelup-gold-raw.v1.json';
 const thirdGold = 'evidence/source/bonds/hero119-to-99181-selected50-heart-fetter-levelup-gold-raw.v1.json';
 const secondGold = 'evidence/source/bonds/hero63-to-118-selected50-heart-fetter-levelup-gold-raw.v1.json';
@@ -28,7 +29,7 @@ const owner = await raw(heartDetails), proof = await raw(gold), links = await ra
 const {internalLevelUpGold, ...legacy} = owner;
 const pretty = doc => JSON.stringify(doc, null, 2) + '\n';
 const digest = text => createHash('sha256').update(text).digest('hex');
-assert.equal(internalLevelUpGold.records.length, 205);
+assert.equal(internalLevelUpGold.records.length, 255);
 assert.equal(Buffer.byteLength(pretty(legacy)), 4796);
 assert.equal(digest(pretty(legacy)), 'b50c2cda2723860cb3d8a12d3e9f93b97a71d08d2387932de159220947230ea4');
 assert.deepEqual(canonical, lianaFetterInput(heartDetails, legacy));
@@ -53,6 +54,7 @@ const nextPass = 'Heroes 6/8/10–14/17–36/38–45/47–49/51–62 Heart Fette
 const secondPass = 'Heroes 63–67/69–83/85–88/91–106/108–116/118 Heart Fetter internal LevelUpGold: PASS (50 Heart Fetter endpoints; 450 ordered raw values; no publication)\n';
 const thirdPass = 'Heroes 119–127/129–148/99161–99181 Heart Fetter internal LevelUpGold: PASS (50 Heart Fetter endpoints; 450 ordered raw values; no publication)\n';
 const fourthPass = 'Heroes 99182–99227/99229–99232 Heart Fetter internal LevelUpGold: PASS (50 Heart Fetter endpoints; 450 ordered raw values; no publication)\n';
+const fifthPass = 'Heroes 99233–99247/99249–99283 Heart Fetter internal LevelUpGold: PASS (50 Heart Fetter endpoints; 450 ordered raw values; no publication)\n';
 const failures = [
   ['Hero 3 Heart Fetter 3 LevelUpGold frozen physical row mismatch', (_, claims) => {
     claims[0].sourceRecordLocator = claims[1].sourceRecordLocator;
@@ -79,7 +81,8 @@ const failures = [
   }],
 ];
 try {
-  for (const path of [heartDetails, gold, nextGold, secondGold, thirdGold, fourthGold, fk,
+  for (const path of [heartDetails, gold, nextGold, secondGold, thirdGold, fourthGold, fifthGold, fk,
+    ...["evidence/source/bonds/hero99220-99269-fetter-1-3-levelup-materials-raw.v1.json", "evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json"],
     ...["evidence/source/bonds/hero99170-99219-fetter-1-3-levelup-materials-raw.v1.json", "evidence/source/bonds/hero99220-99269-fetter-1-3-levelup-materials-raw.v1.json"],
     ...["evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json", "evidence/source/bonds/hero99170-99219-fetter-1-3-levelup-materials-raw.v1.json"],
     ...["evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json", "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json"],
@@ -92,7 +95,7 @@ try {
     await mkdir(dirname(dest), {recursive:true});
     await copyFile(path, dest);
   }
-  verify([cli], oldPass + goldPass + nextPass + secondPass + thirdPass + fourthPass);
+  verify([cli], oldPass + goldPass + nextPass + secondPass + thirdPass + fourthPass + fifthPass);
   for (const [diagnostic, mutate] of failures) {
     const d = structuredClone(owner), e = structuredClone(proof), f = structuredClone(links);
     mutate(d.internalLevelUpGold.records, e.records, f);
@@ -151,6 +154,19 @@ try {
    const d=structuredClone(owner),e=await raw(fourthGold),r=d.internalLevelUpGold.records.splice(155);
    mutate(r,e.records);d.internalLevelUpGold.records.push(...r);
    await writeFile(join(cwd,heartDetails),pretty(d));await writeFile(join(cwd,fourthGold),pretty(e));
+   verify([cli],oldPass,message);
+  }
+
+  for(const [message,mutate] of [
+   ['Hero 99270 Heart Fetter 99270 LevelUpGold frozen physical row mismatch',(r,c)=>{c[36].sourceRecordLocator=c[35].sourceRecordLocator;}],
+   ['Hero 99270 Heart Fetter 99270 LevelUpGold HeroHeartFetterId attribution mismatch',(r,c)=>{c[36].heroInformationRecordIndex=272;}],
+   ['Hero 99270 Heart Fetter 99270 LevelUpGold owner attribution mismatch',(r,c)=>{r[36].provenance=r[35].provenance;}],
+   ['Hero 99283 Heart Fetter 99283 LevelUpGold ordered source values mismatch',(r,c)=>{[r[49].LevelUpGold[0],r[49].LevelUpGold[1]]=[r[49].LevelUpGold[1],r[49].LevelUpGold[0]];[c[49].values[0].rawGold,c[49].values[1].rawGold]=r[49].LevelUpGold;}],
+   ['Fifth 50 Heart Fetter LevelUpGold endpoint set or order mismatch',(r)=>{r[49]=structuredClone(r[48]);}],
+  ]) {
+   const d=structuredClone(owner),e=await raw(fifthGold),r=d.internalLevelUpGold.records.splice(205);
+   mutate(r,e.records);d.internalLevelUpGold.records.push(...r);
+   await writeFile(join(cwd,heartDetails),pretty(d));await writeFile(join(cwd,fifthGold),pretty(e));
    verify([cli],oldPass,message);
   }
   // The imported legacy entry point must not require or publish the internal claims.
