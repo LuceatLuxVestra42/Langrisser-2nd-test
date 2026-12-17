@@ -453,10 +453,143 @@ async function validateInternalHeartGold() {
   console.log('Heroes 1/37/84/89/99228/99248 Heart Fetter internal LevelUpGold: PASS (6 Heart Fetter endpoints; 54 ordered raw values; no publication)');
 }
 
+// These expectations come from the frozen Heart arrays, independently of both new files.
+const materialsPath = 'canonical/hero-heart-fetter-levelup-materials-raw-internal.v1.json';
+const materialsProof = 'evidence/source/bonds/hero3-4-5-7-9-heart-fetter-levelup-materials-raw.v1.json';
+const relationPath = 'canonical/hero-fetter-material-relations.v1.json';
+const ordinaryPath = 'canonical/hero-fetter-levelup-materials-raw-internal.v1.json';
+const itemSources = [
+  'evidence/source/bonds/hero15-fetter-material-relations.v1.json',
+  'evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json',
+  'evidence/source/bonds/hero3-7-10-12-21-fetter-4-5-levelup-materials-raw.v1.json',
+];
+const materialItems = {
+  3: [3235,3208,3237,3208,3234,3220,3236,3220,3235,3239,3237,3241,3234,3238,3236,3240,3246,3226],
+  4: [3237,3206,3236,3206,3235,3218,3234,3218,3237,3241,3236,3240,3235,3239,3234,3238,3246,3224],
+  5: [3234,3206,3235,3206,3236,3218,3237,3218,3234,3238,3235,3239,3236,3240,3237,3241,3246,3224],
+  7: [3235,3208,3237,3208,3234,3220,3236,3220,3235,3239,3237,3241,3234,3238,3236,3240,3246,3226],
+  9: [3234,3204,3235,3204,3236,3216,3237,3216,3234,3238,3235,3239,3236,3240,3237,3241,3246,3222],
+};
+const materialCounts = [8,10,12,15,16,10,20,15,20,8,20,12,24,16,24,24,12,10];
+
+// Resolve the declared item against its existing definition before checking the slot.
+function materialEndpoints(relations, ordinary, sources) {
+  const endpoints = new Map();
+  const endpointNamespace = 'ConfigDataItemInfo.ID';
+  const error = 'Heart Fetter LevelUpMaterials ItemInfo definition mismatch';
+  // Item ID, frozen physical row, canonical endpoint index, evidence file and index.
+  for (const [itemId, physical, index, file = 0, sourceIndex = index] of [
+    [3206,397,4], [3218,409,6], [3224,415,7], [3234,425,9], [3235,426,10],
+    [3236,427,11], [3237,428,12], [3238,429,13], [3239,430,14], [3240,431,15],
+    [3241,432,16], [3246,437,17],
+    [3204,395,0,1], [3208,399,5,2,0], [3216,407,2,1], [3220,411,7,2,2],
+    [3222,413,3,1], [3226,417,8,2,3],
+  ]) {
+    const identity = {itemType:6, itemId, endpointNamespace};
+    if (file === 0) {
+      const sourceRecordLocator = 'ConfigDataItemInfo#ID='+itemId;
+      exact(relations.itemEndpoints[index], {...identity, sourceRecordLocator,
+        evidenceProvenance:itemSources[file]+'#claims/itemEndpoints/'+sourceIndex}, error);
+      const claim = sources[file].claims.itemEndpoints[sourceIndex];
+      exact([claim.itemId, claim.recordIndex, claim.recordLocator, claim.fields.ID],
+        [itemId, physical, sourceRecordLocator, itemId], error);
+    } else {
+      exact(ordinary.itemEndpoints[index], {...identity,
+        sourceRecordLocator:'data/configdata/ConfigDataItemInfo.json#/'+physical,
+        provenance:itemSources[file]+'#/itemEndpoints/'+sourceIndex}, error);
+      exact(sources[file].itemEndpoints[sourceIndex], {...identity, sourceRecordIndex:physical}, error);
+    }
+    const ref = (file === 0 ? relationPath : ordinaryPath)+'#/itemEndpoints/'+index;
+    endpoints.set(itemId, {physical, ref});
+  }
+  return endpoints;
+}
+
+async function requiredMaterialsFile(path) {
+  try {
+    return await readFile(path);
+  } catch (error) {
+    if (error.code === 'ENOENT') throw new Error('Heart Fetter LevelUpMaterials missing '+path);
+    throw error;
+  }
+}
+
+async function validateInternalHeartMaterials() {
+  const ownerBytes = await requiredMaterialsFile(materialsPath);
+  const proofBytes = await requiredMaterialsFile(materialsProof);
+  const [relationBytes, ordinaryBytes, ...sources] = await Promise.all(
+    [relationPath, ordinaryPath, ...itemSources].map(path => readFile(path)));
+  const endpoints = materialEndpoints(JSON.parse(relationBytes), JSON.parse(ordinaryBytes),
+    sources.map(bytes => JSON.parse(bytes)));
+  const {records:rows, ...scope} = JSON.parse(ownerBytes);
+  const {records:claims, ...header} = JSON.parse(proofBytes);
+  exact(scope, {schemaVersion:1, scope:'Internal Heart Fetter LevelUpMaterials for Heroes 3, 4, 5, 7, and 9.'},
+    'Heart Fetter LevelUpMaterials scope mismatch');
+  for (const list of [rows, claims]) {
+    exact(Array.isArray(list) && list.map(r => r?.heroId), approved.map(([h]) => h),
+      'Heart Fetter LevelUpMaterials endpoint set or order mismatch');
+  }
+
+  // The native gold check has already verified registration, FK provenance and primary rows.
+  const slots = [];
+  for (const [i, [heroId, , heroInformationId, ir, endpointId, physical]] of approved.entries()) {
+    const label = 'Hero '+heroId+' Heart Fetter '+endpointId+' LevelUpMaterials ';
+    const row = rows[i], claim = claims[i];
+    const loc = 'data/configdata/ConfigDataHeroHeartFetterInfo.json#/'+physical;
+    check(row.sourceRecordLocator === loc && claim.sourceRecordLocator === loc, label+'frozen physical row mismatch');
+    const identity = {heroId, heroInformationId, endpointId, endpointNamespace:namespace,
+      sourceRecordLocator:loc, sourceField:'ConfigDataHeroHeartFetterInfo.LevelUpMaterials'};
+    exact(row, {...identity, provenance:materialsProof+'#/records/'+i, LevelUpMaterials:row.LevelUpMaterials},
+      label+'owner attribution mismatch');
+    exact(claim, {...identity, heroInfoProvenance:fkPath+'#/heroInfo/'+i, heroInformationRecordIndex:ir,
+      heartFetterReference:{sourceLocator:'data/configdata/ConfigDataHeroInformationInfo.json#/'+ir+'/HeroHeartFetterId',
+        rawValue:endpointId}, LevelUpMaterials:claim.LevelUpMaterials}, label+'source attribution mismatch');
+    for (const list of [row.LevelUpMaterials, claim.LevelUpMaterials]) {
+      check(Array.isArray(list) && list.length === materialCounts.length, label+'array length mismatch');
+    }
+    for (const [j, entry] of row.LevelUpMaterials.entries()) {
+      const source = claim.LevelUpMaterials[j];
+      check(entry?.sourceArrayIndex === j && source?.sourceArrayIndex === j &&
+        source.sourceLocator === loc+'/LevelUpMaterials/'+j, label+'source position mismatch');
+      const target = endpoints.get(entry.ItemId);
+      check(target && entry.itemEndpointRef === target.ref &&
+        source.itemRecordIndex === endpoints.get(source.ItemId)?.physical &&
+        Number.isInteger(source.itemRecordIndex), label+'ItemInfo owner attribution mismatch');
+      slots.push({label, entry, source, tuple:[heroId, heroInformationId, ir, endpointId, physical, j],
+        expected:[2+Math.floor(j/2), 6, materialItems[heroId][j]], itemRow:target.physical});
+    }
+  }
+  for (const {label, entry, source, expected} of slots) {
+    for (const item of [entry, source]) {
+      exact([item.Level, item.ItemType, item.ItemId], expected, label+'ordered source item mismatch');
+    }
+  }
+  const tuples = slots.map(({label, entry, source, tuple, itemRow}) => {
+    check(entry.Count === materialCounts[entry.sourceArrayIndex] && source.Count === entry.Count,
+      label+'source count mismatch');
+    return [...tuple, entry.Level, entry.ItemType, entry.ItemId, entry.Count, itemRow];
+  });
+  check(tuples.length === 90 && Buffer.byteLength(JSON.stringify(tuples)) === 2741 &&
+    sha(tuples) === '4fc1266caff4d5cf92434b6355b14b1a848259f038d7d4aa93b611beecad321e',
+    'Heart Fetter LevelUpMaterials ordered tuple mismatch');
+  check(header.sourceFiles?.['ConfigDataHeroHeartFetterInfo.json']?.sha256 === SOURCE_HASH &&
+    header.sourceFiles?.['ConfigDataItemInfo.json']?.sha256 === '99a037c766aeb9f1342f8033897d6786b88060126495fd201c0db1fcac761683',
+    'Heart Fetter LevelUpMaterials source pins mismatch');
+  check(hashBytes(relationBytes) === 'd41733f8445e98c113f836ca27fba3b65b96ab4ed0854ed16e48b470fcaf9d8c' &&
+    hashBytes(ordinaryBytes) === 'ff5906d92e9bd78277435342afd640e6a231d18f12e41357fda1cf9f0e8e4640',
+    'Heart Fetter LevelUpMaterials ItemInfo authority bytes mismatch');
+  check(hashBytes(proofBytes) === '937feee1bdd70639a65b0ed073ec62dece2bab16e6d530a46e2f6226c85b5228',
+    'Heart Fetter LevelUpMaterials evidence bytes mismatch');
+  check(hashBytes(ownerBytes) === 'd9bbfe3100f8d053502c73fb29ccaf2395cb80d66c93727ee5c64a6205999f8d',
+    'Heart Fetter LevelUpMaterials owner bytes mismatch');
+  console.log('Heroes 3/4/5/7/9 Heart Fetter internal LevelUpMaterials: PASS (5 Heart Fetter endpoints; 90 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)');
+}
+
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
   try {
     await validateHero15HeartFetterRawDetails();
     await validateInternalHeartGold();
+    await validateInternalHeartMaterials();
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
