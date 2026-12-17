@@ -28707,6 +28707,447 @@
           170000,
           260000
         ]
+      },
+      {
+        "heroId": 1,
+        "heroInformationId": 1,
+        "heroFetterSlot": 0,
+        "endpointId": 1,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/0",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/0",
+        "LevelUpGold": [
+          1500,
+          2300,
+          3500,
+          5300,
+          8000,
+          12000,
+          18000,
+          27000,
+          41000
+        ]
+      },
+      {
+        "heroId": 1,
+        "heroInformationId": 1,
+        "heroFetterSlot": 1,
+        "endpointId": 2,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/1",
+        "LevelUpGold": [
+          5000,
+          7500,
+          11000,
+          17000,
+          26000,
+          39000,
+          59000,
+          89000,
+          130000
+        ]
+      },
+      {
+        "heroId": 1,
+        "heroInformationId": 1,
+        "heroFetterSlot": 2,
+        "endpointId": 3,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/2",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/2",
+        "LevelUpGold": [
+          9000,
+          14000,
+          21000,
+          32000,
+          48000,
+          72000,
+          110000,
+          170000,
+          260000
+        ]
+      },
+      {
+        "heroId": 28,
+        "heroInformationId": 28,
+        "heroFetterSlot": 0,
+        "endpointId": 131,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/130",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/3",
+        "LevelUpGold": [
+          1500,
+          2300,
+          3500,
+          5300,
+          8000,
+          12000,
+          18000,
+          27000,
+          41000
+        ]
+      },
+      {
+        "heroId": 28,
+        "heroInformationId": 28,
+        "heroFetterSlot": 1,
+        "endpointId": 132,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/131",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/4",
+        "LevelUpGold": [
+          5000,
+          7500,
+          11000,
+          17000,
+          26000,
+          39000,
+          59000,
+          89000,
+          130000
+        ]
+      },
+      {
+        "heroId": 28,
+        "heroInformationId": 28,
+        "heroFetterSlot": 2,
+        "endpointId": 133,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/132",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/5",
+        "LevelUpGold": [
+          9000,
+          14000,
+          21000,
+          32000,
+          48000,
+          72000,
+          110000,
+          170000,
+          260000
+        ]
+      },
+      {
+        "heroId": 37,
+        "heroInformationId": 37,
+        "heroFetterSlot": 0,
+        "endpointId": 176,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/175",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/6",
+        "LevelUpGold": [
+          1500,
+          2300,
+          3500,
+          5300,
+          8000,
+          12000,
+          18000,
+          27000,
+          41000
+        ]
+      },
+      {
+        "heroId": 37,
+        "heroInformationId": 37,
+        "heroFetterSlot": 1,
+        "endpointId": 177,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/176",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/7",
+        "LevelUpGold": [
+          5000,
+          7500,
+          11000,
+          17000,
+          26000,
+          39000,
+          59000,
+          89000,
+          130000
+        ]
+      },
+      {
+        "heroId": 37,
+        "heroInformationId": 37,
+        "heroFetterSlot": 2,
+        "endpointId": 178,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/177",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/8",
+        "LevelUpGold": [
+          9000,
+          14000,
+          21000,
+          32000,
+          48000,
+          72000,
+          110000,
+          170000,
+          260000
+        ]
+      },
+      {
+        "heroId": 84,
+        "heroInformationId": 84,
+        "heroFetterSlot": 0,
+        "endpointId": 411,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/410",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/9",
+        "LevelUpGold": [
+          1500,
+          2300,
+          3500,
+          5300,
+          8000,
+          12000,
+          18000,
+          27000,
+          41000
+        ]
+      },
+      {
+        "heroId": 84,
+        "heroInformationId": 84,
+        "heroFetterSlot": 1,
+        "endpointId": 412,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/411",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/10",
+        "LevelUpGold": [
+          5000,
+          7500,
+          11000,
+          17000,
+          26000,
+          39000,
+          59000,
+          89000,
+          130000
+        ]
+      },
+      {
+        "heroId": 84,
+        "heroInformationId": 84,
+        "heroFetterSlot": 2,
+        "endpointId": 413,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/412",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/11",
+        "LevelUpGold": [
+          9000,
+          14000,
+          21000,
+          32000,
+          48000,
+          72000,
+          110000,
+          170000,
+          260000
+        ]
+      },
+      {
+        "heroId": 89,
+        "heroInformationId": 89,
+        "heroFetterSlot": 0,
+        "endpointId": 436,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/435",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/12",
+        "LevelUpGold": [
+          1500,
+          2300,
+          3500,
+          5300,
+          8000,
+          12000,
+          18000,
+          27000,
+          41000
+        ]
+      },
+      {
+        "heroId": 89,
+        "heroInformationId": 89,
+        "heroFetterSlot": 1,
+        "endpointId": 437,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/436",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/13",
+        "LevelUpGold": [
+          5000,
+          7500,
+          11000,
+          17000,
+          26000,
+          39000,
+          59000,
+          89000,
+          130000
+        ]
+      },
+      {
+        "heroId": 89,
+        "heroInformationId": 89,
+        "heroFetterSlot": 2,
+        "endpointId": 438,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/437",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/14",
+        "LevelUpGold": [
+          9000,
+          14000,
+          21000,
+          32000,
+          48000,
+          72000,
+          110000,
+          170000,
+          260000
+        ]
+      },
+      {
+        "heroId": 99228,
+        "heroInformationId": 99228,
+        "heroFetterSlot": 0,
+        "endpointId": 1131,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1130",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/15",
+        "LevelUpGold": [
+          1500,
+          2300,
+          3500,
+          5300,
+          8000,
+          12000,
+          18000,
+          27000,
+          41000
+        ]
+      },
+      {
+        "heroId": 99228,
+        "heroInformationId": 99228,
+        "heroFetterSlot": 1,
+        "endpointId": 1132,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1131",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/16",
+        "LevelUpGold": [
+          5000,
+          7500,
+          11000,
+          17000,
+          26000,
+          39000,
+          59000,
+          89000,
+          130000
+        ]
+      },
+      {
+        "heroId": 99228,
+        "heroInformationId": 99228,
+        "heroFetterSlot": 2,
+        "endpointId": 1133,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1132",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/17",
+        "LevelUpGold": [
+          9000,
+          14000,
+          21000,
+          32000,
+          48000,
+          72000,
+          110000,
+          170000,
+          260000
+        ]
+      },
+      {
+        "heroId": 99248,
+        "heroInformationId": 99248,
+        "heroFetterSlot": 0,
+        "endpointId": 1231,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1230",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/18",
+        "LevelUpGold": [
+          1500,
+          2300,
+          3500,
+          5300,
+          8000,
+          12000,
+          18000,
+          27000,
+          41000
+        ]
+      },
+      {
+        "heroId": 99248,
+        "heroInformationId": 99248,
+        "heroFetterSlot": 1,
+        "endpointId": 1232,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1231",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/19",
+        "LevelUpGold": [
+          5000,
+          7500,
+          11000,
+          17000,
+          26000,
+          39000,
+          59000,
+          89000,
+          130000
+        ]
+      },
+      {
+        "heroId": 99248,
+        "heroInformationId": 99248,
+        "heroFetterSlot": 2,
+        "endpointId": 1233,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1232",
+        "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/20",
+        "LevelUpGold": [
+          9000,
+          14000,
+          21000,
+          32000,
+          48000,
+          72000,
+          110000,
+          170000,
+          260000
+        ]
       }
     ]
   }
