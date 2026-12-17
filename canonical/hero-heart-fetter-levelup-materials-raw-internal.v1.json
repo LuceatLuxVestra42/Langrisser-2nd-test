@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal Heart Fetter LevelUpMaterials for Heroes 3, 4, 5, 7, and 9. Includes Heroes 6, 8, 10–14, 17–36, 38–45, 47–49, and 51–62. Includes Heroes 63–67, 69–83, 85–88, 91–106, 108–116, and 118. Includes Heroes 119–127, 129–148, and 99161–99181. Includes Heroes 99182–99227 and 99229–99232. Includes Heroes 99233–99247 and 99249–99283. Includes Heroes 99284–99287.",
+  "scope": "Internal Heart Fetter LevelUpMaterials for Heroes 3, 4, 5, 7, and 9. Includes Heroes 6, 8, 10–14, 17–36, 38–45, 47–49, and 51–62. Includes Heroes 63–67, 69–83, 85–88, 91–106, 108–116, and 118. Includes Heroes 119–127, 129–148, and 99161–99181. Includes Heroes 99182–99227 and 99229–99232. Includes Heroes 99233–99247 and 99249–99283. Includes Heroes 99284–99287. Includes Heroes 1, 37, 84, 89, 99228, and 99248.",
   "records": [
     {
       "heroId": 3,
@@ -40144,6 +40144,936 @@
           "ItemId": 3222,
           "Count": 10,
           "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/3"
+        }
+      ]
+    },
+    {
+      "heroId": 1,
+      "heroInformationId": 1,
+      "endpointId": 1,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/0",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpMaterials",
+      "provenance": "evidence/source/bonds/hero1-to-99248-shared6-heart-fetter-levelup-materials-raw.v1.json#/records/0",
+      "LevelUpMaterials": [
+        {
+          "sourceArrayIndex": 0,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 1,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3208,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/5"
+        },
+        {
+          "sourceArrayIndex": 2,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 3,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3208,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/5"
+        },
+        {
+          "sourceArrayIndex": 4,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 5,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3220,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/7"
+        },
+        {
+          "sourceArrayIndex": 6,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 7,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3220,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/7"
+        },
+        {
+          "sourceArrayIndex": 8,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 9,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3238,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/13"
+        },
+        {
+          "sourceArrayIndex": 10,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 11,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3239,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/14"
+        },
+        {
+          "sourceArrayIndex": 12,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 13,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3240,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/15"
+        },
+        {
+          "sourceArrayIndex": 14,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 15,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3241,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/16"
+        },
+        {
+          "sourceArrayIndex": 16,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3246,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/17"
+        },
+        {
+          "sourceArrayIndex": 17,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3226,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/8"
+        }
+      ]
+    },
+    {
+      "heroId": 37,
+      "heroInformationId": 37,
+      "endpointId": 37,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/35",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpMaterials",
+      "provenance": "evidence/source/bonds/hero1-to-99248-shared6-heart-fetter-levelup-materials-raw.v1.json#/records/1",
+      "LevelUpMaterials": [
+        {
+          "sourceArrayIndex": 0,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 1,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3204,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/0"
+        },
+        {
+          "sourceArrayIndex": 2,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 3,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3204,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/0"
+        },
+        {
+          "sourceArrayIndex": 4,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 5,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3216,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/2"
+        },
+        {
+          "sourceArrayIndex": 6,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 7,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3216,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/2"
+        },
+        {
+          "sourceArrayIndex": 8,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 9,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3238,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/13"
+        },
+        {
+          "sourceArrayIndex": 10,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 11,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3239,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/14"
+        },
+        {
+          "sourceArrayIndex": 12,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 13,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3240,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/15"
+        },
+        {
+          "sourceArrayIndex": 14,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 15,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3241,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/16"
+        },
+        {
+          "sourceArrayIndex": 16,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3246,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/17"
+        },
+        {
+          "sourceArrayIndex": 17,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3222,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/3"
+        }
+      ]
+    },
+    {
+      "heroId": 84,
+      "heroInformationId": 84,
+      "endpointId": 84,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/82",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpMaterials",
+      "provenance": "evidence/source/bonds/hero1-to-99248-shared6-heart-fetter-levelup-materials-raw.v1.json#/records/2",
+      "LevelUpMaterials": [
+        {
+          "sourceArrayIndex": 0,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 1,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3207,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/15"
+        },
+        {
+          "sourceArrayIndex": 2,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 3,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3207,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/15"
+        },
+        {
+          "sourceArrayIndex": 4,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 5,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3219,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/17"
+        },
+        {
+          "sourceArrayIndex": 6,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 7,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3219,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/17"
+        },
+        {
+          "sourceArrayIndex": 8,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 9,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3241,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/16"
+        },
+        {
+          "sourceArrayIndex": 10,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 11,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3240,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/15"
+        },
+        {
+          "sourceArrayIndex": 12,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 13,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3239,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/14"
+        },
+        {
+          "sourceArrayIndex": 14,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 15,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3238,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/13"
+        },
+        {
+          "sourceArrayIndex": 16,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3246,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/17"
+        },
+        {
+          "sourceArrayIndex": 17,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3225,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/18"
+        }
+      ]
+    },
+    {
+      "heroId": 89,
+      "heroInformationId": 89,
+      "endpointId": 89,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/87",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpMaterials",
+      "provenance": "evidence/source/bonds/hero1-to-99248-shared6-heart-fetter-levelup-materials-raw.v1.json#/records/3",
+      "LevelUpMaterials": [
+        {
+          "sourceArrayIndex": 0,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 1,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3206,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/4"
+        },
+        {
+          "sourceArrayIndex": 2,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 3,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3206,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/4"
+        },
+        {
+          "sourceArrayIndex": 4,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 5,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3218,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/6"
+        },
+        {
+          "sourceArrayIndex": 6,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 7,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3218,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/6"
+        },
+        {
+          "sourceArrayIndex": 8,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 9,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3238,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/13"
+        },
+        {
+          "sourceArrayIndex": 10,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 11,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3239,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/14"
+        },
+        {
+          "sourceArrayIndex": 12,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 13,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3240,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/15"
+        },
+        {
+          "sourceArrayIndex": 14,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 15,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3241,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/16"
+        },
+        {
+          "sourceArrayIndex": 16,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3246,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/17"
+        },
+        {
+          "sourceArrayIndex": 17,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3224,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/7"
+        }
+      ]
+    },
+    {
+      "heroId": 99228,
+      "heroInformationId": 99228,
+      "endpointId": 99228,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/226",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpMaterials",
+      "provenance": "evidence/source/bonds/hero1-to-99248-shared6-heart-fetter-levelup-materials-raw.v1.json#/records/4",
+      "LevelUpMaterials": [
+        {
+          "sourceArrayIndex": 0,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 1,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3208,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/5"
+        },
+        {
+          "sourceArrayIndex": 2,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 3,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3208,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/5"
+        },
+        {
+          "sourceArrayIndex": 4,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 5,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3220,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/7"
+        },
+        {
+          "sourceArrayIndex": 6,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 7,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3220,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/7"
+        },
+        {
+          "sourceArrayIndex": 8,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 9,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3241,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/16"
+        },
+        {
+          "sourceArrayIndex": 10,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 11,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3240,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/15"
+        },
+        {
+          "sourceArrayIndex": 12,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 13,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3239,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/14"
+        },
+        {
+          "sourceArrayIndex": 14,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 15,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3238,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/13"
+        },
+        {
+          "sourceArrayIndex": 16,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3246,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/17"
+        },
+        {
+          "sourceArrayIndex": 17,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3226,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/8"
+        }
+      ]
+    },
+    {
+      "heroId": 99248,
+      "heroInformationId": 99248,
+      "endpointId": 99248,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/246",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpMaterials",
+      "provenance": "evidence/source/bonds/hero1-to-99248-shared6-heart-fetter-levelup-materials-raw.v1.json#/records/5",
+      "LevelUpMaterials": [
+        {
+          "sourceArrayIndex": 0,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 1,
+          "Level": 2,
+          "ItemType": 6,
+          "ItemId": 3207,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/15"
+        },
+        {
+          "sourceArrayIndex": 2,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 3,
+          "Level": 3,
+          "ItemType": 6,
+          "ItemId": 3207,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/15"
+        },
+        {
+          "sourceArrayIndex": 4,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 5,
+          "Level": 4,
+          "ItemType": 6,
+          "ItemId": 3219,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/17"
+        },
+        {
+          "sourceArrayIndex": 6,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 7,
+          "Level": 5,
+          "ItemType": 6,
+          "ItemId": 3219,
+          "Count": 15,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/17"
+        },
+        {
+          "sourceArrayIndex": 8,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3237,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/12"
+        },
+        {
+          "sourceArrayIndex": 9,
+          "Level": 6,
+          "ItemType": 6,
+          "ItemId": 3241,
+          "Count": 8,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/16"
+        },
+        {
+          "sourceArrayIndex": 10,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3236,
+          "Count": 20,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/11"
+        },
+        {
+          "sourceArrayIndex": 11,
+          "Level": 7,
+          "ItemType": 6,
+          "ItemId": 3240,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/15"
+        },
+        {
+          "sourceArrayIndex": 12,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3235,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/10"
+        },
+        {
+          "sourceArrayIndex": 13,
+          "Level": 8,
+          "ItemType": 6,
+          "ItemId": 3239,
+          "Count": 16,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/14"
+        },
+        {
+          "sourceArrayIndex": 14,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3234,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/9"
+        },
+        {
+          "sourceArrayIndex": 15,
+          "Level": 9,
+          "ItemType": 6,
+          "ItemId": 3238,
+          "Count": 24,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/13"
+        },
+        {
+          "sourceArrayIndex": 16,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3246,
+          "Count": 12,
+          "itemEndpointRef": "canonical/hero-fetter-material-relations.v1.json#/itemEndpoints/17"
+        },
+        {
+          "sourceArrayIndex": 17,
+          "Level": 10,
+          "ItemType": 6,
+          "ItemId": 3225,
+          "Count": 10,
+          "itemEndpointRef": "canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/18"
         }
       ]
     }
