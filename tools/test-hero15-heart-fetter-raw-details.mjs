@@ -19,6 +19,7 @@ console.log(`Hero 15 Heart Fetter detail negative controls: PASS (${cases.length
 
 const sharedGold = 'evidence/source/bonds/hero1-to-99248-shared6-heart-fetter-levelup-gold-raw.v1.json';
 const sharedFk = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json';
+const firstMaterialsProof = 'evidence/source/bonds/hero6-to-62-selected50-heart-fetter-levelup-materials-raw.v1.json';
 const materialsPath = 'canonical/hero-heart-fetter-levelup-materials-raw-internal.v1.json';
 const materialsProof = 'evidence/source/bonds/hero3-4-5-7-9-heart-fetter-levelup-materials-raw.v1.json';
 const finalGold = 'evidence/source/bonds/hero99284-99287-heart-fetter-levelup-gold-raw.v1.json';
@@ -92,7 +93,10 @@ const failures = [
 ];
 try {
   for (const path of [heartDetails, gold, nextGold, secondGold, thirdGold, fourthGold, fifthGold, finalGold, sharedGold, sharedFk, fk,
-    materialsPath, materialsProof, 'canonical/hero-fetter-material-relations.v1.json',
+    'evidence/source/bonds/hero6-to-99286-selected33-fetter-4-5-levelup-materials-raw.v1.json',
+    'evidence/source/bonds/hero8-to-99285-selected45-fetter-4-5-levelup-materials-raw.v1.json',
+    'evidence/source/bonds/hero11-to-99186-selected50-fetter-4-5-levelup-materials-raw.v1.json',
+    firstMaterialsProof, materialsPath, materialsProof, 'canonical/hero-fetter-material-relations.v1.json',
     'canonical/hero-fetter-levelup-materials-raw-internal.v1.json',
     'evidence/source/bonds/hero15-fetter-material-relations.v1.json',
     'evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json',
@@ -112,7 +116,8 @@ try {
   }
   const goldOutput = oldPass + goldPass + nextPass + secondPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass;
   const materialsPass = 'Heroes 3/4/5/7/9 Heart Fetter internal LevelUpMaterials: PASS (5 Heart Fetter endpoints; 90 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)\n';
-  verify([cli], goldOutput + materialsPass);
+  const firstMaterialsPass = 'Heroes 6/8/10–14/17–36/38–45/47–49/51–62 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n';
+  verify([cli], goldOutput + materialsPass + firstMaterialsPass);
   for (const [diagnostic, mutate] of failures) {
     const d = structuredClone(owner), e = structuredClone(proof), f = structuredClone(links);
     mutate(d.internalLevelUpGold.records, e.records, f);
@@ -286,6 +291,58 @@ try {
     verify([cli], goldOutput, 'Heart Fetter LevelUpMaterials missing '+path);
     await copyFile(path, join(cwd, path));
   }
+  for (const [diagnostic, mutate] of [
+    ['frozen physical row mismatch', (_, claims) => {
+      claims[0].sourceRecordLocator = claims[27].sourceRecordLocator;
+    }],
+    ['owner attribution mismatch', rows => {
+      rows[0].provenance = rows[27].provenance;
+    }],
+    ['ordered source item mismatch', (rows, claims) => {
+      for (const record of [rows[0], claims[0]]) {
+        const items = record.LevelUpMaterials;
+        [items[0], items[1]] = [items[1], items[0]];
+        for (const j of [0, 1]) {
+          items[j].sourceArrayIndex = j;
+          if (record === claims[0]) items[j].sourceLocator = record.sourceRecordLocator+'/LevelUpMaterials/'+j;
+        }
+      }
+    }],
+    ['source count mismatch', (rows, claims) => {
+      for (const record of [rows[0], claims[0]]) record.LevelUpMaterials[0].Count = 9;
+    }],
+    ['ItemInfo owner attribution mismatch', rows => {
+      rows[0].LevelUpMaterials[1].itemEndpointRef = 'canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/12';
+    }],
+    ['source attribution mismatch', (_, claims) => {
+      claims[0].heroInfoProvenance = claims[1].heroInfoProvenance;
+    }],
+    ['ItemInfo owner attribution mismatch', (_, claims) => {
+      claims[0].LevelUpMaterials[1].itemRecordIndex = 408;
+    }],
+  ]) {
+    const d = await raw(materialsPath), e = await raw(firstMaterialsProof);
+    mutate(d.records.slice(5), e.records);
+    await writeFile(join(cwd, materialsPath), pretty(d));
+    await writeFile(join(cwd, firstMaterialsProof), pretty(e));
+    verify([cli], goldOutput, 'Hero 6 Heart Fetter 6 LevelUpMaterials '+diagnostic);
+  }
+  await copyFile(firstMaterialsProof, join(cwd, firstMaterialsProof));
+  const reordered = await raw(materialsPath);
+  const rows = reordered.records;
+  [rows[5], rows[6]] = [rows[6], rows[5]];
+  await writeFile(join(cwd, materialsPath), pretty(reordered));
+  verify([cli], goldOutput, 'First 50 Heart Fetter LevelUpMaterials endpoint set or order mismatch');
+  await copyFile(materialsPath, join(cwd, materialsPath));
+
+  const itemProof = 'evidence/source/bonds/hero6-to-99286-selected33-fetter-4-5-levelup-materials-raw.v1.json';
+  const items = await raw(itemProof);
+  items.itemEndpoints[0] = structuredClone(items.itemEndpoints[2]);
+  await writeFile(join(cwd, itemProof), pretty(items));
+  verify([cli], goldOutput, 'Heart Fetter LevelUpMaterials ItemInfo definition mismatch');
+  await copyFile(itemProof, join(cwd, itemProof));
+  await rm(join(cwd, firstMaterialsProof));
+  verify([cli], goldOutput, 'Heart Fetter LevelUpMaterials missing '+firstMaterialsProof);
   // The imported legacy entry point must not require or publish the internal claims.
   await rm(join(cwd, gold));
   verify(['--input-type=module', '-e', `
