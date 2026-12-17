@@ -85,6 +85,11 @@ export function lianaFetterInput(path, document, root = process.cwd()) {
     requireMatch(Object.keys(document), keys, 'shared owner keys');
     return { schemaVersion: document.schemaVersion, scope, records: selected };
   }
+  if (path === heartDetails) {
+    // Keep the original Heart input for publication and imported validators.
+    const { internalLevelUpGold, ...legacy } = document;
+    return { ...legacy, scope, records: selected };
+  }
   return { ...document, scope, records: selected };
 }
 
