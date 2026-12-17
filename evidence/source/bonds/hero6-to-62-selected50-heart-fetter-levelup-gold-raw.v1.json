@@ -1,0 +1,3525 @@
+{
+  "schemaVersion": 1,
+  "repository": "LuceatLuxVestra42/langrisser-future-guide",
+  "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+  "sourceDirectory": "data/configdata/",
+  "sourceFiles": {
+    "ConfigDataHeroInfo.json": {
+      "records": 28789,
+      "gitBlobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+    },
+    "ConfigDataHeroInformationInfo.json": {
+      "records": 291,
+      "gitBlobSha1": "49aef6be8ea1a65d5725c16a05dab94fffa73f92",
+      "sha256": "ee9f81f161f79939e771b16db97329bfaa45872edad0ecbf9dd9285587ebad7e"
+    },
+    "ConfigDataHeroHeartFetterInfo.json": {
+      "records": 286,
+      "gitBlobSha1": "be61dd6fb14662d70335e833c4c857dda5105f74",
+      "sha256": "7a150f7fd0658ffc9b05d68b8131a677290ab67710f97a22c4e4c4d78ea42b8a"
+    }
+  },
+  "records": [
+    {
+      "heroId": 6,
+      "heroInformationId": 6,
+      "endpointId": 6,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/4",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero6-8-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/0",
+      "heroInformationRecordIndex": 5,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/5/HeroHeartFetterId",
+        "rawValue": 6
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/4/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/4/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/4/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/4/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/4/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/4/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/4/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/4/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/4/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 8,
+      "heroInformationId": 8,
+      "endpointId": 8,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/6",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero6-8-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/1",
+      "heroInformationRecordIndex": 7,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/7/HeroHeartFetterId",
+        "rawValue": 8
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/6/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/6/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/6/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/6/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/6/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/6/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/6/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/6/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/6/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 10,
+      "heroInformationId": 10,
+      "endpointId": 10,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/8",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/1",
+      "heroInformationRecordIndex": 9,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/9/HeroHeartFetterId",
+        "rawValue": 10
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/8/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/8/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/8/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/8/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/8/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/8/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/8/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/8/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/8/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 11,
+      "heroInformationId": 11,
+      "endpointId": 11,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/9",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/2",
+      "heroInformationRecordIndex": 10,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/10/HeroHeartFetterId",
+        "rawValue": 11
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/9/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/9/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/9/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/9/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/9/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/9/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/9/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/9/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/9/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 12,
+      "heroInformationId": 12,
+      "endpointId": 12,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/10",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/3",
+      "heroInformationRecordIndex": 11,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/11/HeroHeartFetterId",
+        "rawValue": 12
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/10/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/10/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/10/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/10/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/10/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/10/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/10/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/10/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/10/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 13,
+      "heroInformationId": 13,
+      "endpointId": 13,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/11",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/4",
+      "heroInformationRecordIndex": 12,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/12/HeroHeartFetterId",
+        "rawValue": 13
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/11/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/11/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/11/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/11/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/11/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/11/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/11/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/11/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/11/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 14,
+      "heroInformationId": 14,
+      "endpointId": 14,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/12",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/5",
+      "heroInformationRecordIndex": 13,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/13/HeroHeartFetterId",
+        "rawValue": 14
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/12/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/12/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/12/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/12/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/12/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/12/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/12/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/12/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/12/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 17,
+      "heroInformationId": 17,
+      "endpointId": 17,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/15",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/6",
+      "heroInformationRecordIndex": 16,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/16/HeroHeartFetterId",
+        "rawValue": 17
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/15/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/15/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/15/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/15/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/15/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/15/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/15/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/15/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/15/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 18,
+      "heroInformationId": 18,
+      "endpointId": 18,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/16",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/7",
+      "heroInformationRecordIndex": 17,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/17/HeroHeartFetterId",
+        "rawValue": 18
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/16/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/16/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/16/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/16/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/16/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/16/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/16/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/16/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/16/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 19,
+      "heroInformationId": 19,
+      "endpointId": 19,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/17",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/8",
+      "heroInformationRecordIndex": 18,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/18/HeroHeartFetterId",
+        "rawValue": 19
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/17/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/17/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/17/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/17/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/17/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/17/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/17/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/17/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/17/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 20,
+      "heroInformationId": 20,
+      "endpointId": 20,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/18",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-10-11-12-13-14-17-18-19-20-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/9",
+      "heroInformationRecordIndex": 19,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/19/HeroHeartFetterId",
+        "rawValue": 20
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/18/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/18/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/18/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/18/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/18/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/18/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/18/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/18/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/18/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 21,
+      "heroInformationId": 21,
+      "endpointId": 21,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/19",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/0",
+      "heroInformationRecordIndex": 20,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/20/HeroHeartFetterId",
+        "rawValue": 21
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/19/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/19/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/19/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/19/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/19/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/19/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/19/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/19/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/19/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 22,
+      "heroInformationId": 22,
+      "endpointId": 22,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/20",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/1",
+      "heroInformationRecordIndex": 21,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/21/HeroHeartFetterId",
+        "rawValue": 22
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/20/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/20/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/20/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/20/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/20/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/20/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/20/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/20/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/20/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 23,
+      "heroInformationId": 23,
+      "endpointId": 23,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/21",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/2",
+      "heroInformationRecordIndex": 22,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/22/HeroHeartFetterId",
+        "rawValue": 23
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/21/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/21/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/21/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/21/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/21/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/21/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/21/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/21/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/21/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 24,
+      "heroInformationId": 24,
+      "endpointId": 24,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/22",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/3",
+      "heroInformationRecordIndex": 23,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/23/HeroHeartFetterId",
+        "rawValue": 24
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/22/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/22/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/22/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/22/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/22/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/22/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/22/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/22/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/22/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 25,
+      "heroInformationId": 25,
+      "endpointId": 25,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/23",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/4",
+      "heroInformationRecordIndex": 24,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/24/HeroHeartFetterId",
+        "rawValue": 25
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/23/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/23/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/23/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/23/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/23/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/23/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/23/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/23/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/23/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 26,
+      "heroInformationId": 26,
+      "endpointId": 26,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/24",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/5",
+      "heroInformationRecordIndex": 25,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/25/HeroHeartFetterId",
+        "rawValue": 26
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/24/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/24/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/24/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/24/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/24/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/24/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/24/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/24/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/24/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 27,
+      "heroInformationId": 27,
+      "endpointId": 27,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/25",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/6",
+      "heroInformationRecordIndex": 26,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/26/HeroHeartFetterId",
+        "rawValue": 27
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/25/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/25/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/25/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/25/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/25/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/25/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/25/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/25/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/25/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "heroInformationId": 28,
+      "endpointId": 28,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/26",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/7",
+      "heroInformationRecordIndex": 27,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroHeartFetterId",
+        "rawValue": 28
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/26/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/26/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/26/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/26/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/26/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/26/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/26/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/26/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/26/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 29,
+      "heroInformationId": 29,
+      "endpointId": 29,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/27",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/8",
+      "heroInformationRecordIndex": 28,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/28/HeroHeartFetterId",
+        "rawValue": 29
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/27/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/27/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/27/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/27/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/27/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/27/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/27/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/27/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/27/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 30,
+      "heroInformationId": 30,
+      "endpointId": 30,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/28",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/9",
+      "heroInformationRecordIndex": 29,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/29/HeroHeartFetterId",
+        "rawValue": 30
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/28/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/28/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/28/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/28/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/28/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/28/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/28/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/28/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/28/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 31,
+      "heroInformationId": 31,
+      "endpointId": 31,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/29",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/10",
+      "heroInformationRecordIndex": 30,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/30/HeroHeartFetterId",
+        "rawValue": 31
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/29/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/29/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/29/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/29/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/29/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/29/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/29/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/29/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/29/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 32,
+      "heroInformationId": 32,
+      "endpointId": 32,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/30",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/11",
+      "heroInformationRecordIndex": 31,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/31/HeroHeartFetterId",
+        "rawValue": 32
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/30/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/30/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/30/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/30/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/30/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/30/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/30/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/30/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/30/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 33,
+      "heroInformationId": 33,
+      "endpointId": 33,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/31",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/12",
+      "heroInformationRecordIndex": 32,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/32/HeroHeartFetterId",
+        "rawValue": 33
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/31/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/31/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/31/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/31/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/31/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/31/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/31/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/31/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/31/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 34,
+      "heroInformationId": 34,
+      "endpointId": 34,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/32",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/13",
+      "heroInformationRecordIndex": 33,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/33/HeroHeartFetterId",
+        "rawValue": 34
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/32/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/32/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/32/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/32/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/32/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/32/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/32/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/32/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/32/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 35,
+      "heroInformationId": 35,
+      "endpointId": 35,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/33",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/14",
+      "heroInformationRecordIndex": 34,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/34/HeroHeartFetterId",
+        "rawValue": 35
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/33/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/33/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/33/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/33/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/33/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/33/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/33/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/33/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/33/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 36,
+      "heroInformationId": 36,
+      "endpointId": 36,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/34",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/15",
+      "heroInformationRecordIndex": 35,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/35/HeroHeartFetterId",
+        "rawValue": 36
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/34/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/34/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/34/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/34/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/34/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/34/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/34/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/34/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/34/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 38,
+      "heroInformationId": 38,
+      "endpointId": 38,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/36",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/17",
+      "heroInformationRecordIndex": 38,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/38/HeroHeartFetterId",
+        "rawValue": 38
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/36/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/36/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/36/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/36/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/36/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/36/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/36/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/36/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/36/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 39,
+      "heroInformationId": 39,
+      "endpointId": 39,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/37",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/18",
+      "heroInformationRecordIndex": 39,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/39/HeroHeartFetterId",
+        "rawValue": 39
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/37/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/37/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/37/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/37/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/37/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/37/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/37/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/37/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/37/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 40,
+      "heroInformationId": 40,
+      "endpointId": 40,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/38",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/19",
+      "heroInformationRecordIndex": 40,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/40/HeroHeartFetterId",
+        "rawValue": 40
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/38/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/38/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/38/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/38/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/38/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/38/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/38/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/38/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/38/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 41,
+      "heroInformationId": 41,
+      "endpointId": 41,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/39",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/20",
+      "heroInformationRecordIndex": 41,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/41/HeroHeartFetterId",
+        "rawValue": 41
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/39/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/39/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/39/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/39/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/39/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/39/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/39/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/39/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/39/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 42,
+      "heroInformationId": 42,
+      "endpointId": 42,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/40",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/21",
+      "heroInformationRecordIndex": 42,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/42/HeroHeartFetterId",
+        "rawValue": 42
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/40/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/40/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/40/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/40/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/40/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/40/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/40/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/40/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/40/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 43,
+      "heroInformationId": 43,
+      "endpointId": 43,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/41",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/22",
+      "heroInformationRecordIndex": 43,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/43/HeroHeartFetterId",
+        "rawValue": 43
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/41/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/41/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/41/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/41/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/41/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/41/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/41/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/41/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/41/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 44,
+      "heroInformationId": 44,
+      "endpointId": 44,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/42",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/23",
+      "heroInformationRecordIndex": 44,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/44/HeroHeartFetterId",
+        "rawValue": 44
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/42/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/42/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/42/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/42/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/42/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/42/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/42/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/42/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/42/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 45,
+      "heroInformationId": 45,
+      "endpointId": 45,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/43",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/24",
+      "heroInformationRecordIndex": 45,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/45/HeroHeartFetterId",
+        "rawValue": 45
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/43/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/43/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/43/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/43/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/43/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/43/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/43/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/43/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/43/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 47,
+      "heroInformationId": 47,
+      "endpointId": 47,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/45",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/25",
+      "heroInformationRecordIndex": 47,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/47/HeroHeartFetterId",
+        "rawValue": 47
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/45/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/45/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/45/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/45/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/45/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/45/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/45/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/45/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/45/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 48,
+      "heroInformationId": 48,
+      "endpointId": 48,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/46",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/26",
+      "heroInformationRecordIndex": 48,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/48/HeroHeartFetterId",
+        "rawValue": 48
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/46/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/46/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/46/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/46/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/46/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/46/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/46/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/46/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/46/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 49,
+      "heroInformationId": 49,
+      "endpointId": 49,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/47",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/27",
+      "heroInformationRecordIndex": 49,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/49/HeroHeartFetterId",
+        "rawValue": 49
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/47/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/47/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/47/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/47/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/47/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/47/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/47/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/47/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/47/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 51,
+      "heroInformationId": 51,
+      "endpointId": 51,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/49",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/28",
+      "heroInformationRecordIndex": 51,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/51/HeroHeartFetterId",
+        "rawValue": 51
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/49/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/49/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/49/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/49/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/49/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/49/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/49/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/49/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/49/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 52,
+      "heroInformationId": 52,
+      "endpointId": 52,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/50",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero21-52-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/29",
+      "heroInformationRecordIndex": 52,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/52/HeroHeartFetterId",
+        "rawValue": 52
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/50/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/50/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/50/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/50/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/50/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/50/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/50/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/50/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/50/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 53,
+      "heroInformationId": 53,
+      "endpointId": 53,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/51",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/0",
+      "heroInformationRecordIndex": 53,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/53/HeroHeartFetterId",
+        "rawValue": 53
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/51/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/51/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/51/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/51/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/51/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/51/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/51/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/51/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/51/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 54,
+      "heroInformationId": 54,
+      "endpointId": 54,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/52",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/1",
+      "heroInformationRecordIndex": 54,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/54/HeroHeartFetterId",
+        "rawValue": 54
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/52/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/52/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/52/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/52/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/52/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/52/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/52/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/52/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/52/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 55,
+      "heroInformationId": 55,
+      "endpointId": 55,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/53",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/2",
+      "heroInformationRecordIndex": 55,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/55/HeroHeartFetterId",
+        "rawValue": 55
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/53/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/53/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/53/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/53/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/53/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/53/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/53/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/53/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/53/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 56,
+      "heroInformationId": 56,
+      "endpointId": 56,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/54",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/3",
+      "heroInformationRecordIndex": 56,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/56/HeroHeartFetterId",
+        "rawValue": 56
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/54/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/54/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/54/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/54/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/54/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/54/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/54/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/54/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/54/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 57,
+      "heroInformationId": 57,
+      "endpointId": 57,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/55",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/4",
+      "heroInformationRecordIndex": 57,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/57/HeroHeartFetterId",
+        "rawValue": 57
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/55/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/55/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/55/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/55/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/55/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/55/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/55/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/55/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/55/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 58,
+      "heroInformationId": 58,
+      "endpointId": 58,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/56",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/5",
+      "heroInformationRecordIndex": 58,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/58/HeroHeartFetterId",
+        "rawValue": 58
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/56/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/56/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/56/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/56/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/56/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/56/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/56/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/56/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/56/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 59,
+      "heroInformationId": 59,
+      "endpointId": 59,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/57",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/6",
+      "heroInformationRecordIndex": 59,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/59/HeroHeartFetterId",
+        "rawValue": 59
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/57/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/57/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/57/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/57/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/57/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/57/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/57/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/57/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/57/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 60,
+      "heroInformationId": 60,
+      "endpointId": 60,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/58",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/7",
+      "heroInformationRecordIndex": 60,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/60/HeroHeartFetterId",
+        "rawValue": 60
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/58/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/58/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/58/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/58/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/58/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/58/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/58/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/58/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/58/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 61,
+      "heroInformationId": 61,
+      "endpointId": 61,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/59",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/8",
+      "heroInformationRecordIndex": 61,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/61/HeroHeartFetterId",
+        "rawValue": 61
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/59/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/59/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/59/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/59/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/59/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/59/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/59/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/59/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/59/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    },
+    {
+      "heroId": 62,
+      "heroInformationId": 62,
+      "endpointId": 62,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/60",
+      "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/9",
+      "heroInformationRecordIndex": 62,
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/62/HeroHeartFetterId",
+        "rawValue": 62
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/60/LevelUpGold/0",
+          "rawGold": 10000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/60/LevelUpGold/1",
+          "rawGold": 15000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/60/LevelUpGold/2",
+          "rawGold": 23000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/60/LevelUpGold/3",
+          "rawGold": 35000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/60/LevelUpGold/4",
+          "rawGold": 53000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/60/LevelUpGold/5",
+          "rawGold": 74000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/60/LevelUpGold/6",
+          "rawGold": 100000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/60/LevelUpGold/7",
+          "rawGold": 140000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/60/LevelUpGold/8",
+          "rawGold": 200000
+        }
+      ]
+    }
+  ]
+}
