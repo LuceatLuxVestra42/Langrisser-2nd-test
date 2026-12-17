@@ -662,6 +662,74 @@ function checkFifthGoldValues(rows,{bytes,claims,sources,excerptBytes}) {
 
 
 
+const finalGold13File = bonds + 'hero99285-99286-99287-fetter-1-3-levelup-gold-raw.v1.json';
+const finalTable13 = [[99285,99285,1416,1415,0,267,288,788,"evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json",45,{"ID":99285,"recordIndex":267,"HeroInformation_ID":99285,"foreignKeySourceLocator":"data/configdata/ConfigDataHeroInfo.json#/267/HeroInformation_ID"}],[99285,99285,1417,1416,1,267,288,789,"evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json",46,{"ID":99285,"recordIndex":267,"HeroInformation_ID":99285,"foreignKeySourceLocator":"data/configdata/ConfigDataHeroInfo.json#/267/HeroInformation_ID"}],[99285,99285,1418,1417,2,267,288,790,"evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json",47,{"ID":99285,"recordIndex":267,"HeroInformation_ID":99285,"foreignKeySourceLocator":"data/configdata/ConfigDataHeroInfo.json#/267/HeroInformation_ID"}],[99286,99286,1421,1420,0,268,289,791,"evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json",48,{"ID":99286,"recordIndex":268,"HeroInformation_ID":99286,"foreignKeySourceLocator":"data/configdata/ConfigDataHeroInfo.json#/268/HeroInformation_ID"}],[99286,99286,1422,1421,1,268,289,792,"evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json",49,{"ID":99286,"recordIndex":268,"HeroInformation_ID":99286,"foreignKeySourceLocator":"data/configdata/ConfigDataHeroInfo.json#/268/HeroInformation_ID"}],[99286,99286,1423,1422,2,268,289,793,"evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json",50,{"ID":99286,"recordIndex":268,"HeroInformation_ID":99286,"foreignKeySourceLocator":"data/configdata/ConfigDataHeroInfo.json#/268/HeroInformation_ID"}],[99287,99287,1426,1425,0,269,290,794,"evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json",51,{"ID":99287,"recordIndex":269,"HeroInformation_ID":99287,"foreignKeySourceLocator":"data/configdata/ConfigDataHeroInfo.json#/269/HeroInformation_ID"}],[99287,99287,1427,1426,1,269,290,795,"evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json",52,{"ID":99287,"recordIndex":269,"HeroInformation_ID":99287,"foreignKeySourceLocator":"data/configdata/ConfigDataHeroInfo.json#/269/HeroInformation_ID"}],[99287,99287,1428,1427,2,269,290,796,"evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json",53,{"ID":99287,"recordIndex":269,"HeroInformation_ID":99287,"foreignKeySourceLocator":"data/configdata/ConfigDataHeroInfo.json#/269/HeroInformation_ID"}]];
+const finalFiles13 = {
+'evidence/source/bonds/hero99270-99287-fetter-1-3-levelup-materials-raw.v1.json':'e53ecde6744f195519df98c89d3b2d1b9ab3d4da86944416149e75e6851a3055'
+};
+async function checkFinalGold13Sources(rows, materials, registry, projected) {
+ exact(rows.map(r=>[r?.heroId,r?.heroInformationId,r?.endpointId,r?.heroFetterSlot]),
+   finalTable13.map(([h,info,id,physical,slot])=>[h,info,id,slot]),
+   'Final 3 Fetter 1–3 LevelUpGold endpoint set or order mismatch');
+ const bytes = await readFile(finalGold13File);
+ const proof=JSON.parse(bytes), claims=proof.records;
+ const {records: ignoredClaims,...header}=proof;
+ const {records: ignoredPrior,...previousHeader}=JSON.parse(await readFile(secondGoldFile));
+ exact(header,previousHeader,'Final 3 LevelUpGold source pins mismatch');
+ check(Array.isArray(claims) && claims.length===9,'Final 3 LevelUpGold claim population mismatch');
+ const sources={};for (const file of Object.keys(finalFiles13)) sources[file]=await readFile(file);
+ const excerptBytes=await readFile('evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json');
+ const excerpt=JSON.parse(excerptBytes);const tuples=[];
+ for(const [i,[heroId,infoId,id,physical,slot,hr,ir,mi,path,claimIndex,fk]] of finalTable13.entries()){
+  const row=rows[i], claim=claims[i], src=JSON.parse(sources[path]);
+  const label='Hero '+heroId+' Fetter '+id+' LevelUpGold ';
+  const loc='data/configdata/ConfigDataHeroFetterInfo.json#/'+physical;
+  if(slot===0){
+   exact(registry.records.filter(x=>x.heroId===heroId),[{heroId,provenance:projection+'#ID='+heroId}],label+'registration mismatch');
+   exact(projected.records[hr],{ID:heroId,Useable:true},label+'HeroInfo projection mismatch');
+   const f=src.heroInfo.find(x=>x.ID===heroId);
+   exact(f,fk,heroId===99284 ? 'Hero 99284 LevelUpGold FK mismatch' : label+'FK mismatch');
+   if(heroId===6||heroId===8){
+     const index=heroId===6?1:2;
+     exact(f.excerptLocator,'evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json#/'+index,label+'FK locator mismatch');
+     exact([excerpt[index].ID,excerpt[index].HeroInformation_ID,excerpt[index].Useable],[heroId,infoId,true],label+'FK excerpt mismatch');
+   } else exact(f.foreignKeySourceLocator,'data/configdata/ConfigDataHeroInfo.json#/'+hr+'/HeroInformation_ID',label+'FK locator mismatch');
+  }
+  const inf=src.heroInformation.find(x=>x.ID===infoId);
+  exact([inf?.recordIndex,inf?.HeroFetters_ID[slot]],[ir,id],label+'Fetter FK mismatch');
+  check(claim.sourceRecordLocator===loc && row.sourceRecordLocator===loc,label+'frozen physical row mismatch');
+  check(claim.heroFetterSlot===slot,label+'slot attribution mismatch');
+  check(row.provenance===finalGold13File+'#/records/'+i,label+'evidence owner attribution mismatch');
+  const mat=materials[mi], original=src.records[claimIndex];
+  exact([mat?.heroId,mat?.endpointId,mat?.endpointNamespace,mat?.sourceField,mat?.sourceRecordLocator,mat?.provenance],
+    [heroId,id,namespace,'LevelUpMaterials',loc,path+'#/records/'+claimIndex],label+'material attribution mismatch');
+  exact([original?.heroId,original?.endpointId,original?.heroFetterSlot,original?.sourceRecordLocator],
+    [heroId,id,slot,loc],label+'material claim mismatch');
+  const identity={heroId,heroInformationId:infoId,heroFetterSlot:slot,endpointId:id,endpointNamespace:namespace,sourceRecordLocator:loc,sourceField:field};
+  exact(row,{...identity,provenance:row.provenance,LevelUpGold:row.LevelUpGold},label+'owner attribution mismatch');
+  exact(claim,{...identity,values:claim.values},label+'claim attribution mismatch');
+ }
+ return {bytes,claims,sources,excerptBytes};
+}
+function checkFinalGold13Values(rows,{bytes,claims,sources,excerptBytes}) {
+ const tuples=[];
+ for(const [i,[h,info,id,physical,slot]] of finalTable13.entries()){
+  const label='Hero '+h+' Fetter '+id+' LevelUpGold ',row=rows[i];
+  exact(row.LevelUpGold,hero4Slots[slot][2],label+'ordered source values mismatch');
+  exact(claims[i].values,row.LevelUpGold.map((rawGold,j)=>({sourceArrayIndex:j,targetLevel:j+2,sourceLocator:row.sourceRecordLocator+'/LevelUpGold/'+j,rawGold})),label+'source claim mismatch');
+  row.LevelUpGold.forEach((v,j)=>tuples.push([h,info,id,physical,slot,j,v]));
+ }
+ check(Buffer.byteLength(JSON.stringify(tuples))===2743 && sha(tuples)==='3c8376feb4c64e84274eb076d25c8e8bedaed493a2fbfb9fc7905f86303f98d1','Final 3 frozen tuple digest mismatch');
+ for(const [path,digest] of Object.entries(finalFiles13))check(hashBytes(sources[path])===digest,path+' evidence bytes mismatch');
+ check(hashBytes(excerptBytes)==='ed43541bb4a9265f9b05c73b39bcc1afa03c1c1f8e063d231822f7755a421999','Hero 6/8 excerpt bytes mismatch');
+ check(hashBytes(bytes)==='fc017c08ca3e963db17f33521c9cf133ce9c2cc215b4f02336a43e8c9e96a9a5','Final 3 evidence bytes mismatch');
+}
+
+
+
+
+
+
 async function validateInternalGold() {
   const read = async path => JSON.parse(await readFile(path, 'utf8'));
   const ownerBytes = await readFile(C);
@@ -669,7 +737,7 @@ async function validateInternalGold() {
   const {schemaVersion, scope, records, internalLevelUpGold: section} = document;
   check(section, 'Missing internalLevelUpGold');
   exact(Object.keys(section), ['schemaVersion','records'], 'LevelUpGold section keys mismatch');
-  check(section.schemaVersion === 1 && Array.isArray(section.records) && section.records.length === (pilot.length + nextRows.length + nextBatchRows.length + thirdRows.length + fourthRows.length + fifthRows.length + finalRows.length + sharedRows.length) * 2 + hero4Slots.length + fourGoldSlots.length + fiftyTable.length + secondTable.length + thirdTable.length + fourthTable.length + fifthTable.length,
+  check(section.schemaVersion === 1 && Array.isArray(section.records) && section.records.length === (pilot.length + nextRows.length + nextBatchRows.length + thirdRows.length + fourthRows.length + fifthRows.length + finalRows.length + sharedRows.length) * 2 + hero4Slots.length + fourGoldSlots.length + fiftyTable.length + secondTable.length + thirdTable.length + fourthTable.length + fifthTable.length + finalTable13.length,
     'LevelUpGold section population mismatch');
   const legacy = pretty({schemaVersion, scope, records});
   check(Buffer.byteLength(legacy) === 29088 && hashBytes(legacy) === 'd89c962ac5b805accb1f75dc7a715f90300405ac78bc90420341ef45934bbae9',
@@ -690,12 +758,14 @@ async function validateInternalGold() {
   const thirdRows13 = section.records.slice(845,995);
   const fourthRows13 = section.records.slice(995,1145);
   const fifthRows13 = section.records.slice(1145,1295);
+  const finalRows13 = section.records.slice(1295,1304);
   const fourSources = await checkFourGoldSources(fourRows, fk, materials, registry, projected);
   const fiftySources = await checkFiftyGoldSources(fiftyRows, materials, registry, projected);
   const secondSources = await checkSecondGoldSources(secondRows, materials, registry, projected);
   const thirdSources13 = await checkThirdGoldSources(thirdRows13, materials, registry, projected);
   const fourthSources13 = await checkFourthGoldSources(fourthRows13, materials, registry, projected);
   const fifthSources13 = await checkFifthGoldSources(fifthRows13, materials, registry, projected);
+  const finalSources13 = await checkFinalGold13Sources(finalRows13, materials, registry, projected);
   checkOwnership(section.records, records, heart.records, JSON.parse(relationBytes), materials);
   const proofBytes = await readFile(goldFile).catch(error => {
     if (error.code === 'ENOENT') throw new Error('Missing LevelUpGold evidence');
@@ -811,7 +881,10 @@ async function validateInternalGold() {
   const beforeFifth13 = pretty({...document, internalLevelUpGold:{schemaVersion:section.schemaVersion, records:section.records.slice(0,1145)}});
   check(Buffer.byteLength(beforeFifth13) === 772219 && hashBytes(beforeFifth13) === 'daf796aa57d776624700045a8007780f796ceac4390f8c7c9c229dbe84a3ffbd', 'Fourth 50 LevelUpGold owner bytes mismatch');
   checkFifthGoldValues(fifthRows13, fifthSources13);
-  check(hashBytes(ownerBytes) === '3326c67eebf30cc6d50bf6e77ff6cc74e17e812d405a6ecd237b4b66c7f27e70', 'Fifth 50 LevelUpGold owner bytes mismatch');
+  const beforeFinal13 = pretty({...document, internalLevelUpGold:{schemaVersion:section.schemaVersion, records:section.records.slice(0,1295)}});
+  check(Buffer.byteLength(beforeFinal13) === 870459 && hashBytes(beforeFinal13) === '3326c67eebf30cc6d50bf6e77ff6cc74e17e812d405a6ecd237b4b66c7f27e70', 'Fifth 50 LevelUpGold owner bytes mismatch');
+  checkFinalGold13Values(finalRows13, finalSources13);
+  check(hashBytes(ownerBytes) === '8bfc3b2e2fcca20210fccc8422ed42e324aafa70c131b5306862cef850f6ddd0', 'Final 3 LevelUpGold owner bytes mismatch');
   console.log('Heroes 3/4/5/7/9 Fetter 4–5 internal LevelUpGold: PASS (10 Fetter endpoints; 90 ordered raw values; no publication)');
   console.log('Heroes 6/8/10/11/12/13/14/17/18/19/20/21/22/23/24/25/26/27/29/30/31/32/33/34/35/36/38/39/40/41/42/43/44/45/47/48/49/51/52/53/54/55/56/57/58/59/60/61/62/63 Fetter 4–5 internal LevelUpGold: PASS (100 Fetter endpoints; 900 ordered raw values; no publication)');
   console.log("Heroes 64/65/66/67/69/70/71/72/73/74/75/76/77/78/79/80/81/82/83/85/86/87/88/91/92/93/94/95/96/97/98/99/100/101/102/103/104/105/106/108/109/110/111/112/113/114/115/116/118/119 Fetter 4\u20135 internal LevelUpGold: PASS (100 Fetter endpoints; 900 ordered raw values; no publication)");
@@ -827,6 +900,7 @@ async function validateInternalGold() {
   console.log('Heroes 120–127/129–148/99161–99182 Fetter 1–3 internal LevelUpGold: PASS (150 Fetter endpoints; 1350 ordered raw values; no publication)');
   console.log('Heroes 99183–99227/99229–99233 Fetter 1–3 internal LevelUpGold: PASS (150 Fetter endpoints; 1350 ordered raw values; no publication)');
   console.log('Heroes 99234–99247/99249–99284 Fetter 1–3 internal LevelUpGold: PASS (150 Fetter endpoints; 1350 ordered raw values; no publication)');
+  console.log('Heroes 99285/99286/99287 Fetter 1–3 internal LevelUpGold: PASS (9 Fetter endpoints; 81 ordered raw values; no publication)');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {

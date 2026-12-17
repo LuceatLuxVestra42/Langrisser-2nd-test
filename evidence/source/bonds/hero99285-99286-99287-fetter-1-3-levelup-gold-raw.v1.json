@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "repository": "LuceatLuxVestra42/langrisser-future-guide",
+  "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+  "sourceDirectory": "data/configdata/",
+  "sourceFiles": {
+    "ConfigDataHeroInfo.json": {
+      "records": 28789,
+      "gitBlobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+    },
+    "ConfigDataHeroInformationInfo.json": {
+      "records": 291,
+      "gitBlobSha1": "49aef6be8ea1a65d5725c16a05dab94fffa73f92",
+      "sha256": "ee9f81f161f79939e771b16db97329bfaa45872edad0ecbf9dd9285587ebad7e"
+    },
+    "ConfigDataHeroFetterInfo.json": {
+      "records": 1430,
+      "gitBlobSha1": "1beec024e3d82e57923e59c70048c5abefd92d06",
+      "sha256": "1c058ddd7ad2fd038e8fae73391aafa85b3dea4fe49868a2c834a490497172a6"
+    }
+  },
+  "records": [
+    {
+      "heroId": 99285,
+      "heroInformationId": 99285,
+      "heroFetterSlot": 0,
+      "endpointId": 1416,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415",
+      "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415/LevelUpGold/0",
+          "rawGold": 1500
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415/LevelUpGold/1",
+          "rawGold": 2300
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415/LevelUpGold/2",
+          "rawGold": 3500
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415/LevelUpGold/3",
+          "rawGold": 5300
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415/LevelUpGold/4",
+          "rawGold": 8000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415/LevelUpGold/5",
+          "rawGold": 12000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415/LevelUpGold/6",
+          "rawGold": 18000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415/LevelUpGold/7",
+          "rawGold": 27000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415/LevelUpGold/8",
+          "rawGold": 41000
+        }
+      ]
+    },
+    {
+      "heroId": 99285,
+      "heroInformationId": 99285,
+      "heroFetterSlot": 1,
+      "endpointId": 1417,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416",
+      "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416/LevelUpGold/0",
+          "rawGold": 5000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416/LevelUpGold/1",
+          "rawGold": 7500
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416/LevelUpGold/2",
+          "rawGold": 11000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416/LevelUpGold/3",
+          "rawGold": 17000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416/LevelUpGold/4",
+          "rawGold": 26000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416/LevelUpGold/5",
+          "rawGold": 39000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416/LevelUpGold/6",
+          "rawGold": 59000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416/LevelUpGold/7",
+          "rawGold": 89000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416/LevelUpGold/8",
+          "rawGold": 130000
+        }
+      ]
+    },
+    {
+      "heroId": 99285,
+      "heroInformationId": 99285,
+      "heroFetterSlot": 2,
+      "endpointId": 1418,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417",
+      "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417/LevelUpGold/0",
+          "rawGold": 9000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417/LevelUpGold/1",
+          "rawGold": 14000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417/LevelUpGold/2",
+          "rawGold": 21000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417/LevelUpGold/3",
+          "rawGold": 32000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417/LevelUpGold/4",
+          "rawGold": 48000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417/LevelUpGold/5",
+          "rawGold": 72000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417/LevelUpGold/6",
+          "rawGold": 110000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417/LevelUpGold/7",
+          "rawGold": 170000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417/LevelUpGold/8",
+          "rawGold": 260000
+        }
+      ]
+    },
+    {
+      "heroId": 99286,
+      "heroInformationId": 99286,
+      "heroFetterSlot": 0,
+      "endpointId": 1421,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420",
+      "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420/LevelUpGold/0",
+          "rawGold": 1500
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420/LevelUpGold/1",
+          "rawGold": 2300
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420/LevelUpGold/2",
+          "rawGold": 3500
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420/LevelUpGold/3",
+          "rawGold": 5300
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420/LevelUpGold/4",
+          "rawGold": 8000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420/LevelUpGold/5",
+          "rawGold": 12000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420/LevelUpGold/6",
+          "rawGold": 18000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420/LevelUpGold/7",
+          "rawGold": 27000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420/LevelUpGold/8",
+          "rawGold": 41000
+        }
+      ]
+    },
+    {
+      "heroId": 99286,
+      "heroInformationId": 99286,
+      "heroFetterSlot": 1,
+      "endpointId": 1422,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421",
+      "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421/LevelUpGold/0",
+          "rawGold": 5000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421/LevelUpGold/1",
+          "rawGold": 7500
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421/LevelUpGold/2",
+          "rawGold": 11000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421/LevelUpGold/3",
+          "rawGold": 17000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421/LevelUpGold/4",
+          "rawGold": 26000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421/LevelUpGold/5",
+          "rawGold": 39000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421/LevelUpGold/6",
+          "rawGold": 59000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421/LevelUpGold/7",
+          "rawGold": 89000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421/LevelUpGold/8",
+          "rawGold": 130000
+        }
+      ]
+    },
+    {
+      "heroId": 99286,
+      "heroInformationId": 99286,
+      "heroFetterSlot": 2,
+      "endpointId": 1423,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422",
+      "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422/LevelUpGold/0",
+          "rawGold": 9000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422/LevelUpGold/1",
+          "rawGold": 14000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422/LevelUpGold/2",
+          "rawGold": 21000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422/LevelUpGold/3",
+          "rawGold": 32000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422/LevelUpGold/4",
+          "rawGold": 48000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422/LevelUpGold/5",
+          "rawGold": 72000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422/LevelUpGold/6",
+          "rawGold": 110000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422/LevelUpGold/7",
+          "rawGold": 170000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422/LevelUpGold/8",
+          "rawGold": 260000
+        }
+      ]
+    },
+    {
+      "heroId": 99287,
+      "heroInformationId": 99287,
+      "heroFetterSlot": 0,
+      "endpointId": 1426,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425",
+      "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425/LevelUpGold/0",
+          "rawGold": 1500
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425/LevelUpGold/1",
+          "rawGold": 2300
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425/LevelUpGold/2",
+          "rawGold": 3500
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425/LevelUpGold/3",
+          "rawGold": 5300
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425/LevelUpGold/4",
+          "rawGold": 8000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425/LevelUpGold/5",
+          "rawGold": 12000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425/LevelUpGold/6",
+          "rawGold": 18000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425/LevelUpGold/7",
+          "rawGold": 27000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425/LevelUpGold/8",
+          "rawGold": 41000
+        }
+      ]
+    },
+    {
+      "heroId": 99287,
+      "heroInformationId": 99287,
+      "heroFetterSlot": 1,
+      "endpointId": 1427,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426",
+      "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426/LevelUpGold/0",
+          "rawGold": 5000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426/LevelUpGold/1",
+          "rawGold": 7500
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426/LevelUpGold/2",
+          "rawGold": 11000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426/LevelUpGold/3",
+          "rawGold": 17000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426/LevelUpGold/4",
+          "rawGold": 26000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426/LevelUpGold/5",
+          "rawGold": 39000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426/LevelUpGold/6",
+          "rawGold": 59000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426/LevelUpGold/7",
+          "rawGold": 89000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426/LevelUpGold/8",
+          "rawGold": 130000
+        }
+      ]
+    },
+    {
+      "heroId": 99287,
+      "heroInformationId": 99287,
+      "heroFetterSlot": 2,
+      "endpointId": 1428,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427",
+      "sourceField": "ConfigDataHeroFetterInfo.LevelUpGold",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "targetLevel": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427/LevelUpGold/0",
+          "rawGold": 9000
+        },
+        {
+          "sourceArrayIndex": 1,
+          "targetLevel": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427/LevelUpGold/1",
+          "rawGold": 14000
+        },
+        {
+          "sourceArrayIndex": 2,
+          "targetLevel": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427/LevelUpGold/2",
+          "rawGold": 21000
+        },
+        {
+          "sourceArrayIndex": 3,
+          "targetLevel": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427/LevelUpGold/3",
+          "rawGold": 32000
+        },
+        {
+          "sourceArrayIndex": 4,
+          "targetLevel": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427/LevelUpGold/4",
+          "rawGold": 48000
+        },
+        {
+          "sourceArrayIndex": 5,
+          "targetLevel": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427/LevelUpGold/5",
+          "rawGold": 72000
+        },
+        {
+          "sourceArrayIndex": 6,
+          "targetLevel": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427/LevelUpGold/6",
+          "rawGold": 110000
+        },
+        {
+          "sourceArrayIndex": 7,
+          "targetLevel": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427/LevelUpGold/7",
+          "rawGold": 170000
+        },
+        {
+          "sourceArrayIndex": 8,
+          "targetLevel": 10,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427/LevelUpGold/8",
+          "rawGold": 260000
+        }
+      ]
+    }
+  ]
+}
