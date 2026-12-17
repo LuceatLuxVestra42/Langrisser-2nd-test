@@ -457,8 +457,10 @@ async function validateInternalHeartGold() {
 const materialsPath = 'canonical/hero-heart-fetter-levelup-materials-raw-internal.v1.json';
 const materialsProof = 'evidence/source/bonds/hero3-4-5-7-9-heart-fetter-levelup-materials-raw.v1.json';
 const firstMaterialsProof = 'evidence/source/bonds/hero6-to-62-selected50-heart-fetter-levelup-materials-raw.v1.json';
+const secondMaterialsProof = 'evidence/source/bonds/hero63-to-118-selected50-heart-fetter-levelup-materials-raw.v1.json';
 const pilotScope = 'Internal Heart Fetter LevelUpMaterials for Heroes 3, 4, 5, 7, and 9.';
 const firstMaterialsScope = pilotScope+' Includes Heroes 6, 8, 10–14, 17–36, 38–45, 47–49, and 51–62.';
+const secondMaterialsScope = firstMaterialsScope+' Includes Heroes 63–67, 69–83, 85–88, 91–106, 108–116, and 118.';
 const relationPath = 'canonical/hero-fetter-material-relations.v1.json';
 const ordinaryPath = 'canonical/hero-fetter-levelup-materials-raw-internal.v1.json';
 const itemSources = [
@@ -528,6 +530,7 @@ const firstMaterialItems = {
   61: [3234,3207,3235,3207,3236,3219,3237,3219,3234,3238,3235,3239,3236,3240,3237,3241,3246,3225],
   62: [3236,3208,3234,3208,3237,3220,3235,3220,3236,3240,3234,3238,3237,3241,3235,3239,3246,3226],
 };
+const secondMaterialItems = {"63":[3235,3207,3237,3207,3234,3219,3236,3219,3235,3239,3237,3241,3234,3238,3236,3240,3246,3225],"64":[3237,3207,3236,3207,3235,3219,3234,3219,3237,3241,3236,3240,3235,3239,3234,3238,3246,3225],"65":[3234,3205,3235,3205,3236,3217,3237,3217,3234,3238,3235,3239,3236,3240,3237,3241,3246,3223],"66":[3236,3204,3234,3204,3237,3216,3235,3216,3236,3240,3234,3238,3237,3241,3235,3239,3246,3222],"67":[3235,3209,3237,3209,3234,3221,3236,3221,3235,3239,3237,3241,3234,3238,3236,3240,3246,3227],"69":[3234,3208,3235,3208,3236,3220,3237,3220,3234,3238,3235,3239,3236,3240,3237,3241,3246,3226],"70":[3236,3209,3234,3209,3237,3221,3235,3221,3236,3240,3234,3238,3237,3241,3235,3239,3246,3227],"71":[3235,3207,3237,3207,3234,3219,3236,3219,3235,3239,3237,3241,3234,3238,3236,3240,3246,3225],"72":[3237,3205,3236,3205,3235,3217,3234,3217,3237,3241,3236,3240,3235,3239,3234,3238,3246,3223],"73":[3234,3209,3235,3209,3236,3221,3237,3221,3234,3238,3235,3239,3236,3240,3237,3241,3246,3227],"74":[3236,3206,3234,3206,3237,3218,3235,3218,3236,3240,3234,3238,3237,3241,3235,3239,3246,3224],"75":[3235,3208,3237,3208,3234,3220,3236,3220,3235,3239,3237,3241,3234,3238,3236,3240,3246,3226],"76":[3237,3204,3236,3204,3235,3216,3234,3216,3237,3241,3236,3240,3235,3239,3234,3238,3246,3222],"77":[3234,3208,3235,3208,3236,3220,3237,3220,3234,3238,3235,3239,3236,3240,3237,3241,3246,3226],"78":[3236,3209,3234,3209,3237,3221,3235,3221,3236,3240,3234,3238,3237,3241,3235,3239,3246,3227],"79":[3235,3205,3237,3205,3234,3217,3236,3217,3235,3239,3237,3241,3234,3238,3236,3240,3246,3223],"80":[3237,3205,3236,3205,3235,3217,3234,3217,3237,3241,3236,3240,3235,3239,3234,3238,3246,3223],"81":[3234,3206,3235,3206,3236,3218,3237,3218,3234,3238,3235,3239,3236,3240,3237,3241,3246,3224],"82":[3236,3207,3234,3207,3237,3219,3235,3219,3236,3240,3234,3238,3237,3241,3235,3239,3246,3225],"83":[3235,3208,3237,3208,3234,3220,3236,3220,3235,3239,3237,3241,3234,3238,3236,3240,3246,3226],"85":[3234,3205,3235,3205,3236,3217,3237,3217,3234,3238,3235,3239,3236,3240,3237,3241,3246,3223],"86":[3236,3208,3234,3208,3237,3220,3235,3220,3236,3240,3234,3238,3237,3241,3235,3239,3246,3226],"87":[3235,3204,3237,3204,3234,3216,3236,3216,3235,3239,3237,3241,3234,3238,3236,3240,3246,3222],"88":[3237,3209,3236,3209,3235,3221,3234,3221,3237,3241,3236,3240,3235,3239,3234,3238,3246,3227],"91":[3235,3208,3237,3208,3234,3220,3236,3220,3235,3239,3237,3241,3234,3238,3236,3240,3246,3226],"92":[3237,3206,3236,3206,3235,3218,3234,3218,3237,3241,3236,3240,3235,3239,3234,3238,3246,3224],"93":[3234,3207,3235,3207,3236,3219,3237,3219,3234,3238,3235,3239,3236,3240,3237,3241,3246,3225],"94":[3236,3207,3234,3207,3237,3219,3235,3219,3236,3240,3234,3238,3237,3241,3235,3239,3246,3225],"95":[3235,3208,3237,3208,3234,3220,3236,3220,3235,3239,3237,3241,3234,3238,3236,3240,3246,3226],"96":[3237,3206,3236,3206,3235,3218,3234,3218,3237,3241,3236,3240,3235,3239,3234,3238,3246,3224],"97":[3234,3204,3235,3204,3236,3216,3237,3216,3234,3238,3235,3239,3236,3240,3237,3241,3246,3222],"98":[3236,3204,3234,3204,3237,3216,3235,3216,3236,3240,3234,3238,3237,3241,3235,3239,3246,3222],"99":[3235,3207,3237,3207,3234,3219,3236,3219,3235,3239,3237,3241,3234,3238,3236,3240,3246,3225],"100":[3237,3207,3236,3207,3235,3219,3234,3219,3237,3241,3236,3240,3235,3239,3234,3238,3246,3225],"101":[3234,3205,3235,3205,3236,3217,3237,3217,3234,3238,3235,3239,3236,3240,3237,3241,3246,3223],"102":[3236,3207,3234,3207,3237,3219,3235,3219,3236,3240,3234,3238,3237,3241,3235,3239,3246,3225],"103":[3235,3204,3237,3204,3234,3216,3236,3216,3235,3239,3237,3241,3234,3238,3236,3240,3246,3222],"104":[3237,3206,3236,3206,3235,3218,3234,3218,3237,3241,3236,3240,3235,3239,3234,3238,3246,3224],"105":[3234,3209,3235,3209,3236,3221,3237,3221,3234,3238,3235,3239,3236,3240,3237,3241,3246,3227],"106":[3236,3205,3234,3205,3237,3217,3235,3217,3236,3240,3234,3238,3237,3241,3235,3239,3246,3223],"108":[3237,3207,3236,3207,3235,3219,3234,3219,3237,3241,3236,3240,3235,3239,3234,3238,3246,3225],"109":[3234,3206,3235,3206,3236,3218,3237,3218,3234,3238,3235,3239,3236,3240,3237,3241,3246,3224],"110":[3236,3204,3234,3204,3237,3216,3235,3216,3236,3240,3234,3238,3237,3241,3235,3239,3246,3222],"111":[3235,3206,3237,3206,3234,3218,3236,3218,3235,3239,3237,3241,3234,3238,3236,3240,3246,3224],"112":[3237,3204,3236,3204,3235,3216,3234,3216,3237,3241,3236,3240,3235,3239,3234,3238,3246,3222],"113":[3234,3207,3235,3207,3236,3219,3237,3219,3234,3238,3235,3239,3236,3240,3237,3241,3246,3225],"114":[3236,3206,3234,3206,3237,3218,3235,3218,3236,3240,3234,3238,3237,3241,3235,3239,3246,3224],"115":[3235,3205,3237,3205,3234,3217,3236,3217,3235,3239,3237,3241,3234,3238,3236,3240,3246,3223],"116":[3237,3207,3236,3207,3235,3219,3234,3219,3237,3241,3236,3240,3235,3239,3234,3238,3246,3225],"118":[3236,3208,3234,3208,3237,3220,3235,3220,3236,3240,3234,3238,3237,3241,3235,3239,3246,3226]};
 const materialCounts = [8,10,12,15,16,10,20,15,20,8,20,12,24,16,24,24,12,10];
 
 // Resolve the declared item against its existing definition before checking the slot.
@@ -641,14 +644,17 @@ async function validateInternalHeartMaterials() {
   const {records:claims, ...header} = JSON.parse(proofBytes);
   const firstBytes = await requiredMaterialsFile(firstMaterialsProof);
   const {records:firstClaims, ...firstHeader} = JSON.parse(firstBytes);
-  exact(scope, {schemaVersion:1, scope:firstMaterialsScope}, 'Heart Fetter LevelUpMaterials scope mismatch');
+  const secondBytes = await requiredMaterialsFile(secondMaterialsProof);
+  const {records:secondClaims, ...secondHeader} = JSON.parse(secondBytes);
+  exact(scope, {schemaVersion:1, scope:secondMaterialsScope}, 'Heart Fetter LevelUpMaterials scope mismatch');
   check(Array.isArray(rows), 'Heart Fetter LevelUpMaterials endpoint set or order mismatch');
 
   const pilot = rows.slice(0,5);
   const pilotTable = approved.map((entry, i) => [...entry, fkPath, i]);
   const tuples = materialTuples(pilot, claims, endpoints, pilotTable, materialItems, materialsProof, '');
-  const first = materialTuples(rows.slice(5), firstClaims, endpoints, first50Table,
+  const first = materialTuples(rows.slice(5,55), firstClaims, endpoints, first50Table,
     firstMaterialItems, firstMaterialsProof, 'First 50 ');
+  const second = materialTuples(rows.slice(55), secondClaims, endpoints, second50Table, secondMaterialItems, secondMaterialsProof, 'Second 50 ');
   check(new Set(rows.map(row => row.heroId)).size === rows.length,
     'First 50 Heart Fetter LevelUpMaterials endpoint set or order mismatch');
   check(new Set(tuples.map(tuple => tuple[8])).size === 18 &&
@@ -660,7 +666,9 @@ async function validateInternalHeartMaterials() {
   check(first.length === 900 && Buffer.byteLength(JSON.stringify(first)) === 31667 &&
     sha(first) === '2c5daaf31f332b80905a10e421560a63a7c66a8253bd657be8d70951d3709aea',
     'First 50 Heart Fetter LevelUpMaterials ordered tuple mismatch');
+  check(second.length === 900 && Buffer.byteLength(JSON.stringify(second)) === 33395 && sha(second) === 'd5730e56252f9ac0b49e15af4f4d077c14a648d93366a76d805161bd6126e99a', 'Second 50 Heart Fetter LevelUpMaterials ordered tuple mismatch');
   checkMaterialHeader(header);
+  exact(secondHeader, header, 'Second 50 Heart Fetter LevelUpMaterials source pins mismatch');
   exact(firstHeader, header, 'First 50 Heart Fetter LevelUpMaterials source pins mismatch');
   const extraPins = [
     '17e40cfe10b5aea9ab57411ca26faa372fb45e3a401e3dab593553ffd30001a7',
@@ -679,10 +687,14 @@ async function validateInternalHeartMaterials() {
     'Heart Fetter LevelUpMaterials owner bytes mismatch');
   check(hashBytes(firstBytes) === 'd6e4bb78f29a21acc20c0bde43913a5f0a23e39e934adfe124a51b6967a18672',
     'First 50 Heart Fetter LevelUpMaterials evidence bytes mismatch');
-  check(hashBytes(ownerBytes) === '27426f31962e09e25eb59a8964fafe9f2ab3f920ff102e60c3de5b35e2bd10c0',
+  const firstRestored = JSON.stringify({schemaVersion:1, scope:firstMaterialsScope, records:rows.slice(0,55)}, null, 2)+'\n';
+  check(Buffer.byteLength(firstRestored) === 274328 && hashBytes(firstRestored) === '27426f31962e09e25eb59a8964fafe9f2ab3f920ff102e60c3de5b35e2bd10c0',
     'First 50 Heart Fetter LevelUpMaterials owner bytes mismatch');
+  check(hashBytes(secondBytes) === '213d80e7c95809fe3a5dff453a4efa72e42551bae033bfe3c5e7b3c18bcc1a98', 'Second 50 Heart Fetter LevelUpMaterials evidence bytes mismatch');
+  check(hashBytes(ownerBytes) === '98edead49fb416bd8d66902249894766ff11b875da9012cc0deb67d31fc5b849', 'Second 50 Heart Fetter LevelUpMaterials owner bytes mismatch');
   console.log('Heroes 3/4/5/7/9 Heart Fetter internal LevelUpMaterials: PASS (5 Heart Fetter endpoints; 90 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)');
   console.log('Heroes 6/8/10–14/17–36/38–45/47–49/51–62 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)');
+  console.log('Heroes 63–67/69–83/85–88/91–106/108–116/118 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
