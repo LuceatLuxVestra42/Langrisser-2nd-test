@@ -1,6 +1,11 @@
-import { lianaFetterInput } from './lance-fetter-gold.mjs';
+import { lianaFetterInput, heartDetails, readLanceFetterSource } from './lance-fetter-gold.mjs';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { validateHero15HeartFetterRawDetailsData } from './validate-hero15-heart-fetter-raw-details.mjs';
 const read=async p=>lianaFetterInput(p, JSON.parse(await readFile(p,'utf8')));
 const [evidence,canonical,references,conditions]=await Promise.all([read('evidence/source/bonds/hero15-heart-fetter-raw-details.v1.json'),read('canonical/hero-heart-fetter-raw-details.v1.json'),read('canonical/hero-fetter-references.v1.json'),read('canonical/hero-heart-fetter-raw-conditions.v1.json')]);
@@ -11,3 +16,88 @@ const cases=[
 ];
 for(const [mutate,label] of cases){const d=fresh();mutate(d);assert.throws(()=>validateHero15HeartFetterRawDetailsData(d),undefined,`must reject ${label}`);}
 console.log(`Hero 15 Heart Fetter detail negative controls: PASS (${cases.length})`);
+
+const gold = 'evidence/source/bonds/hero3-4-5-7-9-heart-fetter-levelup-gold-raw.v1.json';
+const fk = 'evidence/source/bonds/hero3-4-5-7-9-fetter-1-3-levelup-materials-raw.v1.json';
+const raw = async path => JSON.parse(await readFile(path, 'utf8'));
+const owner = await raw(heartDetails), proof = await raw(gold), links = await raw(fk);
+const {internalLevelUpGold, ...legacy} = owner;
+const pretty = doc => JSON.stringify(doc, null, 2) + '\n';
+const digest = text => createHash('sha256').update(text).digest('hex');
+assert.equal(internalLevelUpGold.records.length, 5);
+assert.equal(Buffer.byteLength(pretty(legacy)), 4796);
+assert.equal(digest(pretty(legacy)), 'b50c2cda2723860cb3d8a12d3e9f93b97a71d08d2387932de159220947230ea4');
+assert.deepEqual(canonical, lianaFetterInput(heartDetails, legacy));
+assert.equal(Object.hasOwn(canonical, 'internalLevelUpGold'), false);
+assert.equal(digest(JSON.stringify(canonical)), '01b75fb84a511e1335c0a5537f09d347dbd7ee98730d5f5e2a7e5467c79b9144');
+const lance = await readLanceFetterSource(raw);
+assert.deepEqual(lance, await readLanceFetterSource(path => path === heartDetails ? legacy : raw(path)));
+assert.equal(digest(JSON.stringify(lance)), '66071f6ee6c51d46921ca6ecaedde3f14ff9e863e6ba4c84261dd6de400bc615');
+
+const cwd = await mkdtemp(join(tmpdir(), 'heart-fetter-gold-'));
+const cli = fileURLToPath(new URL('./validate-hero15-heart-fetter-raw-details.mjs', import.meta.url));
+const oldPass = 'Hero 15 Heart Fetter raw details: PASS (ID 15; six non-duplicate raw fields; Type 7 remains MANUAL_REVIEW)\n';
+const goldPass = 'Heroes 3/4/5/7/9 Heart Fetter internal LevelUpGold: PASS (5 Heart Fetter endpoints; 45 ordered raw values; no publication)\n';
+function verify(args, stdout, diagnostic = '') {
+  const result = spawnSync(process.execPath, args, {cwd, encoding:'utf8'});
+  assert.ifError(result.error);
+  assert.equal(result.status, diagnostic ? 1 : 0, result.stderr || diagnostic);
+  assert.equal(result.stderr, diagnostic ? diagnostic+'\n' : '');
+  assert.equal(result.stdout, stdout);
+}
+const failures = [
+  ['Hero 3 Heart Fetter 3 LevelUpGold frozen physical row mismatch', (_, claims) => {
+    claims[0].sourceRecordLocator = claims[1].sourceRecordLocator;
+  }],
+  ['Hero 3 Heart Fetter 3 LevelUpGold endpoint namespace mismatch', rows => {
+    rows[0].endpointNamespace = 'ConfigDataHeroFetterInfo.ID';
+  }],
+  ['Hero 5 Heart Fetter 5 LevelUpGold ordered source values mismatch', (rows, claims) => {
+    const values = rows[2].LevelUpGold;
+    [values[0], values[1]] = [values[1], values[0]];
+    [claims[2].values[0].rawGold, claims[2].values[1].rawGold] = values;
+  }],
+  ['Heart Fetter LevelUpGold endpoint set or order mismatch', rows => {
+    rows[4] = structuredClone(rows[3]);
+  }],
+  ['Hero 3 Heart Fetter 3 LevelUpGold HeroInfo FK mismatch', (_, __, source) => {
+    source.heroInfo[0].HeroInformation_ID = source.heroInfo[1].HeroInformation_ID;
+  }],
+  ['Hero 3 Heart Fetter 3 LevelUpGold HeroHeartFetterId attribution mismatch', (_, claims) => {
+    claims[0].heartFetterReference = structuredClone(claims[1].heartFetterReference);
+  }],
+  ['Hero 3 Heart Fetter 3 LevelUpGold owner attribution mismatch', rows => {
+    rows[0].provenance = rows[1].provenance;
+  }],
+];
+try {
+  for (const path of [heartDetails, gold, fk, 'canonical/hero-identities.v1.json',
+    'evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json',
+    'evidence/source/bonds/hero15-heart-fetter-raw-details.v1.json', 'canonical/hero-fetter-references.v1.json',
+    'canonical/hero-heart-fetter-raw-conditions.v1.json', 'evidence/source/bonds/hero15-heart-fetter-raw-conditions.v1.json',
+    'evidence/source/bonds/hero16-heart-fetter-raw-conditions.v1.json']) {
+    const dest = join(cwd, path);
+    await mkdir(dirname(dest), {recursive:true});
+    await copyFile(path, dest);
+  }
+  verify([cli], oldPass + goldPass);
+  for (const [diagnostic, mutate] of failures) {
+    const d = structuredClone(owner), e = structuredClone(proof), f = structuredClone(links);
+    mutate(d.internalLevelUpGold.records, e.records, f);
+    for (const [path, doc] of [[heartDetails,d], [gold,e], [fk,f]]) {
+      await writeFile(join(cwd, path), pretty(doc));
+    }
+    verify([cli], oldPass, diagnostic);
+  }
+  // The imported legacy entry point must not require or publish the internal claims.
+  await rm(join(cwd, gold));
+  verify(['--input-type=module', '-e', `
+    import assert from 'node:assert/strict';
+    import { validateHero15HeartFetterRawDetails } from ${JSON.stringify(new URL('./validate-hero15-heart-fetter-raw-details.mjs', import.meta.url).href)};
+    assert.deepEqual(await validateHero15HeartFetterRawDetails(), {
+      endpoints:1, fields:6, existingRawConditionRows:4, conditionType7Meaning:'MANUAL_REVIEW', publication:false
+    });
+  `], oldPass);
+} finally {
+  await rm(cwd, {recursive:true, force:true});
+}
