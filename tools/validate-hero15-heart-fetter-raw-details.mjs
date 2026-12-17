@@ -456,12 +456,18 @@ async function validateInternalHeartGold() {
 // These expectations come from the frozen Heart arrays, independently of both new files.
 const materialsPath = 'canonical/hero-heart-fetter-levelup-materials-raw-internal.v1.json';
 const materialsProof = 'evidence/source/bonds/hero3-4-5-7-9-heart-fetter-levelup-materials-raw.v1.json';
+const firstMaterialsProof = 'evidence/source/bonds/hero6-to-62-selected50-heart-fetter-levelup-materials-raw.v1.json';
+const pilotScope = 'Internal Heart Fetter LevelUpMaterials for Heroes 3, 4, 5, 7, and 9.';
+const firstMaterialsScope = pilotScope+' Includes Heroes 6, 8, 10–14, 17–36, 38–45, 47–49, and 51–62.';
 const relationPath = 'canonical/hero-fetter-material-relations.v1.json';
 const ordinaryPath = 'canonical/hero-fetter-levelup-materials-raw-internal.v1.json';
 const itemSources = [
   'evidence/source/bonds/hero15-fetter-material-relations.v1.json',
   'evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json',
   'evidence/source/bonds/hero3-7-10-12-21-fetter-4-5-levelup-materials-raw.v1.json',
+  'evidence/source/bonds/hero6-to-99286-selected33-fetter-4-5-levelup-materials-raw.v1.json',
+  'evidence/source/bonds/hero8-to-99285-selected45-fetter-4-5-levelup-materials-raw.v1.json',
+  'evidence/source/bonds/hero11-to-99186-selected50-fetter-4-5-levelup-materials-raw.v1.json',
 ];
 const materialItems = {
   3: [3235,3208,3237,3208,3234,3220,3236,3220,3235,3239,3237,3241,3234,3238,3236,3240,3246,3226],
@@ -469,6 +475,58 @@ const materialItems = {
   5: [3234,3206,3235,3206,3236,3218,3237,3218,3234,3238,3235,3239,3236,3240,3237,3241,3246,3224],
   7: [3235,3208,3237,3208,3234,3220,3236,3220,3235,3239,3237,3241,3234,3238,3236,3240,3246,3226],
   9: [3234,3204,3235,3204,3236,3216,3237,3216,3234,3238,3235,3239,3236,3240,3237,3241,3246,3222],
+};
+const firstMaterialItems = {
+  6: [3236,3205,3234,3205,3237,3217,3235,3217,3236,3240,3234,3238,3237,3241,3235,3239,3246,3223],
+  8: [3237,3207,3236,3207,3235,3219,3234,3219,3237,3241,3236,3240,3235,3239,3234,3238,3246,3225],
+  10: [3236,3208,3234,3208,3237,3220,3235,3220,3236,3240,3234,3238,3237,3241,3235,3239,3246,3226],
+  11: [3235,3209,3237,3209,3234,3221,3236,3221,3235,3239,3237,3241,3234,3238,3236,3240,3246,3227],
+  12: [3237,3208,3236,3208,3235,3220,3234,3220,3237,3241,3236,3240,3235,3239,3234,3238,3246,3226],
+  13: [3234,3207,3235,3207,3236,3219,3237,3219,3234,3238,3235,3239,3236,3240,3237,3241,3246,3225],
+  14: [3236,3209,3234,3209,3237,3221,3235,3221,3236,3240,3234,3238,3237,3241,3235,3239,3246,3227],
+  17: [3234,3207,3235,3207,3236,3219,3237,3219,3234,3238,3235,3239,3236,3240,3237,3241,3246,3225],
+  18: [3236,3207,3234,3207,3237,3219,3235,3219,3236,3240,3234,3238,3237,3241,3235,3239,3246,3225],
+  19: [3235,3204,3237,3204,3234,3216,3236,3216,3235,3239,3237,3241,3234,3238,3236,3240,3246,3222],
+  20: [3237,3205,3236,3205,3235,3217,3234,3217,3237,3241,3236,3240,3235,3239,3234,3238,3246,3223],
+  21: [3234,3208,3235,3208,3236,3220,3237,3220,3234,3238,3235,3239,3236,3240,3237,3241,3246,3226],
+  22: [3236,3207,3234,3207,3237,3219,3235,3219,3236,3240,3234,3238,3237,3241,3235,3239,3246,3225],
+  23: [3235,3209,3237,3209,3234,3221,3236,3221,3235,3239,3237,3241,3234,3238,3236,3240,3246,3227],
+  24: [3237,3205,3236,3205,3235,3217,3234,3217,3237,3241,3236,3240,3235,3239,3234,3238,3246,3223],
+  25: [3234,3204,3235,3204,3236,3216,3237,3216,3234,3238,3235,3239,3236,3240,3237,3241,3246,3222],
+  26: [3236,3204,3234,3204,3237,3216,3235,3216,3236,3240,3234,3238,3237,3241,3235,3239,3246,3222],
+  27: [3235,3209,3237,3209,3234,3221,3236,3221,3235,3239,3237,3241,3234,3238,3236,3240,3246,3227],
+  28: [3237,3209,3236,3209,3235,3221,3234,3221,3237,3241,3236,3240,3235,3239,3234,3238,3246,3227],
+  29: [3234,3206,3235,3206,3236,3218,3237,3218,3234,3238,3235,3239,3236,3240,3237,3241,3246,3224],
+  30: [3236,3207,3234,3207,3237,3219,3235,3219,3236,3240,3234,3238,3237,3241,3235,3239,3246,3225],
+  31: [3235,3206,3237,3206,3234,3218,3236,3218,3235,3239,3237,3241,3234,3238,3236,3240,3246,3224],
+  32: [3237,3205,3236,3205,3235,3217,3234,3217,3237,3241,3236,3240,3235,3239,3234,3238,3246,3223],
+  33: [3234,3209,3235,3209,3236,3221,3237,3221,3234,3238,3235,3239,3236,3240,3237,3241,3246,3227],
+  34: [3236,3208,3234,3208,3237,3220,3235,3220,3236,3240,3234,3238,3237,3241,3235,3239,3246,3226],
+  35: [3235,3207,3237,3207,3234,3219,3236,3219,3235,3239,3237,3241,3234,3238,3236,3240,3246,3225],
+  36: [3237,3209,3236,3209,3235,3221,3234,3221,3237,3241,3236,3240,3235,3239,3234,3238,3246,3227],
+  38: [3236,3205,3234,3205,3237,3217,3235,3217,3236,3240,3234,3238,3237,3241,3235,3239,3246,3223],
+  39: [3235,3204,3237,3204,3234,3216,3236,3216,3235,3239,3237,3241,3234,3238,3236,3240,3246,3222],
+  40: [3237,3208,3236,3208,3235,3220,3234,3220,3237,3241,3236,3240,3235,3239,3234,3238,3246,3226],
+  41: [3234,3204,3235,3204,3236,3216,3237,3216,3234,3238,3235,3239,3236,3240,3237,3241,3246,3222],
+  42: [3236,3205,3234,3205,3237,3217,3235,3217,3236,3240,3234,3238,3237,3241,3235,3239,3246,3223],
+  43: [3235,3206,3237,3206,3234,3218,3236,3218,3235,3239,3237,3241,3234,3238,3236,3240,3246,3224],
+  44: [3237,3205,3236,3205,3235,3217,3234,3217,3237,3241,3236,3240,3235,3239,3234,3238,3246,3223],
+  45: [3234,3204,3235,3204,3236,3216,3237,3216,3234,3238,3235,3239,3236,3240,3237,3241,3246,3222],
+  47: [3235,3205,3237,3205,3234,3217,3236,3217,3235,3239,3237,3241,3234,3238,3236,3240,3246,3223],
+  48: [3237,3208,3236,3208,3235,3220,3234,3220,3237,3241,3236,3240,3235,3239,3234,3238,3246,3226],
+  49: [3234,3209,3235,3209,3236,3221,3237,3221,3234,3238,3235,3239,3236,3240,3237,3241,3246,3227],
+  51: [3235,3206,3237,3206,3234,3218,3236,3218,3235,3239,3237,3241,3234,3238,3236,3240,3246,3224],
+  52: [3237,3204,3236,3204,3235,3216,3234,3216,3237,3241,3236,3240,3235,3239,3234,3238,3246,3222],
+  53: [3234,3205,3235,3205,3236,3217,3237,3217,3234,3238,3235,3239,3236,3240,3237,3241,3246,3223],
+  54: [3236,3206,3234,3206,3237,3218,3235,3218,3236,3240,3234,3238,3237,3241,3235,3239,3246,3224],
+  55: [3235,3209,3237,3209,3234,3221,3236,3221,3235,3239,3237,3241,3234,3238,3236,3240,3246,3227],
+  56: [3237,3207,3236,3207,3235,3219,3234,3219,3237,3241,3236,3240,3235,3239,3234,3238,3246,3225],
+  57: [3234,3206,3235,3206,3236,3218,3237,3218,3234,3238,3235,3239,3236,3240,3237,3241,3246,3224],
+  58: [3236,3208,3234,3208,3237,3220,3235,3220,3236,3240,3234,3238,3237,3241,3235,3239,3246,3226],
+  59: [3235,3207,3237,3207,3234,3219,3236,3219,3235,3239,3237,3241,3234,3238,3236,3240,3246,3225],
+  60: [3237,3208,3236,3208,3235,3220,3234,3220,3237,3241,3236,3240,3235,3239,3234,3238,3246,3226],
+  61: [3234,3207,3235,3207,3236,3219,3237,3219,3234,3238,3235,3239,3236,3240,3237,3241,3246,3225],
+  62: [3236,3208,3234,3208,3237,3220,3235,3220,3236,3240,3234,3238,3237,3241,3235,3239,3246,3226],
 };
 const materialCounts = [8,10,12,15,16,10,20,15,20,8,20,12,24,16,24,24,12,10];
 
@@ -484,6 +542,9 @@ function materialEndpoints(relations, ordinary, sources) {
     [3241,432,16], [3246,437,17],
     [3204,395,0,1], [3208,399,5,2,0], [3216,407,2,1], [3220,411,7,2,2],
     [3222,413,3,1], [3226,417,8,2,3],
+    [3205,396,10,3,0], [3217,408,12,3,2], [3223,414,13,3,3],
+    [3207,398,15,4,0], [3219,410,17,4,2], [3225,416,18,4,3],
+    [3209,400,20,5,0], [3221,412,22,5,2], [3227,418,23,5,3],
   ]) {
     const identity = {itemType:6, itemId, endpointNamespace};
     if (file === 0) {
@@ -514,34 +575,25 @@ async function requiredMaterialsFile(path) {
   }
 }
 
-async function validateInternalHeartMaterials() {
-  const ownerBytes = await requiredMaterialsFile(materialsPath);
-  const proofBytes = await requiredMaterialsFile(materialsProof);
-  const [relationBytes, ordinaryBytes, ...sources] = await Promise.all(
-    [relationPath, ordinaryPath, ...itemSources].map(path => readFile(path)));
-  const endpoints = materialEndpoints(JSON.parse(relationBytes), JSON.parse(ordinaryBytes),
-    sources.map(bytes => JSON.parse(bytes)));
-  const {records:rows, ...scope} = JSON.parse(ownerBytes);
-  const {records:claims, ...header} = JSON.parse(proofBytes);
-  exact(scope, {schemaVersion:1, scope:'Internal Heart Fetter LevelUpMaterials for Heroes 3, 4, 5, 7, and 9.'},
-    'Heart Fetter LevelUpMaterials scope mismatch');
+function materialTuples(rows, claims, endpoints, table, items, proofPath, prefix) {
   for (const list of [rows, claims]) {
-    exact(Array.isArray(list) && list.map(r => r?.heroId), approved.map(([h]) => h),
-      'Heart Fetter LevelUpMaterials endpoint set or order mismatch');
+    exact(Array.isArray(list) && list.map(r => r?.heroId), table.map(([h]) => h),
+      prefix+'Heart Fetter LevelUpMaterials endpoint set or order mismatch');
   }
 
   // The native gold check has already verified registration, FK provenance and primary rows.
   const slots = [];
-  for (const [i, [heroId, , heroInformationId, ir, endpointId, physical]] of approved.entries()) {
+  for (const [i, [heroId, , heroInformationId, ir, endpointId, physical, sourcePath, sourceIndex]] of table.entries()) {
     const label = 'Hero '+heroId+' Heart Fetter '+endpointId+' LevelUpMaterials ';
     const row = rows[i], claim = claims[i];
     const loc = 'data/configdata/ConfigDataHeroHeartFetterInfo.json#/'+physical;
     check(row.sourceRecordLocator === loc && claim.sourceRecordLocator === loc, label+'frozen physical row mismatch');
     const identity = {heroId, heroInformationId, endpointId, endpointNamespace:namespace,
       sourceRecordLocator:loc, sourceField:'ConfigDataHeroHeartFetterInfo.LevelUpMaterials'};
-    exact(row, {...identity, provenance:materialsProof+'#/records/'+i, LevelUpMaterials:row.LevelUpMaterials},
+    exact(row, {...identity, provenance:proofPath+'#/records/'+i, LevelUpMaterials:row.LevelUpMaterials},
       label+'owner attribution mismatch');
-    exact(claim, {...identity, heroInfoProvenance:fkPath+'#/heroInfo/'+i, heroInformationRecordIndex:ir,
+    const heroInfoProvenance = sourcePath+'#/heroInfo/'+sourceIndex;
+    exact(claim, {...identity, heroInfoProvenance, heroInformationRecordIndex:ir,
       heartFetterReference:{sourceLocator:'data/configdata/ConfigDataHeroInformationInfo.json#/'+ir+'/HeroHeartFetterId',
         rawValue:endpointId}, LevelUpMaterials:claim.LevelUpMaterials}, label+'source attribution mismatch');
     for (const list of [row.LevelUpMaterials, claim.LevelUpMaterials]) {
@@ -556,7 +608,7 @@ async function validateInternalHeartMaterials() {
         source.itemRecordIndex === endpoints.get(source.ItemId)?.physical &&
         Number.isInteger(source.itemRecordIndex), label+'ItemInfo owner attribution mismatch');
       slots.push({label, entry, source, tuple:[heroId, heroInformationId, ir, endpointId, physical, j],
-        expected:[2+Math.floor(j/2), 6, materialItems[heroId][j]], itemRow:target.physical});
+        expected:[2+Math.floor(j/2), 6, items[heroId][j]], itemRow:target.physical});
     }
   }
   for (const {label, entry, source, expected} of slots) {
@@ -569,20 +621,68 @@ async function validateInternalHeartMaterials() {
       label+'source count mismatch');
     return [...tuple, entry.Level, entry.ItemType, entry.ItemId, entry.Count, itemRow];
   });
-  check(tuples.length === 90 && Buffer.byteLength(JSON.stringify(tuples)) === 2741 &&
-    sha(tuples) === '4fc1266caff4d5cf92434b6355b14b1a848259f038d7d4aa93b611beecad321e',
-    'Heart Fetter LevelUpMaterials ordered tuple mismatch');
+  return tuples;
+}
+
+function checkMaterialHeader(header) {
   check(header.sourceFiles?.['ConfigDataHeroHeartFetterInfo.json']?.sha256 === SOURCE_HASH &&
     header.sourceFiles?.['ConfigDataItemInfo.json']?.sha256 === '99a037c766aeb9f1342f8033897d6786b88060126495fd201c0db1fcac761683',
     'Heart Fetter LevelUpMaterials source pins mismatch');
+}
+
+async function validateInternalHeartMaterials() {
+  const ownerBytes = await requiredMaterialsFile(materialsPath);
+  const proofBytes = await requiredMaterialsFile(materialsProof);
+  const [relationBytes, ordinaryBytes, ...sources] = await Promise.all(
+    [relationPath, ordinaryPath, ...itemSources].map(path => readFile(path)));
+  const endpoints = materialEndpoints(JSON.parse(relationBytes), JSON.parse(ordinaryBytes),
+    sources.map(bytes => JSON.parse(bytes)));
+  const {records:rows, ...scope} = JSON.parse(ownerBytes);
+  const {records:claims, ...header} = JSON.parse(proofBytes);
+  const firstBytes = await requiredMaterialsFile(firstMaterialsProof);
+  const {records:firstClaims, ...firstHeader} = JSON.parse(firstBytes);
+  exact(scope, {schemaVersion:1, scope:firstMaterialsScope}, 'Heart Fetter LevelUpMaterials scope mismatch');
+  check(Array.isArray(rows), 'Heart Fetter LevelUpMaterials endpoint set or order mismatch');
+
+  const pilot = rows.slice(0,5);
+  const pilotTable = approved.map((entry, i) => [...entry, fkPath, i]);
+  const tuples = materialTuples(pilot, claims, endpoints, pilotTable, materialItems, materialsProof, '');
+  const first = materialTuples(rows.slice(5), firstClaims, endpoints, first50Table,
+    firstMaterialItems, firstMaterialsProof, 'First 50 ');
+  check(new Set(rows.map(row => row.heroId)).size === rows.length,
+    'First 50 Heart Fetter LevelUpMaterials endpoint set or order mismatch');
+  check(new Set(tuples.map(tuple => tuple[8])).size === 18 &&
+    new Set(first.map(tuple => tuple[8])).size === endpoints.size && endpoints.size === 27,
+    'Heart Fetter LevelUpMaterials item set mismatch');
+  check(tuples.length === 90 && Buffer.byteLength(JSON.stringify(tuples)) === 2741 &&
+    sha(tuples) === '4fc1266caff4d5cf92434b6355b14b1a848259f038d7d4aa93b611beecad321e',
+    'Heart Fetter LevelUpMaterials ordered tuple mismatch');
+  check(first.length === 900 && Buffer.byteLength(JSON.stringify(first)) === 31667 &&
+    sha(first) === '2c5daaf31f332b80905a10e421560a63a7c66a8253bd657be8d70951d3709aea',
+    'First 50 Heart Fetter LevelUpMaterials ordered tuple mismatch');
+  checkMaterialHeader(header);
+  exact(firstHeader, header, 'First 50 Heart Fetter LevelUpMaterials source pins mismatch');
+  const extraPins = [
+    '17e40cfe10b5aea9ab57411ca26faa372fb45e3a401e3dab593553ffd30001a7',
+    '302fda652cabb1606b7540bf56b1d2b6b14d0beda0a1c4af0e1c0d287236a503',
+    '692358b52210b0bb133d305122637f1edef6aa72ab290eb0ed425ac401601acd',
+  ];
+  exact(sources.slice(3).map(hashBytes), extraPins, 'First 50 Heart Fetter ItemInfo evidence bytes mismatch');
   check(hashBytes(relationBytes) === 'd41733f8445e98c113f836ca27fba3b65b96ab4ed0854ed16e48b470fcaf9d8c' &&
     hashBytes(ordinaryBytes) === 'ff5906d92e9bd78277435342afd640e6a231d18f12e41357fda1cf9f0e8e4640',
     'Heart Fetter LevelUpMaterials ItemInfo authority bytes mismatch');
   check(hashBytes(proofBytes) === '937feee1bdd70639a65b0ed073ec62dece2bab16e6d530a46e2f6226c85b5228',
     'Heart Fetter LevelUpMaterials evidence bytes mismatch');
-  check(hashBytes(ownerBytes) === 'd9bbfe3100f8d053502c73fb29ccaf2395cb80d66c93727ee5c64a6205999f8d',
+  const restored = JSON.stringify({schemaVersion:1, scope:pilotScope, records:pilot}, null, 2)+'\n';
+  check(Buffer.byteLength(restored) === 24897 &&
+    hashBytes(restored) === 'd9bbfe3100f8d053502c73fb29ccaf2395cb80d66c93727ee5c64a6205999f8d',
     'Heart Fetter LevelUpMaterials owner bytes mismatch');
+  check(hashBytes(firstBytes) === 'd6e4bb78f29a21acc20c0bde43913a5f0a23e39e934adfe124a51b6967a18672',
+    'First 50 Heart Fetter LevelUpMaterials evidence bytes mismatch');
+  check(hashBytes(ownerBytes) === '27426f31962e09e25eb59a8964fafe9f2ab3f920ff102e60c3de5b35e2bd10c0',
+    'First 50 Heart Fetter LevelUpMaterials owner bytes mismatch');
   console.log('Heroes 3/4/5/7/9 Heart Fetter internal LevelUpMaterials: PASS (5 Heart Fetter endpoints; 90 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)');
+  console.log('Heroes 6/8/10–14/17–36/38–45/47–49/51–62 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
