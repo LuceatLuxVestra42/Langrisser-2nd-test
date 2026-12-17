@@ -1,4 +1,4 @@
-import { lianaFetterInput, heartDetails, readLanceFetterSource } from './lance-fetter-gold.mjs';
+import { lanceFetterEvidence, lianaFetterInput, heartDetails, readLanceFetterSource } from './lance-fetter-gold.mjs';
 import assert from 'node:assert/strict';
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -24,6 +24,7 @@ const secondMaterialsProof = 'evidence/source/bonds/hero63-to-118-selected50-hea
 const thirdMaterialsProof = 'evidence/source/bonds/hero119-to-99181-selected50-heart-fetter-levelup-materials-raw.v1.json';
 const fourthMaterialsProof = 'evidence/source/bonds/hero99182-to-99232-selected50-heart-fetter-levelup-materials-raw.v1.json';
 const fifthMaterialsProof = 'evidence/source/bonds/hero99233-to-99283-selected50-heart-fetter-levelup-materials-raw.v1.json';
+const lanceMaterialsProof = 'evidence/source/bonds/hero16-heart-fetter-levelup-materials-raw.v1.json';
 const sharedMaterialsProof = 'evidence/source/bonds/hero1-to-99248-shared6-heart-fetter-levelup-materials-raw.v1.json';
 const finalMaterialsProof = 'evidence/source/bonds/hero99284-99287-heart-fetter-levelup-materials-raw.v1.json';
 const materialsPath = 'canonical/hero-heart-fetter-levelup-materials-raw-internal.v1.json';
@@ -102,7 +103,7 @@ try {
     'evidence/source/bonds/hero6-to-99286-selected33-fetter-4-5-levelup-materials-raw.v1.json',
     'evidence/source/bonds/hero8-to-99285-selected45-fetter-4-5-levelup-materials-raw.v1.json',
     'evidence/source/bonds/hero11-to-99186-selected50-fetter-4-5-levelup-materials-raw.v1.json',
-    sharedMaterialsProof, finalMaterialsProof, fifthMaterialsProof, fourthMaterialsProof, thirdMaterialsProof, secondMaterialsProof, firstMaterialsProof, materialsPath, materialsProof, 'canonical/hero-fetter-material-relations.v1.json',
+    lanceFetterEvidence, lanceMaterialsProof, sharedMaterialsProof, finalMaterialsProof, fifthMaterialsProof, fourthMaterialsProof, thirdMaterialsProof, secondMaterialsProof, firstMaterialsProof, materialsPath, materialsProof, 'canonical/hero-fetter-material-relations.v1.json',
     'canonical/hero-fetter-levelup-materials-raw-internal.v1.json',
     'evidence/source/bonds/hero15-fetter-material-relations.v1.json',
     'evidence/source/bonds/hero16-fetter-74-75-levelup-materials-raw.v1.json',
@@ -124,7 +125,8 @@ try {
   const materialsPass = 'Heroes 3/4/5/7/9 Heart Fetter internal LevelUpMaterials: PASS (5 Heart Fetter endpoints; 90 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)\n';
   const firstMaterialsPass = 'Heroes 6/8/10–14/17–36/38–45/47–49/51–62 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n';
   verify([cli], goldOutput + materialsPass + firstMaterialsPass + "Heroes 63\u201367/69\u201383/85\u201388/91\u2013106/108\u2013116/118 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + 'Heroes 119–127/129–148/99161–99181 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n' + "Heroes 99182\u201399227/99229\u201399232 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + "Heroes 99233\u201399247/99249\u201399283 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + "Heroes 99284/99285/99286/99287 Heart Fetter internal LevelUpMaterials: PASS (4 Heart Fetter endpoints; 72 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)\n" +
-    "Heroes 1/37/84/89/99228/99248 Heart Fetter internal LevelUpMaterials: PASS (6 Heart Fetter endpoints; 108 ordered raw tuples; 21 reused ItemInfo endpoints; no publication)\n");
+    "Heroes 1/37/84/89/99228/99248 Heart Fetter internal LevelUpMaterials: PASS (6 Heart Fetter endpoints; 108 ordered raw tuples; 21 reused ItemInfo endpoints; no publication)\n" +
+    "Hero 16 Heart Fetter internal LevelUpMaterials: PASS (1 Heart Fetter endpoint; 18 ordered raw tuples; 12 reused ItemInfo endpoints; no publication)\n");
   for (const [diagnostic, mutate] of failures) {
     const d = structuredClone(owner), e = structuredClone(proof), f = structuredClone(links);
     mutate(d.internalLevelUpGold.records, e.records, f);
@@ -293,7 +295,42 @@ try {
     verify([cli], goldOutput, materialLabel+diagnostic);
   }
   for (const path of [materialsPath, materialsProof]) await copyFile(path, join(cwd, path));
-  for (const path of [materialsPath, materialsProof]) {
+  const lanceLabel = 'Hero 16 Heart Fetter 16 LevelUpMaterials ';
+  for (const [diagnostic, mutate] of [
+    ['frozen physical row mismatch', (_, claim) => {
+      claim.sourceRecordLocator = 'data/configdata/ConfigDataHeroHeartFetterInfo.json#/50';
+    }],
+    ['HeroInfo FK attribution mismatch', (_, claim) => {
+      claim.heroInformationId = 52;
+    }],
+    ['Gold evidence pointer mismatch', (_, claim) => {
+      claim.heroInfoProvenance = lanceFetterEvidence+'#/information';
+    }],
+    ['ordered source item mismatch', (row, claim) => {
+      for (const record of [row, claim]) {
+        const items = record.LevelUpMaterials;
+        [items[0], items[1]] = [items[1], items[0]];
+        for (const j of [0, 1]) {
+          items[j].sourceArrayIndex = j;
+          if (record === claim) items[j].sourceLocator = record.sourceRecordLocator+'/LevelUpMaterials/'+j;
+        }
+      }
+    }],
+    ['source count mismatch', (row, claim) => {
+      for (const record of [row, claim]) record.LevelUpMaterials[0].Count = 9;
+    }],
+    ['ItemInfo owner attribution mismatch', row => {
+      row.LevelUpMaterials[1].itemEndpointRef = 'canonical/hero-fetter-levelup-materials-raw-internal.v1.json#/itemEndpoints/2';
+    }],
+  ]) {
+    const d = await raw(materialsPath), e = await raw(lanceMaterialsProof);
+    mutate(d.records[265], e.records[0]);
+    await writeFile(join(cwd, materialsPath), pretty(d));
+    await writeFile(join(cwd, lanceMaterialsProof), pretty(e));
+    verify([cli], goldOutput, lanceLabel+diagnostic);
+  }
+  for (const path of [materialsPath, lanceMaterialsProof]) await copyFile(path, join(cwd, path));
+  for (const path of [materialsPath, materialsProof, lanceMaterialsProof, lanceFetterEvidence]) {
     await rm(join(cwd, path));
     verify([cli], goldOutput, 'Heart Fetter LevelUpMaterials missing '+path);
     await copyFile(path, join(cwd, path));
