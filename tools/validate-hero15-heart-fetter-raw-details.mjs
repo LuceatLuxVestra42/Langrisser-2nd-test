@@ -461,6 +461,7 @@ const secondMaterialsProof = 'evidence/source/bonds/hero63-to-118-selected50-hea
 const thirdMaterialsProof = 'evidence/source/bonds/hero119-to-99181-selected50-heart-fetter-levelup-materials-raw.v1.json';
 const fourthMaterialsProof = 'evidence/source/bonds/hero99182-to-99232-selected50-heart-fetter-levelup-materials-raw.v1.json';
 const fifthMaterialsProof = 'evidence/source/bonds/hero99233-to-99283-selected50-heart-fetter-levelup-materials-raw.v1.json';
+const sharedMaterialsProof = 'evidence/source/bonds/hero1-to-99248-shared6-heart-fetter-levelup-materials-raw.v1.json';
 const finalMaterialsProof = 'evidence/source/bonds/hero99284-99287-heart-fetter-levelup-materials-raw.v1.json';
 const pilotScope = 'Internal Heart Fetter LevelUpMaterials for Heroes 3, 4, 5, 7, and 9.';
 const firstMaterialsScope = pilotScope+' Includes Heroes 6, 8, 10–14, 17–36, 38–45, 47–49, and 51–62.';
@@ -469,6 +470,7 @@ const thirdMaterialsScope = secondMaterialsScope+' Includes Heroes 119–127, 12
 const fourthMaterialsScope = thirdMaterialsScope+' Includes Heroes 99182–99227 and 99229–99232.';
 const fifthMaterialsScope = fourthMaterialsScope+' Includes Heroes 99233–99247 and 99249–99283.';
 const finalMaterialsScope = fifthMaterialsScope+' Includes Heroes 99284–99287.';
+const sharedMaterialsScope = finalMaterialsScope+' Includes Heroes 1, 37, 84, 89, 99228, and 99248.';
 const relationPath = 'canonical/hero-fetter-material-relations.v1.json';
 const ordinaryPath = 'canonical/hero-fetter-levelup-materials-raw-internal.v1.json';
 const itemSources = [
@@ -639,6 +641,43 @@ function materialTuples(rows, claims, endpoints, table, items, proofPath, prefix
   return tuples;
 }
 
+const sharedMaterialItems = {
+  1: [3234, 3208, 3235, 3208, 3236, 3220, 3237, 3220, 3234, 3238, 3235, 3239, 3236, 3240, 3237, 3241, 3246, 3226],
+  37: [3234, 3204, 3235, 3204, 3236, 3216, 3237, 3216, 3234, 3238, 3235, 3239, 3236, 3240, 3237, 3241, 3246, 3222],
+  84: [3237, 3207, 3236, 3207, 3235, 3219, 3234, 3219, 3237, 3241, 3236, 3240, 3235, 3239, 3234, 3238, 3246, 3225],
+  89: [3234, 3206, 3235, 3206, 3236, 3218, 3237, 3218, 3234, 3238, 3235, 3239, 3236, 3240, 3237, 3241, 3246, 3224],
+  99228: [3237, 3208, 3236, 3208, 3235, 3220, 3234, 3220, 3237, 3241, 3236, 3240, 3235, 3239, 3234, 3238, 3246, 3226],
+  99248: [3237, 3207, 3236, 3207, 3235, 3219, 3234, 3219, 3237, 3241, 3236, 3240, 3235, 3239, 3234, 3238, 3246, 3225],
+};
+
+// sharedSources is checked against the registered HeroInfo FK and the gold proof above.
+// Only the primary owns materials. Both Information rows must point to the approved Heart.
+function sharedMaterialTuples(rows, claims, endpoints) {
+  const heroes = sharedSources.map(([id]) => id);
+  for (const list of [rows, claims]) {
+    exact(Array.isArray(list) && list.map(r => r?.heroId), heroes,
+      'Shared 6 Heart Fetter LevelUpMaterials endpoint set or order mismatch');
+  }
+  const reference = (index, rawValue) => ({
+    sourceLocator:'data/configdata/ConfigDataHeroInformationInfo.json#/'+index+'/HeroHeartFetterId',
+    rawValue,
+  });
+  const primaryClaims = [];
+  const table = sharedSources.map(([hero, hr, info, ir, peerId, pr, id, physical, fkIndex], i) => {
+    const label = 'Hero '+hero+' Heart Fetter '+id+' LevelUpMaterials ';
+    const {peer, ...claim} = claims[i];
+    exact([claim.heroInfoProvenance, rows[i].heroInformationId, claim.heroInformationId,
+      claim.heroInformationRecordIndex, claim.heartFetterReference],
+      [sharedFkPath+'#/heroInfo/'+fkIndex, info, info, ir, reference(ir, id)],
+      label+'primary HeroInformation attribution mismatch');
+    exact(peer, {heroInformationId:peerId, heroInformationRecordIndex:pr,
+      heartFetterReference:reference(pr, id)}, label+'peer HeroInformation attribution mismatch');
+    primaryClaims.push(claim);
+    return [hero, hr, info, ir, id, physical, sharedFkPath, fkIndex];
+  });
+  return materialTuples(rows, primaryClaims, endpoints, table, sharedMaterialItems, sharedMaterialsProof, 'Shared 6 ');
+}
+
 function checkMaterialHeader(header) {
   check(header.sourceFiles?.['ConfigDataHeroHeartFetterInfo.json']?.sha256 === SOURCE_HASH &&
     header.sourceFiles?.['ConfigDataItemInfo.json']?.sha256 === '99a037c766aeb9f1342f8033897d6786b88060126495fd201c0db1fcac761683',
@@ -666,7 +705,9 @@ async function validateInternalHeartMaterials() {
   const {records:fifthClaims, ...fifthHeader} = JSON.parse(fifthBytes);
   const finalBytes = await requiredMaterialsFile(finalMaterialsProof);
   const {records:finalClaims, ...finalHeader} = JSON.parse(finalBytes);
-  exact(scope, {schemaVersion:1, scope:finalMaterialsScope}, 'Heart Fetter LevelUpMaterials scope mismatch');
+  const sharedBytes = await requiredMaterialsFile(sharedMaterialsProof);
+  const {records:sharedClaims, ...sharedHeader} = JSON.parse(sharedBytes);
+  exact(scope, {schemaVersion:1, scope:sharedMaterialsScope}, 'Heart Fetter LevelUpMaterials scope mismatch');
   check(Array.isArray(rows), 'Heart Fetter LevelUpMaterials endpoint set or order mismatch');
 
   const pilot = rows.slice(0,5);
@@ -678,7 +719,8 @@ async function validateInternalHeartMaterials() {
   const third = materialTuples(rows.slice(105,155), thirdClaims, endpoints, third50Table, thirdMaterialItems, thirdMaterialsProof, 'Third 50 ');
   const fourth = materialTuples(rows.slice(155,205), fourthClaims, endpoints, fourth50Table, fourthMaterialItems, fourthMaterialsProof, 'Fourth 50 ');
   const fifth = materialTuples(rows.slice(205,255), fifthClaims, endpoints, fifth50Table, fifthMaterialItems, fifthMaterialsProof, 'Fifth 50 ');
-  const final = materialTuples(rows.slice(255), finalClaims, endpoints, final4Table, finalMaterialItems, finalMaterialsProof, 'Final 4 ');
+  const final = materialTuples(rows.slice(255,259), finalClaims, endpoints, final4Table, finalMaterialItems, finalMaterialsProof, 'Final 4 ');
+  const shared = sharedMaterialTuples(rows.slice(259), sharedClaims, endpoints);
   check(new Set(rows.map(row => row.heroId)).size === rows.length,
     'First 50 Heart Fetter LevelUpMaterials endpoint set or order mismatch');
   check(new Set(tuples.map(tuple => tuple[8])).size === 18 &&
@@ -695,7 +737,11 @@ async function validateInternalHeartMaterials() {
   check(fourth.length === 900 && Buffer.byteLength(JSON.stringify(fourth)) === 41801 && sha(fourth) === '58a876d596dce9c5365ab7e27f03026d48338e1add189b768e9956df4643059e', 'Fourth 50 Heart Fetter LevelUpMaterials ordered tuple mismatch');
   check(fifth.length === 900 && Buffer.byteLength(JSON.stringify(fifth)) === 41801 && sha(fifth) === 'c201441c69209ac1f696390fd5dd30a117d5f8c87b6c284971acca7cd0187cf6', 'Fifth 50 Heart Fetter LevelUpMaterials ordered tuple mismatch');
   check(final.length === 72 && Buffer.byteLength(JSON.stringify(final)) === 3345 && sha(final) === '817476f11a07d7a0f4e8d2767d8e1b67772adbbded2ed1c9d9005e20971ef83d' && new Set(final.map(t => t[8])).size === 18, 'Final 4 Heart Fetter LevelUpMaterials ordered tuple mismatch');
+  check(shared.length === 108 && Buffer.byteLength(JSON.stringify(shared)) === 4135 &&
+    sha(shared) === '8594c384d4f8540734087283cd9b492af35ab75cfb99097990c6b2a65d3dc883' &&
+    new Set(shared.map(t => t[8])).size === 21, 'Shared 6 Heart Fetter LevelUpMaterials ordered tuple mismatch');
   checkMaterialHeader(header);
+  exact(sharedHeader, header, 'Shared 6 Heart Fetter LevelUpMaterials source pins mismatch');
   exact(finalHeader, header, 'Final 4 Heart Fetter LevelUpMaterials source pins mismatch');
   exact(fifthHeader, header, 'Fifth 50 Heart Fetter LevelUpMaterials source pins mismatch');
   exact(fourthHeader, header, 'Fourth 50 Heart Fetter LevelUpMaterials source pins mismatch');
@@ -735,7 +781,13 @@ async function validateInternalHeartMaterials() {
   const fifthRestored = JSON.stringify({schemaVersion:1, scope:fifthMaterialsScope, records:rows.slice(0,255)}, null, 2)+'\n';
   check(Buffer.byteLength(fifthRestored) === 1274573 && hashBytes(fifthRestored) === 'c415162a764b4bda0e94d48bc262df2bd977f26e926100445f307de4a67e3fa9', 'Fifth 50 Heart Fetter LevelUpMaterials owner bytes mismatch');
   check(hashBytes(finalBytes) === '11b84461268b5a674bb47e67f810519296ce6a0d650c03bf52459d0fe7579d0f', 'Final 4 Heart Fetter LevelUpMaterials evidence bytes mismatch');
-  check(hashBytes(ownerBytes) === 'bb0dae0d00f1a6398e205a920faf7f8d0df669d262e9c8765ef5c7db27d9f9e0', 'Final 4 Heart Fetter LevelUpMaterials owner bytes mismatch');
+  const finalRestored = JSON.stringify({schemaVersion:1, scope:finalMaterialsScope, records:rows.slice(0,259)}, null, 2)+'\n';
+  check(Buffer.byteLength(finalRestored) === 1294595 &&
+    hashBytes(finalRestored) === 'bb0dae0d00f1a6398e205a920faf7f8d0df669d262e9c8765ef5c7db27d9f9e0', 'Final 4 Heart Fetter LevelUpMaterials owner bytes mismatch');
+  check(hashBytes(sharedBytes) === '39c5381d06a2addac6bf624e876e00cdfa53d216ae2494bbd420c173406e593b',
+    'Shared 6 Heart Fetter LevelUpMaterials evidence bytes mismatch');
+  check(hashBytes(ownerBytes) === '2b9aaf88ea29ec39edcf254318c15edbf2af69a7d4259b4862e983e258f84d2c',
+    'Shared 6 Heart Fetter LevelUpMaterials owner bytes mismatch');
   console.log('Heroes 3/4/5/7/9 Heart Fetter internal LevelUpMaterials: PASS (5 Heart Fetter endpoints; 90 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)');
   console.log('Heroes 6/8/10–14/17–36/38–45/47–49/51–62 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)');
   console.log('Heroes 63–67/69–83/85–88/91–106/108–116/118 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)');
@@ -743,6 +795,7 @@ async function validateInternalHeartMaterials() {
   console.log('Heroes 99182–99227/99229–99232 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)');
   console.log('Heroes 99233–99247/99249–99283 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)');
   console.log('Heroes 99284/99285/99286/99287 Heart Fetter internal LevelUpMaterials: PASS (4 Heart Fetter endpoints; 72 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)');
+  console.log('Heroes 1/37/84/89/99228/99248 Heart Fetter internal LevelUpMaterials: PASS (6 Heart Fetter endpoints; 108 ordered raw tuples; 21 reused ItemInfo endpoints; no publication)');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
