@@ -5307,6 +5307,86 @@
           140000,
           200000
         ]
+      },
+      {
+        "heroId": 99284,
+        "heroInformationId": 99284,
+        "endpointId": 99284,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/282",
+        "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero99284-99287-heart-fetter-levelup-gold-raw.v1.json#/records/0",
+        "LevelUpGold": [
+          10000,
+          15000,
+          23000,
+          35000,
+          53000,
+          74000,
+          100000,
+          140000,
+          200000
+        ]
+      },
+      {
+        "heroId": 99285,
+        "heroInformationId": 99285,
+        "endpointId": 99285,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/283",
+        "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero99284-99287-heart-fetter-levelup-gold-raw.v1.json#/records/1",
+        "LevelUpGold": [
+          10000,
+          15000,
+          23000,
+          35000,
+          53000,
+          74000,
+          100000,
+          140000,
+          200000
+        ]
+      },
+      {
+        "heroId": 99286,
+        "heroInformationId": 99286,
+        "endpointId": 99286,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/284",
+        "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero99284-99287-heart-fetter-levelup-gold-raw.v1.json#/records/2",
+        "LevelUpGold": [
+          10000,
+          15000,
+          23000,
+          35000,
+          53000,
+          74000,
+          100000,
+          140000,
+          200000
+        ]
+      },
+      {
+        "heroId": 99287,
+        "heroInformationId": 99287,
+        "endpointId": 99287,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/285",
+        "sourceField": "ConfigDataHeroHeartFetterInfo.LevelUpGold",
+        "provenance": "evidence/source/bonds/hero99284-99287-heart-fetter-levelup-gold-raw.v1.json#/records/3",
+        "LevelUpGold": [
+          10000,
+          15000,
+          23000,
+          35000,
+          53000,
+          74000,
+          100000,
+          140000,
+          200000
+        ]
       }
     ]
   }
