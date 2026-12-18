@@ -8347,6 +8347,1371 @@
           ],
           "ShownSkillCount": 2
         }
+      },
+      {
+        "heroId": 99161,
+        "endpointId": 99161,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/159",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/135",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99162,
+        "endpointId": 99162,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/160",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/136",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99163,
+        "endpointId": 99163,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/161",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/137",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99164,
+        "endpointId": 99164,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/162",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/138",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99165,
+        "endpointId": 99165,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/163",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/139",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99166,
+        "endpointId": 99166,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/164",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/140",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99167,
+        "endpointId": 99167,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/165",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/141",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99168,
+        "endpointId": 99168,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/166",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/142",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99169,
+        "endpointId": 99169,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/167",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/143",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99170,
+        "endpointId": 99170,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/168",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/144",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99171,
+        "endpointId": 99171,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/169",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/145",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99172,
+        "endpointId": 99172,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/170",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/146",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99173,
+        "endpointId": 99173,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/171",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/147",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99174,
+        "endpointId": 99174,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/172",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/148",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99175,
+        "endpointId": 99175,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/173",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/149",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99176,
+        "endpointId": 99176,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/174",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/150",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99177,
+        "endpointId": 99177,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/175",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/151",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99178,
+        "endpointId": 99178,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/176",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/152",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99179,
+        "endpointId": 99179,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/177",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/153",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99180,
+        "endpointId": 99180,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/178",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/154",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99181,
+        "endpointId": 99181,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/179",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/155",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99182,
+        "endpointId": 99182,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/180",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/156",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99183,
+        "endpointId": 99183,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/181",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/157",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99184,
+        "endpointId": 99184,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/182",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/158",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99185,
+        "endpointId": 99185,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/183",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/159",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99186,
+        "endpointId": 99186,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/184",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/160",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99187,
+        "endpointId": 99187,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/185",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/161",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99188,
+        "endpointId": 99188,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/186",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/162",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99189,
+        "endpointId": 99189,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/187",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/163",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99190,
+        "endpointId": 99190,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/188",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/164",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99191,
+        "endpointId": 99191,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/189",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/165",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99192,
+        "endpointId": 99192,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/190",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/166",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99193,
+        "endpointId": 99193,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/191",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/167",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99194,
+        "endpointId": 99194,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/192",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/168",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99195,
+        "endpointId": 99195,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/193",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/169",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99196,
+        "endpointId": 99196,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/194",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/170",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99197,
+        "endpointId": 99197,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/195",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/171",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99198,
+        "endpointId": 99198,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/196",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/172",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99199,
+        "endpointId": 99199,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/197",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/173",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99200,
+        "endpointId": 99200,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/198",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/174",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99201,
+        "endpointId": 99201,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/199",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/175",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99202,
+        "endpointId": 99202,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/200",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/176",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99203,
+        "endpointId": 99203,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/201",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/177",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99204,
+        "endpointId": 99204,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/202",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/178",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99205,
+        "endpointId": 99205,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/203",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/179",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99206,
+        "endpointId": 99206,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/204",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/180",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99207,
+        "endpointId": 99207,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/205",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/181",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99208,
+        "endpointId": 99208,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/206",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/182",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99209,
+        "endpointId": 99209,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/207",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/183",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99210,
+        "endpointId": 99210,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/208",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/184",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99211,
+        "endpointId": 99211,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/209",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/185",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99212,
+        "endpointId": 99212,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/210",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/186",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99213,
+        "endpointId": 99213,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/211",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/187",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99214,
+        "endpointId": 99214,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/212",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/188",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99215,
+        "endpointId": 99215,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/213",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/189",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99216,
+        "endpointId": 99216,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/214",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/190",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99217,
+        "endpointId": 99217,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/215",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/191",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99218,
+        "endpointId": 99218,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/216",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/192",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99219,
+        "endpointId": 99219,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/217",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/193",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99220,
+        "endpointId": 99220,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/218",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/194",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99221,
+        "endpointId": 99221,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/219",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/195",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99223,
+        "endpointId": 99223,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/221",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/196",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 1
+        }
+      },
+      {
+        "heroId": 99224,
+        "endpointId": 99224,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/222",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/197",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 1
+        }
+      },
+      {
+        "heroId": 99225,
+        "endpointId": 99225,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/223",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/198",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
+      },
+      {
+        "heroId": 99226,
+        "endpointId": 99226,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/224",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/199",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
       }
     ]
   }

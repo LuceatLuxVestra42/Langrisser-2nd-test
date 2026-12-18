@@ -129,7 +129,7 @@ try {
   const priorOutput = goldOutput + materialsPass + firstMaterialsPass + "Heroes 63\u201367/69\u201383/85\u201388/91\u2013106/108\u2013116/118 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + 'Heroes 119–127/129–148/99161–99181 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n' + "Heroes 99182\u201399227/99229\u201399232 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + "Heroes 99233\u201399247/99249\u201399283 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + "Heroes 99284/99285/99286/99287 Heart Fetter internal LevelUpMaterials: PASS (4 Heart Fetter endpoints; 72 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)\n" +
     "Heroes 1/37/84/89/99228/99248 Heart Fetter internal LevelUpMaterials: PASS (6 Heart Fetter endpoints; 108 ordered raw tuples; 21 reused ItemInfo endpoints; no publication)\n" +
     "Hero 16 Heart Fetter internal LevelUpMaterials: PASS (1 Heart Fetter endpoint; 18 ordered raw tuples; 12 reused ItemInfo endpoints; no publication)\n";
-  verify([cli], priorOutput + "Heart Fetter internalHeaderFields pilot: PASS (5 heroes; 15 frozen fields; no publication)\nHeart Fetter internalHeaderFields single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields second single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\n");
+  verify([cli], priorOutput + "Heart Fetter internalHeaderFields pilot: PASS (5 heroes; 15 frozen fields; no publication)\nHeart Fetter internalHeaderFields single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields second single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields third single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\n");
   const headers = await raw(headerProof);
   const headerFailure = 'Heart Fetter internalHeaderFields endpoint set or order mismatch';
   const headerCases = [
@@ -153,8 +153,13 @@ try {
     ['Hero 78 Heart Fetter 78 header owner attribution mismatch', r => { r[70].provenance=r[71].provenance; }],
     ['Hero 78 Heart Fetter 78 header HeroInfo FK mismatch', (_,c) => { c[70].heroInfoProvenance=c[71].heroInfoProvenance; }],
     ['Hero 78 Heart Fetter 78 header ShownSkillCount frozen value or type mismatch', (r,c) => { r[70].fields.ShownSkillCount=c[70].fields.ShownSkillCount=1; }],
+    ['Hero 99161 Heart Fetter 99161 header frozen physical row mismatch', (_,c) => { c[135].sourceRecordLocator=c[136].sourceRecordLocator; }],
+    ['Hero 99161 Heart Fetter 99161 header owner attribution mismatch', r => { r[135].provenance=r[136].provenance; }],
+    ['Hero 99161 Heart Fetter 99161 header HeroInfo FK mismatch', (_,c) => { c[135].heroInfoProvenance=c[136].heroInfoProvenance; }],
+    ['Hero 99161 Heart Fetter 99161 header ShownSkillCount frozen value or type mismatch', (r,c) => { r[135].fields.ShownSkillCount=c[135].fields.ShownSkillCount=1; }],
+    ['Hero 99223 Heart Fetter 99223 header ShownSkillCount frozen value or type mismatch', (r,c) => { r[196].fields.ShownSkillCount=c[196].fields.ShownSkillCount=2; }],
   ];
-  for (const start of [0,5,70]) {
+  for (const start of [0,5,70,135]) {
     const prefix = 'Hero '+internalHeaderFields.records[start].heroId+' Heart Fetter '+internalHeaderFields.records[start].endpointId+' header ';
     for (const [key,change] of [
       ['UnlockConditions', f => f.UnlockConditions.reverse()],
