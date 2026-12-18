@@ -87,7 +87,7 @@ export function lianaFetterInput(path, document, root = process.cwd()) {
   }
   if (path === heartDetails) {
     // Keep the original Heart input for publication and imported validators.
-    const { internalLevelUpGold, internalHeaderFields, ...legacy } = document;
+    const { internalLevelUpGold, internalHeaderFields, internalHeroHeartFetterSkills, ...legacy } = document;
     return { ...legacy, scope, records: selected };
   }
   return { ...document, scope, records: selected };
