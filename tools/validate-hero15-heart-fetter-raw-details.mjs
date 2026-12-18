@@ -852,6 +852,71 @@ const headerRows = [
   [19, 18, 19, 18, 19, 17, 2, 14],
   [40, 39, 40, 40, 40, 38, 3, 34],
   [99222, 204, 99222, 223, 99222, 220, 1, 195],
+  [4, 3, 4, 3, 4, 2, 3, 1],
+  [6, 5, 6, 5, 6, 4, 3, 5],
+  [7, 6, 7, 6, 7, 5, 3, 3],
+  [8, 7, 8, 7, 8, 6, 3, 6],
+  [9, 8, 9, 8, 9, 7, 3, 4],
+  [10, 9, 10, 9, 10, 8, 3, 7],
+  [11, 10, 11, 10, 11, 9, 3, 8],
+  [12, 11, 12, 11, 12, 10, 3, 9],
+  [13, 12, 13, 12, 13, 11, 3, 10],
+  [14, 13, 14, 13, 14, 12, 3, 11],
+  [17, 16, 17, 16, 17, 15, 2, 12],
+  [18, 17, 18, 17, 18, 16, 2, 13],
+  [20, 19, 20, 19, 20, 18, 2, 15],
+  [21, 20, 21, 20, 21, 19, 2, 16],
+  [22, 21, 22, 21, 22, 20, 2, 17],
+  [23, 22, 23, 22, 23, 21, 2, 18],
+  [24, 23, 24, 23, 24, 22, 2, 19],
+  [25, 24, 25, 24, 25, 23, 3, 20],
+  [26, 25, 26, 25, 26, 24, 3, 21],
+  [27, 26, 27, 26, 27, 25, 3, 22],
+  [28, 27, 28, 27, 28, 26, 2, 23],
+  [29, 28, 29, 28, 29, 27, 3, 24],
+  [30, 29, 30, 29, 30, 28, 2, 25],
+  [31, 30, 31, 30, 31, 29, 2, 26],
+  [32, 31, 32, 31, 32, 30, 2, 27],
+  [33, 32, 33, 32, 33, 31, 3, 28],
+  [34, 33, 34, 33, 34, 32, 2, 29],
+  [35, 34, 35, 34, 35, 33, 2, 30],
+  [36, 35, 36, 35, 36, 34, 2, 31],
+  [38, 37, 38, 38, 38, 36, 2, 32],
+  [39, 38, 39, 39, 39, 37, 2, 33],
+  [41, 40, 41, 41, 41, 39, 2, 35],
+  [42, 41, 42, 42, 42, 40, 2, 36],
+  [43, 42, 43, 43, 43, 41, 2, 37],
+  [44, 43, 44, 44, 44, 42, 2, 38],
+  [45, 44, 45, 45, 45, 43, 2, 39],
+  [47, 46, 47, 47, 47, 45, 2, 40],
+  [48, 47, 48, 48, 48, 46, 2, 41],
+  [49, 48, 49, 49, 49, 47, 2, 42],
+  [51, 50, 51, 51, 51, 49, 2, 43],
+  [52, 51, 52, 52, 52, 50, 2, 44],
+  [53, 52, 53, 53, 53, 51, 3, 45],
+  [54, 53, 54, 54, 54, 52, 2, 46],
+  [55, 54, 55, 55, 55, 53, 3, 47],
+  [56, 55, 56, 56, 56, 54, 3, 48],
+  [57, 56, 57, 57, 57, 55, 2, 49],
+  [58, 57, 58, 58, 58, 56, 2, 50],
+  [59, 58, 59, 59, 59, 57, 2, 51],
+  [60, 59, 60, 60, 60, 58, 3, 52],
+  [61, 60, 61, 61, 61, 59, 2, 53],
+  [62, 61, 62, 62, 62, 60, 2, 54],
+  [63, 62, 63, 63, 63, 61, 2, 55],
+  [64, 63, 64, 64, 64, 62, 2, 56],
+  [65, 64, 65, 65, 65, 63, 2, 57],
+  [66, 65, 66, 66, 66, 64, 2, 58],
+  [67, 66, 67, 67, 67, 65, 3, 59],
+  [69, 67, 69, 69, 69, 67, 2, 60],
+  [70, 68, 70, 70, 70, 68, 2, 61],
+  [71, 69, 71, 71, 71, 69, 2, 62],
+  [72, 70, 72, 72, 72, 70, 2, 63],
+  [73, 71, 73, 73, 73, 71, 2, 64],
+  [74, 72, 74, 74, 74, 72, 2, 65],
+  [75, 73, 75, 75, 75, 73, 2, 66],
+  [76, 74, 76, 76, 76, 74, 2, 67],
+  [77, 75, 77, 77, 77, 75, 2, 68],
 ];
 async function validateInternalHeaderFields() {
   const bytes = await readFile(C);
@@ -914,10 +979,14 @@ async function validateInternalHeaderFields() {
       exact(Object.keys(entry.fields),Object.keys(expected),prefix+'field keys mismatch');
     }
   }
-
-  check(hashBytes(proofBytes) === 'b17a9cc35f9e6d7a95b4efc777f1f243e0c1e9a401f48f4d586e955be71f1960',label+'proof bytes mismatch');
-  check(hashBytes(bytes) === '03470aa15fd17b945918a653fb0ba1a03e946045e60bfc6781751f03ed9119fe',label+'owner bytes mismatch');
+  const pilotOwner = {...owner,internalHeaderFields:{schemaVersion:1,records:section.records.slice(0,5)}};
+  const pilotProof = {...header,records:claims.slice(0,5)};
+  check(hashBytes(JSON.stringify(pilotOwner,null,2)+'\n') === '03470aa15fd17b945918a653fb0ba1a03e946045e60bfc6781751f03ed9119fe',label+'pilot owner bytes mismatch');
+  check(hashBytes(JSON.stringify(pilotProof,null,2)+'\n') === 'b17a9cc35f9e6d7a95b4efc777f1f243e0c1e9a401f48f4d586e955be71f1960',label+'pilot proof bytes mismatch');
+  check(hashBytes(proofBytes) === 'a414a298ae22490546a2acec01e86f13cbe2b1d7b458c83ead9211392f26adaa',label+'proof bytes mismatch');
+  check(hashBytes(bytes) === '1af01bfe063e7fbdcb7c2637db7966cbd5bdbbc944fafc4d924cdd8d59766197',label+'owner bytes mismatch');
   console.log('Heart Fetter internalHeaderFields pilot: PASS (5 heroes; 15 frozen fields; no publication)');
+  console.log('Heart Fetter internalHeaderFields single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
