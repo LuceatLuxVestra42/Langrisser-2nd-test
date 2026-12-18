@@ -4850,6 +4850,4491 @@
           "rawValue": 971368
         }
       ]
+    },
+    {
+      "heroId": 78,
+      "endpointId": 78,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/24",
+      "heroInformationId": 78,
+      "heroInformationRecordIndex": 78,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/76/HeroInformation_ID",
+        "rawValue": 78
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/78/HeroHeartFetterId",
+        "rawValue": 78
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76/HeroHeartFetterSkills/0",
+          "rawValue": 971369
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76/HeroHeartFetterSkills/1",
+          "rawValue": 971370
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76/HeroHeartFetterSkills/2",
+          "rawValue": 971371
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76/HeroHeartFetterSkills/3",
+          "rawValue": 971372
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76/HeroHeartFetterSkills/4",
+          "rawValue": 971373
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76/HeroHeartFetterSkills/5",
+          "rawValue": 971374
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76/HeroHeartFetterSkills/6",
+          "rawValue": 971375
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76/HeroHeartFetterSkills/7",
+          "rawValue": 971376
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76/HeroHeartFetterSkills/8",
+          "rawValue": 971377
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/76/HeroHeartFetterSkills/9",
+          "rawValue": 971378
+        }
+      ]
+    },
+    {
+      "heroId": 79,
+      "endpointId": 79,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/25",
+      "heroInformationId": 79,
+      "heroInformationRecordIndex": 79,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/77/HeroInformation_ID",
+        "rawValue": 79
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/79/HeroHeartFetterId",
+        "rawValue": 79
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77/HeroHeartFetterSkills/0",
+          "rawValue": 70955
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77/HeroHeartFetterSkills/1",
+          "rawValue": 70956
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77/HeroHeartFetterSkills/2",
+          "rawValue": 70957
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77/HeroHeartFetterSkills/3",
+          "rawValue": 70958
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77/HeroHeartFetterSkills/4",
+          "rawValue": 70959
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77/HeroHeartFetterSkills/5",
+          "rawValue": 70960
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77/HeroHeartFetterSkills/6",
+          "rawValue": 70961
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77/HeroHeartFetterSkills/7",
+          "rawValue": 70962
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77/HeroHeartFetterSkills/8",
+          "rawValue": 70963
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/77/HeroHeartFetterSkills/9",
+          "rawValue": 70964
+        }
+      ]
+    },
+    {
+      "heroId": 80,
+      "endpointId": 80,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/26",
+      "heroInformationId": 80,
+      "heroInformationRecordIndex": 80,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/78/HeroInformation_ID",
+        "rawValue": 80
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/80/HeroHeartFetterId",
+        "rawValue": 80
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78/HeroHeartFetterSkills/0",
+          "rawValue": 70965
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78/HeroHeartFetterSkills/1",
+          "rawValue": 70966
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78/HeroHeartFetterSkills/2",
+          "rawValue": 70967
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78/HeroHeartFetterSkills/3",
+          "rawValue": 70968
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78/HeroHeartFetterSkills/4",
+          "rawValue": 70969
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78/HeroHeartFetterSkills/5",
+          "rawValue": 70970
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78/HeroHeartFetterSkills/6",
+          "rawValue": 70971
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78/HeroHeartFetterSkills/7",
+          "rawValue": 70972
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78/HeroHeartFetterSkills/8",
+          "rawValue": 70973
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/78/HeroHeartFetterSkills/9",
+          "rawValue": 70974
+        }
+      ]
+    },
+    {
+      "heroId": 81,
+      "endpointId": 81,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/27",
+      "heroInformationId": 81,
+      "heroInformationRecordIndex": 81,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/79/HeroInformation_ID",
+        "rawValue": 81
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/81/HeroHeartFetterId",
+        "rawValue": 81
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79/HeroHeartFetterSkills/0",
+          "rawValue": 70975
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79/HeroHeartFetterSkills/1",
+          "rawValue": 70976
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79/HeroHeartFetterSkills/2",
+          "rawValue": 70977
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79/HeroHeartFetterSkills/3",
+          "rawValue": 70978
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79/HeroHeartFetterSkills/4",
+          "rawValue": 70979
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79/HeroHeartFetterSkills/5",
+          "rawValue": 70980
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79/HeroHeartFetterSkills/6",
+          "rawValue": 70981
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79/HeroHeartFetterSkills/7",
+          "rawValue": 70982
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79/HeroHeartFetterSkills/8",
+          "rawValue": 70983
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/79/HeroHeartFetterSkills/9",
+          "rawValue": 70984
+        }
+      ]
+    },
+    {
+      "heroId": 82,
+      "endpointId": 82,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/28",
+      "heroInformationId": 82,
+      "heroInformationRecordIndex": 82,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/80/HeroInformation_ID",
+        "rawValue": 82
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/82/HeroHeartFetterId",
+        "rawValue": 82
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80/HeroHeartFetterSkills/0",
+          "rawValue": 971133
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80/HeroHeartFetterSkills/1",
+          "rawValue": 971134
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80/HeroHeartFetterSkills/2",
+          "rawValue": 971135
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80/HeroHeartFetterSkills/3",
+          "rawValue": 971136
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80/HeroHeartFetterSkills/4",
+          "rawValue": 971137
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80/HeroHeartFetterSkills/5",
+          "rawValue": 971138
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80/HeroHeartFetterSkills/6",
+          "rawValue": 971139
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80/HeroHeartFetterSkills/7",
+          "rawValue": 971140
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80/HeroHeartFetterSkills/8",
+          "rawValue": 971141
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/80/HeroHeartFetterSkills/9",
+          "rawValue": 971142
+        }
+      ]
+    },
+    {
+      "heroId": 83,
+      "endpointId": 83,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/29",
+      "heroInformationId": 83,
+      "heroInformationRecordIndex": 83,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/81/HeroInformation_ID",
+        "rawValue": 83
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/83/HeroHeartFetterId",
+        "rawValue": 83
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81/HeroHeartFetterSkills/0",
+          "rawValue": 971143
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81/HeroHeartFetterSkills/1",
+          "rawValue": 971144
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81/HeroHeartFetterSkills/2",
+          "rawValue": 971145
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81/HeroHeartFetterSkills/3",
+          "rawValue": 971146
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81/HeroHeartFetterSkills/4",
+          "rawValue": 971147
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81/HeroHeartFetterSkills/5",
+          "rawValue": 971148
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81/HeroHeartFetterSkills/6",
+          "rawValue": 971149
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81/HeroHeartFetterSkills/7",
+          "rawValue": 971150
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81/HeroHeartFetterSkills/8",
+          "rawValue": 971151
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/81/HeroHeartFetterSkills/9",
+          "rawValue": 971152
+        }
+      ]
+    },
+    {
+      "heroId": 85,
+      "endpointId": 85,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/31",
+      "heroInformationId": 85,
+      "heroInformationRecordIndex": 85,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/83/HeroInformation_ID",
+        "rawValue": 85
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/85/HeroHeartFetterId",
+        "rawValue": 85
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83/HeroHeartFetterSkills/0",
+          "rawValue": 971163
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83/HeroHeartFetterSkills/1",
+          "rawValue": 971164
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83/HeroHeartFetterSkills/2",
+          "rawValue": 971165
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83/HeroHeartFetterSkills/3",
+          "rawValue": 971166
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83/HeroHeartFetterSkills/4",
+          "rawValue": 971167
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83/HeroHeartFetterSkills/5",
+          "rawValue": 971168
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83/HeroHeartFetterSkills/6",
+          "rawValue": 971169
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83/HeroHeartFetterSkills/7",
+          "rawValue": 971170
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83/HeroHeartFetterSkills/8",
+          "rawValue": 971171
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/83/HeroHeartFetterSkills/9",
+          "rawValue": 971172
+        }
+      ]
+    },
+    {
+      "heroId": 86,
+      "endpointId": 86,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/32",
+      "heroInformationId": 86,
+      "heroInformationRecordIndex": 86,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/84/HeroInformation_ID",
+        "rawValue": 86
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/86/HeroHeartFetterId",
+        "rawValue": 86
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84/HeroHeartFetterSkills/0",
+          "rawValue": 971173
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84/HeroHeartFetterSkills/1",
+          "rawValue": 971174
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84/HeroHeartFetterSkills/2",
+          "rawValue": 971175
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84/HeroHeartFetterSkills/3",
+          "rawValue": 971176
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84/HeroHeartFetterSkills/4",
+          "rawValue": 971177
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84/HeroHeartFetterSkills/5",
+          "rawValue": 971178
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84/HeroHeartFetterSkills/6",
+          "rawValue": 971179
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84/HeroHeartFetterSkills/7",
+          "rawValue": 971180
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84/HeroHeartFetterSkills/8",
+          "rawValue": 971181
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/84/HeroHeartFetterSkills/9",
+          "rawValue": 971182
+        }
+      ]
+    },
+    {
+      "heroId": 87,
+      "endpointId": 87,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/33",
+      "heroInformationId": 87,
+      "heroInformationRecordIndex": 87,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/85/HeroInformation_ID",
+        "rawValue": 87
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/87/HeroHeartFetterId",
+        "rawValue": 87
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85/HeroHeartFetterSkills/0",
+          "rawValue": 971205
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85/HeroHeartFetterSkills/1",
+          "rawValue": 971206
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85/HeroHeartFetterSkills/2",
+          "rawValue": 971207
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85/HeroHeartFetterSkills/3",
+          "rawValue": 971208
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85/HeroHeartFetterSkills/4",
+          "rawValue": 971209
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85/HeroHeartFetterSkills/5",
+          "rawValue": 971210
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85/HeroHeartFetterSkills/6",
+          "rawValue": 971211
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85/HeroHeartFetterSkills/7",
+          "rawValue": 971212
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85/HeroHeartFetterSkills/8",
+          "rawValue": 971213
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/85/HeroHeartFetterSkills/9",
+          "rawValue": 971214
+        }
+      ]
+    },
+    {
+      "heroId": 88,
+      "endpointId": 88,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/34",
+      "heroInformationId": 88,
+      "heroInformationRecordIndex": 88,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/86/HeroInformation_ID",
+        "rawValue": 88
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/88/HeroHeartFetterId",
+        "rawValue": 88
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86/HeroHeartFetterSkills/0",
+          "rawValue": 971045
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86/HeroHeartFetterSkills/1",
+          "rawValue": 971046
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86/HeroHeartFetterSkills/2",
+          "rawValue": 971047
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86/HeroHeartFetterSkills/3",
+          "rawValue": 971048
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86/HeroHeartFetterSkills/4",
+          "rawValue": 971049
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86/HeroHeartFetterSkills/5",
+          "rawValue": 971050
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86/HeroHeartFetterSkills/6",
+          "rawValue": 971051
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86/HeroHeartFetterSkills/7",
+          "rawValue": 971052
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86/HeroHeartFetterSkills/8",
+          "rawValue": 971053
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/86/HeroHeartFetterSkills/9",
+          "rawValue": 971054
+        }
+      ]
+    },
+    {
+      "heroId": 91,
+      "endpointId": 91,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/36",
+      "heroInformationId": 91,
+      "heroInformationRecordIndex": 91,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/88/HeroInformation_ID",
+        "rawValue": 91
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/91/HeroHeartFetterId",
+        "rawValue": 91
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89/HeroHeartFetterSkills/0",
+          "rawValue": 971243
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89/HeroHeartFetterSkills/1",
+          "rawValue": 971244
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89/HeroHeartFetterSkills/2",
+          "rawValue": 971245
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89/HeroHeartFetterSkills/3",
+          "rawValue": 971246
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89/HeroHeartFetterSkills/4",
+          "rawValue": 971247
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89/HeroHeartFetterSkills/5",
+          "rawValue": 971248
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89/HeroHeartFetterSkills/6",
+          "rawValue": 971249
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89/HeroHeartFetterSkills/7",
+          "rawValue": 971250
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89/HeroHeartFetterSkills/8",
+          "rawValue": 971251
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/89/HeroHeartFetterSkills/9",
+          "rawValue": 971252
+        }
+      ]
+    },
+    {
+      "heroId": 92,
+      "endpointId": 92,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/37",
+      "heroInformationId": 92,
+      "heroInformationRecordIndex": 92,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/89/HeroInformation_ID",
+        "rawValue": 92
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/92/HeroHeartFetterId",
+        "rawValue": 92
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90/HeroHeartFetterSkills/0",
+          "rawValue": 971233
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90/HeroHeartFetterSkills/1",
+          "rawValue": 971234
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90/HeroHeartFetterSkills/2",
+          "rawValue": 971235
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90/HeroHeartFetterSkills/3",
+          "rawValue": 971236
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90/HeroHeartFetterSkills/4",
+          "rawValue": 971237
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90/HeroHeartFetterSkills/5",
+          "rawValue": 971238
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90/HeroHeartFetterSkills/6",
+          "rawValue": 971239
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90/HeroHeartFetterSkills/7",
+          "rawValue": 971240
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90/HeroHeartFetterSkills/8",
+          "rawValue": 971241
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/90/HeroHeartFetterSkills/9",
+          "rawValue": 971242
+        }
+      ]
+    },
+    {
+      "heroId": 93,
+      "endpointId": 93,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/38",
+      "heroInformationId": 93,
+      "heroInformationRecordIndex": 93,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/90/HeroInformation_ID",
+        "rawValue": 93
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/93/HeroHeartFetterId",
+        "rawValue": 93
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91/HeroHeartFetterSkills/0",
+          "rawValue": 971271
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91/HeroHeartFetterSkills/1",
+          "rawValue": 971272
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91/HeroHeartFetterSkills/2",
+          "rawValue": 971273
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91/HeroHeartFetterSkills/3",
+          "rawValue": 971274
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91/HeroHeartFetterSkills/4",
+          "rawValue": 971275
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91/HeroHeartFetterSkills/5",
+          "rawValue": 971276
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91/HeroHeartFetterSkills/6",
+          "rawValue": 971277
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91/HeroHeartFetterSkills/7",
+          "rawValue": 971278
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91/HeroHeartFetterSkills/8",
+          "rawValue": 971279
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/91/HeroHeartFetterSkills/9",
+          "rawValue": 971280
+        }
+      ]
+    },
+    {
+      "heroId": 94,
+      "endpointId": 94,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/39",
+      "heroInformationId": 94,
+      "heroInformationRecordIndex": 94,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/91/HeroInformation_ID",
+        "rawValue": 94
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/94/HeroHeartFetterId",
+        "rawValue": 94
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92/HeroHeartFetterSkills/0",
+          "rawValue": 971303
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92/HeroHeartFetterSkills/1",
+          "rawValue": 971304
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92/HeroHeartFetterSkills/2",
+          "rawValue": 971305
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92/HeroHeartFetterSkills/3",
+          "rawValue": 971306
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92/HeroHeartFetterSkills/4",
+          "rawValue": 971307
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92/HeroHeartFetterSkills/5",
+          "rawValue": 971308
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92/HeroHeartFetterSkills/6",
+          "rawValue": 971309
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92/HeroHeartFetterSkills/7",
+          "rawValue": 971310
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92/HeroHeartFetterSkills/8",
+          "rawValue": 971311
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/92/HeroHeartFetterSkills/9",
+          "rawValue": 971312
+        }
+      ]
+    },
+    {
+      "heroId": 95,
+      "endpointId": 95,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/40",
+      "heroInformationId": 95,
+      "heroInformationRecordIndex": 95,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/92/HeroInformation_ID",
+        "rawValue": 95
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/95/HeroHeartFetterId",
+        "rawValue": 95
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93/HeroHeartFetterSkills/0",
+          "rawValue": 971313
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93/HeroHeartFetterSkills/1",
+          "rawValue": 971314
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93/HeroHeartFetterSkills/2",
+          "rawValue": 971315
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93/HeroHeartFetterSkills/3",
+          "rawValue": 971316
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93/HeroHeartFetterSkills/4",
+          "rawValue": 971317
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93/HeroHeartFetterSkills/5",
+          "rawValue": 971318
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93/HeroHeartFetterSkills/6",
+          "rawValue": 971319
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93/HeroHeartFetterSkills/7",
+          "rawValue": 971320
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93/HeroHeartFetterSkills/8",
+          "rawValue": 971321
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/93/HeroHeartFetterSkills/9",
+          "rawValue": 971322
+        }
+      ]
+    },
+    {
+      "heroId": 96,
+      "endpointId": 96,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/41",
+      "heroInformationId": 96,
+      "heroInformationRecordIndex": 96,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/93/HeroInformation_ID",
+        "rawValue": 96
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/96/HeroHeartFetterId",
+        "rawValue": 96
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94/HeroHeartFetterSkills/0",
+          "rawValue": 971605
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94/HeroHeartFetterSkills/1",
+          "rawValue": 971606
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94/HeroHeartFetterSkills/2",
+          "rawValue": 971607
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94/HeroHeartFetterSkills/3",
+          "rawValue": 971608
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94/HeroHeartFetterSkills/4",
+          "rawValue": 971609
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94/HeroHeartFetterSkills/5",
+          "rawValue": 971610
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94/HeroHeartFetterSkills/6",
+          "rawValue": 971611
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94/HeroHeartFetterSkills/7",
+          "rawValue": 971612
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94/HeroHeartFetterSkills/8",
+          "rawValue": 971613
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/94/HeroHeartFetterSkills/9",
+          "rawValue": 971614
+        }
+      ]
+    },
+    {
+      "heroId": 97,
+      "endpointId": 97,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/42",
+      "heroInformationId": 97,
+      "heroInformationRecordIndex": 97,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/94/HeroInformation_ID",
+        "rawValue": 97
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/97/HeroHeartFetterId",
+        "rawValue": 97
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95/HeroHeartFetterSkills/0",
+          "rawValue": 971425
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95/HeroHeartFetterSkills/1",
+          "rawValue": 971426
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95/HeroHeartFetterSkills/2",
+          "rawValue": 971427
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95/HeroHeartFetterSkills/3",
+          "rawValue": 971428
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95/HeroHeartFetterSkills/4",
+          "rawValue": 971429
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95/HeroHeartFetterSkills/5",
+          "rawValue": 971430
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95/HeroHeartFetterSkills/6",
+          "rawValue": 971431
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95/HeroHeartFetterSkills/7",
+          "rawValue": 971432
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95/HeroHeartFetterSkills/8",
+          "rawValue": 971433
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/95/HeroHeartFetterSkills/9",
+          "rawValue": 971434
+        }
+      ]
+    },
+    {
+      "heroId": 98,
+      "endpointId": 98,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/43",
+      "heroInformationId": 98,
+      "heroInformationRecordIndex": 98,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/95/HeroInformation_ID",
+        "rawValue": 98
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/98/HeroHeartFetterId",
+        "rawValue": 98
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96/HeroHeartFetterSkills/0",
+          "rawValue": 971787
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96/HeroHeartFetterSkills/1",
+          "rawValue": 971788
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96/HeroHeartFetterSkills/2",
+          "rawValue": 971789
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96/HeroHeartFetterSkills/3",
+          "rawValue": 971790
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96/HeroHeartFetterSkills/4",
+          "rawValue": 971791
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96/HeroHeartFetterSkills/5",
+          "rawValue": 971792
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96/HeroHeartFetterSkills/6",
+          "rawValue": 971793
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96/HeroHeartFetterSkills/7",
+          "rawValue": 971794
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96/HeroHeartFetterSkills/8",
+          "rawValue": 971795
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/96/HeroHeartFetterSkills/9",
+          "rawValue": 971796
+        }
+      ]
+    },
+    {
+      "heroId": 99,
+      "endpointId": 99,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/44",
+      "heroInformationId": 99,
+      "heroInformationRecordIndex": 99,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/96/HeroInformation_ID",
+        "rawValue": 99
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/99/HeroHeartFetterId",
+        "rawValue": 99
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97/HeroHeartFetterSkills/0",
+          "rawValue": 971663
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97/HeroHeartFetterSkills/1",
+          "rawValue": 971664
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97/HeroHeartFetterSkills/2",
+          "rawValue": 971665
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97/HeroHeartFetterSkills/3",
+          "rawValue": 971666
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97/HeroHeartFetterSkills/4",
+          "rawValue": 971667
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97/HeroHeartFetterSkills/5",
+          "rawValue": 971668
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97/HeroHeartFetterSkills/6",
+          "rawValue": 971669
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97/HeroHeartFetterSkills/7",
+          "rawValue": 971670
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97/HeroHeartFetterSkills/8",
+          "rawValue": 971671
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/97/HeroHeartFetterSkills/9",
+          "rawValue": 971672
+        }
+      ]
+    },
+    {
+      "heroId": 100,
+      "endpointId": 100,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/45",
+      "heroInformationId": 100,
+      "heroInformationRecordIndex": 100,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/97/HeroInformation_ID",
+        "rawValue": 100
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/100/HeroHeartFetterId",
+        "rawValue": 100
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98/HeroHeartFetterSkills/0",
+          "rawValue": 971653
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98/HeroHeartFetterSkills/1",
+          "rawValue": 971654
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98/HeroHeartFetterSkills/2",
+          "rawValue": 971655
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98/HeroHeartFetterSkills/3",
+          "rawValue": 971656
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98/HeroHeartFetterSkills/4",
+          "rawValue": 971657
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98/HeroHeartFetterSkills/5",
+          "rawValue": 971658
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98/HeroHeartFetterSkills/6",
+          "rawValue": 971659
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98/HeroHeartFetterSkills/7",
+          "rawValue": 971660
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98/HeroHeartFetterSkills/8",
+          "rawValue": 971661
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/98/HeroHeartFetterSkills/9",
+          "rawValue": 971662
+        }
+      ]
+    },
+    {
+      "heroId": 101,
+      "endpointId": 101,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/46",
+      "heroInformationId": 101,
+      "heroInformationRecordIndex": 101,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/98/HeroInformation_ID",
+        "rawValue": 101
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/101/HeroHeartFetterId",
+        "rawValue": 101
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99/HeroHeartFetterSkills/0",
+          "rawValue": 971551
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99/HeroHeartFetterSkills/1",
+          "rawValue": 971552
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99/HeroHeartFetterSkills/2",
+          "rawValue": 971553
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99/HeroHeartFetterSkills/3",
+          "rawValue": 971554
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99/HeroHeartFetterSkills/4",
+          "rawValue": 971555
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99/HeroHeartFetterSkills/5",
+          "rawValue": 971556
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99/HeroHeartFetterSkills/6",
+          "rawValue": 971557
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99/HeroHeartFetterSkills/7",
+          "rawValue": 971558
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99/HeroHeartFetterSkills/8",
+          "rawValue": 971559
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/99/HeroHeartFetterSkills/9",
+          "rawValue": 971560
+        }
+      ]
+    },
+    {
+      "heroId": 102,
+      "endpointId": 102,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/47",
+      "heroInformationId": 102,
+      "heroInformationRecordIndex": 102,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/99/HeroInformation_ID",
+        "rawValue": 102
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/102/HeroHeartFetterId",
+        "rawValue": 102
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100/HeroHeartFetterSkills/0",
+          "rawValue": 971541
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100/HeroHeartFetterSkills/1",
+          "rawValue": 971542
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100/HeroHeartFetterSkills/2",
+          "rawValue": 971543
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100/HeroHeartFetterSkills/3",
+          "rawValue": 971544
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100/HeroHeartFetterSkills/4",
+          "rawValue": 971545
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100/HeroHeartFetterSkills/5",
+          "rawValue": 971546
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100/HeroHeartFetterSkills/6",
+          "rawValue": 971547
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100/HeroHeartFetterSkills/7",
+          "rawValue": 971548
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100/HeroHeartFetterSkills/8",
+          "rawValue": 971549
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/100/HeroHeartFetterSkills/9",
+          "rawValue": 971550
+        }
+      ]
+    },
+    {
+      "heroId": 103,
+      "endpointId": 103,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/48",
+      "heroInformationId": 103,
+      "heroInformationRecordIndex": 103,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/100/HeroInformation_ID",
+        "rawValue": 103
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/103/HeroHeartFetterId",
+        "rawValue": 103
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101/HeroHeartFetterSkills/0",
+          "rawValue": 971415
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101/HeroHeartFetterSkills/1",
+          "rawValue": 971416
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101/HeroHeartFetterSkills/2",
+          "rawValue": 971417
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101/HeroHeartFetterSkills/3",
+          "rawValue": 971418
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101/HeroHeartFetterSkills/4",
+          "rawValue": 971419
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101/HeroHeartFetterSkills/5",
+          "rawValue": 971420
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101/HeroHeartFetterSkills/6",
+          "rawValue": 971421
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101/HeroHeartFetterSkills/7",
+          "rawValue": 971422
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101/HeroHeartFetterSkills/8",
+          "rawValue": 971423
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/101/HeroHeartFetterSkills/9",
+          "rawValue": 971424
+        }
+      ]
+    },
+    {
+      "heroId": 104,
+      "endpointId": 104,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102",
+      "heroInfoProvenance": "evidence/source/bonds/hero53-104-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/49",
+      "heroInformationId": 104,
+      "heroInformationRecordIndex": 104,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/101/HeroInformation_ID",
+        "rawValue": 104
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/104/HeroHeartFetterId",
+        "rawValue": 104
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102/HeroHeartFetterSkills/0",
+          "rawValue": 800009
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102/HeroHeartFetterSkills/1",
+          "rawValue": 800010
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102/HeroHeartFetterSkills/2",
+          "rawValue": 800011
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102/HeroHeartFetterSkills/3",
+          "rawValue": 800012
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102/HeroHeartFetterSkills/4",
+          "rawValue": 800013
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102/HeroHeartFetterSkills/5",
+          "rawValue": 800014
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102/HeroHeartFetterSkills/6",
+          "rawValue": 800015
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102/HeroHeartFetterSkills/7",
+          "rawValue": 800016
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102/HeroHeartFetterSkills/8",
+          "rawValue": 800017
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/102/HeroHeartFetterSkills/9",
+          "rawValue": 800018
+        }
+      ]
+    },
+    {
+      "heroId": 105,
+      "endpointId": 105,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/0",
+      "heroInformationId": 105,
+      "heroInformationRecordIndex": 105,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/102/HeroInformation_ID",
+        "rawValue": 105
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/105/HeroHeartFetterId",
+        "rawValue": 105
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103/HeroHeartFetterSkills/0",
+          "rawValue": 971955
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103/HeroHeartFetterSkills/1",
+          "rawValue": 971956
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103/HeroHeartFetterSkills/2",
+          "rawValue": 971957
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103/HeroHeartFetterSkills/3",
+          "rawValue": 971958
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103/HeroHeartFetterSkills/4",
+          "rawValue": 971959
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103/HeroHeartFetterSkills/5",
+          "rawValue": 971960
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103/HeroHeartFetterSkills/6",
+          "rawValue": 971961
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103/HeroHeartFetterSkills/7",
+          "rawValue": 971962
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103/HeroHeartFetterSkills/8",
+          "rawValue": 971963
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/103/HeroHeartFetterSkills/9",
+          "rawValue": 971964
+        }
+      ]
+    },
+    {
+      "heroId": 106,
+      "endpointId": 106,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/1",
+      "heroInformationId": 106,
+      "heroInformationRecordIndex": 106,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/103/HeroInformation_ID",
+        "rawValue": 106
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/106/HeroHeartFetterId",
+        "rawValue": 106
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104/HeroHeartFetterSkills/0",
+          "rawValue": 971945
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104/HeroHeartFetterSkills/1",
+          "rawValue": 971946
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104/HeroHeartFetterSkills/2",
+          "rawValue": 971947
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104/HeroHeartFetterSkills/3",
+          "rawValue": 971948
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104/HeroHeartFetterSkills/4",
+          "rawValue": 971949
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104/HeroHeartFetterSkills/5",
+          "rawValue": 971950
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104/HeroHeartFetterSkills/6",
+          "rawValue": 971951
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104/HeroHeartFetterSkills/7",
+          "rawValue": 971952
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104/HeroHeartFetterSkills/8",
+          "rawValue": 971953
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/104/HeroHeartFetterSkills/9",
+          "rawValue": 971954
+        }
+      ]
+    },
+    {
+      "heroId": 108,
+      "endpointId": 108,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/2",
+      "heroInformationId": 108,
+      "heroInformationRecordIndex": 108,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/104/HeroInformation_ID",
+        "rawValue": 108
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/108/HeroHeartFetterId",
+        "rawValue": 108
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106/HeroHeartFetterSkills/0",
+          "rawValue": 971797
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106/HeroHeartFetterSkills/1",
+          "rawValue": 971798
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106/HeroHeartFetterSkills/2",
+          "rawValue": 971799
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106/HeroHeartFetterSkills/3",
+          "rawValue": 971800
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106/HeroHeartFetterSkills/4",
+          "rawValue": 971801
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106/HeroHeartFetterSkills/5",
+          "rawValue": 971802
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106/HeroHeartFetterSkills/6",
+          "rawValue": 971803
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106/HeroHeartFetterSkills/7",
+          "rawValue": 971804
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106/HeroHeartFetterSkills/8",
+          "rawValue": 971805
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/106/HeroHeartFetterSkills/9",
+          "rawValue": 971806
+        }
+      ]
+    },
+    {
+      "heroId": 109,
+      "endpointId": 109,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/3",
+      "heroInformationId": 109,
+      "heroInformationRecordIndex": 109,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/105/HeroInformation_ID",
+        "rawValue": 109
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/109/HeroHeartFetterId",
+        "rawValue": 109
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107/HeroHeartFetterSkills/0",
+          "rawValue": 971855
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107/HeroHeartFetterSkills/1",
+          "rawValue": 971856
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107/HeroHeartFetterSkills/2",
+          "rawValue": 971857
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107/HeroHeartFetterSkills/3",
+          "rawValue": 971858
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107/HeroHeartFetterSkills/4",
+          "rawValue": 971859
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107/HeroHeartFetterSkills/5",
+          "rawValue": 971860
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107/HeroHeartFetterSkills/6",
+          "rawValue": 971861
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107/HeroHeartFetterSkills/7",
+          "rawValue": 971862
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107/HeroHeartFetterSkills/8",
+          "rawValue": 971863
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/107/HeroHeartFetterSkills/9",
+          "rawValue": 971864
+        }
+      ]
+    },
+    {
+      "heroId": 110,
+      "endpointId": 110,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/4",
+      "heroInformationId": 110,
+      "heroInformationRecordIndex": 111,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/106/HeroInformation_ID",
+        "rawValue": 110
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/111/HeroHeartFetterId",
+        "rawValue": 110
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108/HeroHeartFetterSkills/0",
+          "rawValue": 971387
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108/HeroHeartFetterSkills/1",
+          "rawValue": 971388
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108/HeroHeartFetterSkills/2",
+          "rawValue": 971389
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108/HeroHeartFetterSkills/3",
+          "rawValue": 971390
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108/HeroHeartFetterSkills/4",
+          "rawValue": 971391
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108/HeroHeartFetterSkills/5",
+          "rawValue": 971392
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108/HeroHeartFetterSkills/6",
+          "rawValue": 971393
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108/HeroHeartFetterSkills/7",
+          "rawValue": 971394
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108/HeroHeartFetterSkills/8",
+          "rawValue": 971395
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/108/HeroHeartFetterSkills/9",
+          "rawValue": 971396
+        }
+      ]
+    },
+    {
+      "heroId": 111,
+      "endpointId": 111,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/5",
+      "heroInformationId": 111,
+      "heroInformationRecordIndex": 112,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/107/HeroInformation_ID",
+        "rawValue": 111
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/112/HeroHeartFetterId",
+        "rawValue": 111
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109/HeroHeartFetterSkills/0",
+          "rawValue": 971397
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109/HeroHeartFetterSkills/1",
+          "rawValue": 971398
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109/HeroHeartFetterSkills/2",
+          "rawValue": 971399
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109/HeroHeartFetterSkills/3",
+          "rawValue": 971400
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109/HeroHeartFetterSkills/4",
+          "rawValue": 971401
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109/HeroHeartFetterSkills/5",
+          "rawValue": 971402
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109/HeroHeartFetterSkills/6",
+          "rawValue": 971403
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109/HeroHeartFetterSkills/7",
+          "rawValue": 971404
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109/HeroHeartFetterSkills/8",
+          "rawValue": 971405
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/109/HeroHeartFetterSkills/9",
+          "rawValue": 971406
+        }
+      ]
+    },
+    {
+      "heroId": 112,
+      "endpointId": 112,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/6",
+      "heroInformationId": 112,
+      "heroInformationRecordIndex": 113,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/108/HeroInformation_ID",
+        "rawValue": 112
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/113/HeroHeartFetterId",
+        "rawValue": 112
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110/HeroHeartFetterSkills/0",
+          "rawValue": 971815
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110/HeroHeartFetterSkills/1",
+          "rawValue": 971816
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110/HeroHeartFetterSkills/2",
+          "rawValue": 971817
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110/HeroHeartFetterSkills/3",
+          "rawValue": 971818
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110/HeroHeartFetterSkills/4",
+          "rawValue": 971819
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110/HeroHeartFetterSkills/5",
+          "rawValue": 971820
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110/HeroHeartFetterSkills/6",
+          "rawValue": 971821
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110/HeroHeartFetterSkills/7",
+          "rawValue": 971822
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110/HeroHeartFetterSkills/8",
+          "rawValue": 971823
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/110/HeroHeartFetterSkills/9",
+          "rawValue": 971824
+        }
+      ]
+    },
+    {
+      "heroId": 113,
+      "endpointId": 113,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/7",
+      "heroInformationId": 113,
+      "heroInformationRecordIndex": 114,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/109/HeroInformation_ID",
+        "rawValue": 113
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/114/HeroHeartFetterId",
+        "rawValue": 113
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111/HeroHeartFetterSkills/0",
+          "rawValue": 971685
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111/HeroHeartFetterSkills/1",
+          "rawValue": 971686
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111/HeroHeartFetterSkills/2",
+          "rawValue": 971687
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111/HeroHeartFetterSkills/3",
+          "rawValue": 971688
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111/HeroHeartFetterSkills/4",
+          "rawValue": 971689
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111/HeroHeartFetterSkills/5",
+          "rawValue": 971690
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111/HeroHeartFetterSkills/6",
+          "rawValue": 971691
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111/HeroHeartFetterSkills/7",
+          "rawValue": 971692
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111/HeroHeartFetterSkills/8",
+          "rawValue": 971693
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/111/HeroHeartFetterSkills/9",
+          "rawValue": 971694
+        }
+      ]
+    },
+    {
+      "heroId": 114,
+      "endpointId": 114,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/8",
+      "heroInformationId": 114,
+      "heroInformationRecordIndex": 115,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/110/HeroInformation_ID",
+        "rawValue": 114
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/115/HeroHeartFetterId",
+        "rawValue": 114
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112/HeroHeartFetterSkills/0",
+          "rawValue": 971695
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112/HeroHeartFetterSkills/1",
+          "rawValue": 971696
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112/HeroHeartFetterSkills/2",
+          "rawValue": 971697
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112/HeroHeartFetterSkills/3",
+          "rawValue": 971698
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112/HeroHeartFetterSkills/4",
+          "rawValue": 971699
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112/HeroHeartFetterSkills/5",
+          "rawValue": 971700
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112/HeroHeartFetterSkills/6",
+          "rawValue": 971701
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112/HeroHeartFetterSkills/7",
+          "rawValue": 971702
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112/HeroHeartFetterSkills/8",
+          "rawValue": 971703
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/112/HeroHeartFetterSkills/9",
+          "rawValue": 971704
+        }
+      ]
+    },
+    {
+      "heroId": 115,
+      "endpointId": 115,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/9",
+      "heroInformationId": 115,
+      "heroInformationRecordIndex": 116,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/111/HeroInformation_ID",
+        "rawValue": 115
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/116/HeroHeartFetterId",
+        "rawValue": 115
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113/HeroHeartFetterSkills/0",
+          "rawValue": 971513
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113/HeroHeartFetterSkills/1",
+          "rawValue": 971514
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113/HeroHeartFetterSkills/2",
+          "rawValue": 971515
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113/HeroHeartFetterSkills/3",
+          "rawValue": 971516
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113/HeroHeartFetterSkills/4",
+          "rawValue": 971517
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113/HeroHeartFetterSkills/5",
+          "rawValue": 971518
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113/HeroHeartFetterSkills/6",
+          "rawValue": 971519
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113/HeroHeartFetterSkills/7",
+          "rawValue": 971520
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113/HeroHeartFetterSkills/8",
+          "rawValue": 971521
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/113/HeroHeartFetterSkills/9",
+          "rawValue": 971522
+        }
+      ]
+    },
+    {
+      "heroId": 116,
+      "endpointId": 116,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/10",
+      "heroInformationId": 116,
+      "heroInformationRecordIndex": 117,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/112/HeroInformation_ID",
+        "rawValue": 116
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/117/HeroHeartFetterId",
+        "rawValue": 116
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114/HeroHeartFetterSkills/0",
+          "rawValue": 971523
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114/HeroHeartFetterSkills/1",
+          "rawValue": 971524
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114/HeroHeartFetterSkills/2",
+          "rawValue": 971525
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114/HeroHeartFetterSkills/3",
+          "rawValue": 971526
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114/HeroHeartFetterSkills/4",
+          "rawValue": 971527
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114/HeroHeartFetterSkills/5",
+          "rawValue": 971528
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114/HeroHeartFetterSkills/6",
+          "rawValue": 971529
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114/HeroHeartFetterSkills/7",
+          "rawValue": 971530
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114/HeroHeartFetterSkills/8",
+          "rawValue": 971531
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/114/HeroHeartFetterSkills/9",
+          "rawValue": 971532
+        }
+      ]
+    },
+    {
+      "heroId": 118,
+      "endpointId": 118,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/11",
+      "heroInformationId": 118,
+      "heroInformationRecordIndex": 119,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/113/HeroInformation_ID",
+        "rawValue": 118
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/119/HeroHeartFetterId",
+        "rawValue": 118
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116/HeroHeartFetterSkills/0",
+          "rawValue": 971917
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116/HeroHeartFetterSkills/1",
+          "rawValue": 971918
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116/HeroHeartFetterSkills/2",
+          "rawValue": 971919
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116/HeroHeartFetterSkills/3",
+          "rawValue": 971920
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116/HeroHeartFetterSkills/4",
+          "rawValue": 971921
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116/HeroHeartFetterSkills/5",
+          "rawValue": 971922
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116/HeroHeartFetterSkills/6",
+          "rawValue": 971923
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116/HeroHeartFetterSkills/7",
+          "rawValue": 971924
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116/HeroHeartFetterSkills/8",
+          "rawValue": 971925
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/116/HeroHeartFetterSkills/9",
+          "rawValue": 971926
+        }
+      ]
+    },
+    {
+      "heroId": 119,
+      "endpointId": 119,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/12",
+      "heroInformationId": 119,
+      "heroInformationRecordIndex": 120,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/114/HeroInformation_ID",
+        "rawValue": 119
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/120/HeroHeartFetterId",
+        "rawValue": 119
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117/HeroHeartFetterSkills/0",
+          "rawValue": 971927
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117/HeroHeartFetterSkills/1",
+          "rawValue": 971928
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117/HeroHeartFetterSkills/2",
+          "rawValue": 971929
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117/HeroHeartFetterSkills/3",
+          "rawValue": 971930
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117/HeroHeartFetterSkills/4",
+          "rawValue": 971931
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117/HeroHeartFetterSkills/5",
+          "rawValue": 971932
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117/HeroHeartFetterSkills/6",
+          "rawValue": 971933
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117/HeroHeartFetterSkills/7",
+          "rawValue": 971934
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117/HeroHeartFetterSkills/8",
+          "rawValue": 971935
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/117/HeroHeartFetterSkills/9",
+          "rawValue": 971936
+        }
+      ]
+    },
+    {
+      "heroId": 120,
+      "endpointId": 120,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/13",
+      "heroInformationId": 120,
+      "heroInformationRecordIndex": 121,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/115/HeroInformation_ID",
+        "rawValue": 120
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/121/HeroHeartFetterId",
+        "rawValue": 120
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118/HeroHeartFetterSkills/0",
+          "rawValue": 971569
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118/HeroHeartFetterSkills/1",
+          "rawValue": 971570
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118/HeroHeartFetterSkills/2",
+          "rawValue": 971571
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118/HeroHeartFetterSkills/3",
+          "rawValue": 971572
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118/HeroHeartFetterSkills/4",
+          "rawValue": 971573
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118/HeroHeartFetterSkills/5",
+          "rawValue": 971574
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118/HeroHeartFetterSkills/6",
+          "rawValue": 971575
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118/HeroHeartFetterSkills/7",
+          "rawValue": 971576
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118/HeroHeartFetterSkills/8",
+          "rawValue": 971577
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/118/HeroHeartFetterSkills/9",
+          "rawValue": 971578
+        }
+      ]
+    },
+    {
+      "heroId": 121,
+      "endpointId": 121,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/14",
+      "heroInformationId": 121,
+      "heroInformationRecordIndex": 122,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/116/HeroInformation_ID",
+        "rawValue": 121
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/122/HeroHeartFetterId",
+        "rawValue": 121
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119/HeroHeartFetterSkills/0",
+          "rawValue": 971579
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119/HeroHeartFetterSkills/1",
+          "rawValue": 971580
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119/HeroHeartFetterSkills/2",
+          "rawValue": 971581
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119/HeroHeartFetterSkills/3",
+          "rawValue": 971582
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119/HeroHeartFetterSkills/4",
+          "rawValue": 971583
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119/HeroHeartFetterSkills/5",
+          "rawValue": 971584
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119/HeroHeartFetterSkills/6",
+          "rawValue": 971585
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119/HeroHeartFetterSkills/7",
+          "rawValue": 971586
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119/HeroHeartFetterSkills/8",
+          "rawValue": 971587
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/119/HeroHeartFetterSkills/9",
+          "rawValue": 971588
+        }
+      ]
+    },
+    {
+      "heroId": 122,
+      "endpointId": 122,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/15",
+      "heroInformationId": 122,
+      "heroInformationRecordIndex": 123,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/117/HeroInformation_ID",
+        "rawValue": 122
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/123/HeroHeartFetterId",
+        "rawValue": 122
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120/HeroHeartFetterSkills/0",
+          "rawValue": 971713
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120/HeroHeartFetterSkills/1",
+          "rawValue": 971714
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120/HeroHeartFetterSkills/2",
+          "rawValue": 971715
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120/HeroHeartFetterSkills/3",
+          "rawValue": 971716
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120/HeroHeartFetterSkills/4",
+          "rawValue": 971717
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120/HeroHeartFetterSkills/5",
+          "rawValue": 971718
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120/HeroHeartFetterSkills/6",
+          "rawValue": 971719
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120/HeroHeartFetterSkills/7",
+          "rawValue": 971720
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120/HeroHeartFetterSkills/8",
+          "rawValue": 971721
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/120/HeroHeartFetterSkills/9",
+          "rawValue": 971722
+        }
+      ]
+    },
+    {
+      "heroId": 123,
+      "endpointId": 123,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/16",
+      "heroInformationId": 123,
+      "heroInformationRecordIndex": 124,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/118/HeroInformation_ID",
+        "rawValue": 123
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/124/HeroHeartFetterId",
+        "rawValue": 123
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121/HeroHeartFetterSkills/0",
+          "rawValue": 971723
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121/HeroHeartFetterSkills/1",
+          "rawValue": 971724
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121/HeroHeartFetterSkills/2",
+          "rawValue": 971725
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121/HeroHeartFetterSkills/3",
+          "rawValue": 971726
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121/HeroHeartFetterSkills/4",
+          "rawValue": 971727
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121/HeroHeartFetterSkills/5",
+          "rawValue": 971728
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121/HeroHeartFetterSkills/6",
+          "rawValue": 971729
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121/HeroHeartFetterSkills/7",
+          "rawValue": 971730
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121/HeroHeartFetterSkills/8",
+          "rawValue": 971731
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/121/HeroHeartFetterSkills/9",
+          "rawValue": 971732
+        }
+      ]
+    },
+    {
+      "heroId": 124,
+      "endpointId": 124,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/17",
+      "heroInformationId": 124,
+      "heroInformationRecordIndex": 125,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/119/HeroInformation_ID",
+        "rawValue": 124
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/125/HeroHeartFetterId",
+        "rawValue": 124
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122/HeroHeartFetterSkills/0",
+          "rawValue": 971975
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122/HeroHeartFetterSkills/1",
+          "rawValue": 971976
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122/HeroHeartFetterSkills/2",
+          "rawValue": 971977
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122/HeroHeartFetterSkills/3",
+          "rawValue": 971978
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122/HeroHeartFetterSkills/4",
+          "rawValue": 971979
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122/HeroHeartFetterSkills/5",
+          "rawValue": 971980
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122/HeroHeartFetterSkills/6",
+          "rawValue": 971981
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122/HeroHeartFetterSkills/7",
+          "rawValue": 971982
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122/HeroHeartFetterSkills/8",
+          "rawValue": 971983
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/122/HeroHeartFetterSkills/9",
+          "rawValue": 971984
+        }
+      ]
+    },
+    {
+      "heroId": 125,
+      "endpointId": 125,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/18",
+      "heroInformationId": 125,
+      "heroInformationRecordIndex": 126,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/120/HeroInformation_ID",
+        "rawValue": 125
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/126/HeroHeartFetterId",
+        "rawValue": 125
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123/HeroHeartFetterSkills/0",
+          "rawValue": 971453
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123/HeroHeartFetterSkills/1",
+          "rawValue": 971454
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123/HeroHeartFetterSkills/2",
+          "rawValue": 971455
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123/HeroHeartFetterSkills/3",
+          "rawValue": 971456
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123/HeroHeartFetterSkills/4",
+          "rawValue": 971457
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123/HeroHeartFetterSkills/5",
+          "rawValue": 971458
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123/HeroHeartFetterSkills/6",
+          "rawValue": 971459
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123/HeroHeartFetterSkills/7",
+          "rawValue": 971460
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123/HeroHeartFetterSkills/8",
+          "rawValue": 971461
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/123/HeroHeartFetterSkills/9",
+          "rawValue": 971462
+        }
+      ]
+    },
+    {
+      "heroId": 126,
+      "endpointId": 126,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/19",
+      "heroInformationId": 126,
+      "heroInformationRecordIndex": 127,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/121/HeroInformation_ID",
+        "rawValue": 126
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/127/HeroHeartFetterId",
+        "rawValue": 126
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124/HeroHeartFetterSkills/0",
+          "rawValue": 971825
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124/HeroHeartFetterSkills/1",
+          "rawValue": 971826
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124/HeroHeartFetterSkills/2",
+          "rawValue": 971827
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124/HeroHeartFetterSkills/3",
+          "rawValue": 971828
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124/HeroHeartFetterSkills/4",
+          "rawValue": 971829
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124/HeroHeartFetterSkills/5",
+          "rawValue": 971830
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124/HeroHeartFetterSkills/6",
+          "rawValue": 971831
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124/HeroHeartFetterSkills/7",
+          "rawValue": 971832
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124/HeroHeartFetterSkills/8",
+          "rawValue": 971833
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/124/HeroHeartFetterSkills/9",
+          "rawValue": 971834
+        }
+      ]
+    },
+    {
+      "heroId": 127,
+      "endpointId": 127,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/20",
+      "heroInformationId": 127,
+      "heroInformationRecordIndex": 128,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/122/HeroInformation_ID",
+        "rawValue": 127
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/128/HeroHeartFetterId",
+        "rawValue": 127
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125/HeroHeartFetterSkills/0",
+          "rawValue": 971443
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125/HeroHeartFetterSkills/1",
+          "rawValue": 971444
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125/HeroHeartFetterSkills/2",
+          "rawValue": 971445
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125/HeroHeartFetterSkills/3",
+          "rawValue": 971446
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125/HeroHeartFetterSkills/4",
+          "rawValue": 971447
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125/HeroHeartFetterSkills/5",
+          "rawValue": 971448
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125/HeroHeartFetterSkills/6",
+          "rawValue": 971449
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125/HeroHeartFetterSkills/7",
+          "rawValue": 971450
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125/HeroHeartFetterSkills/8",
+          "rawValue": 971451
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/125/HeroHeartFetterSkills/9",
+          "rawValue": 971452
+        }
+      ]
+    },
+    {
+      "heroId": 129,
+      "endpointId": 129,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/21",
+      "heroInformationId": 129,
+      "heroInformationRecordIndex": 130,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/123/HeroInformation_ID",
+        "rawValue": 129
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/130/HeroHeartFetterId",
+        "rawValue": 129
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127/HeroHeartFetterSkills/0",
+          "rawValue": 800197
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127/HeroHeartFetterSkills/1",
+          "rawValue": 800198
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127/HeroHeartFetterSkills/2",
+          "rawValue": 800199
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127/HeroHeartFetterSkills/3",
+          "rawValue": 800200
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127/HeroHeartFetterSkills/4",
+          "rawValue": 800201
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127/HeroHeartFetterSkills/5",
+          "rawValue": 800202
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127/HeroHeartFetterSkills/6",
+          "rawValue": 800203
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127/HeroHeartFetterSkills/7",
+          "rawValue": 800204
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127/HeroHeartFetterSkills/8",
+          "rawValue": 800205
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/127/HeroHeartFetterSkills/9",
+          "rawValue": 800206
+        }
+      ]
+    },
+    {
+      "heroId": 130,
+      "endpointId": 130,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/22",
+      "heroInformationId": 130,
+      "heroInformationRecordIndex": 131,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/124/HeroInformation_ID",
+        "rawValue": 130
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/131/HeroHeartFetterId",
+        "rawValue": 130
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128/HeroHeartFetterSkills/0",
+          "rawValue": 800187
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128/HeroHeartFetterSkills/1",
+          "rawValue": 800188
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128/HeroHeartFetterSkills/2",
+          "rawValue": 800189
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128/HeroHeartFetterSkills/3",
+          "rawValue": 800190
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128/HeroHeartFetterSkills/4",
+          "rawValue": 800191
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128/HeroHeartFetterSkills/5",
+          "rawValue": 800192
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128/HeroHeartFetterSkills/6",
+          "rawValue": 800193
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128/HeroHeartFetterSkills/7",
+          "rawValue": 800194
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128/HeroHeartFetterSkills/8",
+          "rawValue": 800195
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/128/HeroHeartFetterSkills/9",
+          "rawValue": 800196
+        }
+      ]
+    },
+    {
+      "heroId": 131,
+      "endpointId": 131,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/23",
+      "heroInformationId": 131,
+      "heroInformationRecordIndex": 132,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/125/HeroInformation_ID",
+        "rawValue": 131
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/132/HeroHeartFetterId",
+        "rawValue": 131
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129/HeroHeartFetterSkills/0",
+          "rawValue": 971495
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129/HeroHeartFetterSkills/1",
+          "rawValue": 971496
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129/HeroHeartFetterSkills/2",
+          "rawValue": 971497
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129/HeroHeartFetterSkills/3",
+          "rawValue": 971498
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129/HeroHeartFetterSkills/4",
+          "rawValue": 971499
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129/HeroHeartFetterSkills/5",
+          "rawValue": 971500
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129/HeroHeartFetterSkills/6",
+          "rawValue": 971501
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129/HeroHeartFetterSkills/7",
+          "rawValue": 971502
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129/HeroHeartFetterSkills/8",
+          "rawValue": 971503
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/129/HeroHeartFetterSkills/9",
+          "rawValue": 971504
+        }
+      ]
+    },
+    {
+      "heroId": 132,
+      "endpointId": 132,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/24",
+      "heroInformationId": 132,
+      "heroInformationRecordIndex": 133,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/126/HeroInformation_ID",
+        "rawValue": 132
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/133/HeroHeartFetterId",
+        "rawValue": 132
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130/HeroHeartFetterSkills/0",
+          "rawValue": 971485
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130/HeroHeartFetterSkills/1",
+          "rawValue": 971486
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130/HeroHeartFetterSkills/2",
+          "rawValue": 971487
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130/HeroHeartFetterSkills/3",
+          "rawValue": 971488
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130/HeroHeartFetterSkills/4",
+          "rawValue": 971489
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130/HeroHeartFetterSkills/5",
+          "rawValue": 971490
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130/HeroHeartFetterSkills/6",
+          "rawValue": 971491
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130/HeroHeartFetterSkills/7",
+          "rawValue": 971492
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130/HeroHeartFetterSkills/8",
+          "rawValue": 971493
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/130/HeroHeartFetterSkills/9",
+          "rawValue": 971494
+        }
+      ]
+    },
+    {
+      "heroId": 133,
+      "endpointId": 133,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/25",
+      "heroInformationId": 133,
+      "heroInformationRecordIndex": 134,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/127/HeroInformation_ID",
+        "rawValue": 133
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/134/HeroHeartFetterId",
+        "rawValue": 133
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131/HeroHeartFetterSkills/0",
+          "rawValue": 971475
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131/HeroHeartFetterSkills/1",
+          "rawValue": 971476
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131/HeroHeartFetterSkills/2",
+          "rawValue": 971477
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131/HeroHeartFetterSkills/3",
+          "rawValue": 971478
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131/HeroHeartFetterSkills/4",
+          "rawValue": 971479
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131/HeroHeartFetterSkills/5",
+          "rawValue": 971480
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131/HeroHeartFetterSkills/6",
+          "rawValue": 971481
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131/HeroHeartFetterSkills/7",
+          "rawValue": 971482
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131/HeroHeartFetterSkills/8",
+          "rawValue": 971483
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/131/HeroHeartFetterSkills/9",
+          "rawValue": 971484
+        }
+      ]
+    },
+    {
+      "heroId": 134,
+      "endpointId": 134,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/26",
+      "heroInformationId": 134,
+      "heroInformationRecordIndex": 135,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/128/HeroInformation_ID",
+        "rawValue": 134
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/135/HeroHeartFetterId",
+        "rawValue": 134
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132/HeroHeartFetterSkills/0",
+          "rawValue": 971635
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132/HeroHeartFetterSkills/1",
+          "rawValue": 971636
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132/HeroHeartFetterSkills/2",
+          "rawValue": 971637
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132/HeroHeartFetterSkills/3",
+          "rawValue": 971638
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132/HeroHeartFetterSkills/4",
+          "rawValue": 971639
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132/HeroHeartFetterSkills/5",
+          "rawValue": 971640
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132/HeroHeartFetterSkills/6",
+          "rawValue": 971641
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132/HeroHeartFetterSkills/7",
+          "rawValue": 971642
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132/HeroHeartFetterSkills/8",
+          "rawValue": 971643
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/132/HeroHeartFetterSkills/9",
+          "rawValue": 971644
+        }
+      ]
+    },
+    {
+      "heroId": 135,
+      "endpointId": 135,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/27",
+      "heroInformationId": 135,
+      "heroInformationRecordIndex": 136,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/129/HeroInformation_ID",
+        "rawValue": 135
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/136/HeroHeartFetterId",
+        "rawValue": 135
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133/HeroHeartFetterSkills/0",
+          "rawValue": 971615
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133/HeroHeartFetterSkills/1",
+          "rawValue": 971616
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133/HeroHeartFetterSkills/2",
+          "rawValue": 971617
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133/HeroHeartFetterSkills/3",
+          "rawValue": 971618
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133/HeroHeartFetterSkills/4",
+          "rawValue": 971619
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133/HeroHeartFetterSkills/5",
+          "rawValue": 971620
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133/HeroHeartFetterSkills/6",
+          "rawValue": 971621
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133/HeroHeartFetterSkills/7",
+          "rawValue": 971622
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133/HeroHeartFetterSkills/8",
+          "rawValue": 971623
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/133/HeroHeartFetterSkills/9",
+          "rawValue": 971624
+        }
+      ]
+    },
+    {
+      "heroId": 136,
+      "endpointId": 136,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/28",
+      "heroInformationId": 136,
+      "heroInformationRecordIndex": 137,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/130/HeroInformation_ID",
+        "rawValue": 136
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/137/HeroHeartFetterId",
+        "rawValue": 136
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134/HeroHeartFetterSkills/0",
+          "rawValue": 971625
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134/HeroHeartFetterSkills/1",
+          "rawValue": 971626
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134/HeroHeartFetterSkills/2",
+          "rawValue": 971627
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134/HeroHeartFetterSkills/3",
+          "rawValue": 971628
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134/HeroHeartFetterSkills/4",
+          "rawValue": 971629
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134/HeroHeartFetterSkills/5",
+          "rawValue": 971630
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134/HeroHeartFetterSkills/6",
+          "rawValue": 971631
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134/HeroHeartFetterSkills/7",
+          "rawValue": 971632
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134/HeroHeartFetterSkills/8",
+          "rawValue": 971633
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/134/HeroHeartFetterSkills/9",
+          "rawValue": 971634
+        }
+      ]
+    },
+    {
+      "heroId": 137,
+      "endpointId": 137,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/29",
+      "heroInformationId": 137,
+      "heroInformationRecordIndex": 138,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/131/HeroInformation_ID",
+        "rawValue": 137
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/138/HeroHeartFetterId",
+        "rawValue": 137
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135/HeroHeartFetterSkills/0",
+          "rawValue": 971747
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135/HeroHeartFetterSkills/1",
+          "rawValue": 971748
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135/HeroHeartFetterSkills/2",
+          "rawValue": 971749
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135/HeroHeartFetterSkills/3",
+          "rawValue": 971750
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135/HeroHeartFetterSkills/4",
+          "rawValue": 971751
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135/HeroHeartFetterSkills/5",
+          "rawValue": 971752
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135/HeroHeartFetterSkills/6",
+          "rawValue": 971753
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135/HeroHeartFetterSkills/7",
+          "rawValue": 971754
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135/HeroHeartFetterSkills/8",
+          "rawValue": 971755
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/135/HeroHeartFetterSkills/9",
+          "rawValue": 971756
+        }
+      ]
+    },
+    {
+      "heroId": 138,
+      "endpointId": 138,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/30",
+      "heroInformationId": 138,
+      "heroInformationRecordIndex": 139,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/132/HeroInformation_ID",
+        "rawValue": 138
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/139/HeroHeartFetterId",
+        "rawValue": 138
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136/HeroHeartFetterSkills/0",
+          "rawValue": 971757
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136/HeroHeartFetterSkills/1",
+          "rawValue": 971758
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136/HeroHeartFetterSkills/2",
+          "rawValue": 971759
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136/HeroHeartFetterSkills/3",
+          "rawValue": 971760
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136/HeroHeartFetterSkills/4",
+          "rawValue": 971761
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136/HeroHeartFetterSkills/5",
+          "rawValue": 971762
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136/HeroHeartFetterSkills/6",
+          "rawValue": 971763
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136/HeroHeartFetterSkills/7",
+          "rawValue": 971764
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136/HeroHeartFetterSkills/8",
+          "rawValue": 971765
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/136/HeroHeartFetterSkills/9",
+          "rawValue": 971766
+        }
+      ]
+    },
+    {
+      "heroId": 139,
+      "endpointId": 139,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/31",
+      "heroInformationId": 139,
+      "heroInformationRecordIndex": 140,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/133/HeroInformation_ID",
+        "rawValue": 139
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/140/HeroHeartFetterId",
+        "rawValue": 139
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137/HeroHeartFetterSkills/0",
+          "rawValue": 971767
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137/HeroHeartFetterSkills/1",
+          "rawValue": 971768
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137/HeroHeartFetterSkills/2",
+          "rawValue": 971769
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137/HeroHeartFetterSkills/3",
+          "rawValue": 971770
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137/HeroHeartFetterSkills/4",
+          "rawValue": 971771
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137/HeroHeartFetterSkills/5",
+          "rawValue": 971772
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137/HeroHeartFetterSkills/6",
+          "rawValue": 971773
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137/HeroHeartFetterSkills/7",
+          "rawValue": 971774
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137/HeroHeartFetterSkills/8",
+          "rawValue": 971775
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/137/HeroHeartFetterSkills/9",
+          "rawValue": 971776
+        }
+      ]
+    },
+    {
+      "heroId": 140,
+      "endpointId": 140,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/32",
+      "heroInformationId": 140,
+      "heroInformationRecordIndex": 141,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/134/HeroInformation_ID",
+        "rawValue": 140
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/141/HeroHeartFetterId",
+        "rawValue": 140
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138/HeroHeartFetterSkills/0",
+          "rawValue": 971877
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138/HeroHeartFetterSkills/1",
+          "rawValue": 971878
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138/HeroHeartFetterSkills/2",
+          "rawValue": 971879
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138/HeroHeartFetterSkills/3",
+          "rawValue": 971880
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138/HeroHeartFetterSkills/4",
+          "rawValue": 971881
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138/HeroHeartFetterSkills/5",
+          "rawValue": 971882
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138/HeroHeartFetterSkills/6",
+          "rawValue": 971883
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138/HeroHeartFetterSkills/7",
+          "rawValue": 971884
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138/HeroHeartFetterSkills/8",
+          "rawValue": 971885
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/138/HeroHeartFetterSkills/9",
+          "rawValue": 971886
+        }
+      ]
+    },
+    {
+      "heroId": 141,
+      "endpointId": 141,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/33",
+      "heroInformationId": 141,
+      "heroInformationRecordIndex": 142,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/135/HeroInformation_ID",
+        "rawValue": 141
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/142/HeroHeartFetterId",
+        "rawValue": 141
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139/HeroHeartFetterSkills/0",
+          "rawValue": 971887
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139/HeroHeartFetterSkills/1",
+          "rawValue": 971888
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139/HeroHeartFetterSkills/2",
+          "rawValue": 971889
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139/HeroHeartFetterSkills/3",
+          "rawValue": 971890
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139/HeroHeartFetterSkills/4",
+          "rawValue": 971891
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139/HeroHeartFetterSkills/5",
+          "rawValue": 971892
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139/HeroHeartFetterSkills/6",
+          "rawValue": 971893
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139/HeroHeartFetterSkills/7",
+          "rawValue": 971894
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139/HeroHeartFetterSkills/8",
+          "rawValue": 971895
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/139/HeroHeartFetterSkills/9",
+          "rawValue": 971896
+        }
+      ]
+    },
+    {
+      "heroId": 142,
+      "endpointId": 142,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/34",
+      "heroInformationId": 142,
+      "heroInformationRecordIndex": 143,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/136/HeroInformation_ID",
+        "rawValue": 142
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/143/HeroHeartFetterId",
+        "rawValue": 142
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140/HeroHeartFetterSkills/0",
+          "rawValue": 971897
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140/HeroHeartFetterSkills/1",
+          "rawValue": 971898
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140/HeroHeartFetterSkills/2",
+          "rawValue": 971899
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140/HeroHeartFetterSkills/3",
+          "rawValue": 971900
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140/HeroHeartFetterSkills/4",
+          "rawValue": 971901
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140/HeroHeartFetterSkills/5",
+          "rawValue": 971902
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140/HeroHeartFetterSkills/6",
+          "rawValue": 971903
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140/HeroHeartFetterSkills/7",
+          "rawValue": 971904
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140/HeroHeartFetterSkills/8",
+          "rawValue": 971905
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/140/HeroHeartFetterSkills/9",
+          "rawValue": 971906
+        }
+      ]
+    },
+    {
+      "heroId": 143,
+      "endpointId": 143,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/35",
+      "heroInformationId": 143,
+      "heroInformationRecordIndex": 144,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/137/HeroInformation_ID",
+        "rawValue": 143
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/144/HeroHeartFetterId",
+        "rawValue": 143
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141/HeroHeartFetterSkills/0",
+          "rawValue": 800043
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141/HeroHeartFetterSkills/1",
+          "rawValue": 800044
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141/HeroHeartFetterSkills/2",
+          "rawValue": 800045
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141/HeroHeartFetterSkills/3",
+          "rawValue": 800046
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141/HeroHeartFetterSkills/4",
+          "rawValue": 800047
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141/HeroHeartFetterSkills/5",
+          "rawValue": 800048
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141/HeroHeartFetterSkills/6",
+          "rawValue": 800049
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141/HeroHeartFetterSkills/7",
+          "rawValue": 800050
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141/HeroHeartFetterSkills/8",
+          "rawValue": 800051
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/141/HeroHeartFetterSkills/9",
+          "rawValue": 800052
+        }
+      ]
+    },
+    {
+      "heroId": 144,
+      "endpointId": 144,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/36",
+      "heroInformationId": 144,
+      "heroInformationRecordIndex": 145,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/138/HeroInformation_ID",
+        "rawValue": 144
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/145/HeroHeartFetterId",
+        "rawValue": 144
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142/HeroHeartFetterSkills/0",
+          "rawValue": 800053
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142/HeroHeartFetterSkills/1",
+          "rawValue": 800054
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142/HeroHeartFetterSkills/2",
+          "rawValue": 800055
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142/HeroHeartFetterSkills/3",
+          "rawValue": 800056
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142/HeroHeartFetterSkills/4",
+          "rawValue": 800057
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142/HeroHeartFetterSkills/5",
+          "rawValue": 800058
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142/HeroHeartFetterSkills/6",
+          "rawValue": 800059
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142/HeroHeartFetterSkills/7",
+          "rawValue": 800060
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142/HeroHeartFetterSkills/8",
+          "rawValue": 800061
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/142/HeroHeartFetterSkills/9",
+          "rawValue": 800062
+        }
+      ]
+    },
+    {
+      "heroId": 145,
+      "endpointId": 145,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/37",
+      "heroInformationId": 145,
+      "heroInformationRecordIndex": 146,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/139/HeroInformation_ID",
+        "rawValue": 145
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/146/HeroHeartFetterId",
+        "rawValue": 145
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143/HeroHeartFetterSkills/0",
+          "rawValue": 800063
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143/HeroHeartFetterSkills/1",
+          "rawValue": 800064
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143/HeroHeartFetterSkills/2",
+          "rawValue": 800065
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143/HeroHeartFetterSkills/3",
+          "rawValue": 800066
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143/HeroHeartFetterSkills/4",
+          "rawValue": 800067
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143/HeroHeartFetterSkills/5",
+          "rawValue": 800068
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143/HeroHeartFetterSkills/6",
+          "rawValue": 800069
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143/HeroHeartFetterSkills/7",
+          "rawValue": 800070
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143/HeroHeartFetterSkills/8",
+          "rawValue": 800071
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/143/HeroHeartFetterSkills/9",
+          "rawValue": 800072
+        }
+      ]
+    },
+    {
+      "heroId": 146,
+      "endpointId": 146,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/38",
+      "heroInformationId": 146,
+      "heroInformationRecordIndex": 147,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/140/HeroInformation_ID",
+        "rawValue": 146
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/147/HeroHeartFetterId",
+        "rawValue": 146
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144/HeroHeartFetterSkills/0",
+          "rawValue": 800259
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144/HeroHeartFetterSkills/1",
+          "rawValue": 800260
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144/HeroHeartFetterSkills/2",
+          "rawValue": 800261
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144/HeroHeartFetterSkills/3",
+          "rawValue": 800262
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144/HeroHeartFetterSkills/4",
+          "rawValue": 800263
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144/HeroHeartFetterSkills/5",
+          "rawValue": 800264
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144/HeroHeartFetterSkills/6",
+          "rawValue": 800265
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144/HeroHeartFetterSkills/7",
+          "rawValue": 800266
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144/HeroHeartFetterSkills/8",
+          "rawValue": 800267
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/144/HeroHeartFetterSkills/9",
+          "rawValue": 800268
+        }
+      ]
+    },
+    {
+      "heroId": 147,
+      "endpointId": 147,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/39",
+      "heroInformationId": 147,
+      "heroInformationRecordIndex": 148,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/141/HeroInformation_ID",
+        "rawValue": 147
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/148/HeroHeartFetterId",
+        "rawValue": 147
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145/HeroHeartFetterSkills/0",
+          "rawValue": 800269
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145/HeroHeartFetterSkills/1",
+          "rawValue": 800270
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145/HeroHeartFetterSkills/2",
+          "rawValue": 800271
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145/HeroHeartFetterSkills/3",
+          "rawValue": 800272
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145/HeroHeartFetterSkills/4",
+          "rawValue": 800273
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145/HeroHeartFetterSkills/5",
+          "rawValue": 800274
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145/HeroHeartFetterSkills/6",
+          "rawValue": 800275
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145/HeroHeartFetterSkills/7",
+          "rawValue": 800276
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145/HeroHeartFetterSkills/8",
+          "rawValue": 800277
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/145/HeroHeartFetterSkills/9",
+          "rawValue": 800278
+        }
+      ]
+    },
+    {
+      "heroId": 148,
+      "endpointId": 148,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146",
+      "heroInfoProvenance": "evidence/source/bonds/hero105-99169-fetter-1-3-levelup-materials-raw.v1.json#/heroInfo/40",
+      "heroInformationId": 148,
+      "heroInformationRecordIndex": 149,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/142/HeroInformation_ID",
+        "rawValue": 148
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/149/HeroHeartFetterId",
+        "rawValue": 148
+      },
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146/HeroHeartFetterSkills/0",
+          "rawValue": 800279
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146/HeroHeartFetterSkills/1",
+          "rawValue": 800280
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146/HeroHeartFetterSkills/2",
+          "rawValue": 800281
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146/HeroHeartFetterSkills/3",
+          "rawValue": 800282
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146/HeroHeartFetterSkills/4",
+          "rawValue": 800283
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146/HeroHeartFetterSkills/5",
+          "rawValue": 800284
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146/HeroHeartFetterSkills/6",
+          "rawValue": 800285
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146/HeroHeartFetterSkills/7",
+          "rawValue": 800286
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146/HeroHeartFetterSkills/8",
+          "rawValue": 800287
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/146/HeroHeartFetterSkills/9",
+          "rawValue": 800288
+        }
+      ]
     }
   ]
 }
