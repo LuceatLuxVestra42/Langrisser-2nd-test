@@ -82,6 +82,7 @@ export function lianaFetterInput(path, document, root = process.cwd()) {
     // Historical fixtures have no internal section. Only the native CLI validates its contents.
     const keys = ['schemaVersion', 'scope', 'records'];
     if (Object.hasOwn(document, 'internalLevelUpGold')) keys.push('internalLevelUpGold');
+    if (Object.hasOwn(document, 'internalGotSkillsIds')) keys.push('internalGotSkillsIds');
     requireMatch(Object.keys(document), keys, 'shared owner keys');
     return { schemaVersion: document.schemaVersion, scope, records: selected };
   }
