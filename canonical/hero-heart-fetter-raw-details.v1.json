@@ -12282,6 +12282,1241 @@
           800287,
           800288
         ]
+      },
+      {
+        "heroId": 99161,
+        "endpointId": 99161,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/159",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/135",
+        "HeroHeartFetterSkills": [
+          971845,
+          971846,
+          971847,
+          971848,
+          971849,
+          971850,
+          971851,
+          971852,
+          971853,
+          971854
+        ]
+      },
+      {
+        "heroId": 99162,
+        "endpointId": 99162,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/160",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/136",
+        "HeroHeartFetterSkills": [
+          971985,
+          971986,
+          971987,
+          971988,
+          971989,
+          971990,
+          971991,
+          971992,
+          971993,
+          971994
+        ]
+      },
+      {
+        "heroId": 99163,
+        "endpointId": 99163,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/161",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/137",
+        "HeroHeartFetterSkills": [
+          800019,
+          800020,
+          800021,
+          800022,
+          800023,
+          800024,
+          800025,
+          800026,
+          800027,
+          800028
+        ]
+      },
+      {
+        "heroId": 99164,
+        "endpointId": 99164,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/162",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/138",
+        "HeroHeartFetterSkills": [
+          800085,
+          800086,
+          800087,
+          800088,
+          800089,
+          800090,
+          800091,
+          800092,
+          800093,
+          800094
+        ]
+      },
+      {
+        "heroId": 99165,
+        "endpointId": 99165,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/163",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/139",
+        "HeroHeartFetterSkills": [
+          800095,
+          800096,
+          800097,
+          800098,
+          800099,
+          800100,
+          800101,
+          800102,
+          800103,
+          800104
+        ]
+      },
+      {
+        "heroId": 99166,
+        "endpointId": 99166,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/164",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/140",
+        "HeroHeartFetterSkills": [
+          800105,
+          800106,
+          800107,
+          800108,
+          800109,
+          800110,
+          800111,
+          800112,
+          800113,
+          800114
+        ]
+      },
+      {
+        "heroId": 99167,
+        "endpointId": 99167,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/165",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/141",
+        "HeroHeartFetterSkills": [
+          800207,
+          800208,
+          800209,
+          800210,
+          800211,
+          800212,
+          800213,
+          800214,
+          800215,
+          800216
+        ]
+      },
+      {
+        "heroId": 99168,
+        "endpointId": 99168,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/166",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/142",
+        "HeroHeartFetterSkills": [
+          800125,
+          800126,
+          800127,
+          800128,
+          800129,
+          800130,
+          800131,
+          800132,
+          800133,
+          800134
+        ]
+      },
+      {
+        "heroId": 99169,
+        "endpointId": 99169,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/167",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/143",
+        "HeroHeartFetterSkills": [
+          800135,
+          800136,
+          800137,
+          800138,
+          800139,
+          800140,
+          800141,
+          800142,
+          800143,
+          800144
+        ]
+      },
+      {
+        "heroId": 99170,
+        "endpointId": 99170,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/168",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/144",
+        "HeroHeartFetterSkills": [
+          800145,
+          800146,
+          800147,
+          800148,
+          800149,
+          800150,
+          800151,
+          800152,
+          800153,
+          800154
+        ]
+      },
+      {
+        "heroId": 99171,
+        "endpointId": 99171,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/169",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/145",
+        "HeroHeartFetterSkills": [
+          800155,
+          800156,
+          800157,
+          800158,
+          800159,
+          800160,
+          800161,
+          800162,
+          800163,
+          800164
+        ]
+      },
+      {
+        "heroId": 99172,
+        "endpointId": 99172,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/170",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/146",
+        "HeroHeartFetterSkills": [
+          800225,
+          800226,
+          800227,
+          800228,
+          800229,
+          800230,
+          800231,
+          800232,
+          800233,
+          800234
+        ]
+      },
+      {
+        "heroId": 99173,
+        "endpointId": 99173,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/171",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/147",
+        "HeroHeartFetterSkills": [
+          800235,
+          800236,
+          800237,
+          800238,
+          800239,
+          800240,
+          800241,
+          800242,
+          800243,
+          800244
+        ]
+      },
+      {
+        "heroId": 99174,
+        "endpointId": 99174,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/172",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/148",
+        "HeroHeartFetterSkills": [
+          800297,
+          800298,
+          800299,
+          800300,
+          800301,
+          800302,
+          800303,
+          800304,
+          800305,
+          800306
+        ]
+      },
+      {
+        "heroId": 99175,
+        "endpointId": 99175,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/173",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/149",
+        "HeroHeartFetterSkills": [
+          800307,
+          800308,
+          800309,
+          800310,
+          800311,
+          800312,
+          800313,
+          800314,
+          800315,
+          800316
+        ]
+      },
+      {
+        "heroId": 99176,
+        "endpointId": 99176,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/174",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/150",
+        "HeroHeartFetterSkills": [
+          800335,
+          800336,
+          800337,
+          800338,
+          800339,
+          800340,
+          800341,
+          800342,
+          800343,
+          800344
+        ]
+      },
+      {
+        "heroId": 99177,
+        "endpointId": 99177,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/175",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/151",
+        "HeroHeartFetterSkills": [
+          800325,
+          800326,
+          800327,
+          800328,
+          800329,
+          800330,
+          800331,
+          800332,
+          800333,
+          800334
+        ]
+      },
+      {
+        "heroId": 99178,
+        "endpointId": 99178,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/176",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/152",
+        "HeroHeartFetterSkills": [
+          800353,
+          800354,
+          800355,
+          800356,
+          800357,
+          800358,
+          800359,
+          800360,
+          800361,
+          800362
+        ]
+      },
+      {
+        "heroId": 99179,
+        "endpointId": 99179,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/177",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/153",
+        "HeroHeartFetterSkills": [
+          800363,
+          800364,
+          800365,
+          800366,
+          800367,
+          800368,
+          800369,
+          800370,
+          800371,
+          800372
+        ]
+      },
+      {
+        "heroId": 99180,
+        "endpointId": 99180,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/178",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/154",
+        "HeroHeartFetterSkills": [
+          800381,
+          800382,
+          800383,
+          800384,
+          800385,
+          800386,
+          800387,
+          800388,
+          800389,
+          800390
+        ]
+      },
+      {
+        "heroId": 99181,
+        "endpointId": 99181,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/179",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/155",
+        "HeroHeartFetterSkills": [
+          800391,
+          800392,
+          800393,
+          800394,
+          800395,
+          800396,
+          800397,
+          800398,
+          800399,
+          800400
+        ]
+      },
+      {
+        "heroId": 99182,
+        "endpointId": 99182,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/180",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/156",
+        "HeroHeartFetterSkills": [
+          800411,
+          800412,
+          800413,
+          800414,
+          800415,
+          800416,
+          800417,
+          800418,
+          800419,
+          800420
+        ]
+      },
+      {
+        "heroId": 99183,
+        "endpointId": 99183,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/181",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/157",
+        "HeroHeartFetterSkills": [
+          800421,
+          800422,
+          800423,
+          800424,
+          800425,
+          800426,
+          800427,
+          800428,
+          800429,
+          800430
+        ]
+      },
+      {
+        "heroId": 99184,
+        "endpointId": 99184,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/182",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/158",
+        "HeroHeartFetterSkills": [
+          800449,
+          800450,
+          800451,
+          800452,
+          800453,
+          800454,
+          800455,
+          800456,
+          800457,
+          800458
+        ]
+      },
+      {
+        "heroId": 99185,
+        "endpointId": 99185,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/183",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/159",
+        "HeroHeartFetterSkills": [
+          800439,
+          800440,
+          800441,
+          800442,
+          800443,
+          800444,
+          800445,
+          800446,
+          800447,
+          800448
+        ]
+      },
+      {
+        "heroId": 99186,
+        "endpointId": 99186,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/184",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/160",
+        "HeroHeartFetterSkills": [
+          800469,
+          800470,
+          800471,
+          800472,
+          800473,
+          800474,
+          800475,
+          800476,
+          800477,
+          800478
+        ]
+      },
+      {
+        "heroId": 99187,
+        "endpointId": 99187,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/185",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/161",
+        "HeroHeartFetterSkills": [
+          800479,
+          800480,
+          800481,
+          800482,
+          800483,
+          800484,
+          800485,
+          800486,
+          800487,
+          800488
+        ]
+      },
+      {
+        "heroId": 99188,
+        "endpointId": 99188,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/186",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/162",
+        "HeroHeartFetterSkills": [
+          800507,
+          800508,
+          800509,
+          800510,
+          800511,
+          800512,
+          800513,
+          800514,
+          800515,
+          800516
+        ]
+      },
+      {
+        "heroId": 99189,
+        "endpointId": 99189,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/187",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/163",
+        "HeroHeartFetterSkills": [
+          800497,
+          800498,
+          800499,
+          800500,
+          800501,
+          800502,
+          800503,
+          800504,
+          800505,
+          800506
+        ]
+      },
+      {
+        "heroId": 99190,
+        "endpointId": 99190,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/188",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/164",
+        "HeroHeartFetterSkills": [
+          800525,
+          800526,
+          800527,
+          800528,
+          800529,
+          800530,
+          800531,
+          800532,
+          800533,
+          800534
+        ]
+      },
+      {
+        "heroId": 99191,
+        "endpointId": 99191,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/189",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/165",
+        "HeroHeartFetterSkills": [
+          800535,
+          800536,
+          800537,
+          800538,
+          800539,
+          800540,
+          800541,
+          800542,
+          800543,
+          800544
+        ]
+      },
+      {
+        "heroId": 99192,
+        "endpointId": 99192,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/190",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/166",
+        "HeroHeartFetterSkills": [
+          800553,
+          800554,
+          800555,
+          800556,
+          800557,
+          800558,
+          800559,
+          800560,
+          800561,
+          800562
+        ]
+      },
+      {
+        "heroId": 99193,
+        "endpointId": 99193,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/191",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/167",
+        "HeroHeartFetterSkills": [
+          800563,
+          800564,
+          800565,
+          800566,
+          800567,
+          800568,
+          800569,
+          800570,
+          800571,
+          800572
+        ]
+      },
+      {
+        "heroId": 99194,
+        "endpointId": 99194,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/192",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/168",
+        "HeroHeartFetterSkills": [
+          800595,
+          800596,
+          800597,
+          800598,
+          800599,
+          800600,
+          800601,
+          800602,
+          800603,
+          800604
+        ]
+      },
+      {
+        "heroId": 99195,
+        "endpointId": 99195,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/193",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/169",
+        "HeroHeartFetterSkills": [
+          800585,
+          800586,
+          800587,
+          800588,
+          800589,
+          800590,
+          800591,
+          800592,
+          800593,
+          800594
+        ]
+      },
+      {
+        "heroId": 99196,
+        "endpointId": 99196,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/194",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/170",
+        "HeroHeartFetterSkills": [
+          800605,
+          800606,
+          800607,
+          800608,
+          800609,
+          800610,
+          800611,
+          800612,
+          800613,
+          800614
+        ]
+      },
+      {
+        "heroId": 99197,
+        "endpointId": 99197,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/195",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/171",
+        "HeroHeartFetterSkills": [
+          800621,
+          800622,
+          800623,
+          800624,
+          800625,
+          800626,
+          800627,
+          800628,
+          800629,
+          800630
+        ]
+      },
+      {
+        "heroId": 99198,
+        "endpointId": 99198,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/196",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/172",
+        "HeroHeartFetterSkills": [
+          800639,
+          800640,
+          800641,
+          800642,
+          800643,
+          800644,
+          800645,
+          800646,
+          800647,
+          800648
+        ]
+      },
+      {
+        "heroId": 99199,
+        "endpointId": 99199,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/197",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/173",
+        "HeroHeartFetterSkills": [
+          800649,
+          800650,
+          800651,
+          800652,
+          800653,
+          800654,
+          800655,
+          800656,
+          800657,
+          800658
+        ]
+      },
+      {
+        "heroId": 99200,
+        "endpointId": 99200,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/198",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/174",
+        "HeroHeartFetterSkills": [
+          800681,
+          800682,
+          800683,
+          800684,
+          800685,
+          800686,
+          800687,
+          800688,
+          800689,
+          800690
+        ]
+      },
+      {
+        "heroId": 99201,
+        "endpointId": 99201,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/199",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/175",
+        "HeroHeartFetterSkills": [
+          800671,
+          800672,
+          800673,
+          800674,
+          800675,
+          800676,
+          800677,
+          800678,
+          800679,
+          800680
+        ]
+      },
+      {
+        "heroId": 99202,
+        "endpointId": 99202,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/200",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/176",
+        "HeroHeartFetterSkills": [
+          800691,
+          800692,
+          800693,
+          800694,
+          800695,
+          800696,
+          800697,
+          800698,
+          800699,
+          800700
+        ]
+      },
+      {
+        "heroId": 99203,
+        "endpointId": 99203,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/201",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/177",
+        "HeroHeartFetterSkills": [
+          800709,
+          800710,
+          800711,
+          800712,
+          800713,
+          800714,
+          800715,
+          800716,
+          800717,
+          800718
+        ]
+      },
+      {
+        "heroId": 99204,
+        "endpointId": 99204,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/202",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/178",
+        "HeroHeartFetterSkills": [
+          800719,
+          800720,
+          800721,
+          800722,
+          800723,
+          800724,
+          800725,
+          800726,
+          800727,
+          800728
+        ]
+      },
+      {
+        "heroId": 99205,
+        "endpointId": 99205,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/203",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/179",
+        "HeroHeartFetterSkills": [
+          800737,
+          800738,
+          800739,
+          800740,
+          800741,
+          800742,
+          800743,
+          800744,
+          800745,
+          800746
+        ]
+      },
+      {
+        "heroId": 99206,
+        "endpointId": 99206,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/204",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/180",
+        "HeroHeartFetterSkills": [
+          800747,
+          800748,
+          800749,
+          800750,
+          800751,
+          800752,
+          800753,
+          800754,
+          800755,
+          800756
+        ]
+      },
+      {
+        "heroId": 99207,
+        "endpointId": 99207,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/205",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/181",
+        "HeroHeartFetterSkills": [
+          800765,
+          800766,
+          800767,
+          800768,
+          800769,
+          800770,
+          800771,
+          800772,
+          800773,
+          800774
+        ]
+      },
+      {
+        "heroId": 99208,
+        "endpointId": 99208,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/206",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/182",
+        "HeroHeartFetterSkills": [
+          800775,
+          800776,
+          800777,
+          800778,
+          800779,
+          800780,
+          800781,
+          800782,
+          800783,
+          800784
+        ]
+      },
+      {
+        "heroId": 99209,
+        "endpointId": 99209,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/207",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/183",
+        "HeroHeartFetterSkills": [
+          800797,
+          800798,
+          800799,
+          800800,
+          800801,
+          800802,
+          800803,
+          800804,
+          800805,
+          800806
+        ]
+      },
+      {
+        "heroId": 99210,
+        "endpointId": 99210,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/208",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/184",
+        "HeroHeartFetterSkills": [
+          800807,
+          800808,
+          800809,
+          800810,
+          800811,
+          800812,
+          800813,
+          800814,
+          800815,
+          800816
+        ]
+      },
+      {
+        "heroId": 99211,
+        "endpointId": 99211,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/209",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/185",
+        "HeroHeartFetterSkills": [
+          800817,
+          800818,
+          800819,
+          800820,
+          800821,
+          800822,
+          800823,
+          800824,
+          800825,
+          800826
+        ]
+      },
+      {
+        "heroId": 99212,
+        "endpointId": 99212,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/210",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/186",
+        "HeroHeartFetterSkills": [
+          800837,
+          800838,
+          800839,
+          800840,
+          800841,
+          800842,
+          800843,
+          800844,
+          800845,
+          800846
+        ]
+      },
+      {
+        "heroId": 99213,
+        "endpointId": 99213,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/211",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/187",
+        "HeroHeartFetterSkills": [
+          800847,
+          800848,
+          800849,
+          800850,
+          800851,
+          800852,
+          800853,
+          800854,
+          800855,
+          800856
+        ]
+      },
+      {
+        "heroId": 99214,
+        "endpointId": 99214,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/212",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/188",
+        "HeroHeartFetterSkills": [
+          800865,
+          800866,
+          800867,
+          800868,
+          800869,
+          800870,
+          800871,
+          800872,
+          800873,
+          800874
+        ]
+      },
+      {
+        "heroId": 99215,
+        "endpointId": 99215,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/213",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/189",
+        "HeroHeartFetterSkills": [
+          800875,
+          800876,
+          800877,
+          800878,
+          800879,
+          800880,
+          800881,
+          800882,
+          800883,
+          800884
+        ]
+      },
+      {
+        "heroId": 99216,
+        "endpointId": 99216,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/214",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/190",
+        "HeroHeartFetterSkills": [
+          800895,
+          800896,
+          800897,
+          800898,
+          800899,
+          800900,
+          800901,
+          800902,
+          800903,
+          800904
+        ]
+      },
+      {
+        "heroId": 99217,
+        "endpointId": 99217,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/215",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/191",
+        "HeroHeartFetterSkills": [
+          800905,
+          800906,
+          800907,
+          800908,
+          800909,
+          800910,
+          800911,
+          800912,
+          800913,
+          800914
+        ]
+      },
+      {
+        "heroId": 99218,
+        "endpointId": 99218,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/216",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/192",
+        "HeroHeartFetterSkills": [
+          800923,
+          800924,
+          800925,
+          800926,
+          800927,
+          800928,
+          800929,
+          800930,
+          800931,
+          800932
+        ]
+      },
+      {
+        "heroId": 99219,
+        "endpointId": 99219,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/217",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/193",
+        "HeroHeartFetterSkills": [
+          800933,
+          800934,
+          800935,
+          800936,
+          800937,
+          800938,
+          800939,
+          800940,
+          800941,
+          800942
+        ]
+      },
+      {
+        "heroId": 99220,
+        "endpointId": 99220,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/218",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/194",
+        "HeroHeartFetterSkills": [
+          800951,
+          800952,
+          800953,
+          800954,
+          800955,
+          800956,
+          800957,
+          800958,
+          800959,
+          800960
+        ]
+      },
+      {
+        "heroId": 99221,
+        "endpointId": 99221,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/219",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/195",
+        "HeroHeartFetterSkills": [
+          800961,
+          800962,
+          800963,
+          800964,
+          800965,
+          800966,
+          800967,
+          800968,
+          800969,
+          800970
+        ]
+      },
+      {
+        "heroId": 99223,
+        "endpointId": 99223,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/221",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/196",
+        "HeroHeartFetterSkills": [
+          800987,
+          800988,
+          800989,
+          800990,
+          800991,
+          800992,
+          800993,
+          800994,
+          800995,
+          800996
+        ]
+      },
+      {
+        "heroId": 99224,
+        "endpointId": 99224,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/222",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/197",
+        "HeroHeartFetterSkills": [
+          800997,
+          800998,
+          800999,
+          801000,
+          801001,
+          801002,
+          801003,
+          801004,
+          801005,
+          801006
+        ]
+      },
+      {
+        "heroId": 99225,
+        "endpointId": 99225,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/223",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/198",
+        "HeroHeartFetterSkills": [
+          801011,
+          801012,
+          801013,
+          801014,
+          801015,
+          801016,
+          801017,
+          801018,
+          801019,
+          801020
+        ]
+      },
+      {
+        "heroId": 99226,
+        "endpointId": 99226,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/224",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/199",
+        "HeroHeartFetterSkills": [
+          801031,
+          801032,
+          801033,
+          801034,
+          801035,
+          801036,
+          801037,
+          801038,
+          801039,
+          801040
+        ]
       }
     ]
   }
