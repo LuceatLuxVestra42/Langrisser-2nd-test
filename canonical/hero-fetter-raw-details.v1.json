@@ -46643,6 +46643,72 @@
           70068,
           70069
         ]
+      },
+      {
+        "heroId": 16,
+        "heroInformationId": 16,
+        "heroFetterSlot": 0,
+        "endpointId": 71,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/70",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero16-fetter-1-3-got-skills-raw.v1.json#/records/0",
+        "GotSkills_ID": [
+          70000,
+          70001,
+          70002,
+          70003,
+          70004,
+          70005,
+          70006,
+          70007,
+          70008,
+          70009
+        ]
+      },
+      {
+        "heroId": 16,
+        "heroInformationId": 16,
+        "heroFetterSlot": 1,
+        "endpointId": 72,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/71",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero16-fetter-1-3-got-skills-raw.v1.json#/records/1",
+        "GotSkills_ID": [
+          70070,
+          70072,
+          70074,
+          70076,
+          70078,
+          70080,
+          70082,
+          70084,
+          70086,
+          70088
+        ]
+      },
+      {
+        "heroId": 16,
+        "heroInformationId": 16,
+        "heroFetterSlot": 2,
+        "endpointId": 73,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/72",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero16-fetter-1-3-got-skills-raw.v1.json#/records/2",
+        "GotSkills_ID": [
+          70010,
+          70011,
+          70012,
+          70013,
+          70014,
+          70015,
+          70016,
+          70017,
+          70018,
+          70019
+        ]
       }
     ]
   }
