@@ -61,7 +61,7 @@ const materialPath = 'canonical/hero-fetter-material-relations.v1.json';
 const goldPath = 'evidence/source/bonds/hero16-fetter-gold.v1.json';
 const pins = new Map([
   [refsPath, '98a4e2cc85030657fcd92c7679c70533c63d617b7acd289cfb7b3ef71969eda2'],
-  [detailPath, 'c5306a1c99055d3f51c48e2fce01fad324d5dec39b6f1a6e7821a1fb7e635c13'],
+  [detailPath, '1359cfb3823f3eb0dfff5b458f58776c3e653f9ff1d181ac847785cea3e580ad'],
   [materialPath, 'd41733f8445e98c113f836ca27fba3b65b96ab4ed0854ed16e48b470fcaf9d8c'],
   [goldPath, 'c397b22fdec64a9b46ba366cf50449a8a8f67f45d6585c3736505612e2e1472b'],
   [evidencePath, 'e7705f205dbd3dda5dedc59336114ad334e8f01e8eb90eee8c082976a0461c84'],

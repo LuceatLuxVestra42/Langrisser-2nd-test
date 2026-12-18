@@ -161,7 +161,7 @@ try {
     mkdirSync(dirname(fixture(path)), {recursive:true});
     restore(path);
   }
-  verify([cli], oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass + hero4Pass + fourPass + fiftyPass + secondPass + thirdPass13 + fourthPass13 + fifthPass13 + finalPass13 + sharedPass13 + 'Heroes 3/4/5/7/9 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\n');
+  verify([cli], oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass + hero4Pass + fourPass + fiftyPass + secondPass + thirdPass13 + fourthPass13 + fifthPass13 + finalPass13 + sharedPass13 + 'Heroes 3/4/5/7/9 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nFirst 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\n');
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -523,6 +523,8 @@ try {
   const baseOutput=oldPass+newPass+nextPass+batchPass+thirdPass+fourthPass+fifthPass+finalPass+sharedPass+hero4Pass+fourPass+fiftyPass+secondPass+thirdPass13+fourthPass13+fifthPass13+finalPass13+sharedPass13;
   const failure='Fetter internalGotSkillsIds endpoint set or order mismatch';
   const cases=[
+    ['Hero 6 Fetter 22 GotSkills_ID frozen physical row mismatch',(r,c)=>{c[16].sourceRecordLocator='data/configdata/ConfigDataHeroFetterInfo.json#/31';}],
+    ['Hero 6 Fetter 22 GotSkills_ID ordered value mismatch at 1',(r,c)=>{r[16].GotSkills_ID[1]=c[16].values[1].rawSkillId=70071;}],
     ['Hero 3 Fetter 6 GotSkills_ID owner attribution mismatch',(r,c)=>r[0].provenance=r[6].provenance],
     ['Hero 3 Fetter 6 GotSkills_ID frozen physical row mismatch',(r,c)=>c[0].sourceRecordLocator=c[6].sourceRecordLocator],
     ['Hero 4 Fetter 13 GotSkills_ID frozen physical row mismatch',(r,c)=>c[5].sourceRecordLocator=c[8].sourceRecordLocator],
