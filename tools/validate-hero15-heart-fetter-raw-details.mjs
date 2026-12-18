@@ -345,7 +345,8 @@ async function validateSharedHeartGold(rows, registry, projected, expectedHeader
 async function validateInternalHeartGold() {
   const [ownerBytes, proofBytes, fkBytes, registryBytes, projectedBytes] = await Promise.all(
     [C, goldPath, fkPath, 'canonical/hero-identities.v1.json', projection].map(path => readFile(path)));
-  const {internalLevelUpGold: section, ...legacy} = JSON.parse(ownerBytes);
+  const {internalHeaderFields, ...goldOwner} = JSON.parse(ownerBytes);
+  const {internalLevelUpGold: section, ...legacy} = goldOwner;
   const {records: claims, ...header} = JSON.parse(proofBytes);
   const fk = JSON.parse(fkBytes);
   const registry = JSON.parse(registryBytes).records;
@@ -441,7 +442,8 @@ async function validateInternalHeartGold() {
     records:section.records.slice(0,259)}}, null, 2) + '\n';
   check(Buffer.byteLength(priorFinal) === 170364 && hashBytes(priorFinal) === 'fd9e5d517a2524f4bdee576ef4f47aa7b95bcb19def5ccd808bf72c66f2a59c3', 'Final 4 Heart Fetter owner bytes mismatch');
   await validateSharedHeartGold(section.records.slice(259), registry, projected, header);
-  check(hashBytes(ownerBytes) === 'f5e164741bf43eeec97cedba5cf03ce3d475b98b22122590b4a0db4c802a72c6',
+  const restoredGold = JSON.stringify(goldOwner,null,2) + '\n';
+  check(Buffer.byteLength(restoredGold) === 174154 && hashBytes(restoredGold) === 'f5e164741bf43eeec97cedba5cf03ce3d475b98b22122590b4a0db4c802a72c6',
     'Shared 6 Heart Fetter owner bytes mismatch');
   console.log('Heroes 3/4/5/7/9 Heart Fetter internal LevelUpGold: PASS (5 Heart Fetter endpoints; 45 ordered raw values; no publication)');
   console.log('Heroes 6/8/10–14/17–36/38–45/47–49/51–62 Heart Fetter internal LevelUpGold: PASS (50 Heart Fetter endpoints; 450 ordered raw values; no publication)');
@@ -841,11 +843,89 @@ async function validateInternalHeartMaterials() {
   console.log('Hero 16 Heart Fetter internal LevelUpMaterials: PASS (1 Heart Fetter endpoint; 18 ordered raw tuples; 12 reused ItemInfo endpoints; no publication)');
 }
 
+// Frozen rows: hero, HeroInfo row, FK, HeroInformation row, Heart ID, Heart row,
+// ShownSkillCount and index into the separately validated gold owner.
+const headerProof = 'evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json';
+const headerRows = [
+  [3, 2, 3, 2, 3, 1, 3, 0],
+  [5, 4, 5, 4, 5, 3, 2, 2],
+  [19, 18, 19, 18, 19, 17, 2, 14],
+  [40, 39, 40, 40, 40, 38, 3, 34],
+  [99222, 204, 99222, 223, 99222, 220, 1, 195],
+];
+async function validateInternalHeaderFields() {
+  const bytes = await readFile(C);
+  const owner = JSON.parse(bytes);
+  const section = owner.internalHeaderFields;
+  const label = 'Heart Fetter internalHeaderFields ';
+  check(section?.schemaVersion === 1 && Array.isArray(section.records), label+'section missing or invalid');
+  exact(Object.keys(section), ['schemaVersion','records'], label+'section keys mismatch');
+  const proofBytes = await readFile(headerProof).catch(error => {
+    if (error.code === 'ENOENT') throw new Error(label+'proof missing');
+    throw error;
+  });
+  const {records:claims, ...header} = JSON.parse(proofBytes);
+  const cache = new Map();
+  async function load(path) {
+    if (!cache.has(path)) cache.set(path, JSON.parse(await readFile(path)));
+    return cache.get(path);
+  }
+  const {records:ignored, ...source} = await load(goldPath);
+  exact(header, source, label+'frozen source pins mismatch');
+  const identities = headerRows.map(([hero,,,,id]) => [hero,id]);
+  for (const group of [section.records, claims]) {
+    check(Array.isArray(group), label+'records missing');
+    exact(group.map(r => [r?.heroId,r?.endpointId]), identities, label+'endpoint set or order mismatch');
+  }
+  for (const [i,[heroId,hr,info,ir,endpointId,physical,shown,index]] of headerRows.entries()) {
+    const row = section.records[i], claim = claims[i];
+    const prefix = 'Hero '+heroId+' Heart Fetter '+endpointId+' header ';
+    const gold = owner.internalLevelUpGold.records[index];
+    const [file, pointer] = gold.provenance.split('#/records/');
+    const approved = (await load(file)).records[pointer];
+    const [fkFile,fkIndex] = approved.heroInfoProvenance.split('#/heroInfo/');
+    const fk = (await load(fkFile)).heroInfo[fkIndex];
+    const fkLocator = 'data/configdata/ConfigDataHeroInfo.json#/'+hr+'/HeroInformation_ID';
+    // Gold validation also authenticates the excerpt for Heroes 6 and 8.
+    exact([gold.heroId, gold.endpointId, fk.ID, fk.recordIndex, fk.HeroInformation_ID,
+      claim.heroInfoProvenance, claim.heroInformationId, claim.heroInformationReference],
+      [heroId, endpointId, heroId, hr, info, approved.heroInfoProvenance, info,
+        {sourceLocator:fkLocator,rawValue:info}], prefix+'HeroInfo FK mismatch');
+    const reference = {sourceLocator:'data/configdata/ConfigDataHeroInformationInfo.json#/'+ir+'/HeroHeartFetterId',rawValue:endpointId};
+    exact([claim.heroInformationRecordIndex,claim.heartFetterReference,approved.heartFetterReference],
+      [ir,reference,reference], prefix+'HeroInformation attribution mismatch');
+    const loc = 'data/configdata/ConfigDataHeroHeartFetterInfo.json#/'+physical;
+    const expected = {MaxLevel:10, UnlockConditions:[{ConditionType:1,Parm1:35},{ConditionType:2,Parm1:55}], ShownSkillCount:shown};
+    for (const entry of [row,claim]) {
+      check(entry.endpointNamespace === 'ConfigDataHeroHeartFetterInfo.ID',prefix+'endpoint namespace mismatch');
+      check(entry.sourceRecordLocator === loc, prefix+'frozen physical row mismatch');
+    }
+    check(row.provenance === headerProof+'#/records/'+i, prefix+'owner attribution mismatch');
+    exact(claim.fieldLocators, Object.fromEntries(Object.keys(expected).map(key => [key,loc+'/'+key])),
+      prefix+'field locator mismatch');
+    const common = ['heroId','endpointId','endpointNamespace','sourceRecordLocator'];
+    exact(Object.keys(row), [...common,'provenance','fields'],prefix+'owner keys mismatch');
+    exact(Object.keys(claim), [...common,'heroInfoProvenance','heroInformationId','heroInformationRecordIndex',
+      'heroInformationReference','heartFetterReference','fieldLocators','fields'],prefix+'proof keys mismatch');
+    for (const entry of [row,claim]) {
+      for (const [key,value] of Object.entries(expected)) {
+        exact(entry.fields?.[key],value,prefix+key+' frozen value or type mismatch');
+      }
+      exact(Object.keys(entry.fields),Object.keys(expected),prefix+'field keys mismatch');
+    }
+  }
+
+  check(hashBytes(proofBytes) === 'b17a9cc35f9e6d7a95b4efc777f1f243e0c1e9a401f48f4d586e955be71f1960',label+'proof bytes mismatch');
+  check(hashBytes(bytes) === '03470aa15fd17b945918a653fb0ba1a03e946045e60bfc6781751f03ed9119fe',label+'owner bytes mismatch');
+  console.log('Heart Fetter internalHeaderFields pilot: PASS (5 heroes; 15 frozen fields; no publication)');
+}
+
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
   try {
     await validateHero15HeartFetterRawDetails();
     await validateInternalHeartGold();
     await validateInternalHeartMaterials();
+    await validateInternalHeaderFields();
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

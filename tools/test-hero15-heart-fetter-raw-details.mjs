@@ -39,7 +39,9 @@ const gold = 'evidence/source/bonds/hero3-4-5-7-9-heart-fetter-levelup-gold-raw.
 const fk = 'evidence/source/bonds/hero3-4-5-7-9-fetter-1-3-levelup-materials-raw.v1.json';
 const raw = async path => JSON.parse(await readFile(path, 'utf8'));
 const owner = await raw(heartDetails), proof = await raw(gold), links = await raw(fk);
-const {internalLevelUpGold, ...legacy} = owner;
+const headerProof = 'evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json';
+const {internalHeaderFields, internalLevelUpGold, ...legacy} = owner;
+assert.equal(Object.hasOwn(canonical, 'internalHeaderFields'), false);
 const pretty = doc => JSON.stringify(doc, null, 2) + '\n';
 const digest = text => createHash('sha256').update(text).digest('hex');
 assert.equal(internalLevelUpGold.records.length, 265);
@@ -99,7 +101,7 @@ const failures = [
   }],
 ];
 try {
-  for (const path of [heartDetails, gold, nextGold, secondGold, thirdGold, fourthGold, fifthGold, finalGold, sharedGold, sharedFk, fk,
+  for (const path of [heartDetails, headerProof, gold, nextGold, secondGold, thirdGold, fourthGold, fifthGold, finalGold, sharedGold, sharedFk, fk,
     'evidence/source/bonds/hero6-to-99286-selected33-fetter-4-5-levelup-materials-raw.v1.json',
     'evidence/source/bonds/hero8-to-99285-selected45-fetter-4-5-levelup-materials-raw.v1.json',
     'evidence/source/bonds/hero11-to-99186-selected50-fetter-4-5-levelup-materials-raw.v1.json',
@@ -124,9 +126,68 @@ try {
   const goldOutput = oldPass + goldPass + nextPass + secondPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass;
   const materialsPass = 'Heroes 3/4/5/7/9 Heart Fetter internal LevelUpMaterials: PASS (5 Heart Fetter endpoints; 90 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)\n';
   const firstMaterialsPass = 'Heroes 6/8/10–14/17–36/38–45/47–49/51–62 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n';
-  verify([cli], goldOutput + materialsPass + firstMaterialsPass + "Heroes 63\u201367/69\u201383/85\u201388/91\u2013106/108\u2013116/118 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + 'Heroes 119–127/129–148/99161–99181 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n' + "Heroes 99182\u201399227/99229\u201399232 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + "Heroes 99233\u201399247/99249\u201399283 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + "Heroes 99284/99285/99286/99287 Heart Fetter internal LevelUpMaterials: PASS (4 Heart Fetter endpoints; 72 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)\n" +
+  const priorOutput = goldOutput + materialsPass + firstMaterialsPass + "Heroes 63\u201367/69\u201383/85\u201388/91\u2013106/108\u2013116/118 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + 'Heroes 119–127/129–148/99161–99181 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n' + "Heroes 99182\u201399227/99229\u201399232 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + "Heroes 99233\u201399247/99249\u201399283 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + "Heroes 99284/99285/99286/99287 Heart Fetter internal LevelUpMaterials: PASS (4 Heart Fetter endpoints; 72 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)\n" +
     "Heroes 1/37/84/89/99228/99248 Heart Fetter internal LevelUpMaterials: PASS (6 Heart Fetter endpoints; 108 ordered raw tuples; 21 reused ItemInfo endpoints; no publication)\n" +
-    "Hero 16 Heart Fetter internal LevelUpMaterials: PASS (1 Heart Fetter endpoint; 18 ordered raw tuples; 12 reused ItemInfo endpoints; no publication)\n");
+    "Hero 16 Heart Fetter internal LevelUpMaterials: PASS (1 Heart Fetter endpoint; 18 ordered raw tuples; 12 reused ItemInfo endpoints; no publication)\n";
+  verify([cli], priorOutput + "Heart Fetter internalHeaderFields pilot: PASS (5 heroes; 15 frozen fields; no publication)\n");
+  const headers = await raw(headerProof);
+  const headerFailure = 'Heart Fetter internalHeaderFields endpoint set or order mismatch';
+  const headerCases = [
+    ['Hero 3 Heart Fetter 3 header frozen physical row mismatch', (_,c) => { c[0].sourceRecordLocator=c[3].sourceRecordLocator; }],
+    ['Hero 3 Heart Fetter 3 header owner attribution mismatch', r => { r[0].provenance=r[3].provenance; }],
+    ['Hero 3 Heart Fetter 3 header HeroInfo FK mismatch', (_,c) => { c[0].heroInformationReference.rawValue=40; }],
+    ['Hero 5 Heart Fetter 5 header field locator mismatch', (_,c) => { c[1].fieldLocators.MaxLevel=c[2].fieldLocators.MaxLevel; }],
+    ['Hero 19 Heart Fetter 19 header ShownSkillCount frozen value or type mismatch', (r,c) => {
+      r[2].fields.ShownSkillCount=c[2].fields.ShownSkillCount=1;
+    }],
+    ['Hero 40 Heart Fetter 40 header ShownSkillCount frozen value or type mismatch', (r,c) => {
+      r[3].fields.ShownSkillCount=c[3].fields.ShownSkillCount=2;
+    }],
+
+  ];
+  for (const start of [0]) {
+    const prefix = 'Hero '+internalHeaderFields.records[start].heroId+' Heart Fetter '+internalHeaderFields.records[start].endpointId+' header ';
+    for (const [key,change] of [
+      ['UnlockConditions', f => f.UnlockConditions.reverse()],
+      ['UnlockConditions', f => { f.UnlockConditions[0].Parm1='35'; }],
+      ['UnlockConditions', f => { f.UnlockConditions[1].extra=1; }],
+      ['MaxLevel', f => { delete f.MaxLevel; }],
+      ['MaxLevel', f => { f.MaxLevel='10'; }],
+      ['ShownSkillCount', f => { f.ShownSkillCount=String(f.ShownSkillCount); }],
+    ]) headerCases.push([prefix+key+' frozen value or type mismatch', (r,c) => {
+      for (const group of [r,c]) change(group[start].fields);
+    }]);
+    headerCases.push(
+      [headerFailure, r => { r[start]=structuredClone(r[start+1]); }],
+      [headerFailure, r => { r.splice(start,1); }],
+      [headerFailure, r => { r.push(structuredClone(r[start])); }],
+      [headerFailure, (_,c) => { [c[start],c[start+1]]=[c[start+1],c[start]]; }],
+      [prefix+'HeroInformation attribution mismatch', (_,c) => { c[start].heroInformationRecordIndex++; }],
+    );
+  }
+  for (const [message,mutate] of headerCases) {
+    const doc = structuredClone(owner), claims = structuredClone(headers);
+    mutate(doc.internalHeaderFields.records, claims.records);
+    await writeFile(join(cwd,heartDetails),pretty(doc));
+    await writeFile(join(cwd,headerProof),pretty(claims));
+    verify([cli], priorOutput, message);
+  }
+  const importCheck = ['--input-type=module','-e',`
+    import assert from 'node:assert/strict';
+    import { validateHero15HeartFetterRawDetails } from ${JSON.stringify(new URL('./validate-hero15-heart-fetter-raw-details.mjs', import.meta.url).href)};
+    assert.deepEqual(await validateHero15HeartFetterRawDetails(), {
+      endpoints:1, fields:6, existingRawConditionRows:4, conditionType7Meaning:'MANUAL_REVIEW', publication:false
+    });
+  `];
+  await copyFile(headerProof,join(cwd,headerProof));
+  await writeFile(join(cwd,heartDetails),pretty({...legacy,internalLevelUpGold}));
+  verify([cli], priorOutput, 'Heart Fetter internalHeaderFields section missing or invalid');
+  verify(importCheck, oldPass);
+  await copyFile(heartDetails,join(cwd,heartDetails));
+  await rm(join(cwd,headerProof));
+  verify([cli], priorOutput, 'Heart Fetter internalHeaderFields proof missing');
+  verify(importCheck, oldPass);
+  await copyFile(headerProof,join(cwd,headerProof));
   for (const [diagnostic, mutate] of failures) {
     const d = structuredClone(owner), e = structuredClone(proof), f = structuredClone(links);
     mutate(d.internalLevelUpGold.records, e.records, f);
