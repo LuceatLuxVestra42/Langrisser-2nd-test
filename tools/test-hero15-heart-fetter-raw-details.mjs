@@ -47,7 +47,7 @@ assert.equal(Object.hasOwn(canonical, 'internalHeroHeartFetterSkills'), false);
 assert.equal(Object.hasOwn(canonical, 'internalHeaderFields'), false);
 const pretty = doc => JSON.stringify(doc, null, 2) + '\n';
 const digest = text => createHash('sha256').update(text).digest('hex');
-assert.equal(internalHeroHeartFetterSkills.records.length, 70);
+assert.equal(internalHeroHeartFetterSkills.records.length, 135);
 assert.equal(Buffer.byteLength(pretty(beforeSkills)), 304098);
 assert.equal(digest(pretty(beforeSkills)), 'c082dd20edd057d883517a6e8bc3dbb304b986fbac47115f2ae363d402c53358');
 assert.equal(internalLevelUpGold.records.length, 265);
@@ -136,7 +136,7 @@ try {
     "Heroes 1/37/84/89/99228/99248 Heart Fetter internal LevelUpMaterials: PASS (6 Heart Fetter endpoints; 108 ordered raw tuples; 21 reused ItemInfo endpoints; no publication)\n" +
     "Hero 16 Heart Fetter internal LevelUpMaterials: PASS (1 Heart Fetter endpoint; 18 ordered raw tuples; 12 reused ItemInfo endpoints; no publication)\n";
   const headerOutput = priorOutput + "Heart Fetter internalHeaderFields pilot: PASS (5 heroes; 15 frozen fields; no publication)\nHeart Fetter internalHeaderFields single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields second single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields third single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\n";
-  verify([cli], headerOutput + 'Heart Fetter internalHeroHeartFetterSkills pilot: PASS (5 arrays; 50 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills batch: PASS (65 arrays; 650 ordered raw values; no publication)\n');
+  verify([cli], headerOutput + 'Heart Fetter internalHeroHeartFetterSkills pilot: PASS (5 arrays; 50 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills batch: PASS (65 arrays; 650 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills second batch: PASS (65 arrays; 650 ordered raw values; no publication)\n');
   const headers = await raw(headerProof);
   const headerFailure = 'Heart Fetter internalHeaderFields endpoint set or order mismatch';
   const headerCases = [
@@ -218,6 +218,9 @@ try {
       const index=r.findIndex(x => x.heroId===48);
       r[index].HeroHeartFetterSkills[5]=c[index].values[5].rawValue=71000;
     }],
+    ['Hero 78 Heart Fetter skills frozen physical row mismatch', (_,c) => { c[70].sourceRecordLocator=c[71].sourceRecordLocator; }],
+    ['Hero 78 Heart Fetter skills owner attribution mismatch', r => { r[70].provenance=r[71].provenance; }],
+    ['Hero 78 Heart Fetter skills ordered value mismatch at 0', (r,c) => { r[70].HeroHeartFetterSkills[0]=c[70].values[0].rawValue=1; }],
     [hero3+'frozen physical row mismatch', (_,c) => { c[0].sourceRecordLocator=c[1].sourceRecordLocator; }],
     [hero3+'owner attribution mismatch', r => { r[0].provenance=r[1].provenance; }],
     ['Hero 40 Heart Fetter skills HeroInfo FK mismatch', (_,c) => { c[3].heroInformationReference.rawValue=39; }],
@@ -237,7 +240,7 @@ try {
       r[0].HeroHeartFetterSkills.push(70189);
       c[0].values.push({sourceArrayIndex:10,sourceLocator:c[0].sourceRecordLocator+'/HeroHeartFetterSkills/10',rawValue:70189});
     }],
-    [rosterError, r => { r.push({...r[0],heroId:78,endpointId:78}); }],
+    [rosterError, r => { r.push({...r[0],heroId:99161,endpointId:99161}); }],
     [rosterError, r => { r.pop(); }],
     [rosterError, r => { r[4]=structuredClone(r[3]); }],
     [rosterError, (_,c) => { [c[0],c[1]]=[c[1],c[0]]; }],
