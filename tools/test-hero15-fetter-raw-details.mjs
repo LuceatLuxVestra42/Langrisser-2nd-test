@@ -47,7 +47,8 @@ const hero105Source = 'evidence/source/bonds/hero105-99169-fetter-1-3-levelup-ma
 const fiftyGold = 'evidence/source/bonds/hero6-to-63-selected50-fetter-1-3-levelup-gold-raw.v1.json';
 const excerpt = 'evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json';
 const hero4Gold = 'evidence/source/bonds/hero4-fetter-1-3-levelup-gold-raw.v1.json';
-const input = [
+const gotProof = 'evidence/source/bonds/hero3-4-5-7-9-fetter-1-3-got-skills-raw.v1.json';
+const input = [gotProof,
   hero4Gold, fourGold, fiftyGold, secondGold, thirdGold13, fourthGold13, fifthGold13, finalGold13, sharedGold13, excerpt,
   ...[hero99270Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
   ...[hero99220Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
@@ -90,7 +91,7 @@ const hero4Pass = 'Hero 4 Fetter 1–3 internal LevelUpGold: PASS (3 Fetter endp
 const pretty = data => JSON.stringify(data, null, 2) + '\n';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const original = path => JSON.parse(readFileSync(path, 'utf8'));
-const {internalLevelUpGold, ...legacy} = original(detail);
+const {internalLevelUpGold, internalGotSkillsIds, ...legacy} = original(detail);
 assert.equal(Buffer.byteLength(pretty(legacy)), 29088);
 assert.equal(sha(pretty(legacy)), 'd89c962ac5b805accb1f75dc7a715f90300405ac78bc90420341ef45934bbae9');
 assert.equal(sha(JSON.stringify(legacy.records)), '4fb44bfda16a15bfd61d2c32817d215b8fc952ed7e1544b6bc1ac8e6a38c4872');
@@ -160,7 +161,7 @@ try {
     mkdirSync(dirname(fixture(path)), {recursive:true});
     restore(path);
   }
-  verify([cli], oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass + hero4Pass + fourPass + fiftyPass + secondPass + thirdPass13 + fourthPass13 + fifthPass13 + finalPass13 + sharedPass13);
+  verify([cli], oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass + hero4Pass + fourPass + fiftyPass + secondPass + thirdPass13 + fourthPass13 + fifthPass13 + finalPass13 + sharedPass13 + 'Heroes 3/4/5/7/9 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\n');
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -518,6 +519,30 @@ try {
   Object.assign(rel.goldLocators[0], {heroId:3, endpointId:9});
   writeFileSync(fixture(relations), pretty(rel));
   verify([cli], oldPass, 'LevelUpGold overlaps existing ownership');
+  restore(relations);restore(detail);restore(gotProof);
+  const baseOutput=oldPass+newPass+nextPass+batchPass+thirdPass+fourthPass+fifthPass+finalPass+sharedPass+hero4Pass+fourPass+fiftyPass+secondPass+thirdPass13+fourthPass13+fifthPass13+finalPass13+sharedPass13;
+  const failure='Fetter internalGotSkillsIds endpoint set or order mismatch';
+  const cases=[
+    ['Hero 3 Fetter 6 GotSkills_ID owner attribution mismatch',(r,c)=>r[0].provenance=r[6].provenance],
+    ['Hero 3 Fetter 6 GotSkills_ID frozen physical row mismatch',(r,c)=>c[0].sourceRecordLocator=c[6].sourceRecordLocator],
+    ['Hero 4 Fetter 13 GotSkills_ID frozen physical row mismatch',(r,c)=>c[5].sourceRecordLocator=c[8].sourceRecordLocator],
+    ['Hero 3 Fetter 6 GotSkills_ID ordered value mismatch at 0',(r,c)=>{[r[0].GotSkills_ID[0],r[0].GotSkills_ID[1]]=[r[0].GotSkills_ID[1],r[0].GotSkills_ID[0]];[c[0].values[0].rawSkillId,c[0].values[1].rawSkillId]=[c[0].values[1].rawSkillId,c[0].values[0].rawSkillId];}],
+    ['Hero 3 Fetter 6 GotSkills_ID ordered value mismatch at 5',(r,c)=>{r[0].GotSkills_ID[5]=c[0].values[5].rawSkillId=99999;}],
+    ['Hero 3 Fetter 6 GotSkills_ID value type mismatch',(r,c)=>{r[0].GotSkills_ID[0]=c[0].values[0].rawSkillId='70000';}],
+    ['Hero 3 Fetter 6 GotSkills_ID array length mismatch',(r,c)=>{r[0].GotSkills_ID.pop();c[0].values.pop();}],
+    ['Hero 3 Fetter 6 GotSkills_ID array length mismatch',(r,c)=>{r[0].GotSkills_ID.push(1);c[0].values.push(c[0].values[0]);}],
+    [failure,(r,c)=>{r[1]=structuredClone(r[0]);}],
+    [failure,(r,c)=>{r.pop();}],
+  ];
+  for(const [diagnostic,mutate] of cases){const d=original(detail),e=original(gotProof);mutate(d.internalGotSkillsIds.records,e.records);writeFileSync(fixture(detail),pretty(d));writeFileSync(fixture(gotProof),pretty(e));verify([cli],baseOutput,diagnostic);}
+  restore(detail);restore(gotProof);
+  const missing=original(detail);delete missing.internalGotSkillsIds;writeFileSync(fixture(detail),pretty(missing));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds section missing or invalid');
+  restore(detail);rmSync(fixture(gotProof));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds proof missing');restore(gotProof);
+  writeFileSync(fixture(gotProof),JSON.stringify(original(gotProof)));verify([cli],baseOutput,'Fetter internalGotSkillsIds proof bytes mismatch');restore(gotProof);
+  let doc=original(detail);doc.records[0].endpointId=6;writeFileSync(fixture(detail),pretty(doc));verify([cli],'','Fetter internalGotSkillsIds inline ownership overlap');
+  restore(detail);doc=original(detail);doc.unexpected=1;writeFileSync(fixture(detail),pretty(doc));verify([cli],'','Lance Fetter shared owner keys mismatch');
+  writeFileSync(fixture(detail),pretty(original(detail)).replace('{','{"internalGotSkillsIds":null,'));verify([cli],'','Fetter owner duplicate JSON key internalGotSkillsIds');
+
 } finally {
   rmSync(cwd, {recursive:true, force:true});
 }
