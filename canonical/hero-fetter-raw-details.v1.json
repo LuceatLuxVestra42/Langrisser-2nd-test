@@ -46511,6 +46511,138 @@
           70048,
           70049
         ]
+      },
+      {
+        "heroId": 99228,
+        "heroInformationId": 99228,
+        "heroFetterSlot": 0,
+        "endpointId": 1131,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1130",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero99228-99248-shared2-fetter-1-3-got-skills-raw.v1.json#/records/0",
+        "GotSkills_ID": [
+          70000,
+          70001,
+          70002,
+          70003,
+          70004,
+          70005,
+          70006,
+          70007,
+          70008,
+          70009
+        ]
+      },
+      {
+        "heroId": 99228,
+        "heroInformationId": 99228,
+        "heroFetterSlot": 1,
+        "endpointId": 1132,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1131",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero99228-99248-shared2-fetter-1-3-got-skills-raw.v1.json#/records/1",
+        "GotSkills_ID": [
+          70070,
+          70072,
+          70074,
+          70076,
+          70078,
+          70080,
+          70082,
+          70084,
+          70086,
+          70088
+        ]
+      },
+      {
+        "heroId": 99228,
+        "heroInformationId": 99228,
+        "heroFetterSlot": 2,
+        "endpointId": 1133,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1132",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero99228-99248-shared2-fetter-1-3-got-skills-raw.v1.json#/records/2",
+        "GotSkills_ID": [
+          70060,
+          70061,
+          70062,
+          70063,
+          70064,
+          70065,
+          70066,
+          70067,
+          70068,
+          70069
+        ]
+      },
+      {
+        "heroId": 99248,
+        "heroInformationId": 99248,
+        "heroFetterSlot": 0,
+        "endpointId": 1231,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1230",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero99228-99248-shared2-fetter-1-3-got-skills-raw.v1.json#/records/3",
+        "GotSkills_ID": [
+          70000,
+          70001,
+          70002,
+          70003,
+          70004,
+          70005,
+          70006,
+          70007,
+          70008,
+          70009
+        ]
+      },
+      {
+        "heroId": 99248,
+        "heroInformationId": 99248,
+        "heroFetterSlot": 1,
+        "endpointId": 1232,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1231",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero99228-99248-shared2-fetter-1-3-got-skills-raw.v1.json#/records/4",
+        "GotSkills_ID": [
+          70070,
+          70072,
+          70074,
+          70076,
+          70078,
+          70080,
+          70082,
+          70084,
+          70086,
+          70088
+        ]
+      },
+      {
+        "heroId": 99248,
+        "heroInformationId": 99248,
+        "heroFetterSlot": 2,
+        "endpointId": 1233,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1232",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero99228-99248-shared2-fetter-1-3-got-skills-raw.v1.json#/records/5",
+        "GotSkills_ID": [
+          70060,
+          70061,
+          70062,
+          70063,
+          70064,
+          70065,
+          70066,
+          70067,
+          70068,
+          70069
+        ]
       }
     ]
   }
