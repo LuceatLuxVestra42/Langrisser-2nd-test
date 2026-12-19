@@ -1,0 +1,1030 @@
+{
+  "schemaVersion": 1,
+  "repository": "LuceatLuxVestra42/langrisser-future-guide",
+  "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+  "sourceDirectory": "data/configdata",
+  "sourceFiles": {
+    "ConfigDataHeroInfo.json": {
+      "blobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+    },
+    "ConfigDataHeroInformationInfo.json": {
+      "blobSha1": "49aef6be8ea1a65d5725c16a05dab94fffa73f92",
+      "sha256": "ee9f81f161f79939e771b16db97329bfaa45872edad0ecbf9dd9285587ebad7e"
+    },
+    "ConfigDataHeroFetterInfo.json": {
+      "blobSha1": "1beec024e3d82e57923e59c70048c5abefd92d06",
+      "sha256": "1c058ddd7ad2fd038e8fae73391aafa85b3dea4fe49868a2c834a490497172a6"
+    }
+  },
+  "records": [
+    {
+      "heroId": 1,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0",
+      "primary": {
+        "ID": 1,
+        "recordIndex": 0,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0"
+      },
+      "peer": {
+        "ID": 1012,
+        "recordIndex": 1,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/0",
+      "heroFetterSlot": 3,
+      "endpointId": 4,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/GotSkills_ID/0",
+          "rawSkillId": 70090
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/GotSkills_ID/1",
+          "rawSkillId": 70091
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/GotSkills_ID/2",
+          "rawSkillId": 70092
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/GotSkills_ID/3",
+          "rawSkillId": 70093
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/GotSkills_ID/4",
+          "rawSkillId": 70094
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/GotSkills_ID/5",
+          "rawSkillId": 70095
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/GotSkills_ID/6",
+          "rawSkillId": 70096
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/GotSkills_ID/7",
+          "rawSkillId": 70097
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/GotSkills_ID/8",
+          "rawSkillId": 70098
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/GotSkills_ID/9",
+          "rawSkillId": 70099
+        }
+      ]
+    },
+    {
+      "heroId": 1,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0",
+      "primary": {
+        "ID": 1,
+        "recordIndex": 0,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0"
+      },
+      "peer": {
+        "ID": 1012,
+        "recordIndex": 1,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/1",
+      "heroFetterSlot": 4,
+      "endpointId": 5,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/GotSkills_ID/0",
+          "rawSkillId": 70100
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/GotSkills_ID/1",
+          "rawSkillId": 70101
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/GotSkills_ID/2",
+          "rawSkillId": 70102
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/GotSkills_ID/3",
+          "rawSkillId": 70103
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/GotSkills_ID/4",
+          "rawSkillId": 70104
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/GotSkills_ID/5",
+          "rawSkillId": 70105
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/GotSkills_ID/6",
+          "rawSkillId": 70106
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/GotSkills_ID/7",
+          "rawSkillId": 70107
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/GotSkills_ID/8",
+          "rawSkillId": 70108
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/GotSkills_ID/9",
+          "rawSkillId": 70109
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1",
+      "primary": {
+        "ID": 28,
+        "recordIndex": 27,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27"
+      },
+      "peer": {
+        "ID": 50,
+        "recordIndex": 50,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/2",
+      "heroFetterSlot": 3,
+      "endpointId": 134,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/GotSkills_ID/0",
+          "rawSkillId": 70090
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/GotSkills_ID/1",
+          "rawSkillId": 70091
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/GotSkills_ID/2",
+          "rawSkillId": 70092
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/GotSkills_ID/3",
+          "rawSkillId": 70093
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/GotSkills_ID/4",
+          "rawSkillId": 70094
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/GotSkills_ID/5",
+          "rawSkillId": 70095
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/GotSkills_ID/6",
+          "rawSkillId": 70096
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/GotSkills_ID/7",
+          "rawSkillId": 70097
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/GotSkills_ID/8",
+          "rawSkillId": 70098
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/GotSkills_ID/9",
+          "rawSkillId": 70099
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1",
+      "primary": {
+        "ID": 28,
+        "recordIndex": 27,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27"
+      },
+      "peer": {
+        "ID": 50,
+        "recordIndex": 50,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/3",
+      "heroFetterSlot": 4,
+      "endpointId": 135,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/GotSkills_ID/0",
+          "rawSkillId": 70100
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/GotSkills_ID/1",
+          "rawSkillId": 70101
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/GotSkills_ID/2",
+          "rawSkillId": 70102
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/GotSkills_ID/3",
+          "rawSkillId": 70103
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/GotSkills_ID/4",
+          "rawSkillId": 70104
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/GotSkills_ID/5",
+          "rawSkillId": 70105
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/GotSkills_ID/6",
+          "rawSkillId": 70106
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/GotSkills_ID/7",
+          "rawSkillId": 70107
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/GotSkills_ID/8",
+          "rawSkillId": 70108
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/GotSkills_ID/9",
+          "rawSkillId": 70109
+        }
+      ]
+    },
+    {
+      "heroId": 37,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2",
+      "primary": {
+        "ID": 37,
+        "recordIndex": 36,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36"
+      },
+      "peer": {
+        "ID": 2004,
+        "recordIndex": 37,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/4",
+      "heroFetterSlot": 3,
+      "endpointId": 179,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/GotSkills_ID/0",
+          "rawSkillId": 70090
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/GotSkills_ID/1",
+          "rawSkillId": 70091
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/GotSkills_ID/2",
+          "rawSkillId": 70092
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/GotSkills_ID/3",
+          "rawSkillId": 70093
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/GotSkills_ID/4",
+          "rawSkillId": 70094
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/GotSkills_ID/5",
+          "rawSkillId": 70095
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/GotSkills_ID/6",
+          "rawSkillId": 70096
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/GotSkills_ID/7",
+          "rawSkillId": 70097
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/GotSkills_ID/8",
+          "rawSkillId": 70098
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/GotSkills_ID/9",
+          "rawSkillId": 70099
+        }
+      ]
+    },
+    {
+      "heroId": 37,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2",
+      "primary": {
+        "ID": 37,
+        "recordIndex": 36,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36"
+      },
+      "peer": {
+        "ID": 2004,
+        "recordIndex": 37,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/5",
+      "heroFetterSlot": 4,
+      "endpointId": 180,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/GotSkills_ID/0",
+          "rawSkillId": 70100
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/GotSkills_ID/1",
+          "rawSkillId": 70101
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/GotSkills_ID/2",
+          "rawSkillId": 70102
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/GotSkills_ID/3",
+          "rawSkillId": 70103
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/GotSkills_ID/4",
+          "rawSkillId": 70104
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/GotSkills_ID/5",
+          "rawSkillId": 70105
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/GotSkills_ID/6",
+          "rawSkillId": 70106
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/GotSkills_ID/7",
+          "rawSkillId": 70107
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/GotSkills_ID/8",
+          "rawSkillId": 70108
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/GotSkills_ID/9",
+          "rawSkillId": 70109
+        }
+      ]
+    },
+    {
+      "heroId": 84,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3",
+      "primary": {
+        "ID": 84,
+        "recordIndex": 84,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84"
+      },
+      "peer": {
+        "ID": 2084,
+        "recordIndex": 110,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/6",
+      "heroFetterSlot": 3,
+      "endpointId": 414,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/GotSkills_ID/0",
+          "rawSkillId": 70090
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/GotSkills_ID/1",
+          "rawSkillId": 70091
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/GotSkills_ID/2",
+          "rawSkillId": 70092
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/GotSkills_ID/3",
+          "rawSkillId": 70093
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/GotSkills_ID/4",
+          "rawSkillId": 70094
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/GotSkills_ID/5",
+          "rawSkillId": 70095
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/GotSkills_ID/6",
+          "rawSkillId": 70096
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/GotSkills_ID/7",
+          "rawSkillId": 70097
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/GotSkills_ID/8",
+          "rawSkillId": 70098
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/GotSkills_ID/9",
+          "rawSkillId": 70099
+        }
+      ]
+    },
+    {
+      "heroId": 84,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3",
+      "primary": {
+        "ID": 84,
+        "recordIndex": 84,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84"
+      },
+      "peer": {
+        "ID": 2084,
+        "recordIndex": 110,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/7",
+      "heroFetterSlot": 4,
+      "endpointId": 415,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/GotSkills_ID/0",
+          "rawSkillId": 70100
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/GotSkills_ID/1",
+          "rawSkillId": 70101
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/GotSkills_ID/2",
+          "rawSkillId": 70102
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/GotSkills_ID/3",
+          "rawSkillId": 70103
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/GotSkills_ID/4",
+          "rawSkillId": 70104
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/GotSkills_ID/5",
+          "rawSkillId": 70105
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/GotSkills_ID/6",
+          "rawSkillId": 70106
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/GotSkills_ID/7",
+          "rawSkillId": 70107
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/GotSkills_ID/8",
+          "rawSkillId": 70108
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/GotSkills_ID/9",
+          "rawSkillId": 70109
+        }
+      ]
+    },
+    {
+      "heroId": 89,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4",
+      "primary": {
+        "ID": 89,
+        "recordIndex": 89,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89"
+      },
+      "peer": {
+        "ID": 90,
+        "recordIndex": 90,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/8",
+      "heroFetterSlot": 3,
+      "endpointId": 439,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/GotSkills_ID/0",
+          "rawSkillId": 70090
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/GotSkills_ID/1",
+          "rawSkillId": 70091
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/GotSkills_ID/2",
+          "rawSkillId": 70092
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/GotSkills_ID/3",
+          "rawSkillId": 70093
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/GotSkills_ID/4",
+          "rawSkillId": 70094
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/GotSkills_ID/5",
+          "rawSkillId": 70095
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/GotSkills_ID/6",
+          "rawSkillId": 70096
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/GotSkills_ID/7",
+          "rawSkillId": 70097
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/GotSkills_ID/8",
+          "rawSkillId": 70098
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/GotSkills_ID/9",
+          "rawSkillId": 70099
+        }
+      ]
+    },
+    {
+      "heroId": 89,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4",
+      "primary": {
+        "ID": 89,
+        "recordIndex": 89,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89"
+      },
+      "peer": {
+        "ID": 90,
+        "recordIndex": 90,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/9",
+      "heroFetterSlot": 4,
+      "endpointId": 440,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/GotSkills_ID/0",
+          "rawSkillId": 70100
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/GotSkills_ID/1",
+          "rawSkillId": 70101
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/GotSkills_ID/2",
+          "rawSkillId": 70102
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/GotSkills_ID/3",
+          "rawSkillId": 70103
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/GotSkills_ID/4",
+          "rawSkillId": 70104
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/GotSkills_ID/5",
+          "rawSkillId": 70105
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/GotSkills_ID/6",
+          "rawSkillId": 70106
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/GotSkills_ID/7",
+          "rawSkillId": 70107
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/GotSkills_ID/8",
+          "rawSkillId": 70108
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/GotSkills_ID/9",
+          "rawSkillId": 70109
+        }
+      ]
+    },
+    {
+      "heroId": 99228,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5",
+      "primary": {
+        "ID": 99228,
+        "recordIndex": 229,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229"
+      },
+      "peer": {
+        "ID": 812,
+        "recordIndex": 230,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/10",
+      "heroFetterSlot": 3,
+      "endpointId": 1134,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/GotSkills_ID/0",
+          "rawSkillId": 70090
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/GotSkills_ID/1",
+          "rawSkillId": 70091
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/GotSkills_ID/2",
+          "rawSkillId": 70092
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/GotSkills_ID/3",
+          "rawSkillId": 70093
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/GotSkills_ID/4",
+          "rawSkillId": 70094
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/GotSkills_ID/5",
+          "rawSkillId": 70095
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/GotSkills_ID/6",
+          "rawSkillId": 70096
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/GotSkills_ID/7",
+          "rawSkillId": 70097
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/GotSkills_ID/8",
+          "rawSkillId": 70098
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/GotSkills_ID/9",
+          "rawSkillId": 70099
+        }
+      ]
+    },
+    {
+      "heroId": 99228,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5",
+      "primary": {
+        "ID": 99228,
+        "recordIndex": 229,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229"
+      },
+      "peer": {
+        "ID": 812,
+        "recordIndex": 230,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/11",
+      "heroFetterSlot": 4,
+      "endpointId": 1135,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/GotSkills_ID/0",
+          "rawSkillId": 70100
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/GotSkills_ID/1",
+          "rawSkillId": 70101
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/GotSkills_ID/2",
+          "rawSkillId": 70102
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/GotSkills_ID/3",
+          "rawSkillId": 70103
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/GotSkills_ID/4",
+          "rawSkillId": 70104
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/GotSkills_ID/5",
+          "rawSkillId": 70105
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/GotSkills_ID/6",
+          "rawSkillId": 70106
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/GotSkills_ID/7",
+          "rawSkillId": 70107
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/GotSkills_ID/8",
+          "rawSkillId": 70108
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/GotSkills_ID/9",
+          "rawSkillId": 70109
+        }
+      ]
+    },
+    {
+      "heroId": 99248,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6",
+      "primary": {
+        "ID": 99248,
+        "recordIndex": 250,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250"
+      },
+      "peer": {
+        "ID": 2005,
+        "recordIndex": 251,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/12",
+      "heroFetterSlot": 3,
+      "endpointId": 1234,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/GotSkills_ID/0",
+          "rawSkillId": 70090
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/GotSkills_ID/1",
+          "rawSkillId": 70091
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/GotSkills_ID/2",
+          "rawSkillId": 70092
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/GotSkills_ID/3",
+          "rawSkillId": 70093
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/GotSkills_ID/4",
+          "rawSkillId": 70094
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/GotSkills_ID/5",
+          "rawSkillId": 70095
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/GotSkills_ID/6",
+          "rawSkillId": 70096
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/GotSkills_ID/7",
+          "rawSkillId": 70097
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/GotSkills_ID/8",
+          "rawSkillId": 70098
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/GotSkills_ID/9",
+          "rawSkillId": 70099
+        }
+      ]
+    },
+    {
+      "heroId": 99248,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6",
+      "primary": {
+        "ID": 99248,
+        "recordIndex": 250,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250"
+      },
+      "peer": {
+        "ID": 2005,
+        "recordIndex": 251,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/13",
+      "heroFetterSlot": 4,
+      "endpointId": 1235,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234",
+      "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/GotSkills_ID/0",
+          "rawSkillId": 70100
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/GotSkills_ID/1",
+          "rawSkillId": 70101
+        },
+        {
+          "sourceArrayIndex": 2,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/GotSkills_ID/2",
+          "rawSkillId": 70102
+        },
+        {
+          "sourceArrayIndex": 3,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/GotSkills_ID/3",
+          "rawSkillId": 70103
+        },
+        {
+          "sourceArrayIndex": 4,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/GotSkills_ID/4",
+          "rawSkillId": 70104
+        },
+        {
+          "sourceArrayIndex": 5,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/GotSkills_ID/5",
+          "rawSkillId": 70105
+        },
+        {
+          "sourceArrayIndex": 6,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/GotSkills_ID/6",
+          "rawSkillId": 70106
+        },
+        {
+          "sourceArrayIndex": 7,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/GotSkills_ID/7",
+          "rawSkillId": 70107
+        },
+        {
+          "sourceArrayIndex": 8,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/GotSkills_ID/8",
+          "rawSkillId": 70108
+        },
+        {
+          "sourceArrayIndex": 9,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/GotSkills_ID/9",
+          "rawSkillId": 70109
+        }
+      ]
+    }
+  ]
+}
