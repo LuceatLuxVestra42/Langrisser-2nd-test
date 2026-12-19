@@ -58369,6 +58369,50 @@
           70108,
           70109
         ]
+      },
+      {
+        "heroId": 16,
+        "heroInformationId": 16,
+        "heroFetterSlot": 3,
+        "endpointId": 74,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/73",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero16-fetter-4-5-got-skills-raw.v1.json#/records/0",
+        "GotSkills_ID": [
+          70090,
+          70091,
+          70092,
+          70093,
+          70094,
+          70095,
+          70096,
+          70097,
+          70098,
+          70099
+        ]
+      },
+      {
+        "heroId": 16,
+        "heroInformationId": 16,
+        "heroFetterSlot": 4,
+        "endpointId": 75,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/74",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero16-fetter-4-5-got-skills-raw.v1.json#/records/1",
+        "GotSkills_ID": [
+          70100,
+          70101,
+          70102,
+          70103,
+          70104,
+          70105,
+          70106,
+          70107,
+          70108,
+          70109
+        ]
       }
     ]
   }
