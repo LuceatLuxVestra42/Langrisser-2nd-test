@@ -49,12 +49,13 @@ const excerpt = 'evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.jso
 const hero4Gold = 'evidence/source/bonds/hero4-fetter-1-3-levelup-gold-raw.v1.json';
 const gotProof = 'evidence/source/bonds/hero3-4-5-7-9-fetter-1-3-got-skills-raw.v1.json';
 const got45Proof = 'evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json';
+const batch45Proof='evidence/source/bonds/hero6-to-79-first65-fetter-4-5-got-skills-raw.v1.json';
 const sharedGotProof = "evidence/source/bonds/hero1-89-shared5-fetter-1-3-got-skills-raw.v1.json";
 const sharedFinalProof = "evidence/source/bonds/hero99228-99248-shared2-fetter-1-3-got-skills-raw.v1.json";
 const lanceGotProof = "evidence/source/bonds/hero16-fetter-1-3-got-skills-raw.v1.json";
 const lanceGoldProof = "evidence/source/bonds/hero16-fetter-gold.v1.json";
 const skillRelations='canonical/hero-fetter-skill-references.v1.json';
-const input = [skillRelations, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
+const input = [skillRelations, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
   hero4Gold, fourGold, fiftyGold, secondGold, thirdGold13, fourthGold13, fifthGold13, finalGold13, sharedGold13, excerpt,
   ...[hero99270Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
   ...[hero99220Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
@@ -167,7 +168,7 @@ try {
     mkdirSync(dirname(fixture(path)), {recursive:true});
     restore(path);
   }
-  verify([cli], oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass + hero4Pass + fourPass + fiftyPass + secondPass + thirdPass13 + fourthPass13 + fifthPass13 + finalPass13 + sharedPass13 + 'Heroes 3/4/5/7/9 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nFirst 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nSecond 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nThird 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nFinal 58 Fetter 1–3 internal GotSkills_ID: PASS (174 arrays; 1740 ordered raw values; no publication)\nShared 5 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nShared 2 Fetter 1–3 internal GotSkills_ID: PASS (6 arrays; 60 ordered raw values; no publication)\nHero 16 Fetter 1–3 internal GotSkills_ID: PASS (3 arrays; 30 ordered raw values; no publication)\nHeroes 3/4/5/7/9 Fetter 4–5 internal GotSkills_ID: PASS (10 arrays; 100 ordered raw values; no publication)\n');
+  verify([cli], oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass + hero4Pass + fourPass + fiftyPass + secondPass + thirdPass13 + fourthPass13 + fifthPass13 + finalPass13 + sharedPass13 + 'Heroes 3/4/5/7/9 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nFirst 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nSecond 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nThird 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nFinal 58 Fetter 1–3 internal GotSkills_ID: PASS (174 arrays; 1740 ordered raw values; no publication)\nShared 5 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nShared 2 Fetter 1–3 internal GotSkills_ID: PASS (6 arrays; 60 ordered raw values; no publication)\nHero 16 Fetter 1–3 internal GotSkills_ID: PASS (3 arrays; 30 ordered raw values; no publication)\nHeroes 3/4/5/7/9 Fetter 4–5 internal GotSkills_ID: PASS (10 arrays; 100 ordered raw values; no publication)\nFirst 65 Fetter 4–5 internal GotSkills_ID: PASS (130 arrays; 1300 ordered raw values; no publication)\n');
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -530,12 +531,12 @@ try {
   const failure='Fetter internalGotSkillsIds endpoint set or order mismatch';
   const cases=[
     [failure,(r,c)=>{
-      assert.equal(r.length,808);
-      assert.equal(new Set(r.map(row=>row.endpointId)).size,808);
+      assert.equal(r.length,938);
+      assert.equal(new Set(r.map(row=>row.endpointId)).size,938);
       assert.deepEqual([r[211].heroId,r[211].heroFetterSlot,r[211].endpointId],[80,1,392]);
       r[211]={...r[211],heroId:46,heroInformationId:46,endpointId:222,sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/221'};
-      assert.equal(r.length,808);
-      assert.equal(new Set(r.map(row=>row.endpointId)).size,808);
+      assert.equal(r.length,938);
+      assert.equal(new Set(r.map(row=>row.endpointId)).size,938);
     }],
     ['Hero 80 Fetter 392 GotSkills_ID '+'frozen physical row mismatch',(r,c)=>{c[211].sourceRecordLocator=c[214].sourceRecordLocator;}],
     ['Hero 80 Fetter 392 GotSkills_ID '+'ordered value mismatch at 1',(r,c)=>{r[211].GotSkills_ID[1]=c[211].values[1].rawSkillId=70071;}],
@@ -574,6 +575,23 @@ try {
   restore(detail);restore(got45Proof);
   const overlap=original(skillRelations);overlap.records[0].trackEndpointId=9;writeFileSync(fixture(skillRelations),pretty(overlap));verify([cli],baseOutput,'Pilot Fetter 4–5 GotSkills_ID skill relation ownership overlap');restore(skillRelations);
   rmSync(fixture(got45Proof));verify(imported,oldPass);verify([cli],baseOutput,'Pilot Fetter 4–5 GotSkills_ID proof missing');restore(got45Proof);
+  const batch45Cases=[
+    ['Hero 6 Fetter 24 GotSkills_ID frozen physical row mismatch',(r,c)=>{c[0].sourceRecordLocator=c[2].sourceRecordLocator;}],
+    ['Hero 6 Fetter 24 GotSkills_ID FK attribution mismatch',(r,c)=>{c[0].fetterReferenceLocator='data/configdata/ConfigDataHeroInformationInfo.json#/7/HeroFetters_ID/3';}],
+    ['Hero 6 Fetter 24 GotSkills_ID owner attribution mismatch',(r,c)=>{r[808].provenance=r[810].provenance;}],
+    ['Hero 6 Fetter 24 GotSkills_ID ordered value mismatch at 0',(r,c)=>{[r[808].GotSkills_ID[0],r[808].GotSkills_ID[1]]=[r[808].GotSkills_ID[1],r[808].GotSkills_ID[0]];[c[0].values[0].rawSkillId,c[0].values[1].rawSkillId]=r[808].GotSkills_ID;}],
+    ['Hero 6 Fetter 24 GotSkills_ID ordered value mismatch at 0',(r,c)=>{r[808].GotSkills_ID[0]=c[0].values[0].rawSkillId=79999;}],
+    ['Hero 6 Fetter 24 GotSkills_ID value type mismatch',(r,c)=>{r[808].GotSkills_ID[0]=c[0].values[0].rawSkillId='70090';}],
+    ['Hero 6 Fetter 24 GotSkills_ID array length mismatch',(r,c)=>{r[808].GotSkills_ID.pop();c[0].values.pop();}],
+    [failure,(r,c)=>{r.push({...r[808],heroId:46,endpointId:222});}],
+    [failure,(r,c)=>{r.pop();}],
+    ['First 65 Fetter 4–5 GotSkills_ID endpoint set or order mismatch',(r,c)=>{r[937]=structuredClone(r[936]);}],
+    ['First 65 Fetter 4–5 GotSkills_ID endpoint set or order mismatch',(r,c)=>{[r[808],r[810]]=[r[810],r[808]];}],
+  ];
+  for(const [diagnostic,mutate] of batch45Cases){const d=original(detail),e=original(batch45Proof);mutate(d.internalGotSkillsIds.records,e.records);writeFileSync(fixture(detail),pretty(d));writeFileSync(fixture(batch45Proof),pretty(e));verify([cli],baseOutput,diagnostic);}
+  restore(detail);restore(batch45Proof);
+  const batchOverlap=original(skillRelations);batchOverlap.records[0].trackEndpointId=24;writeFileSync(fixture(skillRelations),pretty(batchOverlap));verify([cli],baseOutput,'First 65 Fetter 4–5 GotSkills_ID skill relation ownership overlap');restore(skillRelations);
+  rmSync(fixture(batch45Proof));verify(imported,oldPass);verify([cli],baseOutput,'First 65 Fetter 4–5 GotSkills_ID proof missing');restore(batch45Proof);
   const sharedCases=[
     ['Hero 28 Fetter 131 GotSkills_ID primary HeroInformation attribution mismatch',(r,c)=>{c[3].primary=structuredClone(c[3].peer);}],
     ['Hero 28 Fetter 133 GotSkills_ID frozen physical row mismatch',(r,c)=>{c[5].sourceRecordLocator=c[11].sourceRecordLocator;}],
