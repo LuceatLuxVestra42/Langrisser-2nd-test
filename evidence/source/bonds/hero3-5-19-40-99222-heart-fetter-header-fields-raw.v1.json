@@ -9608,6 +9608,43 @@
         ],
         "ShownSkillCount": 2
       }
+    },
+    {
+      "heroId": 16,
+      "endpointId": 16,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/14",
+      "heroInfoProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/hero",
+      "heroInformationId": 16,
+      "heroInformationRecordIndex": 15,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/15/HeroInformation_ID",
+        "rawValue": 16
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroHeartFetterId",
+        "rawValue": 16
+      },
+      "heroInformationProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/information",
+      "fieldLocators": {
+        "MaxLevel": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/14/MaxLevel",
+        "UnlockConditions": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/14/UnlockConditions",
+        "ShownSkillCount": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/14/ShownSkillCount"
+      },
+      "fields": {
+        "MaxLevel": 10,
+        "UnlockConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 35
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 55
+          }
+        ],
+        "ShownSkillCount": 2
+      }
     }
   ]
 }

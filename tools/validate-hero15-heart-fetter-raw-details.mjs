@@ -1112,6 +1112,7 @@ const headerRows = [
   [89,87,89,89,89,87,3,262],
   [99228,210,99228,229,99228,226,2,263],
   [99248,230,99248,250,99248,246,2,264],
+  [16,15,16,15,16,14,2,-1],
 ];
 async function validateInternalHeaderFields(owner) {
   const bytes = JSON.stringify(owner,null,2)+'\n';
@@ -1139,11 +1140,34 @@ async function validateInternalHeaderFields(owner) {
   for (const [i,[heroId,hr,info,ir,endpointId,physical,shown,index]] of headerRows.entries()) {
     const row = section.records[i], claim = claims[i];
     const prefix = 'Hero '+heroId+' Heart Fetter '+endpointId+' header ';
-    const gold = owner.internalLevelUpGold.records[index];
-    const [file, pointer] = gold.provenance.split('#/records/');
-    const approved = (await load(file)).records[pointer];
-    const [fkFile,fkIndex] = approved.heroInfoProvenance.split('#/heroInfo/');
-    const fk = (await load(fkFile)).heroInfo[fkIndex];
+    let gold, approved, fk, fkIndex;
+    if (heroId === 16) {
+      gold = owner.records[1];
+      const evidence = await load(lanceFetterEvidence);
+      exact(evidence.hero, {locator:'#/15',fields:{ID:16,HeroInformation_ID:16}}, prefix+'Lance HeroInfo FK attribution mismatch');
+      exact([evidence.information?.locator,evidence.information?.fields?.ID,evidence.information?.fields?.HeroHeartFetterId],
+        ['#/15',16,16],prefix+'Lance HeroInformation attribution mismatch');
+      exact([gold?.heroId,gold?.endpointId,gold?.sourceRecordLocator,gold?.provenance],
+        [16,16,'data/configdata/ConfigDataHeroHeartFetterInfo.json#/14',lanceFetterEvidence+'#/endpoints/5'],prefix+'Lance Gold attribution mismatch');
+      exact((await load('canonical/hero-identities.v1.json')).records.filter(r => r.heroId === 16),
+        [{heroId:16,provenance:projection+'#ID=16'}],prefix+'registration mismatch');
+      exact((await load(projection)).records[15], {ID:16,Useable:true}, prefix+'HeroInfo eligibility mismatch');
+      exact([claim.heroInfoProvenance,claim.heroInformationProvenance],
+        [lanceProvenance.heroInfoProvenance,lanceProvenance.heroInformationProvenance],prefix+'Lance Gold evidence pointer mismatch');
+      const material=(await load(lanceMaterialsProof)).records[0];
+      exact([material.heroId,material.heroInfoProvenance,material.heroInformationProvenance,material.heroInformationRecordIndex,material.heartFetterReference],
+        [16,lanceProvenance.heroInfoProvenance,lanceProvenance.heroInformationProvenance,15,
+          {sourceLocator:'data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroHeartFetterId',rawValue:16}],prefix+'Lance materials attribution mismatch');
+      fk={ID:evidence.hero.fields.ID,recordIndex:15,HeroInformation_ID:evidence.hero.fields.HeroInformation_ID};
+      approved={heroInfoProvenance:lanceProvenance.heroInfoProvenance,heartFetterReference:material.heartFetterReference};
+    } else {
+      gold = owner.internalLevelUpGold.records[index];
+      const [file, pointer] = gold.provenance.split('#/records/');
+      approved = (await load(file)).records[pointer];
+      const [fkFile, fi] = approved.heroInfoProvenance.split('#/heroInfo/');
+      fkIndex=fi;
+      fk = (await load(fkFile)).heroInfo[fkIndex];
+    }
     const fkLocator = 'data/configdata/ConfigDataHeroInfo.json#/'+hr+'/HeroInformation_ID';
     // Gold validation also authenticates the excerpt for Heroes 6 and 8.
     exact([gold.heroId, gold.endpointId, fk.ID, fk.recordIndex, fk.HeroInformation_ID,
@@ -1153,7 +1177,7 @@ async function validateInternalHeaderFields(owner) {
     const reference = {sourceLocator:'data/configdata/ConfigDataHeroInformationInfo.json#/'+ir+'/HeroHeartFetterId',rawValue:endpointId};
     exact([claim.heroInformationRecordIndex,claim.heartFetterReference,approved.heartFetterReference],
       [ir,reference,reference], prefix+'HeroInformation attribution mismatch');
-    if (i >= 259) {
+    if (i >= 259 && heroId !== 16) {
       const shared = sharedSources[i-259];
       const [sid,shr,sinfo,sir,peerId,pr,send,sphysical,sfk] = shared;
       exact([heroId,hr,info,ir,endpointId,physical,fkIndex], [sid,shr,sinfo,sir,send,sphysical,String(sfk)], prefix+'shared source mismatch');
@@ -1176,7 +1200,7 @@ async function validateInternalHeaderFields(owner) {
     const common = ['heroId','endpointId','endpointNamespace','sourceRecordLocator'];
     exact(Object.keys(row), [...common,'provenance','fields'],prefix+'owner keys mismatch');
     exact(Object.keys(claim), [...common,'heroInfoProvenance','heroInformationId','heroInformationRecordIndex',
-      'heroInformationReference','heartFetterReference',...(i>=259?['peer']:[]),'fieldLocators','fields'],prefix+'proof keys mismatch');
+      'heroInformationReference','heartFetterReference',...(heroId===16?['heroInformationProvenance']:(i>=259?['peer']:[])),'fieldLocators','fields'],prefix+'proof keys mismatch');
     for (const entry of [row,claim]) {
       for (const [key,value] of Object.entries(expected)) {
         exact(entry.fields?.[key],value,prefix+key+' frozen value or type mismatch');
@@ -1202,8 +1226,10 @@ async function validateInternalHeaderFields(owner) {
   check(hashBytes(JSON.stringify({...owner,internalHeaderFields:{schemaVersion:1,records:section.records.slice(0,259)}},null,2)+'\n') === '3688f428b792ecaa4f66363359d08fb196dd70bcd563309ca125613ddc99b065',label+'final single-reference owner bytes mismatch');
   check(hashBytes(JSON.stringify({...header,records:claims.slice(0,264)},null,2)+'\n') === '8cc2e9bd6c9786be14e967cc19a769339e476377772558938c1999c486907030',label+'shared pilot proof bytes mismatch');
   check(hashBytes(JSON.stringify({...owner,internalHeaderFields:{schemaVersion:1,records:section.records.slice(0,264)}},null,2)+'\n') === '561e5b384b0ac027b2bc6dea29be1a2417d350f10f16ec8b33dc63f587f1cd50',label+'shared pilot owner bytes mismatch');
-  check(hashBytes(proofBytes) === '42bf02132f7233c937dfdb59b2b8f8251458846455b0c930014c6ecc8043092a',label+'proof bytes mismatch');
-  check(hashBytes(bytes) === '41abe90084be23ccc5db5bfb7b58ac996c12c80552379c8f72302635935de5b5',label+'owner bytes mismatch');
+  check(hashBytes(JSON.stringify({...header,records:claims.slice(0,265)},null,2)+'\n') === '42bf02132f7233c937dfdb59b2b8f8251458846455b0c930014c6ecc8043092a',label+'shared final proof bytes mismatch');
+  check(hashBytes(JSON.stringify({...owner,internalHeaderFields:{schemaVersion:1,records:section.records.slice(0,265)}},null,2)+'\n') === '41abe90084be23ccc5db5bfb7b58ac996c12c80552379c8f72302635935de5b5',label+'shared final owner bytes mismatch');
+  check(hashBytes(proofBytes) === '7ff91c90c4c4551882f181b124949ad711d3113c5861963545bcfa2da117bc4b',label+'proof bytes mismatch');
+  check(hashBytes(bytes) === 'daffcc9669ec3f6354742d09078938c75142a26b4e0b761fea0f64e607a95886',label+'owner bytes mismatch');
   console.log('Heart Fetter internalHeaderFields pilot: PASS (5 heroes; 15 frozen fields; no publication)');
   console.log('Heart Fetter internalHeaderFields single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)');
   console.log('Heart Fetter internalHeaderFields second single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)');
@@ -1211,6 +1237,7 @@ async function validateInternalHeaderFields(owner) {
   console.log('Heart Fetter internalHeaderFields final single-reference batch: PASS (59 heroes; 177 frozen fields; no publication)');
   console.log('Heart Fetter internalHeaderFields shared pilot: PASS (5 heroes; 15 frozen fields; no publication)');
   console.log('Heart Fetter internalHeaderFields shared final: PASS (1 hero; 3 frozen fields; no publication)');
+  console.log('Heart Fetter internalHeaderFields Lance: PASS (1 hero; 3 frozen fields; no publication)');
   return {source,claims};
 }
 
@@ -1252,6 +1279,8 @@ const sharedPilotSkillRows = [[1,[70303,70304,70305,70306,70307,70308,70309,7031
 
 const sharedFinalSkillRows = [[99248,[801331,801332,801333,801334,801335,801336,801337,801338,801339,801340]]];
 
+const lanceSkillRows = [[16,[70283,70284,70285,70286,70287,70288,70289,70290,70291,70292]]];
+
 async function validateInternalSkills(section, bytes, headers) {
   const label = 'Heart Fetter internalHeroHeartFetterSkills ';
   check(section?.schemaVersion === 1 && Array.isArray(section.records), label+'section missing or invalid');
@@ -1264,9 +1293,9 @@ async function validateInternalSkills(section, bytes, headers) {
   exact(source, headers.source, label+'frozen source pins mismatch');
   for (const group of [section.records, claims]) {
     check(Array.isArray(group), label+'records missing');
-    exact(group.map(row => row?.heroId), [...skillRows,...nextSkillRows,...thirdSkillRows,...fourthSkillRows,...fifthSkillRows,...sharedPilotSkillRows,...sharedFinalSkillRows].map(([id]) => id), label+'hero set or order mismatch');
+    exact(group.map(row => row?.heroId), [...skillRows,...nextSkillRows,...thirdSkillRows,...fourthSkillRows,...fifthSkillRows,...sharedPilotSkillRows,...sharedFinalSkillRows,...lanceSkillRows].map(([id]) => id), label+'hero set or order mismatch');
   }
-  for (const [i,[heroId,expected]] of [...skillRows,...nextSkillRows,...thirdSkillRows,...fourthSkillRows,...fifthSkillRows,...sharedPilotSkillRows,...sharedFinalSkillRows].entries()) {
+  for (const [i,[heroId,expected]] of [...skillRows,...nextSkillRows,...thirdSkillRows,...fourthSkillRows,...fifthSkillRows,...sharedPilotSkillRows,...sharedFinalSkillRows,...lanceSkillRows].entries()) {
     // The validated header proof follows the actual HeroInfo FK for these same heroes.
     const header = headers.claims.find(entry => entry.heroId === heroId), row = section.records[i], claim = claims[i];
     const prefix = 'Hero '+heroId+' Heart Fetter skills ';
@@ -1275,7 +1304,8 @@ async function validateInternalSkills(section, bytes, headers) {
       [header.heroInfoProvenance,header.heroInformationId,header.heroInformationReference], prefix+'HeroInfo FK mismatch');
     exact([claim.heroInformationRecordIndex,claim.heartFetterReference],
       [header.heroInformationRecordIndex,header.heartFetterReference], prefix+'HeroInformation attribution mismatch');
-    if (i >= 259) exact(claim.peer,header.peer,prefix+'peer HeroInformation attribution mismatch');
+    if (heroId === 16) exact(claim.heroInformationProvenance,header.heroInformationProvenance,prefix+'Lance Gold evidence pointer mismatch');
+    else if (i >= 259) exact(claim.peer,header.peer,prefix+'peer HeroInformation attribution mismatch');
     for (const entry of [row,claim]) {
       check(entry.endpointId === header.endpointId && entry.endpointNamespace === namespace, prefix+'endpoint mismatch');
       check(entry.sourceRecordLocator === header.sourceRecordLocator, prefix+'frozen physical row mismatch');
@@ -1284,7 +1314,7 @@ async function validateInternalSkills(section, bytes, headers) {
     const common = ['heroId','endpointId','endpointNamespace','sourceRecordLocator'];
     exact(Object.keys(row), [...common,'provenance','HeroHeartFetterSkills'],prefix+'owner keys mismatch');
     exact(Object.keys(claim), [...common,'heroInfoProvenance','heroInformationId','heroInformationRecordIndex',
-      'heroInformationReference','heartFetterReference',...(i>=259?['peer']:[]),'values'],prefix+'proof keys mismatch');
+      'heroInformationReference','heartFetterReference',...(heroId===16?['heroInformationProvenance']:(i>=259?['peer']:[])),'values'],prefix+'proof keys mismatch');
     for (const values of [row.HeroHeartFetterSkills,claim.values]) {
       check(Array.isArray(values) && values.length === expected.length, prefix+'array length mismatch');
     }
@@ -1303,7 +1333,8 @@ async function validateInternalSkills(section, bytes, headers) {
   check(hashBytes(JSON.stringify({...source,records:claims.slice(0,200)},null,2)+'\n') === '8ab4ef3d63e5e19bc1874cd2eb4a1401209ec603c877b05d019c8ceafa7a0975',label+'third batch proof bytes mismatch');
   check(hashBytes(JSON.stringify({...source,records:claims.slice(0,259)},null,2)+'\n') === '22148286c9dc48e4cf1154b432cdd26f4395525c025fbdea017e5f994a614eac',label+'final single-reference proof bytes mismatch');
   check(hashBytes(JSON.stringify({...source,records:claims.slice(0,264)},null,2)+'\n') === 'b81ace9deeba646c512c6cd51ec7bc38946a615918ba1341c1ad54a5e80362ba',label+'shared pilot proof bytes mismatch');
-  check(hashBytes(text) === '257185b8e28b924371c7b8fbf03aa48ec3d9acda060d2a93cb9e02d4c4818b05',label+'proof bytes mismatch');
+  check(hashBytes(JSON.stringify({...source,records:claims.slice(0,265)},null,2)+'\n') === '257185b8e28b924371c7b8fbf03aa48ec3d9acda060d2a93cb9e02d4c4818b05',label+'shared final proof bytes mismatch');
+  check(hashBytes(text) === '584166d0a52e06392514421afec0a159f8b744852e52fa5c581cfcb9454f1ee7',label+'proof bytes mismatch');
   const document=JSON.parse(bytes);
   const priorDocument={...document,internalHeaderFields:{schemaVersion:1,records:document.internalHeaderFields.records.slice(0,200)}};
   const prior={...priorDocument,internalHeroHeartFetterSkills:{schemaVersion:1,records:section.records.slice(0,5)}};
@@ -1315,7 +1346,8 @@ async function validateInternalSkills(section, bytes, headers) {
   check(hashBytes(JSON.stringify({...priorDocument,internalHeroHeartFetterSkills:{schemaVersion:1,records:section.records.slice(0,200)}},null,2)+'\n') === 'c97637ff791e7bbb07315f5d98b09c1fb2bce7c8143d8c0b026c5ab786b81d1a',label+'third batch owner bytes mismatch');
   check(hashBytes(JSON.stringify({...document,internalHeaderFields:{schemaVersion:1,records:document.internalHeaderFields.records.slice(0,259)},internalHeroHeartFetterSkills:{schemaVersion:1,records:section.records.slice(0,259)}},null,2)+'\n') === '5cde86bceed1415f617fd70a547efbb018ca99136b92e38278a74244e686c96b',label+'final single-reference owner bytes mismatch');
   check(hashBytes(JSON.stringify({...document,internalHeaderFields:{schemaVersion:1,records:document.internalHeaderFields.records.slice(0,264)},internalHeroHeartFetterSkills:{schemaVersion:1,records:section.records.slice(0,264)}},null,2)+'\n') === '0e71246a804b4a4f2c9c83e75a46a758b60160717452581e810603535d7a8ce3',label+'shared pilot owner bytes mismatch');
-  check(hashBytes(bytes) === 'c3b765a63beea4f78de2571b2f34ccf5e65ea56dcb948e32c577cf35ca492a8b',label+'owner bytes mismatch');
+  check(hashBytes(JSON.stringify({...document,internalHeaderFields:{schemaVersion:1,records:document.internalHeaderFields.records.slice(0,265)},internalHeroHeartFetterSkills:{schemaVersion:1,records:section.records.slice(0,265)}},null,2)+'\n') === 'c3b765a63beea4f78de2571b2f34ccf5e65ea56dcb948e32c577cf35ca492a8b',label+'shared final owner bytes mismatch');
+  check(hashBytes(bytes) === 'c405cfa5b7a012fc44f35a0c3797136d33eaa7f2329191b93e68edd84f74d031',label+'owner bytes mismatch');
   console.log('Heart Fetter internalHeroHeartFetterSkills pilot: PASS (5 arrays; 50 ordered raw values; no publication)');
   console.log('Heart Fetter internalHeroHeartFetterSkills batch: PASS (65 arrays; 650 ordered raw values; no publication)');
   console.log('Heart Fetter internalHeroHeartFetterSkills second batch: PASS (65 arrays; 650 ordered raw values; no publication)');
@@ -1323,6 +1355,7 @@ async function validateInternalSkills(section, bytes, headers) {
   console.log('Heart Fetter internalHeroHeartFetterSkills final batch: PASS (59 arrays; 590 ordered raw values; no publication)');
   console.log('Heart Fetter internalHeroHeartFetterSkills shared pilot: PASS (5 arrays; 50 ordered raw values; no publication)');
   console.log('Heart Fetter internalHeroHeartFetterSkills shared final: PASS (1 array; 10 ordered raw values; no publication)');
+  console.log('Heart Fetter internalHeroHeartFetterSkills Lance: PASS (1 array; 10 ordered raw values; no publication)');
 }
 
 
