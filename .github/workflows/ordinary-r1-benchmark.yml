@@ -1,0 +1,202 @@
+name: Ordinary skills R1 benchmark
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: >-
+      github.repository == 'LuceatLuxVestra42/Langrisser-2nd-test' &&
+      github.event.pull_request.head.repo.id == github.event.repository.id &&
+      github.head_ref == 'bench/r1-ordinary-d9c7dd73-abba-01' &&
+      github.event.action == 'opened' && github.run_attempt == '1' &&
+      github.event.pull_request.state == 'open' && github.event.pull_request.draft &&
+      github.event.pull_request.auto_merge == null
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare four serial full public tests
+        shell: bash
+        run: |
+          python3 -I -u - <<'PY'
+          import contextlib, hashlib, json, os, signal, subprocess, tempfile, time, urllib.request
+          from pathlib import Path
+
+          base = 'df4b1b487866e85d2d5ddc8053859c7d9a7a2da2'
+          candidate = '2d8da1237229e37e6936e4d46a96fb4a2d2f0e82'
+          owner = 'LuceatLuxVestra42/Langrisser-2nd-test'
+          branch = 'bench/r1-ordinary-d9c7dd73-abba-01'
+          workflow = '.github/workflows/ordinary-r1-benchmark.yml'
+          target = 'tools/test-build.mjs'
+          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+          pr = event['pull_request']
+          head, merge = pr['head']['sha'], os.environ['GITHUB_SHA']
+          number = int(event['number'])
+          merge_ref = f'refs/pull/{number}/merge'
+
+          def check(ok, detail):
+              if not ok:
+                  raise RuntimeError(str(detail))
+
+          def output(*args, cwd=None):
+              return subprocess.check_output(args, cwd=cwd, text=True, timeout=60).strip()
+
+          def rev(name):
+              return output('git', 'rev-parse', name)
+
+          def check_pr(p):
+              check(event['action'] == 'opened' and os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'single opening attempt')
+              check(p['number'] == number and p['state'] == 'open' and p['draft'] is True and
+                    p['auto_merge'] is None, 'open draft with auto-merge disabled')
+              for side, ref, sha in [('base', 'main', base), ('head', branch, head)]:
+                  x = p[side]
+                  check((x['repo']['full_name'], x['ref'], x['sha']) == (owner, ref, sha), side)
+              pins = [line for line in (p['body'] or '').splitlines() if line.startswith('benchmark-head=')]
+              check(pins == ['benchmark-head=' + head], ('head receipt', pins))
+
+          def check_live():
+              with urllib.request.urlopen(f'https://api.github.com/repos/{owner}/pulls/{number}', timeout=30) as r:
+                  check_pr(json.load(r))
+              expected = {'refs/heads/main': base, 'refs/heads/' + branch: head, merge_ref: merge}
+              lines = output('git', 'ls-remote', f'https://github.com/{owner}.git', *expected)
+              got = {ref: sha for sha, ref in (line.split() for line in lines.splitlines())}
+              check(got == expected, ('live refs', got, expected))
+
+          check_pr(pr)
+          check(os.environ['GITHUB_REF'] == merge_ref and rev('HEAD') == merge, 'event merge')
+          check(output('git', 'show', '-s', '--format=%P', merge) == base + ' ' + head, 'merge parents')
+          check(rev(merge + '^{tree}') == rev(head + '^{tree}'), 'merge tree')
+          for commit, parent, path in [(head, candidate, workflow), (candidate, base, target)]:
+              check(output('git', 'show', '-s', '--format=%P', commit) == parent, ('parent', commit))
+              check(output('git', 'diff', '--name-only', parent, commit) == path, ('scope', commit))
+          check(rev(candidate + '^{tree}') == 'fd9c0b2e5b5bea70aea964d5e3a8c0b9d781d061', 'R1 tree')
+          check(rev(candidate + ':' + target) == 'ac5912b5c5c0e9e39b40f640ddd1793bbae343e7', 'R1 blob')
+          check_live()
+          node = output('node', '--version')
+          check(node.startswith('v22.'), node)
+          print('event', number, base, candidate, head, merge, os.environ['GITHUB_RUN_ATTEMPT'])
+          print('environment', node, output('uname', '-a'), os.getenv('ImageOS'), os.getenv('ImageVersion'))
+          print(output('lscpu'))
+
+          def clean(src, scratch):
+              status = output('git', 'status', '--porcelain', '--ignored', '--untracked-files=all', cwd=src)
+              check(not status and not list(scratch.iterdir()), ('residue', status, list(scratch.iterdir())))
+
+          @contextlib.contextmanager
+          def checkout(folder, commit):
+              folder.mkdir()
+              src, scratch = folder / 'source', folder / 'tmp'
+              scratch.mkdir()
+              output('git', 'worktree', 'add', '--quiet', '--detach', str(src), commit)
+              try:
+                  check(output('git', 'rev-parse', 'HEAD', cwd=src) == commit, 'checkout')
+                  clean(src, scratch)
+                  yield src, scratch
+                  clean(src, scratch)
+              finally:
+                  output('git', 'worktree', 'remove', '--force', str(src))
+
+          def run(src, scratch, label, args, limit):
+              log = src.parent / (label + '.log')
+              env = dict(os.environ, TMPDIR=str(scratch))
+              with log.open('wb') as stream:
+                  start = time.monotonic_ns()
+                  p = subprocess.Popen(['node', *args], cwd=src, env=env,
+                                       stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+                  try:
+                      status = p.wait(timeout=limit)
+                  finally:
+                      elapsed = time.monotonic_ns() - start
+                      try:
+                          os.killpg(p.pid, signal.SIGKILL)
+                          survivor = True
+                      except ProcessLookupError:
+                          survivor = False
+                      p.wait()
+                      print(label, 'elapsed_ns', elapsed, 'exit', p.returncode, 'group_left', survivor)
+                      if p.returncode or survivor:
+                          print(log.read_bytes()[-24000:].decode(errors='replace'))
+              check(status == 0 and not survivor, label)
+              clean(src, scratch)
+              return elapsed, log.read_bytes()
+
+          sha = lambda data: hashlib.sha256(data).hexdigest()
+          mode_pins = {'A': (1004, '13590b96d51511f0150e0cd1e381d0fed671abc7b077a405ebc9ed27660220d3'),
+                       'B': (902, 'a6f1d15072f9e191e5fd3a1f6b829af905d9c0daed9685597cd9349c95168610')}
+          def labels(arm, log):
+              lines = log.splitlines(keepends=True)
+              modes = [x for x in lines if b' --output-dir:' in x or b' --verify-dir:' in x]
+              direct = [x for x in lines if x.startswith(b'Hero detail ordinary contract: rejected ')]
+              print(b''.join(modes).decode(), end='')
+              print(b''.join(direct).decode(), end='')
+              check((len(modes), sha(b''.join(modes))) == mode_pins[arm], ('CLI label order', arm))
+              if arm == 'B':
+                  check(len(direct) == 51 and sha(b''.join(direct)) ==
+                        '176cc6412baff75517adb8e4dc329c2a29f4680445a71b71213d568b9ca2ba3b', 'owner label order')
+              else:
+                  check(not direct, 'baseline owner labels')
+              check(lines[-1].startswith(b'Public Build checks: PASS ('), 'full test receipt')
+
+          def manifest(site):
+              rows = []
+              for path in site.rglob('*'):
+                  check(not path.is_symlink(), path)
+                  if path.is_dir():
+                      continue
+                  check(path.is_file(), path)
+                  data = path.read_bytes()
+                  rows.append([path.relative_to(site).as_posix(), len(data), sha(data)])
+              rows.sort()
+              digest = sha(json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode())
+              check(len(rows) == 78 and digest == 'ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c',
+                    ('public manifest', len(rows), digest))
+              return rows
+
+          elapsed = []
+          commits = {'A': base, 'B': candidate}
+          with tempfile.TemporaryDirectory(dir=os.environ['RUNNER_TEMP']) as work:
+              root = Path(work)
+              for index, arm in enumerate('ABBA', 1):
+                  with checkout(root / f'{index}-{arm}', commits[arm]) as (src, scratch):
+                      run(src, scratch, 'preceding-build', ['tools/build.mjs'], 240)
+                      ns, log = run(src, scratch, f'test-{index}-{arm}', [target], 1200)
+                      labels(arm, log)
+                      elapsed.append(ns)
+              for arm in 'AB':
+                  site = root / ('site-' + arm)
+                  with checkout(root / ('package-' + arm), commits[arm]) as (src, scratch):
+                      for mode in ['--output-dir', '--verify-dir']:
+                          run(src, scratch, mode, ['tools/build.mjs', mode, str(site)], 240)
+                          rows = manifest(site)
+                          print(arm, mode, '78 checked', sum(x[1] for x in rows))
+              for name, size, digest in rows:
+                  check((root / 'site-A' / name).read_bytes() == (root / 'site-B' / name).read_bytes(), name)
+                  print('public', name, size, digest)
+          check_live()
+          a1, b1, b2, a2 = elapsed
+          d1, d2 = a1 - b1, a2 - b2
+          spread = abs(a1 - a2)
+          passed = min(d1, d2) > 0 and d1 + d2 >= 30_000_000_000 and d1 + d2 > 2 * spread
+          verdict = 'MET' if passed else 'HOLD'
+          result = dict(ns=elapsed, paired_gain_ns=[d1, d2], median_gain_ns=(d1+d2)/2,
+                        baseline_spread_ns=spread, performance=verdict, base=base, candidate=candidate,
+                        head=head, merge=merge, public_file_count=78, pr=number, action=event['action'],
+                        run_id=os.environ['GITHUB_RUN_ID'], attempt=int(os.environ['GITHUB_RUN_ATTEMPT']))
+          print(json.dumps(result))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              print('ABBA receipt (nanoseconds)\n\n```json\n' + json.dumps(result, indent=2) + '\n```', file=summary)
+          check(passed, 'performance HOLD')
+          PY
