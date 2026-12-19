@@ -9344,6 +9344,226 @@
         ],
         "ShownSkillCount": 2
       }
+    },
+    {
+      "heroId": 1,
+      "endpointId": 1,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/0",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0",
+      "heroInformationId": 1,
+      "heroInformationRecordIndex": 0,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/1/HeroInformation_ID",
+        "rawValue": 1
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroHeartFetterId",
+        "rawValue": 1
+      },
+      "peer": {
+        "heroInformationId": 1012,
+        "heroInformationRecordIndex": 1,
+        "heartFetterReference": {
+          "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroHeartFetterId",
+          "rawValue": 1
+        }
+      },
+      "fieldLocators": {
+        "MaxLevel": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/0/MaxLevel",
+        "UnlockConditions": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/0/UnlockConditions",
+        "ShownSkillCount": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/0/ShownSkillCount"
+      },
+      "fields": {
+        "MaxLevel": 10,
+        "UnlockConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 35
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 55
+          }
+        ],
+        "ShownSkillCount": 3
+      }
+    },
+    {
+      "heroId": 37,
+      "endpointId": 37,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/35",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2",
+      "heroInformationId": 37,
+      "heroInformationRecordIndex": 36,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/36/HeroInformation_ID",
+        "rawValue": 37
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroHeartFetterId",
+        "rawValue": 37
+      },
+      "peer": {
+        "heroInformationId": 2004,
+        "heroInformationRecordIndex": 37,
+        "heartFetterReference": {
+          "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroHeartFetterId",
+          "rawValue": 37
+        }
+      },
+      "fieldLocators": {
+        "MaxLevel": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/35/MaxLevel",
+        "UnlockConditions": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/35/UnlockConditions",
+        "ShownSkillCount": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/35/ShownSkillCount"
+      },
+      "fields": {
+        "MaxLevel": 10,
+        "UnlockConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 35
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 55
+          }
+        ],
+        "ShownSkillCount": 4
+      }
+    },
+    {
+      "heroId": 84,
+      "endpointId": 84,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/82",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3",
+      "heroInformationId": 84,
+      "heroInformationRecordIndex": 84,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/82/HeroInformation_ID",
+        "rawValue": 84
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroHeartFetterId",
+        "rawValue": 84
+      },
+      "peer": {
+        "heroInformationId": 2084,
+        "heroInformationRecordIndex": 110,
+        "heartFetterReference": {
+          "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroHeartFetterId",
+          "rawValue": 84
+        }
+      },
+      "fieldLocators": {
+        "MaxLevel": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/82/MaxLevel",
+        "UnlockConditions": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/82/UnlockConditions",
+        "ShownSkillCount": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/82/ShownSkillCount"
+      },
+      "fields": {
+        "MaxLevel": 10,
+        "UnlockConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 35
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 55
+          }
+        ],
+        "ShownSkillCount": 2
+      }
+    },
+    {
+      "heroId": 89,
+      "endpointId": 89,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/87",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4",
+      "heroInformationId": 89,
+      "heroInformationRecordIndex": 89,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/87/HeroInformation_ID",
+        "rawValue": 89
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroHeartFetterId",
+        "rawValue": 89
+      },
+      "peer": {
+        "heroInformationId": 90,
+        "heroInformationRecordIndex": 90,
+        "heartFetterReference": {
+          "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroHeartFetterId",
+          "rawValue": 89
+        }
+      },
+      "fieldLocators": {
+        "MaxLevel": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/87/MaxLevel",
+        "UnlockConditions": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/87/UnlockConditions",
+        "ShownSkillCount": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/87/ShownSkillCount"
+      },
+      "fields": {
+        "MaxLevel": 10,
+        "UnlockConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 35
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 55
+          }
+        ],
+        "ShownSkillCount": 3
+      }
+    },
+    {
+      "heroId": 99228,
+      "endpointId": 99228,
+      "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/226",
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5",
+      "heroInformationId": 99228,
+      "heroInformationRecordIndex": 229,
+      "heroInformationReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInfo.json#/210/HeroInformation_ID",
+        "rawValue": 99228
+      },
+      "heartFetterReference": {
+        "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroHeartFetterId",
+        "rawValue": 99228
+      },
+      "peer": {
+        "heroInformationId": 812,
+        "heroInformationRecordIndex": 230,
+        "heartFetterReference": {
+          "sourceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroHeartFetterId",
+          "rawValue": 99228
+        }
+      },
+      "fieldLocators": {
+        "MaxLevel": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/226/MaxLevel",
+        "UnlockConditions": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/226/UnlockConditions",
+        "ShownSkillCount": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/226/ShownSkillCount"
+      },
+      "fields": {
+        "MaxLevel": 10,
+        "UnlockConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 35
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 55
+          }
+        ],
+        "ShownSkillCount": 2
+      }
     }
   ]
 }
