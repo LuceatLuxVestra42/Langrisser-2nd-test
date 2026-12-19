@@ -47,7 +47,7 @@ assert.equal(Object.hasOwn(canonical, 'internalHeroHeartFetterSkills'), false);
 assert.equal(Object.hasOwn(canonical, 'internalHeaderFields'), false);
 const pretty = doc => JSON.stringify(doc, null, 2) + '\n';
 const digest = text => createHash('sha256').update(text).digest('hex');
-assert.equal(internalHeroHeartFetterSkills.records.length, 264);
+assert.equal(internalHeroHeartFetterSkills.records.length, 265);
 const priorBeforeSkills = {...beforeSkills,internalHeaderFields:{schemaVersion:1,records:internalHeaderFields.records.slice(0,200)}};
 assert.equal(Buffer.byteLength(pretty(priorBeforeSkills)), 304098);
 assert.equal(digest(pretty(priorBeforeSkills)), 'c082dd20edd057d883517a6e8bc3dbb304b986fbac47115f2ae363d402c53358');
@@ -136,11 +136,17 @@ try {
   const priorOutput = goldOutput + materialsPass + firstMaterialsPass + "Heroes 63\u201367/69\u201383/85\u201388/91\u2013106/108\u2013116/118 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + 'Heroes 119–127/129–148/99161–99181 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n' + "Heroes 99182\u201399227/99229\u201399232 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + "Heroes 99233\u201399247/99249\u201399283 Heart Fetter internal LevelUpMaterials: PASS (50 Heart Fetter endpoints; 900 ordered raw tuples; 27 reused ItemInfo endpoints; no publication)\n" + "Heroes 99284/99285/99286/99287 Heart Fetter internal LevelUpMaterials: PASS (4 Heart Fetter endpoints; 72 ordered raw tuples; 18 reused ItemInfo endpoints; no publication)\n" +
     "Heroes 1/37/84/89/99228/99248 Heart Fetter internal LevelUpMaterials: PASS (6 Heart Fetter endpoints; 108 ordered raw tuples; 21 reused ItemInfo endpoints; no publication)\n" +
     "Hero 16 Heart Fetter internal LevelUpMaterials: PASS (1 Heart Fetter endpoint; 18 ordered raw tuples; 12 reused ItemInfo endpoints; no publication)\n";
-  const headerOutput = priorOutput + "Heart Fetter internalHeaderFields pilot: PASS (5 heroes; 15 frozen fields; no publication)\nHeart Fetter internalHeaderFields single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields second single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields third single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields final single-reference batch: PASS (59 heroes; 177 frozen fields; no publication)\nHeart Fetter internalHeaderFields shared pilot: PASS (5 heroes; 15 frozen fields; no publication)\n";
-  verify([cli], headerOutput + 'Heart Fetter internalHeroHeartFetterSkills pilot: PASS (5 arrays; 50 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills batch: PASS (65 arrays; 650 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills second batch: PASS (65 arrays; 650 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills third batch: PASS (65 arrays; 650 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills final batch: PASS (59 arrays; 590 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills shared pilot: PASS (5 arrays; 50 ordered raw values; no publication)\n');
+  const headerOutput = priorOutput + "Heart Fetter internalHeaderFields pilot: PASS (5 heroes; 15 frozen fields; no publication)\nHeart Fetter internalHeaderFields single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields second single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields third single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)\nHeart Fetter internalHeaderFields final single-reference batch: PASS (59 heroes; 177 frozen fields; no publication)\nHeart Fetter internalHeaderFields shared pilot: PASS (5 heroes; 15 frozen fields; no publication)\nHeart Fetter internalHeaderFields shared final: PASS (1 hero; 3 frozen fields; no publication)\n";
+  verify([cli], headerOutput + 'Heart Fetter internalHeroHeartFetterSkills pilot: PASS (5 arrays; 50 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills batch: PASS (65 arrays; 650 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills second batch: PASS (65 arrays; 650 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills third batch: PASS (65 arrays; 650 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills final batch: PASS (59 arrays; 590 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills shared pilot: PASS (5 arrays; 50 ordered raw values; no publication)\nHeart Fetter internalHeroHeartFetterSkills shared final: PASS (1 array; 10 ordered raw values; no publication)\n');
   const headers = await raw(headerProof);
   const headerFailure = 'Heart Fetter internalHeaderFields endpoint set or order mismatch';
   const headerCases = [
+    ['Hero 99248 Heart Fetter 99248 header frozen physical row mismatch', (_,c) => { c[264].sourceRecordLocator=c[261].sourceRecordLocator; }],
+    ['Hero 99248 Heart Fetter 99248 header owner attribution mismatch', r => { r[264].provenance=r[261].provenance; }],
+    ['Hero 99248 Heart Fetter 99248 header HeroInfo FK mismatch', (_,c) => { c[264].heroInfoProvenance=c[264].heroInfoProvenance.replace('#/heroInfo/6','#/heroInfo/5'); }],
+    ['Hero 99248 Heart Fetter 99248 header peer HeroInformation attribution mismatch', (_,c) => { c[264].peer.heroInformationRecordIndex=250; }],
+    ['Hero 99248 Heart Fetter 99248 header ShownSkillCount frozen value or type mismatch', (r,c) => { r[264].fields.ShownSkillCount=c[264].fields.ShownSkillCount=10; }],
+
     ['Hero 1 Heart Fetter 1 header frozen physical row mismatch', (_,c) => { c[259].sourceRecordLocator=c[262].sourceRecordLocator; }],
     ['Hero 89 Heart Fetter 89 header HeroInformation attribution mismatch', (_,c) => { c[262].heroInformationRecordIndex=90; c[262].heartFetterReference.sourceLocator='data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroHeartFetterId'; }],
     ['Hero 37 Heart Fetter 37 header ShownSkillCount frozen value or type mismatch', (r,c) => { r[260].fields.ShownSkillCount=c[260].fields.ShownSkillCount=10; }],
@@ -220,6 +226,12 @@ try {
   const hero3 = 'Hero 3 Heart Fetter skills ';
   const rosterError = skillsLabel+'hero set or order mismatch';
   const skillCases = [
+    ['Hero 99248 Heart Fetter skills frozen physical row mismatch', (_,c) => { c[264].sourceRecordLocator=c[261].sourceRecordLocator; }],
+    ['Hero 99248 Heart Fetter skills owner attribution mismatch', r => { r[264].provenance=r[263].provenance; }],
+    ['Hero 99248 Heart Fetter skills peer HeroInformation attribution mismatch', (_,c) => { c[264].peer.heroInformationRecordIndex=250; }],
+    ['Hero 99248 Heart Fetter skills ordered value mismatch at 0', (r,c) => { r[264].HeroHeartFetterSkills[0]=c[264].values[0].rawValue=1; }],
+    [rosterError, r => { r[264]=structuredClone(r[263]); }],
+
     ['Hero 1 Heart Fetter skills ordered value mismatch at 0', (r,c) => { r[259].HeroHeartFetterSkills[0]=c[259].values[0].rawValue=String(r[259].HeroHeartFetterSkills[0]); }],
     ['Hero 1 Heart Fetter skills ordered value mismatch at 0', (r,c) => { [r[259].HeroHeartFetterSkills[0],r[259].HeroHeartFetterSkills[1]]=[r[259].HeroHeartFetterSkills[1],r[259].HeroHeartFetterSkills[0]]; [c[259].values[0].rawValue,c[259].values[1].rawValue]=r[259].HeroHeartFetterSkills; }],
     [rosterError, r => { r[263]=structuredClone(r[262]); }],
@@ -260,7 +272,7 @@ try {
       r[0].HeroHeartFetterSkills.push(70189);
       c[0].values.push({sourceArrayIndex:10,sourceLocator:c[0].sourceRecordLocator+'/HeroHeartFetterSkills/10',rawValue:70189});
     }],
-    [rosterError, r => { r.push({...r[0],heroId:99248,endpointId:99248}); }],
+    [rosterError, r => { r.push({...r[0],heroId:16,endpointId:16}); }],
     [rosterError, r => { r.pop(); }],
     [rosterError, r => { r[4]=structuredClone(r[3]); }],
     [rosterError, (_,c) => { [c[0],c[1]]=[c[1],c[0]]; }],
@@ -376,6 +388,15 @@ try {
    verify([cli],oldPass,message);
   }
   const sharedOrder = 'Shared 6 Heart Fetter LevelUpGold endpoint set or order mismatch';
+  {
+    await copyFile(heartDetails,join(cwd,heartDetails));
+    await copyFile(finalGold,join(cwd,finalGold));
+    const e = await raw(sharedGold);
+    e.records[5].heroInfoProvenance=e.records[5].heroInfoProvenance.replace('#/heroInfo/6','#/heroInfo/5');
+    await writeFile(join(cwd,sharedGold),pretty(e));
+    verify([cli],oldPass,'Hero 99248 Heart Fetter 99248 LevelUpGold primary HeroInformation attribution mismatch');
+    await copyFile(sharedGold,join(cwd,sharedGold));
+  }
   for (const [message, mutate] of [
     ['Hero 89 Heart Fetter 89 LevelUpGold primary HeroInformation attribution mismatch', (_, claims) => {
       const claim = claims[3];
