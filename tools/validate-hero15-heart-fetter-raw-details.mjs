@@ -1106,6 +1106,11 @@ const headerRows = [
   [99285,267,99285,288,99285,283,1,256],
   [99286,268,99286,289,99286,284,1,257],
   [99287,269,99287,290,99287,285,2,258],
+  [1,1,1,0,1,0,3,259],
+  [37,36,37,36,37,35,4,260],
+  [84,82,84,84,84,82,2,261],
+  [89,87,89,89,89,87,3,262],
+  [99228,210,99228,229,99228,226,2,263],
 ];
 async function validateInternalHeaderFields(owner) {
   const bytes = JSON.stringify(owner,null,2)+'\n';
@@ -1147,6 +1152,17 @@ async function validateInternalHeaderFields(owner) {
     const reference = {sourceLocator:'data/configdata/ConfigDataHeroInformationInfo.json#/'+ir+'/HeroHeartFetterId',rawValue:endpointId};
     exact([claim.heroInformationRecordIndex,claim.heartFetterReference,approved.heartFetterReference],
       [ir,reference,reference], prefix+'HeroInformation attribution mismatch');
+    if (i >= 259) {
+      const shared = sharedSources[i-259];
+      const [sid,shr,sinfo,sir,peerId,pr,send,sphysical,sfk] = shared;
+      exact([heroId,hr,info,ir,endpointId,physical,fkIndex], [sid,shr,sinfo,sir,send,sphysical,String(sfk)], prefix+'shared source mismatch');
+      const peer = {heroInformationId:peerId, heroInformationRecordIndex:pr,
+        heartFetterReference:{sourceLocator:'data/configdata/ConfigDataHeroInformationInfo.json#/'+pr+'/HeroHeartFetterId',rawValue:endpointId}};
+      const material = (await load(sharedMaterialsProof)).records[i-259];
+      exact([claim.peer,approved.peer,material.peer], [peer,peer,peer], prefix+'peer HeroInformation attribution mismatch');
+      exact([material.heroId,material.heroInformationId,material.heroInformationRecordIndex,material.heartFetterReference],
+        [heroId,info,ir,reference], prefix+'shared materials attribution mismatch');
+    }
     const loc = 'data/configdata/ConfigDataHeroHeartFetterInfo.json#/'+physical;
     const expected = {MaxLevel:10, UnlockConditions:[{ConditionType:1,Parm1:35},{ConditionType:2,Parm1:55}], ShownSkillCount:shown};
     for (const entry of [row,claim]) {
@@ -1159,7 +1175,7 @@ async function validateInternalHeaderFields(owner) {
     const common = ['heroId','endpointId','endpointNamespace','sourceRecordLocator'];
     exact(Object.keys(row), [...common,'provenance','fields'],prefix+'owner keys mismatch');
     exact(Object.keys(claim), [...common,'heroInfoProvenance','heroInformationId','heroInformationRecordIndex',
-      'heroInformationReference','heartFetterReference','fieldLocators','fields'],prefix+'proof keys mismatch');
+      'heroInformationReference','heartFetterReference',...(i>=259?['peer']:[]),'fieldLocators','fields'],prefix+'proof keys mismatch');
     for (const entry of [row,claim]) {
       for (const [key,value] of Object.entries(expected)) {
         exact(entry.fields?.[key],value,prefix+key+' frozen value or type mismatch');
@@ -1181,13 +1197,16 @@ async function validateInternalHeaderFields(owner) {
   check(hashBytes(JSON.stringify(secondProof,null,2)+'\n') === '8adb1b53a99ecfb575f09e8c6f984297ce4690a87c68437e10e5f1991ade5a96',label+'second proof bytes mismatch');
   check(hashBytes(JSON.stringify({...header,records:claims.slice(0,200)},null,2)+'\n') === 'edaf692ecf4a763e13995081d0e35703389d443d3685f0a6dd6eeb3884fcc445',label+'third proof bytes mismatch');
   check(hashBytes(JSON.stringify({...owner,internalHeaderFields:{schemaVersion:1,records:section.records.slice(0,200)}},null,2)+'\n') === 'c082dd20edd057d883517a6e8bc3dbb304b986fbac47115f2ae363d402c53358',label+'third owner bytes mismatch');
-  check(hashBytes(proofBytes) === 'aa51edd9777912ceb19c4cd43776bbaf17d5206cc8bb5e73efe057a6d9cdfaa7',label+'proof bytes mismatch');
-  check(hashBytes(bytes) === '3688f428b792ecaa4f66363359d08fb196dd70bcd563309ca125613ddc99b065',label+'owner bytes mismatch');
+  check(hashBytes(JSON.stringify({...header,records:claims.slice(0,259)},null,2)+'\n') === 'aa51edd9777912ceb19c4cd43776bbaf17d5206cc8bb5e73efe057a6d9cdfaa7',label+'final single-reference proof bytes mismatch');
+  check(hashBytes(JSON.stringify({...owner,internalHeaderFields:{schemaVersion:1,records:section.records.slice(0,259)}},null,2)+'\n') === '3688f428b792ecaa4f66363359d08fb196dd70bcd563309ca125613ddc99b065',label+'final single-reference owner bytes mismatch');
+  check(hashBytes(proofBytes) === '8cc2e9bd6c9786be14e967cc19a769339e476377772558938c1999c486907030',label+'proof bytes mismatch');
+  check(hashBytes(bytes) === '561e5b384b0ac027b2bc6dea29be1a2417d350f10f16ec8b33dc63f587f1cd50',label+'owner bytes mismatch');
   console.log('Heart Fetter internalHeaderFields pilot: PASS (5 heroes; 15 frozen fields; no publication)');
   console.log('Heart Fetter internalHeaderFields single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)');
   console.log('Heart Fetter internalHeaderFields second single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)');
   console.log('Heart Fetter internalHeaderFields third single-reference batch: PASS (65 heroes; 195 frozen fields; no publication)');
   console.log('Heart Fetter internalHeaderFields final single-reference batch: PASS (59 heroes; 177 frozen fields; no publication)');
+  console.log('Heart Fetter internalHeaderFields shared pilot: PASS (5 heroes; 15 frozen fields; no publication)');
   return {source,claims};
 }
 
@@ -1225,6 +1244,8 @@ const fourthSkillRows = [[99161,[971845,971846,971847,971848,971849,971850,97185
 
 const fifthSkillRows = [[99227,[801041,801042,801043,801044,801045,801046,801047,801048,801049,801050]],[99229,[801069,801070,801071,801072,801073,801074,801075,801076,801077,801078]],[99230,[801087,801088,801089,801090,801091,801092,801093,801094,801095,801096]],[99231,[801097,801098,801099,801100,801101,801102,801103,801104,801105,801106]],[99232,[801111,801112,801113,801114,801115,801116,801117,801118,801119,801120]],[99233,[801125,801126,801127,801128,801129,801130,801131,801132,801133,801134]],[99234,[801139,801140,801141,801142,801143,801144,801145,801146,801147,801148]],[99235,[801153,801154,801155,801156,801157,801158,801159,801160,801161,801162]],[99236,[801167,801168,801169,801170,801171,801172,801173,801174,801175,801176]],[99237,[801181,801182,801183,801184,801185,801186,801187,801188,801189,801190]],[99238,[801195,801196,801197,801198,801199,801200,801201,801202,801203,801204]],[99239,[801209,801210,801211,801212,801213,801214,801215,801216,801217,801218]],[99240,[801223,801224,801225,801226,801227,801228,801229,801230,801231,801232]],[99241,[801237,801238,801239,801240,801241,801242,801243,801244,801245,801246]],[99242,[801251,801252,801253,801254,801255,801256,801257,801258,801259,801260]],[99243,[801265,801266,801267,801268,801269,801270,801271,801272,801273,801274]],[99244,[801279,801280,801281,801282,801283,801284,801285,801286,801287,801288]],[99245,[801293,801294,801295,801296,801297,801298,801299,801300,801301,801302]],[99246,[801305,801306,801307,801308,801309,801310,801311,801312,801313,801314]],[99247,[801317,801318,801319,801320,801321,801322,801323,801324,801325,801326]],[99249,[801347,801348,801349,801350,801351,801352,801353,801354,801355,801356]],[99250,[801361,801362,801363,801364,801365,801366,801367,801368,801369,801370]],[99251,[801375,801376,801377,801378,801379,801380,801381,801382,801383,801384]],[99252,[801389,801390,801391,801392,801393,801394,801395,801396,801397,801398]],[99253,[801403,801404,801405,801406,801407,801408,801409,801410,801411,801412]],[99254,[801419,801420,801421,801422,801423,801424,801425,801426,801427,801428]],[99255,[801433,801434,801435,801436,801437,801438,801439,801440,801441,801442]],[99256,[801445,801446,801447,801448,801449,801450,801451,801452,801453,801454]],[99257,[801457,801458,801459,801460,801461,801462,801463,801464,801465,801466]],[99258,[801469,801470,801471,801472,801473,801474,801475,801476,801477,801478]],[99259,[801483,801484,801485,801486,801487,801488,801489,801490,801491,801492]],[99260,[801497,801498,801499,801500,801501,801502,801503,801504,801505,801506]],[99261,[801513,801514,801515,801516,801517,801518,801519,801520,801521,801522]],[99262,[801527,801528,801529,801530,801531,801532,801533,801534,801535,801536]],[99263,[801541,801542,801543,801544,801545,801546,801547,801548,801549,801550]],[99264,[801555,801556,801557,801558,801559,801560,801561,801562,801563,801564]],[99265,[801569,801570,801571,801572,801573,801574,801575,801576,801577,801578]],[99266,[801583,801584,801585,801586,801587,801588,801589,801590,801591,801592]],[99267,[801597,801598,801599,801600,801601,801602,801603,801604,801605,801606]],[99268,[801609,801610,801611,801612,801613,801614,801615,801616,801617,801618]],[99269,[801621,801622,801623,801624,801625,801626,801627,801628,801629,801630]],[99270,[801635,801636,801637,801638,801639,801640,801641,801642,801643,801644]],[99271,[801649,801650,801651,801652,801653,801654,801655,801656,801657,801658]],[99272,[801665,801666,801667,801668,801669,801670,801671,801672,801673,801674]],[99273,[801679,801680,801681,801682,801683,801684,801685,801686,801687,801688]],[99274,[801693,801694,801695,801696,801697,801698,801699,801700,801701,801702]],[99275,[801707,801708,801709,801710,801711,801712,801713,801714,801715,801716]],[99276,[801719,801720,801721,801722,801723,801724,801725,801726,801727,801728]],[99277,[801731,801732,801733,801734,801735,801736,801737,801738,801739,801740]],[99278,[801743,801744,801745,801746,801747,801748,801749,801750,801751,801752]],[99279,[801757,801758,801759,801760,801761,801762,801763,801764,801765,801766]],[99280,[801771,801772,801773,801774,801775,801776,801777,801778,801779,801780]],[99281,[801787,801788,801789,801790,801791,801792,801793,801794,801795,801796]],[99282,[801801,801802,801803,801804,801805,801806,801807,801808,801809,801810]],[99283,[801815,801816,801817,801818,801819,801820,801821,801822,801823,801824]],[99284,[801827,801828,801829,801830,801831,801832,801833,801834,801835,801836]],[99285,[801839,801840,801841,801842,801843,801844,801845,801846,801847,801848]],[99286,[801851,801852,801853,801854,801855,801856,801857,801858,801859,801860]],[99287,[801867,801868,801869,801870,801871,801872,801873,801874,801875,801876]]];
 
+const sharedPilotSkillRows = [[1,[70303,70304,70305,70306,70307,70308,70309,70310,70311,70312]],[37,[70373,70374,70375,70376,70377,70378,70379,70380,70381,70382]],[84,[971153,971154,971155,971156,971157,971158,971159,971160,971161,971162]],[89,[971103,971104,971105,971106,971107,971108,971109,971110,971111,971112]],[99228,[801059,801060,801061,801062,801063,801064,801065,801066,801067,801068]]];
+
 async function validateInternalSkills(section, bytes, headers) {
   const label = 'Heart Fetter internalHeroHeartFetterSkills ';
   check(section?.schemaVersion === 1 && Array.isArray(section.records), label+'section missing or invalid');
@@ -1237,9 +1258,9 @@ async function validateInternalSkills(section, bytes, headers) {
   exact(source, headers.source, label+'frozen source pins mismatch');
   for (const group of [section.records, claims]) {
     check(Array.isArray(group), label+'records missing');
-    exact(group.map(row => row?.heroId), [...skillRows,...nextSkillRows,...thirdSkillRows,...fourthSkillRows,...fifthSkillRows].map(([id]) => id), label+'hero set or order mismatch');
+    exact(group.map(row => row?.heroId), [...skillRows,...nextSkillRows,...thirdSkillRows,...fourthSkillRows,...fifthSkillRows,...sharedPilotSkillRows].map(([id]) => id), label+'hero set or order mismatch');
   }
-  for (const [i,[heroId,expected]] of [...skillRows,...nextSkillRows,...thirdSkillRows,...fourthSkillRows,...fifthSkillRows].entries()) {
+  for (const [i,[heroId,expected]] of [...skillRows,...nextSkillRows,...thirdSkillRows,...fourthSkillRows,...fifthSkillRows,...sharedPilotSkillRows].entries()) {
     // The validated header proof follows the actual HeroInfo FK for these same heroes.
     const header = headers.claims.find(entry => entry.heroId === heroId), row = section.records[i], claim = claims[i];
     const prefix = 'Hero '+heroId+' Heart Fetter skills ';
@@ -1248,6 +1269,7 @@ async function validateInternalSkills(section, bytes, headers) {
       [header.heroInfoProvenance,header.heroInformationId,header.heroInformationReference], prefix+'HeroInfo FK mismatch');
     exact([claim.heroInformationRecordIndex,claim.heartFetterReference],
       [header.heroInformationRecordIndex,header.heartFetterReference], prefix+'HeroInformation attribution mismatch');
+    if (i >= 259) exact(claim.peer,header.peer,prefix+'peer HeroInformation attribution mismatch');
     for (const entry of [row,claim]) {
       check(entry.endpointId === header.endpointId && entry.endpointNamespace === namespace, prefix+'endpoint mismatch');
       check(entry.sourceRecordLocator === header.sourceRecordLocator, prefix+'frozen physical row mismatch');
@@ -1256,7 +1278,7 @@ async function validateInternalSkills(section, bytes, headers) {
     const common = ['heroId','endpointId','endpointNamespace','sourceRecordLocator'];
     exact(Object.keys(row), [...common,'provenance','HeroHeartFetterSkills'],prefix+'owner keys mismatch');
     exact(Object.keys(claim), [...common,'heroInfoProvenance','heroInformationId','heroInformationRecordIndex',
-      'heroInformationReference','heartFetterReference','values'],prefix+'proof keys mismatch');
+      'heroInformationReference','heartFetterReference',...(i>=259?['peer']:[]),'values'],prefix+'proof keys mismatch');
     for (const values of [row.HeroHeartFetterSkills,claim.values]) {
       check(Array.isArray(values) && values.length === expected.length, prefix+'array length mismatch');
     }
@@ -1273,7 +1295,8 @@ async function validateInternalSkills(section, bytes, headers) {
   check(hashBytes(JSON.stringify({...source,records:claims.slice(0,70)},null,2)+'\n') === '9fe35c543ed8e5ac10cbc11aeee111e818a3fdf21da3e14f2ab2cc6c7771c4d0',label+'first batch proof bytes mismatch');
   check(hashBytes(JSON.stringify({...source,records:claims.slice(0,135)},null,2)+'\n') === 'bd374bf39487ca71880477cad08b00b3d560f71d9eb45294872c6f708c582dfa',label+'second batch proof bytes mismatch');
   check(hashBytes(JSON.stringify({...source,records:claims.slice(0,200)},null,2)+'\n') === '8ab4ef3d63e5e19bc1874cd2eb4a1401209ec603c877b05d019c8ceafa7a0975',label+'third batch proof bytes mismatch');
-  check(hashBytes(text) === '22148286c9dc48e4cf1154b432cdd26f4395525c025fbdea017e5f994a614eac',label+'proof bytes mismatch');
+  check(hashBytes(JSON.stringify({...source,records:claims.slice(0,259)},null,2)+'\n') === '22148286c9dc48e4cf1154b432cdd26f4395525c025fbdea017e5f994a614eac',label+'final single-reference proof bytes mismatch');
+  check(hashBytes(text) === 'b81ace9deeba646c512c6cd51ec7bc38946a615918ba1341c1ad54a5e80362ba',label+'proof bytes mismatch');
   const document=JSON.parse(bytes);
   const priorDocument={...document,internalHeaderFields:{schemaVersion:1,records:document.internalHeaderFields.records.slice(0,200)}};
   const prior={...priorDocument,internalHeroHeartFetterSkills:{schemaVersion:1,records:section.records.slice(0,5)}};
@@ -1283,12 +1306,14 @@ async function validateInternalSkills(section, bytes, headers) {
   const second={...priorDocument,internalHeroHeartFetterSkills:{schemaVersion:1,records:section.records.slice(0,135)}};
   check(hashBytes(JSON.stringify(second,null,2)+'\n') === '82148e661e789e596d27fc943be4d91c9ad3905c2fd216f8fba897f67cb80c6d',label+'second batch owner bytes mismatch');
   check(hashBytes(JSON.stringify({...priorDocument,internalHeroHeartFetterSkills:{schemaVersion:1,records:section.records.slice(0,200)}},null,2)+'\n') === 'c97637ff791e7bbb07315f5d98b09c1fb2bce7c8143d8c0b026c5ab786b81d1a',label+'third batch owner bytes mismatch');
-  check(hashBytes(bytes) === '5cde86bceed1415f617fd70a547efbb018ca99136b92e38278a74244e686c96b',label+'owner bytes mismatch');
+  check(hashBytes(JSON.stringify({...document,internalHeaderFields:{schemaVersion:1,records:document.internalHeaderFields.records.slice(0,259)},internalHeroHeartFetterSkills:{schemaVersion:1,records:section.records.slice(0,259)}},null,2)+'\n') === '5cde86bceed1415f617fd70a547efbb018ca99136b92e38278a74244e686c96b',label+'final single-reference owner bytes mismatch');
+  check(hashBytes(bytes) === '0e71246a804b4a4f2c9c83e75a46a758b60160717452581e810603535d7a8ce3',label+'owner bytes mismatch');
   console.log('Heart Fetter internalHeroHeartFetterSkills pilot: PASS (5 arrays; 50 ordered raw values; no publication)');
   console.log('Heart Fetter internalHeroHeartFetterSkills batch: PASS (65 arrays; 650 ordered raw values; no publication)');
   console.log('Heart Fetter internalHeroHeartFetterSkills second batch: PASS (65 arrays; 650 ordered raw values; no publication)');
   console.log('Heart Fetter internalHeroHeartFetterSkills third batch: PASS (65 arrays; 650 ordered raw values; no publication)');
   console.log('Heart Fetter internalHeroHeartFetterSkills final batch: PASS (59 arrays; 590 ordered raw values; no publication)');
+  console.log('Heart Fetter internalHeroHeartFetterSkills shared pilot: PASS (5 arrays; 50 ordered raw values; no publication)');
 }
 
 
