@@ -11056,6 +11056,27 @@
           ],
           "ShownSkillCount": 2
         }
+      },
+      {
+        "heroId": 99248,
+        "endpointId": 99248,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/246",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-header-fields-raw.v1.json#/records/264",
+        "fields": {
+          "MaxLevel": 10,
+          "UnlockConditions": [
+            {
+              "ConditionType": 1,
+              "Parm1": 35
+            },
+            {
+              "ConditionType": 2,
+              "Parm1": 55
+            }
+          ],
+          "ShownSkillCount": 2
+        }
       }
     ]
   },
@@ -16076,6 +16097,25 @@
           801066,
           801067,
           801068
+        ]
+      },
+      {
+        "heroId": 99248,
+        "endpointId": 99248,
+        "endpointNamespace": "ConfigDataHeroHeartFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroHeartFetterInfo.json#/246",
+        "provenance": "evidence/source/bonds/hero3-5-19-40-99222-heart-fetter-skills-raw.v1.json#/records/264",
+        "HeroHeartFetterSkills": [
+          801331,
+          801332,
+          801333,
+          801334,
+          801335,
+          801336,
+          801337,
+          801338,
+          801339,
+          801340
         ]
       }
     ]
