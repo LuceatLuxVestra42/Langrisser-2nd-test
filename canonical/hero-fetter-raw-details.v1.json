@@ -46709,6 +46709,226 @@
           70018,
           70019
         ]
+      },
+      {
+        "heroId": 3,
+        "heroInformationId": 3,
+        "heroFetterSlot": 3,
+        "endpointId": 9,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/8",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json#/records/0",
+        "GotSkills_ID": [
+          70090,
+          70091,
+          70092,
+          70093,
+          70094,
+          70095,
+          70096,
+          70097,
+          70098,
+          70099
+        ]
+      },
+      {
+        "heroId": 3,
+        "heroInformationId": 3,
+        "heroFetterSlot": 4,
+        "endpointId": 10,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/9",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json#/records/1",
+        "GotSkills_ID": [
+          70100,
+          70101,
+          70102,
+          70103,
+          70104,
+          70105,
+          70106,
+          70107,
+          70108,
+          70109
+        ]
+      },
+      {
+        "heroId": 4,
+        "heroInformationId": 4,
+        "heroFetterSlot": 3,
+        "endpointId": 14,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/13",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json#/records/2",
+        "GotSkills_ID": [
+          70090,
+          70091,
+          70092,
+          70093,
+          70094,
+          70095,
+          70096,
+          70097,
+          70098,
+          70099
+        ]
+      },
+      {
+        "heroId": 4,
+        "heroInformationId": 4,
+        "heroFetterSlot": 4,
+        "endpointId": 15,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/14",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json#/records/3",
+        "GotSkills_ID": [
+          70100,
+          70101,
+          70102,
+          70103,
+          70104,
+          70105,
+          70106,
+          70107,
+          70108,
+          70109
+        ]
+      },
+      {
+        "heroId": 5,
+        "heroInformationId": 5,
+        "heroFetterSlot": 3,
+        "endpointId": 19,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/18",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json#/records/4",
+        "GotSkills_ID": [
+          70090,
+          70091,
+          70092,
+          70093,
+          70094,
+          70095,
+          70096,
+          70097,
+          70098,
+          70099
+        ]
+      },
+      {
+        "heroId": 5,
+        "heroInformationId": 5,
+        "heroFetterSlot": 4,
+        "endpointId": 20,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/19",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json#/records/5",
+        "GotSkills_ID": [
+          70100,
+          70101,
+          70102,
+          70103,
+          70104,
+          70105,
+          70106,
+          70107,
+          70108,
+          70109
+        ]
+      },
+      {
+        "heroId": 7,
+        "heroInformationId": 7,
+        "heroFetterSlot": 3,
+        "endpointId": 29,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/28",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json#/records/6",
+        "GotSkills_ID": [
+          70090,
+          70091,
+          70092,
+          70093,
+          70094,
+          70095,
+          70096,
+          70097,
+          70098,
+          70099
+        ]
+      },
+      {
+        "heroId": 7,
+        "heroInformationId": 7,
+        "heroFetterSlot": 4,
+        "endpointId": 30,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/29",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json#/records/7",
+        "GotSkills_ID": [
+          70100,
+          70101,
+          70102,
+          70103,
+          70104,
+          70105,
+          70106,
+          70107,
+          70108,
+          70109
+        ]
+      },
+      {
+        "heroId": 9,
+        "heroInformationId": 9,
+        "heroFetterSlot": 3,
+        "endpointId": 39,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/38",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json#/records/8",
+        "GotSkills_ID": [
+          70090,
+          70091,
+          70092,
+          70093,
+          70094,
+          70095,
+          70096,
+          70097,
+          70098,
+          70099
+        ]
+      },
+      {
+        "heroId": 9,
+        "heroInformationId": 9,
+        "heroFetterSlot": 4,
+        "endpointId": 40,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/39",
+        "sourceField": "ConfigDataHeroFetterInfo.GotSkills_ID",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json#/records/9",
+        "GotSkills_ID": [
+          70100,
+          70101,
+          70102,
+          70103,
+          70104,
+          70105,
+          70106,
+          70107,
+          70108,
+          70109
+        ]
       }
     ]
   }

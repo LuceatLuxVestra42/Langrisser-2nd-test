@@ -992,6 +992,9 @@ const lanceGotProof="evidence/source/bonds/hero16-fetter-1-3-got-skills-raw.v1.j
 const lanceGoldProof="evidence/source/bonds/hero16-fetter-gold.v1.json";
 
 function uniqueJson(text,label){const objects=[];for(const [token] of text.matchAll(/"(?:\\.|[^"\\])*"\s*:?|[{}]/g)){if(token==='{')objects.push(new Set());else if(token==='}')objects.pop();else if(token.endsWith(':')){const key=JSON.parse(token.slice(0,-1)),seen=objects.at(-1);check(seen&&!seen.has(key),label+' duplicate JSON key '+key);seen.add(key);}}return JSON.parse(text);}
+const got45Proof="evidence/source/bonds/hero3-4-5-7-9-fetter-4-5-got-skills-raw.v1.json";
+const got45Rows=[{"hero":3,"heroInfoRow":2,"infoRow":2,"slot":3,"endpoint":9,"row":8,"values":[70090,70091,70092,70093,70094,70095,70096,70097,70098,70099],"refs":[[2,3]]},{"hero":3,"heroInfoRow":2,"infoRow":2,"slot":4,"endpoint":10,"row":9,"values":[70100,70101,70102,70103,70104,70105,70106,70107,70108,70109],"refs":[[2,4]]},{"hero":4,"heroInfoRow":3,"infoRow":3,"slot":3,"endpoint":14,"row":13,"values":[70090,70091,70092,70093,70094,70095,70096,70097,70098,70099],"refs":[[3,3]]},{"hero":4,"heroInfoRow":3,"infoRow":3,"slot":4,"endpoint":15,"row":14,"values":[70100,70101,70102,70103,70104,70105,70106,70107,70108,70109],"refs":[[3,4]]},{"hero":5,"heroInfoRow":4,"infoRow":4,"slot":3,"endpoint":19,"row":18,"values":[70090,70091,70092,70093,70094,70095,70096,70097,70098,70099],"refs":[[4,3]]},{"hero":5,"heroInfoRow":4,"infoRow":4,"slot":4,"endpoint":20,"row":19,"values":[70100,70101,70102,70103,70104,70105,70106,70107,70108,70109],"refs":[[4,4]]},{"hero":7,"heroInfoRow":6,"infoRow":6,"slot":3,"endpoint":29,"row":28,"values":[70090,70091,70092,70093,70094,70095,70096,70097,70098,70099],"refs":[[6,3]]},{"hero":7,"heroInfoRow":6,"infoRow":6,"slot":4,"endpoint":30,"row":29,"values":[70100,70101,70102,70103,70104,70105,70106,70107,70108,70109],"refs":[[6,4]]},{"hero":9,"heroInfoRow":8,"infoRow":8,"slot":3,"endpoint":39,"row":38,"values":[70090,70091,70092,70093,70094,70095,70096,70097,70098,70099],"refs":[[8,3]]},{"hero":9,"heroInfoRow":8,"infoRow":8,"slot":4,"endpoint":40,"row":39,"values":[70100,70101,70102,70103,70104,70105,70106,70107,70108,70109],"refs":[[8,4]]}];
+
 async function validateGotSkills(doc){
  const label='Fetter internalGotSkillsIds ';const sec=doc.internalGotSkillsIds;
  check(sec?.schemaVersion===1&&Array.isArray(sec.records),label+'section missing or invalid');exact(Object.keys(sec),['schemaVersion','records'],label+'section keys mismatch');
@@ -1015,7 +1018,9 @@ async function validateGotSkills(doc){
  async function sourceFile(path){if(!sourceCache.has(path)){const bytes=await readFile(path);check(hashBytes(bytes)===sourcePins[path],label+'FK evidence bytes mismatch');sourceCache.set(path,JSON.parse(bytes));}return sourceCache.get(path);}
  exact(sec.records.slice(774,789).map(r=>[r.heroId,r.heroFetterSlot,r.endpointId]),sharedGotRows.map(z=>[z.hero,z.slot,z.endpoint]),'Shared 5 Fetter 1–3 GotSkills_ID endpoint set or order mismatch');
  exact(sec.records.slice(789,795).map(r=>[r.heroId,r.heroFetterSlot,r.endpointId]),sharedFinalRows.map(z=>[z.hero,z.slot,z.endpoint]),'Shared 2 Fetter 1–3 GotSkills_ID endpoint set or order mismatch');
- exact(sec.records.slice(795).map(r=>[r.heroId,r.heroFetterSlot,r.endpointId]),lanceGotRows.map(z=>[z.hero,z.slot,z.endpoint]),'Lance Fetter 1–3 GotSkills_ID endpoint set or order mismatch');
+ exact(sec.records.slice(795,798).map(r=>[r.heroId,r.heroFetterSlot,r.endpointId]),lanceGotRows.map(z=>[z.hero,z.slot,z.endpoint]),'Lance Fetter 1–3 GotSkills_ID endpoint set or order mismatch');
+ exact(sec.records.length,808,label+'endpoint set or order mismatch');
+ exact(sec.records.slice(798,808).map(r=>[r.heroId,r.heroFetterSlot,r.endpointId]),got45Rows.map(z=>[z.hero,z.slot,z.endpoint]),'Pilot Fetter 4–5 GotSkills_ID endpoint set or order mismatch');
  const seen=new Set();for(const r of sec.records){check(!seen.has(r.endpointId),label+'duplicate endpoint');seen.add(r.endpointId);check(!doc.records.some(x=>x.endpointId===r.endpointId&&Object.hasOwn(x.fields??{},'GotSkills_ID')),label+'inline ownership overlap');}
  for(const [i,z] of [...gotRows,...batchGotRows,...secondGotRows,...thirdGotRows,...finalGotRows].entries()){
   const row=sec.records[i],claim=proof.records[i],prefix='Hero '+z.hero+' Fetter '+z.endpoint+' GotSkills_ID ',loc='data/configdata/ConfigDataHeroFetterInfo.json#/'+z.row, file=z.fkFile??fkFile, fkIndex=z.fkIndex??[3,4,5,7,9].indexOf(z.hero), ref=await sourceFile(file), f=ref.heroInfo[fkIndex];
@@ -1044,8 +1049,10 @@ async function validateGotSkills(doc){
  check(hashBytes(pretty({...doc,internalGotSkillsIds:{schemaVersion:1,records:sec.records.slice(0,789)}}))==='113f4d330ad9a82a064300f3ed7cbba3294ec4d3b6a67d841dd03f34cf545739',label+'shared 5 owner bytes mismatch');
  await validateSharedGotSkills(sec.records.slice(789,795),sharedFinalRows,sharedFinalProof,'a603e8ae9988f09e036691541e97ea97ca837b4410c7dc0aac33bfb448f0a31f','Shared 2');
  check(hashBytes(pretty({...doc,internalGotSkillsIds:{schemaVersion:1,records:sec.records.slice(0,795)}}))==='525fdf05e41487b7a88a6dc15a58dc947bcd7941f7e453d7878fe97614ffc635',label+'shared 2 owner bytes mismatch');
- await validateLanceGotSkills(sec.records.slice(795),doc);
- check(hashBytes(pretty(doc))==='528982d63dbcbfb6564e4eeca6f256ab4328a141c544e18c861814cbb74e288b',label+'owner bytes mismatch');
+ await validateLanceGotSkills(sec.records.slice(795,798),doc);
+ check(hashBytes(pretty({...doc,internalGotSkillsIds:{schemaVersion:1,records:sec.records.slice(0,798)}}))==='528982d63dbcbfb6564e4eeca6f256ab4328a141c544e18c861814cbb74e288b' && Buffer.byteLength(pretty({...doc,internalGotSkillsIds:{schemaVersion:1,records:sec.records.slice(0,798)}}))===1411337,label+'798-row owner bytes mismatch');
+ await validatePilot45(sec.records.slice(798,808),doc,proof);
+ check(hashBytes(pretty(doc))==='7923aca6d42f9b538642c4e9247cd5cf18e8d327b9225bb0596c1e0bf7f7ae3d',label+'owner bytes mismatch');
  console.log('Heroes 3/4/5/7/9 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)');
  console.log('First 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)');
  console.log('Second 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)');
@@ -1054,6 +1061,33 @@ async function validateGotSkills(doc){
  console.log('Shared 5 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)');
  console.log('Shared 2 Fetter 1–3 internal GotSkills_ID: PASS (6 arrays; 60 ordered raw values; no publication)');
  console.log('Hero 16 Fetter 1–3 internal GotSkills_ID: PASS (3 arrays; 30 ordered raw values; no publication)');
+ console.log('Heroes 3/4/5/7/9 Fetter 4–5 internal GotSkills_ID: PASS (10 arrays; 100 ordered raw values; no publication)');
+}
+
+async function validatePilot45(rows,doc,original){
+ const label='Pilot Fetter 4–5 GotSkills_ID ';
+ const bytes=await readFile(got45Proof).catch(e=>{if(e.code==='ENOENT')throw Error(label+'proof missing');throw e});
+ const proof=uniqueJson(bytes.toString('utf8'),label+'proof');
+ exact(Object.keys(proof),['schemaVersion','repository','commit','sourceDirectory','sourceFiles','records'],label+'proof keys mismatch');
+ exact([proof.schemaVersion,proof.repository,proof.commit,proof.sourceDirectory,proof.sourceFiles],[original.schemaVersion,original.repository,original.commit,original.sourceDirectory,original.sourceFiles],label+'source pins mismatch');
+ exact(proof.records.map(r=>[r.heroId,r.heroFetterSlot,r.endpointId]),got45Rows.map(z=>[z.hero,z.slot,z.endpoint]),label+'claim set or order mismatch');
+ const fk=JSON.parse(await readFile(fkFile));
+ const skillRelations=JSON.parse(await readFile('canonical/hero-fetter-skill-references.v1.json'));
+ check(Array.isArray(skillRelations.records),label+'skill relation records missing');
+ check(!skillRelations.records.some(r=>r.trackKind==='REGULAR_FETTER'&&r.trackEndpointNamespace==='ConfigDataHeroFetterInfo.ID'&&r.sourceField==='GotSkills_ID'&&got45Rows.some(z=>z.endpoint===r.trackEndpointId)),label+'skill relation ownership overlap');
+ for(const [i,z] of got45Rows.entries()){
+  const row=rows[i],claim=proof.records[i],prefix='Hero '+z.hero+' Fetter '+z.endpoint+' GotSkills_ID ',loc='data/configdata/ConfigDataHeroFetterInfo.json#/'+z.row,fi=[3,4,5,7,9].indexOf(z.hero),h=fk.heroInfo[fi],info=fk.heroInformation[fi],gold=doc.internalLevelUpGold.records.filter(g=>g.heroId===z.hero&&g.heroFetterSlot===z.slot);
+  exact([h.ID,h.recordIndex,h.HeroInformation_ID,info.ID,info.recordIndex,info.HeroFetters_ID[z.slot]],[z.hero,z.heroInfoRow,z.hero,z.hero,z.infoRow,z.endpoint],prefix+'HeroInformation owner FK mismatch');
+  check(gold.length===1,prefix+'gold owner mismatch');exact([gold[0].endpointId,gold[0].sourceRecordLocator],[z.endpoint,loc],prefix+'gold owner mismatch');
+  for(const e of [row,claim]){check(e.sourceRecordLocator===loc,prefix+'frozen physical row mismatch');exact([e.heroId,e.heroInformationId,e.heroFetterSlot,e.endpointId,e.endpointNamespace,e.sourceField],[z.hero,z.hero,z.slot,z.endpoint,'ConfigDataHeroFetterInfo.ID','ConfigDataHeroFetterInfo.GotSkills_ID'],prefix+'attribution mismatch');}
+  check(row.provenance===got45Proof+'#/records/'+i,prefix+'owner attribution mismatch');
+  exact(Object.keys(row),['heroId','heroInformationId','heroFetterSlot','endpointId','endpointNamespace','sourceRecordLocator','sourceField','provenance','GotSkills_ID'],prefix+'owner keys mismatch');
+  exact(Object.keys(claim),['heroId','heroInfoProvenance','heroInformationId','heroInformationRecordIndex','heroFetterSlot','fetterReferenceLocator','endpointId','endpointNamespace','sourceRecordLocator','sourceField','values'],prefix+'proof keys mismatch');
+  exact([claim.heroInfoProvenance,claim.heroInformationRecordIndex,claim.fetterReferenceLocator],[fkFile+'#/heroInfo/'+fi,z.infoRow,'data/configdata/ConfigDataHeroInformationInfo.json#/'+z.infoRow+'/HeroFetters_ID/'+z.slot],prefix+'FK attribution mismatch');
+  check(Array.isArray(row.GotSkills_ID)&&row.GotSkills_ID.length===10&&Array.isArray(claim.values)&&claim.values.length===10,prefix+'array length mismatch');
+  for(const [j,value] of z.values.entries()){const c=claim.values[j];exact(Object.keys(c),['sourceArrayIndex','sourceLocator','rawSkillId'],prefix+'value keys mismatch');exact([c.sourceArrayIndex,c.sourceLocator],[j,loc+'/GotSkills_ID/'+j],prefix+'source index mismatch');check(Number.isInteger(row.GotSkills_ID[j])&&Number.isInteger(c.rawSkillId),prefix+'value type mismatch');check(row.GotSkills_ID[j]===value&&c.rawSkillId===value,prefix+'ordered value mismatch at '+j);}
+ }
+ check(hashBytes(bytes)==='7fc50037e01930b7de9c53821416aabb2d74a6c7fd930d5b7a59ce6b56986615',label+'proof bytes mismatch');
 }
 
 async function validateSharedGotSkills(rows,expected,proofPath,proofSha,groupLabel){
