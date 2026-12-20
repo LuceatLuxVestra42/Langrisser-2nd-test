@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { lianaFetterInput } from './lance-fetter-gold.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { validateHero15FetterRawDetailsData, validateInternalGold, validateBatchCompletionRow } from './validate-hero15-fetter-raw-details.mjs';
+import { validateHero15FetterRawDetailsData, validateInternalGold, validateBatchCompletionRow, validateNextCompletionRow } from './validate-hero15-fetter-raw-details.mjs';
 const read=async p=>lianaFetterInput(p, JSON.parse(await readFile(p,'utf8')));
 const [evidence,canonical,references]=await Promise.all([read('evidence/source/bonds/hero15-fetter-raw-details.v1.json'),read('canonical/hero-fetter-raw-details.v1.json'),read('canonical/hero-fetter-references.v1.json')]);
 const fresh=()=>({evidence:structuredClone(evidence),canonical:structuredClone(canonical),references:structuredClone(references)});
@@ -62,7 +62,8 @@ const shared45Proof="evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-got
 const lance45Proof="evidence/source/bonds/hero16-fetter-4-5-got-skills-raw.v1.json";
 const completionProof='evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json';
 const batchCompletionProof='evidence/source/bonds/hero6-to-79-first65-fetter-1-5-completion-conditions-raw.v1.json';
-const input = [batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
+const nextCompletionProof='evidence/source/bonds/hero80-to-99162-second65-fetter-1-5-completion-conditions-raw.v1.json';
+const input = [nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
   hero4Gold, fourGold, fiftyGold, secondGold, thirdGold13, fourthGold13, fifthGold13, finalGold13, sharedGold13, excerpt,
   ...[hero99270Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
   ...[hero99220Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
@@ -178,7 +179,8 @@ try {
   const completionPrefix=oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass + hero4Pass + fourPass + fiftyPass + secondPass + thirdPass13 + fourthPass13 + fifthPass13 + finalPass13 + sharedPass13 + 'Heroes 3/4/5/7/9 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nFirst 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nSecond 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nThird 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nFinal 58 Fetter 1–3 internal GotSkills_ID: PASS (174 arrays; 1740 ordered raw values; no publication)\nShared 5 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nShared 2 Fetter 1–3 internal GotSkills_ID: PASS (6 arrays; 60 ordered raw values; no publication)\nHero 16 Fetter 1–3 internal GotSkills_ID: PASS (3 arrays; 30 ordered raw values; no publication)\nHeroes 3/4/5/7/9 Fetter 4–5 internal GotSkills_ID: PASS (10 arrays; 100 ordered raw values; no publication)\nFirst 65 Fetter 4–5 internal GotSkills_ID: PASS (130 arrays; 1300 ordered raw values; no publication)\nSecond 65 Fetter 4–5 internal GotSkills_ID: PASS (130 arrays; 1300 ordered raw values; no publication)\nThird 65 Fetter 4–5 internal GotSkills_ID: PASS (130 arrays; 1300 ordered raw values; no publication)\nFinal 58 Fetter 4–5 internal GotSkills_ID: PASS (116 arrays; 1160 ordered raw values; no publication)\nShared 7 Fetter 4–5 internal GotSkills_ID: PASS (14 arrays; 140 ordered raw values; no publication)\nHero 16 Fetter 4–5 internal GotSkills_ID: PASS (2 arrays; 20 ordered raw values; no publication)\n';
   const pilotCompletionPass='Heroes 3/4/5/7/9 Fetter 1–5 internal CompletionConditions: PASS (25 arrays; 45 ordered objects; 20 Mission references; no publication)\n';
   const batchCompletionPass='First 65 Fetter 1–5 internal CompletionConditions: PASS (325 arrays; 585 ordered objects; 260 Mission references; no publication)\n';
-  verify([cli], completionPrefix+pilotCompletionPass+batchCompletionPass);
+  const nextCompletionPass='Second 65 Fetter 1–5 internal CompletionConditions: PASS (325 arrays; 585 ordered objects; 260 Mission references; no publication)\n';
+  verify([cli], completionPrefix+pilotCompletionPass+batchCompletionPass+nextCompletionPass);
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -754,7 +756,7 @@ try {
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const i=r.findIndex(x=>x.heroId===79&&x.heroFetterSlot===4&&x.endpointId===390);assert.equal(i,349);r.splice(i,1);}],
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{r[349]=structuredClone(r[348]);}],
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{[r[25],r[26]]=[r[26],r[25]];}],
-    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const t=original(detail).internalGotSkillsIds.records.find(x=>x.heroId===80&&x.heroFetterSlot===0);assert(t);r[25].heroId=80;r[25].endpointId=t.endpointId;}],
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const t=original(detail).internalGotSkillsIds.records.find(x=>x.heroId===99163&&x.heroFetterSlot===0);assert(t&&!r.some(x=>x.endpointId===t.endpointId));r[25].heroId=99163;r[25].endpointId=t.endpointId;assert.equal(new Set(r.map(x=>x.endpointId)).size,r.length);}],
   ];
   for(const [diagnostic,mutate] of batchCases){const d=original(detail),e=original(batchCompletionProof);mutate(d.internalCompletionConditions.records,e.records);writeFileSync(fixture(detail),pretty(d));writeFileSync(fixture(batchCompletionProof),pretty(e));const early=diagnostic==='Fetter internalCompletionConditions endpoint set or order mismatch';verify([cli],completionPrefix+(early?'':pilotCompletionPass),diagnostic);}
   restore(detail);restore(batchCompletionProof);
@@ -769,6 +771,33 @@ try {
       assert.throws(()=>validateBatchCompletionRow(324,row,claim,copy),e=>e.message===message);
     }
     validateBatchCompletionRow(324,row,claim,auth);
+  }
+
+
+  const nextCases=[
+    ['Hero 80 Fetter 394 CompletionConditions Mission ID mismatch at 1',(r,c)=>{r[353].CompletionConditions[1].Parm1=c[3].values[1].value.Parm1=5312;c[3].values[1].mission={id:5312,sourceLocator:'data/configdata/ConfigDataMissionInfo.json#/629'};}],
+    ['Hero 80 Fetter 394 CompletionConditions Mission physical locator mismatch at 1',(r,c)=>{c[3].values[1].mission.sourceLocator='data/configdata/ConfigDataMissionInfo.json#/629';}],
+    ['Hero 80 Fetter 391 CompletionConditions frozen physical row mismatch',(r,c)=>{c[0].sourceRecordLocator='data/configdata/ConfigDataHeroFetterInfo.json#/395';}],
+    ['Hero 80 Fetter 391 CompletionConditions owner attribution mismatch',(r,c)=>{r[350].provenance=nextCompletionProof+'#/records/5';}],
+    ['Hero 80 Fetter 394 CompletionConditions FK attribution mismatch',(r,c)=>{c[3].fetterReferenceLocator='data/configdata/ConfigDataHeroInformationInfo.json#/81/HeroFetters_ID/3';}],
+    ['Hero 80 Fetter 392 CompletionConditions ordered condition mismatch at 0',(r,c)=>{[r[351].CompletionConditions[0],r[351].CompletionConditions[1]]=[r[351].CompletionConditions[1],r[351].CompletionConditions[0]];}],
+    ['Hero 80 Fetter 392 CompletionConditions condition keys mismatch at 1',(r,c)=>{r[351].CompletionConditions[1].Parm2=0;}],
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const i=r.findIndex(x=>x.heroId===99162&&x.heroFetterSlot===4&&x.endpointId===805);assert.equal(i,674);r.splice(i,1);}],
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{r[674]=structuredClone(r[673]);}],
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{[r[350],r[351]]=[r[351],r[350]];}],
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const t=original(detail).internalGotSkillsIds.records.find(x=>x.heroId===99163&&x.heroFetterSlot===0);assert(t&&!r.some(x=>x.endpointId===t.endpointId));r[350].heroId=99163;r[350].endpointId=t.endpointId;assert.equal(new Set(r.map(x=>x.endpointId)).size,r.length);}]
+  ];
+  for(const [diagnostic,mutate] of nextCases){const d=original(detail),e=original(nextCompletionProof);mutate(d.internalCompletionConditions.records,e.records);writeFileSync(fixture(detail),pretty(d));writeFileSync(fixture(nextCompletionProof),pretty(e));const early=diagnostic==='Fetter internalCompletionConditions endpoint set or order mismatch';verify([cli],completionPrefix+(early?'':pilotCompletionPass+batchCompletionPass),diagnostic);}
+  restore(detail);restore(nextCompletionProof);
+  rmSync(fixture(nextCompletionProof));verify(imported,oldPass);verify([cli],completionPrefix+pilotCompletionPass+batchCompletionPass,'Second 65 Fetter 1–5 internal CompletionConditions proof missing');restore(nextCompletionProof);
+  {
+    const oldCwd=process.cwd(),log=console.log;let auth;
+    try{process.chdir(cwd);console.log=()=>{};auth=await validateInternalGold();}finally{console.log=log;process.chdir(oldCwd);}
+    const d=original(detail),e=original(nextCompletionProof),row=d.internalCompletionConditions.records[674],claim=e.records[324];assert.deepEqual([row.heroId,row.heroFetterSlot,row.endpointId],[99162,4,805]);const path=claim.heroInfoProvenance.split('#')[0];
+    for(const [which,value,message] of [['heroInfo',163,'Hero 99162 Fetter 805 CompletionConditions HeroInfo physical row mismatch'],['heroInformation',144,'Hero 99162 Fetter 805 CompletionConditions HeroInformation physical row mismatch']]){
+      const copy=structuredClone(auth),entry=copy.nextSources[path][which].find(x=>x.ID===99162);assert(entry);entry.recordIndex=value;assert.throws(()=>validateNextCompletionRow(324,row,claim,copy),e=>e.message===message);
+    }
+    validateNextCompletionRow(324,row,claim,auth);
   }
 
   const missing=original(detail);delete missing.internalGotSkillsIds;writeFileSync(fixture(detail),pretty(missing));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds section missing or invalid');
