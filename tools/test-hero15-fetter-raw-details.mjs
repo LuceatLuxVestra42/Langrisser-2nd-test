@@ -60,7 +60,8 @@ const lanceGoldProof = "evidence/source/bonds/hero16-fetter-gold.v1.json";
 const skillRelations='canonical/hero-fetter-skill-references.v1.json';
 const shared45Proof="evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-got-skills-raw.v1.json";
 const lance45Proof="evidence/source/bonds/hero16-fetter-4-5-got-skills-raw.v1.json";
-const input = [lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
+const completionProof='evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json';
+const input = [completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
   hero4Gold, fourGold, fiftyGold, secondGold, thirdGold13, fourthGold13, fifthGold13, finalGold13, sharedGold13, excerpt,
   ...[hero99270Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
   ...[hero99220Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
@@ -103,7 +104,7 @@ const hero4Pass = 'Hero 4 Fetter 1–3 internal LevelUpGold: PASS (3 Fetter endp
 const pretty = data => JSON.stringify(data, null, 2) + '\n';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const original = path => JSON.parse(readFileSync(path, 'utf8'));
-const {internalLevelUpGold, internalGotSkillsIds, ...legacy} = original(detail);
+const {internalLevelUpGold, internalGotSkillsIds, internalCompletionConditions, ...legacy} = original(detail);
 assert.equal(Buffer.byteLength(pretty(legacy)), 29088);
 assert.equal(sha(pretty(legacy)), 'd89c962ac5b805accb1f75dc7a715f90300405ac78bc90420341ef45934bbae9');
 assert.equal(sha(JSON.stringify(legacy.records)), '4fb44bfda16a15bfd61d2c32817d215b8fc952ed7e1544b6bc1ac8e6a38c4872');
@@ -173,7 +174,8 @@ try {
     mkdirSync(dirname(fixture(path)), {recursive:true});
     restore(path);
   }
-  verify([cli], oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass + hero4Pass + fourPass + fiftyPass + secondPass + thirdPass13 + fourthPass13 + fifthPass13 + finalPass13 + sharedPass13 + 'Heroes 3/4/5/7/9 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nFirst 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nSecond 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nThird 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nFinal 58 Fetter 1–3 internal GotSkills_ID: PASS (174 arrays; 1740 ordered raw values; no publication)\nShared 5 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nShared 2 Fetter 1–3 internal GotSkills_ID: PASS (6 arrays; 60 ordered raw values; no publication)\nHero 16 Fetter 1–3 internal GotSkills_ID: PASS (3 arrays; 30 ordered raw values; no publication)\nHeroes 3/4/5/7/9 Fetter 4–5 internal GotSkills_ID: PASS (10 arrays; 100 ordered raw values; no publication)\nFirst 65 Fetter 4–5 internal GotSkills_ID: PASS (130 arrays; 1300 ordered raw values; no publication)\nSecond 65 Fetter 4–5 internal GotSkills_ID: PASS (130 arrays; 1300 ordered raw values; no publication)\nThird 65 Fetter 4–5 internal GotSkills_ID: PASS (130 arrays; 1300 ordered raw values; no publication)\nFinal 58 Fetter 4–5 internal GotSkills_ID: PASS (116 arrays; 1160 ordered raw values; no publication)\nShared 7 Fetter 4–5 internal GotSkills_ID: PASS (14 arrays; 140 ordered raw values; no publication)\nHero 16 Fetter 4–5 internal GotSkills_ID: PASS (2 arrays; 20 ordered raw values; no publication)\n');
+  const completionPrefix=oldPass + newPass + nextPass + batchPass + thirdPass + fourthPass + fifthPass + finalPass + sharedPass + hero4Pass + fourPass + fiftyPass + secondPass + thirdPass13 + fourthPass13 + fifthPass13 + finalPass13 + sharedPass13 + 'Heroes 3/4/5/7/9 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nFirst 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nSecond 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nThird 65 Fetter 1–3 internal GotSkills_ID: PASS (195 arrays; 1950 ordered raw values; no publication)\nFinal 58 Fetter 1–3 internal GotSkills_ID: PASS (174 arrays; 1740 ordered raw values; no publication)\nShared 5 Fetter 1–3 internal GotSkills_ID: PASS (15 arrays; 150 ordered raw values; no publication)\nShared 2 Fetter 1–3 internal GotSkills_ID: PASS (6 arrays; 60 ordered raw values; no publication)\nHero 16 Fetter 1–3 internal GotSkills_ID: PASS (3 arrays; 30 ordered raw values; no publication)\nHeroes 3/4/5/7/9 Fetter 4–5 internal GotSkills_ID: PASS (10 arrays; 100 ordered raw values; no publication)\nFirst 65 Fetter 4–5 internal GotSkills_ID: PASS (130 arrays; 1300 ordered raw values; no publication)\nSecond 65 Fetter 4–5 internal GotSkills_ID: PASS (130 arrays; 1300 ordered raw values; no publication)\nThird 65 Fetter 4–5 internal GotSkills_ID: PASS (130 arrays; 1300 ordered raw values; no publication)\nFinal 58 Fetter 4–5 internal GotSkills_ID: PASS (116 arrays; 1160 ordered raw values; no publication)\nShared 7 Fetter 4–5 internal GotSkills_ID: PASS (14 arrays; 140 ordered raw values; no publication)\nHero 16 Fetter 4–5 internal GotSkills_ID: PASS (2 arrays; 20 ordered raw values; no publication)\n';
+  verify([cli], completionPrefix+'Heroes 3/4/5/7/9 Fetter 1–5 internal CompletionConditions: PASS (25 arrays; 45 ordered objects; 20 Mission references; no publication)\n');
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -724,6 +726,20 @@ try {
   rmSync(fixture(lanceGotProof));verify([cli],baseOutput,'Hero 16 Fetter 1–3 GotSkills_ID proof missing');restore(lanceGotProof);
   rmSync(fixture(sharedFinalProof));verify([cli],baseOutput,'Shared 2 Fetter 1–3 GotSkills_ID proof missing');restore(sharedFinalProof);
   rmSync(fixture(sharedGotProof));verify([cli],baseOutput,'Shared 5 Fetter 1–3 GotSkills_ID proof missing');restore(sharedGotProof);
+  const completionCases=[
+    ['Hero 3 Fetter 9 CompletionConditions Mission ID mismatch at 1',(r,c)=>{r[3].CompletionConditions[1].Parm1=c[3].values[1].value.Parm1=5004;c[3].values[1].mission={id:5004,sourceLocator:'data/configdata/ConfigDataMissionInfo.json#/321'};}],
+    ['Hero 3 Fetter 9 CompletionConditions Mission physical locator mismatch at 1',(r,c)=>{c[3].values[1].mission.sourceLocator='data/configdata/ConfigDataMissionInfo.json#/321';}],
+    ['Hero 3 Fetter 9 CompletionConditions FK attribution mismatch',(r,c)=>{c[3].fetterReferenceLocator='data/configdata/ConfigDataHeroInformationInfo.json#/4/HeroFetters_ID/3';}],
+    ['Hero 3 Fetter 9 CompletionConditions frozen physical row mismatch',(r,c)=>{c[3].sourceRecordLocator='data/configdata/ConfigDataHeroFetterInfo.json#/18';}],
+    ['Hero 3 Fetter 9 CompletionConditions ordered condition mismatch at 0',(r,c)=>{[r[3].CompletionConditions[0],r[3].CompletionConditions[1]]=[r[3].CompletionConditions[1],r[3].CompletionConditions[0]];}],
+    ['Hero 3 Fetter 9 CompletionConditions condition keys mismatch at 1',(r,c)=>{r[3].CompletionConditions[1].Parm2=0;}],
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{r.pop();}],
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{r[24]=structuredClone(r[23]);}],
+  ];
+  for(const [diagnostic,mutate] of completionCases){const d=original(detail),e=original(completionProof);mutate(d.internalCompletionConditions.records,e.records);writeFileSync(fixture(detail),pretty(d));writeFileSync(fixture(completionProof),pretty(e));verify([cli],completionPrefix,diagnostic);}
+  restore(detail);restore(completionProof);
+  {const d=original(detail);d.records[8].endpointId=6;d.records[8].fields.CompletionConditions=structuredClone(d.internalCompletionConditions.records[0].CompletionConditions);writeFileSync(fixture(detail),pretty(d));verify([cli],'','Fetter internalCompletionConditions inline ownership overlap');restore(detail);}
+  rmSync(fixture(completionProof));verify(imported,oldPass);verify([cli],completionPrefix,'Fetter internalCompletionConditions proof missing');restore(completionProof);
   const missing=original(detail);delete missing.internalGotSkillsIds;writeFileSync(fixture(detail),pretty(missing));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds section missing or invalid');
   restore(detail);rmSync(fixture(gotProof));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds proof missing');restore(gotProof);
   writeFileSync(fixture(gotProof),JSON.stringify(original(gotProof)));verify([cli],baseOutput,'Fetter internalGotSkillsIds proof bytes mismatch');restore(gotProof);
