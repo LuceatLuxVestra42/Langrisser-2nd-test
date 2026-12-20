@@ -58415,5 +58415,515 @@
         ]
       }
     ]
+  },
+  "internalCompletionConditions": {
+    "schemaVersion": 1,
+    "records": [
+      {
+        "heroId": 3,
+        "heroInformationId": 3,
+        "heroFetterSlot": 0,
+        "endpointId": 6,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/5",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/0",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 3,
+            "Parm2": 5
+          }
+        ]
+      },
+      {
+        "heroId": 3,
+        "heroInformationId": 3,
+        "heroFetterSlot": 1,
+        "endpointId": 7,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/6",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/1",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 3,
+            "Parm2": 10
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5001
+          }
+        ]
+      },
+      {
+        "heroId": 3,
+        "heroInformationId": 3,
+        "heroFetterSlot": 2,
+        "endpointId": 8,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/7",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/2",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 3,
+            "Parm2": 15
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5002
+          }
+        ]
+      },
+      {
+        "heroId": 3,
+        "heroInformationId": 3,
+        "heroFetterSlot": 3,
+        "endpointId": 9,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/8",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/3",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 3,
+            "Parm2": 23
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5003
+          }
+        ]
+      },
+      {
+        "heroId": 3,
+        "heroInformationId": 3,
+        "heroFetterSlot": 4,
+        "endpointId": 10,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/9",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/4",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 3,
+            "Parm2": 25
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5004
+          }
+        ]
+      },
+      {
+        "heroId": 4,
+        "heroInformationId": 4,
+        "heroFetterSlot": 0,
+        "endpointId": 11,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/10",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/5",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 4,
+            "Parm2": 5
+          }
+        ]
+      },
+      {
+        "heroId": 4,
+        "heroInformationId": 4,
+        "heroFetterSlot": 1,
+        "endpointId": 12,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/11",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/6",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 4,
+            "Parm2": 10
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5005
+          }
+        ]
+      },
+      {
+        "heroId": 4,
+        "heroInformationId": 4,
+        "heroFetterSlot": 2,
+        "endpointId": 13,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/12",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/7",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 4,
+            "Parm2": 15
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5006
+          }
+        ]
+      },
+      {
+        "heroId": 4,
+        "heroInformationId": 4,
+        "heroFetterSlot": 3,
+        "endpointId": 14,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/13",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/8",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 4,
+            "Parm2": 23
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5007
+          }
+        ]
+      },
+      {
+        "heroId": 4,
+        "heroInformationId": 4,
+        "heroFetterSlot": 4,
+        "endpointId": 15,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/14",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/9",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 4,
+            "Parm2": 25
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5008
+          }
+        ]
+      },
+      {
+        "heroId": 5,
+        "heroInformationId": 5,
+        "heroFetterSlot": 0,
+        "endpointId": 16,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/15",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/10",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 5,
+            "Parm2": 5
+          }
+        ]
+      },
+      {
+        "heroId": 5,
+        "heroInformationId": 5,
+        "heroFetterSlot": 1,
+        "endpointId": 17,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/16",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/11",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 5,
+            "Parm2": 10
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5009
+          }
+        ]
+      },
+      {
+        "heroId": 5,
+        "heroInformationId": 5,
+        "heroFetterSlot": 2,
+        "endpointId": 18,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/17",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/12",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 5,
+            "Parm2": 15
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5010
+          }
+        ]
+      },
+      {
+        "heroId": 5,
+        "heroInformationId": 5,
+        "heroFetterSlot": 3,
+        "endpointId": 19,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/18",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/13",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 5,
+            "Parm2": 23
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5011
+          }
+        ]
+      },
+      {
+        "heroId": 5,
+        "heroInformationId": 5,
+        "heroFetterSlot": 4,
+        "endpointId": 20,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/19",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/14",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 5,
+            "Parm2": 25
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5012
+          }
+        ]
+      },
+      {
+        "heroId": 7,
+        "heroInformationId": 7,
+        "heroFetterSlot": 0,
+        "endpointId": 26,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/25",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/15",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 7,
+            "Parm2": 5
+          }
+        ]
+      },
+      {
+        "heroId": 7,
+        "heroInformationId": 7,
+        "heroFetterSlot": 1,
+        "endpointId": 27,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/26",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/16",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 7,
+            "Parm2": 10
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5017
+          }
+        ]
+      },
+      {
+        "heroId": 7,
+        "heroInformationId": 7,
+        "heroFetterSlot": 2,
+        "endpointId": 28,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/27",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/17",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 7,
+            "Parm2": 15
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5018
+          }
+        ]
+      },
+      {
+        "heroId": 7,
+        "heroInformationId": 7,
+        "heroFetterSlot": 3,
+        "endpointId": 29,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/28",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/18",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 7,
+            "Parm2": 23
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5019
+          }
+        ]
+      },
+      {
+        "heroId": 7,
+        "heroInformationId": 7,
+        "heroFetterSlot": 4,
+        "endpointId": 30,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/29",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/19",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 7,
+            "Parm2": 25
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5020
+          }
+        ]
+      },
+      {
+        "heroId": 9,
+        "heroInformationId": 9,
+        "heroFetterSlot": 0,
+        "endpointId": 36,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/35",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/20",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 9,
+            "Parm2": 5
+          }
+        ]
+      },
+      {
+        "heroId": 9,
+        "heroInformationId": 9,
+        "heroFetterSlot": 1,
+        "endpointId": 37,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/36",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/21",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 9,
+            "Parm2": 10
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5025
+          }
+        ]
+      },
+      {
+        "heroId": 9,
+        "heroInformationId": 9,
+        "heroFetterSlot": 2,
+        "endpointId": 38,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/37",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/22",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 9,
+            "Parm2": 15
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5026
+          }
+        ]
+      },
+      {
+        "heroId": 9,
+        "heroInformationId": 9,
+        "heroFetterSlot": 3,
+        "endpointId": 39,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/38",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/23",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 9,
+            "Parm2": 23
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5027
+          }
+        ]
+      },
+      {
+        "heroId": 9,
+        "heroInformationId": 9,
+        "heroFetterSlot": 4,
+        "endpointId": 40,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/39",
+        "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+        "provenance": "evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-completion-conditions-raw.v1.json#/records/24",
+        "CompletionConditions": [
+          {
+            "ConditionType": 1,
+            "Parm1": 9,
+            "Parm2": 25
+          },
+          {
+            "ConditionType": 2,
+            "Parm1": 5028
+          }
+        ]
+      }
+    ]
   }
 }
