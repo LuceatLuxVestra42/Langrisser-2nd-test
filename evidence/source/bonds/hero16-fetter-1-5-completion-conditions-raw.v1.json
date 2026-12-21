@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "repository": "LuceatLuxVestra42/langrisser-future-guide",
+  "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+  "sourceDirectory": "data/configdata",
+  "sourceFiles": {
+    "ConfigDataHeroInfo.json": {
+      "blobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+    },
+    "ConfigDataHeroInformationInfo.json": {
+      "blobSha1": "49aef6be8ea1a65d5725c16a05dab94fffa73f92",
+      "sha256": "ee9f81f161f79939e771b16db97329bfaa45872edad0ecbf9dd9285587ebad7e"
+    },
+    "ConfigDataHeroFetterInfo.json": {
+      "blobSha1": "1beec024e3d82e57923e59c70048c5abefd92d06",
+      "sha256": "1c058ddd7ad2fd038e8fae73391aafa85b3dea4fe49868a2c834a490497172a6"
+    },
+    "ConfigDataMissionInfo.json": {
+      "sha256": "ae8807de12d09c79eb5a4f0c60cbd5c0580484b567a823ee59f7dba6797f6adb"
+    }
+  },
+  "records": [
+    {
+      "heroId": 16,
+      "heroInfoProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/hero",
+      "heroInformationProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/information",
+      "heroInformationId": 16,
+      "heroInformationRecordIndex": 15,
+      "heroFetterSlot": 0,
+      "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroFetters_ID/0",
+      "goldEndpointProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/0",
+      "endpointId": 71,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/70",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/70/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 16,
+            "Parm2": 5
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 16,
+      "heroInfoProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/hero",
+      "heroInformationProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/information",
+      "heroInformationId": 16,
+      "heroInformationRecordIndex": 15,
+      "heroFetterSlot": 1,
+      "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroFetters_ID/1",
+      "goldEndpointProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/1",
+      "endpointId": 72,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/71",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/71/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 16,
+            "Parm2": 10
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/71/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5053
+          },
+          "mission": {
+            "id": 5053,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/370"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 16,
+      "heroInfoProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/hero",
+      "heroInformationProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/information",
+      "heroInformationId": 16,
+      "heroInformationRecordIndex": 15,
+      "heroFetterSlot": 2,
+      "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroFetters_ID/2",
+      "goldEndpointProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/2",
+      "endpointId": 73,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/72",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/72/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 16,
+            "Parm2": 15
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/72/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5054
+          },
+          "mission": {
+            "id": 5054,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/371"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 16,
+      "heroInfoProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/hero",
+      "heroInformationProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/information",
+      "heroInformationId": 16,
+      "heroInformationRecordIndex": 15,
+      "heroFetterSlot": 3,
+      "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroFetters_ID/3",
+      "goldEndpointProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/3",
+      "endpointId": 74,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/73",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/73/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 16,
+            "Parm2": 23
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/73/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5055
+          },
+          "mission": {
+            "id": 5055,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/372"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 16,
+      "heroInfoProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/hero",
+      "heroInformationProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/information",
+      "heroInformationId": 16,
+      "heroInformationRecordIndex": 15,
+      "heroFetterSlot": 4,
+      "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroFetters_ID/4",
+      "goldEndpointProvenance": "evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/4",
+      "endpointId": 75,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/74",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/74/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 16,
+            "Parm2": 25
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/74/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5056
+          },
+          "mission": {
+            "id": 5056,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/373"
+          }
+        }
+      ]
+    }
+  ]
+}
