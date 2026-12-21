@@ -65,8 +65,9 @@ const batchCompletionProof='evidence/source/bonds/hero6-to-79-first65-fetter-1-5
 const nextCompletionProof='evidence/source/bonds/hero80-to-99162-second65-fetter-1-5-completion-conditions-raw.v1.json';
 const thirdCompletionProof='evidence/source/bonds/hero99163-to-99227-third65-fetter-1-5-completion-conditions-raw.v1.json';
 const finalCompletionProof='evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-completion-conditions-raw.v1.json';
+const lanceCompletionProof = 'evidence/source/bonds/hero16-fetter-1-5-completion-conditions-raw.v1.json';
 const sharedCompletionProof = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-1-5-completion-conditions-raw.v1.json';
-const input = [sharedCompletionProof, finalCompletionProof, thirdCompletionProof, nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
+const input = [lanceCompletionProof, sharedCompletionProof, finalCompletionProof, thirdCompletionProof, nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
   hero4Gold, fourGold, fiftyGold, secondGold, thirdGold13, fourthGold13, fifthGold13, finalGold13, sharedGold13, excerpt,
   ...[hero99270Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
   ...[hero99220Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
@@ -187,7 +188,9 @@ try {
   const finalCompletionPass='Final 58 Fetter 1–5 internal CompletionConditions: PASS (290 arrays; 522 ordered objects; 232 Mission references; no publication)\n';
   const beforeSharedCompletion = completionPrefix+pilotCompletionPass+batchCompletionPass+nextCompletionPass+thirdCompletionPass+finalCompletionPass;
   const sharedCompletionPass = 'Shared 7 Fetter 1–5 internal CompletionConditions: PASS (35 arrays; 59 ordered objects; 24 Mission references; no publication)\n';
-  verify([cli], beforeSharedCompletion + sharedCompletionPass);
+  const beforeLanceCompletion = beforeSharedCompletion + sharedCompletionPass;
+  verify([cli], beforeLanceCompletion +
+    'Hero 16 Fetter 1–5 internal CompletionConditions: PASS (5 arrays; 9 ordered objects; 4 Mission references; no publication)\n');
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -923,8 +926,6 @@ try {
     ['Hero 28 Fetter 132 CompletionConditions source index mismatch at 1', (r,c) => { c[6].values[1].sourceArrayIndex = 0; }],
     ['Hero 28 Fetter 132 CompletionConditions owner attribution mismatch', r => { r[1296].provenance = sharedCompletionProof + '#/records/7'; }],
     ['Hero 28 Fetter 132 CompletionConditions frozen physical row mismatch', (r,c) => { c[6].sourceRecordLocator = c[7].sourceRecordLocator; }],
-    [setMismatch, r => { r[1324] = structuredClone(r[1323]); }],
-    [setMismatch, r => { assert.equal(r[1324].endpointId, 1235); r.splice(1324,1); }],
     [setMismatch, r => replaceWithUnregisteredOwner(r,1290)]
   ];
   for (const [diagnostic,mutate] of sharedCompletionCases) {
@@ -941,6 +942,86 @@ try {
   verify(imported,oldPass);
   verify([cli],beforeSharedCompletion,'Shared 7 Fetter 1–5 internal CompletionConditions proof missing');
   restore(sharedCompletionProof);
+
+  // Each direction starts with the unmodified owner and both original proofs.
+  const lanceTail = {index:1329, file:lanceCompletionProof, claim:4, hero:16, id:75, mission:5056, row:373};
+  const sharedTail = {index:1324, file:sharedCompletionProof, claim:34, hero:99248, id:1235, mission:6103, row:1405};
+  for (const [target,opposite] of [[lanceTail,sharedTail],[sharedTail,lanceTail]]) {
+    const {index,file,claim,hero,id} = target;
+    const prefix = 'Hero ' + hero + ' Fetter ' + id + ' CompletionConditions ';
+    const prior = target === lanceTail ? beforeLanceCompletion : beforeSharedCompletion;
+    const other = original(opposite.file).records[opposite.claim];
+    const anchor = original(detail).internalCompletionConditions.records[opposite.index];
+    assert.equal(anchor.endpointId, opposite.id);
+    assert.deepEqual(other.values[1].mission,
+      {id:opposite.mission, sourceLocator:'data/configdata/ConfigDataMissionInfo.json#/' + opposite.row});
+    for (const [diagnostic,mutate] of [
+      [setMismatch, rows => { rows.splice(index,1); }],
+      [setMismatch, rows => { rows[index] = structuredClone(rows[index - 1]); }],
+      [prefix + 'frozen physical row mismatch', (_,c) => { c.sourceRecordLocator = other.sourceRecordLocator; }],
+      [prefix + 'Mission ID mismatch at 1', (rows,c) => {
+        rows[index].CompletionConditions[1].Parm1 = c.values[1].value.Parm1 = opposite.mission;
+        c.values[1].mission = structuredClone(other.values[1].mission);
+      }],
+      [prefix + 'Mission physical locator mismatch at 1', (_,c) => {
+        c.values[1].mission.sourceLocator = other.values[1].mission.sourceLocator;
+      }]
+    ]) {
+      const d = original(detail), rows = d.internalCompletionConditions.records, proof = original(file);
+      assert.deepEqual([rows[index].heroId,rows[index].endpointId,proof.records[claim].endpointId], [hero,id,id]);
+      mutate(rows,proof.records[claim]);
+      writeFileSync(fixture(detail),pretty(d));
+      if (diagnostic !== setMismatch) writeFileSync(fixture(file),pretty(proof));
+      else assert.deepEqual(readFileSync(fixture(file)),readFileSync(file));
+      assert.deepEqual(rows.find(r => r.endpointId === opposite.id),anchor);
+      assert.deepEqual(readFileSync(fixture(opposite.file)),readFileSync(opposite.file));
+      verify([cli],diagnostic === setMismatch ? completionPrefix : prior,diagnostic);
+      restore(detail);
+      restore(file);
+    }
+  }
+
+  const lanceCompletionCases = [
+    ['Hero 16 Fetter 72 CompletionConditions FK evidence attribution mismatch', (_,c) => {
+      c[1].heroInfoProvenance = lanceGoldProof + '#/information';
+    }],
+    ['Hero 16 Fetter 75 CompletionConditions FK evidence attribution mismatch', (_,c) => {
+      c[4].fetterReferenceLocator = c[3].fetterReferenceLocator;
+    }],
+    ['Hero 16 Fetter 75 CompletionConditions gold owner attribution mismatch', (_,c) => {
+      c[4].goldEndpointProvenance = lanceGoldProof + '#/endpoints/3';
+    }],
+    ['Hero 16 Fetter 75 CompletionConditions owner attribution mismatch', r => {
+      r[1329].provenance = sharedCompletionProof + '#/records/34';
+    }],
+    ['Hero 16 Fetter 72 CompletionConditions ordered condition mismatch at 0', (r,c) => {
+      r[1326].CompletionConditions.reverse();
+      [c[1].values[0].value,c[1].values[1].value] = [c[1].values[1].value,c[1].values[0].value];
+    }],
+    ['Hero 16 Fetter 73 CompletionConditions condition keys mismatch at 1', (r,c) => {
+      r[1327].CompletionConditions[1] = c[2].values[1].value = {Parm1:5054,ConditionType:2};
+    }],
+    ['Hero 16 Fetter 74 CompletionConditions condition number type mismatch at 0', (r,c) => {
+      r[1328].CompletionConditions[0].Parm2 = c[3].values[0].value.Parm2 = '23';
+    }],
+    ['Hero 16 Fetter 75 CompletionConditions source index mismatch at 1', (_,c) => {
+      c[4].values[1].sourceArrayIndex = 0;
+    }]
+  ];
+  for (const [diagnostic,mutate] of lanceCompletionCases) {
+    const d = original(detail), e = original(lanceCompletionProof);
+    mutate(d.internalCompletionConditions.records,e.records);
+    writeFileSync(fixture(detail),pretty(d));
+    writeFileSync(fixture(lanceCompletionProof),pretty(e));
+    verify([cli],beforeLanceCompletion,diagnostic);
+  }
+  restore(detail);
+  writeFileSync(fixture(lanceCompletionProof),JSON.stringify(original(lanceCompletionProof)));
+  verify([cli],beforeLanceCompletion,'Hero 16 Fetter 1–5 internal CompletionConditions proof bytes mismatch');
+  rmSync(fixture(lanceCompletionProof));
+  verify(imported,oldPass);
+  verify([cli],beforeLanceCompletion,'Hero 16 Fetter 1–5 internal CompletionConditions proof missing');
+  restore(lanceCompletionProof);
 
   const missing=original(detail);delete missing.internalGotSkillsIds;writeFileSync(fixture(detail),pretty(missing));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds section missing or invalid');
   restore(detail);rmSync(fixture(gotProof));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds proof missing');restore(gotProof);
