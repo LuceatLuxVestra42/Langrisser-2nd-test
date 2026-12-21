@@ -68,7 +68,8 @@ const finalCompletionProof='evidence/source/bonds/hero99229-to-99287-final58-fet
 const lanceCompletionProof = 'evidence/source/bonds/hero16-fetter-1-5-completion-conditions-raw.v1.json';
 const sharedCompletionProof = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-1-5-completion-conditions-raw.v1.json';
 const rewardProof = 'evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-reward-raw.v1.json';
-const input = [rewardProof, lanceCompletionProof, sharedCompletionProof, finalCompletionProof, thirdCompletionProof, nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
+const first65RewardProof = 'evidence/source/bonds/hero6-to-79-first65-fetter-1-5-reward-raw.v1.json';
+const input = [first65RewardProof, rewardProof, lanceCompletionProof, sharedCompletionProof, finalCompletionProof, thirdCompletionProof, nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
   hero4Gold, fourGold, fiftyGold, secondGold, thirdGold13, fourthGold13, fifthGold13, finalGold13, sharedGold13, excerpt,
   ...[hero99270Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
   ...[hero99220Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
@@ -193,7 +194,8 @@ try {
   const beforeReward = beforeLanceCompletion +
     'Hero 16 Fetter 1–5 internal CompletionConditions: PASS (5 arrays; 9 ordered objects; 4 Mission references; no publication)\n';
   verify([cli], beforeReward +
-    'Heroes 3/4/5/7/9 Fetter 1–5 internal Reward: PASS (25 arrays; 25 raw objects; no publication)\n');
+    'Heroes 3/4/5/7/9 Fetter 1–5 internal Reward: PASS (25 arrays; 25 raw objects; no publication)\n' +
+    'First 65 Fetter 1–5 internal Reward: PASS (325 arrays; 325 raw objects; no publication)\n');
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -1035,9 +1037,9 @@ try {
     [rewardSet, rows => { [rows[0],rows[1]] = [rows[1],rows[0]]; }],
     [rewardSet, (_,claims) => { [claims[0],claims[1]] = [claims[1],claims[0]]; }],
     [rewardSet, rows => {
-      Object.assign(rows[0], {heroId:6, heroInformationId:6, endpointId:21,
-        sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/20'});
-      assert.equal(new Set(rows.map(r => r.endpointId)).size, 25);
+      Object.assign(rows[0], {heroId:80, heroInformationId:80, endpointId:391,
+        sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/390'});
+      assert.equal(new Set(rows.map(r => r.endpointId)).size, 350);
     }],
     [rewardPrefix + 'FK evidence attribution mismatch', (_,claims) => {
       const fk = claims[0].heroInfoProvenance.split('#')[0];
@@ -1111,6 +1113,62 @@ try {
   verify(imported, oldPass);
   verify([cli], beforeReward, 'Fetter internalReward proof missing');
   restore(rewardProof);
+
+  const first65Prefix = beforeReward + 'Heroes 3/4/5/7/9 Fetter 1–5 internal Reward: PASS (25 arrays; 25 raw objects; no publication)\n';
+  const setError='Fetter internalReward endpoint set or order mismatch';
+  const firstError='Hero 6 Fetter 21 Reward ';
+  const first65Cases = [
+    [setError,(r,e)=>r.pop(),'before'],
+    [setError,(r,e)=>{r[26]=structuredClone(r[25]);},'before'],
+    [setError,(r,e)=>{[r[25],r[26]]=[r[26],r[25]];},'before'],
+    [setError,(r,e)=>{[e[0],e[1]]=[e[1],e[0]];},'after'],
+    [setError,(r,e)=>{r.splice(0,1);},'before'],
+    [setError,(r,e)=>{Object.assign(r[25],{heroId:80,heroInformationId:80,endpointId:391,sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/390'});assert.equal(new Set(r.map(x=>x.endpointId)).size,350);},'before'],
+    [firstError+'FK evidence attribution mismatch',(r,e)=>{e[0].heroInfoProvenance=e[5].heroInfoProvenance;},'after'],
+    [firstError+'FK evidence attribution mismatch',(r,e)=>{e[0].fetterReferenceLocator=e[1].fetterReferenceLocator;},'after'],
+    ['Hero 10 Fetter 41 Reward FK evidence attribution mismatch',(r,e)=>{e[10].heroInfoProvenance=e[15].heroInfoProvenance;},'after'],
+    ['Hero 21 Fetter 96 Reward FK evidence attribution mismatch',(r,e)=>{const a=e.find(x=>x.heroId===21&&x.heroFetterSlot===0),b=e.find(x=>x.heroId===20&&x.heroFetterSlot===0);a.heroInfoProvenance=b.heroInfoProvenance;},'after'],
+    [firstError+'frozen physical row mismatch',(r,e)=>{r[25].sourceRecordLocator='data/configdata/ConfigDataHeroFetterInfo.json#/21';},'after'],
+    [firstError+'source index or locator mismatch',(r,e)=>{e[0].values[0].sourceArrayIndex=1;},'after'],
+    [firstError+'source index or locator mismatch',(r,e)=>{e[0].values[0].sourceLocator=e[1].values[0].sourceLocator;},'after'],
+    [firstError+'array length mismatch',(r,e)=>{r[25].Reward.pop();},'after'],
+    [firstError+'array length mismatch',(r,e)=>{e[0].values.push(structuredClone(e[0].values[0]));},'after'],
+  ];
+  for (const loc of [21,30,5]) first65Cases.push([firstError+'frozen physical row mismatch',(r,e)=>{e[0].sourceRecordLocator='data/configdata/ConfigDataHeroFetterInfo.json#/'+loc;},'after']);
+  for (const provenance of [first65RewardProof+'#/records/1',first65RewardProof+'#/records/5',rewardProof+'#/records/0'])
+    first65Cases.push([firstError+'owner attribution mismatch',(r,e)=>{r[25].provenance=provenance;},'after']);
+  for(const [kind,val] of [['object keys',{GoodsType:2,Count:15,Id:0}],['object keys',{Count:15,GoodsType:2}],['object number type',{GoodsType:2,Count:'15'}],['value',{GoodsType:2,Count:16}]])
+    first65Cases.push([firstError+kind+' mismatch at 0',(r,e)=>{r[25].Reward[0]=val;e[0].values[0].value=val;},'after']);
+  for(const [diagnostic,mutate,phase] of first65Cases){
+    const d=original(detail),e=original(first65RewardProof);
+    mutate(d.internalReward.records,e.records);
+    writeFileSync(fixture(detail),pretty(d));
+    writeFileSync(fixture(first65RewardProof),pretty(e));
+    verify([cli],phase==='after'?first65Prefix:beforeReward,diagnostic);
+  }
+  restore(detail);restore(first65RewardProof);
+  {
+    const d=original(detail),row=d.records[0];
+    row.endpointId=21;delete row.fields.GotSkills_ID;delete row.fields.CompletionConditions;
+    writeFileSync(fixture(detail),pretty(d));
+    verify([cli],'','Fetter internalReward inline ownership overlap');
+  }
+  restore(detail);
+  writeFileSync(fixture(first65RewardProof),JSON.stringify(original(first65RewardProof)));
+  verify([cli],first65Prefix,'First 65 Fetter 1–5 internal Reward proof bytes mismatch');
+  rmSync(fixture(first65RewardProof));verify(imported,oldPass);
+  verify([cli],first65Prefix,'First 65 Fetter 1–5 internal Reward proof missing');
+  restore(first65RewardProof);
+  {
+    const text=readFileSync(cli,'utf8'), literal='8a869ba1be43feac9d77ec258a169d08a7995fc2ead1f11dffbcded16995bc41';
+    assert.equal(text.split(literal).length,2);
+    const copiedCli=fixture('tools/validate-hero15-fetter-raw-details.mjs');
+    writeFileSync(copiedCli,text.replace(literal,'0'+literal.slice(1)));
+    const result=run([copiedCli]);
+    assert.equal(result.status,1);assert.equal(result.stdout,first65Prefix);
+    assert.equal(result.stderr,'First 65 Fetter 1–5 internal Reward frozen tuple digest mismatch\n');
+    copyFileSync(cli,copiedCli);
+  }
 
   const missing=original(detail);delete missing.internalGotSkillsIds;writeFileSync(fixture(detail),pretty(missing));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds section missing or invalid');
   restore(detail);rmSync(fixture(gotProof));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds proof missing');restore(gotProof);
