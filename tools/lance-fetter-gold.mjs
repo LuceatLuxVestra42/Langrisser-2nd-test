@@ -84,6 +84,7 @@ export function lianaFetterInput(path, document, root = process.cwd()) {
     if (Object.hasOwn(document, 'internalLevelUpGold')) keys.push('internalLevelUpGold');
     if (Object.hasOwn(document, 'internalGotSkillsIds')) keys.push('internalGotSkillsIds');
     if (Object.hasOwn(document, 'internalCompletionConditions')) keys.push('internalCompletionConditions');
+    if (Object.hasOwn(document, 'internalReward')) keys.push('internalReward');
     requireMatch(Object.keys(document), keys, 'shared owner keys');
     return { schemaVersion: document.schemaVersion, scope, records: selected };
   }

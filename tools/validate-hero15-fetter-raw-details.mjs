@@ -795,7 +795,7 @@ function checkSharedGold13Values(rows, {bytes, claims}) {
 export async function validateInternalGold() {
   const read = async path => JSON.parse(await readFile(path, 'utf8'));
   const ownerBytes = await readFile(C);
-  const {internalGotSkillsIds, internalCompletionConditions, ...document} = JSON.parse(ownerBytes);
+  const {internalGotSkillsIds, internalCompletionConditions, internalReward, ...document} = JSON.parse(ownerBytes);
   const {schemaVersion, scope, records, internalLevelUpGold: section} = document;
   check(section, 'Missing internalLevelUpGold');
   exact(Object.keys(section), ['schemaVersion','records'], 'LevelUpGold section keys mismatch');
@@ -924,7 +924,7 @@ export async function validateInternalGold() {
   check(Buffer.byteLength(beforeHero4) === 375152 && hashBytes(beforeHero4) === '683924423c5ef405306d209c17171196fbc4a6692f7cd836bb686e33feb36fa5',
     'Previous Fetter 4–5 LevelUpGold owner projection drift');
   await validateHero4Gold(hero4Rows, fk, materials, header);
-  check(ownerBytes.equals(Buffer.from(pretty({...document,...(internalGotSkillsIds===undefined?{}:{internalGotSkillsIds}),...(internalCompletionConditions===undefined?{}:{internalCompletionConditions})}))), 'LevelUpGold owner serialization mismatch');
+  check(ownerBytes.equals(Buffer.from(pretty({...document,...(internalGotSkillsIds===undefined?{}:{internalGotSkillsIds}),...(internalCompletionConditions===undefined?{}:{internalCompletionConditions}),...(internalReward===undefined?{}:{internalReward})}))), 'LevelUpGold owner serialization mismatch');
   const beforeFour = pretty({...document, internalLevelUpGold:{schemaVersion:section.schemaVersion, records:section.records.slice(0,533)}});
   check(Buffer.byteLength(beforeFour) === 377005 && hashBytes(beforeFour) === '188cfa0c67afa4a52e6924401c33623e73db6215a34e8ff37d9936af3ee12326',
     'Hero 4 LevelUpGold owner bytes mismatch');
@@ -968,7 +968,7 @@ export async function validateInternalGold() {
   console.log('Heroes 99183–99227/99229–99233 Fetter 1–3 internal LevelUpGold: PASS (150 Fetter endpoints; 1350 ordered raw values; no publication)');
   console.log('Heroes 99234–99247/99249–99284 Fetter 1–3 internal LevelUpGold: PASS (150 Fetter endpoints; 1350 ordered raw values; no publication)');
   console.log('Heroes 99285/99286/99287 Fetter 1–3 internal LevelUpGold: PASS (9 Fetter endpoints; 81 ordered raw values; no publication)');
-  console.log('Heroes 1/28/37/84/89/99228/99248 Fetter 1–3 internal LevelUpGold: PASS (21 Fetter endpoints; 189 ordered raw values; no publication)');  return {sources:Object.fromEntries(Object.entries(fiftySources.sources).map(([p,b])=>[p,JSON.parse(b)])),nextSources:Object.fromEntries(Object.entries(secondSources.sources).map(([p,b])=>[p,JSON.parse(b)])),thirdSources:Object.fromEntries(Object.entries({...thirdSources13.sources,...fourthSources13.sources}).map(([p,b])=>[p,JSON.parse(b)])),finalSources:Object.fromEntries(Object.entries(fifthSources13.sources).map(([p,b])=>[p,JSON.parse(b)])),excerpt:JSON.parse(fiftySources.excerptBytes)};
+  console.log('Heroes 1/28/37/84/89/99228/99248 Fetter 1–3 internal LevelUpGold: PASS (21 Fetter endpoints; 189 ordered raw values; no publication)');  return {fk,sources:Object.fromEntries(Object.entries(fiftySources.sources).map(([p,b])=>[p,JSON.parse(b)])),nextSources:Object.fromEntries(Object.entries(secondSources.sources).map(([p,b])=>[p,JSON.parse(b)])),thirdSources:Object.fromEntries(Object.entries({...thirdSources13.sources,...fourthSources13.sources}).map(([p,b])=>[p,JSON.parse(b)])),finalSources:Object.fromEntries(Object.entries(fifthSources13.sources).map(([p,b])=>[p,JSON.parse(b)])),excerpt:JSON.parse(fiftySources.excerptBytes)};
 }
 
 const gotProof='evidence/source/bonds/hero3-4-5-7-9-fetter-1-3-got-skills-raw.v1.json';
@@ -1685,17 +1685,141 @@ async function validateCompletionConditions(doc,authenticated){
   console.log('Hero 16 Fetter 1–5 internal CompletionConditions: PASS (5 arrays; 9 ordered objects; 4 Mission references; no publication)');
 }
 
+// Frozen HeroInfo, HeroInformation and Fetter rows, independent of the two claims.
+// Hero, FK proof index, HeroInfo row, FK, information row, slot, endpoint, row, GoodsType, Count.
+const rewardTuples = [
+  [3, 0, 2, 3, 2, 0, 6, 5, 2, 15],
+  [3, 0, 2, 3, 2, 1, 7, 6, 2, 15],
+  [3, 0, 2, 3, 2, 2, 8, 7, 2, 30],
+  [3, 0, 2, 3, 2, 3, 9, 8, 2, 30],
+  [3, 0, 2, 3, 2, 4, 10, 9, 2, 45],
+  [4, 1, 3, 4, 3, 0, 11, 10, 2, 15],
+  [4, 1, 3, 4, 3, 1, 12, 11, 2, 15],
+  [4, 1, 3, 4, 3, 2, 13, 12, 2, 30],
+  [4, 1, 3, 4, 3, 3, 14, 13, 2, 30],
+  [4, 1, 3, 4, 3, 4, 15, 14, 2, 45],
+  [5, 2, 4, 5, 4, 0, 16, 15, 2, 15],
+  [5, 2, 4, 5, 4, 1, 17, 16, 2, 15],
+  [5, 2, 4, 5, 4, 2, 18, 17, 2, 30],
+  [5, 2, 4, 5, 4, 3, 19, 18, 2, 30],
+  [5, 2, 4, 5, 4, 4, 20, 19, 2, 45],
+  [7, 3, 6, 7, 6, 0, 26, 25, 2, 15],
+  [7, 3, 6, 7, 6, 1, 27, 26, 2, 15],
+  [7, 3, 6, 7, 6, 2, 28, 27, 2, 30],
+  [7, 3, 6, 7, 6, 3, 29, 28, 2, 30],
+  [7, 3, 6, 7, 6, 4, 30, 29, 2, 45],
+  [9, 4, 8, 9, 8, 0, 36, 35, 2, 15],
+  [9, 4, 8, 9, 8, 1, 37, 36, 2, 15],
+  [9, 4, 8, 9, 8, 2, 38, 37, 2, 30],
+  [9, 4, 8, 9, 8, 3, 39, 38, 2, 30],
+  [9, 4, 8, 9, 8, 4, 40, 39, 2, 45]
+];
+const rewardProof = bonds + 'hero3-4-5-7-9-fetter-1-5-reward-raw.v1.json';
+const rewardHeader = {
+  "schemaVersion": 1,
+  "repository": "LuceatLuxVestra42/langrisser-future-guide",
+  "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+  "sourceDirectory": "data/configdata",
+  "sourceFiles": {
+    "ConfigDataHeroInfo.json": {
+      "blobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+    },
+    "ConfigDataHeroInformationInfo.json": {
+      "blobSha1": "49aef6be8ea1a65d5725c16a05dab94fffa73f92",
+      "sha256": "ee9f81f161f79939e771b16db97329bfaa45872edad0ecbf9dd9285587ebad7e"
+    },
+    "ConfigDataHeroFetterInfo.json": {
+      "blobSha1": "1beec024e3d82e57923e59c70048c5abefd92d06",
+      "sha256": "1c058ddd7ad2fd038e8fae73391aafa85b3dea4fe49868a2c834a490497172a6"
+    }
+  }
+};
+
+async function validateReward(doc, ownerBytes, fk) {
+  const label = 'Fetter internalReward ';
+  const {internalReward: section, ...beforeReward} = doc;
+  check(section?.schemaVersion === 1 && Array.isArray(section.records), label + 'section missing or invalid');
+  exact(Object.keys(section), ['schemaVersion', 'records'], label + 'section keys mismatch');
+  const endpoints = rewardTuples.map(([hero,,,,,slot,id]) => [hero,slot,id]);
+  function checkOrder(rows) {
+    check(Array.isArray(rows), label + 'endpoint set or order mismatch');
+    exact(rows.map(r => [r?.heroId,r?.heroFetterSlot,r?.endpointId]), endpoints, label + 'endpoint set or order mismatch');
+  }
+  checkOrder(section.records);
+  const bytes = await readFile(rewardProof).catch(error => {
+    if (error.code === 'ENOENT') throw Error(label + 'proof missing');
+    throw error;
+  });
+  const proof = uniqueJson(bytes.toString('utf8'), label + 'proof');
+  exact(Object.keys(proof), [...Object.keys(rewardHeader),'records'], label + 'proof keys mismatch');
+  const {records, ...header} = proof;
+  exact(header, rewardHeader, label + 'source pins mismatch');
+  checkOrder(records);
+  const rowKeys = ['heroId','heroInformationId','heroFetterSlot','endpointId','endpointNamespace',
+    'sourceRecordLocator','sourceField','provenance','Reward'];
+  const claimKeys = ['heroId','heroInfoProvenance','heroInformationId','heroInformationRecordIndex',
+    'heroFetterSlot','fetterReferenceLocator','endpointId','endpointNamespace','sourceRecordLocator','sourceField','values'];
+  for (const [i, [hero,k,heroRow,infoId,infoRow,slot,id,physical,type,count]] of rewardTuples.entries()) {
+    const row = section.records[i], claim = records[i];
+    const prefix = `Hero ${hero} Fetter ${id} Reward `;
+    exact(Object.keys(row), rowKeys, prefix + 'owner keys mismatch');
+    exact(Object.keys(claim), claimKeys, prefix + 'claim keys mismatch');
+    const h = fk.heroInfo[k], info = fk.heroInformation[k];
+    const infoLoc = 'data/configdata/ConfigDataHeroInformationInfo.json#/' + infoRow;
+    exact([h.ID,h.recordIndex,h.HeroInformation_ID,h.foreignKeySourceLocator,
+      info.ID,info.recordIndex,info.sourceRecordLocator,info.HeroFetters_ID[slot],
+      row.heroInformationId,claim.heroInformationId,claim.heroInformationRecordIndex,
+      claim.heroInfoProvenance,claim.fetterReferenceLocator],
+      [hero,heroRow,infoId,'data/configdata/ConfigDataHeroInfo.json#/' + heroRow + '/HeroInformation_ID',
+        infoId,infoRow,infoLoc,id,infoId,infoId,infoRow,fkFile + '#/heroInfo/' + k,infoLoc + '/HeroFetters_ID/' + slot],
+      prefix + 'FK evidence attribution mismatch');
+    const loc = 'data/configdata/ConfigDataHeroFetterInfo.json#/' + physical;
+    check(row.sourceRecordLocator === loc && claim.sourceRecordLocator === loc, prefix + 'frozen physical row mismatch');
+    for (const r of [row,claim]) {
+      exact([r.endpointNamespace,r.sourceField], ['ConfigDataHeroFetterInfo.ID','ConfigDataHeroFetterInfo.Reward'],
+        prefix + 'owner attribution mismatch');
+    }
+    check(row.provenance === rewardProof + '#/records/' + i, prefix + 'owner attribution mismatch');
+    check([row.Reward,claim.values].every(a => Array.isArray(a) && a.length === 1), prefix + 'array length mismatch');
+    const entry = claim.values[0];
+    exact(Object.keys(entry ?? {}), ['sourceArrayIndex','sourceLocator','value'], prefix + 'value keys mismatch');
+    exact([entry.sourceArrayIndex,entry.sourceLocator], [0,loc + '/Reward/0'], prefix + 'source index or locator mismatch');
+    for (const value of [row.Reward[0],entry.value]) {
+      exact(Object.keys(value ?? {}), ['GoodsType','Count'], prefix + 'object keys mismatch at 0');
+      check(Number.isInteger(value.GoodsType) && Number.isInteger(value.Count), prefix + 'object number type mismatch at 0');
+      exact([value.GoodsType,value.Count], [type,count], prefix + 'value mismatch at 0');
+    }
+  }
+  check(hashBytes(bytes) === 'a438cec7594677dd3d10686c8ebc9b2ab63da3be6dd127155cd1b76c79dd558b', label + 'proof bytes mismatch');
+  const restored = pretty(beforeReward);
+  check(Buffer.byteLength(restored) === 2687408 &&
+    hashBytes(restored) === '6d38ce1d43261d7a79268b08ff29f9d7ab1c26f445a35216b9fae6e3a4de6353', label + 'previous owner bytes mismatch');
+  check(ownerBytes.equals(Buffer.from(pretty(doc))) &&
+    hashBytes(ownerBytes) === '6bc4735018313ab7468f4ec08292308d5cdbfe1f7b3a9b6cd95d1beb3f25bd0c', label + 'whole owner bytes mismatch');
+  console.log('Heroes 3/4/5/7/9 Fetter 1–5 internal Reward: PASS (25 arrays; 25 raw objects; no publication)');
+}
+
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
   try {
-    const doc=uniqueJson(await readFile(C,'utf8'),'Fetter owner');
-    for(const key of Object.keys(doc))check(['schemaVersion','scope','records','internalLevelUpGold','internalGotSkillsIds','internalCompletionConditions'].includes(key),'Lance Fetter shared owner keys mismatch');
+    const ownerBytes = await readFile(C);
+    const doc = uniqueJson(ownerBytes.toString('utf8'),'Fetter owner');
+    for(const key of Object.keys(doc))check(['schemaVersion','scope','records','internalLevelUpGold','internalGotSkillsIds','internalCompletionConditions','internalReward'].includes(key),'Lance Fetter shared owner keys mismatch');
     if(doc.internalGotSkillsIds?.records) for(const r of doc.internalGotSkillsIds.records)check(!doc.records.some(x=>x.endpointId===r.endpointId&&Object.hasOwn(x.fields??{},'GotSkills_ID')),'Fetter internalGotSkillsIds inline ownership overlap');
     if(doc.internalCompletionConditions?.records) for(const r of doc.internalCompletionConditions.records)check(!doc.records.some(x=>x.endpointId===r.endpointId&&Object.hasOwn(x.fields??{},'CompletionConditions')),'Fetter internalCompletionConditions inline ownership overlap');
+    if (Array.isArray(doc.internalReward?.records)) {
+      for (const row of doc.internalReward.records) {
+        check(!doc.records.some(x => x.endpointId === row?.endpointId && Object.hasOwn(x.fields ?? {}, 'Reward')),
+          'Fetter internalReward inline ownership overlap');
+      }
+    }
     await validateHero15FetterRawDetails();
     const authenticated = await validateInternalGold();
-    const {internalCompletionConditions, ...baseDoc}=doc;
+    const {internalReward, ...beforeReward} = doc;
+    const {internalCompletionConditions, ...baseDoc} = beforeReward;
     await validateGotSkills(baseDoc);
-    await validateCompletionConditions(doc,authenticated);
+    await validateCompletionConditions(beforeReward,authenticated);
+    await validateReward(doc, ownerBytes, authenticated.fk);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
