@@ -65,7 +65,8 @@ const batchCompletionProof='evidence/source/bonds/hero6-to-79-first65-fetter-1-5
 const nextCompletionProof='evidence/source/bonds/hero80-to-99162-second65-fetter-1-5-completion-conditions-raw.v1.json';
 const thirdCompletionProof='evidence/source/bonds/hero99163-to-99227-third65-fetter-1-5-completion-conditions-raw.v1.json';
 const finalCompletionProof='evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-completion-conditions-raw.v1.json';
-const input = [finalCompletionProof, thirdCompletionProof, nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
+const sharedCompletionProof = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-1-5-completion-conditions-raw.v1.json';
+const input = [sharedCompletionProof, finalCompletionProof, thirdCompletionProof, nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
   hero4Gold, fourGold, fiftyGold, secondGold, thirdGold13, fourthGold13, fifthGold13, finalGold13, sharedGold13, excerpt,
   ...[hero99270Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
   ...[hero99220Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
@@ -184,7 +185,9 @@ try {
   const nextCompletionPass='Second 65 Fetter 1–5 internal CompletionConditions: PASS (325 arrays; 585 ordered objects; 260 Mission references; no publication)\n';
   const thirdCompletionPass='Third 65 Fetter 1–5 internal CompletionConditions: PASS (325 arrays; 585 ordered objects; 260 Mission references; no publication)\n';
   const finalCompletionPass='Final 58 Fetter 1–5 internal CompletionConditions: PASS (290 arrays; 522 ordered objects; 232 Mission references; no publication)\n';
-  verify([cli], completionPrefix+pilotCompletionPass+batchCompletionPass+nextCompletionPass+thirdCompletionPass+finalCompletionPass);
+  const beforeSharedCompletion = completionPrefix+pilotCompletionPass+batchCompletionPass+nextCompletionPass+thirdCompletionPass+finalCompletionPass;
+  const sharedCompletionPass = 'Shared 7 Fetter 1–5 internal CompletionConditions: PASS (35 arrays; 59 ordered objects; 24 Mission references; no publication)\n';
+  verify([cli], beforeSharedCompletion + sharedCompletionPass);
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -750,6 +753,18 @@ try {
   {const d=original(detail);d.records[8].endpointId=6;d.records[8].fields.CompletionConditions=structuredClone(d.internalCompletionConditions.records[0].CompletionConditions);writeFileSync(fixture(detail),pretty(d));verify([cli],'','Fetter internalCompletionConditions inline ownership overlap');restore(detail);}
   rmSync(fixture(completionProof));verify(imported,oldPass);verify([cli],completionPrefix,'Fetter internalCompletionConditions proof missing');restore(completionProof);
 
+  // Frozen HeroInfo 46@45 → HeroInformation 46@46, slot 0 → Fetter 221@220.
+  // It is outside the usable roster even after all seven shared owners are admitted.
+  function replaceWithUnregisteredOwner(rows, index) {
+    const length = rows.length;
+    assert.equal(rows[index].heroFetterSlot, 0);
+    assert(!rows.some(row => row.endpointId === 221));
+    assert.equal(new Set(rows.map(row => row.endpointId)).size, length);
+    rows[index].heroId = 46;
+    rows[index].endpointId = 221;
+    assert.equal(rows.length, length);
+    assert.equal(new Set(rows.map(row => row.endpointId)).size, length);
+  }
   const batchCases=[
     ['Hero 6 Fetter 24 CompletionConditions Mission ID mismatch at 1',(r,c)=>{r[28].CompletionConditions[1].Parm1=c[3].values[1].value.Parm1=5016;c[3].values[1].mission={id:5016,sourceLocator:'data/configdata/ConfigDataMissionInfo.json#/333'};}],
     ['Hero 6 Fetter 24 CompletionConditions Mission physical locator mismatch at 1',(r,c)=>{c[3].values[1].mission.sourceLocator='data/configdata/ConfigDataMissionInfo.json#/333';}],
@@ -760,7 +775,7 @@ try {
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const i=r.findIndex(x=>x.heroId===79&&x.heroFetterSlot===4&&x.endpointId===390);assert.equal(i,349);r.splice(i,1);}],
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{r[349]=structuredClone(r[348]);}],
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{[r[25],r[26]]=[r[26],r[25]];}],
-    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const t=original(detail).internalGotSkillsIds.records.find(x=>x.heroId===99248&&x.heroFetterSlot===0);assert(t&&!r.some(x=>x.endpointId===t.endpointId));r[25].heroId=99248;r[25].endpointId=t.endpointId;assert.equal(new Set(r.map(x=>x.endpointId)).size,r.length);}],
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',r => replaceWithUnregisteredOwner(r,25)],
   ];
   for(const [diagnostic,mutate] of batchCases){const d=original(detail),e=original(batchCompletionProof);mutate(d.internalCompletionConditions.records,e.records);writeFileSync(fixture(detail),pretty(d));writeFileSync(fixture(batchCompletionProof),pretty(e));const early=diagnostic==='Fetter internalCompletionConditions endpoint set or order mismatch';verify([cli],completionPrefix+(early?'':pilotCompletionPass),diagnostic);}
   restore(detail);restore(batchCompletionProof);
@@ -789,7 +804,7 @@ try {
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const i=r.findIndex(x=>x.heroId===99162&&x.heroFetterSlot===4&&x.endpointId===805);assert.equal(i,674);r.splice(i,1);}],
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{r[674]=structuredClone(r[673]);}],
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{[r[350],r[351]]=[r[351],r[350]];}],
-    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const t=original(detail).internalGotSkillsIds.records.find(x=>x.heroId===99248&&x.heroFetterSlot===0);assert(t&&!r.some(x=>x.endpointId===t.endpointId));r[350].heroId=99248;r[350].endpointId=t.endpointId;assert.equal(new Set(r.map(x=>x.endpointId)).size,r.length);}]
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',r => replaceWithUnregisteredOwner(r,350)]
   ];
   for(const [diagnostic,mutate] of nextCases){const d=original(detail),e=original(nextCompletionProof);mutate(d.internalCompletionConditions.records,e.records);writeFileSync(fixture(detail),pretty(d));writeFileSync(fixture(nextCompletionProof),pretty(e));const early=diagnostic==='Fetter internalCompletionConditions endpoint set or order mismatch';verify([cli],completionPrefix+(early?'':pilotCompletionPass+batchCompletionPass),diagnostic);}
   restore(detail);restore(nextCompletionProof);
@@ -815,7 +830,7 @@ try {
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const i=r.findIndex(x=>x.heroId===99227&&x.heroFetterSlot===4&&x.endpointId===1130);assert.equal(i,999);r.splice(i,1);}],
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{r[999]=structuredClone(r[998]);}],
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{[r[675],r[676]]=[r[676],r[675]];}],
-    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const t=original(detail).internalGotSkillsIds.records.find(x=>x.heroId===99248&&x.heroFetterSlot===0);assert(t&&!r.some(x=>x.endpointId===t.endpointId));r[675].heroId=99248;r[675].endpointId=t.endpointId;assert.equal(new Set(r.map(x=>x.endpointId)).size,r.length);}]
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',r => replaceWithUnregisteredOwner(r,675)]
   ];
   for(const [diagnostic,mutate] of thirdCases){const d=original(detail),e=original(thirdCompletionProof);mutate(d.internalCompletionConditions.records,e.records);writeFileSync(fixture(detail),pretty(d));writeFileSync(fixture(thirdCompletionProof),pretty(e));const early=diagnostic==='Fetter internalCompletionConditions endpoint set or order mismatch';verify([cli],completionPrefix+(early?'':pilotCompletionPass+batchCompletionPass+nextCompletionPass),diagnostic);}
   restore(detail);restore(thirdCompletionProof);
@@ -841,7 +856,7 @@ try {
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{assert.deepEqual([r[1289].heroId,r[1289].endpointId],[99287,1430]);r.splice(1289,1);}],
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{r[1289]=structuredClone(r[1288]);}],
     ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{[r[1000],r[1001]]=[r[1001],r[1000]];}],
-    ['Fetter internalCompletionConditions endpoint set or order mismatch',(r,c)=>{const t=original(detail).internalGotSkillsIds.records.find(x=>x.heroId===99248&&x.heroFetterSlot===0);assert(t&&!r.some(x=>x.endpointId===t.endpointId));r[1000].heroId=99248;r[1000].endpointId=t.endpointId;assert.equal(new Set(r.map(x=>x.endpointId)).size,r.length);}]
+    ['Fetter internalCompletionConditions endpoint set or order mismatch',r => replaceWithUnregisteredOwner(r,1000)]
   ];
   for(const [diagnostic,mutate] of finalCases){const d=original(detail),e=original(finalCompletionProof);mutate(d.internalCompletionConditions.records,e.records);writeFileSync(fixture(detail),pretty(d));writeFileSync(fixture(finalCompletionProof),pretty(e));const early=diagnostic==='Fetter internalCompletionConditions endpoint set or order mismatch';verify([cli],completionPrefix+(early?'':pilotCompletionPass+batchCompletionPass+nextCompletionPass+thirdCompletionPass),diagnostic);}
   restore(detail);restore(finalCompletionProof);
@@ -855,6 +870,77 @@ try {
     }
     validateFinalCompletionRow(289,row,claim,auth);
   }
+
+  const setMismatch = 'Fetter internalCompletionConditions endpoint set or order mismatch';
+  const sharedCompletionCases = [
+    ['Hero 28 Fetter 134 CompletionConditions peer same-slot attribution mismatch', (r,c) => {
+      assert.deepEqual([c[8].peer.ID,c[8].peer.recordIndex,c[8].endpointId], [50,50,134]);
+      assert.equal(c[8].peer.fetterReferenceLocator, 'data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/3');
+      c[8].peer.fetterReferenceLocator = 'data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/4';
+    }],
+    ['Hero 84 Fetter 411 CompletionConditions HeroInfo source locator mismatch', (r,c) => {
+      assert.equal(c[15].heroInfoSourceLocator, 'data/configdata/ConfigDataHeroInfo.json#/82');
+      c[15].heroInfoSourceLocator = 'data/configdata/ConfigDataHeroInfo.json#/84';
+    }],
+    ...[sharedGold + '#/records/3', sharedGold13 + '#/records/5'].map(pointer =>
+      ['Hero 28 Fetter 134 CompletionConditions Gold record attribution mismatch', (r,c) => {
+        assert.equal(c[8].sharedGoldProvenance, sharedGold + '#/records/2');
+        c[8].sharedGoldProvenance = pointer;
+      }]),
+    ['Hero 28 Fetter 134 CompletionConditions primary HeroInformation attribution mismatch', (r,c) => {
+      c[8].primary = structuredClone(c[8].peer);
+    }],
+    ['Hero 84 Fetter 411 CompletionConditions peer HeroInformation attribution mismatch', (r,c) => {
+      c[15].peer.sourceRecordLocator = c[15].primary.sourceRecordLocator;
+    }],
+    ['Hero 1 Fetter 2 CompletionConditions array length mismatch', (r,c) => {
+      r[1291].CompletionConditions.push(structuredClone(r[1296].CompletionConditions[1]));
+      const extra = structuredClone(c[6].values[1]);
+      extra.sourceLocator = c[1].sourceRecordLocator + '/CompletionConditions/1';
+      c[1].values.push(extra);
+    }],
+    ['Hero 1 Fetter 1 CompletionConditions condition value mismatch at 0', (r,c) => {
+      r[1290].CompletionConditions[0].Parm2 = c[0].values[0].value.Parm2 = 5;
+    }],
+    ['Hero 28 Fetter 132 CompletionConditions Mission ID mismatch at 1', (r,c) => {
+      assert.equal(c[6].values[1].mission.id, 5101);
+      r[1296].CompletionConditions[1].Parm1 = c[6].values[1].value.Parm1 = 5102;
+      c[6].values[1].mission = structuredClone(c[7].values[1].mission);
+    }],
+    ['Hero 28 Fetter 132 CompletionConditions Mission physical locator mismatch at 1', (r,c) => {
+      c[6].values[1].mission.sourceLocator = 'data/configdata/ConfigDataMissionInfo.json#/419';
+    }],
+    ['Hero 28 Fetter 132 CompletionConditions ordered condition mismatch at 0', (r,c) => {
+      r[1296].CompletionConditions.reverse();
+      [c[6].values[0].value,c[6].values[1].value] = [c[6].values[1].value,c[6].values[0].value];
+    }],
+    ['Hero 28 Fetter 132 CompletionConditions condition keys mismatch at 1', (r,c) => {
+      r[1296].CompletionConditions[1].Parm2 = c[6].values[1].value.Parm2 = 0;
+    }],
+    ['Hero 28 Fetter 132 CompletionConditions condition number type mismatch at 0', (r,c) => {
+      r[1296].CompletionConditions[0].Parm2 = c[6].values[0].value.Parm2 = '10';
+    }],
+    ['Hero 28 Fetter 132 CompletionConditions source index mismatch at 1', (r,c) => { c[6].values[1].sourceArrayIndex = 0; }],
+    ['Hero 28 Fetter 132 CompletionConditions owner attribution mismatch', r => { r[1296].provenance = sharedCompletionProof + '#/records/7'; }],
+    ['Hero 28 Fetter 132 CompletionConditions frozen physical row mismatch', (r,c) => { c[6].sourceRecordLocator = c[7].sourceRecordLocator; }],
+    [setMismatch, r => { r[1324] = structuredClone(r[1323]); }],
+    [setMismatch, r => { assert.equal(r[1324].endpointId, 1235); r.splice(1324,1); }],
+    [setMismatch, r => replaceWithUnregisteredOwner(r,1290)]
+  ];
+  for (const [diagnostic,mutate] of sharedCompletionCases) {
+    const d = original(detail), e = original(sharedCompletionProof);
+    mutate(d.internalCompletionConditions.records,e.records);
+    writeFileSync(fixture(detail),pretty(d));
+    writeFileSync(fixture(sharedCompletionProof),pretty(e));
+    verify([cli], diagnostic === setMismatch ? completionPrefix : beforeSharedCompletion, diagnostic);
+  }
+  restore(detail);
+  writeFileSync(fixture(sharedCompletionProof), JSON.stringify(original(sharedCompletionProof)));
+  verify([cli],beforeSharedCompletion,'Shared 7 Fetter 1–5 internal CompletionConditions proof bytes mismatch');
+  rmSync(fixture(sharedCompletionProof));
+  verify(imported,oldPass);
+  verify([cli],beforeSharedCompletion,'Shared 7 Fetter 1–5 internal CompletionConditions proof missing');
+  restore(sharedCompletionProof);
 
   const missing=original(detail);delete missing.internalGotSkillsIds;writeFileSync(fixture(detail),pretty(missing));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds section missing or invalid');
   restore(detail);rmSync(fixture(gotProof));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds proof missing');restore(gotProof);

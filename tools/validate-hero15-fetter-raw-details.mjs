@@ -1458,9 +1458,141 @@ async function validateFinalCompletion(rows,authenticated,expectedFiles){
 
 
 
+const sharedCompletionProof = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-1-5-completion-conditions-raw.v1.json';
+// Frozen [hero, HeroInfo row, primary ID/row, peer ID/row, slot, Fetter ID/row,
+// ordered conditions, [condition index, Mission ID, row] links, Gold claim index].
+const sharedCompletionTuples = [
+  [1,1,1,0,1012,1,0,1,0,[{"ConditionType":1,"Parm1":1,"Parm2":12}],[],0],
+  [1,1,1,0,1012,1,1,2,1,[{"ConditionType":1,"Parm1":1,"Parm2":32}],[],1],
+  [1,1,1,0,1012,1,2,3,2,[{"ConditionType":1,"Parm1":1,"Parm2":52}],[],2],
+  [1,1,1,0,1012,1,3,4,3,[{"ConditionType":1,"Parm1":1,"Parm2":72}],[],0],
+  [1,1,1,0,1012,1,4,5,4,[{"ConditionType":1,"Parm1":1,"Parm2":92}],[],1],
+  [28,27,28,27,50,50,0,131,130,[{"ConditionType":1,"Parm1":28,"Parm2":5}],[],3],
+  [28,27,28,27,50,50,1,132,131,[{"ConditionType":1,"Parm1":28,"Parm2":10},{"ConditionType":2,"Parm1":5101}],[[1,5101,418]],4],
+  [28,27,28,27,50,50,2,133,132,[{"ConditionType":1,"Parm1":28,"Parm2":15},{"ConditionType":2,"Parm1":5102}],[[1,5102,419]],5],
+  [28,27,28,27,50,50,3,134,133,[{"ConditionType":1,"Parm1":28,"Parm2":23},{"ConditionType":2,"Parm1":5103}],[[1,5103,420]],2],
+  [28,27,28,27,50,50,4,135,134,[{"ConditionType":1,"Parm1":28,"Parm2":25},{"ConditionType":2,"Parm1":5104}],[[1,5104,421]],3],
+  [37,36,37,36,2004,37,0,176,175,[{"ConditionType":1,"Parm1":37,"Parm2":5}],[],6],
+  [37,36,37,36,2004,37,1,177,176,[{"ConditionType":1,"Parm1":37,"Parm2":10},{"ConditionType":2,"Parm1":5137}],[[1,5137,454]],7],
+  [37,36,37,36,2004,37,2,178,177,[{"ConditionType":1,"Parm1":37,"Parm2":15},{"ConditionType":2,"Parm1":5138}],[[1,5138,455]],8],
+  [37,36,37,36,2004,37,3,179,178,[{"ConditionType":1,"Parm1":37,"Parm2":23},{"ConditionType":2,"Parm1":5139}],[[1,5139,456]],4],
+  [37,36,37,36,2004,37,4,180,179,[{"ConditionType":1,"Parm1":37,"Parm2":25},{"ConditionType":2,"Parm1":5140}],[[1,5140,457]],5],
+  [84,82,84,84,2084,110,0,411,410,[{"ConditionType":1,"Parm1":84,"Parm2":5}],[],9],
+  [84,82,84,84,2084,110,1,412,411,[{"ConditionType":1,"Parm1":84,"Parm2":10},{"ConditionType":2,"Parm1":5325}],[[1,5325,642]],10],
+  [84,82,84,84,2084,110,2,413,412,[{"ConditionType":1,"Parm1":84,"Parm2":15},{"ConditionType":2,"Parm1":5326}],[[1,5326,643]],11],
+  [84,82,84,84,2084,110,3,414,413,[{"ConditionType":1,"Parm1":84,"Parm2":23},{"ConditionType":2,"Parm1":5327}],[[1,5327,644]],6],
+  [84,82,84,84,2084,110,4,415,414,[{"ConditionType":1,"Parm1":84,"Parm2":25},{"ConditionType":2,"Parm1":5328}],[[1,5328,645]],7],
+  [89,87,89,89,90,90,0,436,435,[{"ConditionType":1,"Parm1":89,"Parm2":5}],[],12],
+  [89,87,89,89,90,90,1,437,436,[{"ConditionType":1,"Parm1":89,"Parm2":10},{"ConditionType":2,"Parm1":5345}],[[1,5345,662]],13],
+  [89,87,89,89,90,90,2,438,437,[{"ConditionType":1,"Parm1":89,"Parm2":15},{"ConditionType":2,"Parm1":5346}],[[1,5346,663]],14],
+  [89,87,89,89,90,90,3,439,438,[{"ConditionType":1,"Parm1":89,"Parm2":23},{"ConditionType":2,"Parm1":5347}],[[1,5347,664]],8],
+  [89,87,89,89,90,90,4,440,439,[{"ConditionType":1,"Parm1":89,"Parm2":25},{"ConditionType":2,"Parm1":5348}],[[1,5348,665]],9],
+  [99228,210,99228,229,812,230,0,1131,1130,[{"ConditionType":1,"Parm1":99228,"Parm2":5}],[],15],
+  [99228,210,99228,229,812,230,1,1132,1131,[{"ConditionType":1,"Parm1":99228,"Parm2":10},{"ConditionType":2,"Parm1":6020}],[[1,6020,1322]],16],
+  [99228,210,99228,229,812,230,2,1133,1132,[{"ConditionType":1,"Parm1":99228,"Parm2":15},{"ConditionType":2,"Parm1":6021}],[[1,6021,1323]],17],
+  [99228,210,99228,229,812,230,3,1134,1133,[{"ConditionType":1,"Parm1":99228,"Parm2":23},{"ConditionType":2,"Parm1":6022}],[[1,6022,1324]],10],
+  [99228,210,99228,229,812,230,4,1135,1134,[{"ConditionType":1,"Parm1":99228,"Parm2":25},{"ConditionType":2,"Parm1":6023}],[[1,6023,1325]],11],
+  [99248,230,99248,250,2005,251,0,1231,1230,[{"ConditionType":1,"Parm1":99248,"Parm2":5}],[],18],
+  [99248,230,99248,250,2005,251,1,1232,1231,[{"ConditionType":1,"Parm1":99248,"Parm2":10},{"ConditionType":2,"Parm1":6100}],[[1,6100,1402]],19],
+  [99248,230,99248,250,2005,251,2,1233,1232,[{"ConditionType":1,"Parm1":99248,"Parm2":15},{"ConditionType":2,"Parm1":6101}],[[1,6101,1403]],20],
+  [99248,230,99248,250,2005,251,3,1234,1233,[{"ConditionType":1,"Parm1":99248,"Parm2":23},{"ConditionType":2,"Parm1":6102}],[[1,6102,1404]],12],
+  [99248,230,99248,250,2005,251,4,1235,1234,[{"ConditionType":1,"Parm1":99248,"Parm2":25},{"ConditionType":2,"Parm1":6103}],[[1,6103,1405]],13]
+];
+
+async function validateSharedCompletion(rows, expectedFiles) {
+  const label = 'Shared 7 Fetter 1–5 internal CompletionConditions ';
+  const bytes = await readFile(sharedCompletionProof).catch(error => {
+    if (error.code === 'ENOENT') throw Error(label + 'proof missing');
+    throw error;
+  });
+  const proof = uniqueJson(bytes.toString('utf8'), label + 'proof');
+  const {records, ...header} = proof;
+  exact(header, {schemaVersion:1, repository:'LuceatLuxVestra42/langrisser-future-guide',
+    commit:'6475e63ee23d18adf733756c26a14fa9e3ed662c', sourceDirectory:'data/configdata',
+    sourceFiles:expectedFiles}, label + 'source pins mismatch');
+  check(Array.isArray(records), label + 'proof records missing');
+  exact(records.map(c => [c.heroId,c.heroFetterSlot,c.endpointId]),
+    sharedCompletionTuples.map(t => [t[0],t[6],t[7]]), label + 'claim set or order mismatch');
+
+  async function pinned(path, hash) {
+    const raw = await readFile(path);
+    check(hashBytes(raw) === hash, label + path + ' source bytes mismatch');
+    return JSON.parse(raw);
+  }
+  const material = await pinned(...sharedEvidence.S);
+  const gold45 = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json';
+  const gold = {
+    [sharedGold13File]: await pinned(sharedGold13File, 'df925ddc3c6b67889beff6bf215da15c98c39d69e4e200243e5a69bdc85ca4d0'),
+    [gold45]: await pinned(gold45, 'e500c954cf85ee8d34665bcb70e99a6b8b9425035aafdd9c08f008f6e72e3d3b')
+  };
+  for (const [i, tuple] of sharedCompletionTuples.entries()) {
+    const [hero,hr,primary,ir,peer,pr,slot,id,fr,conditions,links,goldIndex] = tuple;
+    const prefix = 'Hero ' + hero + ' Fetter ' + id + ' CompletionConditions ';
+    const row = rows[i], claim = records[i];
+    const group = sharedSources.findIndex(source => source[0] === hero);
+    const h = material.heroInfo[group], heroLoc = 'data/configdata/ConfigDataHeroInfo.json#/' + hr;
+    exact([h.ID,h.recordIndex,h.HeroInformation_ID,h.foreignKeySourceLocator,claim.heroInfoProvenance],
+      [hero,hr,primary,heroLoc + '/HeroInformation_ID',sharedEvidence.S[0] + '#/heroInfo/' + group],
+      prefix + 'HeroInfo FK attribution mismatch');
+    exact(claim.heroInfoSourceLocator, heroLoc, prefix + 'HeroInfo source locator mismatch');
+    for (const [role,ID,recordIndex,source] of [
+      ['primary',primary,ir,material.heroInformation[group]],
+      ['peer',peer,pr,material.sharedSources[group].peer]
+    ]) {
+      const sourceRecordLocator = 'data/configdata/ConfigDataHeroInformationInfo.json#/' + recordIndex;
+      const {fetterReferenceLocator, ...identity} = claim[role] ?? {};
+      exact(identity, {ID,recordIndex,sourceRecordLocator}, prefix + role + ' HeroInformation attribution mismatch');
+      exact([source.ID,source.recordIndex,source.sourceRecordLocator,source.HeroFetters_ID[slot],fetterReferenceLocator],
+        [ID,recordIndex,sourceRecordLocator,id,sourceRecordLocator + '/HeroFetters_ID/' + slot],
+        prefix + role + ' same-slot attribution mismatch');
+    }
+    const loc = 'data/configdata/ConfigDataHeroFetterInfo.json#/' + fr;
+    const path = slot < 3 ? sharedGold13File : gold45;
+    const ref = gold[path].records[goldIndex];
+    exact([claim.sharedGoldProvenance,ref.heroId,ref.heroInformationId,ref.heroFetterSlot,ref.endpointId,ref.sourceRecordLocator],
+      [path + '#/records/' + goldIndex,hero,primary,slot,id,loc], prefix + 'Gold record attribution mismatch');
+    exact(Object.keys(claim), ['heroId','heroInfoProvenance','heroInfoSourceLocator','primary','peer',
+      'sharedGoldProvenance','heroFetterSlot','endpointId','endpointNamespace','sourceRecordLocator','sourceField','values'],
+      prefix + 'claim keys mismatch');
+    exact(Object.keys(row), ['heroId','heroInformationId','heroFetterSlot','endpointId','endpointNamespace',
+      'sourceRecordLocator','sourceField','provenance','CompletionConditions'], prefix + 'owner keys mismatch');
+    for (const entry of [row,claim]) {
+      exact(entry.sourceRecordLocator, loc, prefix + 'frozen physical row mismatch');
+      exact([entry.endpointNamespace,entry.sourceField],
+        ['ConfigDataHeroFetterInfo.ID','ConfigDataHeroFetterInfo.CompletionConditions'], prefix + 'field mismatch');
+    }
+    exact([row.heroInformationId,row.provenance], [primary,sharedCompletionProof + '#/records/' + i],
+      prefix + 'owner attribution mismatch');
+    check(Array.isArray(row.CompletionConditions) && row.CompletionConditions.length === conditions.length &&
+      Array.isArray(claim.values) && claim.values.length === conditions.length, prefix + 'array length mismatch');
+    for (const [j,expected] of conditions.entries()) {
+      const value = claim.values[j];
+      exact(Object.keys(value ?? {}), ['sourceArrayIndex','sourceLocator','value','mission'], prefix + 'value keys mismatch');
+      exact([value.sourceArrayIndex,value.sourceLocator], [j,loc + '/CompletionConditions/' + j], prefix + 'source index mismatch at ' + j);
+      for (const condition of [row.CompletionConditions[j],value.value]) {
+        check(condition?.ConditionType === expected.ConditionType, prefix + 'ordered condition mismatch at ' + j);
+        exact(Object.keys(condition), Object.keys(expected), prefix + 'condition keys mismatch at ' + j);
+        check(Object.values(condition).every(Number.isInteger), prefix + 'condition number type mismatch at ' + j);
+        if (expected.ConditionType === 2) exact(condition.Parm1, expected.Parm1, prefix + 'Mission ID mismatch at ' + j);
+        exact(condition, expected, prefix + 'condition value mismatch at ' + j);
+      }
+      const link = links.find(([index]) => index === j);
+      if (link) {
+        exact(value.mission?.id, link[1], prefix + 'Mission ID mismatch at ' + j);
+        exact(value.mission, {id:link[1],sourceLocator:'data/configdata/ConfigDataMissionInfo.json#/' + link[2]},
+          prefix + 'Mission physical locator mismatch at ' + j);
+      } else exact(value.mission, null, prefix + 'unexpected Mission reference');
+    }
+  }
+  check(hashBytes(JSON.stringify(sharedCompletionTuples)) === 'bc558ddee49d59dde96f98feedf78b9ba86d4e6943654b77eb99b700901b8d48',
+    label + 'frozen tuple digest mismatch');
+  check(hashBytes(bytes) === '9f9b1f14bf11c00f9a3e34eab254ed9be7a7c2db78969b41210ab55bfb1ede13', label + 'proof bytes mismatch');
+  console.log('Shared 7 Fetter 1–5 internal CompletionConditions: PASS (35 arrays; 59 ordered objects; 24 Mission references; no publication)');
+}
+
 async function validateCompletionConditions(doc,authenticated){
  const label='Fetter internalCompletionConditions ';const sec=doc.internalCompletionConditions;
- check(sec?.schemaVersion===1&&Array.isArray(sec.records),label+'section missing or invalid');exact(Object.keys(sec),['schemaVersion','records'],label+'section keys mismatch');exact(sec.records.map(r=>[r.heroId,r.heroFetterSlot,r.endpointId]),[...completionRows,...batchCompletionRows,...nextCompletionRows,...thirdCompletionRows,...finalCompletionRows].map(z=>[z.hero,z.slot,z.endpoint]),label+'endpoint set or order mismatch');
+ check(sec?.schemaVersion===1&&Array.isArray(sec.records),label+'section missing or invalid');exact(Object.keys(sec),['schemaVersion','records'],label+'section keys mismatch');exact(sec.records.map(r=>[r.heroId,r.heroFetterSlot,r.endpointId]),[...completionRows,...batchCompletionRows,...nextCompletionRows,...thirdCompletionRows,...finalCompletionRows].map(z=>[z.hero,z.slot,z.endpoint]).concat(sharedCompletionTuples.map(t=>[t[0],t[6],t[7]])),label+'endpoint set or order mismatch');
  const bytes=await readFile(completionProof).catch(e=>{if(e.code==='ENOENT')throw Error(label+'proof missing');throw e});const proof=uniqueJson(bytes.toString('utf8'),label+'proof');exact(Object.keys(proof),['schemaVersion','repository','commit','sourceDirectory','sourceFiles','records'],label+'proof keys mismatch');
  const got=JSON.parse(await readFile(gotProof));const expectedFiles={...got.sourceFiles,'ConfigDataMissionInfo.json':{sha256:'ae8807de12d09c79eb5a4f0c60cbd5c0580484b567a823ee59f7dba6797f6adb'}};
  exact([proof.schemaVersion,proof.repository,proof.commit,proof.sourceDirectory,proof.sourceFiles],[got.schemaVersion,got.repository,got.commit,got.sourceDirectory,expectedFiles],label+'source pins mismatch');check(Array.isArray(proof.records),label+'proof records missing');exact(proof.records.map(r=>[r.heroId,r.heroFetterSlot,r.endpointId]),completionRows.map(z=>[z.hero,z.slot,z.endpoint]),label+'claim set or order mismatch');
@@ -1487,8 +1619,11 @@ async function validateCompletionConditions(doc,authenticated){
   check(Buffer.byteLength(pretty({...doc,internalCompletionConditions:{schemaVersion:1,records:sec.records.slice(0,675)}}))===2228422 && hashBytes(pretty({...doc,internalCompletionConditions:{schemaVersion:1,records:sec.records.slice(0,675)}}))==='0593176b6e59f3300ceff982990ec299cf965cfd1dd94dd1e7f7f952ee301d8f',label+'675-row owner bytes mismatch');
   await validateThirdCompletion(sec.records.slice(675,1000),authenticated,expectedFiles);
   check(Buffer.byteLength(pretty({...doc,internalCompletionConditions:{schemaVersion:1,records:sec.records.slice(0,1000)}}))===2456463 && hashBytes(pretty({...doc,internalCompletionConditions:{schemaVersion:1,records:sec.records.slice(0,1000)}}))==='5536d1b260176e8f57d74fd3dedb247d4cc8311c75daa50665f07b3eaeaef4bb',label+'1000-row owner bytes mismatch');
-  await validateFinalCompletion(sec.records.slice(1000),authenticated,expectedFiles);
-  check(hashBytes(pretty(doc))==='e7fda5c441825548af551d817a57b5bda138a1cc6e5215fe3e94d18c54dc8f13',label+'whole owner bytes mismatch');
+  await validateFinalCompletion(sec.records.slice(1000,1290),authenticated,expectedFiles);
+  const previous = pretty({...doc, internalCompletionConditions:{schemaVersion:1, records:sec.records.slice(0,1290)}});
+  check(Buffer.byteLength(previous)===2660281 && hashBytes(previous)==='e7fda5c441825548af551d817a57b5bda138a1cc6e5215fe3e94d18c54dc8f13', label+'1290-row owner bytes mismatch');
+  await validateSharedCompletion(sec.records.slice(1290,1325),expectedFiles);
+  check(hashBytes(pretty(doc))==='b8016521b83b7968607707c11e34db5fdefcc21480466ef0149d001c24d0e411',label+'whole owner bytes mismatch');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
