@@ -1,0 +1,1538 @@
+{
+  "schemaVersion": 1,
+  "repository": "LuceatLuxVestra42/langrisser-future-guide",
+  "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+  "sourceDirectory": "data/configdata",
+  "sourceFiles": {
+    "ConfigDataHeroInfo.json": {
+      "blobSha1": "728daab3370f0c7779449663ea02e638677944d4",
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b"
+    },
+    "ConfigDataHeroInformationInfo.json": {
+      "blobSha1": "49aef6be8ea1a65d5725c16a05dab94fffa73f92",
+      "sha256": "ee9f81f161f79939e771b16db97329bfaa45872edad0ecbf9dd9285587ebad7e"
+    },
+    "ConfigDataHeroFetterInfo.json": {
+      "blobSha1": "1beec024e3d82e57923e59c70048c5abefd92d06",
+      "sha256": "1c058ddd7ad2fd038e8fae73391aafa85b3dea4fe49868a2c834a490497172a6"
+    },
+    "ConfigDataMissionInfo.json": {
+      "sha256": "ae8807de12d09c79eb5a4f0c60cbd5c0580484b567a823ee59f7dba6797f6adb"
+    }
+  },
+  "records": [
+    {
+      "heroId": 1,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/1",
+      "primary": {
+        "ID": 1,
+        "recordIndex": 0,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroFetters_ID/0"
+      },
+      "peer": {
+        "ID": 1012,
+        "recordIndex": 1,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroFetters_ID/0"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/0",
+      "heroFetterSlot": 0,
+      "endpointId": 1,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/0",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/0/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 1,
+            "Parm2": 12
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 1,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/1",
+      "primary": {
+        "ID": 1,
+        "recordIndex": 0,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroFetters_ID/1"
+      },
+      "peer": {
+        "ID": 1012,
+        "recordIndex": 1,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroFetters_ID/1"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/1",
+      "heroFetterSlot": 1,
+      "endpointId": 2,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 1,
+            "Parm2": 32
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 1,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/1",
+      "primary": {
+        "ID": 1,
+        "recordIndex": 0,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroFetters_ID/2"
+      },
+      "peer": {
+        "ID": 1012,
+        "recordIndex": 1,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroFetters_ID/2"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/2",
+      "heroFetterSlot": 2,
+      "endpointId": 3,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/2",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/2/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 1,
+            "Parm2": 52
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 1,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/1",
+      "primary": {
+        "ID": 1,
+        "recordIndex": 0,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroFetters_ID/3"
+      },
+      "peer": {
+        "ID": 1012,
+        "recordIndex": 1,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroFetters_ID/3"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/0",
+      "heroFetterSlot": 3,
+      "endpointId": 4,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/3/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 1,
+            "Parm2": 72
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 1,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/1",
+      "primary": {
+        "ID": 1,
+        "recordIndex": 0,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroFetters_ID/4"
+      },
+      "peer": {
+        "ID": 1012,
+        "recordIndex": 1,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroFetters_ID/4"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/1",
+      "heroFetterSlot": 4,
+      "endpointId": 5,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/4/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 1,
+            "Parm2": 92
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/27",
+      "primary": {
+        "ID": 28,
+        "recordIndex": 27,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroFetters_ID/0"
+      },
+      "peer": {
+        "ID": 50,
+        "recordIndex": 50,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/0"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/3",
+      "heroFetterSlot": 0,
+      "endpointId": 131,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/130",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/130/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 28,
+            "Parm2": 5
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/27",
+      "primary": {
+        "ID": 28,
+        "recordIndex": 27,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroFetters_ID/1"
+      },
+      "peer": {
+        "ID": 50,
+        "recordIndex": 50,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/1"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/4",
+      "heroFetterSlot": 1,
+      "endpointId": 132,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/131",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/131/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 28,
+            "Parm2": 10
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/131/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5101
+          },
+          "mission": {
+            "id": 5101,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/418"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/27",
+      "primary": {
+        "ID": 28,
+        "recordIndex": 27,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroFetters_ID/2"
+      },
+      "peer": {
+        "ID": 50,
+        "recordIndex": 50,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/2"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/5",
+      "heroFetterSlot": 2,
+      "endpointId": 133,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/132",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/132/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 28,
+            "Parm2": 15
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/132/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5102
+          },
+          "mission": {
+            "id": 5102,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/419"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/27",
+      "primary": {
+        "ID": 28,
+        "recordIndex": 27,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroFetters_ID/3"
+      },
+      "peer": {
+        "ID": 50,
+        "recordIndex": 50,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/3"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/2",
+      "heroFetterSlot": 3,
+      "endpointId": 134,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 28,
+            "Parm2": 23
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/133/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5103
+          },
+          "mission": {
+            "id": 5103,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/420"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 28,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/27",
+      "primary": {
+        "ID": 28,
+        "recordIndex": 27,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroFetters_ID/4"
+      },
+      "peer": {
+        "ID": 50,
+        "recordIndex": 50,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/4"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/3",
+      "heroFetterSlot": 4,
+      "endpointId": 135,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 28,
+            "Parm2": 25
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/134/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5104
+          },
+          "mission": {
+            "id": 5104,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/421"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 37,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/36",
+      "primary": {
+        "ID": 37,
+        "recordIndex": 36,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroFetters_ID/0"
+      },
+      "peer": {
+        "ID": 2004,
+        "recordIndex": 37,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroFetters_ID/0"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/6",
+      "heroFetterSlot": 0,
+      "endpointId": 176,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/175",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/175/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 37,
+            "Parm2": 5
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 37,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/36",
+      "primary": {
+        "ID": 37,
+        "recordIndex": 36,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroFetters_ID/1"
+      },
+      "peer": {
+        "ID": 2004,
+        "recordIndex": 37,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroFetters_ID/1"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/7",
+      "heroFetterSlot": 1,
+      "endpointId": 177,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/176",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/176/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 37,
+            "Parm2": 10
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/176/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5137
+          },
+          "mission": {
+            "id": 5137,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/454"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 37,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/36",
+      "primary": {
+        "ID": 37,
+        "recordIndex": 36,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroFetters_ID/2"
+      },
+      "peer": {
+        "ID": 2004,
+        "recordIndex": 37,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroFetters_ID/2"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/8",
+      "heroFetterSlot": 2,
+      "endpointId": 178,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/177",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/177/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 37,
+            "Parm2": 15
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/177/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5138
+          },
+          "mission": {
+            "id": 5138,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/455"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 37,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/36",
+      "primary": {
+        "ID": 37,
+        "recordIndex": 36,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroFetters_ID/3"
+      },
+      "peer": {
+        "ID": 2004,
+        "recordIndex": 37,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroFetters_ID/3"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/4",
+      "heroFetterSlot": 3,
+      "endpointId": 179,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 37,
+            "Parm2": 23
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/178/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5139
+          },
+          "mission": {
+            "id": 5139,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/456"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 37,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/36",
+      "primary": {
+        "ID": 37,
+        "recordIndex": 36,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroFetters_ID/4"
+      },
+      "peer": {
+        "ID": 2004,
+        "recordIndex": 37,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroFetters_ID/4"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/5",
+      "heroFetterSlot": 4,
+      "endpointId": 180,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 37,
+            "Parm2": 25
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/179/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5140
+          },
+          "mission": {
+            "id": 5140,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/457"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 84,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/82",
+      "primary": {
+        "ID": 84,
+        "recordIndex": 84,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroFetters_ID/0"
+      },
+      "peer": {
+        "ID": 2084,
+        "recordIndex": 110,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroFetters_ID/0"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/9",
+      "heroFetterSlot": 0,
+      "endpointId": 411,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/410",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/410/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 84,
+            "Parm2": 5
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 84,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/82",
+      "primary": {
+        "ID": 84,
+        "recordIndex": 84,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroFetters_ID/1"
+      },
+      "peer": {
+        "ID": 2084,
+        "recordIndex": 110,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroFetters_ID/1"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/10",
+      "heroFetterSlot": 1,
+      "endpointId": 412,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/411",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/411/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 84,
+            "Parm2": 10
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/411/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5325
+          },
+          "mission": {
+            "id": 5325,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/642"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 84,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/82",
+      "primary": {
+        "ID": 84,
+        "recordIndex": 84,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroFetters_ID/2"
+      },
+      "peer": {
+        "ID": 2084,
+        "recordIndex": 110,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroFetters_ID/2"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/11",
+      "heroFetterSlot": 2,
+      "endpointId": 413,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/412",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/412/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 84,
+            "Parm2": 15
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/412/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5326
+          },
+          "mission": {
+            "id": 5326,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/643"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 84,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/82",
+      "primary": {
+        "ID": 84,
+        "recordIndex": 84,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroFetters_ID/3"
+      },
+      "peer": {
+        "ID": 2084,
+        "recordIndex": 110,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroFetters_ID/3"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/6",
+      "heroFetterSlot": 3,
+      "endpointId": 414,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 84,
+            "Parm2": 23
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/413/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5327
+          },
+          "mission": {
+            "id": 5327,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/644"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 84,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/82",
+      "primary": {
+        "ID": 84,
+        "recordIndex": 84,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroFetters_ID/4"
+      },
+      "peer": {
+        "ID": 2084,
+        "recordIndex": 110,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroFetters_ID/4"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/7",
+      "heroFetterSlot": 4,
+      "endpointId": 415,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 84,
+            "Parm2": 25
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/414/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5328
+          },
+          "mission": {
+            "id": 5328,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/645"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 89,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/87",
+      "primary": {
+        "ID": 89,
+        "recordIndex": 89,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroFetters_ID/0"
+      },
+      "peer": {
+        "ID": 90,
+        "recordIndex": 90,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroFetters_ID/0"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/12",
+      "heroFetterSlot": 0,
+      "endpointId": 436,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/435",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/435/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 89,
+            "Parm2": 5
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 89,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/87",
+      "primary": {
+        "ID": 89,
+        "recordIndex": 89,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroFetters_ID/1"
+      },
+      "peer": {
+        "ID": 90,
+        "recordIndex": 90,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroFetters_ID/1"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/13",
+      "heroFetterSlot": 1,
+      "endpointId": 437,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/436",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/436/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 89,
+            "Parm2": 10
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/436/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5345
+          },
+          "mission": {
+            "id": 5345,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/662"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 89,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/87",
+      "primary": {
+        "ID": 89,
+        "recordIndex": 89,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroFetters_ID/2"
+      },
+      "peer": {
+        "ID": 90,
+        "recordIndex": 90,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroFetters_ID/2"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/14",
+      "heroFetterSlot": 2,
+      "endpointId": 438,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/437",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/437/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 89,
+            "Parm2": 15
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/437/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5346
+          },
+          "mission": {
+            "id": 5346,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/663"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 89,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/87",
+      "primary": {
+        "ID": 89,
+        "recordIndex": 89,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroFetters_ID/3"
+      },
+      "peer": {
+        "ID": 90,
+        "recordIndex": 90,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroFetters_ID/3"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/8",
+      "heroFetterSlot": 3,
+      "endpointId": 439,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 89,
+            "Parm2": 23
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/438/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5347
+          },
+          "mission": {
+            "id": 5347,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/664"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 89,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/87",
+      "primary": {
+        "ID": 89,
+        "recordIndex": 89,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroFetters_ID/4"
+      },
+      "peer": {
+        "ID": 90,
+        "recordIndex": 90,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroFetters_ID/4"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/9",
+      "heroFetterSlot": 4,
+      "endpointId": 440,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 89,
+            "Parm2": 25
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/439/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 5348
+          },
+          "mission": {
+            "id": 5348,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/665"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 99228,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/210",
+      "primary": {
+        "ID": 99228,
+        "recordIndex": 229,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroFetters_ID/0"
+      },
+      "peer": {
+        "ID": 812,
+        "recordIndex": 230,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroFetters_ID/0"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/15",
+      "heroFetterSlot": 0,
+      "endpointId": 1131,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1130",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1130/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 99228,
+            "Parm2": 5
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 99228,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/210",
+      "primary": {
+        "ID": 99228,
+        "recordIndex": 229,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroFetters_ID/1"
+      },
+      "peer": {
+        "ID": 812,
+        "recordIndex": 230,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroFetters_ID/1"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/16",
+      "heroFetterSlot": 1,
+      "endpointId": 1132,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1131",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1131/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 99228,
+            "Parm2": 10
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1131/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 6020
+          },
+          "mission": {
+            "id": 6020,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/1322"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 99228,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/210",
+      "primary": {
+        "ID": 99228,
+        "recordIndex": 229,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroFetters_ID/2"
+      },
+      "peer": {
+        "ID": 812,
+        "recordIndex": 230,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroFetters_ID/2"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/17",
+      "heroFetterSlot": 2,
+      "endpointId": 1133,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1132",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1132/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 99228,
+            "Parm2": 15
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1132/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 6021
+          },
+          "mission": {
+            "id": 6021,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/1323"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 99228,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/210",
+      "primary": {
+        "ID": 99228,
+        "recordIndex": 229,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroFetters_ID/3"
+      },
+      "peer": {
+        "ID": 812,
+        "recordIndex": 230,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroFetters_ID/3"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/10",
+      "heroFetterSlot": 3,
+      "endpointId": 1134,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 99228,
+            "Parm2": 23
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1133/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 6022
+          },
+          "mission": {
+            "id": 6022,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/1324"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 99228,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/210",
+      "primary": {
+        "ID": 99228,
+        "recordIndex": 229,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroFetters_ID/4"
+      },
+      "peer": {
+        "ID": 812,
+        "recordIndex": 230,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroFetters_ID/4"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/11",
+      "heroFetterSlot": 4,
+      "endpointId": 1135,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 99228,
+            "Parm2": 25
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1134/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 6023
+          },
+          "mission": {
+            "id": 6023,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/1325"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 99248,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/230",
+      "primary": {
+        "ID": 99248,
+        "recordIndex": 250,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250/HeroFetters_ID/0"
+      },
+      "peer": {
+        "ID": 2005,
+        "recordIndex": 251,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251/HeroFetters_ID/0"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/18",
+      "heroFetterSlot": 0,
+      "endpointId": 1231,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1230",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1230/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 99248,
+            "Parm2": 5
+          },
+          "mission": null
+        }
+      ]
+    },
+    {
+      "heroId": 99248,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/230",
+      "primary": {
+        "ID": 99248,
+        "recordIndex": 250,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250/HeroFetters_ID/1"
+      },
+      "peer": {
+        "ID": 2005,
+        "recordIndex": 251,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251/HeroFetters_ID/1"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/19",
+      "heroFetterSlot": 1,
+      "endpointId": 1232,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1231",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1231/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 99248,
+            "Parm2": 10
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1231/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 6100
+          },
+          "mission": {
+            "id": 6100,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/1402"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 99248,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/230",
+      "primary": {
+        "ID": 99248,
+        "recordIndex": 250,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250/HeroFetters_ID/2"
+      },
+      "peer": {
+        "ID": 2005,
+        "recordIndex": 251,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251/HeroFetters_ID/2"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/20",
+      "heroFetterSlot": 2,
+      "endpointId": 1233,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1232",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1232/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 99248,
+            "Parm2": 15
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1232/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 6101
+          },
+          "mission": {
+            "id": 6101,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/1403"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 99248,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/230",
+      "primary": {
+        "ID": 99248,
+        "recordIndex": 250,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250/HeroFetters_ID/3"
+      },
+      "peer": {
+        "ID": 2005,
+        "recordIndex": 251,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251/HeroFetters_ID/3"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/12",
+      "heroFetterSlot": 3,
+      "endpointId": 1234,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 99248,
+            "Parm2": 23
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1233/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 6102
+          },
+          "mission": {
+            "id": 6102,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/1404"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 99248,
+      "heroInfoProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6",
+      "heroInfoSourceLocator": "data/configdata/ConfigDataHeroInfo.json#/230",
+      "primary": {
+        "ID": 99248,
+        "recordIndex": 250,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/250/HeroFetters_ID/4"
+      },
+      "peer": {
+        "ID": 2005,
+        "recordIndex": 251,
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251",
+        "fetterReferenceLocator": "data/configdata/ConfigDataHeroInformationInfo.json#/251/HeroFetters_ID/4"
+      },
+      "sharedGoldProvenance": "evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/13",
+      "heroFetterSlot": 4,
+      "endpointId": 1235,
+      "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+      "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234",
+      "sourceField": "ConfigDataHeroFetterInfo.CompletionConditions",
+      "values": [
+        {
+          "sourceArrayIndex": 0,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/CompletionConditions/0",
+          "value": {
+            "ConditionType": 1,
+            "Parm1": 99248,
+            "Parm2": 25
+          },
+          "mission": null
+        },
+        {
+          "sourceArrayIndex": 1,
+          "sourceLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1234/CompletionConditions/1",
+          "value": {
+            "ConditionType": 2,
+            "Parm1": 6103
+          },
+          "mission": {
+            "id": 6103,
+            "sourceLocator": "data/configdata/ConfigDataMissionInfo.json#/1405"
+          }
+        }
+      ]
+    }
+  ]
+}
