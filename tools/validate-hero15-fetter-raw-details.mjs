@@ -1499,6 +1499,21 @@ const sharedCompletionTuples = [
   [99248,230,99248,250,2005,251,4,1235,1234,[{"ConditionType":1,"Parm1":99248,"Parm2":25},{"ConditionType":2,"Parm1":6103}],[[1,6103,1405]],13]
 ];
 
+async function readSharedFetterEvidence(label) {
+  async function pinned(path, hash) {
+    const raw = await readFile(path);
+    check(hashBytes(raw) === hash, label + path + ' source bytes mismatch');
+    return JSON.parse(raw);
+  }
+  const material = await pinned(...sharedEvidence.S);
+  const gold45 = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json';
+  const gold = {
+    [sharedGold13File]: await pinned(sharedGold13File, 'df925ddc3c6b67889beff6bf215da15c98c39d69e4e200243e5a69bdc85ca4d0'),
+    [gold45]: await pinned(gold45, 'e500c954cf85ee8d34665bcb70e99a6b8b9425035aafdd9c08f008f6e72e3d3b')
+  };
+  return {material, gold, gold45};
+}
+
 async function validateSharedCompletion(rows, expectedFiles) {
   const label = 'Shared 7 Fetter 1–5 internal CompletionConditions ';
   const bytes = await readFile(sharedCompletionProof).catch(error => {
@@ -1514,17 +1529,7 @@ async function validateSharedCompletion(rows, expectedFiles) {
   exact(records.map(c => [c.heroId,c.heroFetterSlot,c.endpointId]),
     sharedCompletionTuples.map(t => [t[0],t[6],t[7]]), label + 'claim set or order mismatch');
 
-  async function pinned(path, hash) {
-    const raw = await readFile(path);
-    check(hashBytes(raw) === hash, label + path + ' source bytes mismatch');
-    return JSON.parse(raw);
-  }
-  const material = await pinned(...sharedEvidence.S);
-  const gold45 = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json';
-  const gold = {
-    [sharedGold13File]: await pinned(sharedGold13File, 'df925ddc3c6b67889beff6bf215da15c98c39d69e4e200243e5a69bdc85ca4d0'),
-    [gold45]: await pinned(gold45, 'e500c954cf85ee8d34665bcb70e99a6b8b9425035aafdd9c08f008f6e72e3d3b')
-  };
+  const {material, gold, gold45} = await readSharedFetterEvidence(label);
   for (const [i, tuple] of sharedCompletionTuples.entries()) {
     const [hero,hr,primary,ir,peer,pr,slot,id,fr,conditions,links,goldIndex] = tuple;
     const prefix = 'Hero ' + hero + ' Fetter ' + id + ' CompletionConditions ';
@@ -1949,6 +1954,125 @@ async function validateFinal58Reward(rows, authenticated) {
   console.log('Final 58 Fetter 1–5 internal Reward: PASS (290 arrays; 290 raw objects; no publication)');
 }
 
+const sharedRewardProof = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-1-5-reward-raw.v1.json';
+// Frozen HeroInfo FK, primary/peer slots, Fetter and Gold pointers, raw value and reverse references.
+const sharedRewardTuples = [
+  [1,1,1,0,1012,1,0,1,0,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/0","data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroFetters_ID/0","data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroFetters_ID/0","data/configdata/ConfigDataHeroFetterInfo.json#/0/Reward/0",[{"GoodsType":2,"Count":15}],[[1,0,0],[1012,1,0]]],
+  [1,1,1,0,1012,1,1,2,1,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/1","data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroFetters_ID/1","data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroFetters_ID/1","data/configdata/ConfigDataHeroFetterInfo.json#/1/Reward/0",[{"GoodsType":2,"Count":15}],[[1,0,1],[1012,1,1]]],
+  [1,1,1,0,1012,1,2,3,2,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/2","data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroFetters_ID/2","data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroFetters_ID/2","data/configdata/ConfigDataHeroFetterInfo.json#/2/Reward/0",[{"GoodsType":2,"Count":30}],[[1,0,2],[1012,1,2]]],
+  [1,1,1,0,1012,1,3,4,3,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/0","data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroFetters_ID/3","data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroFetters_ID/3","data/configdata/ConfigDataHeroFetterInfo.json#/3/Reward/0",[{"GoodsType":2,"Count":30}],[[1,0,3],[1012,1,3]]],
+  [1,1,1,0,1012,1,4,5,4,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/0","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/1","data/configdata/ConfigDataHeroInformationInfo.json#/0/HeroFetters_ID/4","data/configdata/ConfigDataHeroInformationInfo.json#/1/HeroFetters_ID/4","data/configdata/ConfigDataHeroFetterInfo.json#/4/Reward/0",[{"GoodsType":2,"Count":45}],[[1,0,4],[1012,1,4]]],
+  [28,27,28,27,50,50,0,131,130,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/3","data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroFetters_ID/0","data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/0","data/configdata/ConfigDataHeroFetterInfo.json#/130/Reward/0",[{"GoodsType":2,"Count":15}],[[28,27,0],[50,50,0]]],
+  [28,27,28,27,50,50,1,132,131,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/4","data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroFetters_ID/1","data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/1","data/configdata/ConfigDataHeroFetterInfo.json#/131/Reward/0",[{"GoodsType":2,"Count":15}],[[28,27,1],[50,50,1]]],
+  [28,27,28,27,50,50,2,133,132,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/5","data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroFetters_ID/2","data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/2","data/configdata/ConfigDataHeroFetterInfo.json#/132/Reward/0",[{"GoodsType":2,"Count":30}],[[28,27,2],[50,50,2]]],
+  [28,27,28,27,50,50,3,134,133,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/2","data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroFetters_ID/3","data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/3","data/configdata/ConfigDataHeroFetterInfo.json#/133/Reward/0",[{"GoodsType":2,"Count":30}],[[28,27,3],[50,50,3]]],
+  [28,27,28,27,50,50,4,135,134,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/1","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/3","data/configdata/ConfigDataHeroInformationInfo.json#/27/HeroFetters_ID/4","data/configdata/ConfigDataHeroInformationInfo.json#/50/HeroFetters_ID/4","data/configdata/ConfigDataHeroFetterInfo.json#/134/Reward/0",[{"GoodsType":2,"Count":45}],[[28,27,4],[50,50,4]]],
+  [37,36,37,36,2004,37,0,176,175,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/6","data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroFetters_ID/0","data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroFetters_ID/0","data/configdata/ConfigDataHeroFetterInfo.json#/175/Reward/0",[{"GoodsType":2,"Count":15}],[[37,36,0],[2004,37,0]]],
+  [37,36,37,36,2004,37,1,177,176,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/7","data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroFetters_ID/1","data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroFetters_ID/1","data/configdata/ConfigDataHeroFetterInfo.json#/176/Reward/0",[{"GoodsType":2,"Count":15}],[[37,36,1],[2004,37,1]]],
+  [37,36,37,36,2004,37,2,178,177,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/8","data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroFetters_ID/2","data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroFetters_ID/2","data/configdata/ConfigDataHeroFetterInfo.json#/177/Reward/0",[{"GoodsType":2,"Count":30}],[[37,36,2],[2004,37,2]]],
+  [37,36,37,36,2004,37,3,179,178,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/4","data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroFetters_ID/3","data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroFetters_ID/3","data/configdata/ConfigDataHeroFetterInfo.json#/178/Reward/0",[{"GoodsType":2,"Count":30}],[[37,36,3],[2004,37,3]]],
+  [37,36,37,36,2004,37,4,180,179,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/2","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/5","data/configdata/ConfigDataHeroInformationInfo.json#/36/HeroFetters_ID/4","data/configdata/ConfigDataHeroInformationInfo.json#/37/HeroFetters_ID/4","data/configdata/ConfigDataHeroFetterInfo.json#/179/Reward/0",[{"GoodsType":2,"Count":45}],[[37,36,4],[2004,37,4]]],
+  [84,82,84,84,2084,110,0,411,410,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/9","data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroFetters_ID/0","data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroFetters_ID/0","data/configdata/ConfigDataHeroFetterInfo.json#/410/Reward/0",[{"GoodsType":2,"Count":15}],[[84,84,0],[2084,110,0]]],
+  [84,82,84,84,2084,110,1,412,411,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/10","data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroFetters_ID/1","data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroFetters_ID/1","data/configdata/ConfigDataHeroFetterInfo.json#/411/Reward/0",[{"GoodsType":2,"Count":15}],[[84,84,1],[2084,110,1]]],
+  [84,82,84,84,2084,110,2,413,412,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/11","data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroFetters_ID/2","data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroFetters_ID/2","data/configdata/ConfigDataHeroFetterInfo.json#/412/Reward/0",[{"GoodsType":2,"Count":30}],[[84,84,2],[2084,110,2]]],
+  [84,82,84,84,2084,110,3,414,413,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/6","data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroFetters_ID/3","data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroFetters_ID/3","data/configdata/ConfigDataHeroFetterInfo.json#/413/Reward/0",[{"GoodsType":2,"Count":30}],[[84,84,3],[2084,110,3]]],
+  [84,82,84,84,2084,110,4,415,414,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/3","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/7","data/configdata/ConfigDataHeroInformationInfo.json#/84/HeroFetters_ID/4","data/configdata/ConfigDataHeroInformationInfo.json#/110/HeroFetters_ID/4","data/configdata/ConfigDataHeroFetterInfo.json#/414/Reward/0",[{"GoodsType":2,"Count":45}],[[84,84,4],[2084,110,4]]],
+  [89,87,89,89,90,90,0,436,435,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/12","data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroFetters_ID/0","data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroFetters_ID/0","data/configdata/ConfigDataHeroFetterInfo.json#/435/Reward/0",[{"GoodsType":2,"Count":15}],[[89,89,0],[90,90,0]]],
+  [89,87,89,89,90,90,1,437,436,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/13","data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroFetters_ID/1","data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroFetters_ID/1","data/configdata/ConfigDataHeroFetterInfo.json#/436/Reward/0",[{"GoodsType":2,"Count":15}],[[89,89,1],[90,90,1]]],
+  [89,87,89,89,90,90,2,438,437,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/14","data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroFetters_ID/2","data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroFetters_ID/2","data/configdata/ConfigDataHeroFetterInfo.json#/437/Reward/0",[{"GoodsType":2,"Count":30}],[[89,89,2],[90,90,2]]],
+  [89,87,89,89,90,90,3,439,438,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/8","data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroFetters_ID/3","data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroFetters_ID/3","data/configdata/ConfigDataHeroFetterInfo.json#/438/Reward/0",[{"GoodsType":2,"Count":30}],[[89,89,3],[90,90,3]]],
+  [89,87,89,89,90,90,4,440,439,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/4","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/9","data/configdata/ConfigDataHeroInformationInfo.json#/89/HeroFetters_ID/4","data/configdata/ConfigDataHeroInformationInfo.json#/90/HeroFetters_ID/4","data/configdata/ConfigDataHeroFetterInfo.json#/439/Reward/0",[{"GoodsType":2,"Count":45}],[[89,89,4],[90,90,4]]],
+  [99228,210,99228,229,812,230,0,1131,1130,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/15","data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroFetters_ID/0","data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroFetters_ID/0","data/configdata/ConfigDataHeroFetterInfo.json#/1130/Reward/0",[{"GoodsType":2,"Count":15}],[[99228,229,0],[812,230,0]]],
+  [99228,210,99228,229,812,230,1,1132,1131,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/16","data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroFetters_ID/1","data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroFetters_ID/1","data/configdata/ConfigDataHeroFetterInfo.json#/1131/Reward/0",[{"GoodsType":2,"Count":15}],[[99228,229,1],[812,230,1]]],
+  [99228,210,99228,229,812,230,2,1133,1132,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/17","data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroFetters_ID/2","data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroFetters_ID/2","data/configdata/ConfigDataHeroFetterInfo.json#/1132/Reward/0",[{"GoodsType":2,"Count":30}],[[99228,229,2],[812,230,2]]],
+  [99228,210,99228,229,812,230,3,1134,1133,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/10","data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroFetters_ID/3","data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroFetters_ID/3","data/configdata/ConfigDataHeroFetterInfo.json#/1133/Reward/0",[{"GoodsType":2,"Count":30}],[[99228,229,3],[812,230,3]]],
+  [99228,210,99228,229,812,230,4,1135,1134,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/5","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/11","data/configdata/ConfigDataHeroInformationInfo.json#/229/HeroFetters_ID/4","data/configdata/ConfigDataHeroInformationInfo.json#/230/HeroFetters_ID/4","data/configdata/ConfigDataHeroFetterInfo.json#/1134/Reward/0",[{"GoodsType":2,"Count":45}],[[99228,229,4],[812,230,4]]],
+  [99248,230,99248,250,2005,251,0,1231,1230,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/18","data/configdata/ConfigDataHeroInformationInfo.json#/250/HeroFetters_ID/0","data/configdata/ConfigDataHeroInformationInfo.json#/251/HeroFetters_ID/0","data/configdata/ConfigDataHeroFetterInfo.json#/1230/Reward/0",[{"GoodsType":2,"Count":15}],[[99248,250,0],[2005,251,0]]],
+  [99248,230,99248,250,2005,251,1,1232,1231,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/19","data/configdata/ConfigDataHeroInformationInfo.json#/250/HeroFetters_ID/1","data/configdata/ConfigDataHeroInformationInfo.json#/251/HeroFetters_ID/1","data/configdata/ConfigDataHeroFetterInfo.json#/1231/Reward/0",[{"GoodsType":2,"Count":15}],[[99248,250,1],[2005,251,1]]],
+  [99248,230,99248,250,2005,251,2,1233,1232,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6","evidence/source/bonds/hero1-to-99248-shared7-fetter-1-3-levelup-gold-raw.v1.json#/records/20","data/configdata/ConfigDataHeroInformationInfo.json#/250/HeroFetters_ID/2","data/configdata/ConfigDataHeroInformationInfo.json#/251/HeroFetters_ID/2","data/configdata/ConfigDataHeroFetterInfo.json#/1232/Reward/0",[{"GoodsType":2,"Count":30}],[[99248,250,2],[2005,251,2]]],
+  [99248,230,99248,250,2005,251,3,1234,1233,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/12","data/configdata/ConfigDataHeroInformationInfo.json#/250/HeroFetters_ID/3","data/configdata/ConfigDataHeroInformationInfo.json#/251/HeroFetters_ID/3","data/configdata/ConfigDataHeroFetterInfo.json#/1233/Reward/0",[{"GoodsType":2,"Count":30}],[[99248,250,3],[2005,251,3]]],
+  [99248,230,99248,250,2005,251,4,1235,1234,"evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-materials-raw.v1.json#/heroInfo/6","evidence/source/bonds/hero1-to-99248-shared7-fetter-4-5-levelup-gold-raw.v1.json#/records/13","data/configdata/ConfigDataHeroInformationInfo.json#/250/HeroFetters_ID/4","data/configdata/ConfigDataHeroInformationInfo.json#/251/HeroFetters_ID/4","data/configdata/ConfigDataHeroFetterInfo.json#/1234/Reward/0",[{"GoodsType":2,"Count":45}],[[99248,250,4],[2005,251,4]]]
+];
+
+async function validateSharedReward(rows) {
+  const label = 'Shared 7 Fetter 1–5 internal Reward ';
+  const bytes = await readFile(sharedRewardProof).catch(error => {
+    if (error.code === 'ENOENT') throw Error(label + 'proof missing');
+    throw error;
+  });
+  const proof = uniqueJson(bytes.toString('utf8'), label + 'proof');
+  exact(Object.keys(proof), [...Object.keys(rewardHeader), 'records'], label + 'proof keys mismatch');
+  const {records, ...header} = proof;
+  exact(header, rewardHeader, label + 'source pins mismatch');
+  exact(Array.isArray(records) && records.map(r => [r?.heroId, r?.heroFetterSlot, r?.endpointId]),
+    sharedRewardTuples.map(t => [t[0], t[6], t[7]]), label + 'claim set or order mismatch');
+
+  const {material, gold} = await readSharedFetterEvidence(label);
+  const ownerKeys = ['heroId','heroInformationId','heroFetterSlot','endpointId','endpointNamespace',
+    'sourceRecordLocator','sourceField','provenance','Reward'];
+  const claimKeys = ['heroId','heroInfoProvenance','heroInfoSourceLocator','primary','peer',
+    'reverseReferences','sharedGoldProvenance','heroFetterSlot','endpointId','endpointNamespace',
+    'sourceRecordLocator','sourceField','values'];
+
+  for (const [index, tuple] of sharedRewardTuples.entries()) {
+    const [hero, heroRow, primary, primaryRow, peer, peerRow, slot, id, physical, fkPointer,
+      goldPointer, primarySlot, peerSlot, valueLocator, reward, references] = tuple;
+    const prefix = 'Hero ' + hero + ' Fetter ' + id + ' Reward ';
+    const row = rows[index], claim = records[index];
+    exact(Object.keys(row), ownerKeys, prefix + 'owner keys mismatch');
+    exact(Object.keys(claim), claimKeys, prefix + 'claim keys mismatch');
+    const group = sharedSources.findIndex(source => source[0] === hero);
+    const h = material.heroInfo[group];
+    const heroLocator = 'data/configdata/ConfigDataHeroInfo.json#/' + heroRow;
+    exact([h.ID, h.recordIndex, h.HeroInformation_ID, h.foreignKeySourceLocator,
+      claim.heroInfoProvenance, claim.heroInfoSourceLocator],
+      [hero, heroRow, primary, heroLocator + '/HeroInformation_ID', fkPointer, heroLocator],
+      prefix + 'FK evidence attribution mismatch');
+
+    function checkRole(role, source, expectedId, recordIndex, slotLocator) {
+      const locator = 'data/configdata/ConfigDataHeroInformationInfo.json#/' + recordIndex;
+      const {fetterReferenceLocator, ...identity} = claim[role] ?? {};
+      const attribution = prefix + role + ' HeroInformation attribution mismatch';
+      exact(identity, {ID:expectedId, recordIndex, sourceRecordLocator:locator}, attribution);
+      exact([source.ID, source.recordIndex, source.sourceRecordLocator], [expectedId, recordIndex, locator], attribution);
+      exact([source.HeroFetters_ID[slot], fetterReferenceLocator], [id, slotLocator],
+        prefix + role + ' same-slot attribution mismatch');
+    }
+    const primarySource = material.heroInformation[group];
+    checkRole('primary', primarySource, primary, primaryRow, primarySlot);
+    check(row.heroInformationId === primarySource.ID, prefix + 'canonical primary HeroInformation attribution mismatch');
+    checkRole('peer', material.sharedSources[group].peer, peer, peerRow, peerSlot);
+    exact(claim.reverseReferences, references, prefix + 'reverse reference set mismatch');
+
+    const [path, recordIndex] = goldPointer.split('#/records/');
+    const anchor = gold[path].records[recordIndex];
+    const locator = 'data/configdata/ConfigDataHeroFetterInfo.json#/' + physical;
+    exact([claim.sharedGoldProvenance, anchor.heroId, anchor.heroInformationId, anchor.heroFetterSlot,
+      anchor.endpointId, anchor.sourceRecordLocator], [goldPointer, hero, primary, slot, id, locator],
+      prefix + 'Gold record attribution mismatch');
+    check(row.sourceRecordLocator === locator && claim.sourceRecordLocator === locator, prefix + 'frozen physical row mismatch');
+    for (const item of [row, claim]) {
+      exact([item.endpointNamespace, item.sourceField], ['ConfigDataHeroFetterInfo.ID','ConfigDataHeroFetterInfo.Reward'],
+        prefix + 'owner attribution mismatch');
+    }
+    check(row.provenance === sharedRewardProof + '#/records/' + index, prefix + 'owner attribution mismatch');
+    check([row.Reward, claim.values].every(a => Array.isArray(a) && a.length === 1), prefix + 'array length mismatch');
+    const entry = claim.values[0];
+    exact(Object.keys(entry ?? {}), ['sourceArrayIndex','sourceLocator','value'], prefix + 'value keys mismatch');
+    exact([entry.sourceArrayIndex, entry.sourceLocator], [0, valueLocator], prefix + 'source index or locator mismatch');
+    for (const value of [row.Reward[0], entry.value]) {
+      exact(Object.keys(value ?? {}), ['GoodsType','Count'], prefix + 'object keys mismatch at 0');
+      check(Number.isInteger(value.GoodsType) && Number.isInteger(value.Count), prefix + 'object number type mismatch at 0');
+      exact(value, reward[0], prefix + 'value mismatch at 0');
+    }
+  }
+  const packed = JSON.stringify(sharedRewardTuples);
+  check(Buffer.byteLength(packed) === 17206 &&
+    hashBytes(packed) === '05e6c12bcad05ade2b4203e84788c13a16a73fa72107a5d001f02905e7f6e8b7',
+    label + 'frozen tuple digest mismatch');
+  check(hashBytes(bytes) === 'f898bfdddf16b82acdc8e04d46cda8ec0ca41f5aa4eb7e7f8af3f65841bad928', label + 'proof bytes mismatch');
+}
+
 async function validateReward(doc, ownerBytes, authenticated) {
   const fk = authenticated.fk;
   const label = 'Fetter internalReward ';
@@ -1956,7 +2080,8 @@ async function validateReward(doc, ownerBytes, authenticated) {
   check(section?.schemaVersion === 1 && Array.isArray(section.records), label + 'section missing or invalid');
   exact(Object.keys(section), ['schemaVersion', 'records'], label + 'section keys mismatch');
   const endpoints = rewardTuples.map(([hero,,,,,slot,id]) => [hero,slot,id]);
-  const allEndpoints = endpoints.concat(first65RewardTuples.map(z => [z[0],z[4],z[5]]),second65RewardTuples.map(z => [z[0],z[4],z[5]]),third65RewardTuples.map(z => [z[0],z[4],z[5]]),final58RewardTuples.map(z => [z[0],z[4],z[5]]));
+  const allEndpoints = endpoints.concat(first65RewardTuples.map(z => [z[0],z[4],z[5]]),second65RewardTuples.map(z => [z[0],z[4],z[5]]),third65RewardTuples.map(z => [z[0],z[4],z[5]]),final58RewardTuples.map(z => [z[0],z[4],z[5]]),
+    sharedRewardTuples.map(t => [t[0],t[6],t[7]]));
   exact(section.records.map(r => [r?.heroId,r?.heroFetterSlot,r?.endpointId]),allEndpoints,label + 'endpoint set or order mismatch');
   function checkOrder(rows) {
     check(Array.isArray(rows), label + 'endpoint set or order mismatch');
@@ -2023,9 +2148,15 @@ async function validateReward(doc, ownerBytes, authenticated) {
   await validateThird65Reward(section.records.slice(675,1000),authenticated);
   const beforeFinal = pretty({...doc,internalReward:{schemaVersion:1,records:section.records.slice(0,1000)}});
   check(Buffer.byteLength(beforeFinal)===3240349 && hashBytes(beforeFinal)==='b898c0d975007df797bb52494a4aebc81fde2cece0c1b7c772d947c7fb310ad1',label + 'third 65 owner bytes mismatch');
-  await validateFinal58Reward(section.records.slice(1000),authenticated);
+  await validateFinal58Reward(section.records.slice(1000,1290), authenticated);
+  const beforeShared = pretty({...doc, internalReward:{schemaVersion:1, records:section.records.slice(0,1290)}});
+  check(Buffer.byteLength(beforeShared) === 3403219 &&
+    hashBytes(beforeShared) === '20e55b586c1d248252f27f040e3358e2d86dcdd2071a8e4505fcf36eb4f59a65',
+    label + 'final 58 owner bytes mismatch');
+  await validateSharedReward(section.records.slice(1290,1325));
   check(ownerBytes.equals(Buffer.from(pretty(doc))) &&
-    hashBytes(ownerBytes) === '20e55b586c1d248252f27f040e3358e2d86dcdd2071a8e4505fcf36eb4f59a65', label + 'whole owner bytes mismatch');
+    hashBytes(ownerBytes) === '3cb0e7b462adfc739bea07514da5e276f8afe4c46b198e8d711ea9ac3f92888d', label + 'whole owner bytes mismatch');
+  console.log('Shared 7 Fetter 1–5 internal Reward: PASS (35 arrays; 35 raw objects; no publication)');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {

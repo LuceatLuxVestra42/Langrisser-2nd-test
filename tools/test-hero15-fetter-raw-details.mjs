@@ -72,7 +72,8 @@ const first65RewardProof = 'evidence/source/bonds/hero6-to-79-first65-fetter-1-5
 const second65RewardProof = 'evidence/source/bonds/hero80-to-99162-second65-fetter-1-5-reward-raw.v1.json';
 const third65RewardProof = 'evidence/source/bonds/hero99163-to-99227-third65-fetter-1-5-reward-raw.v1.json';
 const final58RewardProof = 'evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json';
-const input = [final58RewardProof, third65RewardProof, second65RewardProof, first65RewardProof, rewardProof, lanceCompletionProof, sharedCompletionProof, finalCompletionProof, thirdCompletionProof, nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
+const sharedRewardProof = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-1-5-reward-raw.v1.json';
+const input = [sharedRewardProof, final58RewardProof, third65RewardProof, second65RewardProof, first65RewardProof, rewardProof, lanceCompletionProof, sharedCompletionProof, finalCompletionProof, thirdCompletionProof, nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
   hero4Gold, fourGold, fiftyGold, secondGold, thirdGold13, fourthGold13, fifthGold13, finalGold13, sharedGold13, excerpt,
   ...[hero99270Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
   ...[hero99220Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
@@ -196,12 +197,13 @@ try {
   const beforeLanceCompletion = beforeSharedCompletion + sharedCompletionPass;
   const beforeReward = beforeLanceCompletion +
     'Hero 16 Fetter 1–5 internal CompletionConditions: PASS (5 arrays; 9 ordered objects; 4 Mission references; no publication)\n';
-  verify([cli], beforeReward +
+  const throughFinal58 = beforeReward +
     'Heroes 3/4/5/7/9 Fetter 1–5 internal Reward: PASS (25 arrays; 25 raw objects; no publication)\n' +
     'First 65 Fetter 1–5 internal Reward: PASS (325 arrays; 325 raw objects; no publication)\n' +
     'Second 65 Fetter 1–5 internal Reward: PASS (325 arrays; 325 raw objects; no publication)\n' +
     'Third 65 Fetter 1–5 internal Reward: PASS (325 arrays; 325 raw objects; no publication)\n' +
-    'Final 58 Fetter 1–5 internal Reward: PASS (290 arrays; 290 raw objects; no publication)\n');
+    'Final 58 Fetter 1–5 internal Reward: PASS (290 arrays; 290 raw objects; no publication)\n';
+  verify([cli], throughFinal58 + 'Shared 7 Fetter 1–5 internal Reward: PASS (35 arrays; 35 raw objects; no publication)\n');
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -1034,6 +1036,44 @@ try {
   verify([cli],beforeLanceCompletion,'Hero 16 Fetter 1–5 internal CompletionConditions proof missing');
   restore(lanceCompletionProof);
 
+  // 1131 and 1231 were outsiders only before the shared slice was admitted.
+  for (const size of [25,350,675,1000,1290]) {
+    const historical = original(detail).internalReward.records.slice(0, size);
+    assert.equal(historical.length, size);
+    for (const id of [1131,1231]) assert(!historical.some(row => row.endpointId === id));
+  }
+  let final58Replacement;
+  function substituteLance71(rows, index, hero, endpoint, endpointOnly = false) {
+    const inline = original(detail).records;
+    const matches = inline.filter(row => row.endpointId === 71);
+    assert.equal(matches.length, 1);
+    const lance = matches[0];
+    assert.equal(lance, inline[5]);
+    assert.equal(lance.heroId, 16);
+    assert.equal(lance.sourceRecordLocator, 'data/configdata/ConfigDataHeroFetterInfo.json#/70');
+    assert.equal(lance.provenance, 'evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/0');
+    assert.deepEqual(Object.keys(lance.fields), ['LevelUpGold','LevelUpMaterials']);
+    assert(!Object.hasOwn(lance.fields, 'Reward'));
+    const row = rows[index];
+    assert.deepEqual([row.heroId,row.heroInformationId,row.heroFetterSlot,row.endpointId], [hero,hero,0,endpoint]);
+    const originalValue = JSON.stringify(row.Reward);
+    assert.deepEqual(row.Reward, [{GoodsType:2,Count:15}]);
+    assert.equal(rows.length, 1325);
+    assert.equal(new Set(rows.map(r => r.endpointId)).size, 1325);
+    if (!endpointOnly) Object.assign(row, {heroId:16, heroInformationId:16});
+    Object.assign(row, {endpointId:71, sourceRecordLocator:lance.sourceRecordLocator});
+    assert.equal(rows.length, 1325);
+    assert.equal(new Set(rows.map(r => r.endpointId)).size, 1325);
+    assert.equal(JSON.stringify(row.Reward), originalValue);
+    assert(!rows.some(r => inline.some(x => x.endpointId === r.endpointId && Object.hasOwn(x.fields ?? {}, 'Reward'))));
+    if (endpointOnly) {
+      assert.deepEqual([row.heroId,row.heroInformationId], [99229,99229]);
+      assert(final58Replacement);
+      assert.notEqual(JSON.stringify(rows), final58Replacement);
+    } else if (index === 1000) {
+      final58Replacement = JSON.stringify(rows);
+    }
+  }
   // Each Reward mutation starts from the original owner and the original proof.
   const rewardSet = 'Fetter internalReward endpoint set or order mismatch';
   const rewardPrefix = 'Hero 3 Fetter 6 Reward ';
@@ -1042,11 +1082,7 @@ try {
     [rewardSet, rows => { rows[1] = structuredClone(rows[0]); }],
     [rewardSet, rows => { [rows[0],rows[1]] = [rows[1],rows[0]]; }],
     [rewardSet, (_,claims) => { [claims[0],claims[1]] = [claims[1],claims[0]]; }],
-    [rewardSet, rows => {
-      Object.assign(rows[0], {heroId:99228, heroInformationId:99228, endpointId:1131,
-        sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/1130'});
-      assert.equal(new Set(rows.map(r => r.endpointId)).size, 1290);
-    }],
+    [rewardSet, rows => substituteLance71(rows, 0, 3, 6)],
     [rewardPrefix + 'FK evidence attribution mismatch', (_,claims) => {
       const fk = claims[0].heroInfoProvenance.split('#')[0];
       assert.equal(claims[0].heroInfoProvenance, fk + '#/heroInfo/0');
@@ -1128,8 +1164,8 @@ try {
     [setError,(r,e)=>{r[26]=structuredClone(r[25]);},'before'],
     [setError,(r,e)=>{[r[25],r[26]]=[r[26],r[25]];},'before'],
     [setError,(r,e)=>{[e[0],e[1]]=[e[1],e[0]];},'after'],
-    [setError,(r,e)=>{r.splice(0,1);},'before'],
-    [setError,(r,e)=>{Object.assign(r[25],{heroId:99228,heroInformationId:99228,endpointId:1131,sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/1130'});assert.equal(new Set(r.map(x=>x.endpointId)).size,1290);},'before'],
+    [setError,(r,e)=>{assert.deepEqual([r[0].heroId,r[0].heroFetterSlot,r[0].endpointId],[3,0,6]);r.splice(0,1);},'before'],
+    [setError, rows => substituteLance71(rows, 25, 6, 21), 'before'],
     [firstError+'FK evidence attribution mismatch',(r,e)=>{e[0].heroInfoProvenance=e[5].heroInfoProvenance;},'after'],
     [firstError+'FK evidence attribution mismatch',(r,e)=>{e[0].fetterReferenceLocator=e[1].fetterReferenceLocator;},'after'],
     ['Hero 10 Fetter 41 Reward FK evidence attribution mismatch',(r,e)=>{e[10].heroInfoProvenance=e[15].heroInfoProvenance;},'after'],
@@ -1192,8 +1228,8 @@ try {
     [secondSetError,(r,e)=>{r[351]=structuredClone(r[350]);},'before'],
     [secondSetError,(r,e)=>{[r[350],r[351]]=[r[351],r[350]];},'before'],
     [secondSetError,(r,e)=>{[e[0],e[1]]=[e[1],e[0]];},'after'],
-    [secondSetError,(r,e)=>{r.splice(0,1);},'before'],
-    [secondSetError,(r,e)=>{Object.assign(r[350],{heroId:99228,heroInformationId:99228,endpointId:1131,sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/1130'});assert.equal(new Set(r.map(x=>x.endpointId)).size,1290);},'before'],
+    [secondSetError,(r,e)=>{assert.deepEqual([r[0].heroId,r[0].heroFetterSlot,r[0].endpointId],[3,0,6]);r.splice(0,1);},'before'],
+    [secondSetError, rows => substituteLance71(rows, 350, 80, 391), 'before'],
     [secondError+'FK evidence attribution mismatch',(r,e)=>{e[0].heroInfoProvenance=e[5].heroInfoProvenance;},'after'],
     [secondError+'FK evidence attribution mismatch',(r,e)=>{e[0].fetterReferenceLocator=e[1].fetterReferenceLocator;},'after'],
     ['Hero 80 Fetter 391 Reward FK evidence attribution mismatch',(r,e)=>{e[0].heroInfoProvenance=e[5].heroInfoProvenance;},'after'],
@@ -1255,8 +1291,8 @@ try {
     [thirdSetError,(r,e)=>{r[676]=structuredClone(r[675]);},'before'],
     [thirdSetError,(r,e)=>{[r[675],r[676]]=[r[676],r[675]];},'before'],
     [thirdSetError,(r,e)=>{[e[0],e[1]]=[e[1],e[0]];},'after'],
-    [thirdSetError,(r,e)=>{r.splice(0,1);},'before'],
-    [thirdSetError,(r,e)=>{Object.assign(r[675],{heroId:99228,heroInformationId:99228,endpointId:1131,sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/1130'});assert.equal(new Set(r.map(x=>x.endpointId)).size,1290);},'before'],
+    [thirdSetError,(r,e)=>{assert.deepEqual([r[0].heroId,r[0].heroFetterSlot,r[0].endpointId],[3,0,6]);r.splice(0,1);},'before'],
+    [thirdSetError, rows => substituteLance71(rows, 675, 99163, 806), 'before'],
     [thirdError+'FK evidence attribution mismatch',(r,e)=>{e[0].heroInfoProvenance=e[5].heroInfoProvenance;},'after'],
     [thirdError+'FK evidence attribution mismatch',(r,e)=>{e[0].fetterReferenceLocator=e[1].fetterReferenceLocator;},'after'],
     ['Hero 99163 Fetter 806 Reward FK evidence attribution mismatch',(r,e)=>{e[0].heroInfoProvenance=e[5].heroInfoProvenance;},'after'],
@@ -1318,9 +1354,9 @@ try {
     [finalSetError,(r,e)=>{r[1001]=structuredClone(r[1000]);},'before'],
     [finalSetError,(r,e)=>{[r[1000],r[1001]]=[r[1001],r[1000]];},'before'],
     [finalSetError,(r,e)=>{[e[0],e[1]]=[e[1],e[0]];},'after'],
-    [finalSetError,(r,e)=>{r.splice(0,1);},'before'],
-    [finalSetError,(r,e)=>{Object.assign(r[1000],{heroId:99228,heroInformationId:99228,endpointId:1131,sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/1130'});assert.equal(new Set(r.map(x=>x.endpointId)).size,1290);},'before'],
-    [finalSetError,(r,e)=>{Object.assign(r[1000],{heroId:99248,heroInformationId:99248,endpointId:1231,sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/1230'});assert.equal(new Set(r.map(x=>x.endpointId)).size,1290);},'before'],
+    [finalSetError,(r,e)=>{assert.deepEqual([r[0].heroId,r[0].heroFetterSlot,r[0].endpointId],[3,0,6]);r.splice(0,1);},'before'],
+    [finalSetError, rows => substituteLance71(rows, 1000, 99229, 1136), 'before'],
+    [finalSetError, rows => substituteLance71(rows, 1000, 99229, 1136, true), 'before'],
     [finalError+'FK evidence attribution mismatch',(r,e)=>{e[0].heroInfoProvenance=e[5].heroInfoProvenance;},'after'],
     [finalError+'FK evidence attribution mismatch',(r,e)=>{e[0].fetterReferenceLocator=e[1].fetterReferenceLocator;},'after'],
     ['Hero 99229 Fetter 1136 Reward FK evidence attribution mismatch',(r,e)=>{e[0].heroInfoProvenance=e[5].heroInfoProvenance;},'after'],
@@ -1368,6 +1404,115 @@ try {
     assert.equal(result.status,1);assert.equal(result.stdout,final58Prefix);
     assert.equal(result.stderr,'Final 58 Fetter 1–5 internal Reward frozen tuple digest mismatch\n');
     copyFileSync(cli,copiedCli);
+  }
+
+  const sharedLabel = 'Shared 7 Fetter 1–5 internal Reward ';
+  const zeldaReward = 'Hero 28 Fetter 131 Reward ';
+  const sielnaReward = 'Hero 99248 Fetter 1235 Reward ';
+  const sharedRewardCases = [
+    [rewardSet, rows => {
+      const last = rows[1324];
+      assert.deepEqual([last.heroId,last.heroFetterSlot,last.endpointId], [99248,4,1235]);
+      rows.splice(1324, 1);
+    }],
+    [rewardSet, rows => { rows[1291] = structuredClone(rows[1290]); }],
+    [rewardSet, rows => { [rows[1290],rows[1291]] = [rows[1291],rows[1290]]; }],
+    [rewardSet, rows => substituteLance71(rows, 1290, 1, 1)],
+    [sharedLabel + 'claim set or order mismatch', (_, claims) => {
+      [claims[5],claims[6]] = [claims[6],claims[5]];
+    }],
+    [zeldaReward + 'canonical primary HeroInformation attribution mismatch', (rows, claims) => {
+      const row = rows[1295], claim = claims[5];
+      assert.deepEqual([row.heroId,row.heroInformationId,row.heroFetterSlot,row.endpointId], [28,28,0,131]);
+      assert.equal(row.sourceRecordLocator, 'data/configdata/ConfigDataHeroFetterInfo.json#/130');
+      assert.equal(row.provenance, sharedRewardProof + '#/records/5');
+      assert.deepEqual([claim.primary.recordIndex,claim.peer.recordIndex], [27,50]);
+      const originalRow = structuredClone(row);
+      row.heroInformationId = 50;
+      assert.deepEqual(row, {...originalRow, heroInformationId:50});
+      assert.equal(JSON.stringify(row.Reward), JSON.stringify(originalRow.Reward));
+      assert.equal(pretty({...original(sharedRewardProof), records:claims}), readFileSync(sharedRewardProof,'utf8'));
+    }],
+    [zeldaReward + 'primary same-slot attribution mismatch', (_, claims) => {
+      claims[5].primary.fetterReferenceLocator = claims[6].primary.fetterReferenceLocator;
+    }],
+    [zeldaReward + 'peer same-slot attribution mismatch', (_, claims) => {
+      claims[5].peer.fetterReferenceLocator = claims[6].peer.fetterReferenceLocator;
+    }],
+    [zeldaReward + 'primary HeroInformation attribution mismatch', (_, claims) => {
+      claims[5].primary = structuredClone(claims[5].peer);
+    }],
+    [zeldaReward + 'peer HeroInformation attribution mismatch', (_, claims) => {
+      const {ID, recordIndex} = claims[10].peer;
+      assert.deepEqual([ID, recordIndex], [2004,37]);
+      Object.assign(claims[5].peer, {ID, recordIndex});
+    }],
+    [zeldaReward + 'FK evidence attribution mismatch', (_, claims) => {
+      claims[5].heroInfoProvenance = claims[10].heroInfoProvenance;
+    }],
+    [zeldaReward + 'reverse reference set mismatch', (_, claims) => {
+      claims[5].reverseReferences.push([37,36,0]);
+    }],
+    [zeldaReward + 'reverse reference set mismatch', (_, claims) => { claims[5].reverseReferences.reverse(); }],
+    [zeldaReward + 'frozen physical row mismatch', rows => {
+      assert.deepEqual(rows[1295].Reward, rows[1296].Reward);
+      rows[1295].sourceRecordLocator = rows[1296].sourceRecordLocator;
+    }],
+    [sielnaReward + 'frozen physical row mismatch', (_, claims) => {
+      claims[34].sourceRecordLocator = 'data/configdata/ConfigDataHeroFetterInfo.json#/74';
+    }],
+    [sielnaReward + 'owner attribution mismatch', rows => { rows[1324].provenance = rows[1323].provenance; }],
+    [sielnaReward + 'Gold record attribution mismatch', (_, claims) => {
+      claims[34].sharedGoldProvenance = claims[33].sharedGoldProvenance;
+    }],
+    [zeldaReward + 'array length mismatch', rows => { rows[1295].Reward = []; }],
+    [zeldaReward + 'array length mismatch', (_, claims) => { claims[5].values.push(structuredClone(claims[5].values[0])); }],
+    [zeldaReward + 'source index or locator mismatch', (_, claims) => { claims[5].values[0].sourceArrayIndex = 1; }]
+  ];
+  for (const [error, value] of [
+    ['object keys', {GoodsType:2,Count:15,Id:0}],
+    ['object keys', {Count:15,GoodsType:2}],
+    ['object number type', {GoodsType:2,Count:'15'}],
+    ['value', {GoodsType:2,Count:16}]
+  ]) {
+    sharedRewardCases.push([zeldaReward + error + ' mismatch at 0', (rows, claims) => {
+      rows[1295].Reward[0] = value;
+      claims[5].values[0].value = value;
+    }]);
+  }
+  for (const [diagnostic, mutate] of sharedRewardCases) {
+    const doc = original(detail), proof = original(sharedRewardProof);
+    mutate(doc.internalReward.records, proof.records);
+    writeFileSync(fixture(detail), pretty(doc));
+    writeFileSync(fixture(sharedRewardProof), pretty(proof));
+    verify([cli], diagnostic === rewardSet ? beforeReward : throughFinal58, diagnostic);
+  }
+  restore(sharedRewardProof);
+  {
+    const doc = original(detail), row = doc.records[0];
+    row.endpointId = 131;
+    delete row.fields.GotSkills_ID;
+    delete row.fields.CompletionConditions;
+    writeFileSync(fixture(detail), pretty(doc));
+    verify([cli], '', 'Fetter internalReward inline ownership overlap');
+  }
+  restore(detail);
+  writeFileSync(fixture(sharedRewardProof), JSON.stringify(original(sharedRewardProof)));
+  verify([cli], throughFinal58, sharedLabel + 'proof bytes mismatch');
+  rmSync(fixture(sharedRewardProof));
+  verify(imported, oldPass);
+  verify([cli], throughFinal58, sharedLabel + 'proof missing');
+  restore(sharedRewardProof);
+  {
+    const text = readFileSync(cli,'utf8'), literal = '05e6c12bcad05ade2b4203e84788c13a16a73fa72107a5d001f02905e7f6e8b7';
+    assert.equal(text.split(literal).length, 2);
+    assert.equal(literal[0], '0');
+    const changed = '1' + literal.slice(1);
+    assert.notEqual(changed, literal);
+    const copiedCli = fixture('tools/validate-hero15-fetter-raw-details.mjs');
+    writeFileSync(copiedCli, text.replace(literal, changed));
+    verify([copiedCli], throughFinal58, sharedLabel + 'frozen tuple digest mismatch');
+    copyFileSync(cli, copiedCli);
   }
 
   const missing=original(detail);delete missing.internalGotSkillsIds;writeFileSync(fixture(detail),pretty(missing));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds section missing or invalid');
