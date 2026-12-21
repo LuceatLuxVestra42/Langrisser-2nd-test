@@ -101273,6 +101273,4646 @@
             "Count": 45
           }
         ]
+      },
+      {
+        "heroId": 99229,
+        "heroInformationId": 99229,
+        "heroFetterSlot": 0,
+        "endpointId": 1136,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1135",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/0",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99229,
+        "heroInformationId": 99229,
+        "heroFetterSlot": 1,
+        "endpointId": 1137,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1136",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/1",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99229,
+        "heroInformationId": 99229,
+        "heroFetterSlot": 2,
+        "endpointId": 1138,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1137",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/2",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99229,
+        "heroInformationId": 99229,
+        "heroFetterSlot": 3,
+        "endpointId": 1139,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1138",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/3",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99229,
+        "heroInformationId": 99229,
+        "heroFetterSlot": 4,
+        "endpointId": 1140,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1139",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/4",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99230,
+        "heroInformationId": 99230,
+        "heroFetterSlot": 0,
+        "endpointId": 1141,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1140",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/5",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99230,
+        "heroInformationId": 99230,
+        "heroFetterSlot": 1,
+        "endpointId": 1142,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1141",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/6",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99230,
+        "heroInformationId": 99230,
+        "heroFetterSlot": 2,
+        "endpointId": 1143,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1142",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/7",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99230,
+        "heroInformationId": 99230,
+        "heroFetterSlot": 3,
+        "endpointId": 1144,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1143",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/8",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99230,
+        "heroInformationId": 99230,
+        "heroFetterSlot": 4,
+        "endpointId": 1145,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1144",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/9",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99231,
+        "heroInformationId": 99231,
+        "heroFetterSlot": 0,
+        "endpointId": 1146,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1145",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/10",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99231,
+        "heroInformationId": 99231,
+        "heroFetterSlot": 1,
+        "endpointId": 1147,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1146",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/11",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99231,
+        "heroInformationId": 99231,
+        "heroFetterSlot": 2,
+        "endpointId": 1148,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1147",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/12",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99231,
+        "heroInformationId": 99231,
+        "heroFetterSlot": 3,
+        "endpointId": 1149,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1148",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/13",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99231,
+        "heroInformationId": 99231,
+        "heroFetterSlot": 4,
+        "endpointId": 1150,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1149",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/14",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99232,
+        "heroInformationId": 99232,
+        "heroFetterSlot": 0,
+        "endpointId": 1151,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1150",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/15",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99232,
+        "heroInformationId": 99232,
+        "heroFetterSlot": 1,
+        "endpointId": 1152,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1151",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/16",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99232,
+        "heroInformationId": 99232,
+        "heroFetterSlot": 2,
+        "endpointId": 1153,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1152",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/17",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99232,
+        "heroInformationId": 99232,
+        "heroFetterSlot": 3,
+        "endpointId": 1154,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1153",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/18",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99232,
+        "heroInformationId": 99232,
+        "heroFetterSlot": 4,
+        "endpointId": 1155,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1154",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/19",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99233,
+        "heroInformationId": 99233,
+        "heroFetterSlot": 0,
+        "endpointId": 1156,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1155",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/20",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99233,
+        "heroInformationId": 99233,
+        "heroFetterSlot": 1,
+        "endpointId": 1157,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1156",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/21",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99233,
+        "heroInformationId": 99233,
+        "heroFetterSlot": 2,
+        "endpointId": 1158,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1157",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/22",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99233,
+        "heroInformationId": 99233,
+        "heroFetterSlot": 3,
+        "endpointId": 1159,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1158",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/23",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99233,
+        "heroInformationId": 99233,
+        "heroFetterSlot": 4,
+        "endpointId": 1160,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1159",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/24",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99234,
+        "heroInformationId": 99234,
+        "heroFetterSlot": 0,
+        "endpointId": 1161,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1160",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/25",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99234,
+        "heroInformationId": 99234,
+        "heroFetterSlot": 1,
+        "endpointId": 1162,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1161",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/26",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99234,
+        "heroInformationId": 99234,
+        "heroFetterSlot": 2,
+        "endpointId": 1163,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1162",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/27",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99234,
+        "heroInformationId": 99234,
+        "heroFetterSlot": 3,
+        "endpointId": 1164,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1163",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/28",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99234,
+        "heroInformationId": 99234,
+        "heroFetterSlot": 4,
+        "endpointId": 1165,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1164",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/29",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99235,
+        "heroInformationId": 99235,
+        "heroFetterSlot": 0,
+        "endpointId": 1166,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1165",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/30",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99235,
+        "heroInformationId": 99235,
+        "heroFetterSlot": 1,
+        "endpointId": 1167,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1166",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/31",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99235,
+        "heroInformationId": 99235,
+        "heroFetterSlot": 2,
+        "endpointId": 1168,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1167",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/32",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99235,
+        "heroInformationId": 99235,
+        "heroFetterSlot": 3,
+        "endpointId": 1169,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1168",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/33",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99235,
+        "heroInformationId": 99235,
+        "heroFetterSlot": 4,
+        "endpointId": 1170,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1169",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/34",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99236,
+        "heroInformationId": 99236,
+        "heroFetterSlot": 0,
+        "endpointId": 1171,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1170",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/35",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99236,
+        "heroInformationId": 99236,
+        "heroFetterSlot": 1,
+        "endpointId": 1172,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1171",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/36",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99236,
+        "heroInformationId": 99236,
+        "heroFetterSlot": 2,
+        "endpointId": 1173,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1172",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/37",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99236,
+        "heroInformationId": 99236,
+        "heroFetterSlot": 3,
+        "endpointId": 1174,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1173",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/38",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99236,
+        "heroInformationId": 99236,
+        "heroFetterSlot": 4,
+        "endpointId": 1175,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1174",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/39",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99237,
+        "heroInformationId": 99237,
+        "heroFetterSlot": 0,
+        "endpointId": 1176,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1175",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/40",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99237,
+        "heroInformationId": 99237,
+        "heroFetterSlot": 1,
+        "endpointId": 1177,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1176",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/41",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99237,
+        "heroInformationId": 99237,
+        "heroFetterSlot": 2,
+        "endpointId": 1178,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1177",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/42",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99237,
+        "heroInformationId": 99237,
+        "heroFetterSlot": 3,
+        "endpointId": 1179,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1178",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/43",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99237,
+        "heroInformationId": 99237,
+        "heroFetterSlot": 4,
+        "endpointId": 1180,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1179",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/44",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99238,
+        "heroInformationId": 99238,
+        "heroFetterSlot": 0,
+        "endpointId": 1181,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1180",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/45",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99238,
+        "heroInformationId": 99238,
+        "heroFetterSlot": 1,
+        "endpointId": 1182,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1181",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/46",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99238,
+        "heroInformationId": 99238,
+        "heroFetterSlot": 2,
+        "endpointId": 1183,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1182",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/47",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99238,
+        "heroInformationId": 99238,
+        "heroFetterSlot": 3,
+        "endpointId": 1184,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1183",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/48",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99238,
+        "heroInformationId": 99238,
+        "heroFetterSlot": 4,
+        "endpointId": 1185,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1184",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/49",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99239,
+        "heroInformationId": 99239,
+        "heroFetterSlot": 0,
+        "endpointId": 1186,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1185",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/50",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99239,
+        "heroInformationId": 99239,
+        "heroFetterSlot": 1,
+        "endpointId": 1187,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1186",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/51",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99239,
+        "heroInformationId": 99239,
+        "heroFetterSlot": 2,
+        "endpointId": 1188,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1187",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/52",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99239,
+        "heroInformationId": 99239,
+        "heroFetterSlot": 3,
+        "endpointId": 1189,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1188",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/53",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99239,
+        "heroInformationId": 99239,
+        "heroFetterSlot": 4,
+        "endpointId": 1190,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1189",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/54",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99240,
+        "heroInformationId": 99240,
+        "heroFetterSlot": 0,
+        "endpointId": 1191,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1190",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/55",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99240,
+        "heroInformationId": 99240,
+        "heroFetterSlot": 1,
+        "endpointId": 1192,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1191",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/56",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99240,
+        "heroInformationId": 99240,
+        "heroFetterSlot": 2,
+        "endpointId": 1193,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1192",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/57",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99240,
+        "heroInformationId": 99240,
+        "heroFetterSlot": 3,
+        "endpointId": 1194,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1193",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/58",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99240,
+        "heroInformationId": 99240,
+        "heroFetterSlot": 4,
+        "endpointId": 1195,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1194",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/59",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99241,
+        "heroInformationId": 99241,
+        "heroFetterSlot": 0,
+        "endpointId": 1196,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1195",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/60",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99241,
+        "heroInformationId": 99241,
+        "heroFetterSlot": 1,
+        "endpointId": 1197,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1196",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/61",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99241,
+        "heroInformationId": 99241,
+        "heroFetterSlot": 2,
+        "endpointId": 1198,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1197",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/62",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99241,
+        "heroInformationId": 99241,
+        "heroFetterSlot": 3,
+        "endpointId": 1199,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1198",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/63",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99241,
+        "heroInformationId": 99241,
+        "heroFetterSlot": 4,
+        "endpointId": 1200,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1199",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/64",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99242,
+        "heroInformationId": 99242,
+        "heroFetterSlot": 0,
+        "endpointId": 1201,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1200",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/65",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99242,
+        "heroInformationId": 99242,
+        "heroFetterSlot": 1,
+        "endpointId": 1202,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1201",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/66",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99242,
+        "heroInformationId": 99242,
+        "heroFetterSlot": 2,
+        "endpointId": 1203,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1202",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/67",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99242,
+        "heroInformationId": 99242,
+        "heroFetterSlot": 3,
+        "endpointId": 1204,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1203",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/68",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99242,
+        "heroInformationId": 99242,
+        "heroFetterSlot": 4,
+        "endpointId": 1205,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1204",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/69",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99243,
+        "heroInformationId": 99243,
+        "heroFetterSlot": 0,
+        "endpointId": 1206,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1205",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/70",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99243,
+        "heroInformationId": 99243,
+        "heroFetterSlot": 1,
+        "endpointId": 1207,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1206",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/71",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99243,
+        "heroInformationId": 99243,
+        "heroFetterSlot": 2,
+        "endpointId": 1208,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1207",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/72",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99243,
+        "heroInformationId": 99243,
+        "heroFetterSlot": 3,
+        "endpointId": 1209,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1208",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/73",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99243,
+        "heroInformationId": 99243,
+        "heroFetterSlot": 4,
+        "endpointId": 1210,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1209",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/74",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99244,
+        "heroInformationId": 99244,
+        "heroFetterSlot": 0,
+        "endpointId": 1211,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1210",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/75",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99244,
+        "heroInformationId": 99244,
+        "heroFetterSlot": 1,
+        "endpointId": 1212,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1211",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/76",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99244,
+        "heroInformationId": 99244,
+        "heroFetterSlot": 2,
+        "endpointId": 1213,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1212",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/77",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99244,
+        "heroInformationId": 99244,
+        "heroFetterSlot": 3,
+        "endpointId": 1214,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1213",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/78",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99244,
+        "heroInformationId": 99244,
+        "heroFetterSlot": 4,
+        "endpointId": 1215,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1214",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/79",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99245,
+        "heroInformationId": 99245,
+        "heroFetterSlot": 0,
+        "endpointId": 1216,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1215",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/80",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99245,
+        "heroInformationId": 99245,
+        "heroFetterSlot": 1,
+        "endpointId": 1217,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1216",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/81",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99245,
+        "heroInformationId": 99245,
+        "heroFetterSlot": 2,
+        "endpointId": 1218,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1217",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/82",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99245,
+        "heroInformationId": 99245,
+        "heroFetterSlot": 3,
+        "endpointId": 1219,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1218",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/83",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99245,
+        "heroInformationId": 99245,
+        "heroFetterSlot": 4,
+        "endpointId": 1220,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1219",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/84",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99246,
+        "heroInformationId": 99246,
+        "heroFetterSlot": 0,
+        "endpointId": 1221,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1220",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/85",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99246,
+        "heroInformationId": 99246,
+        "heroFetterSlot": 1,
+        "endpointId": 1222,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1221",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/86",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99246,
+        "heroInformationId": 99246,
+        "heroFetterSlot": 2,
+        "endpointId": 1223,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1222",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/87",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99246,
+        "heroInformationId": 99246,
+        "heroFetterSlot": 3,
+        "endpointId": 1224,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1223",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/88",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99246,
+        "heroInformationId": 99246,
+        "heroFetterSlot": 4,
+        "endpointId": 1225,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1224",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/89",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99247,
+        "heroInformationId": 99247,
+        "heroFetterSlot": 0,
+        "endpointId": 1226,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1225",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/90",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99247,
+        "heroInformationId": 99247,
+        "heroFetterSlot": 1,
+        "endpointId": 1227,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1226",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/91",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99247,
+        "heroInformationId": 99247,
+        "heroFetterSlot": 2,
+        "endpointId": 1228,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1227",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/92",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99247,
+        "heroInformationId": 99247,
+        "heroFetterSlot": 3,
+        "endpointId": 1229,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1228",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/93",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99247,
+        "heroInformationId": 99247,
+        "heroFetterSlot": 4,
+        "endpointId": 1230,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1229",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/94",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99249,
+        "heroInformationId": 99249,
+        "heroFetterSlot": 0,
+        "endpointId": 1236,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1235",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/95",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99249,
+        "heroInformationId": 99249,
+        "heroFetterSlot": 1,
+        "endpointId": 1237,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1236",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/96",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99249,
+        "heroInformationId": 99249,
+        "heroFetterSlot": 2,
+        "endpointId": 1238,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1237",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/97",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99249,
+        "heroInformationId": 99249,
+        "heroFetterSlot": 3,
+        "endpointId": 1239,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1238",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/98",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99249,
+        "heroInformationId": 99249,
+        "heroFetterSlot": 4,
+        "endpointId": 1240,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1239",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/99",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99250,
+        "heroInformationId": 99250,
+        "heroFetterSlot": 0,
+        "endpointId": 1241,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1240",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/100",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99250,
+        "heroInformationId": 99250,
+        "heroFetterSlot": 1,
+        "endpointId": 1242,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1241",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/101",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99250,
+        "heroInformationId": 99250,
+        "heroFetterSlot": 2,
+        "endpointId": 1243,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1242",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/102",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99250,
+        "heroInformationId": 99250,
+        "heroFetterSlot": 3,
+        "endpointId": 1244,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1243",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/103",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99250,
+        "heroInformationId": 99250,
+        "heroFetterSlot": 4,
+        "endpointId": 1245,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1244",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/104",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99251,
+        "heroInformationId": 99251,
+        "heroFetterSlot": 0,
+        "endpointId": 1246,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1245",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/105",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99251,
+        "heroInformationId": 99251,
+        "heroFetterSlot": 1,
+        "endpointId": 1247,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1246",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/106",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99251,
+        "heroInformationId": 99251,
+        "heroFetterSlot": 2,
+        "endpointId": 1248,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1247",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/107",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99251,
+        "heroInformationId": 99251,
+        "heroFetterSlot": 3,
+        "endpointId": 1249,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1248",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/108",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99251,
+        "heroInformationId": 99251,
+        "heroFetterSlot": 4,
+        "endpointId": 1250,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1249",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/109",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99252,
+        "heroInformationId": 99252,
+        "heroFetterSlot": 0,
+        "endpointId": 1251,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1250",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/110",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99252,
+        "heroInformationId": 99252,
+        "heroFetterSlot": 1,
+        "endpointId": 1252,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1251",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/111",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99252,
+        "heroInformationId": 99252,
+        "heroFetterSlot": 2,
+        "endpointId": 1253,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1252",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/112",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99252,
+        "heroInformationId": 99252,
+        "heroFetterSlot": 3,
+        "endpointId": 1254,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1253",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/113",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99252,
+        "heroInformationId": 99252,
+        "heroFetterSlot": 4,
+        "endpointId": 1255,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1254",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/114",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99253,
+        "heroInformationId": 99253,
+        "heroFetterSlot": 0,
+        "endpointId": 1256,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1255",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/115",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99253,
+        "heroInformationId": 99253,
+        "heroFetterSlot": 1,
+        "endpointId": 1257,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1256",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/116",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99253,
+        "heroInformationId": 99253,
+        "heroFetterSlot": 2,
+        "endpointId": 1258,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1257",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/117",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99253,
+        "heroInformationId": 99253,
+        "heroFetterSlot": 3,
+        "endpointId": 1259,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1258",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/118",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99253,
+        "heroInformationId": 99253,
+        "heroFetterSlot": 4,
+        "endpointId": 1260,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1259",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/119",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99254,
+        "heroInformationId": 99254,
+        "heroFetterSlot": 0,
+        "endpointId": 1261,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1260",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/120",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99254,
+        "heroInformationId": 99254,
+        "heroFetterSlot": 1,
+        "endpointId": 1262,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1261",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/121",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99254,
+        "heroInformationId": 99254,
+        "heroFetterSlot": 2,
+        "endpointId": 1263,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1262",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/122",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99254,
+        "heroInformationId": 99254,
+        "heroFetterSlot": 3,
+        "endpointId": 1264,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1263",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/123",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99254,
+        "heroInformationId": 99254,
+        "heroFetterSlot": 4,
+        "endpointId": 1265,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1264",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/124",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99255,
+        "heroInformationId": 99255,
+        "heroFetterSlot": 0,
+        "endpointId": 1266,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1265",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/125",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99255,
+        "heroInformationId": 99255,
+        "heroFetterSlot": 1,
+        "endpointId": 1267,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1266",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/126",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99255,
+        "heroInformationId": 99255,
+        "heroFetterSlot": 2,
+        "endpointId": 1268,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1267",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/127",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99255,
+        "heroInformationId": 99255,
+        "heroFetterSlot": 3,
+        "endpointId": 1269,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1268",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/128",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99255,
+        "heroInformationId": 99255,
+        "heroFetterSlot": 4,
+        "endpointId": 1270,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1269",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/129",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99256,
+        "heroInformationId": 99256,
+        "heroFetterSlot": 0,
+        "endpointId": 1271,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1270",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/130",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99256,
+        "heroInformationId": 99256,
+        "heroFetterSlot": 1,
+        "endpointId": 1272,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1271",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/131",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99256,
+        "heroInformationId": 99256,
+        "heroFetterSlot": 2,
+        "endpointId": 1273,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1272",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/132",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99256,
+        "heroInformationId": 99256,
+        "heroFetterSlot": 3,
+        "endpointId": 1274,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1273",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/133",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99256,
+        "heroInformationId": 99256,
+        "heroFetterSlot": 4,
+        "endpointId": 1275,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1274",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/134",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99257,
+        "heroInformationId": 99257,
+        "heroFetterSlot": 0,
+        "endpointId": 1276,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1275",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/135",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99257,
+        "heroInformationId": 99257,
+        "heroFetterSlot": 1,
+        "endpointId": 1277,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1276",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/136",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99257,
+        "heroInformationId": 99257,
+        "heroFetterSlot": 2,
+        "endpointId": 1278,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1277",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/137",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99257,
+        "heroInformationId": 99257,
+        "heroFetterSlot": 3,
+        "endpointId": 1279,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1278",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/138",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99257,
+        "heroInformationId": 99257,
+        "heroFetterSlot": 4,
+        "endpointId": 1280,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1279",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/139",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99258,
+        "heroInformationId": 99258,
+        "heroFetterSlot": 0,
+        "endpointId": 1281,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1280",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/140",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99258,
+        "heroInformationId": 99258,
+        "heroFetterSlot": 1,
+        "endpointId": 1282,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1281",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/141",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99258,
+        "heroInformationId": 99258,
+        "heroFetterSlot": 2,
+        "endpointId": 1283,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1282",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/142",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99258,
+        "heroInformationId": 99258,
+        "heroFetterSlot": 3,
+        "endpointId": 1284,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1283",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/143",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99258,
+        "heroInformationId": 99258,
+        "heroFetterSlot": 4,
+        "endpointId": 1285,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1284",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/144",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99259,
+        "heroInformationId": 99259,
+        "heroFetterSlot": 0,
+        "endpointId": 1286,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1285",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/145",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99259,
+        "heroInformationId": 99259,
+        "heroFetterSlot": 1,
+        "endpointId": 1287,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1286",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/146",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99259,
+        "heroInformationId": 99259,
+        "heroFetterSlot": 2,
+        "endpointId": 1288,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1287",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/147",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99259,
+        "heroInformationId": 99259,
+        "heroFetterSlot": 3,
+        "endpointId": 1289,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1288",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/148",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99259,
+        "heroInformationId": 99259,
+        "heroFetterSlot": 4,
+        "endpointId": 1290,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1289",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/149",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99260,
+        "heroInformationId": 99260,
+        "heroFetterSlot": 0,
+        "endpointId": 1291,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1290",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/150",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99260,
+        "heroInformationId": 99260,
+        "heroFetterSlot": 1,
+        "endpointId": 1292,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1291",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/151",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99260,
+        "heroInformationId": 99260,
+        "heroFetterSlot": 2,
+        "endpointId": 1293,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1292",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/152",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99260,
+        "heroInformationId": 99260,
+        "heroFetterSlot": 3,
+        "endpointId": 1294,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1293",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/153",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99260,
+        "heroInformationId": 99260,
+        "heroFetterSlot": 4,
+        "endpointId": 1295,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1294",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/154",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99261,
+        "heroInformationId": 99261,
+        "heroFetterSlot": 0,
+        "endpointId": 1296,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1295",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/155",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99261,
+        "heroInformationId": 99261,
+        "heroFetterSlot": 1,
+        "endpointId": 1297,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1296",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/156",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99261,
+        "heroInformationId": 99261,
+        "heroFetterSlot": 2,
+        "endpointId": 1298,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1297",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/157",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99261,
+        "heroInformationId": 99261,
+        "heroFetterSlot": 3,
+        "endpointId": 1299,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1298",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/158",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99261,
+        "heroInformationId": 99261,
+        "heroFetterSlot": 4,
+        "endpointId": 1300,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1299",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/159",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99262,
+        "heroInformationId": 99262,
+        "heroFetterSlot": 0,
+        "endpointId": 1301,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1300",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/160",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99262,
+        "heroInformationId": 99262,
+        "heroFetterSlot": 1,
+        "endpointId": 1302,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1301",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/161",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99262,
+        "heroInformationId": 99262,
+        "heroFetterSlot": 2,
+        "endpointId": 1303,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1302",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/162",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99262,
+        "heroInformationId": 99262,
+        "heroFetterSlot": 3,
+        "endpointId": 1304,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1303",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/163",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99262,
+        "heroInformationId": 99262,
+        "heroFetterSlot": 4,
+        "endpointId": 1305,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1304",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/164",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99263,
+        "heroInformationId": 99263,
+        "heroFetterSlot": 0,
+        "endpointId": 1306,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1305",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/165",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99263,
+        "heroInformationId": 99263,
+        "heroFetterSlot": 1,
+        "endpointId": 1307,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1306",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/166",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99263,
+        "heroInformationId": 99263,
+        "heroFetterSlot": 2,
+        "endpointId": 1308,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1307",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/167",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99263,
+        "heroInformationId": 99263,
+        "heroFetterSlot": 3,
+        "endpointId": 1309,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1308",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/168",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99263,
+        "heroInformationId": 99263,
+        "heroFetterSlot": 4,
+        "endpointId": 1310,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1309",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/169",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99264,
+        "heroInformationId": 99264,
+        "heroFetterSlot": 0,
+        "endpointId": 1311,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1310",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/170",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99264,
+        "heroInformationId": 99264,
+        "heroFetterSlot": 1,
+        "endpointId": 1312,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1311",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/171",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99264,
+        "heroInformationId": 99264,
+        "heroFetterSlot": 2,
+        "endpointId": 1313,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1312",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/172",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99264,
+        "heroInformationId": 99264,
+        "heroFetterSlot": 3,
+        "endpointId": 1314,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1313",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/173",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99264,
+        "heroInformationId": 99264,
+        "heroFetterSlot": 4,
+        "endpointId": 1315,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1314",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/174",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99265,
+        "heroInformationId": 99265,
+        "heroFetterSlot": 0,
+        "endpointId": 1316,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1315",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/175",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99265,
+        "heroInformationId": 99265,
+        "heroFetterSlot": 1,
+        "endpointId": 1317,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1316",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/176",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99265,
+        "heroInformationId": 99265,
+        "heroFetterSlot": 2,
+        "endpointId": 1318,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1317",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/177",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99265,
+        "heroInformationId": 99265,
+        "heroFetterSlot": 3,
+        "endpointId": 1319,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1318",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/178",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99265,
+        "heroInformationId": 99265,
+        "heroFetterSlot": 4,
+        "endpointId": 1320,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1319",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/179",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99266,
+        "heroInformationId": 99266,
+        "heroFetterSlot": 0,
+        "endpointId": 1321,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1320",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/180",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99266,
+        "heroInformationId": 99266,
+        "heroFetterSlot": 1,
+        "endpointId": 1322,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1321",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/181",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99266,
+        "heroInformationId": 99266,
+        "heroFetterSlot": 2,
+        "endpointId": 1323,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1322",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/182",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99266,
+        "heroInformationId": 99266,
+        "heroFetterSlot": 3,
+        "endpointId": 1324,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1323",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/183",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99266,
+        "heroInformationId": 99266,
+        "heroFetterSlot": 4,
+        "endpointId": 1325,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1324",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/184",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99267,
+        "heroInformationId": 99267,
+        "heroFetterSlot": 0,
+        "endpointId": 1326,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1325",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/185",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99267,
+        "heroInformationId": 99267,
+        "heroFetterSlot": 1,
+        "endpointId": 1327,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1326",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/186",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99267,
+        "heroInformationId": 99267,
+        "heroFetterSlot": 2,
+        "endpointId": 1328,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1327",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/187",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99267,
+        "heroInformationId": 99267,
+        "heroFetterSlot": 3,
+        "endpointId": 1329,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1328",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/188",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99267,
+        "heroInformationId": 99267,
+        "heroFetterSlot": 4,
+        "endpointId": 1330,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1329",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/189",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99268,
+        "heroInformationId": 99268,
+        "heroFetterSlot": 0,
+        "endpointId": 1331,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1330",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/190",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99268,
+        "heroInformationId": 99268,
+        "heroFetterSlot": 1,
+        "endpointId": 1332,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1331",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/191",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99268,
+        "heroInformationId": 99268,
+        "heroFetterSlot": 2,
+        "endpointId": 1333,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1332",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/192",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99268,
+        "heroInformationId": 99268,
+        "heroFetterSlot": 3,
+        "endpointId": 1334,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1333",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/193",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99268,
+        "heroInformationId": 99268,
+        "heroFetterSlot": 4,
+        "endpointId": 1335,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1334",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/194",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99269,
+        "heroInformationId": 99269,
+        "heroFetterSlot": 0,
+        "endpointId": 1336,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1335",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/195",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99269,
+        "heroInformationId": 99269,
+        "heroFetterSlot": 1,
+        "endpointId": 1337,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1336",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/196",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99269,
+        "heroInformationId": 99269,
+        "heroFetterSlot": 2,
+        "endpointId": 1338,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1337",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/197",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99269,
+        "heroInformationId": 99269,
+        "heroFetterSlot": 3,
+        "endpointId": 1339,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1338",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/198",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99269,
+        "heroInformationId": 99269,
+        "heroFetterSlot": 4,
+        "endpointId": 1340,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1339",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/199",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99270,
+        "heroInformationId": 99270,
+        "heroFetterSlot": 0,
+        "endpointId": 1341,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1340",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/200",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99270,
+        "heroInformationId": 99270,
+        "heroFetterSlot": 1,
+        "endpointId": 1342,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1341",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/201",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99270,
+        "heroInformationId": 99270,
+        "heroFetterSlot": 2,
+        "endpointId": 1343,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1342",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/202",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99270,
+        "heroInformationId": 99270,
+        "heroFetterSlot": 3,
+        "endpointId": 1344,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1343",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/203",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99270,
+        "heroInformationId": 99270,
+        "heroFetterSlot": 4,
+        "endpointId": 1345,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1344",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/204",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99271,
+        "heroInformationId": 99271,
+        "heroFetterSlot": 0,
+        "endpointId": 1346,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1345",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/205",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99271,
+        "heroInformationId": 99271,
+        "heroFetterSlot": 1,
+        "endpointId": 1347,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1346",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/206",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99271,
+        "heroInformationId": 99271,
+        "heroFetterSlot": 2,
+        "endpointId": 1348,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1347",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/207",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99271,
+        "heroInformationId": 99271,
+        "heroFetterSlot": 3,
+        "endpointId": 1349,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1348",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/208",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99271,
+        "heroInformationId": 99271,
+        "heroFetterSlot": 4,
+        "endpointId": 1350,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1349",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/209",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99272,
+        "heroInformationId": 99272,
+        "heroFetterSlot": 0,
+        "endpointId": 1351,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1350",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/210",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99272,
+        "heroInformationId": 99272,
+        "heroFetterSlot": 1,
+        "endpointId": 1352,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1351",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/211",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99272,
+        "heroInformationId": 99272,
+        "heroFetterSlot": 2,
+        "endpointId": 1353,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1352",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/212",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99272,
+        "heroInformationId": 99272,
+        "heroFetterSlot": 3,
+        "endpointId": 1354,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1353",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/213",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99272,
+        "heroInformationId": 99272,
+        "heroFetterSlot": 4,
+        "endpointId": 1355,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1354",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/214",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99273,
+        "heroInformationId": 99273,
+        "heroFetterSlot": 0,
+        "endpointId": 1356,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1355",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/215",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99273,
+        "heroInformationId": 99273,
+        "heroFetterSlot": 1,
+        "endpointId": 1357,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1356",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/216",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99273,
+        "heroInformationId": 99273,
+        "heroFetterSlot": 2,
+        "endpointId": 1358,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1357",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/217",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99273,
+        "heroInformationId": 99273,
+        "heroFetterSlot": 3,
+        "endpointId": 1359,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1358",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/218",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99273,
+        "heroInformationId": 99273,
+        "heroFetterSlot": 4,
+        "endpointId": 1360,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1359",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/219",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99274,
+        "heroInformationId": 99274,
+        "heroFetterSlot": 0,
+        "endpointId": 1361,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1360",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/220",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99274,
+        "heroInformationId": 99274,
+        "heroFetterSlot": 1,
+        "endpointId": 1362,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1361",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/221",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99274,
+        "heroInformationId": 99274,
+        "heroFetterSlot": 2,
+        "endpointId": 1363,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1362",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/222",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99274,
+        "heroInformationId": 99274,
+        "heroFetterSlot": 3,
+        "endpointId": 1364,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1363",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/223",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99274,
+        "heroInformationId": 99274,
+        "heroFetterSlot": 4,
+        "endpointId": 1365,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1364",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/224",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99275,
+        "heroInformationId": 99275,
+        "heroFetterSlot": 0,
+        "endpointId": 1366,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1365",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/225",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99275,
+        "heroInformationId": 99275,
+        "heroFetterSlot": 1,
+        "endpointId": 1367,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1366",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/226",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99275,
+        "heroInformationId": 99275,
+        "heroFetterSlot": 2,
+        "endpointId": 1368,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1367",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/227",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99275,
+        "heroInformationId": 99275,
+        "heroFetterSlot": 3,
+        "endpointId": 1369,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1368",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/228",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99275,
+        "heroInformationId": 99275,
+        "heroFetterSlot": 4,
+        "endpointId": 1370,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1369",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/229",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99276,
+        "heroInformationId": 99276,
+        "heroFetterSlot": 0,
+        "endpointId": 1371,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1370",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/230",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99276,
+        "heroInformationId": 99276,
+        "heroFetterSlot": 1,
+        "endpointId": 1372,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1371",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/231",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99276,
+        "heroInformationId": 99276,
+        "heroFetterSlot": 2,
+        "endpointId": 1373,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1372",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/232",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99276,
+        "heroInformationId": 99276,
+        "heroFetterSlot": 3,
+        "endpointId": 1374,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1373",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/233",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99276,
+        "heroInformationId": 99276,
+        "heroFetterSlot": 4,
+        "endpointId": 1375,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1374",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/234",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99277,
+        "heroInformationId": 99277,
+        "heroFetterSlot": 0,
+        "endpointId": 1376,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1375",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/235",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99277,
+        "heroInformationId": 99277,
+        "heroFetterSlot": 1,
+        "endpointId": 1377,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1376",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/236",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99277,
+        "heroInformationId": 99277,
+        "heroFetterSlot": 2,
+        "endpointId": 1378,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1377",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/237",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99277,
+        "heroInformationId": 99277,
+        "heroFetterSlot": 3,
+        "endpointId": 1379,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1378",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/238",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99277,
+        "heroInformationId": 99277,
+        "heroFetterSlot": 4,
+        "endpointId": 1380,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1379",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/239",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99278,
+        "heroInformationId": 99278,
+        "heroFetterSlot": 0,
+        "endpointId": 1381,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1380",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/240",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99278,
+        "heroInformationId": 99278,
+        "heroFetterSlot": 1,
+        "endpointId": 1382,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1381",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/241",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99278,
+        "heroInformationId": 99278,
+        "heroFetterSlot": 2,
+        "endpointId": 1383,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1382",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/242",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99278,
+        "heroInformationId": 99278,
+        "heroFetterSlot": 3,
+        "endpointId": 1384,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1383",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/243",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99278,
+        "heroInformationId": 99278,
+        "heroFetterSlot": 4,
+        "endpointId": 1385,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1384",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/244",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99279,
+        "heroInformationId": 99279,
+        "heroFetterSlot": 0,
+        "endpointId": 1386,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1385",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/245",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99279,
+        "heroInformationId": 99279,
+        "heroFetterSlot": 1,
+        "endpointId": 1387,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1386",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/246",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99279,
+        "heroInformationId": 99279,
+        "heroFetterSlot": 2,
+        "endpointId": 1388,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1387",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/247",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99279,
+        "heroInformationId": 99279,
+        "heroFetterSlot": 3,
+        "endpointId": 1389,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1388",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/248",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99279,
+        "heroInformationId": 99279,
+        "heroFetterSlot": 4,
+        "endpointId": 1390,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1389",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/249",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99280,
+        "heroInformationId": 99280,
+        "heroFetterSlot": 0,
+        "endpointId": 1391,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1390",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/250",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99280,
+        "heroInformationId": 99280,
+        "heroFetterSlot": 1,
+        "endpointId": 1392,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1391",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/251",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99280,
+        "heroInformationId": 99280,
+        "heroFetterSlot": 2,
+        "endpointId": 1393,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1392",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/252",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99280,
+        "heroInformationId": 99280,
+        "heroFetterSlot": 3,
+        "endpointId": 1394,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1393",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/253",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99280,
+        "heroInformationId": 99280,
+        "heroFetterSlot": 4,
+        "endpointId": 1395,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1394",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/254",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99281,
+        "heroInformationId": 99281,
+        "heroFetterSlot": 0,
+        "endpointId": 1396,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1395",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/255",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99281,
+        "heroInformationId": 99281,
+        "heroFetterSlot": 1,
+        "endpointId": 1397,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1396",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/256",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99281,
+        "heroInformationId": 99281,
+        "heroFetterSlot": 2,
+        "endpointId": 1398,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1397",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/257",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99281,
+        "heroInformationId": 99281,
+        "heroFetterSlot": 3,
+        "endpointId": 1399,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1398",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/258",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99281,
+        "heroInformationId": 99281,
+        "heroFetterSlot": 4,
+        "endpointId": 1400,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1399",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/259",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99282,
+        "heroInformationId": 99282,
+        "heroFetterSlot": 0,
+        "endpointId": 1401,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1400",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/260",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99282,
+        "heroInformationId": 99282,
+        "heroFetterSlot": 1,
+        "endpointId": 1402,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1401",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/261",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99282,
+        "heroInformationId": 99282,
+        "heroFetterSlot": 2,
+        "endpointId": 1403,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1402",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/262",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99282,
+        "heroInformationId": 99282,
+        "heroFetterSlot": 3,
+        "endpointId": 1404,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1403",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/263",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99282,
+        "heroInformationId": 99282,
+        "heroFetterSlot": 4,
+        "endpointId": 1405,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1404",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/264",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99283,
+        "heroInformationId": 99283,
+        "heroFetterSlot": 0,
+        "endpointId": 1406,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1405",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/265",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99283,
+        "heroInformationId": 99283,
+        "heroFetterSlot": 1,
+        "endpointId": 1407,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1406",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/266",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99283,
+        "heroInformationId": 99283,
+        "heroFetterSlot": 2,
+        "endpointId": 1408,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1407",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/267",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99283,
+        "heroInformationId": 99283,
+        "heroFetterSlot": 3,
+        "endpointId": 1409,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1408",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/268",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99283,
+        "heroInformationId": 99283,
+        "heroFetterSlot": 4,
+        "endpointId": 1410,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1409",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/269",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99284,
+        "heroInformationId": 99284,
+        "heroFetterSlot": 0,
+        "endpointId": 1411,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1410",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/270",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99284,
+        "heroInformationId": 99284,
+        "heroFetterSlot": 1,
+        "endpointId": 1412,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1411",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/271",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99284,
+        "heroInformationId": 99284,
+        "heroFetterSlot": 2,
+        "endpointId": 1413,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1412",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/272",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99284,
+        "heroInformationId": 99284,
+        "heroFetterSlot": 3,
+        "endpointId": 1414,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1413",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/273",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99284,
+        "heroInformationId": 99284,
+        "heroFetterSlot": 4,
+        "endpointId": 1415,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1414",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/274",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99285,
+        "heroInformationId": 99285,
+        "heroFetterSlot": 0,
+        "endpointId": 1416,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1415",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/275",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99285,
+        "heroInformationId": 99285,
+        "heroFetterSlot": 1,
+        "endpointId": 1417,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1416",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/276",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99285,
+        "heroInformationId": 99285,
+        "heroFetterSlot": 2,
+        "endpointId": 1418,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1417",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/277",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99285,
+        "heroInformationId": 99285,
+        "heroFetterSlot": 3,
+        "endpointId": 1419,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1418",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/278",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99285,
+        "heroInformationId": 99285,
+        "heroFetterSlot": 4,
+        "endpointId": 1420,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1419",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/279",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99286,
+        "heroInformationId": 99286,
+        "heroFetterSlot": 0,
+        "endpointId": 1421,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1420",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/280",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99286,
+        "heroInformationId": 99286,
+        "heroFetterSlot": 1,
+        "endpointId": 1422,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1421",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/281",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99286,
+        "heroInformationId": 99286,
+        "heroFetterSlot": 2,
+        "endpointId": 1423,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1422",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/282",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99286,
+        "heroInformationId": 99286,
+        "heroFetterSlot": 3,
+        "endpointId": 1424,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1423",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/283",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99286,
+        "heroInformationId": 99286,
+        "heroFetterSlot": 4,
+        "endpointId": 1425,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1424",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/284",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
+      },
+      {
+        "heroId": 99287,
+        "heroInformationId": 99287,
+        "heroFetterSlot": 0,
+        "endpointId": 1426,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1425",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/285",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99287,
+        "heroInformationId": 99287,
+        "heroFetterSlot": 1,
+        "endpointId": 1427,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1426",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/286",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 99287,
+        "heroInformationId": 99287,
+        "heroFetterSlot": 2,
+        "endpointId": 1428,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1427",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/287",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99287,
+        "heroInformationId": 99287,
+        "heroFetterSlot": 3,
+        "endpointId": 1429,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1428",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/288",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 99287,
+        "heroInformationId": 99287,
+        "heroFetterSlot": 4,
+        "endpointId": 1430,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/1429",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-reward-raw.v1.json#/records/289",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
       }
     ]
   }
