@@ -67,7 +67,8 @@ const thirdCompletionProof='evidence/source/bonds/hero99163-to-99227-third65-fet
 const finalCompletionProof='evidence/source/bonds/hero99229-to-99287-final58-fetter-1-5-completion-conditions-raw.v1.json';
 const lanceCompletionProof = 'evidence/source/bonds/hero16-fetter-1-5-completion-conditions-raw.v1.json';
 const sharedCompletionProof = 'evidence/source/bonds/hero1-to-99248-shared7-fetter-1-5-completion-conditions-raw.v1.json';
-const input = [lanceCompletionProof, sharedCompletionProof, finalCompletionProof, thirdCompletionProof, nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
+const rewardProof = 'evidence/source/bonds/hero3-4-5-7-9-fetter-1-5-reward-raw.v1.json';
+const input = [rewardProof, lanceCompletionProof, sharedCompletionProof, finalCompletionProof, thirdCompletionProof, nextCompletionProof, batchCompletionProof, completionProof, lance45Proof, shared45Proof, skillRelations, tail45Proof, third45Proof, second45Proof, batch45Proof, got45Proof, lanceGotProof, lanceGoldProof, sharedFinalProof, sharedGotProof, gotProof,
   hero4Gold, fourGold, fiftyGold, secondGold, thirdGold13, fourthGold13, fifthGold13, finalGold13, sharedGold13, excerpt,
   ...[hero99270Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
   ...[hero99220Source].filter(x=>![...extra,...batchExtra,...thirdExtra,...fourthExtra,...fifthExtra].includes(x)),
@@ -110,7 +111,7 @@ const hero4Pass = 'Hero 4 Fetter 1–3 internal LevelUpGold: PASS (3 Fetter endp
 const pretty = data => JSON.stringify(data, null, 2) + '\n';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const original = path => JSON.parse(readFileSync(path, 'utf8'));
-const {internalLevelUpGold, internalGotSkillsIds, internalCompletionConditions, ...legacy} = original(detail);
+const {internalLevelUpGold, internalGotSkillsIds, internalCompletionConditions, internalReward, ...legacy} = original(detail);
 assert.equal(Buffer.byteLength(pretty(legacy)), 29088);
 assert.equal(sha(pretty(legacy)), 'd89c962ac5b805accb1f75dc7a715f90300405ac78bc90420341ef45934bbae9');
 assert.equal(sha(JSON.stringify(legacy.records)), '4fb44bfda16a15bfd61d2c32817d215b8fc952ed7e1544b6bc1ac8e6a38c4872');
@@ -189,8 +190,10 @@ try {
   const beforeSharedCompletion = completionPrefix+pilotCompletionPass+batchCompletionPass+nextCompletionPass+thirdCompletionPass+finalCompletionPass;
   const sharedCompletionPass = 'Shared 7 Fetter 1–5 internal CompletionConditions: PASS (35 arrays; 59 ordered objects; 24 Mission references; no publication)\n';
   const beforeLanceCompletion = beforeSharedCompletion + sharedCompletionPass;
-  verify([cli], beforeLanceCompletion +
-    'Hero 16 Fetter 1–5 internal CompletionConditions: PASS (5 arrays; 9 ordered objects; 4 Mission references; no publication)\n');
+  const beforeReward = beforeLanceCompletion +
+    'Hero 16 Fetter 1–5 internal CompletionConditions: PASS (5 arrays; 9 ordered objects; 4 Mission references; no publication)\n';
+  verify([cli], beforeReward +
+    'Heroes 3/4/5/7/9 Fetter 1–5 internal Reward: PASS (25 arrays; 25 raw objects; no publication)\n');
   rmSync(fixture(gold));
   verify(imported, oldPass);
   verify([cli], oldPass, 'Missing LevelUpGold evidence');
@@ -1022,6 +1025,92 @@ try {
   verify(imported,oldPass);
   verify([cli],beforeLanceCompletion,'Hero 16 Fetter 1–5 internal CompletionConditions proof missing');
   restore(lanceCompletionProof);
+
+  // Each Reward mutation starts from the original owner and the original proof.
+  const rewardSet = 'Fetter internalReward endpoint set or order mismatch';
+  const rewardPrefix = 'Hero 3 Fetter 6 Reward ';
+  const rewardCases = [
+    [rewardSet, rows => rows.pop()],
+    [rewardSet, rows => { rows[1] = structuredClone(rows[0]); }],
+    [rewardSet, rows => { [rows[0],rows[1]] = [rows[1],rows[0]]; }],
+    [rewardSet, (_,claims) => { [claims[0],claims[1]] = [claims[1],claims[0]]; }],
+    [rewardSet, rows => {
+      Object.assign(rows[0], {heroId:6, heroInformationId:6, endpointId:21,
+        sourceRecordLocator:'data/configdata/ConfigDataHeroFetterInfo.json#/20'});
+      assert.equal(new Set(rows.map(r => r.endpointId)).size, 25);
+    }],
+    [rewardPrefix + 'FK evidence attribution mismatch', (_,claims) => {
+      const fk = claims[0].heroInfoProvenance.split('#')[0];
+      assert.equal(claims[0].heroInfoProvenance, fk + '#/heroInfo/0');
+      assert.equal(claims[5].heroInfoProvenance, fk + '#/heroInfo/1');
+      assert.deepEqual(original(fk).heroInfo.slice(0,2).map(h => [h.ID,h.recordIndex,h.HeroInformation_ID]), [[3,2,3],[4,3,4]]);
+      claims[0].heroInfoProvenance = claims[5].heroInfoProvenance;
+    }],
+    [rewardPrefix + 'FK evidence attribution mismatch', (_,claims) => {
+      claims[0].fetterReferenceLocator = claims[1].fetterReferenceLocator;
+    }],
+    [rewardPrefix + 'source index or locator mismatch', (_,claims) => { claims[0].values[0].sourceArrayIndex = 1; }],
+    [rewardPrefix + 'source index or locator mismatch', (_,claims) => {
+      claims[0].values[0].sourceLocator = claims[1].values[0].sourceLocator;
+    }],
+    [rewardPrefix + 'array length mismatch', rows => rows[0].Reward.pop()],
+    [rewardPrefix + 'array length mismatch', (_,claims) => claims[0].values.push(structuredClone(claims[0].values[0]))],
+  ];
+  for (const [i,id,physical] of [[1,7,6],[5,11,10]]) {
+    rewardCases.push([rewardPrefix + 'frozen physical row mismatch', (rows,claims) => {
+      assert.deepEqual(rows[0].Reward, rows[i].Reward);
+      assert.equal(claims[i].endpointId, id);
+      assert.equal(claims[i].sourceRecordLocator, 'data/configdata/ConfigDataHeroFetterInfo.json#/' + physical);
+      claims[0].sourceRecordLocator = claims[i].sourceRecordLocator;
+    }]);
+    rewardCases.push([rewardPrefix + 'owner attribution mismatch', rows => {
+      assert.deepEqual(rows[0].Reward, rows[i].Reward);
+      assert.equal(rows[i].provenance, rewardProof + '#/records/' + i);
+      rows[0].provenance = rows[i].provenance;
+    }]);
+  }
+  for (const [error,value] of [
+    ['object keys', {GoodsType:2,Count:15,Id:0}],
+    ['object keys', {Count:15,GoodsType:2}],
+    ['object number type', {GoodsType:2,Count:'15'}],
+    ['value', {GoodsType:2,Count:16}],
+  ]) {
+    rewardCases.push([rewardPrefix + error + ' mismatch at 0', (rows,claims) => {
+      rows[0].Reward[0] = value;
+      claims[0].values[0].value = value;
+    }]);
+  }
+  for (const [diagnostic,mutate] of rewardCases) {
+    const d = original(detail), e = original(rewardProof);
+    mutate(d.internalReward.records, e.records);
+    writeFileSync(fixture(detail), pretty(d));
+    writeFileSync(fixture(rewardProof), pretty(e));
+    verify([cli], beforeReward, diagnostic);
+  }
+  restore(rewardProof);
+  {
+    const d = original(detail), row = d.records[0];
+    row.endpointId = 6;
+    delete row.fields.GotSkills_ID;
+    delete row.fields.CompletionConditions;
+    assert.deepEqual(row.fields.Reward, d.internalReward.records[0].Reward);
+    writeFileSync(fixture(detail), pretty(d));
+    verify([cli], '', 'Fetter internalReward inline ownership overlap');
+  }
+  {
+    const d = original(detail);
+    delete d.internalReward;
+    writeFileSync(fixture(detail), pretty(d));
+    verify(imported, oldPass);
+    verify([cli], beforeReward, 'Fetter internalReward section missing or invalid');
+  }
+  restore(detail);
+  writeFileSync(fixture(rewardProof), JSON.stringify(original(rewardProof)));
+  verify([cli], beforeReward, 'Fetter internalReward proof bytes mismatch');
+  rmSync(fixture(rewardProof));
+  verify(imported, oldPass);
+  verify([cli], beforeReward, 'Fetter internalReward proof missing');
+  restore(rewardProof);
 
   const missing=original(detail);delete missing.internalGotSkillsIds;writeFileSync(fixture(detail),pretty(missing));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds section missing or invalid');
   restore(detail);rmSync(fixture(gotProof));verify(imported,oldPass);verify([cli],baseOutput,'Fetter internalGotSkillsIds proof missing');restore(gotProof);
