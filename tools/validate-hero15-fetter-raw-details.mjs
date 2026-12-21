@@ -2073,6 +2073,76 @@ async function validateSharedReward(rows) {
   check(hashBytes(bytes) === 'f898bfdddf16b82acdc8e04d46cda8ec0ca41f5aa4eb7e7f8af3f65841bad928', label + 'proof bytes mismatch');
 }
 
+const lanceRewardProof = 'evidence/source/bonds/hero16-fetter-1-5-reward-raw.v1.json';
+// Frozen HeroInfo, Information, slot, Fetter, Gold pointers, value and reverse slot.
+const lanceRewardTuples = [
+  [16,15,16,15,0,71,70,"evidence/source/bonds/hero16-fetter-gold.v1.json#/hero","evidence/source/bonds/hero16-fetter-gold.v1.json#/information","data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroFetters_ID/0","evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/0","data/configdata/ConfigDataHeroFetterInfo.json#/70/Reward/0",[{"GoodsType":2,"Count":15}],[[16,15,0]]],
+  [16,15,16,15,1,72,71,"evidence/source/bonds/hero16-fetter-gold.v1.json#/hero","evidence/source/bonds/hero16-fetter-gold.v1.json#/information","data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroFetters_ID/1","evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/1","data/configdata/ConfigDataHeroFetterInfo.json#/71/Reward/0",[{"GoodsType":2,"Count":15}],[[16,15,1]]],
+  [16,15,16,15,2,73,72,"evidence/source/bonds/hero16-fetter-gold.v1.json#/hero","evidence/source/bonds/hero16-fetter-gold.v1.json#/information","data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroFetters_ID/2","evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/2","data/configdata/ConfigDataHeroFetterInfo.json#/72/Reward/0",[{"GoodsType":2,"Count":30}],[[16,15,2]]],
+  [16,15,16,15,3,74,73,"evidence/source/bonds/hero16-fetter-gold.v1.json#/hero","evidence/source/bonds/hero16-fetter-gold.v1.json#/information","data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroFetters_ID/3","evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/3","data/configdata/ConfigDataHeroFetterInfo.json#/73/Reward/0",[{"GoodsType":2,"Count":30}],[[16,15,3]]],
+  [16,15,16,15,4,75,74,"evidence/source/bonds/hero16-fetter-gold.v1.json#/hero","evidence/source/bonds/hero16-fetter-gold.v1.json#/information","data/configdata/ConfigDataHeroInformationInfo.json#/15/HeroFetters_ID/4","evidence/source/bonds/hero16-fetter-gold.v1.json#/endpoints/4","data/configdata/ConfigDataHeroFetterInfo.json#/74/Reward/0",[{"GoodsType":2,"Count":45}],[[16,15,4]]]
+];
+
+async function validateLanceReward(doc, rows) {
+  const label = 'Hero 16 Fetter 1–5 internal Reward ';
+  const bytes = await readFile(lanceRewardProof).catch(error => {
+    if (error.code === 'ENOENT') throw Error(label + 'proof missing');
+    throw error;
+  });
+  const proof = uniqueJson(bytes.toString('utf8'), label + 'proof');
+  exact(Object.keys(proof), [...Object.keys(rewardHeader), 'records'], label + 'proof keys mismatch');
+  const {records, ...header} = proof;
+  exact(header, rewardHeader, label + 'source pins mismatch');
+  exact(Array.isArray(records) && records.map(r => [r?.heroId,r?.heroFetterSlot,r?.endpointId]),
+    lanceRewardTuples.map(t => [t[0],t[4],t[5]]), label + 'claim set or order mismatch');
+  for (const [,,,,slot,id] of lanceRewardTuples) {
+    const prefix = 'Hero 16 Fetter ' + id + ' Reward ';
+    exact(Object.keys(rows[slot]), ['heroId','heroInformationId','heroFetterSlot','endpointId','endpointNamespace',
+      'sourceRecordLocator','sourceField','provenance','Reward'], prefix + 'row keys mismatch');
+    exact(Object.keys(records[slot]), ['heroId','heroInfoProvenance','heroInformationProvenance','heroInformationId',
+      'heroInformationRecordIndex','heroFetterSlot','fetterReferenceLocator','goldEndpointProvenance',
+      'endpointId','endpointNamespace','sourceRecordLocator','sourceField','values'], prefix + 'claim keys mismatch');
+  }
+  const goldBytes = await readFile(lanceGoldProof);
+  check(hashBytes(goldBytes) === 'c397b22fdec64a9b46ba366cf50449a8a8f67f45d6585c3736505612e2e1472b',
+    label + 'gold evidence bytes mismatch');
+  const {hero, information, endpoints} = JSON.parse(goldBytes);
+  const namespace = 'ConfigDataHeroFetterInfo.ID';
+  for (const [heroId,heroRow,infoId,infoRow,slot,id,physical,heroPtr,infoPtr,slotLoc,goldPtr,valueLoc,reward,refs] of lanceRewardTuples) {
+    const row = rows[slot], claim = records[slot], inline = doc.records[5 + slot], anchor = endpoints[slot];
+    const prefix = 'Hero 16 Fetter ' + id + ' Reward ';
+    const locator = 'data/configdata/ConfigDataHeroFetterInfo.json#/' + physical;
+    exact([hero.locator,hero.fields.ID,hero.fields.HeroInformation_ID,information.locator,information.fields.ID,
+      information.fields.HeroFetters_ID[slot],claim.heroInfoProvenance,claim.heroInformationProvenance,
+      claim.heroInformationId,claim.heroInformationRecordIndex,claim.fetterReferenceLocator,refs],
+      ['#/' + heroRow,heroId,infoId,'#/' + infoRow,infoId,id,heroPtr,infoPtr,infoId,infoRow,slotLoc,[[infoId,infoRow,slot]]],
+      prefix + 'FK evidence attribution mismatch');
+    check(row.heroInformationId === information.fields.ID, prefix + 'canonical HeroInformation attribution mismatch');
+    exact([claim.goldEndpointProvenance,anchor.ID,anchor.kind,anchor.endpointNamespace,anchor.recordLocator,
+      inline.heroId,inline.endpointId,inline.endpointNamespace,inline.sourceRecordLocator,inline.provenance],
+      [goldPtr,id,'FETTER',namespace,locator,heroId,id,namespace,locator,goldPtr], prefix + 'Gold record attribution mismatch');
+    check(row.sourceRecordLocator === locator && claim.sourceRecordLocator === locator, prefix + 'frozen physical row mismatch');
+    for (const item of [row, claim]) {
+      exact([item.endpointNamespace,item.sourceField], [namespace,'ConfigDataHeroFetterInfo.Reward'], prefix + 'owner attribution mismatch');
+    }
+    check(row.provenance === lanceRewardProof + '#/records/' + slot, prefix + 'owner attribution mismatch');
+    check([row.Reward, claim.values].every(a => Array.isArray(a) && a.length === 1), prefix + 'array length mismatch');
+    const entry = claim.values[0];
+    exact(Object.keys(entry ?? {}), ['sourceArrayIndex','sourceLocator','value'], prefix + 'value keys mismatch');
+    exact([entry.sourceArrayIndex,entry.sourceLocator], [0,valueLoc], prefix + 'source index or locator mismatch');
+    for (const value of [row.Reward[0],entry.value]) {
+      exact(Object.keys(value ?? {}), ['GoodsType','Count'], prefix + 'object keys mismatch at 0');
+      check(Number.isInteger(value.GoodsType) && Number.isInteger(value.Count), prefix + 'object number type mismatch at 0');
+      exact(value, reward[0], prefix + 'value mismatch at 0');
+    }
+  }
+  const packed = JSON.stringify(lanceRewardTuples);
+  check(Buffer.byteLength(packed) === 1916 &&
+    hashBytes(packed) === 'ec0caf52fa704c5d178d6600e48cda8f2678b700b22149ced4fe656c88144536',
+    label + 'frozen tuple digest mismatch');
+  check(hashBytes(bytes) === '398c1f883070e96ee2347976192bf1481bb1062b125dcdb1ffeda11e44bd5d9e', label + 'proof bytes mismatch');
+}
+
 async function validateReward(doc, ownerBytes, authenticated) {
   const fk = authenticated.fk;
   const label = 'Fetter internalReward ';
@@ -2081,7 +2151,7 @@ async function validateReward(doc, ownerBytes, authenticated) {
   exact(Object.keys(section), ['schemaVersion', 'records'], label + 'section keys mismatch');
   const endpoints = rewardTuples.map(([hero,,,,,slot,id]) => [hero,slot,id]);
   const allEndpoints = endpoints.concat(first65RewardTuples.map(z => [z[0],z[4],z[5]]),second65RewardTuples.map(z => [z[0],z[4],z[5]]),third65RewardTuples.map(z => [z[0],z[4],z[5]]),final58RewardTuples.map(z => [z[0],z[4],z[5]]),
-    sharedRewardTuples.map(t => [t[0],t[6],t[7]]));
+    sharedRewardTuples.map(t => [t[0],t[6],t[7]]), lanceRewardTuples.map(t => [t[0],t[4],t[5]]));
   exact(section.records.map(r => [r?.heroId,r?.heroFetterSlot,r?.endpointId]),allEndpoints,label + 'endpoint set or order mismatch');
   function checkOrder(rows) {
     check(Array.isArray(rows), label + 'endpoint set or order mismatch');
@@ -2154,9 +2224,15 @@ async function validateReward(doc, ownerBytes, authenticated) {
     hashBytes(beforeShared) === '20e55b586c1d248252f27f040e3358e2d86dcdd2071a8e4505fcf36eb4f59a65',
     label + 'final 58 owner bytes mismatch');
   await validateSharedReward(section.records.slice(1290,1325));
-  check(ownerBytes.equals(Buffer.from(pretty(doc))) &&
-    hashBytes(ownerBytes) === '3cb0e7b462adfc739bea07514da5e276f8afe4c46b198e8d711ea9ac3f92888d', label + 'whole owner bytes mismatch');
+  const beforeLance = pretty({...doc, internalReward:{schemaVersion:1, records:section.records.slice(0,1325)}});
+  check(Buffer.byteLength(beforeLance) === 3422474 &&
+    hashBytes(beforeLance) === '3cb0e7b462adfc739bea07514da5e276f8afe4c46b198e8d711ea9ac3f92888d',
+    label + 'shared 7 owner bytes mismatch');
   console.log('Shared 7 Fetter 1–5 internal Reward: PASS (35 arrays; 35 raw objects; no publication)');
+  await validateLanceReward(doc, section.records.slice(1325,1330));
+  check(ownerBytes.equals(Buffer.from(pretty(doc))) &&
+    hashBytes(ownerBytes) === 'def0eee3cc1a81f91d402b66a6da699e766a089d875122298d996a3b5d1ec609', label + 'whole owner bytes mismatch');
+  console.log('Hero 16 Fetter 1–5 internal Reward: PASS (5 arrays; 5 raw objects; no publication)');
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {

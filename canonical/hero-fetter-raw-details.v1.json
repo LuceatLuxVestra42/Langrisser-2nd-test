@@ -106473,6 +106473,86 @@
             "Count": 45
           }
         ]
+      },
+      {
+        "heroId": 16,
+        "heroInformationId": 16,
+        "heroFetterSlot": 0,
+        "endpointId": 71,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/70",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero16-fetter-1-5-reward-raw.v1.json#/records/0",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 16,
+        "heroInformationId": 16,
+        "heroFetterSlot": 1,
+        "endpointId": 72,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/71",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero16-fetter-1-5-reward-raw.v1.json#/records/1",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 15
+          }
+        ]
+      },
+      {
+        "heroId": 16,
+        "heroInformationId": 16,
+        "heroFetterSlot": 2,
+        "endpointId": 73,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/72",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero16-fetter-1-5-reward-raw.v1.json#/records/2",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 16,
+        "heroInformationId": 16,
+        "heroFetterSlot": 3,
+        "endpointId": 74,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/73",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero16-fetter-1-5-reward-raw.v1.json#/records/3",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 30
+          }
+        ]
+      },
+      {
+        "heroId": 16,
+        "heroInformationId": 16,
+        "heroFetterSlot": 4,
+        "endpointId": 75,
+        "endpointNamespace": "ConfigDataHeroFetterInfo.ID",
+        "sourceRecordLocator": "data/configdata/ConfigDataHeroFetterInfo.json#/74",
+        "sourceField": "ConfigDataHeroFetterInfo.Reward",
+        "provenance": "evidence/source/bonds/hero16-fetter-1-5-reward-raw.v1.json#/records/4",
+        "Reward": [
+          {
+            "GoodsType": 2,
+            "Count": 45
+          }
+        ]
       }
     ]
   }
