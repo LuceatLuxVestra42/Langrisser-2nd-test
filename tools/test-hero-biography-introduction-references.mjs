@@ -44,10 +44,12 @@ assert.throws(() => validateBiographyReferences(wrongJoin), {
   message: 'Hero 7 HeroInformation_ID attribution mismatch',
 });
 
+// The former boundary at Hero 16 now has two admitted neighbours, 15 and 17.
+// Both replacements must still fail the exact owner order check.
 for (const replacement of [15, 17]) {
   const wrongBoundary = structuredClone(baseline);
-  assert.equal(wrongBoundary.owner.records.at(-1).heroId, 16);
-  wrongBoundary.owner.records.at(-1).heroId = replacement;
+  assert.equal(wrongBoundary.owner.records[14].heroId, 16);
+  wrongBoundary.owner.records[14].heroId = replacement;
   assert.throws(() => validateBiographyReferences(wrongBoundary), error =>
     error.code === 'ERR_ASSERTION' && error.message.split('\n')[0] === 'Biography owner Hero order mismatch');
 }
@@ -57,4 +59,56 @@ wrongPilot.evidence.records[4].heroInfo.fields.HeroInformation_ID = 7;
 assert.throws(() => validateBiographyReferences(wrongPilot), {
   message: 'Hero 6 HeroInformation_ID attribution mismatch',
 });
-console.log('Hero biography introduction reference tests: PASS (15 Heroes, attribution, chapter and owner boundaries)');
+
+assert.equal(baseline.owner.records.length, 20);
+assert.deepEqual(baseline.owner.records.slice(15).map(row => row.biographyId), [1700, 1800, 1900, 2000, 2100]);
+assert.equal(baseline.thirdEvidence.records.flatMap(record => record.biographies).length, 30);
+
+function rejectThird(message, mutate) {
+  const input = structuredClone(baseline);
+  mutate(input.owner.records, input.thirdEvidence.records);
+  assert.throws(() => validateBiographyReferences(input), error => error.message.split('\n')[0] === message);
+}
+
+rejectThird('Hero 17 biography ID attribution mismatch', (rows, evidence) => {
+  assert.equal(evidence[1].biographies[0].fields.Title, '英雄简介');
+  rows[15].biographyId = 1800;
+});
+rejectThird('Hero 17 HeroInformation_ID attribution mismatch', (rows, [hero17, hero18]) => {
+  hero17.heroInfo.fields.HeroInformation_ID = hero18.heroInfo.fields.HeroInformation_ID;
+  hero17.information = structuredClone(hero18.information);
+  hero17.biographies = structuredClone(hero18.biographies);
+  rows[15].heroInformationId = rows[16].heroInformationId;
+  rows[15].biographyId = rows[16].biographyId;
+  assert.equal(rows[15].heroId, 17);
+});
+rejectThird('Hero 17 biography Title discriminator mismatch', (rows, evidence) => {
+  const row = rows[15];
+  assert.deepEqual(evidence[0].biographies[1].fields, { ID: 1701, Title: '英雄传记·一' });
+  row.biographySourceArrayIndex = 1;
+  row.biographyId = 1701;
+  const root = 'evidence/source/configdata/hero-biography-introduction-references-17-21.v1.json#/records/0';
+  row.provenance.biographyArrayElement = root + '/information/fields/HeroBiographies_ID/1';
+  row.provenance.biographyId = root + '/biographies/1/fields/ID';
+  row.provenance.title = root + '/biographies/1/fields/Title';
+});
+rejectThird('Hero 17 biography physical row mismatch', (_, [hero17, hero18]) => {
+  assert.equal(hero17.biographies[0].recordIndex, 102);
+  assert.equal(hero18.biographies[0].recordIndex, 108);
+  hero17.biographies[0].recordIndex = hero18.biographies[0].recordIndex;
+});
+rejectThird('Hero 17 biography source order mismatch', (_, [hero17]) => {
+  const ids = hero17.information.fields.HeroBiographies_ID;
+  const items = hero17.biographies;
+  [ids[1], ids[2]] = [ids[2], ids[1]];
+  [items[1], items[2]] = [items[2], items[1]];
+});
+rejectThird('Hero 17 biography title pointer mismatch', (rows, [hero17, hero18]) => {
+  assert.equal(hero17.biographies[0].fields.Title, hero18.biographies[0].fields.Title);
+  rows[15].provenance.title = rows[16].provenance.title;
+});
+const orderError = 'Biography owner Hero order mismatch';
+rejectThird(orderError, rows => { rows.splice(19, 1); });
+rejectThird(orderError, rows => { rows[19] = structuredClone(rows[18]); });
+rejectThird(orderError, rows => { rows[19].heroId = 55; });
+console.log('Hero biography introduction reference tests: PASS (20 Heroes, attribution, chapter and owner boundaries)');
