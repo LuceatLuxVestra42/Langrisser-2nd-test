@@ -3,10 +3,10 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { loadPublicSoldierPopulation } from './validate-sp-soldier-relation.mjs';
-import { validateSoldierIdentity, readSoldier340Evidence, readPilotEvidence, readBatchEvidence, batchIds, verifySoldier340Fields } from './validate-soldier-identity.mjs';
+import { validateSoldierIdentity, readSoldier340Evidence, readPilotEvidence, readBatchEvidence, readLowTierEvidence, batchIds, verifySoldier340Fields } from './validate-soldier-identity.mjs';
 
 const read = async (path) => JSON.parse(await readFile(resolve(path), 'utf8'));
-const [canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest] = await Promise.all([
+const [canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, lowTierBytes, manifest] = await Promise.all([
   read('canonical/soldiers.v1.json'),
   read('evidence/source/configdata/ConfigDataSoldierInfo.records-sp-soldier-endpoints.v1.json'),
   readFile('evidence/source/configdata/ConfigDataSPSoldierInfo.records-all-sp-soldiers.v1.json'),
@@ -14,19 +14,20 @@ const [canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier3
   readSoldier340Evidence(process.cwd()),
   readPilotEvidence(process.cwd()),
   readBatchEvidence(process.cwd()),
+  readLowTierEvidence(process.cwd()),
   read('evidence/source/configdata/sp-soldier-population.source-manifest.v1.json'),
 ]);
-const args = { canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest };
+const args = { canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, lowTierBytes, manifest };
 const result = validateSoldierIdentity(args);
 assert.equal(createHash('sha256').update(spPopulationBytes).digest('hex'),
   'ba41a6a37c873a5cc6196bd3135d2b656896e808741cd2b1df56a555ab888500');
 const spSoldierInfo = JSON.parse(spPopulationBytes.toString('utf8'));
 const existingKeys = spSoldierInfo.records.flatMap(({ ID, NormalSoliderId }) => [`SP:${ID}`, `NORMAL:${NormalSoliderId}`]);
-const privateKeys = [...batchIds.map(id => `NORMAL:${id}`), 'NORMAL:102', 'NORMAL:105', 'NORMAL:106', 'NORMAL:112', 'NORMAL:128', 'NORMAL:806', 'NORMAL:817', 'NORMAL:819', 'NORMAL:340'];
+const privateKeys = ['NORMAL:100', 'NORMAL:200', 'NORMAL:300', 'NORMAL:303', 'NORMAL:400', ...batchIds.map(id => `NORMAL:${id}`), 'NORMAL:102', 'NORMAL:105', 'NORMAL:106', 'NORMAL:112', 'NORMAL:128', 'NORMAL:806', 'NORMAL:817', 'NORMAL:819', 'NORMAL:340'];
 const keys = rows => rows.map(({ variant, id }) => `${variant}:${id}`).sort();
 assert.equal(new Set(existingKeys).size, 112);
-assert.equal(result.privateNormalIdentityCount, 71);
-assert.equal(result.totalIdentityCount, 183);
+assert.equal(result.privateNormalIdentityCount, 76);
+assert.equal(result.totalIdentityCount, 188);
 assert.deepEqual(keys(canonical.records), [...existingKeys, ...privateKeys].sort());
 const publicPopulation = await loadPublicSoldierPopulation();
 assert.deepEqual(keys(publicPopulation.identities.records), existingKeys.sort());
@@ -91,6 +92,46 @@ for (const mutate of [
   assert.throws(() => validateSoldierIdentity({ ...args, privateIdentityBytes: Buffer.from(JSON.stringify(changed)) }),
     /preserved evidence SHA-256 mismatch.*hero-15-normal-identities/);
 }
-process.stdout.write('Soldier identity population regression: PASS (183 identities, public endpoints 112, private NORMAL 71; pinned source and negative cases)\n');
+process.stdout.write('Soldier identity population regression: PASS (188 identities, public endpoints 112, private NORMAL 76; pinned source and negative cases)\n');
 assert.throws(() => validateSoldierIdentity({ ...args, batchBytes: undefined }), /T3 batch evidence missing/);
 failsCanonical(rows => { rows.find(r => r.id === 131).provenance += 'x'; }, /private NORMAL identity schema or provenance mismatch for 131/);
+
+const pretty = doc => Buffer.from(JSON.stringify(doc, null, 2) + '\n');
+const previous = structuredClone(canonical);
+assert.deepEqual(previous.records.splice(183).map(row => row.id), [100, 200, 300, 303, 400]);
+previous.scope = previous.scope.replace('seventy-six', 'seventy-one');
+assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'),
+  'fe956fe62a1519c0b9cf625bbab801c1948775027e752fd5d2f61da614869e18');
+function rejectLow(change, message) {
+  const doc = structuredClone(canonical);
+  const proof = JSON.parse(lowTierBytes);
+  change(proof, doc.records);
+  assert.throws(() => validateSoldierIdentity({ ...args, canonical: doc, lowTierBytes: pretty(proof) }),
+    { message: 'Soldier identity validation failed: Low-tier pilot ' + message });
+}
+rejectLow(p => { p.schemaVersion = 2; }, 'evidence schema mismatch');
+rejectLow(p => { p.source.commit = 'invalid'; }, 'frozen source mismatch');
+for (const change of [
+  rows => { rows.splice(1, 1); }, rows => { rows[1] = rows[0]; },
+  rows => { [rows[1], rows[2]] = [rows[2], rows[1]]; },
+]) rejectLow(p => change(p.records), 'evidence ID set or order mismatch');
+// ID 500 at /106 has the same four stats as ID 200 at /25.
+rejectLow(p => { p.records[1].recordLocator = '/106'; }, 'physical locator mismatch ID=200');
+rejectLow(p => { p.records[0].rawFields.Rank = 2; }, 'Rank or Useable mismatch ID=100');
+rejectLow(p => { p.records[0].rawFields.Useable = false; }, 'Rank or Useable mismatch ID=100');
+rejectLow(p => { p.records[0].rawFields.AT_INI++; }, 'raw stats mismatch ID=100');
+rejectLow((p, rows) => {
+  // Actual T2 ID 101, still outside the pilot when both owners agree.
+  p.records[0] = { recordLocator: '/1', rawFields: {
+    ID: 101, Rank: 2, Useable: true, HP_INI: 37, AT_INI: 29, DF_INI: 20, MagicDF_INI: 12,
+  } };
+  rows[183].id = 101;
+  rows[183].provenance = rows[183].provenance.replace('#ID=100', '#ID=101');
+}, 'evidence ID set or order mismatch');
+failsCanonical(r => { r.splice(183, 1); }, /canonical identity set differs/);
+failsCanonical(r => { [r[183], r[184]] = [r[184], r[183]]; }, /Low-tier pilot identity suffix mismatch/);
+failsCanonical(r => { r[183].provenance = r[184].provenance; }, /private NORMAL identity schema or provenance mismatch for 100/);
+for (const id of [102, 115, 5115, 200]) {
+  failsCanonical(r => { r[183] = r.find(x => x.id === id); }, /duplicate canonical Soldier identity/);
+}
+console.log('Low-tier pilot identity controls: PASS (T1 suffix, T2 exclusion, physical rows and restored prefix)');

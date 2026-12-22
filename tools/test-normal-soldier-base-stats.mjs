@@ -50,6 +50,7 @@ const { lookup } = await loadAndValidateNormalSoldierBaseStats();
 assert.deepEqual(lookup(102), {
   normalSoldierId: 102, nameKo: '중장 창병', baseStats: { hp: 48, attack: 37, defense: 26, magicDefense: 16 },
 });
+assert.equal(document.internalT3Pilot.records.length, 71);
 for (const row of document.internalT3Pilot.records) {
   assert.deepEqual(lookup(row.id).baseStats, row.baseStats);
   assert.ok(!stats.records.some(r => r.id === row.id));
@@ -79,7 +80,7 @@ rejectPilot(r => { r[0].id = 115; }, 'T3 pilot ID overlaps public NORMAL endpoin
 rejectPilot(r => { r[0].id = 340; }, 'T3 pilot ID overlaps existing private NORMAL endpoint');
 rejectPilot((r, p, a) => { a.soldiers.records = a.soldiers.records.filter(row => row.id !== 102); },
   'T3 pilot NORMAL identity mismatch ID=102');
-rejectPilot((r, p, a) => { a.canonical.records[0].provenance = a.canonical.records[1].provenance; },
+rejectPilot((r, p, a) => { a.canonical.records.find(x => x.soldierId === 102).provenance = a.canonical.records.find(x => x.soldierId === 105).provenance; },
   'T3 pilot NORMAL localization mismatch ID=102');
 rejectPilot(r => { r[0].provenance = r[1].provenance; }, 'T3 pilot schema or provenance mismatch ID=102');
 rejectPilot(r => { r[0].baseStats.hp++; }, 'T3 pilot canonical stats mismatch ID=102');
@@ -129,6 +130,10 @@ const privateStatsPath = 'evidence/source/configdata/ConfigDataSoldierInfo.recor
 const privateBytes = await readFile(privateStatsPath);
 const pretty = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const previous = structuredClone(document);
+assert.deepEqual(previous.internalT1T2Pilot.records.map(r => r.id), [100, 200, 300, 303, 400]);
+delete previous.internalT1T2Pilot;
+assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'),
+  'de6be364b0ab693cf545726150db6fac2e8f13968a05dd938a4d8a721065b756');
 assert.deepEqual(previous.internalT3Pilot.records.splice(67).map(r => r.id), [340, 806, 817, 819]);
 assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'),
   '881d76c48e0cf3d5b3267430dafb61c9ee758665161bee2af91394d0421a9a0e');
@@ -201,3 +206,41 @@ try {
   await rm(scratch, { recursive: true, force: true });
 }
 console.log('T3 existing private controls: PASS (4 historical identities; separate stats proof; unchanged public projection)');
+
+for (const [id, nameKo, hp, attack, defense, magicDefense] of [
+  [100, '창병', 31, 24, 17, 10], [200, '보병', 28, 26, 15, 12], [300, '기병', 26, 28, 14, 11],
+  [303, '늑대', 22, 29, 14, 11], [400, '히포그리프', 26, 29, 13, 15],
+]) {
+  assert.deepEqual(lookup(id), { normalSoldierId: id, nameKo, baseStats: { hp, attack, defense, magicDefense } });
+  assert.ok(!stats.records.some(r => r.id === id));
+}
+for (const id of [101, 500, 5115]) assert.equal(lookup(id), undefined);
+function rejectLow(change, detail, source = false) {
+  const doc = structuredClone(document);
+  const input = { ...structuredClone(owners), pilotBytes: owners.pilotBytes, batchBytes: owners.batchBytes };
+  const proof = JSON.parse(owners.lowTierBytes);
+  change(doc.internalT1T2Pilot.records, proof.records, input, doc);
+  input.lowTierBytes = pretty(proof);
+  const prefix = source ? 'Soldier identity' : 'NORMAL Soldier base stats';
+  assert.throws(() => validatePilotLookup(doc, input, privateBytes),
+    { message: `${prefix} validation failed: Low-tier pilot ${detail}` });
+}
+rejectLow((r, p, a, doc) => { delete doc.internalT1T2Pilot; }, 'section missing');
+for (const [id, target] of [[115, 'public NORMAL'], [5115, 'SP'], [102, 'T3 NORMAL'], [340, 'T3 NORMAL']]) {
+  rejectLow(r => { r[0].id = id; }, `overlaps ${target} endpoint`);
+}
+for (const change of [
+  r => { r.splice(0, 1); }, r => { r[1] = r[0]; }, r => { r[0].id = 101; },
+  r => { [r[0], r[1]] = [r[1], r[0]]; },
+]) rejectLow(change, 'NORMAL ID set or order mismatch');
+rejectLow((r, p) => { p[1].recordLocator = '/106'; }, 'physical locator mismatch ID=200', true);
+rejectLow((r, p) => { p[0].rawFields.HP_INI++; r[0].baseStats.hp++; }, 'raw stats mismatch ID=100', true);
+rejectLow((r, p, a) => { a.soldiers.records.find(x => x.id === 100).provenance = r[1].provenance; },
+  'NORMAL identity mismatch ID=100');
+rejectLow((r, p, a) => {
+  const name = id => a.canonical.records.find(x => x.soldierId === id);
+  name(100).provenance = name(200).provenance;
+}, 'NORMAL localization mismatch ID=100');
+rejectLow(r => { r[0].provenance = r[1].provenance; }, 'schema or provenance mismatch ID=100');
+rejectLow(r => { r[0].baseStats.hp++; }, 'canonical stats mismatch ID=100');
+console.log('Low-tier NORMAL lookup and isolation: PASS (5 T1, 71 T3, unchanged public projection)');

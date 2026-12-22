@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSoldierInfo.json",
+    "gitBlob": "23649493c4d4c602e8d990db7bb5fade11747cc3",
+    "sha256": "8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4",
+    "bytes": 1078582,
+    "records": 777
+  },
+  "records": [
+    {
+      "recordLocator": "/0",
+      "rawFields": {
+        "ID": 100,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 31,
+        "AT_INI": 24,
+        "DF_INI": 17,
+        "MagicDF_INI": 10
+      }
+    },
+    {
+      "recordLocator": "/25",
+      "rawFields": {
+        "ID": 200,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 28,
+        "AT_INI": 26,
+        "DF_INI": 15,
+        "MagicDF_INI": 12
+      }
+    },
+    {
+      "recordLocator": "/54",
+      "rawFields": {
+        "ID": 300,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 26,
+        "AT_INI": 28,
+        "DF_INI": 14,
+        "MagicDF_INI": 11
+      }
+    },
+    {
+      "recordLocator": "/57",
+      "rawFields": {
+        "ID": 303,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 22,
+        "AT_INI": 29,
+        "DF_INI": 14,
+        "MagicDF_INI": 11
+      }
+    },
+    {
+      "recordLocator": "/83",
+      "rawFields": {
+        "ID": 400,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 26,
+        "AT_INI": 29,
+        "DF_INI": 13,
+        "MagicDF_INI": 15
+      }
+    }
+  ]
+}

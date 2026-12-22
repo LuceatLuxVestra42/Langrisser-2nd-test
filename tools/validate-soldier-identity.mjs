@@ -119,12 +119,63 @@ export function verifyBatchEvidence(bytes) {
   return proof.records;
 }
 
-export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest }, { legacyFixture = false } = {}) {
+export const lowTierEvidencePath = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json';
+// Frozen SoldierInfo ID, physical row, HP_INI, AT_INI, DF_INI, MagicDF_INI.
+const lowTierRows = [
+  [100, 0, 31, 24, 17, 10],
+  [200, 25, 28, 26, 15, 12],
+  [300, 54, 26, 28, 14, 11],
+  [303, 57, 22, 29, 14, 11],
+  [400, 83, 26, 29, 13, 15],
+];
+export const lowTierIds = Object.freeze(lowTierRows.map(([id]) => id));
+
+export async function readLowTierEvidence(root) {
+  try {
+    return await readFile(resolve(root, lowTierEvidencePath));
+  } catch (error) {
+    if (error.code === 'ENOENT') fail('Low-tier pilot evidence missing');
+    throw error;
+  }
+}
+
+export function verifyLowTierEvidence(bytes) {
+  check(Buffer.isBuffer(bytes), 'Low-tier pilot evidence missing');
+  let proof;
+  try {
+    proof = JSON.parse(bytes);
+  } catch {
+    fail('Low-tier pilot evidence schema mismatch');
+  }
+  check(proof?.schemaVersion === 1 && Array.isArray(proof.records)
+    && isDeepStrictEqual(Object.keys(proof), ['schemaVersion', 'source', 'records']),
+  'Low-tier pilot evidence schema mismatch');
+  check(isDeepStrictEqual(proof.source, {
+    repository: 'LuceatLuxVestra42/langrisser-future-guide', commit: PINNED_COMMIT,
+    path: 'data/configdata/ConfigDataSoldierInfo.json', gitBlob: '23649493c4d4c602e8d990db7bb5fade11747cc3',
+    sha256: '8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4', bytes: 1078582, records: 777,
+  }), 'Low-tier pilot frozen source mismatch');
+  check(isDeepStrictEqual(proof.records.map(r => r?.rawFields?.ID), lowTierIds),
+    'Low-tier pilot evidence ID set or order mismatch');
+  for (const [index, [ID, row, HP_INI, AT_INI, DF_INI, MagicDF_INI]] of lowTierRows.entries()) {
+    const claim = proof.records[index];
+    check(claim.recordLocator === `/${row}`, `Low-tier pilot physical locator mismatch ID=${ID}`);
+    check(claim.rawFields.Rank === 1 && claim.rawFields.Useable === true, `Low-tier pilot Rank or Useable mismatch ID=${ID}`);
+    check(isDeepStrictEqual(claim, {
+      recordLocator: `/${row}`, rawFields: { ID, Rank: 1, Useable: true, HP_INI, AT_INI, DF_INI, MagicDF_INI },
+    }), `Low-tier pilot raw stats mismatch ID=${ID}`);
+  }
+  check(createHash('sha256').update(bytes).digest('hex') === '1f6e51c2cf1b0ea9e95bd29d779f1191db8aacea6e91ffd10865f7b70c03bbb1',
+    'Low-tier pilot evidence SHA-256 mismatch');
+  return proof.records;
+}
+
+export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, lowTierBytes, manifest }, { legacyFixture = false } = {}) {
   const spSoldierInfo = parsePinnedSpPopulation(spPopulationBytes);
   check(canonical.schemaVersion === 1 && Array.isArray(canonical.records), 'canonical schema mismatch');
   const scope = legacyFixture
     ? 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes four independently verified NORMAL identities for internal registration only.'
-    : 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes seventy-one independently verified NORMAL identities for internal registration only.';
+    : 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes seventy-six independently verified NORMAL identities for internal registration only.';
   check(canonical.scope === scope, 'canonical scope mismatch');
   check(Array.isArray(spSoldierInfo.records) && spSoldierInfo.records.length > 0, 'complete SPSoldierInfo evidence missing');
   check(Array.isArray(soldierInfo.records), 'SoldierInfo endpoint evidence missing');
@@ -182,6 +233,11 @@ export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBy
     check(!spSet.has(ID) && !targetSet.has(ID) && !privateNormalIds.has(ID), `T3 batch identity overlaps existing endpoint ID=${ID}`);
     privateNormalIds.add(ID);
   }
+  if (!legacyFixture) for (const { rawFields: { ID } } of verifyLowTierEvidence(lowTierBytes)) {
+    check(!spSet.has(ID) && !targetSet.has(ID) && !privateNormalIds.has(ID),
+      `Low-tier pilot identity overlaps existing endpoint ID=${ID}`);
+    privateNormalIds.add(ID);
+  }
   const expected = new Set();
   for (const id of spSet) expected.add(key('SP', id));
   for (const id of targetSet) expected.add(key('NORMAL', id));
@@ -198,7 +254,8 @@ export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBy
       const expectedProvenance = `evidence/source/configdata/ConfigDataSPSoldierInfo.records-all-sp-soldiers.v1.json#ID=${row.id}/ID`;
       check(row.provenance === expectedProvenance, `SP identity provenance mismatch for ${row.id}`);
     } else if (privateNormalIds.has(row.id)) {
-      const evidencePath = batchIds.includes(row.id) ? batchEvidencePath : pilotIds.includes(row.id) ? pilotEvidencePath
+      const evidencePath = lowTierIds.includes(row.id) ? lowTierEvidencePath
+        : batchIds.includes(row.id) ? batchEvidencePath : pilotIds.includes(row.id) ? pilotEvidencePath
         : row.id === soldier340Id ? soldier340EvidencePath : privateNormalIdentityEvidencePath;
       check(isDeepStrictEqual(row, {
         entity: 'Soldier', id: row.id, variant: 'NORMAL', provenance: `${evidencePath}#ID=${row.id}`,
@@ -213,12 +270,19 @@ export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBy
   check(actual.size === expected.size && [...expected].every(item => actual.has(item)), 'canonical identity set differs from source-derived public endpoints and approved private NORMAL identities');
   check(actual.has(key('SP', 5115)) && actual.has(key('NORMAL', 115)), '5115 → 115 regression identities missing');
 
+  if (!legacyFixture) {
+    check(isDeepStrictEqual(canonical.records.slice(183).map(r => r.id), lowTierIds),
+      'Low-tier pilot identity suffix mismatch');
+    const prior = { ...canonical, scope: scope.replace('seventy-six', 'seventy-one'), records: canonical.records.slice(0, 183) };
+    check(createHash('sha256').update(JSON.stringify(prior, null, 2) + '\n').digest('hex')
+      === 'fe956fe62a1519c0b9cf625bbab801c1948775027e752fd5d2f61da614869e18', 'pre-pilot identity bytes mismatch');
+  }
   return { spIdentityCount: spSet.size, normalEndpointIdentityCount: targetSet.size, privateNormalIdentityCount: privateNormalIds.size, totalIdentityCount: actual.size };
 }
 
 export async function loadSoldierIdentityInputs(root) {
   const read = async (path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest] = await Promise.all([
+  const [canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, lowTierBytes, manifest] = await Promise.all([
     read('canonical/soldiers.v1.json'),
     read('evidence/source/configdata/ConfigDataSoldierInfo.records-sp-soldier-endpoints.v1.json'),
     readFile(resolve(root, spPopulationEvidencePath)),
@@ -226,9 +290,10 @@ export async function loadSoldierIdentityInputs(root) {
     readSoldier340Evidence(root),
     readPilotEvidence(root),
     readBatchEvidence(root),
+    readLowTierEvidence(root),
     read('evidence/source/configdata/sp-soldier-population.source-manifest.v1.json'),
   ]);
-  return { canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest };
+  return { canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, lowTierBytes, manifest };
 }
 
 export async function loadAndValidateSoldierIdentity(root = process.cwd()) {
@@ -238,4 +303,5 @@ export async function loadAndValidateSoldierIdentity(root = process.cwd()) {
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const result = await loadAndValidateSoldierIdentity();
   process.stdout.write(`Soldier identity population: PASS (${result.spIdentityCount} SP; ${result.normalEndpointIdentityCount} NORMAL endpoints; ${result.privateNormalIdentityCount} private NORMAL)\\n`);
+  console.log('\nLow-tier pilot identity: PASS (5 T1 NORMAL)');
 }
