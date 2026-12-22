@@ -3,6 +3,42 @@
   "purpose": "Korean display labels only for the currently admitted NORMAL Soldier target ID set.",
   "records": [
     {
+      "soldierId": 102,
+      "nameKo": "중장 창병",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=102",
+      "sourceLine": 23,
+      "sourceRow": 3,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 105,
+      "nameKo": "대지 골렘",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=105",
+      "sourceLine": 26,
+      "sourceRow": 6,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 106,
+      "nameKo": "할버드",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=106",
+      "sourceLine": 27,
+      "sourceRow": 7,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 112,
+      "nameKo": "용암 골렘",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=112",
+      "sourceLine": 28,
+      "sourceRow": 8,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 115,
       "nameKo": "근위창병",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -27,6 +63,15 @@
       "sourceLocator": "SoldierID=121",
       "sourceLine": 31,
       "sourceRow": 11,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 128,
+      "nameKo": "수정 골렘",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=128",
+      "sourceLine": 32,
+      "sourceRow": 12,
       "evidenceClass": "A"
     },
     {

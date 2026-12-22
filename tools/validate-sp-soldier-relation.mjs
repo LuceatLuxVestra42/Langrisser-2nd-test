@@ -82,7 +82,11 @@ export function selectPublicSoldierIdentities({ soldiers, relations, soldierInfo
     && ((row.variant === 'SP' && spIds.has(row.id)) || (row.variant === 'NORMAL' && normalIds.has(row.id))));
   check(records.length === 112 && new Set(records.map(row => `${row.variant}:${row.id}`)).size === 112,
     'public Soldier endpoints must resolve exactly once by variant and ID');
-  return { ...soldiers, records };
+  return {
+    schemaVersion: soldiers.schemaVersion,
+    scope: 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes four independently verified NORMAL identities for internal registration only.',
+    records,
+  };
 }
 
 export async function loadPublicSoldierPopulation(root = process.cwd()) {

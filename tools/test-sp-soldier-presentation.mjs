@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { projectPublicNormalStats } from './validate-normal-soldier-base-stats.mjs';
 import assert from 'node:assert/strict';
 import { loadPublicNormalSoldierLocalization } from './validate-normal-soldier-ko-localization.mjs';
 import { readFile } from 'node:fs/promises';
@@ -5,7 +7,7 @@ import { renderSpSoldiers } from './generate.mjs';
 import { validateSpSoldierPresentation } from './validate-sp-soldier-presentation.mjs';
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
-const [{ identities, relations, normalLocalizations }, localizations, baseStats, normalBaseStats, movePoints, soldierSkillRelations, skills] = await Promise.all([
+const [{ identities, relations, normalLocalizations }, localizations, baseStats, document, movePoints, soldierSkillRelations, skills] = await Promise.all([
   loadPublicNormalSoldierLocalization(),
   readJson('canonical/sp-soldier-localizations-ko.v1.json'),
   readJson('canonical/sp-soldier-base-stats.v1.json'),
@@ -14,9 +16,15 @@ const [{ identities, relations, normalLocalizations }, localizations, baseStats,
   readJson('canonical/soldier-skill-relations.v1.json'),
   readJson('canonical/skills.v1.json'),
 ]);
+const normalBaseStats = projectPublicNormalStats(document, identities);
 const render = (names = localizations, normalNames = normalLocalizations, stats = baseStats, links = relations, soldiers = identities, normalStats = normalBaseStats, points = movePoints) =>
   renderSpSoldiers(soldiers, names, normalNames, stats, links, normalStats, points, soldierSkillRelations, skills);
 const generated = render();
+// Full ordered renderer arguments and output at the public baseline.
+const digest = value => createHash('sha256').update(value).digest('hex');
+assert.equal(digest(JSON.stringify([identities, localizations, normalLocalizations, baseStats, relations, normalBaseStats, movePoints, soldierSkillRelations, skills])),
+  '7ed3fc9ca0565cfa0d5eb277c91e2c4a6a00ae305223e0151d7377c20b10c9ec');
+assert.equal(digest(generated), 'c534876ce12f03ea46ee60ccd2930ee81e0e43534f2f73d9eedb4c0e27ac2a75');
 const mustFail = (label, action) => {
   let failed = false;
   try { action(); } catch { failed = true; }
