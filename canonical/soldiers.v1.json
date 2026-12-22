@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes eighty-three independently verified NORMAL identities for internal registration only.",
+  "scope": "Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes eighty-eight independently verified NORMAL identities for internal registration only.",
   "records": [
     {
       "entity": "Soldier",
@@ -1171,6 +1171,36 @@
       "id": 1102,
       "variant": "NORMAL",
       "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=1102"
+    },
+    {
+      "entity": "Soldier",
+      "id": 101,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t2-pilot.v1.json#ID=101"
+    },
+    {
+      "entity": "Soldier",
+      "id": 201,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t2-pilot.v1.json#ID=201"
+    },
+    {
+      "entity": "Soldier",
+      "id": 301,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t2-pilot.v1.json#ID=301"
+    },
+    {
+      "entity": "Soldier",
+      "id": 401,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t2-pilot.v1.json#ID=401"
+    },
+    {
+      "entity": "Soldier",
+      "id": 601,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t2-pilot.v1.json#ID=601"
     }
   ]
 }
