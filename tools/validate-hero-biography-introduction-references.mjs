@@ -6,8 +6,9 @@ import { pathToFileURL } from 'node:url';
 const ownerPath = 'canonical/hero-biography-introduction-references.v1.json';
 const evidencePath = 'evidence/source/configdata/hero-biography-introduction-references-1-3-4-5-6.v1.json';
 const nextEvidencePath = 'evidence/source/configdata/hero-biography-introduction-references-7-16.v1.json';
+const thirdEvidencePath = 'evidence/source/configdata/hero-biography-introduction-references-17-21.v1.json';
 const registryPath = 'canonical/hero-identities.v1.json';
-const scope = 'Hero 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, and 16 source introduction biography ID references only.';
+const scope = 'Hero 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, and 21 source introduction biography ID references only.';
 const source = {
   "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
   "repository": "LuceatLuxVestra42/langrisser-future-guide",
@@ -56,20 +57,28 @@ const nextHeroes = [
   { hero: 15, heroRow: 14, info: 15, infoRow: 14, ids: [1500, 1501, 1502, 1503, 1504, 1505], rows: [90, 91, 92, 93, 94, 95] },
   { hero: 16, heroRow: 15, info: 16, infoRow: 15, ids: [1600, 1601, 1602, 1603, 1604, 1605], rows: [96, 97, 98, 99, 100, 101] },
 ];
+const thirdHeroes = [
+  { hero: 17, heroRow: 16, info: 17, infoRow: 16, ids: [1700, 1701, 1702, 1703, 1704, 1705], rows: [102, 103, 104, 105, 106, 107] },
+  { hero: 18, heroRow: 17, info: 18, infoRow: 17, ids: [1800, 1801, 1802, 1803, 1804, 1805], rows: [108, 109, 110, 111, 112, 113] },
+  { hero: 19, heroRow: 18, info: 19, infoRow: 18, ids: [1900, 1901, 1902, 1903, 1904, 1905], rows: [114, 115, 116, 117, 118, 119] },
+  { hero: 20, heroRow: 19, info: 20, infoRow: 19, ids: [2000, 2001, 2002, 2003, 2004, 2005], rows: [120, 121, 122, 123, 124, 125] },
+  { hero: 21, heroRow: 20, info: 21, infoRow: 20, ids: [2100, 2101, 2102, 2103, 2104, 2105], rows: [126, 127, 128, 129, 130, 131] },
+];
 const titles = ['英雄简介', '英雄传记·一', '英雄传记·二', '英雄传记·三', '英雄传记·四', '英雄传记·五', '英雄传记·六'];
 
 export async function readBiographyInputs(root = process.cwd()) {
   const read = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [owner, evidence, nextEvidence, registry] = await Promise.all([ownerPath, evidencePath, nextEvidencePath, registryPath].map(read));
-  return { owner, evidence, nextEvidence, registry };
+  const [owner, evidence, nextEvidence, thirdEvidence, registry] = await Promise.all([ownerPath, evidencePath, nextEvidencePath, thirdEvidencePath, registryPath].map(read));
+  return { owner, evidence, nextEvidence, thirdEvidence, registry };
 }
 
-export function validateBiographyReferences({ owner, evidence, nextEvidence, registry }) {
+export function validateBiographyReferences({ owner, evidence, nextEvidence, thirdEvidence, registry }) {
   const { records, ...header } = owner;
   assert.deepEqual(header, { schemaVersion: 1, scope });
   const batches = [
     { path: evidencePath, document: evidence, heroes: pilotHeroes },
     { path: nextEvidencePath, document: nextEvidence, heroes: nextHeroes },
+    { path: thirdEvidencePath, document: thirdEvidence, heroes: thirdHeroes },
   ];
   const documents = { [registryPath]: registry };
   for (const { path, document, heroes } of batches) {
@@ -89,6 +98,10 @@ export function validateBiographyReferences({ owner, evidence, nextEvidence, reg
     assert.deepEqual(registrations, [i], 'Hero registry position mismatch');
     if (heroInfo.fields.HeroInformation_ID !== info) throw new Error(`Hero ${hero} HeroInformation_ID attribution mismatch`);
     assert.deepEqual(heroInfo, { recordIndex: heroRow, fields: { ID: hero, HeroInformation_ID: info } });
+    if (path === thirdEvidencePath) {
+      assert.deepEqual(information.fields.HeroBiographies_ID, ids, `Hero ${hero} biography source order mismatch`);
+      assert.deepEqual(biographies.map(bio => bio.recordIndex), rows, `Hero ${hero} biography physical row mismatch`);
+    }
     assert.deepEqual(information, { recordIndex: infoRow, fields: { ID: info, HeroBiographies_ID: ids } });
     assert.deepEqual(biographies, ids.map((ID, index) => ({
       recordIndex: rows[index], fields: { ID, Title: titles[index] },
@@ -99,7 +112,7 @@ export function validateBiographyReferences({ owner, evidence, nextEvidence, reg
     assert.ok(Number.isInteger(slot) && slot >= 0 && slot < ids.length, 'Biography slot out of range');
     const selected = biographies[slot].fields;
     assert.equal(selected.ID, information.fields.HeroBiographies_ID[slot]);
-    assert.equal(selected.ID, row.biographyId);
+    assert.equal(selected.ID, row.biographyId, path === thirdEvidencePath ? `Hero ${hero} biography ID attribution mismatch` : undefined);
     if (selected.Title !== '英雄简介') throw new Error(`Hero ${hero} biography Title discriminator mismatch`);
     assert.deepEqual(biographies.flatMap((bio, j) => bio.fields.Title === '英雄简介' ? [j] : []), [slot]);
 
@@ -111,6 +124,9 @@ export function validateBiographyReferences({ owner, evidence, nextEvidence, reg
       biographyId: `${prefix}/biographies/${slot}/fields/ID`,
       title: `${prefix}/biographies/${slot}/fields/Title`,
     };
+    if (path === thirdEvidencePath) {
+      assert.equal(row.provenance.title, provenance.title, `Hero ${hero} biography title pointer mismatch`);
+    }
     assert.deepEqual(row, {
       heroId: hero, heroInformationId: info, biographySourceArrayIndex: slot, biographyId: selected.ID, provenance,
     });
@@ -125,5 +141,5 @@ export function validateBiographyReferences({ owner, evidence, nextEvidence, reg
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   validateBiographyReferences(await readBiographyInputs());
-  console.log('Hero biography introduction references: PASS (15 Heroes)');
+  console.log('Hero biography introduction references: PASS (20 Heroes)');
 }
