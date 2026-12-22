@@ -69,6 +69,90 @@
         "DF_INI": 13,
         "MagicDF_INI": 15
       }
+    },
+    {
+      "recordLocator": "/106",
+      "rawFields": {
+        "ID": 500,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 28,
+        "AT_INI": 26,
+        "DF_INI": 15,
+        "MagicDF_INI": 12
+      }
+    },
+    {
+      "recordLocator": "/123",
+      "rawFields": {
+        "ID": 600,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 22,
+        "AT_INI": 26,
+        "DF_INI": 12,
+        "MagicDF_INI": 15
+      }
+    },
+    {
+      "recordLocator": "/133",
+      "rawFields": {
+        "ID": 617,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 22,
+        "AT_INI": 24,
+        "DF_INI": 12,
+        "MagicDF_INI": 15
+      }
+    },
+    {
+      "recordLocator": "/138",
+      "rawFields": {
+        "ID": 625,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 23,
+        "AT_INI": 24,
+        "DF_INI": 13,
+        "MagicDF_INI": 13
+      }
+    },
+    {
+      "recordLocator": "/156",
+      "rawFields": {
+        "ID": 800,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 22,
+        "AT_INI": 20,
+        "DF_INI": 12,
+        "MagicDF_INI": 18
+      }
+    },
+    {
+      "recordLocator": "/180",
+      "rawFields": {
+        "ID": 1000,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 28,
+        "AT_INI": 26,
+        "DF_INI": 14,
+        "MagicDF_INI": 12
+      }
+    },
+    {
+      "recordLocator": "/211",
+      "rawFields": {
+        "ID": 1102,
+        "Rank": 1,
+        "Useable": true,
+        "HP_INI": 26,
+        "AT_INI": 26,
+        "DF_INI": 13,
+        "MagicDF_INI": 13
+      }
     }
   ]
 }

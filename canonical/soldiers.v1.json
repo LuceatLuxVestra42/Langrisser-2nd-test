@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes seventy-six independently verified NORMAL identities for internal registration only.",
+  "scope": "Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes eighty-three independently verified NORMAL identities for internal registration only.",
   "records": [
     {
       "entity": "Soldier",
@@ -1129,6 +1129,48 @@
       "id": 400,
       "variant": "NORMAL",
       "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=400"
+    },
+    {
+      "entity": "Soldier",
+      "id": 500,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=500"
+    },
+    {
+      "entity": "Soldier",
+      "id": 600,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=600"
+    },
+    {
+      "entity": "Soldier",
+      "id": 617,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=617"
+    },
+    {
+      "entity": "Soldier",
+      "id": 625,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=625"
+    },
+    {
+      "entity": "Soldier",
+      "id": 800,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=800"
+    },
+    {
+      "entity": "Soldier",
+      "id": 1000,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=1000"
+    },
+    {
+      "entity": "Soldier",
+      "id": 1102,
+      "variant": "NORMAL",
+      "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=1102"
     }
   ]
 }

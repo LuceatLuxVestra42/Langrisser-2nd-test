@@ -127,6 +127,13 @@ const lowTierRows = [
   [300, 54, 26, 28, 14, 11],
   [303, 57, 22, 29, 14, 11],
   [400, 83, 26, 29, 13, 15],
+  [500, 106, 28, 26, 15, 12],
+  [600, 123, 22, 26, 12, 15],
+  [617, 133, 22, 24, 12, 15],
+  [625, 138, 23, 24, 13, 13],
+  [800, 156, 22, 20, 12, 18],
+  [1000, 180, 28, 26, 14, 12],
+  [1102, 211, 26, 26, 13, 13],
 ];
 export const lowTierIds = Object.freeze(lowTierRows.map(([id]) => id));
 
@@ -165,7 +172,7 @@ export function verifyLowTierEvidence(bytes) {
       recordLocator: `/${row}`, rawFields: { ID, Rank: 1, Useable: true, HP_INI, AT_INI, DF_INI, MagicDF_INI },
     }), `Low-tier pilot raw stats mismatch ID=${ID}`);
   }
-  check(createHash('sha256').update(bytes).digest('hex') === '1f6e51c2cf1b0ea9e95bd29d779f1191db8aacea6e91ffd10865f7b70c03bbb1',
+  check(createHash('sha256').update(bytes).digest('hex') === '67750b676a5592d252f26731affd94c4b43cf737fda07f1f43be6f5213fa5afb',
     'Low-tier pilot evidence SHA-256 mismatch');
   return proof.records;
 }
@@ -175,7 +182,7 @@ export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBy
   check(canonical.schemaVersion === 1 && Array.isArray(canonical.records), 'canonical schema mismatch');
   const scope = legacyFixture
     ? 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes four independently verified NORMAL identities for internal registration only.'
-    : 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes seventy-six independently verified NORMAL identities for internal registration only.';
+    : 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes eighty-three independently verified NORMAL identities for internal registration only.';
   check(canonical.scope === scope, 'canonical scope mismatch');
   check(Array.isArray(spSoldierInfo.records) && spSoldierInfo.records.length > 0, 'complete SPSoldierInfo evidence missing');
   check(Array.isArray(soldierInfo.records), 'SoldierInfo endpoint evidence missing');
@@ -273,7 +280,10 @@ export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBy
   if (!legacyFixture) {
     check(isDeepStrictEqual(canonical.records.slice(183).map(r => r.id), lowTierIds),
       'Low-tier pilot identity suffix mismatch');
-    const prior = { ...canonical, scope: scope.replace('seventy-six', 'seventy-one'), records: canonical.records.slice(0, 183) };
+    const previous = { ...canonical, scope: scope.replace('eighty-three', 'seventy-six'), records: canonical.records.slice(0, 188) };
+    check(createHash('sha256').update(JSON.stringify(previous, null, 2) + '\n').digest('hex')
+      === '39af0304b88c848f980e2d9a4c5c7bb0d16c9b7e6e1a4cb0b5feef4979ea0ba2', 'prior T1 identity bytes mismatch');
+    const prior = { ...canonical, scope: scope.replace('eighty-three', 'seventy-one'), records: canonical.records.slice(0, 183) };
     check(createHash('sha256').update(JSON.stringify(prior, null, 2) + '\n').digest('hex')
       === 'fe956fe62a1519c0b9cf625bbab801c1948775027e752fd5d2f61da614869e18', 'pre-pilot identity bytes mismatch');
   }
@@ -303,5 +313,5 @@ export async function loadAndValidateSoldierIdentity(root = process.cwd()) {
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const result = await loadAndValidateSoldierIdentity();
   process.stdout.write(`Soldier identity population: PASS (${result.spIdentityCount} SP; ${result.normalEndpointIdentityCount} NORMAL endpoints; ${result.privateNormalIdentityCount} private NORMAL)\\n`);
-  console.log('\nLow-tier pilot identity: PASS (5 T1 NORMAL)');
+  console.log('\nLow-tier pilot identity: PASS (12 T1 NORMAL)');
 }

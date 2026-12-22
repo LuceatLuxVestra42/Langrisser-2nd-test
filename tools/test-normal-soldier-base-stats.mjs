@@ -130,6 +130,9 @@ const privateStatsPath = 'evidence/source/configdata/ConfigDataSoldierInfo.recor
 const privateBytes = await readFile(privateStatsPath);
 const pretty = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const previous = structuredClone(document);
+assert.deepEqual(previous.internalT1T2Pilot.records.splice(5).map(r => r.id), [500, 600, 617, 625, 800, 1000, 1102]);
+assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'),
+  '2c1c867d78b099e3f6c9fbcb6302c82e2c51909daca70ffc0f389db037ec657e');
 assert.deepEqual(previous.internalT1T2Pilot.records.map(r => r.id), [100, 200, 300, 303, 400]);
 delete previous.internalT1T2Pilot;
 assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'),
@@ -214,7 +217,7 @@ for (const [id, nameKo, hp, attack, defense, magicDefense] of [
   assert.deepEqual(lookup(id), { normalSoldierId: id, nameKo, baseStats: { hp, attack, defense, magicDefense } });
   assert.ok(!stats.records.some(r => r.id === id));
 }
-for (const id of [101, 500, 5115]) assert.equal(lookup(id), undefined);
+for (const id of [101, 124, 5115]) assert.equal(lookup(id), undefined);
 function rejectLow(change, detail, source = false) {
   const doc = structuredClone(document);
   const input = { ...structuredClone(owners), pilotBytes: owners.pilotBytes, batchBytes: owners.batchBytes };
@@ -244,3 +247,17 @@ rejectLow((r, p, a) => {
 rejectLow(r => { r[0].provenance = r[1].provenance; }, 'schema or provenance mismatch ID=100');
 rejectLow(r => { r[0].baseStats.hp++; }, 'canonical stats mismatch ID=100');
 console.log('Low-tier NORMAL lookup and isolation: PASS (5 T1, 71 T3, unchanged public projection)');
+
+for (const [id, nameKo, hp, attack, defense, magicDefense] of [[500, "머맨", 28, 26, 15, 12], [600, "궁수", 22, 26, 12, 15], [617, "마법 견습생", 22, 24, 12, 15], [625, "궁기병", 23, 24, 13, 13], [800, "승병", 22, 20, 12, 18], [1000, "해골병사", 28, 26, 14, 12], [1102, "도적", 26, 26, 13, 13]]) {
+  assert.deepEqual(lookup(id), { normalSoldierId: id, nameKo, baseStats: { hp, attack, defense, magicDefense } });
+}
+rejectLow((r,p) => { p[0].recordLocator = '/12'; }, 'physical locator mismatch ID=100', true);
+rejectLow((r,p) => { p[5].recordLocator = '/25'; }, 'physical locator mismatch ID=500', true);
+rejectLow((r,p) => { p[5].recordLocator = '/42'; }, 'physical locator mismatch ID=500', true);
+rejectLow((r,p) => { p[10].recordLocator = '/196'; }, 'physical locator mismatch ID=1000', true);
+rejectLow(r => { r[5].id = 124; }, 'NORMAL ID set or order mismatch');
+rejectLow(r => { r.splice(5, 1); }, 'NORMAL ID set or order mismatch');
+rejectLow(r => { r[6] = r[5]; }, 'NORMAL ID set or order mismatch');
+rejectLow(r => { [r[5],r[6]] = [r[6],r[5]]; }, 'NORMAL ID set or order mismatch');
+rejectLow((r,p) => { r[5].baseStats.hp++; p[5].rawFields.HP_INI++; }, 'raw stats mismatch ID=500', true);
+rejectLow(r => { r[5].provenance = r[6].provenance; }, 'schema or provenance mismatch ID=500');
