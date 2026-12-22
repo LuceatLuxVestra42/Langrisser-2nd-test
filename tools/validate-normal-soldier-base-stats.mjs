@@ -95,6 +95,48 @@ export function validateNormalSoldierBaseStats({ soldiers, relations, stats, evi
   return { targetCount: 56, evidenceCount: evidence.records.length, canonicalCount: stats.records.length, fieldCoverage: Object.fromEntries(Object.values(FIELD_MAP).map(field => [field, 56])) };
 }
 
+const privateStatsPath = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-existing-private4-base-stats.v1.json';
+// Frozen physical locator, then HP_INI, AT_INI, DF_INI and MagicDF_INI.
+const privateRows = [
+  [340, '/81', 43, 45, 24, 17],
+  [806, '/161', 36, 31, 17, 28],
+  [817, '/169', 40, 34, 22, 22],
+  [819, '/171', 40, 37, 22, 24],
+];
+const privateIds = privateRows.map(([id]) => id);
+
+function verifyPrivateStats(bytes) {
+  check(Buffer.isBuffer(bytes), 'T3 existing private evidence missing');
+  let proof;
+  try {
+    proof = JSON.parse(bytes.toString('utf8'));
+  } catch {
+    fail('T3 existing private evidence schema mismatch');
+  }
+  check(exactKeys(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
+    && Array.isArray(proof.records), 'T3 existing private evidence schema mismatch');
+  check(isDeepStrictEqual(proof.source, {
+    repository: PINNED.repository, commit: PINNED.commit, path: PINNED.sourcePath,
+    gitBlob: PINNED.sourceGitBlobSha1, sha256: PINNED.sourceSha256,
+    bytes: PINNED.sourceBytes, records: PINNED.sourceTopLevelRecordCount,
+  }), 'T3 existing private frozen source mismatch');
+  check(isDeepStrictEqual(proof.records.map(r => r?.rawFields?.ID), privateIds),
+    'T3 existing private evidence ID set or order mismatch');
+  for (const [i, [id, locator, ...values]] of privateRows.entries()) {
+    const claim = proof.records[i];
+    const raw = claim.rawFields;
+    check(claim.recordLocator === locator, `T3 existing private physical locator mismatch ID=${id}`);
+    check(raw.Rank === 3 && raw.Useable === true, `T3 existing private Rank or Useable mismatch ID=${id}`);
+    check(exactKeys(claim, ['recordLocator', 'rawFields'])
+      && exactKeys(raw, ['ID', 'Rank', 'Useable', ...Object.keys(FIELD_MAP)])
+      && Object.keys(FIELD_MAP).every((key, j) => raw[key] === values[j]),
+    `T3 existing private raw stats mismatch ID=${id}`);
+  }
+  check(digest(bytes) === '1b553c86b6ea3cf086e49c7b54b51282409d2d1a8b5236b7056d82cbb48c4451',
+    'T3 existing private evidence SHA-256 mismatch');
+  return proof.records;
+}
+
 // Renderers consume the original three-key document, never the internal section.
 export function projectPublicNormalStats(document, identities) {
   check(exactKeys(document, ['schemaVersion', 'scope', 'records', 'internalT3Pilot'])
@@ -106,19 +148,27 @@ export function projectPublicNormalStats(document, identities) {
   check(targets.length === 56 && new Set(targets).size === 56
     && isDeepStrictEqual(records.map(r => r?.id), targets.sort((a, b) => a - b)), 'public NORMAL stats ID set or order mismatch');
   const ids = pilot.records.slice(0,5).map(r => r?.id);
-  const batch = pilot.records.slice(5).map(r => r?.id);
+  const batch = pilot.records.slice(5, 67).map(r => r?.id);
   check(!ids.some(id => targets.includes(id)), 'T3 pilot ID overlaps public NORMAL endpoint');
-  check(!ids.some(id => [340, 806, 817, 819].includes(id)), 'T3 pilot ID overlaps existing private NORMAL endpoint');
+  check(!ids.some(id => privateIds.includes(id)), 'T3 pilot ID overlaps existing private NORMAL endpoint');
   check(isDeepStrictEqual(ids, pilotIds), 'T3 pilot NORMAL ID set or order mismatch');
-  check(!batch.some(id => targets.includes(id)), 'T3 batch ID overlaps public NORMAL endpoint');
-  check(!batch.some(id => [340,806,817,819].includes(id)), 'T3 batch ID overlaps existing private NORMAL endpoint');
-  check(!batch.some(id => pilotIds.includes(id)), 'T3 batch ID overlaps pilot NORMAL endpoint');
+  // A deletion in the batch shifts 340 into position 66. Report the missing batch ID first.
+  if (pilot.records.length === 71) {
+    check(!batch.some(id => targets.includes(id)), 'T3 batch ID overlaps public NORMAL endpoint');
+    check(!batch.some(id => privateIds.includes(id)), 'T3 batch ID overlaps existing private NORMAL endpoint');
+    check(!batch.some(id => pilotIds.includes(id)), 'T3 batch ID overlaps pilot NORMAL endpoint');
+  }
   check(isDeepStrictEqual(batch, batchIds), 'T3 batch NORMAL ID set or order mismatch');
+  const tail = pilot.records.slice(67).map(r => r?.id);
+  check(!tail.some(id => targets.includes(id)), 'T3 existing private ID overlaps public NORMAL endpoint');
+  check(!tail.some(id => pilotIds.includes(id)), 'T3 existing private ID overlaps pilot NORMAL endpoint');
+  check(!tail.some(id => batchIds.includes(id)), 'T3 existing private ID overlaps batch NORMAL endpoint');
+  check(isDeepStrictEqual(tail, privateIds), 'T3 existing private NORMAL ID set or order mismatch');
   return { schemaVersion, scope, records };
 }
 
 // The caller supplies the authenticated identity and localization owners, never public fallback rows.
-export function validatePilotLookup(document, { soldiers, canonical, pilotBytes, batchBytes, population }) {
+export function validatePilotLookup(document, { soldiers, canonical, pilotBytes, batchBytes, population }, privateStatsBytes) {
   projectPublicNormalStats(document, population.identities);
   const proofs = verifyPilotEvidence(pilotBytes);
   const lookup = new Map();
@@ -152,6 +202,28 @@ export function validatePilotLookup(document, { soldiers, canonical, pilotBytes,
     check(isDeepStrictEqual(record.baseStats, expected), `T3 batch canonical stats mismatch ID=${id}`);
     lookup.set(id, Object.freeze({normalSoldierId:id,nameKo:names[0].nameKo,baseStats:Object.freeze(expected)}));
   }
+  // These four identities predate the independent evidence for their base stats.
+  const claims = verifyPrivateStats(privateStatsBytes);
+  for (const [i, id] of privateIds.entries()) {
+    const record = document.internalT3Pilot.records[67 + i];
+    const original = id === 340 ? 'record-normal-340' : 'records-hero-15-normal-identities';
+    const provenance = `evidence/source/configdata/ConfigDataSoldierInfo.${original}.v1.json#ID=${id}`;
+    check(isDeepStrictEqual(soldiers.records.filter(r => r.id === id),
+      [{ entity: 'Soldier', id, variant: 'NORMAL', provenance }]),
+    `T3 existing private NORMAL identity mismatch ID=${id}`);
+    const names = canonical.records.filter(r => r.soldierId === id);
+    check(names.length === 1 && names[0].evidenceClass === 'A'
+      && names[0].provenance === `evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=${id}`
+      && typeof names[0].nameKo === 'string' && names[0].nameKo.length > 0,
+    `T3 existing private NORMAL localization mismatch ID=${id}`);
+    check(exactKeys(record, ['entity', 'id', 'variant', 'baseStats', 'provenance'])
+      && record.entity === 'Soldier' && record.variant === 'NORMAL'
+      && record.provenance === `${privateStatsPath}#ID=${id}`,
+    `T3 existing private schema or provenance mismatch ID=${id}`);
+    const expected = Object.fromEntries(Object.entries(FIELD_MAP).map(([field, key]) => [key, claims[i].rawFields[field]]));
+    check(isDeepStrictEqual(record.baseStats, expected), `T3 existing private canonical stats mismatch ID=${id}`);
+    lookup.set(id, Object.freeze({ normalSoldierId: id, nameKo: names[0].nameKo, baseStats: Object.freeze(expected) }));
+  }
   return id => lookup.get(id);
 }
 
@@ -168,7 +240,11 @@ export async function loadAndValidateNormalSoldierBaseStats(root = process.cwd()
     soldiers, relations, stats, evidence: JSON.parse(evidenceBytes), endpoints: JSON.parse(endpointBytes), manifest,
     endpointSha256: digest(endpointBytes), evidenceSha256: digest(evidenceBytes),
   });
-  const lookup = validatePilotLookup(document, owners);
+  const privateStatsBytes = await bytes(privateStatsPath).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return undefined;
+  });
+  const lookup = validatePilotLookup(document, owners, privateStatsBytes);
   return { ...result, lookup };
 }
 
@@ -177,4 +253,5 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   process.stdout.write(`NORMAL Soldier base stats: PASS (${result.targetCount} relation endpoints; 4 fields each)\n`);
   process.stdout.write('Internal T3 NORMAL base stats: PASS (5 identities; 20 values; 5 Korean names)\n');
   process.stdout.write('Internal T3 NORMAL batch base stats: PASS (62 identities; 248 values; 62 Korean names)\n');
+  console.log('Internal T3 NORMAL existing private base stats: PASS (4 identities; 16 values; 4 Korean names)');
 }
