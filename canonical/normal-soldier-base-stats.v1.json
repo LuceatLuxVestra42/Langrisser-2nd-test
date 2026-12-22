@@ -1594,6 +1594,90 @@
           "magicDefense": 15
         },
         "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=400"
+      },
+      {
+        "entity": "Soldier",
+        "id": 500,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 28,
+          "attack": 26,
+          "defense": 15,
+          "magicDefense": 12
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=500"
+      },
+      {
+        "entity": "Soldier",
+        "id": 600,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 22,
+          "attack": 26,
+          "defense": 12,
+          "magicDefense": 15
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=600"
+      },
+      {
+        "entity": "Soldier",
+        "id": 617,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 22,
+          "attack": 24,
+          "defense": 12,
+          "magicDefense": 15
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=617"
+      },
+      {
+        "entity": "Soldier",
+        "id": 625,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 23,
+          "attack": 24,
+          "defense": 13,
+          "magicDefense": 13
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=625"
+      },
+      {
+        "entity": "Soldier",
+        "id": 800,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 22,
+          "attack": 20,
+          "defense": 12,
+          "magicDefense": 18
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=800"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1000,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 28,
+          "attack": 26,
+          "defense": 14,
+          "magicDefense": 12
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=1000"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1102,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 26,
+          "attack": 26,
+          "defense": 13,
+          "magicDefense": 13
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t1-t2-pilot.v1.json#ID=1102"
       }
     ]
   }
