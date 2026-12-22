@@ -24,7 +24,12 @@ const lowTier = [
   [303, '늑대', 65, 45], [400, '히포그리프', 83, 63],
 ];
 const added = [[500, "머맨", 99, 79], [600, "궁수", 113, 93], [617, "마법 견습생", 122, 102], [625, "궁기병", 127, 107], [800, "승병", 145, 125], [1000, "해골병사", 160, 140], [1102, "도적", 177, 157]];
+const t2 = [
+  [101, '정예 창병', 22, 2], [201, '정예 보병', 42, 22], [301, '정예 기병', 63, 43],
+  [401, '그리폰', 84, 64], [601, '엘프', 114, 94],
+];
 const approved = [
+  ...t2,
   ...added,
   ...lowTier,
   [131, "교국 위병", 35, 15], [133, "성스러운 방패 친위대", 37, 17], [134, "파도를 부르는 자", 38, 18], [135, "산맥의 수호자", 39, 19], [202, "중장 보병", 43, 23], [219, "오우거", 48, 28], [246, "바바리안", 56, 36], [247, "사막 용병단", 57, 37], [249, "상아 부대", 59, 39], [250, "숲의 무용가", 60, 40], [251, "광야의 격투가", 61, 41], [302, "중장기병", 64, 44], [317, "근위기병", 70, 50], [333, "유니콘", 75, 55], [334, "다크 스콜피온", 76, 56], [336, "머신 나이트", 77, 57], [337, "골든 나이트", 78, 58], [338, "왕도마뱀 기사", 79, 59], [339, "불꽃 집행자", 80, 60], [341, "밀림 켄타우로스", 82, 62], [403, "천사", 86, 66], [420, "아이언 엔젤", 92, 72], [424, "태양의 전투매", 95, 75], [425, "무지개 페가수스", 96, 76], [426, "암흑 크리스탈 용기병", 97, 77], [427, "검은 페가수스 나이트", 98, 78], [502, "머맨 로드", 101, 81], [510, "리자드 맨", 105, 85], [512, "심해의 해적", 107, 87], [513, "빙하 원소", 108, 88], [515, "섬의 특사", 110, 90], [516, "명계의 손길", 111, 91], [517, "파도의 역린", 112, 92], [613, "화염 저격수", 120, 100], [616, "투석기", 121, 101], [635, "드워프 모험가", 131, 111], [639, "공성 쇠뇌", 135, 115], [640, "요정 예언자", 136, 116], [642, "갑판 포병", 138, 118], [643, "황야 탐사대", 139, 119], [645, "마법술사", 141, 121], [646, "외날개의 화살", 142, 122], [647, "금지된 숲의 영령술사", 143, 123], [648, "제이드 날개 궁수", 144, 124], [813, "숲의 사제", 153, 133], [814, "속죄자", 154, 134], [818, "빛의 세인트", 158, 138], [1006, "중장 해골", 162, 142], [1009, "듀라한", 163, 143], [1032, "늑대인간", 167, 147], [1033, "죽음의 도끼병", 168, 148], [1035, "계약 마법 조각상", 170, 150], [1036, "지옥 마핵", 171, 151], [1037, "마충 거대 수호자", 172, 152], [1038, "결정체 마령", 173, 153], [1104, "사무라이", 178, 158], [1112, "고블린 나이트", 182, 162], [1114, "밀림 나이트엘프", 184, 164], [1115, "방주의 암살자", 185, 165], [1116, "아인 유랑자", 186, 166], [1117, "암흑 날개 가시", 187, 167], [1118, "심해의 복수자", 188, 168],
@@ -48,12 +53,12 @@ for (const [id, nameKo, line, row] of approved) {
   });
 }
 const validated = validateNormalSoldierKoLocalization(args);
-assert.equal(validated.localizedCount, 139);
-assert.equal(validated.excludedCount, 29);
+assert.equal(validated.localizedCount, 144);
+assert.equal(validated.excludedCount, 24);
 const root = process.cwd();
 const full = await loadValidatedNormalSoldierKoLocalization(root);
 assert.deepEqual(full.canonical.records, canonical.records);
-assert.equal(full.result.localizedCount, 139);
+assert.equal(full.result.localizedCount, 144);
 const publicNames = (await loadPublicNormalSoldierLocalization(root)).normalLocalizations.records;
 assert.deepEqual(publicNames.map(row => row.soldierId), publicIds);
 assert.deepEqual(publicNames.map(({ soldierId, nameKo }) => [soldierId, nameKo]),
@@ -89,7 +94,7 @@ fail(x => {
   const rows = x.evidence.records;
   const index = rows.findIndex(row => row.soldierId === 806);
   rows[index] = structuredClone(row340(rows));
-  assert.equal(rows.length, 139);
+  assert.equal(rows.length, 144);
   assert.equal(rows.filter(row => row.soldierId === 340).length, 2);
   assert.ok(!rows.some(row => row.soldierId === 806));
 }, /duplicate evidence ID/);
@@ -131,7 +136,7 @@ with136.manifest.targetIds = with136.manifest.targetIds.map(id => id === 819 ? 1
 with136.manifest.excludedNonTargetIds = with136.manifest.excludedNonTargetIds.map(id => id === 136 ? 819 : id).sort((a, b) => a - b);
 for (const doc of [with136.canonical, with136.evidence]) {
   doc.records.sort((a, b) => a.soldierId - b.soldierId);
-  assert.equal(doc.records.length, 139);
+  assert.equal(doc.records.length, 144);
   assert.deepEqual(doc.records.map(row => row.soldierId), with136.manifest.targetIds);
 }
 assert.equal(with136.publicIdentities.records.length, 56);
@@ -146,7 +151,24 @@ fail(x => {
 }, /source\/canonical name mismatch 100$/);
 fail(x => { x.canonical.records[0].provenance = evidencePath + '#SoldierID=200'; }, /canonical provenance or schema mismatch 100$/);
 const addedIds = added.map(([id]) => id);
+const prevHash = obj => createHash('sha256').update(JSON.stringify(obj, null, 2) + '\n').digest('hex');
 const previous = structuredClone({ canonical, evidence, manifest });
+const t2Ids = t2.map(([id]) => id);
+for (const doc of [previous.canonical, previous.evidence]) doc.records = doc.records.filter(r => !t2Ids.includes(r.soldierId));
+const beforeT2 = previous.manifest;
+beforeT2.targetIds = beforeT2.targetIds.filter(id => !t2Ids.includes(id));
+beforeT2.excludedNonTargetIds = [...beforeT2.excludedNonTargetIds, ...t2Ids].sort((a, b) => a - b);
+beforeT2.selectedRowCount = 139;
+const scopeBeforeT2 = beforeT2.claimScope.replace(/eighty-eight internal NORMAL identities \([\d, ]+\)/,
+  `eighty-three internal NORMAL identities (${beforeT2.targetIds.filter(id => !publicIds.includes(id)).join(', ')})`);
+previous.canonical.sourceScope = previous.canonical.sourceScope.replace(beforeT2.claimScope, scopeBeforeT2);
+beforeT2.claimScope = scopeBeforeT2;
+beforeT2.extraction = beforeT2.extraction.replace('62 additional T3 IDs, twelve T1 IDs and five T2 pilot IDs', '62 additional T3 IDs five T1 pilot IDs and seven further T1 IDs');
+beforeT2.knownLimitations[1] = beforeT2.knownLimitations[1].replace('88 internal', '83 internal');
+assert.equal(prevHash(previous.canonical), 'd7aba80b8f07be952d03eb3dd6f2e6cc2728e899e238ca6d0290a58c72a41686');
+assert.equal(prevHash(previous.evidence), '63971786f5c90cbd7266e96250aeba823e29385bbff8b6c9f3274ec27d99e559');
+assert.equal(prevHash(previous.manifest), '8570a6778dee6ed01d6fca61c98001267b92f0a64e899479b6bb5f996b6419ce');
+
 for (const doc of [previous.canonical, previous.evidence]) doc.records = doc.records.filter(r => !addedIds.includes(r.soldierId));
 previous.manifest.targetIds = previous.manifest.targetIds.filter(id => !addedIds.includes(id));
 previous.manifest.excludedNonTargetIds = [...previous.manifest.excludedNonTargetIds, ...addedIds].sort((a,b) => a-b);
@@ -157,7 +179,6 @@ previous.canonical.sourceScope = previous.canonical.sourceScope.replace(previous
 previous.manifest.claimScope = previousScope;
 previous.manifest.extraction = previous.manifest.extraction.replace('five T1 pilot IDs and seven further T1 IDs', 'and five T1 pilot IDs');
 previous.manifest.knownLimitations[1] = previous.manifest.knownLimitations[1].replace('83 internal', '76 internal');
-const prevHash = obj => createHash('sha256').update(JSON.stringify(obj, null, 2) + '\n').digest('hex');
 assert.equal(prevHash(previous.canonical), '940bc634eca49af9ce6311c81129027ee8af78b7391a7b7dd46d977ed9809e9a');
 assert.equal(prevHash(previous.evidence), 'cf4e7ace1bf431e44d091f6d78b1276dcad1fe04a799db66b12e73d7a6f5b789');
 assert.equal(prevHash(previous.manifest), '74e7141c91c78e37f1e4c2d7e22bcb93c67c89fb4d837838207593a4ca3ff4c0');
@@ -182,3 +203,9 @@ assert.equal(priorHash(m), '69ce3cbbc80c29458185f51010cefc995de05140036c98cb287a
 console.log('Low-tier Korean label controls: PASS (5 Project labels and restored owners)');
 
 fail(x => { x.canonical.records.find(r => r.soldierId === 500).provenance = evidencePath + '#SoldierID=600'; }, /canonical provenance or schema mismatch 500$/);
+
+fail(x => { x.canonical.records.find(r => r.soldierId === 101).nameKo = '정예 보병'; }, /source\/canonical name mismatch 101$/);
+fail(x => { x.evidence.records.find(r => r.soldierId === 101).sourceLine = 42; }, /evidence locator or schema mismatch 101$/);
+fail(x => { x.canonical.records.find(r => r.soldierId === 101).provenance = evidencePath + '#SoldierID=201'; },
+  /canonical provenance or schema mismatch 101$/);
+console.log('T2 pilot Project names: PASS (5 labels and restored pre-T2 owners)');

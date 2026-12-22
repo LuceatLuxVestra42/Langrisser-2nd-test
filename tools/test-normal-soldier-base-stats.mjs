@@ -130,6 +130,13 @@ const privateStatsPath = 'evidence/source/configdata/ConfigDataSoldierInfo.recor
 const privateBytes = await readFile(privateStatsPath);
 const pretty = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const previous = structuredClone(document);
+assert.deepEqual(previous.internalT2Pilot.records.map(r => r.id), [101, 201, 301, 401, 601]);
+delete previous.internalT2Pilot;
+assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'),
+  '53ff7fd58ca207a2cd2c88fa5982d9153f84b3ca3b4e2f1b942cdcc5ea804eb3');
+for (const section of [previous, previous.internalT1T2Pilot, previous.internalT3Pilot]) {
+  assert.ok(!section.records.some(r => r.id === 101));
+}
 assert.deepEqual(previous.internalT1T2Pilot.records.splice(5).map(r => r.id), [500, 600, 617, 625, 800, 1000, 1102]);
 assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'),
   '2c1c867d78b099e3f6c9fbcb6302c82e2c51909daca70ffc0f389db037ec657e');
@@ -217,7 +224,7 @@ for (const [id, nameKo, hp, attack, defense, magicDefense] of [
   assert.deepEqual(lookup(id), { normalSoldierId: id, nameKo, baseStats: { hp, attack, defense, magicDefense } });
   assert.ok(!stats.records.some(r => r.id === id));
 }
-for (const id of [101, 124, 5115]) assert.equal(lookup(id), undefined);
+for (const id of [124, 125, 1018, 1019, 5115, 103, 104, 213, 228, 234, 304, 323, 407, 416, 501, 503, 603, 604, 618, 619, 628, 801, 808, 1003, 1012, 1100, 1108]) assert.equal(lookup(id), undefined);
 function rejectLow(change, detail, source = false) {
   const doc = structuredClone(document);
   const input = { ...structuredClone(owners), pilotBytes: owners.pilotBytes, batchBytes: owners.batchBytes };
@@ -261,3 +268,48 @@ rejectLow(r => { r[6] = r[5]; }, 'NORMAL ID set or order mismatch');
 rejectLow(r => { [r[5],r[6]] = [r[6],r[5]]; }, 'NORMAL ID set or order mismatch');
 rejectLow((r,p) => { r[5].baseStats.hp++; p[5].rawFields.HP_INI++; }, 'raw stats mismatch ID=500', true);
 rejectLow(r => { r[5].provenance = r[6].provenance; }, 'schema or provenance mismatch ID=500');
+
+for (const [id, nameKo, hp, attack, defense, magicDefense] of [
+  [101, '정예 창병', 37, 29, 20, 12], [201, '정예 보병', 34, 31, 18, 14],
+  [301, '정예 기병', 31, 34, 17, 13], [401, '그리폰', 31, 35, 16, 18], [601, '엘프', 26, 31, 14, 18],
+]) {
+  assert.deepEqual(lookup(id), { normalSoldierId: id, nameKo, baseStats: { hp, attack, defense, magicDefense } });
+  assert.ok(!stats.records.some(r => r.id === id));
+}
+function rejectT2(change, detail, source = false) {
+  const doc = structuredClone(document);
+  const input = { ...owners, soldiers: structuredClone(owners.soldiers), canonical: structuredClone(owners.canonical) };
+  const proof = JSON.parse(owners.t2Bytes);
+  change(doc.internalT2Pilot.records, proof.records, input, doc);
+  input.t2Bytes = pretty(proof);
+  const prefix = source ? 'Soldier identity' : 'NORMAL Soldier base stats';
+  assert.throws(() => validatePilotLookup(doc, input, privateBytes),
+    { message: `${prefix} validation failed: T2 pilot ${detail}` });
+}
+rejectT2((r, p, a, doc) => { delete doc.internalT2Pilot; }, 'section missing');
+rejectT2((r, p, a, doc) => { doc.internalT2Pilot.extra = 1; }, 'section schema mismatch');
+for (const [id, target] of [[115, 'public NORMAL'], [5115, 'SP'], [102, 'T3 NORMAL'], [100, 'T1 NORMAL']]) {
+  rejectT2(r => { r[0].id = id; }, `overlaps ${target} endpoint`);
+}
+for (const change of [
+  r => r.splice(0, 1), r => { r[1] = r[0]; }, r => { [r[0], r[1]] = [r[1], r[0]]; },
+]) rejectT2(change, 'NORMAL ID set or order mismatch');
+// Direct lookup examines projection membership before proof, unlike native identity loading.
+for (const [id, locator, rank] of [[125, '/13', 2], [1018, '/190', 2], [1019, '/191', 3]]) {
+  rejectT2((r, p, a) => {
+    p[0].recordLocator = locator;
+    Object.assign(p[0].rawFields, { ID: id, Rank: rank });
+    for (const row of [r[0], a.soldiers.records.find(x => x.id === 101)]) {
+      row.id = id;
+      row.provenance = row.provenance.replace('#ID=101', '#ID=' + id);
+    }
+  }, 'NORMAL ID set or order mismatch');
+}
+rejectT2((r, p) => { r[0].baseStats.hp++; p[0].rawFields.HP_INI++; }, 'raw stats mismatch ID=101', true);
+rejectT2((r, p, a) => { a.soldiers.records.find(x => x.id === 101).provenance = r[1].provenance; },
+  'NORMAL identity mismatch ID=101');
+rejectT2((r, p, a) => { a.canonical.records.find(x => x.soldierId === 101).evidenceClass = 'B'; },
+  'NORMAL localization mismatch ID=101');
+rejectT2(r => { r[0].provenance = r[1].provenance; }, 'schema or provenance mismatch ID=101');
+rejectT2(r => { r[0].baseStats.hp++; }, 'canonical stats mismatch ID=101');
+console.log('T2 pilot lookup and isolation: PASS (5 T2, unchanged public projection)');

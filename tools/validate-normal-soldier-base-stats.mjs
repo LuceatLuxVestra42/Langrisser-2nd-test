@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { pilotIds, pilotEvidencePath, verifyPilotEvidence, batchIds, batchEvidencePath, verifyBatchEvidence, lowTierIds, lowTierEvidencePath, verifyLowTierEvidence } from './validate-soldier-identity.mjs';
+import { pilotIds, pilotEvidencePath, verifyPilotEvidence, batchIds, batchEvidencePath, verifyBatchEvidence, lowTierIds, lowTierEvidencePath, verifyLowTierEvidence, t2Ids, t2EvidencePath, verifyT2Evidence } from './validate-soldier-identity.mjs';
 import { loadValidatedNormalSoldierKoLocalization } from './validate-normal-soldier-ko-localization.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -140,7 +140,8 @@ function verifyPrivateStats(bytes) {
 // Renderers consume the original three-key document, never the internal section.
 export function projectPublicNormalStats(document, identities) {
   check(Object.hasOwn(document, 'internalT1T2Pilot'), 'Low-tier pilot section missing');
-  check(exactKeys(document, ['schemaVersion', 'scope', 'records', 'internalT3Pilot', 'internalT1T2Pilot'])
+  check(Object.hasOwn(document, 'internalT2Pilot'), 'T2 pilot section missing');
+  check(exactKeys(document, ['schemaVersion', 'scope', 'records', 'internalT3Pilot', 'internalT1T2Pilot', 'internalT2Pilot'])
     && document.schemaVersion === 1 && Array.isArray(document.records), 'canonical schema mismatch');
   const { schemaVersion, scope, records, internalT3Pilot: pilot } = document;
   check(exactKeys(pilot, ['schemaVersion', 'records']) && pilot.schemaVersion === 1
@@ -173,11 +174,20 @@ export function projectPublicNormalStats(document, identities) {
   check(!pilot.records.some(r => lowIds.includes(r.id)), 'Low-tier pilot overlaps T3 NORMAL endpoint');
   check(!identities.records.some(r => r.variant === 'SP' && lowIds.includes(r.id)), 'Low-tier pilot overlaps SP endpoint');
   check(isDeepStrictEqual(lowIds, lowTierIds), 'Low-tier pilot NORMAL ID set or order mismatch');
+  const t2 = document.internalT2Pilot;
+  check(exactKeys(t2, ['schemaVersion', 'records']) && t2.schemaVersion === 1
+    && Array.isArray(t2.records), 'T2 pilot section schema mismatch');
+  const ids2 = t2.records.map(r => r?.id);
+  check(!ids2.some(id => targets.includes(id)), 'T2 pilot overlaps public NORMAL endpoint');
+  check(!pilot.records.some(r => ids2.includes(r.id)), 'T2 pilot overlaps T3 NORMAL endpoint');
+  check(!lowIds.some(id => ids2.includes(id)), 'T2 pilot overlaps T1 NORMAL endpoint');
+  check(!identities.records.some(r => r.variant === 'SP' && ids2.includes(r.id)), 'T2 pilot overlaps SP endpoint');
+  check(isDeepStrictEqual(ids2, t2Ids), 'T2 pilot NORMAL ID set or order mismatch');
   return { schemaVersion, scope, records };
 }
 
 // The caller supplies the authenticated identity and localization owners, never public fallback rows.
-export function validatePilotLookup(document, { soldiers, canonical, pilotBytes, batchBytes, lowTierBytes, population }, privateStatsBytes) {
+export function validatePilotLookup(document, { soldiers, canonical, pilotBytes, batchBytes, lowTierBytes, t2Bytes, population }, privateStatsBytes) {
   projectPublicNormalStats(document, population.identities);
   const proofs = verifyPilotEvidence(pilotBytes);
   const lookup = new Map();
@@ -233,25 +243,28 @@ export function validatePilotLookup(document, { soldiers, canonical, pilotBytes,
     check(isDeepStrictEqual(record.baseStats, expected), `T3 existing private canonical stats mismatch ID=${id}`);
     lookup.set(id, Object.freeze({ normalSoldierId: id, nameKo: names[0].nameKo, baseStats: Object.freeze(expected) }));
   }
-  const lowClaims = verifyLowTierEvidence(lowTierBytes);
-  for (const [i, id] of lowTierIds.entries()) {
-    const record = document.internalT1T2Pilot.records[i];
-    const provenance = `${lowTierEvidencePath}#ID=${id}`;
-    const matches = soldiers.records.filter(r => r.id === id);
-    check(isDeepStrictEqual(matches, [{ entity: 'Soldier', id, variant: 'NORMAL', provenance }]),
-      `Low-tier pilot NORMAL identity mismatch ID=${id}`);
-    const names = canonical.records.filter(r => r.soldierId === id);
-    check(names.length === 1 && names[0].evidenceClass === 'A'
-      && names[0].provenance === `evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=${id}`
-      && typeof names[0].nameKo === 'string' && names[0].nameKo.length > 0,
-    `Low-tier pilot NORMAL localization mismatch ID=${id}`);
-    check(exactKeys(record, ['entity', 'id', 'variant', 'baseStats', 'provenance'])
-      && record.entity === 'Soldier' && record.variant === 'NORMAL' && record.provenance === provenance,
-    `Low-tier pilot schema or provenance mismatch ID=${id}`);
-    const expected = Object.fromEntries(Object.entries(FIELD_MAP).map(([field, key]) => [key, lowClaims[i].rawFields[field]]));
-    check(isDeepStrictEqual(record.baseStats, expected), `Low-tier pilot canonical stats mismatch ID=${id}`);
-    lookup.set(id, Object.freeze({ normalSoldierId: id, nameKo: names[0].nameKo, baseStats: Object.freeze(expected) }));
+  function addLowTier(label, ids, records, proofPath, claims) {
+    for (const [i, id] of ids.entries()) {
+      const record = records[i];
+      const provenance = `${proofPath}#ID=${id}`;
+      const matches = soldiers.records.filter(r => r.id === id);
+      check(isDeepStrictEqual(matches, [{ entity: 'Soldier', id, variant: 'NORMAL', provenance }]),
+        `${label} NORMAL identity mismatch ID=${id}`);
+      const names = canonical.records.filter(r => r.soldierId === id);
+      check(names.length === 1 && names[0].evidenceClass === 'A'
+        && names[0].provenance === `evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=${id}`
+        && typeof names[0].nameKo === 'string' && names[0].nameKo.length > 0,
+      `${label} NORMAL localization mismatch ID=${id}`);
+      check(exactKeys(record, ['entity', 'id', 'variant', 'baseStats', 'provenance'])
+        && record.entity === 'Soldier' && record.variant === 'NORMAL' && record.provenance === provenance,
+      `${label} schema or provenance mismatch ID=${id}`);
+      const expected = Object.fromEntries(Object.entries(FIELD_MAP).map(([field, key]) => [key, claims[i].rawFields[field]]));
+      check(isDeepStrictEqual(record.baseStats, expected), `${label} canonical stats mismatch ID=${id}`);
+      lookup.set(id, Object.freeze({ normalSoldierId: id, nameKo: names[0].nameKo, baseStats: Object.freeze(expected) }));
+    }
   }
+  addLowTier('Low-tier pilot', lowTierIds, document.internalT1T2Pilot.records, lowTierEvidencePath, verifyLowTierEvidence(lowTierBytes));
+  addLowTier('T2 pilot', t2Ids, document.internalT2Pilot.records, t2EvidencePath, verifyT2Evidence(t2Bytes));
   return id => lookup.get(id);
 }
 
@@ -283,4 +296,5 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   process.stdout.write('Internal T3 NORMAL batch base stats: PASS (62 identities; 248 values; 62 Korean names)\n');
   console.log('Internal T3 NORMAL existing private base stats: PASS (4 identities; 16 values; 4 Korean names)');
   console.log('Internal low-tier NORMAL base stats: PASS (12 T1 identities; 48 values; 12 Korean names)');
+  console.log('Internal T2 NORMAL base stats: PASS (5 identities; 20 values; 5 Korean names)');
 }

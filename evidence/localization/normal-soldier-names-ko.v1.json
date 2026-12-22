@@ -12,6 +12,15 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 101,
+      "nameKo": "정예 창병",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=101",
+      "sourceLine": 22,
+      "sourceRow": 2,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 102,
       "nameKo": "중장 창병",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -153,6 +162,15 @@
       "sourceLocator": "SoldierID=200",
       "sourceLine": 41,
       "sourceRow": 21,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 201,
+      "nameKo": "정예 보병",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=201",
+      "sourceLine": 42,
+      "sourceRow": 22,
       "evidenceClass": "A"
     },
     {
@@ -306,6 +324,15 @@
       "sourceLocator": "SoldierID=300",
       "sourceLine": 62,
       "sourceRow": 42,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 301,
+      "nameKo": "정예 기병",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=301",
+      "sourceLine": 63,
+      "sourceRow": 43,
       "evidenceClass": "A"
     },
     {
@@ -468,6 +495,15 @@
       "sourceLocator": "SoldierID=400",
       "sourceLine": 83,
       "sourceRow": 63,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 401,
+      "nameKo": "그리폰",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=401",
+      "sourceLine": 84,
+      "sourceRow": 64,
       "evidenceClass": "A"
     },
     {
@@ -693,6 +729,15 @@
       "sourceLocator": "SoldierID=600",
       "sourceLine": 113,
       "sourceRow": 93,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 601,
+      "nameKo": "엘프",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=601",
+      "sourceLine": 114,
+      "sourceRow": 94,
       "evidenceClass": "A"
     },
     {

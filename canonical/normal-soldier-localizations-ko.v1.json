@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "NORMAL Soldier Korean display-name lookup only; not Soldier identity, population, relations, or official Korean-server provenance authority.",
-  "sourceScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and eighty-three internal NORMAL identities (100, 102, 105, 106, 112, 128, 131, 133, 134, 135, 200, 202, 219, 246, 247, 249, 250, 251, 300, 302, 303, 317, 333, 334, 336, 337, 338, 339, 340, 341, 400, 403, 420, 424, 425, 426, 427, 500, 502, 510, 512, 513, 515, 516, 517, 600, 613, 616, 617, 625, 635, 639, 640, 642, 643, 645, 646, 647, 648, 800, 806, 813, 814, 817, 818, 819, 1000, 1006, 1009, 1032, 1033, 1035, 1036, 1037, 1038, 1102, 1104, 1112, 1114, 1115, 1116, 1117, 1118). This evidence does not establish the full NORMAL Soldier population. Official Korean-server provenance is unverified.",
+  "sourceScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and eighty-eight internal NORMAL identities (100, 101, 102, 105, 106, 112, 128, 131, 133, 134, 135, 200, 201, 202, 219, 246, 247, 249, 250, 251, 300, 301, 302, 303, 317, 333, 334, 336, 337, 338, 339, 340, 341, 400, 401, 403, 420, 424, 425, 426, 427, 500, 502, 510, 512, 513, 515, 516, 517, 600, 601, 613, 616, 617, 625, 635, 639, 640, 642, 643, 645, 646, 647, 648, 800, 806, 813, 814, 817, 818, 819, 1000, 1006, 1009, 1032, 1033, 1035, 1036, 1037, 1038, 1102, 1104, 1112, 1114, 1115, 1116, 1117, 1118). This evidence does not establish the full NORMAL Soldier population. Official Korean-server provenance is unverified.",
   "officialKrProvenanceStatus": "unverified",
   "records": [
     {
@@ -9,6 +9,12 @@
       "nameKo": "창병",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=100"
+    },
+    {
+      "soldierId": 101,
+      "nameKo": "정예 창병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=101"
     },
     {
       "soldierId": 102,
@@ -105,6 +111,12 @@
       "nameKo": "보병",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=200"
+    },
+    {
+      "soldierId": 201,
+      "nameKo": "정예 보병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=201"
     },
     {
       "soldierId": 202,
@@ -207,6 +219,12 @@
       "nameKo": "기병",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=300"
+    },
+    {
+      "soldierId": 301,
+      "nameKo": "정예 기병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=301"
     },
     {
       "soldierId": 302,
@@ -315,6 +333,12 @@
       "nameKo": "히포그리프",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=400"
+    },
+    {
+      "soldierId": 401,
+      "nameKo": "그리폰",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=401"
     },
     {
       "soldierId": 402,
@@ -465,6 +489,12 @@
       "nameKo": "궁수",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=600"
+    },
+    {
+      "soldierId": 601,
+      "nameKo": "엘프",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=601"
     },
     {
       "soldierId": 602,

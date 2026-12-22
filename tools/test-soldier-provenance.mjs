@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { appendFile, copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
-import { loadAndValidateSoldierIdentity, privateNormalIdentityEvidencePath, soldier340EvidencePath, pilotEvidencePath, batchEvidencePath, lowTierEvidencePath } from './validate-soldier-identity.mjs';
+import { loadAndValidateSoldierIdentity, privateNormalIdentityEvidencePath, soldier340EvidencePath, pilotEvidencePath, batchEvidencePath, lowTierEvidencePath, t2EvidencePath } from './validate-soldier-identity.mjs';
 import { validateSoldierProvenance } from './validate-soldier-provenance.mjs';
 
 const paths = [
@@ -13,6 +13,7 @@ const paths = [
   pilotEvidencePath,
   batchEvidencePath,
   lowTierEvidencePath,
+  t2EvidencePath,
   'canonical/sp-soldier-normal-relations.v1.json',
   'canonical/sp-soldier-base-stats.v1.json',
   'canonical/sp-soldier-localizations-ko.v1.json',
@@ -52,9 +53,10 @@ const expectRejected = async (edit, pattern) => {
 };
 
 const current = await validateSoldierProvenance();
+assert.equal(current.t2Count, 5);
 assert.equal(current.lowTierCount, 12);
-assert.equal(current.identityCount, 195);
-assert.equal((await loadAndValidateSoldierIdentity()).totalIdentityCount, 195);
+assert.equal(current.identityCount, 200);
+assert.equal((await loadAndValidateSoldierIdentity()).totalIdentityCount, 200);
 for (const [label, edit, reason] of [
   ['missing', path => rm(path), /NORMAL 340 evidence missing/],
   ['trailing JSON space', path => appendFile(path, ' '), /NORMAL 340 evidence SHA-256 mismatch/],
@@ -101,6 +103,16 @@ for (const [edit, reason] of [
   const root = await makeCopy();
   try {
     await edit(resolve(root, lowTierEvidencePath));
+    for (const validate of [loadAndValidateSoldierIdentity, validateSoldierProvenance]) await assert.rejects(validate(root), reason);
+  } finally { await rm(root, { recursive: true, force: true }); }
+}
+for (const [edit, reason] of [
+  [path => rm(path), /T2 pilot evidence missing/],
+  [path => appendFile(path, ' '), /T2 pilot evidence SHA-256 mismatch/],
+]) {
+  const root = await makeCopy();
+  try {
+    await edit(resolve(root, t2EvidencePath));
     for (const validate of [loadAndValidateSoldierIdentity, validateSoldierProvenance]) await assert.rejects(validate(root), reason);
   } finally { await rm(root, { recursive: true, force: true }); }
 }
