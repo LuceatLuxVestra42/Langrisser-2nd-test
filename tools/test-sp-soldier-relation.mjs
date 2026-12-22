@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { validateSoldierIdentity, readSoldier340Evidence, readPilotEvidence } from './validate-soldier-identity.mjs';
+import { validateSoldierIdentity, readSoldier340Evidence, readPilotEvidence, readBatchEvidence, batchIds } from './validate-soldier-identity.mjs';
 import { validateSpSoldierRelation } from './validate-sp-soldier-relation.mjs';
 
 const read = async (path) => JSON.parse(await readFile(resolve(path), 'utf8'));
-const [soldiers, relations, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, manifest] = await Promise.all([
+const [soldiers, relations, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest] = await Promise.all([
   read('canonical/soldiers.v1.json'),
   read('canonical/sp-soldier-normal-relations.v1.json'),
   read('evidence/source/configdata/ConfigDataSoldierInfo.records-sp-soldier-endpoints.v1.json'),
@@ -13,10 +13,11 @@ const [soldiers, relations, soldierInfo, spPopulationBytes, privateIdentityBytes
   readFile('evidence/source/configdata/ConfigDataSoldierInfo.records-hero-15-normal-identities.v1.json'),
   readSoldier340Evidence(process.cwd()),
   readPilotEvidence(process.cwd()),
+  readBatchEvidence(process.cwd()),
   read('evidence/source/configdata/sp-soldier-population.source-manifest.v1.json'),
 ]);
 const spSoldierInfo = JSON.parse(spPopulationBytes.toString('utf8'));
-const identityInputs = { soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, manifest };
+const identityInputs = { soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest };
 validateSoldierIdentity({ ...identityInputs, canonical: soldiers });
 validateSpSoldierRelation({ soldiers, relations, soldierInfo, spSoldierInfo, manifest });
 assert.equal(relations.records.find(row => row.spSoldierId === 5115)?.normalSoldierId, 115);

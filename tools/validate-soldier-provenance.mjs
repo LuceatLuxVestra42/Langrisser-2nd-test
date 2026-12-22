@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { validateSoldierIdentity, privateNormalIdentityEvidencePath, readSoldier340Evidence, readPilotEvidence } from './validate-soldier-identity.mjs';
+import { validateSoldierIdentity, privateNormalIdentityEvidencePath, readSoldier340Evidence, readPilotEvidence, readBatchEvidence, verifyPilotEvidence, verifyBatchEvidence } from './validate-soldier-identity.mjs';
 import { parsePinnedSpPopulation, selectPublicSoldierIdentities, spPopulationEvidencePath } from './validate-sp-soldier-relation.mjs';
 import { validateSpSoldierBaseStats } from './validate-sp-soldier-base-stats.mjs';
 
@@ -69,7 +69,7 @@ export async function validateSoldierProvenance(root = process.cwd()) {
   check(statsManifest.artifact?.preservedPath === EXPECTED.soldierStats.path,
     'base stats evidence artifact path mismatch');
 
-  const [historicalSoldier, historicalSp, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, endpoints, statsEvidence,
+  const [historicalSoldier, historicalSp, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, endpoints, statsEvidence,
     canonical, relations, stats, identityPopulationManifest, localization] = await Promise.all([
     verifyArtifact(root, EXPECTED.identity115),
     verifyArtifact(root, EXPECTED.sp5115),
@@ -77,6 +77,7 @@ export async function validateSoldierProvenance(root = process.cwd()) {
     readBytes(root, privateNormalIdentityEvidencePath),
     readSoldier340Evidence(root),
     readPilotEvidence(root),
+    readBatchEvidence(root),
     verifyArtifact(root, EXPECTED.soldierEndpoints),
     verifyArtifact(root, EXPECTED.soldierStats),
     readJson(root, 'canonical/soldiers.v1.json'),
@@ -120,18 +121,19 @@ export async function validateSoldierProvenance(root = process.cwd()) {
   }
 
   const soldierInfo = { records: endpoints.records };
-  const counts = validateSoldierIdentity({ canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, manifest: identityPopulationManifest });
+  const counts = validateSoldierIdentity({ canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest: identityPopulationManifest });
   const publicIdentities = selectPublicSoldierIdentities({
     soldiers: canonical, relations, soldierInfo, spPopulationBytes, manifest: identityPopulationManifest,
   });
   validateSpSoldierBaseStats({ soldiers: publicIdentities, relations, stats, evidence: statsEvidence, spSoldierInfo: spPopulation, manifest: statsManifest });
   check(localization.records.every(row => Number.isInteger(row.soldierId) && spById.has(row.soldierId)),
     'Soldier localization endpoint is not in the verified SP population');
-  return { pilotCount: counts.privateNormalIdentityCount - 4, evidenceArtifacts: Object.keys(EXPECTED).length + 3, identityCount: canonical.records.length, relationCount: relations.records.length };
+  return { pilotCount: verifyPilotEvidence(pilotBytes).length, batchCount: verifyBatchEvidence(batchBytes).length, evidenceArtifacts: Object.keys(EXPECTED).length + 3, identityCount: canonical.records.length, relationCount: relations.records.length };
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const result = await validateSoldierProvenance();
   process.stdout.write(`Soldier provenance integrity: PASS (${result.evidenceArtifacts} pinned artifacts; ${result.relationCount} relations)\\n`);
   process.stdout.write(`\nT3 pilot identity evidence: PASS (${result.pilotCount} NORMAL)\n`);
+  process.stdout.write(`T3 batch identity evidence: PASS (${result.batchCount} NORMAL; 9 total verified evidence files)\n`);
 }

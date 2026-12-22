@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { appendFile, copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
-import { loadAndValidateSoldierIdentity, privateNormalIdentityEvidencePath, soldier340EvidencePath, pilotEvidencePath } from './validate-soldier-identity.mjs';
+import { loadAndValidateSoldierIdentity, privateNormalIdentityEvidencePath, soldier340EvidencePath, pilotEvidencePath, batchEvidencePath } from './validate-soldier-identity.mjs';
 import { validateSoldierProvenance } from './validate-soldier-provenance.mjs';
 
 const paths = [
@@ -11,6 +11,7 @@ const paths = [
   privateNormalIdentityEvidencePath,
   soldier340EvidencePath,
   pilotEvidencePath,
+  batchEvidencePath,
   'canonical/sp-soldier-normal-relations.v1.json',
   'canonical/sp-soldier-base-stats.v1.json',
   'canonical/sp-soldier-localizations-ko.v1.json',
@@ -50,8 +51,8 @@ const expectRejected = async (edit, pattern) => {
 };
 
 const current = await validateSoldierProvenance();
-assert.equal(current.identityCount, 121);
-assert.equal((await loadAndValidateSoldierIdentity()).totalIdentityCount, 121);
+assert.equal(current.identityCount, 183);
+assert.equal((await loadAndValidateSoldierIdentity()).totalIdentityCount, 183);
 for (const [label, edit, reason] of [
   ['missing', path => rm(path), /NORMAL 340 evidence missing/],
   ['trailing JSON space', path => appendFile(path, ' '), /NORMAL 340 evidence SHA-256 mismatch/],
@@ -80,6 +81,16 @@ for (const [edit, reason] of [
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+}
+for (const [edit, reason] of [
+  [path => rm(path), /T3 batch evidence missing/],
+  [path => appendFile(path, ' '), /T3 batch evidence SHA-256 mismatch/],
+]) {
+  const root = await makeCopy();
+  try {
+    await edit(resolve(root, batchEvidencePath));
+    for (const validate of [loadAndValidateSoldierIdentity, validateSoldierProvenance]) await assert.rejects(validate(root), reason);
+  } finally { await rm(root, { recursive: true, force: true }); }
 }
 const tamperedRoot = await makeCopy();
 try {

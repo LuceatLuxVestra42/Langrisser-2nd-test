@@ -3,13 +3,13 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { loadSoldierIdentityInputs, validateSoldierIdentity, pilotIds } from './validate-soldier-identity.mjs';
+import { loadSoldierIdentityInputs, validateSoldierIdentity, pilotIds, batchIds } from './validate-soldier-identity.mjs';
 import { loadPublicSoldierPopulation } from './validate-sp-soldier-relation.mjs';
 
 const SOURCE_PATH = 'evidence/localization/source/normal-soldier-names-ko.v1.txt';
 const EVIDENCE_PATH = 'evidence/localization/normal-soldier-names-ko.v1.json';
-const PRIVATE_IDS = [...pilotIds, 340, 806, 817, 819];
-const CLAIM_SCOPE = 'Korean display labels for the 56 existing public NORMAL Soldier endpoints and nine internal NORMAL identities (102, 105, 106, 112, 128, 340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population.';
+const PRIVATE_IDS = [...pilotIds, ...batchIds, 340, 806, 817, 819];
+const CLAIM_SCOPE = 'Korean display labels for the 56 existing public NORMAL Soldier endpoints and seventy-one internal NORMAL identities (102, 105, 106, 112, 128, 131, 133, 134, 135, 202, 219, 246, 247, 249, 250, 251, 302, 317, 333, 334, 336, 337, 338, 339, 340, 341, 403, 420, 424, 425, 426, 427, 502, 510, 512, 513, 515, 516, 517, 613, 616, 635, 639, 640, 642, 643, 645, 646, 647, 648, 806, 813, 814, 817, 818, 819, 1006, 1009, 1032, 1033, 1035, 1036, 1037, 1038, 1104, 1112, 1114, 1115, 1116, 1117, 1118). This evidence does not establish the full NORMAL Soldier population.';
 const check = (condition, message) => {
   if (!condition) throw new Error(`NORMAL Soldier KO localization validation failed: ${message}`);
 };
@@ -106,7 +106,7 @@ export async function loadValidatedNormalSoldierKoLocalization(root) {
   const result = validateNormalSoldierKoLocalization({
     soldiers, publicIdentities: population.identities, canonical, evidence, manifest, rawSource,
   });
-  return { population, canonical, result, soldiers, pilotBytes: identityInputs.pilotBytes };
+  return { population, canonical, result, soldiers, pilotBytes: identityInputs.pilotBytes, batchBytes: identityInputs.batchBytes };
 }
 
 export async function loadPublicNormalSoldierLocalization(root = process.cwd()) {

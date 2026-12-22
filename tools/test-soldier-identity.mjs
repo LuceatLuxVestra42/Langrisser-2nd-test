@@ -3,29 +3,30 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { loadPublicSoldierPopulation } from './validate-sp-soldier-relation.mjs';
-import { validateSoldierIdentity, readSoldier340Evidence, readPilotEvidence, verifySoldier340Fields } from './validate-soldier-identity.mjs';
+import { validateSoldierIdentity, readSoldier340Evidence, readPilotEvidence, readBatchEvidence, batchIds, verifySoldier340Fields } from './validate-soldier-identity.mjs';
 
 const read = async (path) => JSON.parse(await readFile(resolve(path), 'utf8'));
-const [canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, manifest] = await Promise.all([
+const [canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest] = await Promise.all([
   read('canonical/soldiers.v1.json'),
   read('evidence/source/configdata/ConfigDataSoldierInfo.records-sp-soldier-endpoints.v1.json'),
   readFile('evidence/source/configdata/ConfigDataSPSoldierInfo.records-all-sp-soldiers.v1.json'),
   readFile('evidence/source/configdata/ConfigDataSoldierInfo.records-hero-15-normal-identities.v1.json'),
   readSoldier340Evidence(process.cwd()),
   readPilotEvidence(process.cwd()),
+  readBatchEvidence(process.cwd()),
   read('evidence/source/configdata/sp-soldier-population.source-manifest.v1.json'),
 ]);
-const args = { canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, manifest };
+const args = { canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest };
 const result = validateSoldierIdentity(args);
 assert.equal(createHash('sha256').update(spPopulationBytes).digest('hex'),
   'ba41a6a37c873a5cc6196bd3135d2b656896e808741cd2b1df56a555ab888500');
 const spSoldierInfo = JSON.parse(spPopulationBytes.toString('utf8'));
 const existingKeys = spSoldierInfo.records.flatMap(({ ID, NormalSoliderId }) => [`SP:${ID}`, `NORMAL:${NormalSoliderId}`]);
-const privateKeys = ['NORMAL:102', 'NORMAL:105', 'NORMAL:106', 'NORMAL:112', 'NORMAL:128', 'NORMAL:806', 'NORMAL:817', 'NORMAL:819', 'NORMAL:340'];
+const privateKeys = [...batchIds.map(id => `NORMAL:${id}`), 'NORMAL:102', 'NORMAL:105', 'NORMAL:106', 'NORMAL:112', 'NORMAL:128', 'NORMAL:806', 'NORMAL:817', 'NORMAL:819', 'NORMAL:340'];
 const keys = rows => rows.map(({ variant, id }) => `${variant}:${id}`).sort();
 assert.equal(new Set(existingKeys).size, 112);
-assert.equal(result.privateNormalIdentityCount, 9);
-assert.equal(result.totalIdentityCount, 121);
+assert.equal(result.privateNormalIdentityCount, 71);
+assert.equal(result.totalIdentityCount, 183);
 assert.deepEqual(keys(canonical.records), [...existingKeys, ...privateKeys].sort());
 const publicPopulation = await loadPublicSoldierPopulation();
 assert.deepEqual(keys(publicPopulation.identities.records), existingKeys.sort());
@@ -90,4 +91,6 @@ for (const mutate of [
   assert.throws(() => validateSoldierIdentity({ ...args, privateIdentityBytes: Buffer.from(JSON.stringify(changed)) }),
     /preserved evidence SHA-256 mismatch.*hero-15-normal-identities/);
 }
-process.stdout.write('Soldier identity population regression: PASS (121 identities, public endpoints 112, private NORMAL 9; pinned source and negative cases)\n');
+process.stdout.write('Soldier identity population regression: PASS (183 identities, public endpoints 112, private NORMAL 71; pinned source and negative cases)\n');
+assert.throws(() => validateSoldierIdentity({ ...args, batchBytes: undefined }), /T3 batch evidence missing/);
+failsCanonical(rows => { rows.find(r => r.id === 131).provenance += 'x'; }, /private NORMAL identity schema or provenance mismatch for 131/);

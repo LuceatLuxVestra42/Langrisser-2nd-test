@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "NORMAL Soldier Korean display-name lookup only; not Soldier identity, population, relations, or official Korean-server provenance authority.",
-  "sourceScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and nine internal NORMAL identities (102, 105, 106, 112, 128, 340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population. Official Korean-server provenance is unverified.",
+  "sourceScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and seventy-one internal NORMAL identities (102, 105, 106, 112, 128, 131, 133, 134, 135, 202, 219, 246, 247, 249, 250, 251, 302, 317, 333, 334, 336, 337, 338, 339, 340, 341, 403, 420, 424, 425, 426, 427, 502, 510, 512, 513, 515, 516, 517, 613, 616, 635, 639, 640, 642, 643, 645, 646, 647, 648, 806, 813, 814, 817, 818, 819, 1006, 1009, 1032, 1033, 1035, 1036, 1037, 1038, 1104, 1112, 1114, 1115, 1116, 1117, 1118). This evidence does not establish the full NORMAL Soldier population. Official Korean-server provenance is unverified.",
   "officialKrProvenanceStatus": "unverified",
   "records": [
     {
@@ -65,10 +65,40 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=130"
     },
     {
+      "soldierId": 131,
+      "nameKo": "교국 위병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=131"
+    },
+    {
       "soldierId": 132,
       "nameKo": "창지기 엘프",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=132"
+    },
+    {
+      "soldierId": 133,
+      "nameKo": "성스러운 방패 친위대",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=133"
+    },
+    {
+      "soldierId": 134,
+      "nameKo": "파도를 부르는 자",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=134"
+    },
+    {
+      "soldierId": 135,
+      "nameKo": "산맥의 수호자",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=135"
+    },
+    {
+      "soldierId": 202,
+      "nameKo": "중장 보병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=202"
     },
     {
       "soldierId": 203,
@@ -87,6 +117,12 @@
       "nameKo": "오크 광전사",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=216"
+    },
+    {
+      "soldierId": 219,
+      "nameKo": "오우거",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=219"
     },
     {
       "soldierId": 225,
@@ -119,10 +155,46 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=245"
     },
     {
+      "soldierId": 246,
+      "nameKo": "바바리안",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=246"
+    },
+    {
+      "soldierId": 247,
+      "nameKo": "사막 용병단",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=247"
+    },
+    {
       "soldierId": 248,
       "nameKo": "화려한 결투자",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=248"
+    },
+    {
+      "soldierId": 249,
+      "nameKo": "상아 부대",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=249"
+    },
+    {
+      "soldierId": 250,
+      "nameKo": "숲의 무용가",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=250"
+    },
+    {
+      "soldierId": 251,
+      "nameKo": "광야의 격투가",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=251"
+    },
+    {
+      "soldierId": 302,
+      "nameKo": "중장기병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=302"
     },
     {
       "soldierId": 308,
@@ -143,6 +215,12 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=314"
     },
     {
+      "soldierId": 317,
+      "nameKo": "근위기병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=317"
+    },
+    {
       "soldierId": 320,
       "nameKo": "황가기병",
       "evidenceClass": "A",
@@ -161,16 +239,64 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=326"
     },
     {
+      "soldierId": 333,
+      "nameKo": "유니콘",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=333"
+    },
+    {
+      "soldierId": 334,
+      "nameKo": "다크 스콜피온",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=334"
+    },
+    {
+      "soldierId": 336,
+      "nameKo": "머신 나이트",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=336"
+    },
+    {
+      "soldierId": 337,
+      "nameKo": "골든 나이트",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=337"
+    },
+    {
+      "soldierId": 338,
+      "nameKo": "왕도마뱀 기사",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=338"
+    },
+    {
+      "soldierId": 339,
+      "nameKo": "불꽃 집행자",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=339"
+    },
+    {
       "soldierId": 340,
       "nameKo": "상아 굴복자",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=340"
     },
     {
+      "soldierId": 341,
+      "nameKo": "밀림 켄타우로스",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=341"
+    },
+    {
       "soldierId": 402,
       "nameKo": "로열 그리폰",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=402"
+    },
+    {
+      "soldierId": 403,
+      "nameKo": "천사",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=403"
     },
     {
       "soldierId": 410,
@@ -191,6 +317,12 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=419"
     },
     {
+      "soldierId": 420,
+      "nameKo": "아이언 엔젤",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=420"
+    },
+    {
       "soldierId": 422,
       "nameKo": "드래고니아 나이트",
       "evidenceClass": "A",
@@ -201,6 +333,36 @@
       "nameKo": "메카 드래곤 나이트",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=423"
+    },
+    {
+      "soldierId": 424,
+      "nameKo": "태양의 전투매",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=424"
+    },
+    {
+      "soldierId": 425,
+      "nameKo": "무지개 페가수스",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=425"
+    },
+    {
+      "soldierId": 426,
+      "nameKo": "암흑 크리스탈 용기병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=426"
+    },
+    {
+      "soldierId": 427,
+      "nameKo": "검은 페가수스 나이트",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=427"
+    },
+    {
+      "soldierId": 502,
+      "nameKo": "머맨 로드",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=502"
     },
     {
       "soldierId": 504,
@@ -215,16 +377,52 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=507"
     },
     {
+      "soldierId": 510,
+      "nameKo": "리자드 맨",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=510"
+    },
+    {
       "soldierId": 511,
       "nameKo": "파도의 정령",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=511"
     },
     {
+      "soldierId": 512,
+      "nameKo": "심해의 해적",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=512"
+    },
+    {
+      "soldierId": 513,
+      "nameKo": "빙하 원소",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=513"
+    },
+    {
       "soldierId": 514,
       "nameKo": "바다의 사제",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=514"
+    },
+    {
+      "soldierId": 515,
+      "nameKo": "섬의 특사",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=515"
+    },
+    {
+      "soldierId": 516,
+      "nameKo": "명계의 손길",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=516"
+    },
+    {
+      "soldierId": 517,
+      "nameKo": "파도의 역린",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=517"
     },
     {
       "soldierId": 602,
@@ -243,6 +441,18 @@
       "nameKo": "다크엘프 저격수",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=610"
+    },
+    {
+      "soldierId": 613,
+      "nameKo": "화염 저격수",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=613"
+    },
+    {
+      "soldierId": 616,
+      "nameKo": "투석기",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=616"
     },
     {
       "soldierId": 621,
@@ -269,6 +479,12 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=634"
     },
     {
+      "soldierId": 635,
+      "nameKo": "드워프 모험가",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=635"
+    },
+    {
       "soldierId": 636,
       "nameKo": "수정 마도사",
       "evidenceClass": "A",
@@ -287,16 +503,64 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=638"
     },
     {
+      "soldierId": 639,
+      "nameKo": "공성 쇠뇌",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=639"
+    },
+    {
+      "soldierId": 640,
+      "nameKo": "요정 예언자",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=640"
+    },
+    {
       "soldierId": 641,
       "nameKo": "맹독 박쥐술사",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=641"
     },
     {
+      "soldierId": 642,
+      "nameKo": "갑판 포병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=642"
+    },
+    {
+      "soldierId": 643,
+      "nameKo": "황야 탐사대",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=643"
+    },
+    {
       "soldierId": 644,
       "nameKo": "용암 샤먼",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=644"
+    },
+    {
+      "soldierId": 645,
+      "nameKo": "마법술사",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=645"
+    },
+    {
+      "soldierId": 646,
+      "nameKo": "외날개의 화살",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=646"
+    },
+    {
+      "soldierId": 647,
+      "nameKo": "금지된 숲의 영령술사",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=647"
+    },
+    {
+      "soldierId": 648,
+      "nameKo": "제이드 날개 궁수",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=648"
     },
     {
       "soldierId": 802,
@@ -329,6 +593,18 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=812"
     },
     {
+      "soldierId": 813,
+      "nameKo": "숲의 사제",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=813"
+    },
+    {
+      "soldierId": 814,
+      "nameKo": "속죄자",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=814"
+    },
+    {
       "soldierId": 815,
       "nameKo": "영종의 투승",
       "evidenceClass": "A",
@@ -347,10 +623,28 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=817"
     },
     {
+      "soldierId": 818,
+      "nameKo": "빛의 세인트",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=818"
+    },
+    {
       "soldierId": 819,
       "nameKo": "산별 구조대",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=819"
+    },
+    {
+      "soldierId": 1006,
+      "nameKo": "중장 해골",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1006"
+    },
+    {
+      "soldierId": 1009,
+      "nameKo": "듀라한",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1009"
     },
     {
       "soldierId": 1015,
@@ -365,16 +659,58 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1031"
     },
     {
+      "soldierId": 1032,
+      "nameKo": "늑대인간",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1032"
+    },
+    {
+      "soldierId": 1033,
+      "nameKo": "죽음의 도끼병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1033"
+    },
+    {
       "soldierId": 1034,
       "nameKo": "안개의 유령",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1034"
     },
     {
+      "soldierId": 1035,
+      "nameKo": "계약 마법 조각상",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1035"
+    },
+    {
+      "soldierId": 1036,
+      "nameKo": "지옥 마핵",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1036"
+    },
+    {
+      "soldierId": 1037,
+      "nameKo": "마충 거대 수호자",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1037"
+    },
+    {
+      "soldierId": 1038,
+      "nameKo": "결정체 마령",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1038"
+    },
+    {
       "soldierId": 1101,
       "nameKo": "밴디트",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1101"
+    },
+    {
+      "soldierId": 1104,
+      "nameKo": "사무라이",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1104"
     },
     {
       "soldierId": 1105,
@@ -389,10 +725,46 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1111"
     },
     {
+      "soldierId": 1112,
+      "nameKo": "고블린 나이트",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1112"
+    },
+    {
       "soldierId": 1113,
       "nameKo": "얼굴 없는 자",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1113"
+    },
+    {
+      "soldierId": 1114,
+      "nameKo": "밀림 나이트엘프",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1114"
+    },
+    {
+      "soldierId": 1115,
+      "nameKo": "방주의 암살자",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1115"
+    },
+    {
+      "soldierId": 1116,
+      "nameKo": "아인 유랑자",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1116"
+    },
+    {
+      "soldierId": 1117,
+      "nameKo": "암흑 날개 가시",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1117"
+    },
+    {
+      "soldierId": 1118,
+      "nameKo": "심해의 복수자",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1118"
     }
   ]
 }
