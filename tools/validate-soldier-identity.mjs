@@ -96,12 +96,35 @@ export function verifyPilotEvidence(bytes) {
   return proof.records;
 }
 
-export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, manifest }, { legacyFixture = false } = {}) {
+export const batchEvidencePath = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json';
+const batchRows = [[131,19,43,43,22,22],[133,21,45,40,22,20],[134,22,45,43,23,20],[135,23,45,43,19,19],[202,27,43,40,23,19],[219,36,48,43,20,19],[246,48,48,43,20,19],[247,49,45,43,22,20],[249,51,40,43,22,20],[250,52,46,43,23,20],[251,53,47,43,24,20],[302,56,40,43,22,17],[317,65,43,40,23,17],[333,74,43,43,22,22],[334,75,43,43,23,17],[336,77,43,43,22,20],[337,78,43,43,22,22],[338,79,43,43,24,19],[339,80,43,45,23,19],[341,82,43,45,22,17],[403,86,43,43,22,26],[420,98,43,45,22,22],[424,102,45,47,24,23],[425,103,45,43,22,22],[426,104,45,45,23,22],[427,105,43,43,20,20],[502,108,43,40,23,19],[510,115,40,43,22,19],[512,117,43,40,22,22],[513,118,43,40,22,24],[515,120,43,43,23,22],[516,121,43,40,23,24],[517,122,43,40,22,24],[613,131,34,40,19,23],[616,132,31,37,17,20],[635,142,34,37,17,20],[639,146,34,41,19,21],[640,147,37,41,17,22],[642,149,40,45,22,20],[643,150,40,43,20,22],[645,152,40,37,20,24],[646,153,38,43,18,22],[647,154,38,38,17,23],[648,155,40,43,21,21],[813,165,40,31,20,23],[814,166,48,34,22,22],[818,170,38,40,22,22],[1006,184,43,40,22,19],[1009,186,40,40,22,20],[1032,201,48,40,23,19],[1033,202,40,42,24,18],[1035,204,48,40,23,23],[1036,205,48,40,20,23],[1037,206,48,42,23,21],[1038,207,40,40,22,24],[1104,212,40,40,22,22],[1112,216,36,43,20,20],[1114,218,38,43,20,20],[1115,219,38,43,23,18],[1116,220,36,45,20,18],[1117,221,38,43,20,20],[1118,222,40,44,20,20]];
+export const batchIds = Object.freeze(batchRows.map(([id]) => id));
+export async function readBatchEvidence(root) {
+  try { return await readFile(resolve(root, batchEvidencePath)); }
+  catch (error) { if (error.code === 'ENOENT') fail('T3 batch evidence missing'); throw error; }
+}
+export function verifyBatchEvidence(bytes) {
+  check(Buffer.isBuffer(bytes), 'T3 batch evidence missing');
+  const proof = JSON.parse(bytes);
+  check(isDeepStrictEqual(Object.keys(proof), ['schemaVersion','source','records']) && proof.schemaVersion === 1
+    && isDeepStrictEqual(proof.source, {"repository":"LuceatLuxVestra42/langrisser-future-guide","commit":"6475e63ee23d18adf733756c26a14fa9e3ed662c","path":"data/configdata/ConfigDataSoldierInfo.json","gitBlob":"23649493c4d4c602e8d990db7bb5fade11747cc3","sha256":"8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4","bytes":1078582,"records":777}) && Array.isArray(proof.records), 'T3 batch frozen source or proof schema mismatch');
+  check(isDeepStrictEqual(proof.records.map(r => r?.rawFields?.ID), batchIds), 'T3 batch evidence ID set or order mismatch');
+  for (const [i,[ID,row,HP_INI,AT_INI,DF_INI,MagicDF_INI]] of batchRows.entries()) {
+    const { recordLocator, rawFields } = proof.records[i];
+    check(recordLocator === `/${row}`, `T3 batch physical locator mismatch ID=${ID}`);
+    check(rawFields.Rank === 3 && rawFields.Useable === true, `T3 batch Rank or Useable mismatch ID=${ID}`);
+    check(isDeepStrictEqual(rawFields, { ID, Rank: 3, Useable: true, HP_INI, AT_INI, DF_INI, MagicDF_INI }), `T3 batch raw stats mismatch ID=${ID}`);
+  }
+  check(createHash('sha256').update(bytes).digest('hex') === 'f5302162d9f14d48ae0b6a392b5f6ee09c995718cc9f5e4d30c7a29e56c6defb', 'T3 batch evidence SHA-256 mismatch');
+  return proof.records;
+}
+
+export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest }, { legacyFixture = false } = {}) {
   const spSoldierInfo = parsePinnedSpPopulation(spPopulationBytes);
   check(canonical.schemaVersion === 1 && Array.isArray(canonical.records), 'canonical schema mismatch');
   const scope = legacyFixture
     ? 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes four independently verified NORMAL identities for internal registration only.'
-    : 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes nine independently verified NORMAL identities for internal registration only.';
+    : 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes seventy-one independently verified NORMAL identities for internal registration only.';
   check(canonical.scope === scope, 'canonical scope mismatch');
   check(Array.isArray(spSoldierInfo.records) && spSoldierInfo.records.length > 0, 'complete SPSoldierInfo evidence missing');
   check(Array.isArray(soldierInfo.records), 'SoldierInfo endpoint evidence missing');
@@ -155,6 +178,10 @@ export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBy
       privateNormalIds.add(ID);
     }
   }
+  if (!legacyFixture) for (const { rawFields: { ID } } of verifyBatchEvidence(batchBytes)) {
+    check(!spSet.has(ID) && !targetSet.has(ID) && !privateNormalIds.has(ID), `T3 batch identity overlaps existing endpoint ID=${ID}`);
+    privateNormalIds.add(ID);
+  }
   const expected = new Set();
   for (const id of spSet) expected.add(key('SP', id));
   for (const id of targetSet) expected.add(key('NORMAL', id));
@@ -171,7 +198,7 @@ export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBy
       const expectedProvenance = `evidence/source/configdata/ConfigDataSPSoldierInfo.records-all-sp-soldiers.v1.json#ID=${row.id}/ID`;
       check(row.provenance === expectedProvenance, `SP identity provenance mismatch for ${row.id}`);
     } else if (privateNormalIds.has(row.id)) {
-      const evidencePath = pilotIds.includes(row.id) ? pilotEvidencePath
+      const evidencePath = batchIds.includes(row.id) ? batchEvidencePath : pilotIds.includes(row.id) ? pilotEvidencePath
         : row.id === soldier340Id ? soldier340EvidencePath : privateNormalIdentityEvidencePath;
       check(isDeepStrictEqual(row, {
         entity: 'Soldier', id: row.id, variant: 'NORMAL', provenance: `${evidencePath}#ID=${row.id}`,
@@ -191,16 +218,17 @@ export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBy
 
 export async function loadSoldierIdentityInputs(root) {
   const read = async (path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, manifest] = await Promise.all([
+  const [canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest] = await Promise.all([
     read('canonical/soldiers.v1.json'),
     read('evidence/source/configdata/ConfigDataSoldierInfo.records-sp-soldier-endpoints.v1.json'),
     readFile(resolve(root, spPopulationEvidencePath)),
     readFile(resolve(root, privateNormalIdentityEvidencePath)),
     readSoldier340Evidence(root),
     readPilotEvidence(root),
+    readBatchEvidence(root),
     read('evidence/source/configdata/sp-soldier-population.source-manifest.v1.json'),
   ]);
-  return { canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, manifest };
+  return { canonical, soldierInfo, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, manifest };
 }
 
 export async function loadAndValidateSoldierIdentity(root = process.cwd()) {

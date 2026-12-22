@@ -737,6 +737,750 @@
           "magicDefense": 22
         },
         "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-pilot-identities-and-base-stats.v1.json#ID=128"
+      },
+      {
+        "entity": "Soldier",
+        "id": 131,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 43,
+          "defense": 22,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=131"
+      },
+      {
+        "entity": "Soldier",
+        "id": 133,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 45,
+          "attack": 40,
+          "defense": 22,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=133"
+      },
+      {
+        "entity": "Soldier",
+        "id": 134,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 45,
+          "attack": 43,
+          "defense": 23,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=134"
+      },
+      {
+        "entity": "Soldier",
+        "id": 135,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 45,
+          "attack": 43,
+          "defense": 19,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=135"
+      },
+      {
+        "entity": "Soldier",
+        "id": 202,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 40,
+          "defense": 23,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=202"
+      },
+      {
+        "entity": "Soldier",
+        "id": 219,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 43,
+          "defense": 20,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=219"
+      },
+      {
+        "entity": "Soldier",
+        "id": 246,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 43,
+          "defense": 20,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=246"
+      },
+      {
+        "entity": "Soldier",
+        "id": 247,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 45,
+          "attack": 43,
+          "defense": 22,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=247"
+      },
+      {
+        "entity": "Soldier",
+        "id": 249,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 43,
+          "defense": 22,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=249"
+      },
+      {
+        "entity": "Soldier",
+        "id": 250,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 46,
+          "attack": 43,
+          "defense": 23,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=250"
+      },
+      {
+        "entity": "Soldier",
+        "id": 251,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 47,
+          "attack": 43,
+          "defense": 24,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=251"
+      },
+      {
+        "entity": "Soldier",
+        "id": 302,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 43,
+          "defense": 22,
+          "magicDefense": 17
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=302"
+      },
+      {
+        "entity": "Soldier",
+        "id": 317,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 40,
+          "defense": 23,
+          "magicDefense": 17
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=317"
+      },
+      {
+        "entity": "Soldier",
+        "id": 333,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 43,
+          "defense": 22,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=333"
+      },
+      {
+        "entity": "Soldier",
+        "id": 334,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 43,
+          "defense": 23,
+          "magicDefense": 17
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=334"
+      },
+      {
+        "entity": "Soldier",
+        "id": 336,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 43,
+          "defense": 22,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=336"
+      },
+      {
+        "entity": "Soldier",
+        "id": 337,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 43,
+          "defense": 22,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=337"
+      },
+      {
+        "entity": "Soldier",
+        "id": 338,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 43,
+          "defense": 24,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=338"
+      },
+      {
+        "entity": "Soldier",
+        "id": 339,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 45,
+          "defense": 23,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=339"
+      },
+      {
+        "entity": "Soldier",
+        "id": 341,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 45,
+          "defense": 22,
+          "magicDefense": 17
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=341"
+      },
+      {
+        "entity": "Soldier",
+        "id": 403,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 43,
+          "defense": 22,
+          "magicDefense": 26
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=403"
+      },
+      {
+        "entity": "Soldier",
+        "id": 420,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 45,
+          "defense": 22,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=420"
+      },
+      {
+        "entity": "Soldier",
+        "id": 424,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 45,
+          "attack": 47,
+          "defense": 24,
+          "magicDefense": 23
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=424"
+      },
+      {
+        "entity": "Soldier",
+        "id": 425,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 45,
+          "attack": 43,
+          "defense": 22,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=425"
+      },
+      {
+        "entity": "Soldier",
+        "id": 426,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 45,
+          "attack": 45,
+          "defense": 23,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=426"
+      },
+      {
+        "entity": "Soldier",
+        "id": 427,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 43,
+          "defense": 20,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=427"
+      },
+      {
+        "entity": "Soldier",
+        "id": 502,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 40,
+          "defense": 23,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=502"
+      },
+      {
+        "entity": "Soldier",
+        "id": 510,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 43,
+          "defense": 22,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=510"
+      },
+      {
+        "entity": "Soldier",
+        "id": 512,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 40,
+          "defense": 22,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=512"
+      },
+      {
+        "entity": "Soldier",
+        "id": 513,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 40,
+          "defense": 22,
+          "magicDefense": 24
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=513"
+      },
+      {
+        "entity": "Soldier",
+        "id": 515,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 43,
+          "defense": 23,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=515"
+      },
+      {
+        "entity": "Soldier",
+        "id": 516,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 40,
+          "defense": 23,
+          "magicDefense": 24
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=516"
+      },
+      {
+        "entity": "Soldier",
+        "id": 517,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 40,
+          "defense": 22,
+          "magicDefense": 24
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=517"
+      },
+      {
+        "entity": "Soldier",
+        "id": 613,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 34,
+          "attack": 40,
+          "defense": 19,
+          "magicDefense": 23
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=613"
+      },
+      {
+        "entity": "Soldier",
+        "id": 616,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 31,
+          "attack": 37,
+          "defense": 17,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=616"
+      },
+      {
+        "entity": "Soldier",
+        "id": 635,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 34,
+          "attack": 37,
+          "defense": 17,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=635"
+      },
+      {
+        "entity": "Soldier",
+        "id": 639,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 34,
+          "attack": 41,
+          "defense": 19,
+          "magicDefense": 21
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=639"
+      },
+      {
+        "entity": "Soldier",
+        "id": 640,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 37,
+          "attack": 41,
+          "defense": 17,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=640"
+      },
+      {
+        "entity": "Soldier",
+        "id": 642,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 45,
+          "defense": 22,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=642"
+      },
+      {
+        "entity": "Soldier",
+        "id": 643,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 43,
+          "defense": 20,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=643"
+      },
+      {
+        "entity": "Soldier",
+        "id": 645,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 37,
+          "defense": 20,
+          "magicDefense": 24
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=645"
+      },
+      {
+        "entity": "Soldier",
+        "id": 646,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 38,
+          "attack": 43,
+          "defense": 18,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=646"
+      },
+      {
+        "entity": "Soldier",
+        "id": 647,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 38,
+          "attack": 38,
+          "defense": 17,
+          "magicDefense": 23
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=647"
+      },
+      {
+        "entity": "Soldier",
+        "id": 648,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 43,
+          "defense": 21,
+          "magicDefense": 21
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=648"
+      },
+      {
+        "entity": "Soldier",
+        "id": 813,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 31,
+          "defense": 20,
+          "magicDefense": 23
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=813"
+      },
+      {
+        "entity": "Soldier",
+        "id": 814,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 34,
+          "defense": 22,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=814"
+      },
+      {
+        "entity": "Soldier",
+        "id": 818,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 38,
+          "attack": 40,
+          "defense": 22,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=818"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1006,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 43,
+          "attack": 40,
+          "defense": 22,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1006"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1009,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 40,
+          "defense": 22,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1009"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1032,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 40,
+          "defense": 23,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1032"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1033,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 42,
+          "defense": 24,
+          "magicDefense": 18
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1033"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1035,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 40,
+          "defense": 23,
+          "magicDefense": 23
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1035"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1036,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 40,
+          "defense": 20,
+          "magicDefense": 23
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1036"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1037,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 42,
+          "defense": 23,
+          "magicDefense": 21
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1037"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1038,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 40,
+          "defense": 22,
+          "magicDefense": 24
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1038"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1104,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 40,
+          "defense": 22,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1104"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1112,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 36,
+          "attack": 43,
+          "defense": 20,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1112"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1114,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 38,
+          "attack": 43,
+          "defense": 20,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1114"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1115,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 38,
+          "attack": 43,
+          "defense": 23,
+          "magicDefense": 18
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1115"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1116,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 36,
+          "attack": 45,
+          "defense": 20,
+          "magicDefense": 18
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1116"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1117,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 38,
+          "attack": 43,
+          "defense": 20,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1117"
+      },
+      {
+        "entity": "Soldier",
+        "id": 1118,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 40,
+          "attack": 44,
+          "defense": 20,
+          "magicDefense": 20
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-next62-identities-and-base-stats.v1.json#ID=1118"
       }
     ]
   }

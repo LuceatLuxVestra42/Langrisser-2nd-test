@@ -70,7 +70,7 @@ rejectPilot((r, p, a, doc) => { doc.unapproved = []; }, 'canonical schema mismat
 rejectPilot((r, p, a, doc) => { doc.records.push(r[0]); }, 'public NORMAL stats ID set or order mismatch');
 rejectPilot((r, p, a, doc) => { doc.records[0] = doc.records[1]; }, 'public NORMAL stats ID set or order mismatch');
 for (const change of [
-  r => { r.pop(); }, r => { r[1] = r[0]; }, r => { r[0].id = 126; },
+  r => { r.splice(4, 1); }, r => { r[1] = r[0]; }, r => { r[0].id = 126; },
   r => { [r[0], r[1]] = [r[1], r[0]]; },
 ]) rejectPilot(change, 'T3 pilot NORMAL ID set or order mismatch');
 rejectPilot(r => { r[0].id = 115; }, 'T3 pilot ID overlaps public NORMAL endpoint');
@@ -90,4 +90,35 @@ rejectPilot((r, p) => { p.rawFields.AT_INI++; }, 'T3 pilot raw stats mismatch ID
 rejectPilot((r, p) => { p.rawFields.HP_INI++; r[0].baseStats.hp++; }, 'T3 pilot raw stats mismatch ID=102', true);
 assert.throws(() => validatePilotLookup(document, { ...owners, pilotBytes: Buffer.concat([owners.pilotBytes, Buffer.from(' ')]) }),
   { message: 'Soldier identity validation failed: T3 pilot evidence SHA-256 mismatch' });
-console.log('T3 NORMAL lookup and isolation: PASS (5 pilot only; unchanged public projection; physical row and aligned mutations)');
+console.log('T3 NORMAL lookup and isolation: PASS (5 pilot and 62 batch; unchanged public projection; physical row and aligned mutations)');
+
+function rejectBatch(change, message, source = false) {
+ const doc = structuredClone(document), input = structuredClone(owners), proof = JSON.parse(owners.batchBytes);
+ input.pilotBytes = owners.pilotBytes;
+ change(doc.internalT3Pilot.records, proof.records[0], input, doc);
+ input.batchBytes = Buffer.from(JSON.stringify(proof, null, 2)+'\n');
+ const prefix = source ? 'Soldier identity' : 'NORMAL Soldier base stats';
+ assert.throws(() => validatePilotLookup(doc, input), { message: `${prefix} validation failed: ${message}` });
+}
+for (const row of ['/74','/78']) rejectBatch((r,p) => {p.recordLocator=row;}, 'T3 batch physical locator mismatch ID=131',true);
+rejectBatch((r,p) => {p.rawFields.Rank=2;}, 'T3 batch Rank or Useable mismatch ID=131',true);
+rejectBatch((r,p) => {p.rawFields.Useable=false;}, 'T3 batch Rank or Useable mismatch ID=131',true);
+rejectBatch((r,p) => {p.rawFields.HP_INI++;r[5].baseStats.hp++;}, 'T3 batch raw stats mismatch ID=131',true);
+for (const [id,msg] of [[115,'public NORMAL endpoint'],[340,'existing private NORMAL endpoint'],[102,'pilot NORMAL endpoint']]) rejectBatch(r => {r[5].id=id;}, `T3 batch ID overlaps ${msg}`);
+for (const change of [r => {r.splice(5,1)}, r => {r[5]=r[6]}, r => {[r[5],r[6]]=[r[6],r[5]]}, r => {r[5].id=136}]) rejectBatch(change,'T3 batch NORMAL ID set or order mismatch');
+rejectBatch((r,p,a) => {a.soldiers.records=a.soldiers.records.filter(x=>x.id!==131)}, 'T3 batch NORMAL identity mismatch ID=131');
+rejectBatch((r,p,a) => {a.canonical.records.find(x=>x.soldierId===131).provenance+='x'}, 'T3 batch NORMAL localization mismatch ID=131');
+rejectBatch(r => {r[5].provenance+='x'}, 'T3 batch schema or provenance mismatch ID=131');
+rejectBatch(r => {r[5].baseStats.hp++}, 'T3 batch canonical stats mismatch ID=131');
+assert.throws(() => validatePilotLookup(document,{...owners,batchBytes:undefined}), /T3 batch evidence missing/);
+assert.throws(() => validatePilotLookup(document,{...owners,batchBytes:Buffer.concat([owners.batchBytes,Buffer.from(' ')])}), /T3 batch evidence SHA-256 mismatch/);
+assert.equal(lookup(640).nameKo,'요정 예언자');
+for (const id of [136,1039]) assert.equal(lookup(id),undefined);
+console.log('T3 batch isolated controls: PASS (62 records)');
+const badSource = JSON.parse(owners.batchBytes);
+badSource.source.commit = 'invalid';
+assert.throws(() => validatePilotLookup(document, {...owners,batchBytes:Buffer.from(JSON.stringify(badSource))}), /T3 batch frozen source or proof schema mismatch/);
+for (const mutate of [r => r.pop(), r => {r[1]=r[0]}, r => {[r[0],r[1]]=[r[1],r[0]]}]) {
+  const proof = JSON.parse(owners.batchBytes); mutate(proof.records);
+  assert.throws(() => validatePilotLookup(document, {...owners,batchBytes:Buffer.from(JSON.stringify(proof))}), /T3 batch evidence ID set or order mismatch/);
+}
