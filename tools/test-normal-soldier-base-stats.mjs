@@ -1,5 +1,7 @@
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { loadValidatedNormalSoldierKoLocalization } from './validate-normal-soldier-ko-localization.mjs';
@@ -53,7 +55,7 @@ for (const row of document.internalT3Pilot.records) {
   assert.ok(!stats.records.some(r => r.id === row.id));
 }
 assert.ok(stats.records.some(r => r.id === 115));
-for (const id of [126, 115, 340, 806, 817, 819]) assert.equal(lookup(id), undefined);
+for (const id of [126, 115]) assert.equal(lookup(id), undefined);
 
 function rejectPilot(change, message, source = false) {
   const doc = structuredClone(document);
@@ -122,3 +124,80 @@ for (const mutate of [r => r.pop(), r => {r[1]=r[0]}, r => {[r[0],r[1]]=[r[1],r[
   const proof = JSON.parse(owners.batchBytes); mutate(proof.records);
   assert.throws(() => validatePilotLookup(document, {...owners,batchBytes:Buffer.from(JSON.stringify(proof))}), /T3 batch evidence ID set or order mismatch/);
 }
+
+const privateStatsPath = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-existing-private4-base-stats.v1.json';
+const privateBytes = await readFile(privateStatsPath);
+const pretty = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
+const previous = structuredClone(document);
+assert.deepEqual(previous.internalT3Pilot.records.splice(67).map(r => r.id), [340, 806, 817, 819]);
+assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'),
+  '881d76c48e0cf3d5b3267430dafb61c9ee758665161bee2af91394d0421a9a0e');
+for (const [id, nameKo, hp, attack, defense, magicDefense] of [
+  [340, '상아 굴복자', 43, 45, 24, 17],
+  [806, '무녀', 36, 31, 17, 28],
+  [817, '바람과 꽃을 찬송하는 자', 40, 34, 22, 22],
+  [819, '산별 구조대', 40, 37, 22, 24],
+]) {
+  assert.deepEqual(lookup(id), { normalSoldierId: id, nameKo, baseStats: { hp, attack, defense, magicDefense } });
+}
+
+const diagnostic = detail => `NORMAL Soldier base stats validation failed: T3 existing private ${detail}`;
+function rejectPrivate(change, detail) {
+  const doc = structuredClone(document);
+  const input = { ...structuredClone(owners), pilotBytes: owners.pilotBytes, batchBytes: owners.batchBytes };
+  const proof = JSON.parse(privateBytes);
+  change(doc.internalT3Pilot.records, proof, input);
+  assert.throws(() => validatePilotLookup(doc, input, pretty(proof)), { message: diagnostic(detail) });
+}
+for (const [id, group] of [[115, 'public'], [102, 'pilot'], [131, 'batch']]) {
+  rejectPrivate(rows => { rows[67].id = id; }, `ID overlaps ${group} NORMAL endpoint`);
+}
+for (const change of [
+  rows => { rows.splice(67, 1); },
+  rows => { rows[68] = rows[67]; },
+  rows => { [rows[67], rows[68]] = [rows[68], rows[67]]; },
+  rows => { rows[67].id = 136; },
+  rows => { rows.push(structuredClone(rows[70])); },
+]) rejectPrivate(change, 'NORMAL ID set or order mismatch');
+
+rejectPrivate((_, p) => { p.source.commit = 'invalid'; }, 'frozen source mismatch');
+rejectPrivate((_, p) => { p.schemaVersion = 2; }, 'evidence schema mismatch');
+for (const change of [
+  r => { r.splice(1, 1); },
+  r => { r[1] = r[0]; },
+  r => { [r[1], r[2]] = [r[2], r[1]]; },
+]) rejectPrivate((_, p) => change(p.records), 'evidence ID set or order mismatch');
+// 1034 at /203 has the same values as 819 at /171.
+rejectPrivate((_, p) => { p.records[3].recordLocator = '/203'; }, 'physical locator mismatch ID=819');
+rejectPrivate((_, p) => { p.records[0].rawFields.Rank = 2; }, 'Rank or Useable mismatch ID=340');
+rejectPrivate((_, p) => { p.records[0].rawFields.Useable = false; }, 'Rank or Useable mismatch ID=340');
+rejectPrivate((_, p) => { p.records[0].rawFields.HP_INI++; }, 'raw stats mismatch ID=340');
+rejectPrivate((_, p) => { p.records[0].rawFields.extra = 1; }, 'raw stats mismatch ID=340');
+rejectPrivate((rows, p) => { p.records[0].rawFields.DF_INI++; rows[67].baseStats.defense++; }, 'raw stats mismatch ID=340');
+assert.throws(() => validatePilotLookup(document, owners, Buffer.concat([privateBytes, Buffer.from(' ')])),
+  { message: diagnostic('evidence SHA-256 mismatch') });
+rejectPrivate((_, p, input) => {
+  const identity = id => input.soldiers.records.find(r => r.id === id);
+  identity(806).provenance = identity(817).provenance;
+}, 'NORMAL identity mismatch ID=806');
+rejectPrivate((_, p, input) => {
+  const name = id => input.canonical.records.find(r => r.soldierId === id);
+  name(806).provenance = name(817).provenance;
+}, 'NORMAL localization mismatch ID=806');
+rejectPrivate(rows => { rows[68].provenance = rows[69].provenance; }, 'schema or provenance mismatch ID=806');
+rejectPrivate(rows => { rows[68].baseStats.magicDefense++; }, 'canonical stats mismatch ID=806');
+
+const scratch = await mkdtemp(resolve(tmpdir(), 'normal-stats-'));
+try {
+  for (const dir of ['canonical', 'evidence']) {
+    await cp(resolve(dir), resolve(scratch, dir), { recursive: true, filter: path => path !== resolve(privateStatsPath) });
+  }
+  const result = spawnSync(process.execPath, [resolve('tools/validate-normal-soldier-base-stats.mjs')],
+    { cwd: scratch, encoding: 'utf8' });
+  assert.equal(result.status, 1);
+  assert.equal(result.stdout, '');
+  assert.equal(result.stderr.split('\n').find(line => line.startsWith('Error: ')), 'Error: ' + diagnostic('evidence missing'));
+} finally {
+  await rm(scratch, { recursive: true, force: true });
+}
+console.log('T3 existing private controls: PASS (4 historical identities; separate stats proof; unchanged public projection)');
