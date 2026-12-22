@@ -1,9 +1,33 @@
 {
   "schemaVersion": 1,
   "purpose": "NORMAL Soldier Korean display-name lookup only; not Soldier identity, population, relations, or official Korean-server provenance authority.",
-  "sourceScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and four internal NORMAL identities (340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population. Official Korean-server provenance is unverified.",
+  "sourceScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and nine internal NORMAL identities (102, 105, 106, 112, 128, 340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population. Official Korean-server provenance is unverified.",
   "officialKrProvenanceStatus": "unverified",
   "records": [
+    {
+      "soldierId": 102,
+      "nameKo": "중장 창병",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=102"
+    },
+    {
+      "soldierId": 105,
+      "nameKo": "대지 골렘",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=105"
+    },
+    {
+      "soldierId": 106,
+      "nameKo": "할버드",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=106"
+    },
+    {
+      "soldierId": 112,
+      "nameKo": "용암 골렘",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=112"
+    },
     {
       "soldierId": 115,
       "nameKo": "근위창병",
@@ -21,6 +45,12 @@
       "nameKo": "발키리",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=121"
+    },
+    {
+      "soldierId": 128,
+      "nameKo": "수정 골렘",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=128"
     },
     {
       "soldierId": 129,

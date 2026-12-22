@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { projectPublicNormalStats } from './validate-normal-soldier-base-stats.mjs';
 import { loadPublicNormalSoldierLocalization } from './validate-normal-soldier-ko-localization.mjs';
 import { renderGenerated, renderSpSoldiers, renderNormalSoldiers, renderHeroSoldierRelations, renderJobGlossary, renderGeneralSsrEquipment, renderExclusiveEquipment, renderSoldierTrainingTechDescriptions } from './generate.mjs';
 import { validateHeroIndex } from './validate-hero-index.mjs';
@@ -1547,7 +1548,7 @@ for (const item of exclusiveEquipmentGenerated.equipment) {
   if (typeof item.nameKo !== 'string' || !item.nameKo.trim() || typeof item.effectDescriptionKo !== 'string' || !item.effectDescriptionKo.trim()) throw new Error('malformed Exclusive Equipment presentation');
 }
 
-const [{ identities: publicSoldiers, relations: soldierRelations, normalLocalizations: normalSoldierLocalizations }, soldierLocalizations, soldierBaseStats, normalSoldierBaseStats] = await Promise.all([
+const [{ identities: publicSoldiers, relations: soldierRelations, normalLocalizations: normalSoldierLocalizations }, soldierLocalizations, soldierBaseStats, normalStatsDocument] = await Promise.all([
   loadPublicNormalSoldierLocalization(),
   readJson('canonical/sp-soldier-localizations-ko.v1.json'),
   readJson('canonical/sp-soldier-base-stats.v1.json'),
@@ -1557,6 +1558,7 @@ const soldierBfMovePoints = await readJson('canonical/soldier-bf-move-points.v1.
 const soldierSkillRelations = await readJson('canonical/soldier-skill-relations.v1.json');
 const spGeneratedPath = resolve('generated/sp-soldiers.v1.json');
 const spGeneratedText = await readFile(spGeneratedPath, 'utf8');
+const normalSoldierBaseStats = projectPublicNormalStats(normalStatsDocument, publicSoldiers);
 const expectedSpGenerated = renderSpSoldiers(publicSoldiers, soldierLocalizations, normalSoldierLocalizations, soldierBaseStats, soldierRelations, normalSoldierBaseStats, soldierBfMovePoints, soldierSkillRelations, skills);
 if (spGeneratedText !== expectedSpGenerated) throw new Error('generated SP Soldier data is stale or non-deterministic');
 const spGenerated = JSON.parse(spGeneratedText);

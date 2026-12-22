@@ -1029,6 +1029,7 @@ if (invokedPath === fileURLToPath(import.meta.url)) {
   await writeFile(resolve('generated/hero-index.v1.json'), renderHeroIndex(heroIdentities, heroLocalization, heroIndexPublication), 'utf8');
   const glossaryPath = resolve('generated/job-glossary.v1.json');
   await writeFile(glossaryPath, renderJobGlossary(jobLocalization), 'utf8');
+  const { projectPublicNormalStats } = await import('./validate-normal-soldier-base-stats.mjs');
   const { loadPublicNormalSoldierLocalization } = await import('./validate-normal-soldier-ko-localization.mjs');
   const spOutputPath = resolve('generated/sp-soldiers.v1.json');
   const soldierBfMovePointsPath = resolve('canonical/soldier-bf-move-points.v1.json');
@@ -1041,9 +1042,10 @@ if (invokedPath === fileURLToPath(import.meta.url)) {
   ]);
   const soldierSkillRelations = JSON.parse(await readFile(resolve('canonical/soldier-skill-relations.v1.json'), 'utf8'));
   const skills = JSON.parse(await readFile(resolve('canonical/skills.v1.json'), 'utf8'));
-  await writeFile(spOutputPath, renderSpSoldiers(publicSoldiers, JSON.parse(spLocalizations), normalLocalizations, JSON.parse(spBaseStats), spRelations, JSON.parse(normalBaseStats), JSON.parse(soldierBfMovePoints), soldierSkillRelations, skills), 'utf8');
+  const publicNormalStats = projectPublicNormalStats(JSON.parse(normalBaseStats), publicSoldiers);
+  await writeFile(spOutputPath, renderSpSoldiers(publicSoldiers, JSON.parse(spLocalizations), normalLocalizations, JSON.parse(spBaseStats), spRelations, publicNormalStats, JSON.parse(soldierBfMovePoints), soldierSkillRelations, skills), 'utf8');
   const normalSoldierOutputPath = resolve('generated/normal-soldiers.v1.json');
-  await writeFile(normalSoldierOutputPath, renderNormalSoldiers(publicSoldiers, normalLocalizations, JSON.parse(normalBaseStats), JSON.parse(soldierBfMovePoints), soldierSkillRelations, skills), 'utf8');
+  await writeFile(normalSoldierOutputPath, renderNormalSoldiers(publicSoldiers, normalLocalizations, publicNormalStats, JSON.parse(soldierBfMovePoints), soldierSkillRelations, skills), 'utf8');
   const [trainingTechDescriptions, trainingTechDecisionRecord] = await Promise.all([
     readFile(resolve('canonical/soldier-training-tech-descriptions.v1.json'), 'utf8').then(JSON.parse),
     readFile(resolve(TRAINING_TECH_DECISION_RECORD_PATH), 'utf8').then(JSON.parse),

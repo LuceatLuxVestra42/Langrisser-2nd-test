@@ -23,9 +23,14 @@
   "officialKrProvenanceStatus": "unverified",
   "scope": "localization/presentation only",
   "targetIds": [
+    102,
+    105,
+    106,
+    112,
     115,
     118,
     121,
+    128,
     129,
     130,
     132,
@@ -84,17 +89,12 @@
     1111,
     1113
   ],
-  "selectedRowCount": 60,
+  "selectedRowCount": 65,
   "excludedNonTargetIds": [
     100,
     101,
-    102,
     103,
     104,
-    105,
-    106,
-    112,
-    128,
     131,
     133,
     134,
@@ -195,7 +195,7 @@
     1117,
     1118
   ],
-  "claimScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and four internal NORMAL identities (340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population.",
+  "claimScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and nine internal NORMAL identities (102, 105, 106, 112, 128, 340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population.",
   "extraction": "Preserved the original source byte-for-byte. Selected the 56 fixed SP→NORMAL targets and four approved internal NORMAL IDs (340, 806, 817, 819) by exact equality in the explicit SoldierID column. No name matching, ordering inference, ID arithmetic, or population expansion.",
   "knownLimitations": [
     "The source is a Project localization reference; its original upstream source/version and official Korean-server provenance are unverified.",

@@ -3,12 +3,13 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { loadSoldierIdentityInputs, validateSoldierIdentity, pilotIds } from './validate-soldier-identity.mjs';
 import { loadPublicSoldierPopulation } from './validate-sp-soldier-relation.mjs';
 
 const SOURCE_PATH = 'evidence/localization/source/normal-soldier-names-ko.v1.txt';
 const EVIDENCE_PATH = 'evidence/localization/normal-soldier-names-ko.v1.json';
-const PRIVATE_IDS = [340, 806, 817, 819];
-const CLAIM_SCOPE = 'Korean display labels for the 56 existing public NORMAL Soldier endpoints and four internal NORMAL identities (340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population.';
+const PRIVATE_IDS = [...pilotIds, 340, 806, 817, 819];
+const CLAIM_SCOPE = 'Korean display labels for the 56 existing public NORMAL Soldier endpoints and nine internal NORMAL identities (102, 105, 106, 112, 128, 340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population.';
 const check = (condition, message) => {
   if (!condition) throw new Error(`NORMAL Soldier KO localization validation failed: ${message}`);
 };
@@ -92,23 +93,32 @@ export function validateNormalSoldierKoLocalization({ soldiers, publicIdentities
 
 export async function loadValidatedNormalSoldierKoLocalization(root) {
   const read = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
-  const [population, soldiers, canonical, evidence, manifest, rawSource] = await Promise.all([
+  const [population, identityInputs, canonical, evidence, manifest, rawSource] = await Promise.all([
     loadPublicSoldierPopulation(root),
-    read('canonical/soldiers.v1.json'),
+    loadSoldierIdentityInputs(root),
     read('canonical/normal-soldier-localizations-ko.v1.json'),
     read(EVIDENCE_PATH),
     read('evidence/localization/source/normal-soldier-names-ko.source-manifest.v1.json'),
     readFile(resolve(root, SOURCE_PATH)),
   ]);
+  validateSoldierIdentity(identityInputs);
+  const soldiers = identityInputs.canonical;
   const result = validateNormalSoldierKoLocalization({
     soldiers, publicIdentities: population.identities, canonical, evidence, manifest, rawSource,
   });
-  return { population, canonical, result };
+  return { population, canonical, result, soldiers, pilotBytes: identityInputs.pilotBytes };
 }
 
 export async function loadPublicNormalSoldierLocalization(root = process.cwd()) {
   const { population, canonical, result } = await loadValidatedNormalSoldierKoLocalization(root);
-  return { ...population, normalLocalizations: { ...canonical, records: result.publicRecords } };
+  const normalLocalizations = {
+    schemaVersion: canonical.schemaVersion,
+    purpose: canonical.purpose,
+    sourceScope: 'Korean display labels for the 56 existing public NORMAL Soldier endpoints and four internal NORMAL identities (340, 806, 817, 819). This evidence does not establish the full NORMAL Soldier population. Official Korean-server provenance is unverified.',
+    officialKrProvenanceStatus: canonical.officialKrProvenanceStatus,
+    records: result.publicRecords,
+  };
+  return { ...population, normalLocalizations };
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

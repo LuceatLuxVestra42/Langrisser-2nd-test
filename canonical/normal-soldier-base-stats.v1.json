@@ -674,5 +674,70 @@
       },
       "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-soldier-base-stats.v1.json#ID=1113"
     }
-  ]
+  ],
+  "internalT3Pilot": {
+    "schemaVersion": 1,
+    "records": [
+      {
+        "entity": "Soldier",
+        "id": 102,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 37,
+          "defense": 26,
+          "magicDefense": 16
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-pilot-identities-and-base-stats.v1.json#ID=102"
+      },
+      {
+        "entity": "Soldier",
+        "id": 105,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 34,
+          "defense": 28,
+          "magicDefense": 16
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-pilot-identities-and-base-stats.v1.json#ID=105"
+      },
+      {
+        "entity": "Soldier",
+        "id": 106,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 37,
+          "defense": 23,
+          "magicDefense": 17
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-pilot-identities-and-base-stats.v1.json#ID=106"
+      },
+      {
+        "entity": "Soldier",
+        "id": 112,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 53,
+          "attack": 34,
+          "defense": 26,
+          "magicDefense": 19
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-pilot-identities-and-base-stats.v1.json#ID=112"
+      },
+      {
+        "entity": "Soldier",
+        "id": 128,
+        "variant": "NORMAL",
+        "baseStats": {
+          "hp": 48,
+          "attack": 34,
+          "defense": 22,
+          "magicDefense": 22
+        },
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-t3-pilot-identities-and-base-stats.v1.json#ID=128"
+      }
+    ]
+  }
 }

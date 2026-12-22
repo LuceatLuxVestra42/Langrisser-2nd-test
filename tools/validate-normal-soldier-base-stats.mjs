@@ -1,3 +1,6 @@
+import { isDeepStrictEqual } from 'node:util';
+import { pilotIds, pilotEvidencePath, verifyPilotEvidence } from './validate-soldier-identity.mjs';
+import { loadValidatedNormalSoldierKoLocalization } from './validate-normal-soldier-ko-localization.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -92,17 +95,68 @@ export function validateNormalSoldierBaseStats({ soldiers, relations, stats, evi
   return { targetCount: 56, evidenceCount: evidence.records.length, canonicalCount: stats.records.length, fieldCoverage: Object.fromEntries(Object.values(FIELD_MAP).map(field => [field, 56])) };
 }
 
+// Renderers consume the original three-key document, never the internal section.
+export function projectPublicNormalStats(document, identities) {
+  check(exactKeys(document, ['schemaVersion', 'scope', 'records', 'internalT3Pilot'])
+    && document.schemaVersion === 1 && Array.isArray(document.records), 'canonical schema mismatch');
+  const { schemaVersion, scope, records, internalT3Pilot: pilot } = document;
+  check(exactKeys(pilot, ['schemaVersion', 'records']) && pilot.schemaVersion === 1
+    && Array.isArray(pilot.records), 'T3 pilot section schema mismatch');
+  const targets = identities.records.filter(r => r.entity === 'Soldier' && r.variant === 'NORMAL').map(r => r.id);
+  check(targets.length === 56 && new Set(targets).size === 56
+    && isDeepStrictEqual(records.map(r => r?.id), targets.sort((a, b) => a - b)), 'public NORMAL stats ID set or order mismatch');
+  const ids = pilot.records.map(r => r?.id);
+  check(!ids.some(id => targets.includes(id)), 'T3 pilot ID overlaps public NORMAL endpoint');
+  check(!ids.some(id => [340, 806, 817, 819].includes(id)), 'T3 pilot ID overlaps existing private NORMAL endpoint');
+  check(isDeepStrictEqual(ids, pilotIds), 'T3 pilot NORMAL ID set or order mismatch');
+  return { schemaVersion, scope, records };
+}
+
+// The caller supplies the authenticated identity and localization owners, never public fallback rows.
+export function validatePilotLookup(document, { soldiers, canonical, pilotBytes, population }) {
+  projectPublicNormalStats(document, population.identities);
+  const proofs = verifyPilotEvidence(pilotBytes);
+  const lookup = new Map();
+  for (const [i, id] of pilotIds.entries()) {
+    const record = document.internalT3Pilot.records[i];
+    const provenance = `${pilotEvidencePath}#ID=${id}`;
+    const matches = soldiers.records.filter(r => r.id === id);
+    check(isDeepStrictEqual(matches, [{ entity: 'Soldier', id, variant: 'NORMAL', provenance }]),
+      `T3 pilot NORMAL identity mismatch ID=${id}`);
+    const names = canonical.records.filter(r => r.soldierId === id);
+    check(names.length === 1 && names[0].evidenceClass === 'A'
+      && names[0].provenance === `evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=${id}`
+      && typeof names[0].nameKo === 'string' && names[0].nameKo.length > 0,
+    `T3 pilot NORMAL localization mismatch ID=${id}`);
+    check(exactKeys(record, ['entity', 'id', 'variant', 'baseStats', 'provenance'])
+      && record.entity === 'Soldier' && record.variant === 'NORMAL' && record.provenance === provenance,
+    `T3 pilot schema or provenance mismatch ID=${id}`);
+    const expected = Object.fromEntries(Object.entries(FIELD_MAP).map(([field, key]) => [key, proofs[i].rawFields[field]]));
+    check(isDeepStrictEqual(record.baseStats, expected), `T3 pilot canonical stats mismatch ID=${id}`);
+    lookup.set(id, Object.freeze({ normalSoldierId: id, nameKo: names[0].nameKo, baseStats: Object.freeze(expected) }));
+  }
+  return id => lookup.get(id);
+}
+
 export async function loadAndValidateNormalSoldierBaseStats(root = process.cwd()) {
   const bytes = async path => readFile(resolve(root, path));
   const json = async path => JSON.parse((await bytes(path)).toString('utf8'));
-  const [soldiers, relations, stats, evidence, endpoints, manifest, endpointBytes, evidenceBytes] = await Promise.all([
-    json('canonical/soldiers.v1.json'), json('canonical/sp-soldier-normal-relations.v1.json'), json(PINNED.canonicalPath),
-    json(PINNED.evidencePath), json(PINNED.endpointPath), json(PINNED.manifestPath), bytes(PINNED.endpointPath), bytes(PINNED.evidencePath),
+  const [owners, document, manifest, endpointBytes, evidenceBytes] = await Promise.all([
+    loadValidatedNormalSoldierKoLocalization(root), json(PINNED.canonicalPath),
+    json(PINNED.manifestPath), bytes(PINNED.endpointPath), bytes(PINNED.evidencePath),
   ]);
-  return validateNormalSoldierBaseStats({ soldiers, relations, stats, evidence, endpoints, manifest, endpointSha256: digest(endpointBytes), evidenceSha256: digest(evidenceBytes) });
+  const { identities: soldiers, relations } = owners.population;
+  const stats = projectPublicNormalStats(document, soldiers);
+  const result = validateNormalSoldierBaseStats({
+    soldiers, relations, stats, evidence: JSON.parse(evidenceBytes), endpoints: JSON.parse(endpointBytes), manifest,
+    endpointSha256: digest(endpointBytes), evidenceSha256: digest(evidenceBytes),
+  });
+  const lookup = validatePilotLookup(document, owners);
+  return { ...result, lookup };
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const result = await loadAndValidateNormalSoldierBaseStats();
   process.stdout.write(`NORMAL Soldier base stats: PASS (${result.targetCount} relation endpoints; 4 fields each)\n`);
+  process.stdout.write('Internal T3 NORMAL base stats: PASS (5 identities; 20 values; 5 Korean names)\n');
 }

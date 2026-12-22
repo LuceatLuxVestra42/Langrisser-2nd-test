@@ -1,3 +1,4 @@
+import { projectPublicNormalStats } from './validate-normal-soldier-base-stats.mjs';
 import { loadPublicNormalSoldierLocalization } from './validate-normal-soldier-ko-localization.mjs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -64,7 +65,7 @@ export function validateNormalSoldierPresentation(identities, localizations, bas
 const invokedPath = process.argv[1] ? resolve(process.argv[1]) : '';
 if (invokedPath === fileURLToPath(import.meta.url)) {
   const readJson = async (path) => JSON.parse(await readFile(resolve(path), 'utf8'));
-  const [{ identities, normalLocalizations: localizations }, baseStats, generatedText, movePoints, soldierSkillRelations, skills] = await Promise.all([
+  const [{ identities, normalLocalizations: localizations }, document, generatedText, movePoints, soldierSkillRelations, skills] = await Promise.all([
     loadPublicNormalSoldierLocalization(),
     readJson('canonical/normal-soldier-base-stats.v1.json'),
     readFile(resolve('generated/normal-soldiers.v1.json'), 'utf8'),
@@ -72,6 +73,7 @@ if (invokedPath === fileURLToPath(import.meta.url)) {
     readJson('canonical/soldier-skill-relations.v1.json'),
     readJson('canonical/skills.v1.json'),
   ]);
+  const baseStats = projectPublicNormalStats(document, identities);
   const generated = validateNormalSoldierPresentation(identities, localizations, baseStats, generatedText, movePoints, soldierSkillRelations, skills);
   process.stdout.write(`NORMAL Soldier presentation: PASS (${generated.soldiers.length} records; exact IDs, fields and freshness)\n`);
 }

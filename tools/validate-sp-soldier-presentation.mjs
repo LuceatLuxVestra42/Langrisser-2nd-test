@@ -1,3 +1,4 @@
+import { projectPublicNormalStats } from './validate-normal-soldier-base-stats.mjs';
 import { loadPublicNormalSoldierLocalization } from './validate-normal-soldier-ko-localization.mjs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -55,7 +56,7 @@ export function validateSpSoldierPresentation(identities, localizations, normalL
 const invokedPath = process.argv[1] ? resolve(process.argv[1]) : '';
 if (invokedPath === fileURLToPath(import.meta.url)) {
   const readJson = async (path) => JSON.parse(await readFile(resolve(path), 'utf8'));
-  const [{ identities, relations, normalLocalizations }, localizations, baseStats, normalBaseStats, generatedText, movePoints, soldierSkillRelations, skills] = await Promise.all([
+  const [{ identities, relations, normalLocalizations }, localizations, baseStats, document, generatedText, movePoints, soldierSkillRelations, skills] = await Promise.all([
     loadPublicNormalSoldierLocalization(),
     readJson('canonical/sp-soldier-localizations-ko.v1.json'),
     readJson('canonical/sp-soldier-base-stats.v1.json'),
@@ -65,6 +66,7 @@ if (invokedPath === fileURLToPath(import.meta.url)) {
     readJson('canonical/soldier-skill-relations.v1.json'),
     readJson('canonical/skills.v1.json'),
   ]);
+  const normalBaseStats = projectPublicNormalStats(document, identities);
   const generated = validateSpSoldierPresentation(identities, localizations, normalLocalizations, baseStats, relations, normalBaseStats, generatedText, movePoints, soldierSkillRelations, skills);
   process.stdout.write(`SP Soldier presentation: PASS (${generated.soldiers.length} records; SP/NORMAL stats, canonical parity, exact schema, order and freshness)\n`);
 }
