@@ -3,6 +3,15 @@
   "purpose": "Korean display labels only for the currently admitted NORMAL Soldier target ID set.",
   "records": [
     {
+      "soldierId": 100,
+      "nameKo": "창병",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=100",
+      "sourceLine": 21,
+      "sourceRow": 1,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 102,
       "nameKo": "중장 창병",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -135,6 +144,15 @@
       "sourceLocator": "SoldierID=135",
       "sourceLine": 39,
       "sourceRow": 19,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 200,
+      "nameKo": "보병",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=200",
+      "sourceLine": 41,
+      "sourceRow": 21,
       "evidenceClass": "A"
     },
     {
@@ -282,12 +300,30 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 300,
+      "nameKo": "기병",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=300",
+      "sourceLine": 62,
+      "sourceRow": 42,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 302,
       "nameKo": "중장기병",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
       "sourceLocator": "SoldierID=302",
       "sourceLine": 64,
       "sourceRow": 44,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 303,
+      "nameKo": "늑대",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=303",
+      "sourceLine": 65,
+      "sourceRow": 45,
       "evidenceClass": "A"
     },
     {
@@ -423,6 +459,15 @@
       "sourceLocator": "SoldierID=341",
       "sourceLine": 82,
       "sourceRow": 62,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 400,
+      "nameKo": "히포그리프",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=400",
+      "sourceLine": 83,
+      "sourceRow": 63,
       "evidenceClass": "A"
     },
     {
