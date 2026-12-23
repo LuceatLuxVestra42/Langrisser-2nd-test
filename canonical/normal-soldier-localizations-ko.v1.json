@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "NORMAL Soldier Korean display-name lookup only; not Soldier identity, population, relations, or official Korean-server provenance authority.",
-  "sourceScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and eighty-eight internal NORMAL identities (100, 101, 102, 105, 106, 112, 128, 131, 133, 134, 135, 200, 201, 202, 219, 246, 247, 249, 250, 251, 300, 301, 302, 303, 317, 333, 334, 336, 337, 338, 339, 340, 341, 400, 401, 403, 420, 424, 425, 426, 427, 500, 502, 510, 512, 513, 515, 516, 517, 600, 601, 613, 616, 617, 625, 635, 639, 640, 642, 643, 645, 646, 647, 648, 800, 806, 813, 814, 817, 818, 819, 1000, 1006, 1009, 1032, 1033, 1035, 1036, 1037, 1038, 1102, 1104, 1112, 1114, 1115, 1116, 1117, 1118). This evidence does not establish the full NORMAL Soldier population. Official Korean-server provenance is unverified.",
+  "sourceScope": "Korean display labels for the 56 existing public NORMAL Soldier endpoints and 110 internal NORMAL identities (100, 101, 102, 103, 104, 105, 106, 112, 128, 131, 133, 134, 135, 200, 201, 202, 213, 219, 228, 234, 246, 247, 249, 250, 251, 300, 301, 302, 303, 304, 317, 323, 333, 334, 336, 337, 338, 339, 340, 341, 400, 401, 403, 407, 416, 420, 424, 425, 426, 427, 500, 501, 502, 503, 510, 512, 513, 515, 516, 517, 600, 601, 603, 604, 613, 616, 617, 618, 619, 625, 628, 635, 639, 640, 642, 643, 645, 646, 647, 648, 800, 801, 806, 808, 813, 814, 817, 818, 819, 1000, 1003, 1006, 1009, 1012, 1032, 1033, 1035, 1036, 1037, 1038, 1100, 1102, 1104, 1108, 1112, 1114, 1115, 1116, 1117, 1118). This evidence does not establish the full NORMAL Soldier population. Official Korean-server provenance is unverified.",
   "officialKrProvenanceStatus": "unverified",
   "records": [
     {
@@ -21,6 +21,18 @@
       "nameKo": "중장 창병",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=102"
+    },
+    {
+      "soldierId": 103,
+      "nameKo": "아마존",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=103"
+    },
+    {
+      "soldierId": 104,
+      "nameKo": "바위 골렘",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=104"
     },
     {
       "soldierId": 105,
@@ -137,6 +149,12 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=210"
     },
     {
+      "soldierId": 213,
+      "nameKo": "오크",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=213"
+    },
+    {
       "soldierId": 216,
       "nameKo": "오크 광전사",
       "evidenceClass": "A",
@@ -155,10 +173,22 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=225"
     },
     {
+      "soldierId": 228,
+      "nameKo": "투사",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=228"
+    },
+    {
       "soldierId": 231,
       "nameKo": "광전사",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=231"
+    },
+    {
+      "soldierId": 234,
+      "nameKo": "메이드",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=234"
     },
     {
       "soldierId": 237,
@@ -239,6 +269,12 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=303"
     },
     {
+      "soldierId": 304,
+      "nameKo": "본디노",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=304"
+    },
+    {
       "soldierId": 308,
       "nameKo": "용기병",
       "evidenceClass": "A",
@@ -267,6 +303,12 @@
       "nameKo": "황가기병",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=320"
+    },
+    {
+      "soldierId": 323,
+      "nameKo": "팔라딘",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=323"
     },
     {
       "soldierId": 324,
@@ -353,6 +395,12 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=403"
     },
     {
+      "soldierId": 407,
+      "nameKo": "그렘린",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=407"
+    },
+    {
       "soldierId": 410,
       "nameKo": "뱀파이어 배트",
       "evidenceClass": "A",
@@ -363,6 +411,12 @@
       "nameKo": "가고일",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=413"
+    },
+    {
+      "soldierId": 416,
+      "nameKo": "페가수스",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=416"
     },
     {
       "soldierId": 419,
@@ -419,10 +473,22 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=500"
     },
     {
+      "soldierId": 501,
+      "nameKo": "마스터 머맨",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=501"
+    },
+    {
       "soldierId": 502,
       "nameKo": "머맨 로드",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=502"
+    },
+    {
+      "soldierId": 503,
+      "nameKo": "랍스터",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=503"
     },
     {
       "soldierId": 504,
@@ -503,6 +569,18 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=602"
     },
     {
+      "soldierId": 603,
+      "nameKo": "발리스타",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=603"
+    },
+    {
+      "soldierId": 604,
+      "nameKo": "다크 엘프",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=604"
+    },
+    {
       "soldierId": 607,
       "nameKo": "천공사수",
       "evidenceClass": "A",
@@ -533,6 +611,18 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=617"
     },
     {
+      "soldierId": 618,
+      "nameKo": "마법 수련생",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=618"
+    },
+    {
+      "soldierId": 619,
+      "nameKo": "견습 마녀",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=619"
+    },
+    {
       "soldierId": 621,
       "nameKo": "마법사",
       "evidenceClass": "A",
@@ -549,6 +639,12 @@
       "nameKo": "궁기병",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=625"
+    },
+    {
+      "soldierId": 628,
+      "nameKo": "샤프슈터",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=628"
     },
     {
       "soldierId": 631,
@@ -653,6 +749,12 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=800"
     },
     {
+      "soldierId": 801,
+      "nameKo": "전도사",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=801"
+    },
+    {
       "soldierId": 802,
       "nameKo": "신관",
       "evidenceClass": "A",
@@ -669,6 +771,12 @@
       "nameKo": "무녀",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=806"
+    },
+    {
+      "soldierId": 808,
+      "nameKo": "무투승",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=808"
     },
     {
       "soldierId": 811,
@@ -731,6 +839,12 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1000"
     },
     {
+      "soldierId": 1003,
+      "nameKo": "해골 전사",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1003"
+    },
+    {
       "soldierId": 1006,
       "nameKo": "중장 해골",
       "evidenceClass": "A",
@@ -741,6 +855,12 @@
       "nameKo": "듀라한",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1009"
+    },
+    {
+      "soldierId": 1012,
+      "nameKo": "해골 사수",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1012"
     },
     {
       "soldierId": 1015,
@@ -797,6 +917,12 @@
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1038"
     },
     {
+      "soldierId": 1100,
+      "nameKo": "로그",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1100"
+    },
+    {
       "soldierId": 1101,
       "nameKo": "밴디트",
       "evidenceClass": "A",
@@ -819,6 +945,12 @@
       "nameKo": "닌자",
       "evidenceClass": "A",
       "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1105"
+    },
+    {
+      "soldierId": 1108,
+      "nameKo": "쿠노이치",
+      "evidenceClass": "A",
+      "provenance": "evidence/localization/normal-soldier-names-ko.v1.json#SoldierID=1108"
     },
     {
       "soldierId": 1111,

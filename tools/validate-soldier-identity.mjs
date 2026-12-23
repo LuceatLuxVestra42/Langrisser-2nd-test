@@ -185,6 +185,28 @@ const t2Rows = [
   [301, 55, 31, 34, 17, 13],
   [401, 84, 31, 35, 16, 18],
   [601, 124, 26, 31, 14, 18],
+  [103, 3, 31, 34, 17, 16],
+  [104, 4, 37, 26, 22, 12],
+  [213, 34, 34, 31, 17, 13],
+  [228, 38, 31, 34, 17, 14],
+  [234, 40, 28, 31, 18, 18],
+  [304, 58, 28, 35, 16, 14],
+  [323, 67, 31, 31, 17, 20],
+  [407, 90, 34, 35, 17, 17],
+  [416, 96, 31, 34, 18, 18],
+  [501, 107, 34, 31, 18, 14],
+  [503, 109, 34, 29, 20, 12],
+  [603, 126, 24, 29, 13, 16],
+  [604, 127, 24, 31, 13, 20],
+  [618, 134, 26, 29, 14, 18],
+  [619, 135, 26, 31, 13, 22],
+  [628, 139, 28, 29, 16, 16],
+  [801, 157, 26, 24, 14, 22],
+  [808, 162, 31, 29, 17, 16],
+  [1003, 183, 34, 31, 17, 14],
+  [1012, 188, 26, 31, 16, 14],
+  [1100, 209, 31, 31, 16, 16],
+  [1108, 214, 31, 29, 17, 20],
 ];
 export const t2Ids = Object.freeze(t2Rows.map(([id]) => id));
 
@@ -223,7 +245,7 @@ export function verifyT2Evidence(bytes) {
       recordLocator: `/${row}`, rawFields: { ID, Rank: 2, Useable: true, HP_INI, AT_INI, DF_INI, MagicDF_INI },
     }), `T2 pilot raw stats mismatch ID=${ID}`);
   }
-  check(createHash('sha256').update(bytes).digest('hex') === '315e5cb0ef0fe8c9c9f9b1e07fbcd1b9b9d5910b460ac51fa25bf52e7ba45c3f',
+  check(createHash('sha256').update(bytes).digest('hex') === 'af661b8e79c1073e68848f0b0482982edd37e6f9415007a7c14677049a3606c5',
     'T2 pilot evidence SHA-256 mismatch');
   return proof.records;
 }
@@ -233,7 +255,7 @@ export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBy
   check(canonical.schemaVersion === 1 && Array.isArray(canonical.records), 'canonical schema mismatch');
   const scope = legacyFixture
     ? 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes four independently verified NORMAL identities for internal registration only.'
-    : 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes eighty-eight independently verified NORMAL identities for internal registration only.';
+    : 'Explicitly admitted NORMAL identity endpoints and the full pinned SP Soldier identity population; each SP to NORMAL correspondence is owned by a separate relation canonical. Includes 110 independently verified NORMAL identities for internal registration only.';
   check(canonical.scope === scope, 'canonical scope mismatch');
   check(Array.isArray(spSoldierInfo.records) && spSoldierInfo.records.length > 0, 'complete SPSoldierInfo evidence missing');
   check(Array.isArray(soldierInfo.records), 'SoldierInfo endpoint evidence missing');
@@ -339,13 +361,16 @@ export function validateSoldierIdentity({ canonical, soldierInfo, spPopulationBy
       'Low-tier pilot identity suffix mismatch');
     check(isDeepStrictEqual(canonical.records.slice(195).map(r => r.id), t2Ids),
       'T2 pilot identity suffix mismatch');
-    const beforeT2 = { ...canonical, scope: scope.replace('eighty-eight', 'eighty-three'), records: canonical.records.slice(0, 195) };
+    const baseline = { ...canonical, scope: scope.replace('110', 'eighty-eight'), records: canonical.records.slice(0, 200) };
+    check(createHash('sha256').update(JSON.stringify(baseline, null, 2) + '\n').digest('hex')
+      === 'b5c0be447b7e58eb1ecef39a83e634e2cdf905c0332c2681dc4b31bba2e65079', 'prior T2 identity bytes mismatch');
+    const beforeT2 = { ...canonical, scope: scope.replace('110', 'eighty-three'), records: canonical.records.slice(0, 195) };
     check(createHash('sha256').update(JSON.stringify(beforeT2, null, 2) + '\n').digest('hex')
       === 'e1b5323c7846831ed2419df2ab1a29f17c4bf0e1d652fa8dc1478026475d2398', 'pre-T2 identity bytes mismatch');
-    const previous = { ...canonical, scope: scope.replace('eighty-eight', 'seventy-six'), records: canonical.records.slice(0, 188) };
+    const previous = { ...canonical, scope: scope.replace('110', 'seventy-six'), records: canonical.records.slice(0, 188) };
     check(createHash('sha256').update(JSON.stringify(previous, null, 2) + '\n').digest('hex')
       === '39af0304b88c848f980e2d9a4c5c7bb0d16c9b7e6e1a4cb0b5feef4979ea0ba2', 'prior T1 identity bytes mismatch');
-    const prior = { ...canonical, scope: scope.replace('eighty-eight', 'seventy-one'), records: canonical.records.slice(0, 183) };
+    const prior = { ...canonical, scope: scope.replace('110', 'seventy-one'), records: canonical.records.slice(0, 183) };
     check(createHash('sha256').update(JSON.stringify(prior, null, 2) + '\n').digest('hex')
       === 'fe956fe62a1519c0b9cf625bbab801c1948775027e752fd5d2f61da614869e18', 'pre-pilot identity bytes mismatch');
   }
@@ -377,5 +402,5 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const result = await loadAndValidateSoldierIdentity();
   process.stdout.write(`Soldier identity population: PASS (${result.spIdentityCount} SP; ${result.normalEndpointIdentityCount} NORMAL endpoints; ${result.privateNormalIdentityCount} private NORMAL)\\n`);
   console.log('\nLow-tier pilot identity: PASS (12 T1 NORMAL)');
-  console.log('T2 pilot identity: PASS (5 T2 NORMAL)');
+  console.log('T2 pilot identity: PASS (27 T2 NORMAL)');
 }

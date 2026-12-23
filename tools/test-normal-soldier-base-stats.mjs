@@ -130,6 +130,8 @@ const privateStatsPath = 'evidence/source/configdata/ConfigDataSoldierInfo.recor
 const privateBytes = await readFile(privateStatsPath);
 const pretty = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const previous = structuredClone(document);
+assert.deepEqual(previous.internalT2Pilot.records.splice(5).map(r => r.id), [103, 104, 213, 228, 234, 304, 323, 407, 416, 501, 503, 603, 604, 618, 619, 628, 801, 808, 1003, 1012, 1100, 1108]);
+assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'), 'c6e01a3aeb8584965629a7ff4e9c8fc94f374cc2855c7d80f6285ae560adda6f');
 assert.deepEqual(previous.internalT2Pilot.records.map(r => r.id), [101, 201, 301, 401, 601]);
 delete previous.internalT2Pilot;
 assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'),
@@ -224,7 +226,7 @@ for (const [id, nameKo, hp, attack, defense, magicDefense] of [
   assert.deepEqual(lookup(id), { normalSoldierId: id, nameKo, baseStats: { hp, attack, defense, magicDefense } });
   assert.ok(!stats.records.some(r => r.id === id));
 }
-for (const id of [124, 125, 1018, 1019, 5115, 103, 104, 213, 228, 234, 304, 323, 407, 416, 501, 503, 603, 604, 618, 619, 628, 801, 808, 1003, 1012, 1100, 1108]) assert.equal(lookup(id), undefined);
+for (const id of [124, 125, 1018, 1019, 5115]) assert.equal(lookup(id), undefined);
 function rejectLow(change, detail, source = false) {
   const doc = structuredClone(document);
   const input = { ...structuredClone(owners), pilotBytes: owners.pilotBytes, batchBytes: owners.batchBytes };
@@ -313,3 +315,14 @@ rejectT2((r, p, a) => { a.canonical.records.find(x => x.soldierId === 101).evide
 rejectT2(r => { r[0].provenance = r[1].provenance; }, 'schema or provenance mismatch ID=101');
 rejectT2(r => { r[0].baseStats.hp++; }, 'canonical stats mismatch ID=101');
 console.log('T2 pilot lookup and isolation: PASS (5 T2, unchanged public projection)');
+
+rejectT2((r,p) => { p[14].recordLocator = '/26'; }, 'physical locator mismatch ID=501', true);
+
+for (const [id, nameKo, hp, attack, defense, magicDefense] of [[103, "아마존", 31, 34, 17, 16], [104, "바위 골렘", 37, 26, 22, 12], [213, "오크", 34, 31, 17, 13], [228, "투사", 31, 34, 17, 14], [234, "메이드", 28, 31, 18, 18], [304, "본디노", 28, 35, 16, 14], [323, "팔라딘", 31, 31, 17, 20], [407, "그렘린", 34, 35, 17, 17], [416, "페가수스", 31, 34, 18, 18], [501, "마스터 머맨", 34, 31, 18, 14], [503, "랍스터", 34, 29, 20, 12], [603, "발리스타", 24, 29, 13, 16], [604, "다크 엘프", 24, 31, 13, 20], [618, "마법 수련생", 26, 29, 14, 18], [619, "견습 마녀", 26, 31, 13, 22], [628, "샤프슈터", 28, 29, 16, 16], [801, "전도사", 26, 24, 14, 22], [808, "무투승", 31, 29, 17, 16], [1003, "해골 전사", 34, 31, 17, 14], [1012, "해골 사수", 26, 31, 16, 14], [1100, "로그", 31, 31, 16, 16], [1108, "쿠노이치", 31, 29, 17, 20]]) {
+ assert.deepEqual(lookup(id), {normalSoldierId:id, nameKo, baseStats:{hp,attack,defense,magicDefense}});
+}
+rejectT2(r => { r.splice(5,1); }, 'NORMAL ID set or order mismatch');
+rejectT2(r => { r[6]=r[5]; }, 'NORMAL ID set or order mismatch');
+rejectT2(r => { [r[5],r[6]]=[r[6],r[5]]; }, 'NORMAL ID set or order mismatch');
+rejectT2((r,p) => {r[5].baseStats.hp++;p[5].rawFields.HP_INI++;}, 'raw stats mismatch ID=103', true);
+rejectT2(r => { r[5].provenance=r[6].provenance; }, 'schema or provenance mismatch ID=103');

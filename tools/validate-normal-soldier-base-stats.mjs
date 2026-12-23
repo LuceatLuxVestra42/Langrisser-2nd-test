@@ -296,5 +296,5 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   process.stdout.write('Internal T3 NORMAL batch base stats: PASS (62 identities; 248 values; 62 Korean names)\n');
   console.log('Internal T3 NORMAL existing private base stats: PASS (4 identities; 16 values; 4 Korean names)');
   console.log('Internal low-tier NORMAL base stats: PASS (12 T1 identities; 48 values; 12 Korean names)');
-  console.log('Internal T2 NORMAL base stats: PASS (5 identities; 20 values; 5 Korean names)');
+  console.log('Internal T2 NORMAL base stats: PASS (27 identities; 108 values; 27 Korean names)');
 }
