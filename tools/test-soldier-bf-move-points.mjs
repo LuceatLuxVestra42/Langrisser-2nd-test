@@ -130,15 +130,19 @@ const proofPath = 'evidence/source/configdata/ConfigDataSoldierInfo.records-norm
 const proofBytes = await readFile(proofPath);
 const proof = JSON.parse(proofBytes);
 assert.equal(proofBytes.length, 1006);
-assert.deepEqual(owner.internalNormal.records.map(r => [r.soldierId, r.bfMovePoint]),
+assert.deepEqual(owner.internalNormal.records.slice(0,5).map(r => [r.soldierId, r.bfMovePoint]),
   [[102, 3], [105, 3], [112, 3], [302, 5], [403, 5]]);
 
 // A fresh input directory per CLI case keeps byte-only mutations independent.
+const batchPath = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json';
+const batch = JSON.parse(await readFile(batchPath));
+assert.equal(owner.internalNormal.records.length, 70);
+assert.deepEqual(owner.internalNormal.records.slice(5).map(r => r.soldierId), batch.records.map(r => r.rawFields.ID));
 const cli = resolve('tools/validate-soldier-bf-move-points.mjs');
 async function runCase(expected, mutate) {
   const root = await mkdtemp(join(tmpdir(), 'soldier-move-'));
   try {
-    const copy = structuredClone({ owner, proof, soldiers });
+    const copy = structuredClone({ owner, proof, batch, soldiers });
     mutate(copy);
     await mkdir(join(root, 'canonical'));
     await mkdir(join(root, 'evidence/source/configdata'), { recursive: true });
@@ -147,11 +151,12 @@ async function runCase(expected, mutate) {
     await writeFile(join(root, manifest.artifacts.soldierInfoEndpoints.repoPreservedPath), endpointBytes);
     await writeFile(join(root, 'evidence/source/configdata/sp-soldier-population.source-manifest.v1.json'), serialize(manifest));
     if (copy.proof) await writeFile(join(root, proofPath), serialize(copy.proof) + (copy.suffix ?? ''));
+    if (copy.batch) await writeFile(join(root, batchPath), serialize(copy.batch) + (copy.batchSuffix ?? ''));
     const run = spawnSync(process.execPath, [cli], { cwd: root, encoding: 'utf8' });
     assert.equal(run.status, expected ? 1 : 0, run.stderr);
     assert.equal(run.stderr, expected ? 'Soldier BF_MovePoint validation failed: ' + expected + '\n' : '');
     assert.equal(run.stdout, expected ? '' :
-      'Soldier BF_MovePoint: PASS (112 canonical records; 112 preserved endpoints)\\nInternal NORMAL BF_MovePoint: PASS (5 records)\n');
+      'Soldier BF_MovePoint: PASS (112 canonical records; 112 preserved endpoints)\\nInternal NORMAL BF_MovePoint: PASS (70 records)\n');
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -194,4 +199,12 @@ await runCase('internal evidence bytes mismatch', x => x.suffix = '\n');
 await runCase('public projection bytes mismatch', x => x.owner.records.reverse());
 await runCase('public projection bytes mismatch', x => x.owner.records.splice(0, 1));
 await runCase('canonical BF_MovePoint differs from pinned source for ID=115', x => x.owner.records[0].bfMovePoint = 4);
-process.stdout.write('Internal NORMAL BF_MovePoint isolated CLI checks: PASS (5 records)\n');
+await runCase('first65 internal evidence missing', x => delete x.batch);
+await runCase('first65 internal physical locator mismatch for ID=100', x => x.batch.records[0].recordLocator = '/1');
+await runCase('first65 internal evidence ID set or order mismatch', x => { x.batch.records[64].rawFields.ID = 427; x.owner.internalNormal.records[69].soldierId = 427; });
+await runCase('first65 internalNormal ID set or order mismatch', x => x.owner.internalNormal.records[69].soldierId = 427);
+await runCase('internalNormal ID set or order mismatch', x => x.owner.internalNormal.records.splice(69,1));
+await runCase('first65 internal provenance mismatch for ID=100', x => x.owner.internalNormal.records[5].provenance = x.owner.internalNormal.records[6].provenance);
+await runCase('first65 internal canonical value mismatch for ID=100', x => x.owner.internalNormal.records[5].bfMovePoint = 5);
+await runCase('first65 internal evidence bytes mismatch', x => x.batchSuffix = '\n');
+process.stdout.write('Internal NORMAL BF_MovePoint isolated CLI checks: PASS (70 records)\n');
