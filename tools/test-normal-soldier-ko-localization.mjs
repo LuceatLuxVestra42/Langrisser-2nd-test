@@ -28,7 +28,9 @@ const t2 = [
   [101, '정예 창병', 22, 2], [201, '정예 보병', 42, 22], [301, '정예 기병', 63, 43],
   [401, '그리폰', 84, 64], [601, '엘프', 114, 94],
 ];
+const final22 = [[103, "아마존", 24, 4], [104, "바위 골렘", 25, 5], [213, "오크", 46, 26], [228, "투사", 50, 30], [234, "메이드", 52, 32], [304, "본디노", 66, 46], [323, "팔라딘", 72, 52], [407, "그렘린", 87, 67], [416, "페가수스", 90, 70], [501, "마스터 머맨", 100, 80], [503, "랍스터", 102, 82], [603, "발리스타", 116, 96], [604, "다크 엘프", 117, 97], [618, "마법 수련생", 123, 103], [619, "견습 마녀", 124, 104], [628, "샤프슈터", 128, 108], [801, "전도사", 146, 126], [808, "무투승", 150, 130], [1003, "해골 전사", 161, 141], [1012, "해골 사수", 164, 144], [1100, "로그", 175, 155], [1108, "쿠노이치", 180, 160]];
 const approved = [
+  ...final22,
   ...t2,
   ...added,
   ...lowTier,
@@ -53,12 +55,12 @@ for (const [id, nameKo, line, row] of approved) {
   });
 }
 const validated = validateNormalSoldierKoLocalization(args);
-assert.equal(validated.localizedCount, 144);
-assert.equal(validated.excludedCount, 24);
+assert.equal(validated.localizedCount, 166);
+assert.equal(validated.excludedCount, 2);
 const root = process.cwd();
 const full = await loadValidatedNormalSoldierKoLocalization(root);
 assert.deepEqual(full.canonical.records, canonical.records);
-assert.equal(full.result.localizedCount, 144);
+assert.equal(full.result.localizedCount, 166);
 const publicNames = (await loadPublicNormalSoldierLocalization(root)).normalLocalizations.records;
 assert.deepEqual(publicNames.map(row => row.soldierId), publicIds);
 assert.deepEqual(publicNames.map(({ soldierId, nameKo }) => [soldierId, nameKo]),
@@ -94,7 +96,7 @@ fail(x => {
   const rows = x.evidence.records;
   const index = rows.findIndex(row => row.soldierId === 806);
   rows[index] = structuredClone(row340(rows));
-  assert.equal(rows.length, 144);
+  assert.equal(rows.length, 166);
   assert.equal(rows.filter(row => row.soldierId === 340).length, 2);
   assert.ok(!rows.some(row => row.soldierId === 806));
 }, /duplicate evidence ID/);
@@ -136,7 +138,7 @@ with136.manifest.targetIds = with136.manifest.targetIds.map(id => id === 819 ? 1
 with136.manifest.excludedNonTargetIds = with136.manifest.excludedNonTargetIds.map(id => id === 136 ? 819 : id).sort((a, b) => a - b);
 for (const doc of [with136.canonical, with136.evidence]) {
   doc.records.sort((a, b) => a.soldierId - b.soldierId);
-  assert.equal(doc.records.length, 144);
+  assert.equal(doc.records.length, 166);
   assert.deepEqual(doc.records.map(row => row.soldierId), with136.manifest.targetIds);
 }
 assert.equal(with136.publicIdentities.records.length, 56);
@@ -153,6 +155,20 @@ fail(x => { x.canonical.records[0].provenance = evidencePath + '#SoldierID=200';
 const addedIds = added.map(([id]) => id);
 const prevHash = obj => createHash('sha256').update(JSON.stringify(obj, null, 2) + '\n').digest('hex');
 const previous = structuredClone({ canonical, evidence, manifest });
+const finalIds = final22.map(([id]) => id);
+for (const doc of [previous.canonical, previous.evidence]) doc.records = doc.records.filter(r => !finalIds.includes(r.soldierId));
+previous.manifest.targetIds = previous.manifest.targetIds.filter(id => !finalIds.includes(id));
+previous.manifest.excludedNonTargetIds = [...previous.manifest.excludedNonTargetIds, ...finalIds].sort((a,b) => a-b);
+previous.manifest.selectedRowCount = 144;
+const beforeFinal = previous.manifest.claimScope.replace(/110 internal NORMAL identities \([\d, ]+\)/,
+  `eighty-eight internal NORMAL identities (${previous.manifest.targetIds.filter(id => !publicIds.includes(id)).join(', ')})`);
+previous.canonical.sourceScope = previous.canonical.sourceScope.replace(previous.manifest.claimScope, beforeFinal);
+previous.manifest.claimScope = beforeFinal;
+previous.manifest.extraction = previous.manifest.extraction.replace('62 additional T3 IDs, twelve T1 IDs and 27 T2 IDs', '62 additional T3 IDs, twelve T1 IDs and five T2 pilot IDs');
+previous.manifest.knownLimitations[1] = previous.manifest.knownLimitations[1].replace('110 internal', '88 internal');
+assert.equal(prevHash(previous.canonical), '87b12042069c065d2db3deb73c569e42adc715fcf6518b2ab78b7cc91dc652c6');
+assert.equal(prevHash(previous.evidence), '0f01dd21b0c0bed4f14062792d030fe5b7d70b49582dca5c84f5fdad678fd4a5');
+assert.equal(prevHash(previous.manifest), '5af193fa8e24d2f185f29ef1f5569d803ad775d495952105ce2ba090a819ef16');
 const t2Ids = t2.map(([id]) => id);
 for (const doc of [previous.canonical, previous.evidence]) doc.records = doc.records.filter(r => !t2Ids.includes(r.soldierId));
 const beforeT2 = previous.manifest;

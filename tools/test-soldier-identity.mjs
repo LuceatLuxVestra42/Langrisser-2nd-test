@@ -24,11 +24,11 @@ assert.equal(createHash('sha256').update(spPopulationBytes).digest('hex'),
   'ba41a6a37c873a5cc6196bd3135d2b656896e808741cd2b1df56a555ab888500');
 const spSoldierInfo = JSON.parse(spPopulationBytes.toString('utf8'));
 const existingKeys = spSoldierInfo.records.flatMap(({ ID, NormalSoliderId }) => [`SP:${ID}`, `NORMAL:${NormalSoliderId}`]);
-const privateKeys = ['NORMAL:101', 'NORMAL:201', 'NORMAL:301', 'NORMAL:401', 'NORMAL:601', 'NORMAL:500', 'NORMAL:600', 'NORMAL:617', 'NORMAL:625', 'NORMAL:800', 'NORMAL:1000', 'NORMAL:1102', 'NORMAL:100', 'NORMAL:200', 'NORMAL:300', 'NORMAL:303', 'NORMAL:400', ...batchIds.map(id => `NORMAL:${id}`), 'NORMAL:102', 'NORMAL:105', 'NORMAL:106', 'NORMAL:112', 'NORMAL:128', 'NORMAL:806', 'NORMAL:817', 'NORMAL:819', 'NORMAL:340'];
+const privateKeys = ['NORMAL:103', 'NORMAL:104', 'NORMAL:213', 'NORMAL:228', 'NORMAL:234', 'NORMAL:304', 'NORMAL:323', 'NORMAL:407', 'NORMAL:416', 'NORMAL:501', 'NORMAL:503', 'NORMAL:603', 'NORMAL:604', 'NORMAL:618', 'NORMAL:619', 'NORMAL:628', 'NORMAL:801', 'NORMAL:808', 'NORMAL:1003', 'NORMAL:1012', 'NORMAL:1100', 'NORMAL:1108', 'NORMAL:101', 'NORMAL:201', 'NORMAL:301', 'NORMAL:401', 'NORMAL:601', 'NORMAL:500', 'NORMAL:600', 'NORMAL:617', 'NORMAL:625', 'NORMAL:800', 'NORMAL:1000', 'NORMAL:1102', 'NORMAL:100', 'NORMAL:200', 'NORMAL:300', 'NORMAL:303', 'NORMAL:400', ...batchIds.map(id => `NORMAL:${id}`), 'NORMAL:102', 'NORMAL:105', 'NORMAL:106', 'NORMAL:112', 'NORMAL:128', 'NORMAL:806', 'NORMAL:817', 'NORMAL:819', 'NORMAL:340'];
 const keys = rows => rows.map(({ variant, id }) => `${variant}:${id}`).sort();
 assert.equal(new Set(existingKeys).size, 112);
-assert.equal(result.privateNormalIdentityCount, 88);
-assert.equal(result.totalIdentityCount, 200);
+assert.equal(result.privateNormalIdentityCount, 110);
+assert.equal(result.totalIdentityCount, 222);
 assert.deepEqual(keys(canonical.records), [...existingKeys, ...privateKeys].sort());
 const publicPopulation = await loadPublicSoldierPopulation();
 assert.deepEqual(keys(publicPopulation.identities.records), existingKeys.sort());
@@ -93,12 +93,16 @@ for (const mutate of [
   assert.throws(() => validateSoldierIdentity({ ...args, privateIdentityBytes: Buffer.from(JSON.stringify(changed)) }),
     /preserved evidence SHA-256 mismatch.*hero-15-normal-identities/);
 }
-process.stdout.write('Soldier identity population regression: PASS (200 identities, public endpoints 112, private NORMAL 88; pinned source and negative cases)\n');
+process.stdout.write('Soldier identity population regression: PASS (222 identities, public endpoints 112, private NORMAL 110; pinned source and negative cases)\n');
 assert.throws(() => validateSoldierIdentity({ ...args, batchBytes: undefined }), /T3 batch evidence missing/);
 failsCanonical(rows => { rows.find(r => r.id === 131).provenance += 'x'; }, /private NORMAL identity schema or provenance mismatch for 131/);
 
 const pretty = doc => Buffer.from(JSON.stringify(doc, null, 2) + '\n');
 const previous = structuredClone(canonical);
+assert.deepEqual(previous.records.splice(200).map(r => r.id), [103, 104, 213, 228, 234, 304, 323, 407, 416, 501, 503, 603, 604, 618, 619, 628, 801, 808, 1003, 1012, 1100, 1108]);
+previous.scope = previous.scope.replace('110', 'eighty-eight');
+assert.equal(createHash('sha256').update(pretty(previous)).digest('hex'), 'b5c0be447b7e58eb1ecef39a83e634e2cdf905c0332c2681dc4b31bba2e65079');
+
 assert.deepEqual(previous.records.splice(195).map(row => row.id), [101, 201, 301, 401, 601]);
 previous.scope = previous.scope.replace('eighty-eight', 'eighty-three');
 assert.ok(!previous.records.some(row => row.id === 101));
@@ -193,3 +197,14 @@ failsCanonical(r => { [r[195], r[196]] = [r[196], r[195]]; }, /T2 pilot identity
 failsCanonical(r => { r[195].provenance = r[196].provenance; }, /private NORMAL identity schema or provenance mismatch for 101$/);
 failsCanonical(r => { r[196] = r[195]; }, /duplicate canonical Soldier identity NORMAL:101$/);
 console.log('T2 pilot identity controls: PASS (Rank 2, physical rows and restored 195 identities)');
+
+rejectT2(p => { p.records[14].recordLocator = '/26'; }, 'physical locator mismatch ID=501');
+
+const restoredT2 = JSON.parse(t2Bytes);
+assert.deepEqual(restoredT2.records.splice(5).map(r => r.rawFields.ID), [103, 104, 213, 228, 234, 304, 323, 407, 416, 501, 503, 603, 604, 618, 619, 628, 801, 808, 1003, 1012, 1100, 1108]);
+assert.equal(createHash('sha256').update(pretty(restoredT2)).digest('hex'), '315e5cb0ef0fe8c9c9f9b1e07fbcd1b9b9d5910b460ac51fa25bf52e7ba45c3f');
+rejectT2(p => { p.records.splice(5, 1); }, 'evidence ID set or order mismatch');
+rejectT2(p => { p.records[6] = p.records[5]; }, 'evidence ID set or order mismatch');
+rejectT2(p => { [p.records[5], p.records[6]] = [p.records[6], p.records[5]]; }, 'evidence ID set or order mismatch');
+rejectT2(p => { p.records[5].rawFields.HP_INI++; }, 'raw stats mismatch ID=103');
+failsCanonical(r => { r.splice(200, 1); }, /canonical identity set differs/);

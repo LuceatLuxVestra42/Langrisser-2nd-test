@@ -9,7 +9,7 @@ import { loadPublicSoldierPopulation } from './validate-sp-soldier-relation.mjs'
 const SOURCE_PATH = 'evidence/localization/source/normal-soldier-names-ko.v1.txt';
 const EVIDENCE_PATH = 'evidence/localization/normal-soldier-names-ko.v1.json';
 const PRIVATE_IDS = [...pilotIds, ...batchIds, ...lowTierIds, ...t2Ids, 340, 806, 817, 819];
-const CLAIM_SCOPE = 'Korean display labels for the 56 existing public NORMAL Soldier endpoints and eighty-eight internal NORMAL identities (100, 101, 102, 105, 106, 112, 128, 131, 133, 134, 135, 200, 201, 202, 219, 246, 247, 249, 250, 251, 300, 301, 302, 303, 317, 333, 334, 336, 337, 338, 339, 340, 341, 400, 401, 403, 420, 424, 425, 426, 427, 500, 502, 510, 512, 513, 515, 516, 517, 600, 601, 613, 616, 617, 625, 635, 639, 640, 642, 643, 645, 646, 647, 648, 800, 806, 813, 814, 817, 818, 819, 1000, 1006, 1009, 1032, 1033, 1035, 1036, 1037, 1038, 1102, 1104, 1112, 1114, 1115, 1116, 1117, 1118). This evidence does not establish the full NORMAL Soldier population.';
+const CLAIM_SCOPE = 'Korean display labels for the 56 existing public NORMAL Soldier endpoints and 110 internal NORMAL identities (100, 101, 102, 103, 104, 105, 106, 112, 128, 131, 133, 134, 135, 200, 201, 202, 213, 219, 228, 234, 246, 247, 249, 250, 251, 300, 301, 302, 303, 304, 317, 323, 333, 334, 336, 337, 338, 339, 340, 341, 400, 401, 403, 407, 416, 420, 424, 425, 426, 427, 500, 501, 502, 503, 510, 512, 513, 515, 516, 517, 600, 601, 603, 604, 613, 616, 617, 618, 619, 625, 628, 635, 639, 640, 642, 643, 645, 646, 647, 648, 800, 801, 806, 808, 813, 814, 817, 818, 819, 1000, 1003, 1006, 1009, 1012, 1032, 1033, 1035, 1036, 1037, 1038, 1100, 1102, 1104, 1108, 1112, 1114, 1115, 1116, 1117, 1118). This evidence does not establish the full NORMAL Soldier population.';
 const check = (condition, message) => {
   if (!condition) throw new Error(`NORMAL Soldier KO localization validation failed: ${message}`);
 };
@@ -125,5 +125,5 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const { result } = await loadValidatedNormalSoldierKoLocalization(process.cwd());
   process.stdout.write(`NORMAL Soldier KO localization: PASS (${result.localizedCount} admitted; ${result.publicRecords.length} public; ${result.excludedCount} unadmitted; ${result.sourceRowCount} source rows)\n`);
   console.log('Low-tier pilot Korean names: PASS (12 Project labels)');
-  console.log('T2 pilot Korean names: PASS (5 Project labels)');
+  console.log('T2 pilot Korean names: PASS (27 Project labels)');
 }

@@ -30,6 +30,24 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 103,
+      "nameKo": "아마존",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=103",
+      "sourceLine": 24,
+      "sourceRow": 4,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 104,
+      "nameKo": "바위 골렘",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=104",
+      "sourceLine": 25,
+      "sourceRow": 5,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 105,
       "nameKo": "대지 골렘",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -201,6 +219,15 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 213,
+      "nameKo": "오크",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=213",
+      "sourceLine": 46,
+      "sourceRow": 26,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 216,
       "nameKo": "오크 광전사",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -228,12 +255,30 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 228,
+      "nameKo": "투사",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=228",
+      "sourceLine": 50,
+      "sourceRow": 30,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 231,
       "nameKo": "광전사",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
       "sourceLocator": "SoldierID=231",
       "sourceLine": 51,
       "sourceRow": 31,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 234,
+      "nameKo": "메이드",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=234",
+      "sourceLine": 52,
+      "sourceRow": 32,
       "evidenceClass": "A"
     },
     {
@@ -354,6 +399,15 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 304,
+      "nameKo": "본디노",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=304",
+      "sourceLine": 66,
+      "sourceRow": 46,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 308,
       "nameKo": "용기병",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -396,6 +450,15 @@
       "sourceLocator": "SoldierID=320",
       "sourceLine": 71,
       "sourceRow": 51,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 323,
+      "nameKo": "팔라딘",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=323",
+      "sourceLine": 72,
+      "sourceRow": 52,
       "evidenceClass": "A"
     },
     {
@@ -525,6 +588,15 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 407,
+      "nameKo": "그렘린",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=407",
+      "sourceLine": 87,
+      "sourceRow": 67,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 410,
       "nameKo": "뱀파이어 배트",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -540,6 +612,15 @@
       "sourceLocator": "SoldierID=413",
       "sourceLine": 89,
       "sourceRow": 69,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 416,
+      "nameKo": "페가수스",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=416",
+      "sourceLine": 90,
+      "sourceRow": 70,
       "evidenceClass": "A"
     },
     {
@@ -624,12 +705,30 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 501,
+      "nameKo": "마스터 머맨",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=501",
+      "sourceLine": 100,
+      "sourceRow": 80,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 502,
       "nameKo": "머맨 로드",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
       "sourceLocator": "SoldierID=502",
       "sourceLine": 101,
       "sourceRow": 81,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 503,
+      "nameKo": "랍스터",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=503",
+      "sourceLine": 102,
+      "sourceRow": 82,
       "evidenceClass": "A"
     },
     {
@@ -750,6 +849,24 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 603,
+      "nameKo": "발리스타",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=603",
+      "sourceLine": 116,
+      "sourceRow": 96,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 604,
+      "nameKo": "다크 엘프",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=604",
+      "sourceLine": 117,
+      "sourceRow": 97,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 607,
       "nameKo": "천공사수",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -795,6 +912,24 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 618,
+      "nameKo": "마법 수련생",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=618",
+      "sourceLine": 123,
+      "sourceRow": 103,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 619,
+      "nameKo": "견습 마녀",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=619",
+      "sourceLine": 124,
+      "sourceRow": 104,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 621,
       "nameKo": "마법사",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -819,6 +954,15 @@
       "sourceLocator": "SoldierID=625",
       "sourceLine": 127,
       "sourceRow": 107,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 628,
+      "nameKo": "샤프슈터",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=628",
+      "sourceLine": 128,
+      "sourceRow": 108,
       "evidenceClass": "A"
     },
     {
@@ -975,6 +1119,15 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 801,
+      "nameKo": "전도사",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=801",
+      "sourceLine": 146,
+      "sourceRow": 126,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 802,
       "nameKo": "신관",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -999,6 +1152,15 @@
       "sourceLocator": "SoldierID=806",
       "sourceLine": 149,
       "sourceRow": 129,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 808,
+      "nameKo": "무투승",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=808",
+      "sourceLine": 150,
+      "sourceRow": 130,
       "evidenceClass": "A"
     },
     {
@@ -1092,6 +1254,15 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 1003,
+      "nameKo": "해골 전사",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=1003",
+      "sourceLine": 161,
+      "sourceRow": 141,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 1006,
       "nameKo": "중장 해골",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -1107,6 +1278,15 @@
       "sourceLocator": "SoldierID=1009",
       "sourceLine": 163,
       "sourceRow": 143,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 1012,
+      "nameKo": "해골 사수",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=1012",
+      "sourceLine": 164,
+      "sourceRow": 144,
       "evidenceClass": "A"
     },
     {
@@ -1191,6 +1371,15 @@
       "evidenceClass": "A"
     },
     {
+      "soldierId": 1100,
+      "nameKo": "로그",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=1100",
+      "sourceLine": 175,
+      "sourceRow": 155,
+      "evidenceClass": "A"
+    },
+    {
       "soldierId": 1101,
       "nameKo": "밴디트",
       "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
@@ -1224,6 +1413,15 @@
       "sourceLocator": "SoldierID=1105",
       "sourceLine": 179,
       "sourceRow": 159,
+      "evidenceClass": "A"
+    },
+    {
+      "soldierId": 1108,
+      "nameKo": "쿠노이치",
+      "sourceArtifact": "evidence/localization/source/normal-soldier-names-ko.v1.txt",
+      "sourceLocator": "SoldierID=1108",
+      "sourceLine": 180,
+      "sourceRow": 160,
       "evidenceClass": "A"
     },
     {

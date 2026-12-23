@@ -53,10 +53,10 @@ const expectRejected = async (edit, pattern) => {
 };
 
 const current = await validateSoldierProvenance();
-assert.equal(current.t2Count, 5);
+assert.equal(current.t2Count, 27);
 assert.equal(current.lowTierCount, 12);
-assert.equal(current.identityCount, 200);
-assert.equal((await loadAndValidateSoldierIdentity()).totalIdentityCount, 200);
+assert.equal(current.identityCount, 222);
+assert.equal((await loadAndValidateSoldierIdentity()).totalIdentityCount, 222);
 for (const [label, edit, reason] of [
   ['missing', path => rm(path), /NORMAL 340 evidence missing/],
   ['trailing JSON space', path => appendFile(path, ' '), /NORMAL 340 evidence SHA-256 mismatch/],
