@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { validateSoldierIdentity, readSoldier340Evidence, readPilotEvidence, readBatchEvidence, readLowTierEvidence, readT2Evidence, batchIds } from './validate-soldier-identity.mjs';
 import { selectPublicSoldierIdentities } from './validate-sp-soldier-relation.mjs';
-import { validateSoldierBfMovePoints } from './validate-soldier-bf-move-points.mjs';
+import { projectPublicSoldierBfMovePoints, validateSoldierBfMovePoints } from './validate-soldier-bf-move-points.mjs';
 
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
-const [soldiers, canonical, endpoints, manifest, endpointBytes, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, lowTierBytes, t2Bytes, relations] = await Promise.all([
+const [soldiers, owner, endpoints, manifest, endpointBytes, spPopulationBytes, privateIdentityBytes, soldier340Bytes, pilotBytes, batchBytes, lowTierBytes, t2Bytes, relations] = await Promise.all([
   read('canonical/soldiers.v1.json'),
   read('canonical/soldier-bf-move-points.v1.json'),
   read('evidence/source/configdata/ConfigDataSoldierInfo.records-sp-soldier-endpoints.v1.json'),
@@ -21,6 +24,7 @@ const [soldiers, canonical, endpoints, manifest, endpointBytes, spPopulationByte
   readT2Evidence(process.cwd()),
   read('canonical/sp-soldier-normal-relations.v1.json'),
 ]);
+const canonical = projectPublicSoldierBfMovePoints(owner);
 const args = { soldiers, canonical, endpoints, manifest, endpointSha256: createHash('sha256').update(endpointBytes).digest('hex') };
 // The preserved full table was compared against the pinned Legacy blob byte source.
 assert.equal(createHash('sha256').update(spPopulationBytes).digest('hex'),
@@ -116,3 +120,78 @@ assert.throws(() => validateSoldierBfMovePoints({ ...args, endpointSha256: '0'.r
 assert.throws(() => validateSoldierBfMovePoints({ ...args, manifest: { ...manifest, source: { ...manifest.source, commit: '0'.repeat(40) } } }), /repository\/commit mismatch/);
 
 process.stdout.write(`Soldier BF_MovePoint pinned public endpoints and separate registration guard: PASS (${result.canonicalCount}/${requiredIds.length})\\n`);
+
+const serialize = value => JSON.stringify(value, null, 2) + '\n';
+const publicBytes = Buffer.from(serialize(canonical));
+assert.equal(publicBytes.length, 21586);
+assert.equal(createHash('sha256').update(publicBytes).digest('hex'),
+  'bffcb25b750538d4e00118a5dfb3e015da02d4eed734158120481cd39c05967f');
+const proofPath = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-pilot.v1.json';
+const proofBytes = await readFile(proofPath);
+const proof = JSON.parse(proofBytes);
+assert.equal(proofBytes.length, 1006);
+assert.deepEqual(owner.internalNormal.records.map(r => [r.soldierId, r.bfMovePoint]),
+  [[102, 3], [105, 3], [112, 3], [302, 5], [403, 5]]);
+
+// A fresh input directory per CLI case keeps byte-only mutations independent.
+const cli = resolve('tools/validate-soldier-bf-move-points.mjs');
+async function runCase(expected, mutate) {
+  const root = await mkdtemp(join(tmpdir(), 'soldier-move-'));
+  try {
+    const copy = structuredClone({ owner, proof, soldiers });
+    mutate(copy);
+    await mkdir(join(root, 'canonical'));
+    await mkdir(join(root, 'evidence/source/configdata'), { recursive: true });
+    await writeFile(join(root, 'canonical/soldiers.v1.json'), serialize(copy.soldiers));
+    await writeFile(join(root, 'canonical/soldier-bf-move-points.v1.json'), serialize(copy.owner));
+    await writeFile(join(root, manifest.artifacts.soldierInfoEndpoints.repoPreservedPath), endpointBytes);
+    await writeFile(join(root, 'evidence/source/configdata/sp-soldier-population.source-manifest.v1.json'), serialize(manifest));
+    if (copy.proof) await writeFile(join(root, proofPath), serialize(copy.proof) + (copy.suffix ?? ''));
+    const run = spawnSync(process.execPath, [cli], { cwd: root, encoding: 'utf8' });
+    assert.equal(run.status, expected ? 1 : 0, run.stderr);
+    assert.equal(run.stderr, expected ? 'Soldier BF_MovePoint validation failed: ' + expected + '\n' : '');
+    assert.equal(run.stdout, expected ? '' :
+      'Soldier BF_MovePoint: PASS (112 canonical records; 112 preserved endpoints)\\nInternal NORMAL BF_MovePoint: PASS (5 records)\n');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
+await runCase(null, () => {});
+await runCase('internalNormal missing', x => delete x.owner.internalNormal);
+await runCase('internalNormal schema mismatch', x => x.owner.internalNormal.schemaVersion = 2);
+await runCase('owner keys or order mismatch', x => x.owner.extra = {});
+await runCase('internal evidence missing', x => delete x.proof);
+await runCase('internal frozen source mismatch', x => x.proof.source.commit = '0'.repeat(40));
+for (const [a, b] of [[0, 1], [1, 0], [3, 4], [4, 3]]) {
+  const { ID, BF_MovePoint } = proof.records[a].rawFields;
+  assert.equal(BF_MovePoint, proof.records[b].rawFields.BF_MovePoint);
+  await runCase('internal physical locator mismatch for ID=' + ID,
+    x => x.proof.records[a].recordLocator = proof.records[b].recordLocator);
+}
+await runCase('internal BF_MovePoint missing for ID=102', x => delete x.proof.records[0].rawFields.BF_MovePoint);
+await runCase('internal frozen value mismatch for ID=102', x => {
+  x.proof.records[0].rawFields.BF_MovePoint = x.owner.internalNormal.records[0].bfMovePoint = 4;
+});
+await runCase('internal provenance mismatch for ID=102',
+  x => x.owner.internalNormal.records[0].provenance = owner.internalNormal.records[1].provenance);
+await runCase('internal canonical value mismatch for ID=102', x => x.owner.internalNormal.records[0].bfMovePoint = 4);
+await runCase('unique NORMAL identity required for ID=102', x => x.soldiers.records.find(r => r.id === 102).variant = 'SP');
+await runCase('unique NORMAL identity required for ID=102', x => x.soldiers.records.push(soldiers.records.find(r => r.id === 102)));
+for (const mutate of [rows => rows.splice(1, 1), rows => rows[1] = rows[0], rows => rows.reverse()]) {
+  await runCase('internal evidence ID set or order mismatch', x => mutate(x.proof.records));
+  await runCase('internalNormal ID set or order mismatch', x => mutate(x.owner.internalNormal.records));
+}
+// Coordinated substitutions fail at the proof set. Owner-only ones reach the separate canonical check.
+for (const [id, locator, value] of [[115, '/9', 3], [5115, '/766', 3], [515, '/120', 4], [999999, '/2', 3]]) {
+  const replace = x => Object.assign(x.owner.internalNormal.records[0], { soldierId: id, bfMovePoint: value });
+  await runCase('internalNormal ID set or order mismatch', replace);
+  await runCase('internal evidence ID set or order mismatch', x => {
+    replace(x);
+    x.proof.records[0] = { recordLocator: locator, rawFields: { ID: id, BF_MovePoint: value } };
+  });
+}
+await runCase('internal evidence bytes mismatch', x => x.suffix = '\n');
+await runCase('public projection bytes mismatch', x => x.owner.records.reverse());
+await runCase('public projection bytes mismatch', x => x.owner.records.splice(0, 1));
+await runCase('canonical BF_MovePoint differs from pinned source for ID=115', x => x.owner.records[0].bfMovePoint = 4);
+process.stdout.write('Internal NORMAL BF_MovePoint isolated CLI checks: PASS (5 records)\n');
