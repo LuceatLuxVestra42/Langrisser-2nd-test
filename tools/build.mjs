@@ -1,3 +1,4 @@
+import { projectPublicSoldierBfMovePoints } from './validate-soldier-bf-move-points.mjs';
 import { remainingRarityEvidencePath, remainingRarityDecisionPath, validateRemainingRarityOwner, validateRemainingRarityDecision, remainingRarityIds } from './hero-99197-and-forty-rarity-contract.mjs';
 import { subsetRarityEvidencePath, subsetRarityDecisionPath, validateSubsetRarityOwner, validateSubsetRarityDecision, subsetRarityIds } from './hero-twenty-and-thirty-one-subset-rarity-contract.mjs';
 import { validateLanceDirectRelations, readLanceDirectEvidence } from './validate-hero-soldier-relations.mjs';
@@ -1554,7 +1555,7 @@ const [{ identities: publicSoldiers, relations: soldierRelations, normalLocaliza
   readJson('canonical/sp-soldier-base-stats.v1.json'),
   readJson('canonical/normal-soldier-base-stats.v1.json'),
 ]);
-const soldierBfMovePoints = await readJson('canonical/soldier-bf-move-points.v1.json');
+const soldierBfMovePoints = projectPublicSoldierBfMovePoints(await readJson('canonical/soldier-bf-move-points.v1.json'));
 const soldierSkillRelations = await readJson('canonical/soldier-skill-relations.v1.json');
 const spGeneratedPath = resolve('generated/sp-soldiers.v1.json');
 const spGeneratedText = await readFile(spGeneratedPath, 'utf8');

@@ -1,3 +1,4 @@
+import { projectPublicSoldierBfMovePoints } from './validate-soldier-bf-move-points.mjs';
 import { createHash } from 'node:crypto';
 import { projectPublicNormalStats } from './validate-normal-soldier-base-stats.mjs';
 import assert from 'node:assert/strict';
@@ -7,7 +8,7 @@ import { renderNormalSoldiers } from './generate.mjs';
 import { validateNormalSoldierPresentation } from './validate-normal-soldier-presentation.mjs';
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
-const [{ identities, normalLocalizations: localizations }, document, movePoints, soldierSkillRelations, skills] = await Promise.all([
+const [{ identities, normalLocalizations: localizations }, document, moveOwner, soldierSkillRelations, skills] = await Promise.all([
   loadPublicNormalSoldierLocalization(),
   readJson('canonical/normal-soldier-base-stats.v1.json'),
   readJson('canonical/soldier-bf-move-points.v1.json'),
@@ -15,9 +16,13 @@ const [{ identities, normalLocalizations: localizations }, document, movePoints,
   readJson('canonical/skills.v1.json'),
 ]);
 const baseStats = projectPublicNormalStats(document, identities);
+const movePoints = projectPublicSoldierBfMovePoints(moveOwner);
 const render = (ids = identities, names = localizations, stats = baseStats, points = movePoints, edges = soldierSkillRelations, skillOwner = skills) =>
   renderNormalSoldiers(ids, names, stats, points, edges, skillOwner);
 const generated = render();
+const mixedPoints = { ...movePoints, records: [...movePoints.records, moveOwner.internalNormal.records[0]] };
+assert.throws(() => render(identities, localizations, baseStats, mixedPoints),
+  /BF_MovePoint SP Soldier ID set does not exactly match identity/);
 // Full ordered renderer arguments and output at the public baseline.
 const digest = value => createHash('sha256').update(value).digest('hex');
 assert.equal(digest(JSON.stringify([identities, localizations, baseStats, movePoints, soldierSkillRelations, skills])),
