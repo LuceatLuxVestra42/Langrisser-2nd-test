@@ -590,6 +590,331 @@
         "soldierId": 403,
         "bfMovePoint": 5,
         "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-pilot.v1.json#/records/4/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 100,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/0/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 200,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/1/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 300,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/2/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 303,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/3/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 400,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/4/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 500,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/5/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 600,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/6/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 617,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/7/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 625,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/8/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 800,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/9/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 1000,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/10/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 1102,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/11/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 101,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/12/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 103,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/13/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 104,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/14/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 201,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/15/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 213,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/16/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 228,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/17/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 234,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/18/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 301,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/19/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 304,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/20/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 323,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/21/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 401,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/22/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 407,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/23/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 416,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/24/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 501,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/25/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 503,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/26/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 601,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/27/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 603,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/28/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 604,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/29/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 618,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/30/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 619,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/31/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 628,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/32/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 801,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/33/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 808,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/34/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 1003,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/35/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 1012,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/36/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 1100,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/37/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 1108,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/38/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 106,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/39/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 128,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/40/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 131,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/41/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 133,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/42/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 134,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/43/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 135,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/44/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 202,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/45/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 219,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/46/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 246,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/47/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 247,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/48/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 249,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/49/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 250,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/50/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 251,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/51/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 317,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/52/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 333,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/53/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 334,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/54/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 336,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/55/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 337,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/56/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 338,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/57/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 339,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/58/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 340,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/59/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 341,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/60/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 420,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/61/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 424,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/62/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 425,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/63/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 426,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json#/records/64/rawFields/BF_MovePoint"
       }
     ]
   }

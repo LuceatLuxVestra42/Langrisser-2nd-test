@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSoldierInfo.json",
+    "gitBlob": "23649493c4d4c602e8d990db7bb5fade11747cc3",
+    "sha256": "8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4",
+    "bytes": 1078582,
+    "records": 777
+  },
+  "records": [
+    {
+      "recordLocator": "/0",
+      "rawFields": {
+        "ID": 100,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/25",
+      "rawFields": {
+        "ID": 200,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/54",
+      "rawFields": {
+        "ID": 300,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/57",
+      "rawFields": {
+        "ID": 303,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/83",
+      "rawFields": {
+        "ID": 400,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/106",
+      "rawFields": {
+        "ID": 500,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/123",
+      "rawFields": {
+        "ID": 600,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/133",
+      "rawFields": {
+        "ID": 617,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/138",
+      "rawFields": {
+        "ID": 625,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/156",
+      "rawFields": {
+        "ID": 800,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/180",
+      "rawFields": {
+        "ID": 1000,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/211",
+      "rawFields": {
+        "ID": 1102,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/1",
+      "rawFields": {
+        "ID": 101,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/3",
+      "rawFields": {
+        "ID": 103,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/4",
+      "rawFields": {
+        "ID": 104,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/26",
+      "rawFields": {
+        "ID": 201,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/34",
+      "rawFields": {
+        "ID": 213,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/38",
+      "rawFields": {
+        "ID": 228,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/40",
+      "rawFields": {
+        "ID": 234,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/55",
+      "rawFields": {
+        "ID": 301,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/58",
+      "rawFields": {
+        "ID": 304,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/67",
+      "rawFields": {
+        "ID": 323,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/84",
+      "rawFields": {
+        "ID": 401,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/90",
+      "rawFields": {
+        "ID": 407,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/96",
+      "rawFields": {
+        "ID": 416,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/107",
+      "rawFields": {
+        "ID": 501,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/109",
+      "rawFields": {
+        "ID": 503,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/124",
+      "rawFields": {
+        "ID": 601,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/126",
+      "rawFields": {
+        "ID": 603,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/127",
+      "rawFields": {
+        "ID": 604,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/134",
+      "rawFields": {
+        "ID": 618,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/135",
+      "rawFields": {
+        "ID": 619,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/139",
+      "rawFields": {
+        "ID": 628,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/157",
+      "rawFields": {
+        "ID": 801,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/162",
+      "rawFields": {
+        "ID": 808,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/183",
+      "rawFields": {
+        "ID": 1003,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/188",
+      "rawFields": {
+        "ID": 1012,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/209",
+      "rawFields": {
+        "ID": 1100,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/214",
+      "rawFields": {
+        "ID": 1108,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/6",
+      "rawFields": {
+        "ID": 106,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/16",
+      "rawFields": {
+        "ID": 128,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/19",
+      "rawFields": {
+        "ID": 131,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/21",
+      "rawFields": {
+        "ID": 133,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/22",
+      "rawFields": {
+        "ID": 134,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/23",
+      "rawFields": {
+        "ID": 135,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/27",
+      "rawFields": {
+        "ID": 202,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/36",
+      "rawFields": {
+        "ID": 219,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/48",
+      "rawFields": {
+        "ID": 246,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/49",
+      "rawFields": {
+        "ID": 247,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/51",
+      "rawFields": {
+        "ID": 249,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/52",
+      "rawFields": {
+        "ID": 250,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/53",
+      "rawFields": {
+        "ID": 251,
+        "BF_MovePoint": 3
+      }
+    },
+    {
+      "recordLocator": "/65",
+      "rawFields": {
+        "ID": 317,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/74",
+      "rawFields": {
+        "ID": 333,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/75",
+      "rawFields": {
+        "ID": 334,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/77",
+      "rawFields": {
+        "ID": 336,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/78",
+      "rawFields": {
+        "ID": 337,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/79",
+      "rawFields": {
+        "ID": 338,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/80",
+      "rawFields": {
+        "ID": 339,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/81",
+      "rawFields": {
+        "ID": 340,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/82",
+      "rawFields": {
+        "ID": 341,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/98",
+      "rawFields": {
+        "ID": 420,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/102",
+      "rawFields": {
+        "ID": 424,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/103",
+      "rawFields": {
+        "ID": 425,
+        "BF_MovePoint": 5
+      }
+    },
+    {
+      "recordLocator": "/104",
+      "rawFields": {
+        "ID": 426,
+        "BF_MovePoint": 5
+      }
+    }
+  ]
+}
