@@ -562,5 +562,35 @@
       "bfMovePoint": 3,
       "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-sp-soldier-endpoints.v1.json#ID=6113/BF_MovePoint"
     }
-  ]
+  ],
+  "internalNormal": {
+    "schemaVersion": 1,
+    "records": [
+      {
+        "soldierId": 102,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-pilot.v1.json#/records/0/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 105,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-pilot.v1.json#/records/1/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 112,
+        "bfMovePoint": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-pilot.v1.json#/records/2/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 302,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-pilot.v1.json#/records/3/rawFields/BF_MovePoint"
+      },
+      {
+        "soldierId": 403,
+        "bfMovePoint": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-pilot.v1.json#/records/4/rawFields/BF_MovePoint"
+      }
+    ]
+  }
 }

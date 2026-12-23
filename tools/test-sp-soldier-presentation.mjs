@@ -1,3 +1,4 @@
+import { projectPublicSoldierBfMovePoints } from './validate-soldier-bf-move-points.mjs';
 import { createHash } from 'node:crypto';
 import { projectPublicNormalStats } from './validate-normal-soldier-base-stats.mjs';
 import assert from 'node:assert/strict';
@@ -7,7 +8,7 @@ import { renderSpSoldiers } from './generate.mjs';
 import { validateSpSoldierPresentation } from './validate-sp-soldier-presentation.mjs';
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
-const [{ identities, relations, normalLocalizations }, localizations, baseStats, document, movePoints, soldierSkillRelations, skills] = await Promise.all([
+const [{ identities, relations, normalLocalizations }, localizations, baseStats, document, moveOwner, soldierSkillRelations, skills] = await Promise.all([
   loadPublicNormalSoldierLocalization(),
   readJson('canonical/sp-soldier-localizations-ko.v1.json'),
   readJson('canonical/sp-soldier-base-stats.v1.json'),
@@ -17,9 +18,13 @@ const [{ identities, relations, normalLocalizations }, localizations, baseStats,
   readJson('canonical/skills.v1.json'),
 ]);
 const normalBaseStats = projectPublicNormalStats(document, identities);
+const movePoints = projectPublicSoldierBfMovePoints(moveOwner);
 const render = (names = localizations, normalNames = normalLocalizations, stats = baseStats, links = relations, soldiers = identities, normalStats = normalBaseStats, points = movePoints) =>
   renderSpSoldiers(soldiers, names, normalNames, stats, links, normalStats, points, soldierSkillRelations, skills);
 const generated = render();
+const mixedPoints = { ...movePoints, records: [...movePoints.records, moveOwner.internalNormal.records[0]] };
+assert.throws(() => render(localizations, normalLocalizations, baseStats, relations, identities, normalBaseStats, mixedPoints),
+  /BF_MovePoint SP Soldier ID set does not exactly match identity/);
 // Full ordered renderer arguments and output at the public baseline.
 const digest = value => createHash('sha256').update(value).digest('hex');
 assert.equal(digest(JSON.stringify([identities, localizations, normalLocalizations, baseStats, relations, normalBaseStats, movePoints, soldierSkillRelations, skills])),
