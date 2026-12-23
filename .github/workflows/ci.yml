@@ -587,9 +587,6 @@ jobs:
       - name: Validate Hero 15 Fetter raw details
         run: node tools/validate-hero15-fetter-raw-details.mjs
 
-      - name: Test Hero 15 Fetter raw detail failure boundaries
-        run: node tools/test-hero15-fetter-raw-details.mjs
-
       - name: Validate Hero 15 Heart Fetter raw details
         run: node tools/validate-hero15-heart-fetter-raw-details.mjs
 
@@ -797,14 +794,32 @@ jobs:
       - *package
       - *unchanged
 
+  fetter_raw_details:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs: *evidence
+    steps:
+      - *checkout
+      - *source
+      - *node
+      - *python
+      - *generate
+      - *stale
+      - *unchanged
+      - name: Test Hero 15 Fetter raw detail failure boundaries
+        run: node tools/test-hero15-fetter-raw-details.mjs
+      - *unchanged
+      - *package
+      - *unchanged
+
   validate:
-    needs: [remaining, public]
+    needs: [remaining, public, fetter_raw_details]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions: {}
     steps:
-      - name: Require both jobs on the same source, attempt and public bytes
+      - name: Require all three jobs on the same source, attempt and public bytes
         if: ${{ always() }}
         env:
           SPLIT_NEEDS: ${{ toJSON(needs) }}
@@ -812,7 +827,7 @@ jobs:
           python3 -I - <<'PYTHON'
           import json, os, re
           jobs = json.loads(os.environ["SPLIT_NEEDS"])
-          if set(jobs) != {"remaining", "public"}:
+          if set(jobs) != {"remaining", "public", "fetter_raw_details"}:
               raise SystemExit("Incomplete validation")
           expected = dict(source=os.environ["GITHUB_SHA"], run=os.environ["GITHUB_RUN_ID"],
                           attempt=os.environ["GITHUB_RUN_ATTEMPT"])
@@ -827,7 +842,8 @@ jobs:
               for key, size in (("source", 40), ("tree", 40), ("inputs", 64), ("public", 64)):
                   if not re.fullmatch("[0-9a-f]{%d}" % size, out.get(key, "")):
                       raise SystemExit(f"{name} invalid {key}")
-          if jobs["remaining"]["outputs"] != jobs["public"]["outputs"]:
+          if any(jobs[name]["outputs"] != jobs["remaining"]["outputs"]
+                 for name in ("public", "fetter_raw_details")):
               raise SystemExit("Different checkout, inputs or public bytes")
           print("Validated", jobs["public"]["outputs"])
           PYTHON
