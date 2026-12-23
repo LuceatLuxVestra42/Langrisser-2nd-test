@@ -1,3 +1,4 @@
+import { projectPublicSoldierBfMovePoints } from './validate-soldier-bf-move-points.mjs';
 import { projectPublicNormalStats } from './validate-normal-soldier-base-stats.mjs';
 import { loadPublicNormalSoldierLocalization } from './validate-normal-soldier-ko-localization.mjs';
 import { readFile } from 'node:fs/promises';
@@ -69,7 +70,7 @@ if (invokedPath === fileURLToPath(import.meta.url)) {
     loadPublicNormalSoldierLocalization(),
     readJson('canonical/normal-soldier-base-stats.v1.json'),
     readFile(resolve('generated/normal-soldiers.v1.json'), 'utf8'),
-    readJson('canonical/soldier-bf-move-points.v1.json'),
+    readJson('canonical/soldier-bf-move-points.v1.json').then(projectPublicSoldierBfMovePoints),
     readJson('canonical/soldier-skill-relations.v1.json'),
     readJson('canonical/skills.v1.json'),
   ]);

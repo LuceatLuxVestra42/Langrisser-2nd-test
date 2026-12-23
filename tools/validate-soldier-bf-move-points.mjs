@@ -80,10 +80,63 @@ export function validateSoldierBfMovePoints({ soldiers, canonical, endpoints, ma
   return { canonicalCount: canonical.records.length, fieldCoverage: canonical.records.length, endpointCount: endpoints.records.length };
 }
 
+const internalEvidencePath = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-pilot.v1.json';
+// Frozen SoldierInfo ID, zero-based physical row and raw BF_MovePoint.
+const internalRows = [[102, 2, 3], [105, 5, 3], [112, 8, 3], [302, 56, 5], [403, 86, 5]];
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+
+export function projectPublicSoldierBfMovePoints(owner) {
+  check(Object.hasOwn(owner, 'internalNormal'), 'internalNormal missing');
+  check(Object.keys(owner).join(',') === 'schemaVersion,scope,records,internalNormal', 'owner keys or order mismatch');
+  const { schemaVersion, scope, records } = owner;
+  return { schemaVersion, scope, records };
+}
+
+function validateInternalNormal(soldiers, owner, bytes) {
+  const proof = JSON.parse(bytes);
+  exactKeys(proof, ['schemaVersion', 'source', 'records'], 'internal evidence');
+  check(proof.schemaVersion === 1 && Array.isArray(proof.records), 'internal evidence schema mismatch');
+  const source = {
+    repository: PINNED.repository, commit: PINNED.commit, path: PINNED.sourcePath,
+    gitBlob: PINNED.sourceBlobSha1, sha256: PINNED.sourceSha256, bytes: 1078582, records: PINNED.sourceRecordCount,
+  };
+  check(JSON.stringify(proof.source) === JSON.stringify(source), 'internal frozen source mismatch');
+  check(proof.records.length === internalRows.length
+    && internalRows.every(([id], i) => proof.records[i]?.rawFields?.ID === id), 'internal evidence ID set or order mismatch');
+  for (const [i, [id, row, value]] of internalRows.entries()) {
+    const claim = proof.records[i];
+    exactKeys(claim, ['recordLocator', 'rawFields'], 'internal evidence record');
+    check(claim.recordLocator === '/' + row, `internal physical locator mismatch for ID=${id}`);
+    check(Object.hasOwn(claim.rawFields, 'BF_MovePoint'), `internal BF_MovePoint missing for ID=${id}`);
+    exactKeys(claim.rawFields, ['ID', 'BF_MovePoint'], 'internal rawFields');
+    check(claim.rawFields.BF_MovePoint === value, `internal frozen value mismatch for ID=${id}`);
+  }
+
+  const section = owner.internalNormal;
+  exactKeys(section, ['schemaVersion', 'records'], 'internalNormal');
+  check(section.schemaVersion === 1 && Array.isArray(section.records), 'internalNormal schema mismatch');
+  check(section.records.length === internalRows.length
+    && internalRows.every(([id], i) => section.records[i]?.soldierId === id), 'internalNormal ID set or order mismatch');
+  for (const [i, [id, , value]] of internalRows.entries()) {
+    const record = section.records[i];
+    exactKeys(record, ['soldierId', 'bfMovePoint', 'provenance'], 'internalNormal record');
+    const identities = soldiers.records.filter(row => row.id === id);
+    check(identities.length === 1 && identities[0].entity === 'Soldier' && identities[0].variant === 'NORMAL',
+      `unique NORMAL identity required for ID=${id}`);
+    check(!owner.records.some(row => row.soldierId === id), `public overlap for ID=${id}`);
+    check(record.provenance === `${internalEvidencePath}#/records/${i}/rawFields/BF_MovePoint`,
+      `internal provenance mismatch for ID=${id}`);
+    check(record.bfMovePoint === value, `internal canonical value mismatch for ID=${id}`);
+  }
+  check(digest(bytes) === '936be040641dba8f8d0d207dac7eb76506b16af823a5cc33638e3ea5fb52ed39',
+    'internal evidence bytes mismatch');
+  return section.records.length;
+}
+
 export async function loadAndValidateSoldierBfMovePoints(root = process.cwd()) {
   const json = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
   const endpointPath = PINNED.endpointPath;
-  const [soldiers, canonical, endpoints, manifest, endpointBytes] = await Promise.all([
+  const [soldiers, owner, endpoints, manifest, endpointBytes] = await Promise.all([
     json('canonical/soldiers.v1.json'),
     json('canonical/soldier-bf-move-points.v1.json'),
     json(endpointPath),
@@ -91,10 +144,22 @@ export async function loadAndValidateSoldierBfMovePoints(root = process.cwd()) {
     readFile(resolve(root, endpointPath)),
   ]);
   const endpointSha256 = createHash('sha256').update(endpointBytes).digest('hex');
-  return validateSoldierBfMovePoints({ soldiers, canonical, endpoints, manifest, endpointSha256 });
+  const canonical = projectPublicSoldierBfMovePoints(owner);
+  const result = validateSoldierBfMovePoints({ soldiers, canonical, endpoints, manifest, endpointSha256 });
+  check(digest(JSON.stringify(canonical, null, 2) + '\n') === 'bffcb25b750538d4e00118a5dfb3e015da02d4eed734158120481cd39c05967f',
+    'public projection bytes mismatch');
+  const bytes = await readFile(resolve(root, internalEvidencePath)).catch(error => {
+    if (error.code === 'ENOENT') fail('internal evidence missing');
+    throw error;
+  });
+  return { ...result, internalCount: validateInternalNormal(soldiers, owner, bytes) };
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const result = await loadAndValidateSoldierBfMovePoints();
+  const result = await loadAndValidateSoldierBfMovePoints().catch(error => {
+    console.error(error.message);
+    process.exit(1);
+  });
   process.stdout.write(`Soldier BF_MovePoint: PASS (${result.canonicalCount} canonical records; ${result.endpointCount} preserved endpoints)\\n`);
+  process.stdout.write(`Internal NORMAL BF_MovePoint: PASS (${result.internalCount} records)\n`);
 }
