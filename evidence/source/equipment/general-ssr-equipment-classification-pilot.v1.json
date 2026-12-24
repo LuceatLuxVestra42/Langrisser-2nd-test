@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "equipment": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentInfo.json",
+      "bytes": 1343806,
+      "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+      "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+    },
+    "label": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentLabelInfo.json",
+      "bytes": 1603,
+      "sha256": "936b4bca698e92f80990b34f5a24ad8573a6da271cd20fe81a74538daa4c8c4c",
+      "gitBlob": "20f119691731207c00d1e55a6d6159bef6b9f4af"
+    }
+  },
+  "records": [
+    {
+      "recordLocator": "/5",
+      "rawFields": {
+        "ID": 6,
+        "Rank": 4,
+        "Label": 4
+      }
+    },
+    {
+      "recordLocator": "/12",
+      "rawFields": {
+        "ID": 13,
+        "Rank": 4,
+        "Label": 3
+      }
+    },
+    {
+      "recordLocator": "/58",
+      "rawFields": {
+        "ID": 59,
+        "Rank": 4,
+        "EquipmentType": 1,
+        "Label": 8
+      }
+    },
+    {
+      "recordLocator": "/72",
+      "rawFields": {
+        "ID": 73,
+        "Rank": 4,
+        "EquipmentType": 1,
+        "Label": 10
+      }
+    },
+    {
+      "recordLocator": "/79",
+      "rawFields": {
+        "ID": 80,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    }
+  ],
+  "labels": [
+    {
+      "recordLocator": "/3",
+      "rawFields": {
+        "ID": 3
+      }
+    },
+    {
+      "recordLocator": "/4",
+      "rawFields": {
+        "ID": 4
+      }
+    },
+    {
+      "recordLocator": "/8",
+      "rawFields": {
+        "ID": 8
+      }
+    },
+    {
+      "recordLocator": "/10",
+      "rawFields": {
+        "ID": 10
+      }
+    },
+    {
+      "recordLocator": "/11",
+      "rawFields": {
+        "ID": 11
+      }
+    }
+  ]
+}
