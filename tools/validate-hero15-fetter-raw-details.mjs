@@ -351,8 +351,11 @@ async function checkFiftyGoldSources(rows, materials, registry, projected) {
  const sources={};for (const file of Object.keys(fiftyFiles)) sources[file]=await readFile(file);
  const excerptBytes=await readFile('evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json');
  const excerpt=JSON.parse(excerptBytes);const tuples=[];
+ const parsedSources=new Map();
  for(const [i,[heroId,infoId,id,physical,slot,hr,ir,mi,path,claimIndex,fk]] of fiftyTable.entries()){
-  const row=rows[i], claim=claims[i], src=JSON.parse(sources[path]);
+  const row=rows[i], claim=claims[i];
+  if(!parsedSources.has(path)) parsedSources.set(path,JSON.parse(sources[path]));
+  const src=parsedSources.get(path);
   const label='Hero '+heroId+' Fetter '+id+' LevelUpGold ';
   const loc='data/configdata/ConfigDataHeroFetterInfo.json#/'+physical;
   if(slot===0){
@@ -415,8 +418,11 @@ async function checkSecondGoldSources(rows, materials, registry, projected) {
  const sources={};for (const file of Object.keys(secondFiles)) sources[file]=await readFile(file);
  const excerptBytes=await readFile('evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json');
  const excerpt=JSON.parse(excerptBytes);const tuples=[];
+ const parsedSources=new Map();
  for(const [i,[heroId,infoId,id,physical,slot,hr,ir,mi,path,claimIndex,fk]] of secondTable.entries()){
-  const row=rows[i], claim=claims[i], src=JSON.parse(sources[path]);
+  const row=rows[i], claim=claims[i];
+  if(!parsedSources.has(path)) parsedSources.set(path,JSON.parse(sources[path]));
+  const src=parsedSources.get(path);
   const label='Hero '+heroId+' Fetter '+id+' LevelUpGold ';
   const loc='data/configdata/ConfigDataHeroFetterInfo.json#/'+physical;
   if(slot===0){
@@ -480,8 +486,11 @@ async function checkThirdGoldSources(rows, materials, registry, projected) {
  const sources={};for (const file of Object.keys(thirdFiles)) sources[file]=await readFile(file);
  const excerptBytes=await readFile('evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json');
  const excerpt=JSON.parse(excerptBytes);const tuples=[];
+ const parsedSources=new Map();
  for(const [i,[heroId,infoId,id,physical,slot,hr,ir,mi,path,claimIndex,fk]] of thirdTable.entries()){
-  const row=rows[i], claim=claims[i], src=JSON.parse(sources[path]);
+  const row=rows[i], claim=claims[i];
+  if(!parsedSources.has(path)) parsedSources.set(path,JSON.parse(sources[path]));
+  const src=parsedSources.get(path);
   const label='Hero '+heroId+' Fetter '+id+' LevelUpGold ';
   const loc='data/configdata/ConfigDataHeroFetterInfo.json#/'+physical;
   if(slot===0){
@@ -546,8 +555,11 @@ async function checkFourthGoldSources(rows, materials, registry, projected) {
  const sources={};for (const file of Object.keys(fourthFiles)) sources[file]=await readFile(file);
  const excerptBytes=await readFile('evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json');
  const excerpt=JSON.parse(excerptBytes);const tuples=[];
+ const parsedSources=new Map();
  for(const [i,[heroId,infoId,id,physical,slot,hr,ir,mi,path,claimIndex,fk]] of fourthTable.entries()){
-  const row=rows[i], claim=claims[i], src=JSON.parse(sources[path]);
+  const row=rows[i], claim=claims[i];
+  if(!parsedSources.has(path)) parsedSources.set(path,JSON.parse(sources[path]));
+  const src=parsedSources.get(path);
   const label='Hero '+heroId+' Fetter '+id+' LevelUpGold ';
   const loc='data/configdata/ConfigDataHeroFetterInfo.json#/'+physical;
   if(slot===0){
@@ -613,8 +625,11 @@ async function checkFifthGoldSources(rows, materials, registry, projected) {
  const sources={};for (const file of Object.keys(fifthFiles)) sources[file]=await readFile(file);
  const excerptBytes=await readFile('evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json');
  const excerpt=JSON.parse(excerptBytes);const tuples=[];
+ const parsedSources=new Map();
  for(const [i,[heroId,infoId,id,physical,slot,hr,ir,mi,path,claimIndex,fk]] of fifthTable.entries()){
-  const row=rows[i], claim=claims[i], src=JSON.parse(sources[path]);
+  const row=rows[i], claim=claims[i];
+  if(!parsedSources.has(path)) parsedSources.set(path,JSON.parse(sources[path]));
+  const src=parsedSources.get(path);
   const label='Hero '+heroId+' Fetter '+id+' LevelUpGold ';
   const loc='data/configdata/ConfigDataHeroFetterInfo.json#/'+physical;
   if(slot===0){
@@ -680,8 +695,11 @@ async function checkFinalGold13Sources(rows, materials, registry, projected) {
  const sources={};for (const file of Object.keys(finalFiles13)) sources[file]=await readFile(file);
  const excerptBytes=await readFile('evidence/source/configdata/ConfigDataHeroInfo.records-5-6-8.json');
  const excerpt=JSON.parse(excerptBytes);const tuples=[];
+ const parsedSources=new Map();
  for(const [i,[heroId,infoId,id,physical,slot,hr,ir,mi,path,claimIndex,fk]] of finalTable13.entries()){
-  const row=rows[i], claim=claims[i], src=JSON.parse(sources[path]);
+  const row=rows[i], claim=claims[i];
+  if(!parsedSources.has(path)) parsedSources.set(path,JSON.parse(sources[path]));
+  const src=parsedSources.get(path);
   const label='Hero '+heroId+' Fetter '+id+' LevelUpGold ';
   const loc='data/configdata/ConfigDataHeroFetterInfo.json#/'+physical;
   if(slot===0){
