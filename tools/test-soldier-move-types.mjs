@@ -10,6 +10,7 @@ const files = {
   owner: 'canonical/soldier-move-types.v1.json',
   proof: 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-pilot.v1.json',
   batch: 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-first65.v1.json',
+  final: 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json',
   identity: 'canonical/soldiers.v1.json',
   movement: 'canonical/soldier-bf-move-points.v1.json',
 };
@@ -50,12 +51,12 @@ async function runCase(reason, mutate = () => {}, errorPrefix = prefix) {
       if (!Object.hasOwn(data, key)) continue;
       const file = join(root, path);
       await mkdir(dirname(file), { recursive: true });
-      await writeFile(file, data.invalid === key ? '{' : serialize(data[key]) + (key === 'proof' ? data.suffix ?? '' : key === 'batch' ? data.batchSuffix ?? '' : ''));
+      await writeFile(file, data.invalid === key ? '{' : serialize(data[key]) + (key === 'proof' ? data.suffix ?? '' : key === 'batch' ? data.batchSuffix ?? '' : key === 'final' ? data.finalSuffix ?? '' : key === 'owner' ? data.ownerSuffix ?? '' : ''));
     }
     const result = spawnSync(process.execPath, [cli], { cwd: root, encoding: 'utf8' });
     assert.ifError(result.error);
     assert.equal(result.status, reason ? 1 : 0, result.stderr);
-    assert.equal(result.stdout, reason ? '' : 'Internal NORMAL MoveType: PASS (70 records)\n');
+    assert.equal(result.stdout, reason ? '' : 'Internal NORMAL MoveType: PASS (110 records)\n');
     assert.equal(result.stderr, reason ? errorPrefix + reason + '\n' : '');
     count++;
   } finally {
@@ -100,9 +101,9 @@ await runCase('public overlap for ID=115', x => rows(x)[0].soldierId = 115);
 const member = x => members(x).find(r => r.soldierId === 102);
 await runCase('unique internal movement membership required for ID=102', x => members(x).splice(members(x).indexOf(member(x)), 1));
 await runCase('unique internal movement membership required for ID=102', x => members(x).push(member(x)));
-await runCase('canonical ID set or order mismatch', x => rows(x).reverse());
+await runCase('canonical ID set or order mismatch', x => rows(x).splice(0, 70, ...rows(x).slice(0,70).reverse()));
 await runCase('canonical ID set or order mismatch', x => rows(x).splice(4, 1));
-await runCase('canonical ID set or order mismatch', x => rows(x).splice(2, 0, { ...rows(x)[1], soldierId: 426 }));
+await runCase('canonical ID set or order mismatch', x => rows(x).splice(2, 0, rows(x).splice(70, 1)[0]));
 await runCase('evidence record schema mismatch', x => delete claims(x)[0].recordLocator);
 await runCase('evidence rawFields schema mismatch', x => delete claims(x)[0].rawFields.MoveType);
 await runCase('evidence Soldier ID malformed', x => claims(x)[0].rawFields.ID = '102');
@@ -128,8 +129,8 @@ await runCase('canonical evidence locator mismatch for ID=102', x => {
 });
 await runCase('evidence bytes mismatch', x => x.suffix = '\n');
 const batch = x => x.batch.records;
-assert.equal(rows(inputs).length, 70);
-assert.deepEqual(rows(inputs).slice(5).map(r => [r.soldierId, r.moveType]), batch(inputs).map(r => [r.rawFields.ID, r.rawFields.MoveType]));
+assert.equal(rows(inputs).length, 110);
+assert.deepEqual(rows(inputs).slice(5,70).map(r => [r.soldierId, r.moveType]), batch(inputs).map(r => [r.rawFields.ID, r.rawFields.MoveType]));
 await runCase('first65 evidence missing', x => delete x.batch);
 await runCase(parserMessage, x => x.invalid = 'batch', '');
 await runCase('first65 evidence schema mismatch', x => x.batch.schemaVersion = 2);
@@ -141,8 +142,8 @@ await runCase('duplicate first65 evidence Soldier ID=100', x => batch(x)[1].rawF
 await runCase('first65 evidence ID set or order mismatch', x => batch(x).reverse());
 await runCase('first65 evidence ID set or order mismatch', x => batch(x).pop());
 await runCase('first65 evidence ID set or order mismatch', x => batch(x)[0].rawFields.ID = 426);
-await runCase('canonical ID set or order mismatch', x => rows(x)[5].soldierId = 426);
-await runCase('canonical ID set or order mismatch', x => rows(x).pop());
+await runCase('canonical ID set or order mismatch', x => { [rows(x)[5], rows(x)[70]] = [rows(x)[70], rows(x)[5]]; });
+await runCase('canonical ID set or order mismatch', x => rows(x).splice(69, 1));
 await runCase('duplicate canonical Soldier ID=100', x => rows(x)[6].soldierId = 100);
 await runCase('first65 frozen physical locator mismatch for ID=100', x => batch(x)[0].recordLocator = '/1');
 await runCase('first65 frozen physical locator mismatch for ID=425', x => batch(x)[64].recordLocator = '/104');
@@ -158,6 +159,40 @@ await runCase('first65 canonical evidence locator mismatch for ID=100', x => row
 await runCase('first65 evidence bytes mismatch', x => x.batchSuffix = '\n');
 await runCase('unique NORMAL identity required for ID=100', x => x.identity.records.find(r => r.id === 100).variant = 'SP');
 await runCase('unique internal movement membership required for ID=100', x => members(x).splice(members(x).findIndex(r => r.soldierId === 100), 1));
+const final = x => x.final.records;
+assert.deepEqual(rows(inputs).slice(70).map(r => [r.soldierId, r.moveType]), [[426,4],[427,4],[502,3],[512,3],[513,3],[515,3],[516,3],[517,3],[613,2],[616,2],[635,2],[639,2],[640,4],[642,2],[643,5],[645,2],[646,2],[647,2],[648,4],[806,2],[813,2],[814,2],[817,2],[818,2],[819,2],[1006,2],[1009,1],[1032,2],[1033,5],[1035,2],[1036,2],[1037,5],[1038,2],[1104,2],[1112,2],[1114,2],[1115,2],[1116,2],[1117,2],[1118,2]]);
+
+assert.deepEqual(rows(inputs).slice(70).map(r => [r.soldierId, r.moveType]), final(inputs).map(r => [r.rawFields.ID, r.rawFields.MoveType]));
+await runCase('final40 evidence missing', x => delete x.final);
+await runCase(parserMessage, x => x.invalid = 'final', '');
+await runCase('final40 evidence schema mismatch', x => x.final.schemaVersion = 2);
+await runCase('final40 frozen source pin mismatch', x => x.final.source.commit = '0'.repeat(40));
+await runCase('final40 evidence record schema mismatch', x => delete final(x)[0].recordLocator);
+await runCase('final40 evidence rawFields schema mismatch', x => delete final(x)[0].rawFields.MoveType);
+await runCase('final40 evidence Soldier ID malformed', x => final(x)[0].rawFields.ID = '426');
+await runCase('duplicate final40 evidence Soldier ID=426', x => final(x)[1].rawFields.ID = 426);
+await runCase('final40 evidence ID set or order mismatch', x => final(x).reverse());
+await runCase('final40 evidence ID set or order mismatch', x => final(x).pop());
+await runCase('final40 evidence ID set or order mismatch', x => final(x)[0].rawFields.ID = 425);
+await runCase('duplicate canonical Soldier ID=426', x => rows(x).push(rows(x)[70]));
+await runCase('canonical ID set or order mismatch', x => rows(x).pop());
+for (const [i,id,locator] of [[0,426,'/105'],[1,427,'/104'],[8,613,'/132'],[9,616,'/131'],[0,426,'/103']])
+  await runCase('final40 frozen physical locator mismatch for ID='+id, x => final(x)[i].recordLocator = locator);
+await runCase('final40 frozen rank or Useable mismatch for ID=426', x => final(x)[0].rawFields.Rank = 2);
+await runCase('final40 frozen rank or Useable mismatch for ID=426', x => final(x)[0].rawFields.Useable = false);
+for (const value of ['4',0,6,2]) {
+ await runCase('final40 frozen MoveType mismatch for ID=426', x => final(x)[0].rawFields.MoveType = value);
+ await runCase('final40 canonical MoveType mismatch for ID=426', x => rows(x)[70].moveType = value);
+}
+await runCase('final40 frozen MoveType mismatch for ID=426', x => final(x)[0].rawFields.MoveType = rows(x)[70].moveType = 2);
+await runCase('final40 canonical evidence locator mismatch for ID=426', x => rows(x)[70].provenance = rows(x)[71].provenance);
+await runCase('final40 canonical evidence locator mismatch for ID=426', x => rows(x)[70].provenance = rows(x)[5].provenance);
+await runCase('final40 evidence bytes mismatch', x => x.finalSuffix = '\n');
+await runCase('final40 owner bytes mismatch', x => x.ownerSuffix = '\n');
+await runCase('unique NORMAL identity required for ID=426', x => x.identity.records.find(r => r.id === 426).variant = 'SP');
+await runCase('unique NORMAL identity required for ID=426', x => x.identity.records.push(x.identity.records.find(r => r.id === 426)));
+await runCase('unique internal movement membership required for ID=426', x => members(x).splice(members(x).findIndex(r => r.soldierId === 426),1));
+await runCase('unique internal movement membership required for ID=426', x => members(x).push(members(x).find(r => r.soldierId === 426)));
 // Membership is independent of movement points. The same mutation breaks the pinned movement bytes.
 await runCase(null, x => {
   member(x).bfMovePoint = 5;
