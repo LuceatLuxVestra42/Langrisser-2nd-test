@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal General SSR Equipment frozen restriction display same-shape cohort",
+  "scope": "Internal General SSR Equipment frozen restriction display complete approved cohort",
   "records": [
     {
       "equipmentId": 6,
@@ -10297,6 +10297,23 @@
       "specialJobIds": [],
       "redundantJobIdsCount": 0,
       "provenance": "evidence/source/equipment/general-ssr-equipment-restrictions-final62.v1.json#/records/61"
+    },
+    {
+      "equipmentId": 599,
+      "mode": "army-only",
+      "generalArmyIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        11,
+        27
+      ],
+      "specialJobIds": [],
+      "redundantJobIdsCount": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-restrictions-army-only-599.v1.json#/records/0"
     }
   ]
 }

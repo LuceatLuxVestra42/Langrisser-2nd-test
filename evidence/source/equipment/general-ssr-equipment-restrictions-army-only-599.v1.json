@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "equipment": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentInfo.json",
+      "bytes": 1343806,
+      "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+      "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+    },
+    "job": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataJobInfo.json",
+      "bytes": 2424034,
+      "sha256": "2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf",
+      "gitBlob": "4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133"
+    },
+    "army": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataArmyInfo.json",
+      "bytes": 24527,
+      "sha256": "a7548167b1f7fdd2085a85f59e3f80a31e2a97145a48d413b9863483e139e7ad",
+      "gitBlob": "d412bab69675ada2dd89ea9e0c6a4c0f73e658f5"
+    }
+  },
+  "dependencyProofs": [
+    {
+      "path": "evidence/source/equipment/general-ssr-equipment-restrictions-pilot.v1.json",
+      "bytes": 13457,
+      "sha256": "0e009921ac756216d38914646380d2e09f64226b9510f94b92041f4f9e4c9115",
+      "gitBlob": "245091a1a0be55f8744a163db2ccc07e20a3d085"
+    }
+  ],
+  "records": [
+    {
+      "recordLocator": "/456",
+      "rawFields": {
+        "ID": 599,
+        "Rank": 4,
+        "ArmyIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          11,
+          27
+        ]
+      }
+    }
+  ],
+  "jobs": [],
+  "armies": []
+}
