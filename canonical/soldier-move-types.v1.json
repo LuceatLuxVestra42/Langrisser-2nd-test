@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Source-level Soldier MoveType values for the internal NORMAL pilot and first batch.",
+  "scope": "Source-level Soldier MoveType values for the internal NORMAL pilot, first batch and final batch.",
   "internalNormal": {
     "schemaVersion": 1,
     "records": [
@@ -353,6 +353,206 @@
         "soldierId": 425,
         "moveType": 4,
         "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-first65.v1.json#/records/64/rawFields/MoveType"
+      },
+      {
+        "soldierId": 426,
+        "moveType": 4,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/0/rawFields/MoveType"
+      },
+      {
+        "soldierId": 427,
+        "moveType": 4,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/1/rawFields/MoveType"
+      },
+      {
+        "soldierId": 502,
+        "moveType": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/2/rawFields/MoveType"
+      },
+      {
+        "soldierId": 512,
+        "moveType": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/3/rawFields/MoveType"
+      },
+      {
+        "soldierId": 513,
+        "moveType": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/4/rawFields/MoveType"
+      },
+      {
+        "soldierId": 515,
+        "moveType": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/5/rawFields/MoveType"
+      },
+      {
+        "soldierId": 516,
+        "moveType": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/6/rawFields/MoveType"
+      },
+      {
+        "soldierId": 517,
+        "moveType": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/7/rawFields/MoveType"
+      },
+      {
+        "soldierId": 613,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/8/rawFields/MoveType"
+      },
+      {
+        "soldierId": 616,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/9/rawFields/MoveType"
+      },
+      {
+        "soldierId": 635,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/10/rawFields/MoveType"
+      },
+      {
+        "soldierId": 639,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/11/rawFields/MoveType"
+      },
+      {
+        "soldierId": 640,
+        "moveType": 4,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/12/rawFields/MoveType"
+      },
+      {
+        "soldierId": 642,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/13/rawFields/MoveType"
+      },
+      {
+        "soldierId": 643,
+        "moveType": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/14/rawFields/MoveType"
+      },
+      {
+        "soldierId": 645,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/15/rawFields/MoveType"
+      },
+      {
+        "soldierId": 646,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/16/rawFields/MoveType"
+      },
+      {
+        "soldierId": 647,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/17/rawFields/MoveType"
+      },
+      {
+        "soldierId": 648,
+        "moveType": 4,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/18/rawFields/MoveType"
+      },
+      {
+        "soldierId": 806,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/19/rawFields/MoveType"
+      },
+      {
+        "soldierId": 813,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/20/rawFields/MoveType"
+      },
+      {
+        "soldierId": 814,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/21/rawFields/MoveType"
+      },
+      {
+        "soldierId": 817,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/22/rawFields/MoveType"
+      },
+      {
+        "soldierId": 818,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/23/rawFields/MoveType"
+      },
+      {
+        "soldierId": 819,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/24/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1006,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/25/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1009,
+        "moveType": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/26/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1032,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/27/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1033,
+        "moveType": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/28/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1035,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/29/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1036,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/30/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1037,
+        "moveType": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/31/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1038,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/32/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1104,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/33/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1112,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/34/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1114,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/35/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1115,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/36/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1116,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/37/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1117,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/38/rawFields/MoveType"
+      },
+      {
+        "soldierId": 1118,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-final40.v1.json#/records/39/rawFields/MoveType"
       }
     ]
   }
