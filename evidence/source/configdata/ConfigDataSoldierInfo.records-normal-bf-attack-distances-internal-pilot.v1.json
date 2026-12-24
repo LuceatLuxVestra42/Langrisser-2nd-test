@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSoldierInfo.json",
+    "gitBlob": "23649493c4d4c602e8d990db7bb5fade11747cc3",
+    "sha256": "8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4",
+    "bytes": 1078582,
+    "records": 777
+  },
+  "records": [
+    {
+      "recordLocator": "/2",
+      "rawFields": {
+        "ID": 102,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/5",
+      "rawFields": {
+        "ID": 105,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/56",
+      "rawFields": {
+        "ID": 302,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/131",
+      "rawFields": {
+        "ID": 613,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/132",
+      "rawFields": {
+        "ID": 616,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    }
+  ]
+}

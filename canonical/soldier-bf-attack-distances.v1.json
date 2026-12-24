@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "scope": "Source-level Soldier BF_AttackDistance values for the internal NORMAL pilot.",
+  "internalNormal": {
+    "schemaVersion": 1,
+    "records": [
+      {
+        "soldierId": 102,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-pilot.v1.json#/records/0/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 105,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-pilot.v1.json#/records/1/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 302,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-pilot.v1.json#/records/2/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 613,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-pilot.v1.json#/records/3/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 616,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-pilot.v1.json#/records/4/rawFields/BF_AttackDistance"
+      }
+    ]
+  }
+}
