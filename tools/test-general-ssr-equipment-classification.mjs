@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { validateGeneralSsrEquipmentClassification } from './validate-general-ssr-equipment-classification.mjs';
+import { loadAndValidateGeneralSsrPublication } from './validate-general-ssr-equipment-publication.mjs';
+
+const owner = 'canonical/general-ssr-equipment-classification.v1.json';
+const proof = 'evidence/source/equipment/general-ssr-equipment-classification-pilot.v1.json';
+const identity = 'canonical/general-ssr-equipment.v1.json';
+const decision = 'docs/decisions/general-ssr-equipment-publication.v1.json';
+const cli = resolve('tools/validate-general-ssr-equipment-classification.mjs');
+const prefix = 'General SSR Equipment classification validation failed: ';
+const inputs = [owner, proof, identity, decision, 'canonical/general-ssr-equipment-localizations-ko.v1.json',
+  'evidence/source/equipment/general-ssr-equipment-population-contract.v1.json',
+  'evidence/source/equipment/general-ssr-equipment-population.v1.json', 'evidence/localization/general-ssr-equipment-ko.v1.json'];
+const originals = new Map(inputs.map(path => [path, readFileSync(path)]));
+const read = path => JSON.parse(originals.get(path));
+const { approvedPublicIds } = await loadAndValidateGeneralSsrPublication();
+let count = 0;
+function run(reason, changes = {}, errorPrefix = prefix) {
+  const cwd = mkdtempSync(join(tmpdir(), 'ssr-classification-'));
+  try {
+    for (const [path, bytes] of originals) {
+      const value = Object.hasOwn(changes, path) ? changes[path] : bytes;
+      if (value === null) continue;
+      const target = join(cwd, path);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, value);
+    }
+    const result = spawnSync(process.execPath, [cli], { cwd, encoding: 'utf8' });
+    assert.ifError(result.error);
+    assert.equal(result.status, reason ? 1 : 0, reason || result.stderr);
+    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment classification: PASS (5 records)\n');
+    assert.equal(result.stderr, reason ? errorPrefix + reason + '\n' : '');
+    count++;
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+}
+
+function changed(path, mutate) {
+  const doc = read(path);
+  mutate(doc, doc.records);
+  const text = JSON.stringify(doc, null, 2) + '\n';
+  assert.notEqual(text, originals.get(path).toString());
+  return text;
+}
+const changeOwner = (reason, fn) => run(reason, { [owner]: changed(owner, (_, rows) => fn(rows)) });
+const changeProof = (reason, fn) => run(reason, { [proof]: changed(proof, fn) });
+const raw = (index, reason, fn) => changeProof(reason, (_, rows) => fn(rows[index].rawFields));
+const swap = rows => { [rows[0], rows[1]] = [rows[1], rows[0]]; };
+
+run();
+const missingIdentity = read(identity);
+missingIdentity.records = missingIdentity.records.filter(r => r.id !== 6);
+assert.throws(() => validateGeneralSsrEquipmentClassification(read(owner), read(proof), missingIdentity, approvedPublicIds),
+  { message: prefix + 'owner identity mismatch for ID=6' });
+run('General SSR Equipment identity validation failed: canonical identity record malformed', {
+  [identity]: changed(identity, (_, rows) => { rows.find(r => r.id === 6).population = 'EXCLUSIVE'; }),
+  [owner]: null
+}, '');
+run('General SSR publication: excluded ID set mismatch', {
+  [decision]: changed(decision, doc => doc.excludedIds.pop()), [proof]: null
+}, '');
+
+for (const [path, name] of [[owner, 'owner'], [proof, 'proof']]) {
+  run(name + ' file missing', { [path]: null });
+  run(name + ' JSON invalid', { [path]: '{' });
+  run(name + ' schema mismatch', { [path]: changed(path, doc => { doc.schemaVersion++; }) });
+  run(name + ' bytes mismatch', { [path]: originals.get(path) + '\n' });
+}
+run('owner JSON invalid', { [owner]: '{', [proof]: null });
+changeOwner('owner schema mismatch', rows => { delete rows[0].group; });
+raw(0, 'proof schema mismatch', row => { delete row.Label; });
+raw(0, 'proof schema mismatch', row => { row.extra = true; });
+changeProof('proof schema mismatch', doc => { doc.labels[0].rawFields.extra = true; });
+changeProof('proof source pin mismatch', doc => { doc.sources.label.commit = '0'.repeat(40); });
+
+for (const [path, key, name, duplicate] of [
+  [owner, 'records', 'owner', 'owner Equipment ID=6'],
+  [proof, 'records', 'proof Equipment', 'proof Equipment ID=6'],
+  [proof, 'labels', 'Label', 'Label ID=3']
+]) {
+  run('duplicate ' + duplicate, { [path]: changed(path, doc => { doc[key][1] = doc[key][0]; }) });
+  run(name + ' ID set or order mismatch', { [path]: changed(path, doc => doc[key].pop()) });
+  run(name + ' ID set or order mismatch', { [path]: changed(path, doc => swap(doc[key])) });
+}
+changeOwner('owner identity mismatch for ID=304', rows => { rows[0].equipmentId = 304; });
+changeOwner('owner public eligibility mismatch for ID=265', rows => { rows[0].equipmentId = 265; });
+for (const id of [14, 99]) changeOwner('owner ID set or order mismatch', rows => { rows[1].equipmentId = id; });
+
+// Equipment 13 and 14 have matching Rank, Label and absent EquipmentType.
+changeProof('equipment physical locator mismatch for ID=13', (_, rows) => { rows[1].recordLocator = '/13'; });
+changeProof('proof Equipment ID set or order mismatch', (_, rows) => {
+  rows[1].recordLocator = '/13';
+  rows[1].rawFields.ID = 14;
+});
+raw(1, 'equipment Rank mismatch for ID=13', row => { row.Rank = 3; });
+for (const value of [0, null]) raw(0, 'equipment EquipmentType shape mismatch for ID=6', row => { row.EquipmentType = value; });
+raw(2, 'equipment EquipmentType shape mismatch for ID=59', row => { delete row.EquipmentType; });
+raw(2, 'equipment EquipmentType shape mismatch for ID=59', row => { row.EquipmentType = '1'; });
+raw(4, 'equipment EquipmentType literal mismatch for ID=80', row => { row.EquipmentType = 1; });
+for (const value of ['3', 14]) raw(1, 'equipment Label literal mismatch for ID=13', row => { row.Label = value; });
+run('equipment EquipmentType literal mismatch for ID=80', {
+  [proof]: changed(proof, (_, rows) => { rows[4].rawFields.EquipmentType = 1; rows[4].rawFields.Label = 8; }),
+  [owner]: changed(owner, (_, rows) => { rows[4].group = 'armor'; rows[4].groupOrder = 1; })
+});
+
+changeProof('Label physical locator mismatch for ID=3', doc => { doc.labels[0].recordLocator = '/4'; });
+changeProof('Label physical locator mismatch for ID=4', doc => { doc.labels[1].recordLocator = '/3'; });
+changeProof('Label ID set or order mismatch', doc => { doc.labels[0].rawFields.ID = 2; });
+changeProof('duplicate Label ID=4', doc => { doc.labels[0].rawFields.ID = 4; });
+changeProof('duplicate Label ID=3', doc => { doc.labels[1].rawFields.ID = 3; });
+changeOwner('owner proof pointer mismatch for ID=6', rows => { rows[0].provenance = proof + '#/records/1'; });
+changeOwner('owner proof pointer mismatch for ID=6', rows => { rows[0].provenance = owner + '#/records/0'; });
+changeOwner('owner classification mismatch for ID=6', rows => { rows[0].groupOrder = 1; });
+changeOwner('owner classification mismatch for ID=6', rows => { rows[0].subtypeOrder = 0; });
+changeOwner('owner classification mismatch for ID=6', rows => { rows[0].subtype = 'sword'; });
+console.log('General SSR Equipment classification: PASS (' + count + ' isolated CLI cases, 1 injected identity case)');

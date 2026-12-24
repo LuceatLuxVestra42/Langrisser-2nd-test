@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "scope": "Internal General SSR Equipment frozen filter classification pilot",
+  "records": [
+    {
+      "equipmentId": 6,
+      "group": "weapon",
+      "subtype": "dagger",
+      "groupOrder": 0,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-pilot.v1.json#/records/0"
+    },
+    {
+      "equipmentId": 13,
+      "group": "weapon",
+      "subtype": "sword",
+      "groupOrder": 0,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-pilot.v1.json#/records/1"
+    },
+    {
+      "equipmentId": 59,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-pilot.v1.json#/records/2"
+    },
+    {
+      "equipmentId": 73,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-pilot.v1.json#/records/3"
+    },
+    {
+      "equipmentId": 80,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-pilot.v1.json#/records/4"
+    }
+  ]
+}

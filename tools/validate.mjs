@@ -43,6 +43,7 @@ import { validateAwakeningLevelRawDetails } from './validate-awakening-level-raw
 import { validateGeneralSsrPublication } from './validate-general-ssr-equipment-publication.mjs';
 import { loadAndValidateGeneralSsrEquipmentLv50Stats } from './validate-general-ssr-equipment-lv50-stats.mjs';
 import { loadAndValidateGeneralSsrEquipmentRestrictions } from './validate-general-ssr-equipment-restrictions.mjs';
+import { loadAndValidateGeneralSsrEquipmentClassification } from './validate-general-ssr-equipment-classification.mjs';
 import { validateHero15TalentDecision, HERO_15_TALENT_PUBLICATION_PATH, HERO_15_TALENT_PUBLIC_PATH, validateHero15TalentPublic } from './hero-15-talent-publication-contract.mjs';
 import { FULL_DETAIL_PORTRAIT_PROJECTION_CONTRACT, validateFullDetailPortraitProjection } from './full-detail-portrait-projection-contract.mjs';
 import { validateFullDetailPublicPopulation } from './full-detail-public-population-contract.mjs';
@@ -896,6 +897,7 @@ for (const record of equipmentGenerated.equipment) {
 }
 await loadAndValidateGeneralSsrEquipmentLv50Stats(root, equipmentIdentity, equipmentPublication.approvedPublicIds);
 await loadAndValidateGeneralSsrEquipmentRestrictions(root, equipmentIdentity, equipmentPublication.approvedPublicIds);
+await loadAndValidateGeneralSsrEquipmentClassification(root, equipmentIdentity, equipmentPublication.approvedPublicIds);
 
 await validateHeroPortraitSelection(root);
 await loadAndValidateHeroJobLevelRawStats(root);
