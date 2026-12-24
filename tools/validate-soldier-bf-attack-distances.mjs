@@ -19,8 +19,10 @@ const source = {
 const pilot = [[102, 2, 1], [105, 5, 1], [302, 56, 1], [613, 131, 2], [616, 132, 2]];
 const first65Path = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-first65.v1.json';
 const first65 = [[1,100,0,1],[1,200,25,1],[1,300,54,1],[1,303,57,1],[1,400,83,1],[1,500,106,1],[1,600,123,2],[1,617,133,2],[1,625,138,2],[1,800,156,2],[1,1000,180,1],[1,1102,211,2],[2,101,1,1],[2,103,3,1],[2,104,4,1],[2,201,26,1],[2,213,34,1],[2,228,38,1],[2,234,40,1],[2,301,55,1],[2,304,58,1],[2,323,67,1],[2,401,84,1],[2,407,90,1],[2,416,96,1],[2,501,107,1],[2,503,109,1],[2,601,124,2],[2,603,126,2],[2,604,127,2],[2,618,134,2],[2,619,135,2],[2,628,139,2],[2,801,157,2],[2,808,162,1],[2,1003,183,1],[2,1012,188,2],[2,1100,209,2],[2,1108,214,2],[3,106,6,1],[3,112,8,1],[3,128,16,1],[3,131,19,1],[3,133,21,1],[3,134,22,1],[3,135,23,1],[3,202,27,1],[3,219,36,1],[3,246,48,1],[3,247,49,1],[3,249,51,1],[3,250,52,1],[3,251,53,1],[3,317,65,1],[3,333,74,1],[3,334,75,1],[3,336,77,1],[3,337,78,1],[3,338,79,1],[3,339,80,1],[3,340,81,1],[3,341,82,1],[3,403,86,1],[3,420,98,1],[3,424,102,1]];
+const final40Path = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json';
+const final40 = [[3,425,103,1],[3,426,104,1],[3,427,105,1],[3,502,108,1],[3,510,115,1],[3,512,117,2],[3,513,118,2],[3,515,120,2],[3,516,121,2],[3,517,122,2],[3,635,142,2],[3,639,146,2],[3,640,147,2],[3,642,149,2],[3,643,150,2],[3,645,152,2],[3,646,153,2],[3,647,154,2],[3,648,155,2],[3,806,161,2],[3,813,165,2],[3,814,166,1],[3,817,169,2],[3,818,170,2],[3,819,171,2],[3,1006,184,1],[3,1009,186,1],[3,1032,201,1],[3,1033,202,1],[3,1035,204,1],[3,1036,205,1],[3,1037,206,2],[3,1038,207,2],[3,1104,212,2],[3,1112,216,2],[3,1114,218,2],[3,1115,219,2],[3,1116,220,2],[3,1117,221,2],[3,1118,222,2]];
 const pilotIds = pilot.map(([id]) => id);
-const ids = [...pilotIds, ...first65.map(([,id]) => id)];
+const ids = [...pilotIds, ...first65.map(([,id]) => id), ...final40.map(([,id]) => id)];
 
 function check(ok, reason) {
   if (!ok) throw new Error('Soldier BF_AttackDistance validation failed: ' + reason);
@@ -41,7 +43,7 @@ function uniqueIds(values, label) {
 function validate(owner, evidenceBytes, soldiers, movement) {
   const proof = JSON.parse(evidenceBytes);
   check(keys(owner, ['schemaVersion', 'scope', 'internalNormal']) && owner.schemaVersion === 1 &&
-    owner.scope === 'Source-level Soldier BF_AttackDistance values for the internal NORMAL pilot and first batch.', 'owner schema mismatch');
+    owner.scope === 'Source-level Soldier BF_AttackDistance values for the internal NORMAL pilot, first batch and final batch.', 'owner schema mismatch');
   const section = owner.internalNormal;
   check(keys(section, ['schemaVersion', 'records']) && section.schemaVersion === 1 &&
     Array.isArray(section.records), 'internalNormal schema mismatch');
@@ -135,6 +137,29 @@ export async function loadAndValidateSoldierBfAttackDistances(root = process.cwd
     check(row.bfAttackDistance === distance, 'first65 canonical BF_AttackDistance mismatch for ID=' + id);
   }
   check(createHash('sha256').update(bytes).digest('hex') === 'd080eee9f49f04a0d7c93adf4a1340535f4fe73d88f8e291dcc8a5e8f4bbecb8', 'first65 evidence bytes mismatch');
+  const restored70 = structuredClone(owner);
+  restored70.scope = 'Source-level Soldier BF_AttackDistance values for the internal NORMAL pilot and first batch.';
+  restored70.internalNormal.records = restored70.internalNormal.records.slice(0, 70);
+  check(createHash('sha256').update(JSON.stringify(restored70, null, 2) + '\n').digest('hex') === '70e25c9f7a87980c6c36c5fe01b597028fbadfd5683feaf27078bdd6fcec01f1', 'first65 owner bytes mismatch');
+  const finalBytes = await read(final40Path, 'final40 evidence');
+  const final = JSON.parse(finalBytes);
+  check(keys(final, ['schemaVersion','source','records']) && final.schemaVersion === 1 && Array.isArray(final.records), 'final40 evidence schema mismatch');
+  check(isDeepStrictEqual(final.source, source), 'final40 frozen source pin mismatch');
+  for (const row of final.records) {
+    check(keys(row, ['recordLocator','rawFields']), 'final40 evidence record schema mismatch');
+    check(keys(row.rawFields, ['ID','Rank','Useable','BF_AttackDistance']), 'final40 evidence rawFields schema mismatch');
+  }
+  uniqueIds(final.records.map(r => r.rawFields.ID), 'final40 evidence');
+  check(isDeepStrictEqual(final.records.map(r => r.rawFields.ID), final40.map(([,id]) => id)), 'final40 evidence ID set or order mismatch');
+  for (const [i,[rank,id,physical,distance]] of final40.entries()) {
+    const claim = final.records[i], row = owner.internalNormal.records[i+70];
+    check(claim.recordLocator === '/' + physical, 'final40 frozen physical locator mismatch for ID=' + id);
+    check(claim.rawFields.Rank === rank && claim.rawFields.Useable === true, 'final40 frozen rank or Useable mismatch for ID=' + id);
+    check(claim.rawFields.BF_AttackDistance === distance, 'final40 frozen BF_AttackDistance mismatch for ID=' + id);
+    check(row.provenance === `${final40Path}#/records/${i}/rawFields/BF_AttackDistance`, 'final40 canonical evidence locator mismatch for ID=' + id);
+    check(row.bfAttackDistance === distance, 'final40 canonical BF_AttackDistance mismatch for ID=' + id);
+  }
+  check(createHash('sha256').update(finalBytes).digest('hex') === '4ba1b8e3c7630d36e7de20c0b267f639c618224acf40d3f9fc43f6e9e30dba4d', 'final40 evidence bytes mismatch');
   return count;
 }
 
