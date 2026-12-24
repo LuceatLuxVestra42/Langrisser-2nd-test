@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataEquipmentInfo.json",
+    "bytes": 1343806,
+    "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+    "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+  },
+  "records": [
+    {
+      "recordLocator": "/5",
+      "rawFields": {
+        "ID": 6,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 8,
+        "Property1_LevelUpValue": 18,
+        "Property2_ID": 6,
+        "Property2_Value": 5,
+        "Property2_LevelUpValue": 10
+      }
+    },
+    {
+      "recordLocator": "/51",
+      "rawFields": {
+        "ID": 52,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 6,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/72",
+      "rawFields": {
+        "ID": 73,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 10,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/114",
+      "rawFields": {
+        "ID": 115,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 5,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/133",
+      "rawFields": {
+        "ID": 134,
+        "Rank": 4,
+        "Property1_ID": 1,
+        "Property1_Value": 73,
+        "Property1_LevelUpValue": 210
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "scope": "Internal General SSR Equipment level-50 stats pilot",
+  "level": 50,
+  "records": [
+    {
+      "equipmentId": 6,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 96
+        },
+        {
+          "slot": 2,
+          "propertyId": 6,
+          "maxValue": 54
+        }
+      ],
+      "provenance": "evidence/source/equipment/general-ssr-equipment-lv50-stats-pilot.v1.json#/records/0"
+    },
+    {
+      "equipmentId": 52,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 107
+        },
+        {
+          "slot": 2,
+          "propertyId": 6,
+          "maxValue": 43
+        }
+      ],
+      "provenance": "evidence/source/equipment/general-ssr-equipment-lv50-stats-pilot.v1.json#/records/1"
+    },
+    {
+      "equipmentId": 73,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 54
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/general-ssr-equipment-lv50-stats-pilot.v1.json#/records/2"
+    },
+    {
+      "equipmentId": 115,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 4,
+          "maxValue": 75
+        },
+        {
+          "slot": 2,
+          "propertyId": 5,
+          "maxValue": 43
+        }
+      ],
+      "provenance": "evidence/source/equipment/general-ssr-equipment-lv50-stats-pilot.v1.json#/records/3"
+    },
+    {
+      "equipmentId": 134,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 1,
+          "maxValue": 1102
+        }
+      ],
+      "provenance": "evidence/source/equipment/general-ssr-equipment-lv50-stats-pilot.v1.json#/records/4"
+    }
+  ]
+}
