@@ -25,7 +25,9 @@ const pilot = [
 ];
 const first65 = [[7,"/6",[[2,8,18],[6,5,10]]],[8,"/7",[[2,8,18],[6,5,10]]],[13,"/12",[[2,9,20],[6,4,8]]],[14,"/13",[[2,9,20],[1,25,84]]],[15,"/14",[[2,9,20],[6,4,8]]],[22,"/21",[[2,10,22],[1,21,70]]],[23,"/22",[[2,10,22],[1,21,70]]],[24,"/23",[[2,10,22],[1,21,70]]],[30,"/29",[[2,7,16],[1,34,112]]],[31,"/30",[[2,7,16],[1,34,112]]],[32,"/31",[[2,7,16],[1,34,112]]],[38,"/37",[[2,7,16],[1,34,112]]],[39,"/38",[[2,7,16],[1,34,112]]],[40,"/39",[[2,7,16],[1,34,112]]],[46,"/45",[[4,9,20],[1,25,84]]],[47,"/46",[[4,9,20],[1,25,84]]],[48,"/47",[[4,9,20],[1,25,84]]],[53,"/52",[[2,9,20],[6,4,8]]],[59,"/58",[[3,6,12],[1,25,84]]],[60,"/59",[[3,6,12],[1,25,84]]],[66,"/65",[[3,5,11],[1,29,98]]],[67,"/66",[[3,5,11],[1,29,98]]],[74,"/73",[[3,5,10],[1,34,112]]],[80,"/79",[[5,4,9],[1,34,112]]],[81,"/80",[[5,4,9],[1,34,112]]],[87,"/86",[[5,5,11],[1,25,84]]],[88,"/87",[[5,5,11],[1,25,84]]],[94,"/93",[[5,6,12],[1,21,70]]],[95,"/94",[[5,6,12],[1,21,70]]],[99,"/98",[[2,6,14],[3,4,8]]],[100,"/99",[[3,4,9],[1,29,98]]],[106,"/105",[[2,6,14],[1,29,98]]],[107,"/106",[[4,6,14],[5,4,8]]],[108,"/107",[[4,6,14],[5,4,8]]],[114,"/113",[[2,6,14],[1,29,98]]],[116,"/115",[[4,6,14],[1,29,98]]],[120,"/119",[[5,4,9],[1,29,98]]],[121,"/120",[[4,6,14],[1,29,98]]],[122,"/121",[[2,6,14],[1,29,98]]],[126,"/125",[[5,4,9],[1,29,98]]],[127,"/126",[[4,6,14],[1,29,98]]],[128,"/127",[[4,6,14],[5,4,8]]],[132,"/131",[[3,4,9],[1,29,98]]],[133,"/132",[[4,6,14],[5,4,8]]],[137,"/136",[[2,8,18],[6,5,10]]],[140,"/139",[[2,9,20],[1,25,84]]],[144,"/142",[[2,10,22],[1,21,70]]],[147,"/145",[[4,7,16],[1,34,112]]],[150,"/148",[[2,7,16],[1,34,112]]],[153,"/151",[[4,9,20],[1,25,84]]],[157,"/155",[[2,9,20],[6,4,8]]],[158,"/156",[[2,9,20],[6,4,8]]],[163,"/161",[[3,6,12],[1,25,84]]],[164,"/162",[[3,6,12],[1,25,84]]],[165,"/163",[[3,6,12],[1,25,84]]],[166,"/164",[[3,6,12],[1,25,84]]],[171,"/169",[[3,5,11],[1,29,98]]],[172,"/170",[[3,5,11],[1,29,98]]],[173,"/171",[[3,5,11],[1,29,98]]],[174,"/172",[[3,5,11],[1,29,98]]],[179,"/177",[[3,5,10],[1,34,112]]],[180,"/178",[[3,5,10],[1,34,112]]],[181,"/179",[[3,5,10],[1,34,112]]],[182,"/180",[[3,5,10],[1,34,112]]],[187,"/185",[[5,4,9],[1,34,112]]]];
 const firstPath = "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json";
-const ids = [...pilot, ...first65].map(([id]) => id);
+const second65 = [[188,"/186",[[5,4,9],[1,34,112]]],[189,"/187",[[5,4,9],[1,34,112]]],[190,"/188",[[5,4,9],[1,34,112]]],[195,"/193",[[5,5,11],[1,25,84]]],[196,"/194",[[5,5,11],[1,25,84]]],[197,"/195",[[5,5,11],[1,25,84]]],[198,"/196",[[5,5,11],[1,25,84]]],[203,"/201",[[5,6,12],[1,21,70]]],[204,"/202",[[5,6,12],[1,21,70]]],[205,"/203",[[5,6,12],[1,21,70]]],[206,"/204",[[5,6,12],[1,21,70]]],[209,"/207",[[4,7,16],[1,34,112]]],[210,"/208",[[4,9,20],[1,25,84]]],[212,"/209",[[4,9,20],[1,25,84]]],[213,"/210",[[4,9,20],[1,25,84]]],[214,"/211",[[4,9,20],[1,25,84]]],[256,"/214",[[3,4,9],[1,29,98]]],[257,"/215",[[3,4,9],[1,29,98]]],[258,"/216",[[2,6,14],[1,29,98]]],[260,"/217",[[2,6,14],[3,4,8]]],[261,"/218",[[2,6,14],[3,4,8]]],[262,"/219",[[4,6,14],[5,4,8]]],[263,"/220",[[3,4,9],[1,29,98]]],[264,"/221",[[4,6,14],[5,4,8]]],[269,"/226",[[5,6,12],[1,21,70]]],[270,"/227",[[2,6,14],[5,4,8]]],[271,"/228",[[3,6,12],[1,25,84]]],[272,"/229",[[4,7,16],[1,34,112]]],[282,"/239",[[2,9,20],[6,4,8]]],[283,"/240",[[4,9,20],[1,25,84]]],[284,"/241",[[2,7,16],[1,34,112]]],[285,"/242",[[3,4,9],[5,4,8]]],[299,"/256",[[2,9,20],[6,4,8]]],[400,"/257",[[3,5,11],[1,29,98]]],[401,"/258",[[5,5,11],[1,25,84]]],[402,"/259",[[4,6,14],[1,29,98]]],[407,"/264",[[5,4,9],[1,34,112]]],[408,"/265",[[2,7,16],[1,34,112]]],[409,"/266",[[3,6,12],[1,25,84]]],[410,"/267",[[3,5,10],[1,34,112]]],[419,"/276",[[3,5,11],[1,29,98]]],[420,"/277",[[5,6,12],[1,21,70]]],[421,"/278",[[2,6,14],[4,6,14]]],[422,"/279",[[2,10,22],[1,21,70]]],[430,"/287",[[3,6,12],[1,25,84]]],[431,"/288",[[5,6,12],[1,21,70]]],[432,"/289",[[4,9,20],[1,25,84]]],[433,"/290",[[2,6,14],[6,3,7]]],[442,"/299",[[5,5,11],[1,25,84]]],[443,"/300",[[3,5,10],[1,34,112]]],[444,"/301",[[2,8,18],[6,4,10]]],[445,"/302",[[2,6,14],[3,4,8]]],[456,"/313",[[2,9,20],[1,25,84]]],[457,"/314",[[3,6,12],[1,25,84]]],[458,"/315",[[5,6,12],[1,21,70]]],[459,"/316",[[2,6,14],[1,29,98]]],[468,"/325",[[4,9,20],[1,25,84]]],[469,"/326",[[3,5,10],[1,34,112]]],[470,"/327",[[5,6,12],[1,21,70]]],[471,"/328",[[3,4,9],[5,4,8]]],[480,"/337",[[4,6,14],[5,4,8]]],[481,"/338",[[5,6,12],[1,21,70]]],[482,"/339",[[3,5,11],[1,29,98]]],[483,"/340",[[2,7,16],[1,34,112]]],[491,"/348",[[2,7,16],[1,34,112]]]];
+const secondPath = "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json";
+const ids = [...pilot, ...first65, ...second65].map(([id]) => id);
 const slotKeys = [1, 2].map(n => [`Property${n}_ID`, `Property${n}_Value`, `Property${n}_LevelUpValue`]);
 const rawKeys = new Set(['ID', 'Rank', ...slotKeys.flat()]);
 const integer = n => Number.isSafeInteger(n) && n >= 0;
@@ -76,9 +78,9 @@ function validateProofRow({ recordLocator, rawFields: raw }, [id, locator, expec
   return slots;
 }
 
-export function validateGeneralSsrEquipmentLv50Stats(owner, proof, nextProof, equipmentIdentity, approvedPublicIds) {
+export function validateGeneralSsrEquipmentLv50Stats(owner, proof, nextProof, lastProof, equipmentIdentity, approvedPublicIds) {
   check(keys(owner, ['schemaVersion', 'scope', 'level', 'records']) && owner.schemaVersion === 1
-    && owner.scope === 'Internal General SSR Equipment level-50 stats pilot and first batch' && owner.level === 50
+    && owner.scope === 'Internal General SSR Equipment level-50 stats pilot and two batches' && owner.level === 50
     && Array.isArray(owner.records) && owner.records.every(row =>
       keys(row, ['equipmentId', 'properties', 'provenance']) && integer(row.equipmentId)), 'owner schema mismatch');
   check(keys(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
@@ -110,8 +112,16 @@ export function validateGeneralSsrEquipmentLv50Stats(owner, proof, nextProof, eq
     check(equal(nextIds, first65.map(x => x[0])), 'first65 proof ID set or order mismatch');
     properties.push(...nextProof.records.map((row,i) => validateProofRow(row, first65[i], 'first65 ')));
     }
+    if (i === 70) {
+      check(keys(lastProof, ['schemaVersion','source','records']) && lastProof.schemaVersion === 1 && Array.isArray(lastProof.records) && lastProof.records.every(row => keys(row,['recordLocator','rawFields']) && object(row.rawFields) && integer(row.rawFields.ID) && Object.keys(row.rawFields).every(key => rawKeys.has(key))), 'second65 proof schema mismatch');
+      check(equal(lastProof.source, source), 'second65 proof source pin mismatch');
+      const lastIds = lastProof.records.map(row => row.rawFields.ID);
+      unique(lastIds, 'second65 proof');
+      check(equal(lastIds, second65.map(x => x[0])), 'second65 proof ID set or order mismatch');
+      properties.push(...lastProof.records.map((row,i) => validateProofRow(row, second65[i], 'second65 ')));
+    }
     const id = row.equipmentId;
-    check(row.provenance === `${i < 5 ? proofPath : firstPath}#/records/${i < 5 ? i : i - 5}`, `owner proof pointer mismatch for ID=${id}`);
+    check(row.provenance === `${i < 5 ? proofPath : i < 70 ? firstPath : secondPath}#/records/${i < 5 ? i : i < 70 ? i - 5 : i - 70}`, `owner proof pointer mismatch for ID=${id}`);
     const slotError = `owner property slot mismatch for ID=${id}`;
     check(Array.isArray(row.properties) && row.properties.length === properties[i].length, slotError);
     for (const [j, [propertyId, base, growth]] of properties[i].entries()) {
@@ -127,12 +137,16 @@ export async function loadAndValidateGeneralSsrEquipmentLv50Stats(root, equipmen
   const owner = await readDocument(root, ownerPath, 'owner');
   const proof = await readDocument(root, proofPath, 'proof');
   const nextProof = await readDocument(root, firstPath, 'first65 proof');
-  validateGeneralSsrEquipmentLv50Stats(owner.data, proof.data, nextProof.data, equipmentIdentity, approvedPublicIds);
+  const lastProof = await readDocument(root, secondPath, 'second65 proof');
+  validateGeneralSsrEquipmentLv50Stats(owner.data, proof.data, nextProof.data, lastProof.data, equipmentIdentity, approvedPublicIds);
   check(sha(proof.bytes) === 'f735228ae9c99d904868c52522df75ed31eaf45fb14f6a222c7b1ea850ae9cad', 'proof bytes mismatch');
   check(sha(nextProof.bytes) === '017b546fa5ea811885336e5285e1f442aabc8311da8aee01b3830f3bb805b2be', 'first65 proof bytes mismatch');
   const restored = {...owner.data, scope: 'Internal General SSR Equipment level-50 stats pilot', records: owner.data.records.slice(0,5)};
   check(sha(Buffer.from(JSON.stringify(restored, null, 2) + '\n')) === 'fcea814b06b0cf1c5e9322e25e1b965f0e5f9158352cac7d4823b3d15121d60a', 'pilot owner restoration mismatch');
-  check(sha(owner.bytes) === 'aa4c944964d134f815fa914dfd87631c126e16fa30310c0ac941631c6e3964e0', 'owner bytes mismatch');
+  check(sha(lastProof.bytes) === '11538f6e6453ebeafedd775dfbd7370a59ad90c541e342cdd8b1cd59b63ac636', 'second65 proof bytes mismatch');
+  const restored70 = {...owner.data, scope: 'Internal General SSR Equipment level-50 stats pilot and first batch', records: owner.data.records.slice(0,70)};
+  check(sha(Buffer.from(JSON.stringify(restored70, null, 2) + '\n')) === 'aa4c944964d134f815fa914dfd87631c126e16fa30310c0ac941631c6e3964e0', 'first65 owner restoration mismatch');
+  check(sha(owner.bytes) === '9dedb611b42ba857ca8a8e095fd0414633262f2c0b8bb9ea7050ad709278e1da', 'owner bytes mismatch');
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
