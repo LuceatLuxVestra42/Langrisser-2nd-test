@@ -136,13 +136,16 @@ assert.deepEqual(owner.internalNormal.records.slice(0,5).map(r => [r.soldierId, 
 // A fresh input directory per CLI case keeps byte-only mutations independent.
 const batchPath = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json';
 const batch = JSON.parse(await readFile(batchPath));
-assert.equal(owner.internalNormal.records.length, 70);
-assert.deepEqual(owner.internalNormal.records.slice(5).map(r => r.soldierId), batch.records.map(r => r.rawFields.ID));
+assert.equal(owner.internalNormal.records.length, 110);
+assert.deepEqual(owner.internalNormal.records.slice(5,70).map(r => r.soldierId), batch.records.map(r => r.rawFields.ID));
+const finalPath = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-final40.v1.json';
+const final = JSON.parse(await readFile(finalPath));
+assert.deepEqual(owner.internalNormal.records.slice(70).map(r => r.soldierId), final.records.map(r => r.rawFields.ID));
 const cli = resolve('tools/validate-soldier-bf-move-points.mjs');
 async function runCase(expected, mutate) {
   const root = await mkdtemp(join(tmpdir(), 'soldier-move-'));
   try {
-    const copy = structuredClone({ owner, proof, batch, soldiers });
+    const copy = structuredClone({ owner, proof, batch, final, soldiers });
     mutate(copy);
     await mkdir(join(root, 'canonical'));
     await mkdir(join(root, 'evidence/source/configdata'), { recursive: true });
@@ -152,11 +155,12 @@ async function runCase(expected, mutate) {
     await writeFile(join(root, 'evidence/source/configdata/sp-soldier-population.source-manifest.v1.json'), serialize(manifest));
     if (copy.proof) await writeFile(join(root, proofPath), serialize(copy.proof) + (copy.suffix ?? ''));
     if (copy.batch) await writeFile(join(root, batchPath), serialize(copy.batch) + (copy.batchSuffix ?? ''));
+    if (copy.final) await writeFile(join(root, finalPath), serialize(copy.final) + (copy.finalSuffix ?? ''));
     const run = spawnSync(process.execPath, [cli], { cwd: root, encoding: 'utf8' });
     assert.equal(run.status, expected ? 1 : 0, run.stderr);
     assert.equal(run.stderr, expected ? 'Soldier BF_MovePoint validation failed: ' + expected + '\n' : '');
     assert.equal(run.stdout, expected ? '' :
-      'Soldier BF_MovePoint: PASS (112 canonical records; 112 preserved endpoints)\\nInternal NORMAL BF_MovePoint: PASS (70 records)\n');
+      'Soldier BF_MovePoint: PASS (112 canonical records; 112 preserved endpoints)\\nInternal NORMAL BF_MovePoint: PASS (110 records)\n');
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -207,4 +211,20 @@ await runCase('internalNormal ID set or order mismatch', x => x.owner.internalNo
 await runCase('first65 internal provenance mismatch for ID=100', x => x.owner.internalNormal.records[5].provenance = x.owner.internalNormal.records[6].provenance);
 await runCase('first65 internal canonical value mismatch for ID=100', x => x.owner.internalNormal.records[5].bfMovePoint = 5);
 await runCase('first65 internal evidence bytes mismatch', x => x.batchSuffix = '\n');
-process.stdout.write('Internal NORMAL BF_MovePoint isolated CLI checks: PASS (70 records)\n');
+await runCase('final40 internal evidence missing', x => delete x.final);
+const row502 = final.records.findIndex(r => r.rawFields.ID === 502);
+const row515 = final.records.findIndex(r => r.rawFields.ID === 515);
+assert.equal(final.records[row515].rawFields.BF_MovePoint, 4);
+assert.equal(owner.internalNormal.records[70+row515].bfMovePoint, 4);
+await runCase('final40 internal physical locator mismatch for ID=502', x => x.final.records[row502].recordLocator = '/115');
+await runCase('final40 internal frozen value mismatch for ID=515', x => x.final.records[row515].rawFields.BF_MovePoint = 3);
+await runCase('final40 internal canonical value mismatch for ID=515', x => x.owner.internalNormal.records[70+row515].bfMovePoint = 3);
+await runCase('final40 internal evidence ID set or order mismatch', x => { x.final.records[0].rawFields.ID=426; x.owner.internalNormal.records[70].soldierId=426; });
+await runCase('final40 internalNormal ID set or order mismatch', x => x.owner.internalNormal.records[70].soldierId=426);
+await runCase('final40 internal evidence ID set or order mismatch', x => x.final.records.pop());
+await runCase('internalNormal ID set or order mismatch', x => x.owner.internalNormal.records.pop());
+await runCase('final40 internal provenance mismatch for ID=427', x => x.owner.internalNormal.records[70].provenance = `${finalPath}#/records/70/rawFields/BF_MovePoint`);
+await runCase('final40 internal provenance mismatch for ID=427', x => x.owner.internalNormal.records[70].provenance = `${batchPath}#/records/0/rawFields/BF_MovePoint`);
+await runCase('final40 internal evidence bytes mismatch', x => x.finalSuffix = '\n');
+await runCase('first65 owner bytes mismatch', x => { const r=x.owner.internalNormal.records[5]; x.owner.internalNormal.records[5] = { bfMovePoint:r.bfMovePoint, soldierId:r.soldierId, provenance:r.provenance }; });
+process.stdout.write('Internal NORMAL BF_MovePoint isolated CLI checks: PASS (110 records)\n');

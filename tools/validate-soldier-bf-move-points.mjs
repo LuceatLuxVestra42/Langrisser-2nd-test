@@ -85,6 +85,8 @@ const internalEvidencePath = 'evidence/source/configdata/ConfigDataSoldierInfo.r
 const internalRows = [[102, 2, 3], [105, 5, 3], [112, 8, 3], [302, 56, 5], [403, 86, 5]];
 const first65Path = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-first65.v1.json';
 const first65Rows = [[100,0,3],[200,25,3],[300,54,5],[303,57,5],[400,83,5],[500,106,3],[600,123,3],[617,133,3],[625,138,5],[800,156,3],[1000,180,3],[1102,211,3],[101,1,3],[103,3,3],[104,4,3],[201,26,3],[213,34,3],[228,38,3],[234,40,3],[301,55,5],[304,58,5],[323,67,5],[401,84,5],[407,90,5],[416,96,5],[501,107,3],[503,109,3],[601,124,3],[603,126,3],[604,127,3],[618,134,3],[619,135,5],[628,139,5],[801,157,3],[808,162,3],[1003,183,3],[1012,188,3],[1100,209,3],[1108,214,3],[106,6,3],[128,16,3],[131,19,3],[133,21,3],[134,22,3],[135,23,3],[202,27,3],[219,36,3],[246,48,3],[247,49,3],[249,51,5],[250,52,3],[251,53,3],[317,65,5],[333,74,5],[334,75,5],[336,77,5],[337,78,5],[338,79,5],[339,80,5],[340,81,5],[341,82,5],[420,98,5],[424,102,5],[425,103,5],[426,104,5]];
+const final40Path = 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-move-points-internal-final40.v1.json';
+const final40Rows = [[427,105,5],[502,108,3],[510,115,3],[512,117,3],[513,118,3],[515,120,4],[516,121,3],[517,122,3],[613,131,3],[616,132,3],[635,142,3],[639,146,3],[640,147,5],[642,149,3],[643,150,3],[645,152,3],[646,153,3],[647,154,3],[648,155,3],[806,161,3],[813,165,3],[814,166,3],[817,169,3],[818,170,3],[819,171,3],[1006,184,3],[1009,186,5],[1032,201,5],[1033,202,3],[1035,204,5],[1036,205,5],[1037,206,5],[1038,207,3],[1104,212,3],[1112,216,5],[1114,218,3],[1115,219,3],[1116,220,3],[1117,221,3],[1118,222,3]];
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export function projectPublicSoldierBfMovePoints(owner) {
@@ -117,7 +119,7 @@ function validateInternalNormal(soldiers, owner, bytes) {
   const section = owner.internalNormal;
   exactKeys(section, ['schemaVersion', 'records'], 'internalNormal');
   check(section.schemaVersion === 1 && Array.isArray(section.records), 'internalNormal schema mismatch');
-  check(section.records.length === 70
+  check(section.records.length === 110
     && internalRows.every(([id], i) => section.records[i]?.soldierId === id), 'internalNormal ID set or order mismatch');
   for (const [i, [id, , value]] of internalRows.entries()) {
     const record = section.records[i];
@@ -151,7 +153,7 @@ function validateFirst65(soldiers, owner, bytes) {
     exactKeys(claim.rawFields, ['ID','BF_MovePoint'], 'first65 internal rawFields');
     check(claim.rawFields.BF_MovePoint === value, `first65 internal frozen value mismatch for ID=${id}`);
   }
-  const rows = owner.internalNormal.records.slice(5);
+  const rows = owner.internalNormal.records.slice(5,70);
   check(rows.length === 65 && first65Rows.every(([id],i) => rows[i]?.soldierId === id), 'first65 internalNormal ID set or order mismatch');
   for (const [i,[id,,value]] of first65Rows.entries()) {
     const row = rows[i];
@@ -163,6 +165,36 @@ function validateFirst65(soldiers, owner, bytes) {
     check(row.bfMovePoint === value, `first65 internal canonical value mismatch for ID=${id}`);
   }
   check(digest(bytes) === '345f5151c1c854af3c911ba0e4f3c83b1dfc6b780a81a252911bba275cd9803b', 'first65 internal evidence bytes mismatch');
+}
+
+function validateFinal40(soldiers, owner, bytes) {
+  const proof = JSON.parse(bytes);
+  exactKeys(proof, ['schemaVersion', 'source', 'records'], 'final40 internal evidence');
+  check(proof.schemaVersion === 1 && Array.isArray(proof.records), 'final40 internal evidence schema mismatch');
+  const source = { repository: PINNED.repository, commit: PINNED.commit, path: PINNED.sourcePath,
+    gitBlob: PINNED.sourceBlobSha1, sha256: PINNED.sourceSha256, bytes: 1078582, records: PINNED.sourceRecordCount };
+  check(JSON.stringify(proof.source) === JSON.stringify(source), 'final40 internal frozen source mismatch');
+  check(proof.records.length === 40 && final40Rows.every(([id],i) => proof.records[i]?.rawFields?.ID === id), 'final40 internal evidence ID set or order mismatch');
+  for (const [i,[id,row,value]] of final40Rows.entries()) {
+    const claim = proof.records[i];
+    exactKeys(claim, ['recordLocator','rawFields'], 'final40 internal evidence record');
+    check(claim.recordLocator === '/' + row, `final40 internal physical locator mismatch for ID=${id}`);
+    check(Object.hasOwn(claim.rawFields, 'BF_MovePoint'), `final40 internal BF_MovePoint missing for ID=${id}`);
+    exactKeys(claim.rawFields, ['ID','BF_MovePoint'], 'final40 internal rawFields');
+    check(claim.rawFields.BF_MovePoint === value, `final40 internal frozen value mismatch for ID=${id}`);
+  }
+  const rows = owner.internalNormal.records.slice(70);
+  check(rows.length === 40 && final40Rows.every(([id],i) => rows[i]?.soldierId === id), 'final40 internalNormal ID set or order mismatch');
+  for (const [i,[id,,value]] of final40Rows.entries()) {
+    const row = rows[i];
+    exactKeys(row, ['soldierId','bfMovePoint','provenance'], 'final40 internalNormal record');
+    const identities = soldiers.records.filter(r => r.id === id);
+    check(identities.length === 1 && identities[0].entity === 'Soldier' && identities[0].variant === 'NORMAL', `final40 unique NORMAL identity required for ID=${id}`);
+    check(!owner.records.some(r => r.soldierId === id), `final40 public overlap for ID=${id}`);
+    check(row.provenance === `${final40Path}#/records/${i}/rawFields/BF_MovePoint`, `final40 internal provenance mismatch for ID=${id}`);
+    check(row.bfMovePoint === value, `final40 internal canonical value mismatch for ID=${id}`);
+  }
+  check(digest(bytes) === '85d7cad5d007847adfa62eab9bcb39397e588b979bba4f034ffbb1d2efc978b3', 'final40 internal evidence bytes mismatch');
 }
 
 export async function loadAndValidateSoldierBfMovePoints(root = process.cwd()) {
@@ -192,6 +224,13 @@ export async function loadAndValidateSoldierBfMovePoints(root = process.cwd()) {
   validateFirst65(soldiers, owner, batch);
   const restored = structuredClone(owner); restored.internalNormal.records = restored.internalNormal.records.slice(0, 5);
   check(digest(JSON.stringify(restored, null, 2) + '\n') === '61b6c8cada2bf64d7eb162c00bbfcdb420f3bd59132ddce4f31c6744496de5b4', 'pilot owner bytes mismatch');
+  const restored70 = structuredClone(owner); restored70.internalNormal.records = restored70.internalNormal.records.slice(0, 70);
+  check(digest(JSON.stringify(restored70, null, 2) + '\n') === 'c15940229204df9b07d43b2030ca9aba66681f4979c34977406b9d2e5d4afb51', 'first65 owner bytes mismatch');
+  const final = await readFile(resolve(root, final40Path)).catch(error => {
+    if (error.code === 'ENOENT') fail('final40 internal evidence missing');
+    throw error;
+  });
+  validateFinal40(soldiers, owner, final);
   return { ...result, internalCount };
 }
 
