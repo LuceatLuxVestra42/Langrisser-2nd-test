@@ -8,6 +8,7 @@ import { readLanceGoldSource } from './hero-16-integrated-publication-contract.m
 import { generateOrdinarySkills, ordinaryPublic, ordinaryPublicV2, ordinaryPublicV3, ordinaryPublicV4, ordinaryPublicV5, validateOrdinaryPublic } from './hero-16-ordinary-skills-publication-contract.mjs';
 import { validateHero15CanonicalPopulation } from './hero-full-detail-population-migration-contract.mjs';
 import { validateFromRoot as validateHero15SoldierInternal } from './validate-hero-15-soldier-internal.mjs';
+import { loadAndValidateSoldierBfAttackDistances } from './validate-soldier-bf-attack-distances.mjs';
 import { validateFromRoot as validateHero15AwakeningInternal } from './validate-hero-15-awakening-internal.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -922,6 +923,7 @@ await validateSkinGenerated(root);
 process.stdout.write('Hero slice, Job advancement, Skill references, Fetter references and raw Heart Fetter conditions, General SSR Equipment, and Hero JobLevel raw stats validators: PASS (presentation parity, source locators, admitted Hero 15 direct advancement edges, and scoped raw JobLevel stats; no derived combat stats admitted)\n');
 
 await validateHero15SoldierInternal(root);
+await loadAndValidateSoldierBfAttackDistances(root);
 
 const { validateFile: validateHero15JobTreeInternal } = await import('./hero-15-job-tree-internal.mjs');
 await validateHero15JobTreeInternal(root);
