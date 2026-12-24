@@ -9,6 +9,7 @@ import { generateOrdinarySkills, ordinaryPublic, ordinaryPublicV2, ordinaryPubli
 import { validateHero15CanonicalPopulation } from './hero-full-detail-population-migration-contract.mjs';
 import { validateFromRoot as validateHero15SoldierInternal } from './validate-hero-15-soldier-internal.mjs';
 import { loadAndValidateSoldierBfAttackDistances } from './validate-soldier-bf-attack-distances.mjs';
+import { loadAndValidateSoldierMoveTypes } from './validate-soldier-move-types.mjs';
 import { validateFromRoot as validateHero15AwakeningInternal } from './validate-hero-15-awakening-internal.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -924,6 +925,7 @@ process.stdout.write('Hero slice, Job advancement, Skill references, Fetter refe
 
 await validateHero15SoldierInternal(root);
 await loadAndValidateSoldierBfAttackDistances(root);
+await loadAndValidateSoldierMoveTypes(root);
 
 const { validateFile: validateHero15JobTreeInternal } = await import('./hero-15-job-tree-internal.mjs');
 await validateHero15JobTreeInternal(root);
