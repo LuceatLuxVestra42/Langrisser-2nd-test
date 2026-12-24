@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "scope": "Source-level Soldier MoveType values for the internal NORMAL pilot.",
+  "internalNormal": {
+    "schemaVersion": 1,
+    "records": [
+      {
+        "soldierId": 102,
+        "moveType": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-pilot.v1.json#/records/0/rawFields/MoveType"
+      },
+      {
+        "soldierId": 302,
+        "moveType": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-pilot.v1.json#/records/1/rawFields/MoveType"
+      },
+      {
+        "soldierId": 338,
+        "moveType": 5,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-pilot.v1.json#/records/2/rawFields/MoveType"
+      },
+      {
+        "soldierId": 403,
+        "moveType": 4,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-pilot.v1.json#/records/3/rawFields/MoveType"
+      },
+      {
+        "soldierId": 510,
+        "moveType": 3,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-move-types-internal-pilot.v1.json#/records/4/rawFields/MoveType"
+      }
+    ]
+  }
+}
