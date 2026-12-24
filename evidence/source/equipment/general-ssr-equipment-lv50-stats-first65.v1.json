@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataEquipmentInfo.json",
+    "bytes": 1343806,
+    "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+    "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+  },
+  "records": [
+    {
+      "recordLocator": "/6",
+      "rawFields": {
+        "ID": 7,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 8,
+        "Property1_LevelUpValue": 18,
+        "Property2_ID": 6,
+        "Property2_Value": 5,
+        "Property2_LevelUpValue": 10
+      }
+    },
+    {
+      "recordLocator": "/7",
+      "rawFields": {
+        "ID": 8,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 8,
+        "Property1_LevelUpValue": 18,
+        "Property2_ID": 6,
+        "Property2_Value": 5,
+        "Property2_LevelUpValue": 10
+      }
+    },
+    {
+      "recordLocator": "/12",
+      "rawFields": {
+        "ID": 13,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 6,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/13",
+      "rawFields": {
+        "ID": 14,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/14",
+      "rawFields": {
+        "ID": 15,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 6,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/21",
+      "rawFields": {
+        "ID": 22,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 10,
+        "Property1_LevelUpValue": 22,
+        "Property2_ID": 1,
+        "Property2_Value": 21,
+        "Property2_LevelUpValue": 70
+      }
+    },
+    {
+      "recordLocator": "/22",
+      "rawFields": {
+        "ID": 23,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 10,
+        "Property1_LevelUpValue": 22,
+        "Property2_ID": 1,
+        "Property2_Value": 21,
+        "Property2_LevelUpValue": 70
+      }
+    },
+    {
+      "recordLocator": "/23",
+      "rawFields": {
+        "ID": 24,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 10,
+        "Property1_LevelUpValue": 22,
+        "Property2_ID": 1,
+        "Property2_Value": 21,
+        "Property2_LevelUpValue": 70
+      }
+    },
+    {
+      "recordLocator": "/29",
+      "rawFields": {
+        "ID": 30,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 7,
+        "Property1_LevelUpValue": 16,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/30",
+      "rawFields": {
+        "ID": 31,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 7,
+        "Property1_LevelUpValue": 16,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/31",
+      "rawFields": {
+        "ID": 32,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 7,
+        "Property1_LevelUpValue": 16,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/37",
+      "rawFields": {
+        "ID": 38,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 7,
+        "Property1_LevelUpValue": 16,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/38",
+      "rawFields": {
+        "ID": 39,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 7,
+        "Property1_LevelUpValue": 16,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/39",
+      "rawFields": {
+        "ID": 40,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 7,
+        "Property1_LevelUpValue": 16,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/45",
+      "rawFields": {
+        "ID": 46,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/46",
+      "rawFields": {
+        "ID": 47,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/47",
+      "rawFields": {
+        "ID": 48,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/52",
+      "rawFields": {
+        "ID": 53,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 6,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/58",
+      "rawFields": {
+        "ID": 59,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 12,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/59",
+      "rawFields": {
+        "ID": 60,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 12,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/65",
+      "rawFields": {
+        "ID": 66,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 11,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/66",
+      "rawFields": {
+        "ID": 67,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 11,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/73",
+      "rawFields": {
+        "ID": 74,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 10,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/79",
+      "rawFields": {
+        "ID": 80,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 4,
+        "Property1_LevelUpValue": 9,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/80",
+      "rawFields": {
+        "ID": 81,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 4,
+        "Property1_LevelUpValue": 9,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/86",
+      "rawFields": {
+        "ID": 87,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 11,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/87",
+      "rawFields": {
+        "ID": 88,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 11,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/93",
+      "rawFields": {
+        "ID": 94,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 12,
+        "Property2_ID": 1,
+        "Property2_Value": 21,
+        "Property2_LevelUpValue": 70
+      }
+    },
+    {
+      "recordLocator": "/94",
+      "rawFields": {
+        "ID": 95,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 12,
+        "Property2_ID": 1,
+        "Property2_Value": 21,
+        "Property2_LevelUpValue": 70
+      }
+    },
+    {
+      "recordLocator": "/98",
+      "rawFields": {
+        "ID": 99,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 3,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/99",
+      "rawFields": {
+        "ID": 100,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 4,
+        "Property1_LevelUpValue": 9,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/105",
+      "rawFields": {
+        "ID": 106,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/106",
+      "rawFields": {
+        "ID": 107,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 5,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/107",
+      "rawFields": {
+        "ID": 108,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 5,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/113",
+      "rawFields": {
+        "ID": 114,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/115",
+      "rawFields": {
+        "ID": 116,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/119",
+      "rawFields": {
+        "ID": 120,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 4,
+        "Property1_LevelUpValue": 9,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/120",
+      "rawFields": {
+        "ID": 121,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/121",
+      "rawFields": {
+        "ID": 122,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/125",
+      "rawFields": {
+        "ID": 126,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 4,
+        "Property1_LevelUpValue": 9,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/126",
+      "rawFields": {
+        "ID": 127,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/127",
+      "rawFields": {
+        "ID": 128,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 5,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/131",
+      "rawFields": {
+        "ID": 132,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 4,
+        "Property1_LevelUpValue": 9,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/132",
+      "rawFields": {
+        "ID": 133,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 14,
+        "Property2_ID": 5,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/136",
+      "rawFields": {
+        "ID": 137,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 8,
+        "Property1_LevelUpValue": 18,
+        "Property2_ID": 6,
+        "Property2_Value": 5,
+        "Property2_LevelUpValue": 10
+      }
+    },
+    {
+      "recordLocator": "/139",
+      "rawFields": {
+        "ID": 140,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/142",
+      "rawFields": {
+        "ID": 144,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 10,
+        "Property1_LevelUpValue": 22,
+        "Property2_ID": 1,
+        "Property2_Value": 21,
+        "Property2_LevelUpValue": 70
+      }
+    },
+    {
+      "recordLocator": "/145",
+      "rawFields": {
+        "ID": 147,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 7,
+        "Property1_LevelUpValue": 16,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/148",
+      "rawFields": {
+        "ID": 150,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 7,
+        "Property1_LevelUpValue": 16,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/151",
+      "rawFields": {
+        "ID": 153,
+        "Rank": 4,
+        "Property1_ID": 4,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/155",
+      "rawFields": {
+        "ID": 157,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 6,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/156",
+      "rawFields": {
+        "ID": 158,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 6,
+        "Property2_Value": 4,
+        "Property2_LevelUpValue": 8
+      }
+    },
+    {
+      "recordLocator": "/161",
+      "rawFields": {
+        "ID": 163,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 12,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/162",
+      "rawFields": {
+        "ID": 164,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 12,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/163",
+      "rawFields": {
+        "ID": 165,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 12,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/164",
+      "rawFields": {
+        "ID": 166,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 12,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/169",
+      "rawFields": {
+        "ID": 171,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 11,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/170",
+      "rawFields": {
+        "ID": 172,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 11,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/171",
+      "rawFields": {
+        "ID": 173,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 11,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/172",
+      "rawFields": {
+        "ID": 174,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 11,
+        "Property2_ID": 1,
+        "Property2_Value": 29,
+        "Property2_LevelUpValue": 98
+      }
+    },
+    {
+      "recordLocator": "/177",
+      "rawFields": {
+        "ID": 179,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 10,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/178",
+      "rawFields": {
+        "ID": 180,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 10,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/179",
+      "rawFields": {
+        "ID": 181,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 10,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/180",
+      "rawFields": {
+        "ID": 182,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 10,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/185",
+      "rawFields": {
+        "ID": 187,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 4,
+        "Property1_LevelUpValue": 9,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    }
+  ]
+}
