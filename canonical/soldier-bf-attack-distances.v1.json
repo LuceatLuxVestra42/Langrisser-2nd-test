@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Source-level Soldier BF_AttackDistance values for the internal NORMAL pilot and first batch.",
+  "scope": "Source-level Soldier BF_AttackDistance values for the internal NORMAL pilot, first batch and final batch.",
   "internalNormal": {
     "schemaVersion": 1,
     "records": [
@@ -353,6 +353,206 @@
         "soldierId": 424,
         "bfAttackDistance": 1,
         "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-first65.v1.json#/records/64/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 425,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/0/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 426,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/1/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 427,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/2/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 502,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/3/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 510,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/4/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 512,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/5/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 513,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/6/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 515,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/7/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 516,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/8/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 517,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/9/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 635,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/10/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 639,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/11/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 640,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/12/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 642,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/13/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 643,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/14/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 645,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/15/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 646,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/16/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 647,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/17/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 648,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/18/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 806,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/19/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 813,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/20/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 814,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/21/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 817,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/22/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 818,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/23/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 819,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/24/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1006,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/25/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1009,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/26/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1032,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/27/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1033,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/28/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1035,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/29/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1036,
+        "bfAttackDistance": 1,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/30/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1037,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/31/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1038,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/32/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1104,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/33/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1112,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/34/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1114,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/35/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1115,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/36/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1116,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/37/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1117,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/38/rawFields/BF_AttackDistance"
+      },
+      {
+        "soldierId": 1118,
+        "bfAttackDistance": 2,
+        "provenance": "evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json#/records/39/rawFields/BF_AttackDistance"
       }
     ]
   }

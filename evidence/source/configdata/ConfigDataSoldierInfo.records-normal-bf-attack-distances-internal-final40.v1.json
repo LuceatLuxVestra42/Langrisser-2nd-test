@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSoldierInfo.json",
+    "gitBlob": "23649493c4d4c602e8d990db7bb5fade11747cc3",
+    "sha256": "8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4",
+    "bytes": 1078582,
+    "records": 777
+  },
+  "records": [
+    {
+      "recordLocator": "/103",
+      "rawFields": {
+        "ID": 425,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/104",
+      "rawFields": {
+        "ID": 426,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/105",
+      "rawFields": {
+        "ID": 427,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/108",
+      "rawFields": {
+        "ID": 502,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/115",
+      "rawFields": {
+        "ID": 510,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/117",
+      "rawFields": {
+        "ID": 512,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/118",
+      "rawFields": {
+        "ID": 513,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/120",
+      "rawFields": {
+        "ID": 515,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/121",
+      "rawFields": {
+        "ID": 516,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/122",
+      "rawFields": {
+        "ID": 517,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/142",
+      "rawFields": {
+        "ID": 635,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/146",
+      "rawFields": {
+        "ID": 639,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/147",
+      "rawFields": {
+        "ID": 640,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/149",
+      "rawFields": {
+        "ID": 642,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/150",
+      "rawFields": {
+        "ID": 643,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/152",
+      "rawFields": {
+        "ID": 645,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/153",
+      "rawFields": {
+        "ID": 646,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/154",
+      "rawFields": {
+        "ID": 647,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/155",
+      "rawFields": {
+        "ID": 648,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/161",
+      "rawFields": {
+        "ID": 806,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/165",
+      "rawFields": {
+        "ID": 813,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/166",
+      "rawFields": {
+        "ID": 814,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/169",
+      "rawFields": {
+        "ID": 817,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/170",
+      "rawFields": {
+        "ID": 818,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/171",
+      "rawFields": {
+        "ID": 819,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/184",
+      "rawFields": {
+        "ID": 1006,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/186",
+      "rawFields": {
+        "ID": 1009,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/201",
+      "rawFields": {
+        "ID": 1032,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/202",
+      "rawFields": {
+        "ID": 1033,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/204",
+      "rawFields": {
+        "ID": 1035,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/205",
+      "rawFields": {
+        "ID": 1036,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 1
+      }
+    },
+    {
+      "recordLocator": "/206",
+      "rawFields": {
+        "ID": 1037,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/207",
+      "rawFields": {
+        "ID": 1038,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/212",
+      "rawFields": {
+        "ID": 1104,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/216",
+      "rawFields": {
+        "ID": 1112,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/218",
+      "rawFields": {
+        "ID": 1114,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/219",
+      "rawFields": {
+        "ID": 1115,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/220",
+      "rawFields": {
+        "ID": 1116,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/221",
+      "rawFields": {
+        "ID": 1117,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    },
+    {
+      "recordLocator": "/222",
+      "rawFields": {
+        "ID": 1118,
+        "Rank": 3,
+        "Useable": true,
+        "BF_AttackDistance": 2
+      }
+    }
+  ]
+}

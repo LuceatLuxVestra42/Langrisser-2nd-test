@@ -8,6 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 const cli = resolve('tools/validate-soldier-bf-attack-distances.mjs');
 const files = {
   owner: 'canonical/soldier-bf-attack-distances.v1.json',
+  final: 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-final40.v1.json',
   batch: 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-first65.v1.json',
   proof: 'evidence/source/configdata/ConfigDataSoldierInfo.records-normal-bf-attack-distances-internal-pilot.v1.json',
   identity: 'canonical/soldiers.v1.json',
@@ -28,8 +29,8 @@ const claims = x => x.proof.records;
 const members = x => x.movement.internalNormal.records;
 assert.deepEqual(canonical(inputs).slice(0,5).map(r => [r.soldierId, r.bfAttackDistance]),
   [[102, 1], [105, 1], [302, 1], [613, 2], [616, 2]]);
-assert.deepEqual(canonical(inputs).slice(5).map(r => r.soldierId), inputs.batch.records.map(r => r.rawFields.ID));
-assert.equal(canonical(inputs).length, 70);
+assert.deepEqual(canonical(inputs).slice(5,70).map(r => r.soldierId), inputs.batch.records.map(r => r.rawFields.ID));
+assert.equal(canonical(inputs).length, 110);
 assert.deepEqual(claims(inputs).map(r => r.recordLocator), ['/2', '/5', '/56', '/131', '/132']);
 for (const [id, variant] of [[115, 'NORMAL'], [5115, 'SP'], [515, 'NORMAL']]) {
   assert.deepEqual(inputs.identity.records.filter(row => row.id === id).map(row => row.variant), [variant]);
@@ -43,17 +44,18 @@ async function runCase(reason, mutate = () => {}, errorPrefix = prefix) {
   const root = await mkdtemp(join(tmpdir(), 'soldier-range-'));
   try {
     const data = structuredClone(inputs);
+    if (mutate.synthetic) { data.identity.records.push({entity:'Soldier',id:999999,variant:'NORMAL',provenance:'fixture'}); members(data).push({soldierId:999999,bfMovePoint:3,provenance:'fixture'}); }
     mutate(data);
     for (const [key, path] of Object.entries(files)) {
       if (!Object.hasOwn(data, key)) continue;
       const file = join(root, path);
       await mkdir(dirname(file), { recursive: true });
-      await writeFile(file, serialize(data[key]) + (key === 'proof' ? data.suffix ?? '' : key === 'batch' ? data.batchSuffix ?? '' : ''));
+      await writeFile(file, serialize(data[key]) + (key === 'proof' ? data.suffix ?? '' : key === 'batch' ? data.batchSuffix ?? '' : key === 'final' ? data.finalSuffix ?? '' : ''));
     }
     const result = spawnSync(process.execPath, [cli], { cwd: root, encoding: 'utf8' });
     assert.ifError(result.error);
     assert.equal(result.status, reason ? 1 : 0, result.stderr);
-    assert.equal(result.stdout, reason ? '' : 'Internal NORMAL BF_AttackDistance: PASS (70 records)\n');
+    assert.equal(result.stdout, reason ? '' : 'Internal NORMAL BF_AttackDistance: PASS (110 records)\n');
     assert.equal(result.stderr, reason ? errorPrefix + reason + '\n' : '');
     count++;
   } finally {
@@ -95,12 +97,13 @@ await runCase('canonical Soldier ID malformed', x => canonical(x)[0].soldierId =
 await runCase('evidence Soldier ID malformed', x => claims(x)[0].rawFields.ID = '102');
 const outsider = { recordLocator: '/120', rawFields: { ID: 515, Rank: 3, Useable: true, BF_AttackDistance: 2 } };
 for (const [label, rows, extra] of [
-  ['canonical', canonical, { ...canonical(inputs)[0], soldierId: 515, bfAttackDistance: 2 }],
+  ['canonical', canonical, { ...canonical(inputs)[0], soldierId: 999999, bfAttackDistance: 2 }],
   ['evidence', claims, outsider],
 ]) {
   const error = label + ' ID set or order mismatch';
   await runCase(error, x => rows(x).splice(2, 1));
-  await runCase(error, x => rows(x).push(extra));
+  const append = x => rows(x).push(extra); if (label === 'canonical') append.synthetic = true;
+  await runCase(error, append);
   await runCase(error, x => rows(x).reverse());
   await runCase('duplicate ' + label + ' Soldier ID=102', x => rows(x).push(rows(x)[0]));
 }
@@ -145,13 +148,14 @@ await runCase('first65 canonical BF_AttackDistance mismatch for ID=100',x=>canon
 await runCase('first65 canonical evidence locator mismatch for ID=100',x=>canonical(x)[5].provenance=canonical(x)[6].provenance);
 await runCase('first65 evidence bytes mismatch',x=>x.batchSuffix='\n');
 await runCase('first65 evidence ID set or order mismatch',x=>x.batch.records.pop());
-await runCase('canonical ID set or order mismatch',x=>canonical(x).pop());
+await runCase('canonical ID set or order mismatch',x=>canonical(x).splice(69,1));
 await runCase('duplicate canonical Soldier ID=102',x=>canonical(x)[5].soldierId=102);
 
 await runCase('first65 evidence ID set or order mismatch', x=>x.batch.records.reverse());
 await runCase('first65 evidence ID set or order mismatch', x=>x.batch.records.push({recordLocator:'/103',rawFields:{ID:425,Rank:3,Useable:true,BF_AttackDistance:1}}));
 await runCase('duplicate first65 evidence Soldier ID=100', x=>x.batch.records.push(x.batch.records[0]));
-await runCase('canonical ID set or order mismatch',x=>canonical(x)[5].soldierId=425);
+const replaceOutsider = x => canonical(x)[5].soldierId=999999; replaceOutsider.synthetic = true;
+await runCase('canonical ID set or order mismatch',replaceOutsider);
 await runCase('first65 evidence ID set or order mismatch',x=>{[x.batch.records[0].rawFields.ID,x.batch.records[1].rawFields.ID]=[x.batch.records[1].rawFields.ID,x.batch.records[0].rawFields.ID]});
 await runCase('first65 frozen source pin mismatch',x=>x.batch.source.commit='0'.repeat(40));
 await runCase('first65 frozen BF_AttackDistance mismatch for ID=100',x=>x.batch.records[0].rawFields.BF_AttackDistance='1');
@@ -162,9 +166,47 @@ await runCase('unique NORMAL identity required for ID=100',x=>x.identity.records
 await runCase('unique internal movement membership required for ID=100',x=>members(x).splice(members(x).findIndex(r=>r.soldierId===100),1));
 await runCase('unique internal movement membership required for ID=100',x=>members(x).push(members(x).find(r=>r.soldierId===100)));
 
-await runCase('canonical ID set or order mismatch',x=>canonical(x).splice(5,0,{...canonical(x)[5],soldierId:425}));
-await runCase('canonical ID set or order mismatch',x=>canonical(x).splice(5,65,...canonical(x).slice(5).reverse()));
+const insertOutsider = x => canonical(x).splice(5,0,{...canonical(x)[5],soldierId:999999}); insertOutsider.synthetic = true;
+await runCase('canonical ID set or order mismatch',insertOutsider);
+await runCase('canonical ID set or order mismatch',x=>canonical(x).splice(5,65,...canonical(x).slice(5,70).reverse()));
 await runCase('duplicate canonical Soldier ID=100',x=>canonical(x)[6].soldierId=100);
 await runCase('first65 evidence record schema mismatch',x=>delete x.batch.records[0].recordLocator);
 await runCase('first65 evidence schema mismatch',x=>x.batch.schemaVersion=2);
+
+assert.deepEqual(canonical(inputs).slice(70).map(r=>r.soldierId), inputs.final.records.map(r=>r.rawFields.ID));
+await runCase('final40 evidence missing',x=>delete x.final);
+for(const [a,b] of [[425,426],[426,425],[512,515],[515,512],[425,424]]) {
+ const index=inputs.final.records.findIndex(r=>r.rawFields.ID===a);
+ const loc=b===424?'/102':inputs.final.records.find(r=>r.rawFields.ID===b).recordLocator;
+ await runCase('final40 frozen physical locator mismatch for ID='+a,x=>x.final.records[index].recordLocator=loc);
+}
+await runCase('final40 evidence ID set or order mismatch',x=>x.final.records[0].rawFields.ID=424);
+await runCase('final40 evidence ID set or order mismatch',x=>x.final.records.pop());
+await runCase('final40 evidence ID set or order mismatch',x=>x.final.records.reverse());
+await runCase('duplicate final40 evidence Soldier ID=425',x=>x.final.records.push(x.final.records[0]));
+await runCase('final40 frozen rank or Useable mismatch for ID=425',x=>x.final.records[0].rawFields.Useable=false);
+await runCase('final40 frozen rank or Useable mismatch for ID=425',x=>x.final.records[0].rawFields.Rank=2);
+await runCase('final40 frozen BF_AttackDistance mismatch for ID=425',x=>{x.final.records[0].rawFields.BF_AttackDistance=2;canonical(x)[70].bfAttackDistance=2});
+await runCase('final40 canonical BF_AttackDistance mismatch for ID=425',x=>canonical(x)[70].bfAttackDistance=2);
+await runCase('final40 canonical evidence locator mismatch for ID=425',x=>canonical(x)[70].provenance=canonical(x)[71].provenance);
+await runCase('final40 evidence bytes mismatch',x=>x.finalSuffix='\n');
+await runCase('final40 frozen source pin mismatch',x=>x.final.source.commit='0'.repeat(40));
+await runCase('canonical ID set or order mismatch',x=>canonical(x).pop());
+
+await runCase('final40 evidence ID set or order mismatch',x=>{[x.final.records[0].rawFields.ID,x.final.records[1].rawFields.ID]=[x.final.records[1].rawFields.ID,x.final.records[0].rawFields.ID]});
+await runCase('final40 evidence ID set or order mismatch',x=>x.final.records.push({recordLocator:'/102',rawFields:{ID:424,Rank:3,Useable:true,BF_AttackDistance:1}}));
+await runCase('final40 evidence schema mismatch',x=>x.final.schemaVersion=2);
+await runCase('final40 evidence record schema mismatch',x=>delete x.final.records[0].recordLocator);
+await runCase('final40 evidence rawFields schema mismatch',x=>delete x.final.records[0].rawFields.BF_AttackDistance);
+await runCase('final40 frozen BF_AttackDistance mismatch for ID=425',x=>x.final.records[0].rawFields.BF_AttackDistance='1');
+await runCase('final40 canonical BF_AttackDistance mismatch for ID=425',x=>canonical(x)[70].bfAttackDistance='1');
+await runCase('final40 canonical evidence locator mismatch for ID=425',x=>canonical(x)[70].provenance=canonical(x)[69].provenance);
+await runCase('duplicate canonical Soldier ID=424',x=>canonical(x)[70].soldierId=424);
+await runCase('canonical ID set or order mismatch',x=>canonical(x).splice(70,40,...canonical(x).slice(70).reverse()));
+await runCase('unique NORMAL identity required for ID=425',x=>x.identity.records.find(r=>r.id===425).variant='SP');
+await runCase('unique NORMAL identity required for ID=425',x=>x.identity.records.push(x.identity.records.find(r=>r.id===425)));
+await runCase('unique internal movement membership required for ID=425',x=>members(x).splice(members(x).findIndex(r=>r.soldierId===425),1));
+await runCase('unique internal movement membership required for ID=425',x=>members(x).push(members(x).find(r=>r.soldierId===425)));
+await runCase('public overlap for ID=115',x=>canonical(x)[70].soldierId=115);
+await runCase('unique NORMAL identity required for ID=5115',x=>canonical(x)[70].soldierId=5115);
 console.log(`Internal NORMAL BF_AttackDistance isolated CLI checks: PASS (${count} cases)`);
