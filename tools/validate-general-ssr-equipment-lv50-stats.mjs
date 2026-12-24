@@ -23,7 +23,9 @@ const pilot = [
   [115, '/114', [[4, 6, 14], [5, 4, 8]]],
   [134, '/133', [[1, 73, 210]]],
 ];
-const ids = pilot.map(([id]) => id);
+const first65 = [[7,"/6",[[2,8,18],[6,5,10]]],[8,"/7",[[2,8,18],[6,5,10]]],[13,"/12",[[2,9,20],[6,4,8]]],[14,"/13",[[2,9,20],[1,25,84]]],[15,"/14",[[2,9,20],[6,4,8]]],[22,"/21",[[2,10,22],[1,21,70]]],[23,"/22",[[2,10,22],[1,21,70]]],[24,"/23",[[2,10,22],[1,21,70]]],[30,"/29",[[2,7,16],[1,34,112]]],[31,"/30",[[2,7,16],[1,34,112]]],[32,"/31",[[2,7,16],[1,34,112]]],[38,"/37",[[2,7,16],[1,34,112]]],[39,"/38",[[2,7,16],[1,34,112]]],[40,"/39",[[2,7,16],[1,34,112]]],[46,"/45",[[4,9,20],[1,25,84]]],[47,"/46",[[4,9,20],[1,25,84]]],[48,"/47",[[4,9,20],[1,25,84]]],[53,"/52",[[2,9,20],[6,4,8]]],[59,"/58",[[3,6,12],[1,25,84]]],[60,"/59",[[3,6,12],[1,25,84]]],[66,"/65",[[3,5,11],[1,29,98]]],[67,"/66",[[3,5,11],[1,29,98]]],[74,"/73",[[3,5,10],[1,34,112]]],[80,"/79",[[5,4,9],[1,34,112]]],[81,"/80",[[5,4,9],[1,34,112]]],[87,"/86",[[5,5,11],[1,25,84]]],[88,"/87",[[5,5,11],[1,25,84]]],[94,"/93",[[5,6,12],[1,21,70]]],[95,"/94",[[5,6,12],[1,21,70]]],[99,"/98",[[2,6,14],[3,4,8]]],[100,"/99",[[3,4,9],[1,29,98]]],[106,"/105",[[2,6,14],[1,29,98]]],[107,"/106",[[4,6,14],[5,4,8]]],[108,"/107",[[4,6,14],[5,4,8]]],[114,"/113",[[2,6,14],[1,29,98]]],[116,"/115",[[4,6,14],[1,29,98]]],[120,"/119",[[5,4,9],[1,29,98]]],[121,"/120",[[4,6,14],[1,29,98]]],[122,"/121",[[2,6,14],[1,29,98]]],[126,"/125",[[5,4,9],[1,29,98]]],[127,"/126",[[4,6,14],[1,29,98]]],[128,"/127",[[4,6,14],[5,4,8]]],[132,"/131",[[3,4,9],[1,29,98]]],[133,"/132",[[4,6,14],[5,4,8]]],[137,"/136",[[2,8,18],[6,5,10]]],[140,"/139",[[2,9,20],[1,25,84]]],[144,"/142",[[2,10,22],[1,21,70]]],[147,"/145",[[4,7,16],[1,34,112]]],[150,"/148",[[2,7,16],[1,34,112]]],[153,"/151",[[4,9,20],[1,25,84]]],[157,"/155",[[2,9,20],[6,4,8]]],[158,"/156",[[2,9,20],[6,4,8]]],[163,"/161",[[3,6,12],[1,25,84]]],[164,"/162",[[3,6,12],[1,25,84]]],[165,"/163",[[3,6,12],[1,25,84]]],[166,"/164",[[3,6,12],[1,25,84]]],[171,"/169",[[3,5,11],[1,29,98]]],[172,"/170",[[3,5,11],[1,29,98]]],[173,"/171",[[3,5,11],[1,29,98]]],[174,"/172",[[3,5,11],[1,29,98]]],[179,"/177",[[3,5,10],[1,34,112]]],[180,"/178",[[3,5,10],[1,34,112]]],[181,"/179",[[3,5,10],[1,34,112]]],[182,"/180",[[3,5,10],[1,34,112]]],[187,"/185",[[5,4,9],[1,34,112]]]];
+const firstPath = "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json";
+const ids = [...pilot, ...first65].map(([id]) => id);
 const slotKeys = [1, 2].map(n => [`Property${n}_ID`, `Property${n}_Value`, `Property${n}_LevelUpValue`]);
 const rawKeys = new Set(['ID', 'Rank', ...slotKeys.flat()]);
 const integer = n => Number.isSafeInteger(n) && n >= 0;
@@ -57,26 +59,26 @@ function unique(values, label) {
   }
 }
 
-function validateProofRow({ recordLocator, rawFields: raw }, [id, locator, expected]) {
-  check(recordLocator === locator, `frozen physical locator mismatch for ID=${id}`);
-  check(raw.Rank === 4, `frozen Rank mismatch for ID=${id}`);
+function validateProofRow({ recordLocator, rawFields: raw }, [id, locator, expected], prefix = "") {
+  check(recordLocator === locator, `${prefix}frozen physical locator mismatch for ID=${id}`);
+  check(raw.Rank === 4, `${prefix}frozen Rank mismatch for ID=${id}`);
   const slots = [];
   for (const [i, fields] of slotKeys.entries()) {
     const present = fields.filter(key => Object.hasOwn(raw, key));
-    const shapeError = `frozen slot shape mismatch for ID=${id}`;
+    const shapeError = `${prefix}frozen slot shape mismatch for ID=${id}`;
     check(present.length === (i < expected.length ? 3 : 0), shapeError);
     if (!present.length) continue;
     const [propertyId, base, growth] = fields.map(key => raw[key]);
     check(integer(propertyId) && propertyId >= 1 && propertyId <= 6 && integer(base) && integer(growth), shapeError);
     slots.push([propertyId, base, growth]);
   }
-  check(equal(slots, expected), `frozen property literal mismatch for ID=${id}`);
+  check(equal(slots, expected), `${prefix}frozen property literal mismatch for ID=${id}`);
   return slots;
 }
 
-export function validateGeneralSsrEquipmentLv50Stats(owner, proof, equipmentIdentity, approvedPublicIds) {
+export function validateGeneralSsrEquipmentLv50Stats(owner, proof, nextProof, equipmentIdentity, approvedPublicIds) {
   check(keys(owner, ['schemaVersion', 'scope', 'level', 'records']) && owner.schemaVersion === 1
-    && owner.scope === 'Internal General SSR Equipment level-50 stats pilot' && owner.level === 50
+    && owner.scope === 'Internal General SSR Equipment level-50 stats pilot and first batch' && owner.level === 50
     && Array.isArray(owner.records) && owner.records.every(row =>
       keys(row, ['equipmentId', 'properties', 'provenance']) && integer(row.equipmentId)), 'owner schema mismatch');
   check(keys(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
@@ -84,6 +86,8 @@ export function validateGeneralSsrEquipmentLv50Stats(owner, proof, equipmentIden
       keys(row, ['recordLocator', 'rawFields']) && object(row.rawFields) && integer(row.rawFields.ID)
       && Object.keys(row.rawFields).every(key => rawKeys.has(key))), 'proof schema mismatch');
   check(equal(proof.source, source), 'proof source pin mismatch');
+  check(keys(nextProof, ['schemaVersion','source','records']) && nextProof.schemaVersion === 1 && Array.isArray(nextProof.records) && nextProof.records.every(row => keys(row,['recordLocator','rawFields']) && object(row.rawFields) && integer(row.rawFields.ID) && Object.keys(row.rawFields).every(key => rawKeys.has(key))), 'first65 proof schema mismatch');
+  check(equal(nextProof.source, source), 'first65 proof source pin mismatch');
 
   const ownerIds = owner.records.map(row => row.equipmentId);
   unique(ownerIds, 'owner');
@@ -96,11 +100,18 @@ export function validateGeneralSsrEquipmentLv50Stats(owner, proof, equipmentIden
   check(equal(ownerIds, ids), 'owner ID set or order mismatch');
   const proofIds = proof.records.map(row => row.rawFields.ID);
   unique(proofIds, 'proof');
-  check(equal(proofIds, ids), 'proof ID set or order mismatch');
+  check(equal(proofIds, pilot.map(x => x[0])), 'proof ID set or order mismatch');
   const properties = proof.records.map((row, i) => validateProofRow(row, pilot[i]));
+
   for (const [i, row] of owner.records.entries()) {
+    if (i === 5) {
+    const nextIds = nextProof.records.map(row => row.rawFields.ID);
+    unique(nextIds, 'first65 proof');
+    check(equal(nextIds, first65.map(x => x[0])), 'first65 proof ID set or order mismatch');
+    properties.push(...nextProof.records.map((row,i) => validateProofRow(row, first65[i], 'first65 ')));
+    }
     const id = row.equipmentId;
-    check(row.provenance === `${proofPath}#/records/${i}`, `owner proof pointer mismatch for ID=${id}`);
+    check(row.provenance === `${i < 5 ? proofPath : firstPath}#/records/${i < 5 ? i : i - 5}`, `owner proof pointer mismatch for ID=${id}`);
     const slotError = `owner property slot mismatch for ID=${id}`;
     check(Array.isArray(row.properties) && row.properties.length === properties[i].length, slotError);
     for (const [j, [propertyId, base, growth]] of properties[i].entries()) {
@@ -115,9 +126,13 @@ export function validateGeneralSsrEquipmentLv50Stats(owner, proof, equipmentIden
 export async function loadAndValidateGeneralSsrEquipmentLv50Stats(root, equipmentIdentity, approvedPublicIds) {
   const owner = await readDocument(root, ownerPath, 'owner');
   const proof = await readDocument(root, proofPath, 'proof');
-  validateGeneralSsrEquipmentLv50Stats(owner.data, proof.data, equipmentIdentity, approvedPublicIds);
+  const nextProof = await readDocument(root, firstPath, 'first65 proof');
+  validateGeneralSsrEquipmentLv50Stats(owner.data, proof.data, nextProof.data, equipmentIdentity, approvedPublicIds);
   check(sha(proof.bytes) === 'f735228ae9c99d904868c52522df75ed31eaf45fb14f6a222c7b1ea850ae9cad', 'proof bytes mismatch');
-  check(sha(owner.bytes) === 'fcea814b06b0cf1c5e9322e25e1b965f0e5f9158352cac7d4823b3d15121d60a', 'owner bytes mismatch');
+  check(sha(nextProof.bytes) === '017b546fa5ea811885336e5285e1f442aabc8311da8aee01b3830f3bb805b2be', 'first65 proof bytes mismatch');
+  const restored = {...owner.data, scope: 'Internal General SSR Equipment level-50 stats pilot', records: owner.data.records.slice(0,5)};
+  check(sha(Buffer.from(JSON.stringify(restored, null, 2) + '\n')) === 'fcea814b06b0cf1c5e9322e25e1b965f0e5f9158352cac7d4823b3d15121d60a', 'pilot owner restoration mismatch');
+  check(sha(owner.bytes) === 'aa4c944964d134f815fa914dfd87631c126e16fa30310c0ac941631c6e3964e0', 'owner bytes mismatch');
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

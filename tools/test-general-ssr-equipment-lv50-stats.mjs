@@ -8,11 +8,12 @@ import { loadAndValidateGeneralSsrPublication } from './validate-general-ssr-equ
 
 const owner = 'canonical/general-ssr-equipment-lv50-stats.v1.json';
 const proof = 'evidence/source/equipment/general-ssr-equipment-lv50-stats-pilot.v1.json';
+const nextProof = 'evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json';
 const identity = 'canonical/general-ssr-equipment.v1.json';
 const decision = 'docs/decisions/general-ssr-equipment-publication.v1.json';
 const cli = resolve('tools/validate-general-ssr-equipment-lv50-stats.mjs');
 const prefix = 'General SSR Equipment Lv50 validation failed: ';
-const inputs = [owner, proof, identity, decision, 'canonical/general-ssr-equipment-localizations-ko.v1.json',
+const inputs = [owner, proof, nextProof, identity, decision, 'canonical/general-ssr-equipment-localizations-ko.v1.json',
   'evidence/source/equipment/general-ssr-equipment-population-contract.v1.json',
   'evidence/source/equipment/general-ssr-equipment-population.v1.json', 'evidence/localization/general-ssr-equipment-ko.v1.json'];
 const originals = new Map(inputs.map(path => [path, readFileSync(path)]));
@@ -21,12 +22,13 @@ const expected = [
   [6, [[2, 96], [6, 54]]], [52, [[2, 107], [6, 43]]], [73, [[3, 54], [1, 583]]],
   [115, [[4, 75], [5, 43]]], [134, [[1, 1102]]],
 ];
-assert.deepEqual(read(owner).records.map(r => [r.equipmentId, r.properties.map(p => [p.propertyId, p.maxValue])]), expected);
+assert.deepEqual(read(owner).records.slice(0,5).map(r => [r.equipmentId, r.properties.map(p => [p.propertyId, p.maxValue])]), expected);
+assert.deepEqual(read(owner).records.slice(5).map(r => [r.equipmentId, r.properties.map(p => [p.propertyId, p.maxValue])]), [[7,[[2,96],[6,54]]],[8,[[2,96],[6,54]]],[13,[[2,107],[6,43]]],[14,[[2,107],[1,437]]],[15,[[2,107],[6,43]]],[22,[[2,118],[1,364]]],[23,[[2,118],[1,364]]],[24,[[2,118],[1,364]]],[30,[[2,85],[1,583]]],[31,[[2,85],[1,583]]],[32,[[2,85],[1,583]]],[38,[[2,85],[1,583]]],[39,[[2,85],[1,583]]],[40,[[2,85],[1,583]]],[46,[[4,107],[1,437]]],[47,[[4,107],[1,437]]],[48,[[4,107],[1,437]]],[53,[[2,107],[6,43]]],[59,[[3,65],[1,437]]],[60,[[3,65],[1,437]]],[66,[[3,59],[1,509]]],[67,[[3,59],[1,509]]],[74,[[3,54],[1,583]]],[80,[[5,48],[1,583]]],[81,[[5,48],[1,583]]],[87,[[5,59],[1,437]]],[88,[[5,59],[1,437]]],[94,[[5,65],[1,364]]],[95,[[5,65],[1,364]]],[99,[[2,75],[3,43]]],[100,[[3,48],[1,509]]],[106,[[2,75],[1,509]]],[107,[[4,75],[5,43]]],[108,[[4,75],[5,43]]],[114,[[2,75],[1,509]]],[116,[[4,75],[1,509]]],[120,[[5,48],[1,509]]],[121,[[4,75],[1,509]]],[122,[[2,75],[1,509]]],[126,[[5,48],[1,509]]],[127,[[4,75],[1,509]]],[128,[[4,75],[5,43]]],[132,[[3,48],[1,509]]],[133,[[4,75],[5,43]]],[137,[[2,96],[6,54]]],[140,[[2,107],[1,437]]],[144,[[2,118],[1,364]]],[147,[[4,85],[1,583]]],[150,[[2,85],[1,583]]],[153,[[4,107],[1,437]]],[157,[[2,107],[6,43]]],[158,[[2,107],[6,43]]],[163,[[3,65],[1,437]]],[164,[[3,65],[1,437]]],[165,[[3,65],[1,437]]],[166,[[3,65],[1,437]]],[171,[[3,59],[1,509]]],[172,[[3,59],[1,509]]],[173,[[3,59],[1,509]]],[174,[[3,59],[1,509]]],[179,[[3,54],[1,583]]],[180,[[3,54],[1,583]]],[181,[[3,54],[1,583]]],[182,[[3,54],[1,583]]],[187,[[5,48],[1,583]]]]);
 assert.deepEqual(read(proof).records.map(r => r.recordLocator), ['/5', '/51', '/72', '/114', '/133']);
 const { approvedPublicIds } = await loadAndValidateGeneralSsrPublication();
 const wrongPopulation = read(identity);
 wrongPopulation.records.find(r => r.id === 6).population = 'EXCLUSIVE';
-assert.throws(() => validateGeneralSsrEquipmentLv50Stats(read(owner), read(proof), wrongPopulation, approvedPublicIds),
+assert.throws(() => validateGeneralSsrEquipmentLv50Stats(read(owner), read(proof), read(nextProof), wrongPopulation, approvedPublicIds),
   { message: prefix + 'owner identity mismatch for ID=6' });
 
 let count = 0;
@@ -43,7 +45,7 @@ function run(reason, changes = {}, errorPrefix = prefix) {
     const result = spawnSync(process.execPath, [cli], { cwd, encoding: 'utf8' });
     assert.ifError(result.error);
     assert.equal(result.status, reason ? 1 : 0, reason || result.stderr);
-    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment Lv50: PASS (5 records)\n');
+    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment Lv50: PASS (70 records)\n');
     assert.equal(result.stderr, reason ? errorPrefix + reason + '\n' : '');
     count++;
   } finally {
@@ -70,7 +72,7 @@ for (const [path, label] of [[owner, 'owner'], [proof, 'proof']]) {
   run(label + ' bytes mismatch', { [path]: originals.get(path) + '\n' });
   const change = path === owner ? changeOwner : changeProof;
   change(`duplicate ${label} Equipment ID=6`, rows => { rows[1] = rows[0]; });
-  change(label + ' ID set or order mismatch', rows => rows.pop());
+  change(label + ' ID set or order mismatch', rows => rows.splice(4,1));
   change(label + ' ID set or order mismatch', rows => { [rows[0], rows[1]] = [rows[1], rows[0]]; });
 }
 run('owner JSON invalid', { [owner]: '{', [proof]: null });
@@ -82,7 +84,7 @@ run('General SSR publication: excluded ID set mismatch',
   { [decision]: changed(decision, doc => doc.excludedIds.pop()), [proof]: null }, '');
 changeOwner('owner identity mismatch for ID=304', rows => { rows[0].equipmentId = 304; });
 changeOwner('owner public eligibility mismatch for ID=265', rows => { rows[0].equipmentId = 265; });
-changeOwner('owner ID set or order mismatch', rows => { rows[0].equipmentId = 13; });
+changeOwner('owner ID set or order mismatch', rows => { rows[0].equipmentId = 188; });
 changeOwner('owner schema mismatch', rows => { rows[0].extra = true; });
 raw(0, 'proof schema mismatch', r => { delete r.ID; });
 raw(0, 'proof schema mismatch', r => { r.Label = 1; });
@@ -117,4 +119,30 @@ for (const value of [106, 96.2, '96', -1]) {
   changeOwner('owner level-50 value mismatch for ID=6', rows => { rows[0].properties[0].maxValue = value; });
 }
 changeOwner('owner level-50 value mismatch for ID=73', rows => { rows[2].properties[1].maxValue = 582; });
+
+
+run('first65 proof file missing', { [nextProof]: null });
+run('first65 proof JSON invalid', { [nextProof]: '{' });
+run('first65 proof bytes mismatch', { [nextProof]: originals.get(nextProof) + '\n' });
+run('first65 frozen physical locator mismatch for ID=7', { [nextProof]: changed(nextProof, (_,rows) => { rows[0].recordLocator='/7'; }) });
+run('pilot owner restoration mismatch', { [owner]: changed(owner, (_,rows) => { const r=rows[0]; rows[0]={properties:r.properties,equipmentId:r.equipmentId,provenance:r.provenance}; }) });
+
+run('duplicate first65 proof Equipment ID=7', { [nextProof]: changed(nextProof, (_,r) => {r[1]=r[0];}) });
+run('first65 proof ID set or order mismatch', { [nextProof]: changed(nextProof, (_,r) => { [r[0],r[1]]=[r[1],r[0]]; }) });
+run('first65 proof ID set or order mismatch', { [nextProof]: changed(nextProof, (_,r) => r.pop()) });
+run('first65 frozen Rank mismatch for ID=7', { [nextProof]: changed(nextProof, (_,r) => {r[0].rawFields.Rank=3;}) });
+run('first65 frozen slot shape mismatch for ID=7', { [nextProof]: changed(nextProof, (_,r) => {delete r[0].rawFields.Property2_ID;}) });
+run('first65 frozen property literal mismatch for ID=7', { [nextProof]: changed(nextProof, (_,r) => {r[0].rawFields.Property1_Value++;}), [owner]: changed(owner,(_,r)=>{r[5].properties[0].maxValue++;}) });
+run('owner proof pointer mismatch for ID=7', { [owner]: changed(owner, (_,r) => {r[5].provenance=proof+'#/records/0';}) });
+run('owner ID set or order mismatch', { [owner]: changed(owner, (_,r) => {[r[4],r[5]]=[r[5],r[4]];}) });
+run('first65 proof schema mismatch', { [nextProof]: changed(nextProof,d=>{d.schemaVersion++;}) });
+run('first65 proof source pin mismatch', { [nextProof]: changed(nextProof,d=>{d.source.commit='0'.repeat(40);}) });
+run('duplicate owner Equipment ID=7', { [owner]: changed(owner,(_,r)=>{r[0]=r[5];}) });
+run('owner proof pointer mismatch for ID=7', { [owner]: changed(owner,(_,r)=>{r[5].provenance=nextProof+'#/records/1';}) });
+run('owner proof pointer mismatch for ID=6', { [owner]: changed(owner,(_,r)=>{r[0].provenance=nextProof+'#/records/0';}) });
+run('owner level-50 value mismatch for ID=7', { [owner]: changed(owner,(_,r)=>{r[5].properties[0].maxValue++;}) });
+run('owner property slot mismatch for ID=7', { [owner]: changed(owner,(_,r)=>{r[5].properties.reverse();}) });
+run('first65 frozen physical locator mismatch for ID=8', { [nextProof]: changed(nextProof,(_,r)=>{r[1].recordLocator='/6';}) });
+run('owner ID set or order mismatch', { [owner]: changed(owner,(_,r)=>{r[5].equipmentId=188;}) });
+run('first65 proof ID set or order mismatch', { [nextProof]: changed(nextProof,(_,r)=>{r[0].rawFields.ID=188;}) });
 console.log(`General SSR Equipment Lv50: PASS (${count} isolated CLI cases, 1 injected identity case)`);
