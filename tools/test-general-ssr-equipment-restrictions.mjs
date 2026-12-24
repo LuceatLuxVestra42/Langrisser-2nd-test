@@ -9,11 +9,12 @@ import { loadAndValidateGeneralSsrPublication } from './validate-general-ssr-equ
 const owner = 'canonical/general-ssr-equipment-restrictions.v1.json';
 const proof = 'evidence/source/equipment/general-ssr-equipment-restrictions-pilot.v1.json';
 const nextProof = 'evidence/source/equipment/general-ssr-equipment-restrictions-first65.v1.json';
+const lastProof = 'evidence/source/equipment/general-ssr-equipment-restrictions-second65.v1.json';
 const identity = 'canonical/general-ssr-equipment.v1.json';
 const decision = 'docs/decisions/general-ssr-equipment-publication.v1.json';
 const cli = resolve('tools/validate-general-ssr-equipment-restrictions.mjs');
 const prefix = 'General SSR Equipment restrictions validation failed: ';
-const inputs = [owner, proof, nextProof, identity, decision, 'canonical/general-ssr-equipment-localizations-ko.v1.json',
+const inputs = [owner, proof, nextProof, lastProof, identity, decision, 'canonical/general-ssr-equipment-localizations-ko.v1.json',
   'evidence/source/equipment/general-ssr-equipment-population-contract.v1.json',
   'evidence/source/equipment/general-ssr-equipment-population.v1.json', 'evidence/localization/general-ssr-equipment-ko.v1.json'];
 const originals = new Map(inputs.map(path => [path, readFileSync(path)]));
@@ -21,7 +22,7 @@ const read = path => JSON.parse(originals.get(path));
 const { approvedPublicIds } = await loadAndValidateGeneralSsrPublication();
 const wrongPopulation = read(identity);
 wrongPopulation.records.find(r => r.id === 6).population = 'EXCLUSIVE';
-assert.throws(() => validateGeneralSsrEquipmentRestrictions(read(owner), read(proof), read(nextProof), wrongPopulation, approvedPublicIds),
+assert.throws(() => validateGeneralSsrEquipmentRestrictions(read(owner), read(proof), read(nextProof), read(lastProof), wrongPopulation, approvedPublicIds),
   { message: prefix + 'owner identity mismatch for ID=6' });
 
 let count = 0;
@@ -38,7 +39,7 @@ function run(reason, changes = {}, errorPrefix = prefix) {
     const result = spawnSync(process.execPath, [cli], { cwd, encoding: 'utf8' });
     assert.ifError(result.error);
     assert.equal(result.status, reason ? 1 : 0, reason || result.stderr);
-    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment restrictions: PASS (70 records)\n');
+    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment restrictions: PASS (135 records)\n');
     assert.equal(result.stderr, reason ? errorPrefix + reason + '\n' : '');
     count++;
   } finally {
@@ -80,7 +81,7 @@ raw(0, 'proof schema mismatch', r => { r.Label = 1; });
 run('owner JSON invalid', { [owner]: '{', [proof]: null });
 run('proof source pin mismatch', { [proof]: changed(proof, doc => { doc.sources.job.commit = '0'.repeat(40); }) });
 run('proof bytes mismatch', { [proof]: originals.get(proof) + '\n', [owner]: originals.get(owner) + '\n' });
-changeOwner('owner ID set or order mismatch', rows => { rows[4].equipmentId = 188; });
+changeOwner('owner ID set or order mismatch', rows => { rows[4].equipmentId = 492; });
 changeProof('equipment physical locator mismatch for ID=115', rows => { rows[4].recordLocator = '/133'; });
 raw(4, 'equipment Rank mismatch for ID=115', r => { r.Rank = 3; });
 for (const key of ['ArmyIds', 'JobIds']) {
@@ -152,6 +153,35 @@ changeOwner('owner ID set or order mismatch', r => { [r[4],r[5]]=[r[5],r[4]]; })
 changeOwner('owner proof pointer mismatch for ID=7', r => { r[5].provenance=proof+'#/records/0'; });
 changeOwner('owner proof pointer mismatch for ID=6', r => { r[0].provenance=nextProof+'#/records/0'; });
 changeOwner('pilot owner restoration mismatch', r => { const x=r[0]; r[0]={mode:x.mode,equipmentId:x.equipmentId,generalArmyIds:x.generalArmyIds,specialJobIds:x.specialJobIds,redundantJobIdsCount:x.redundantJobIdsCount,provenance:x.provenance}; });
+
+run('second65 proof file missing', { [lastProof]: null });
+run('second65 proof JSON invalid', { [lastProof]: '{' });
+run('second65 proof schema mismatch', { [lastProof]: changed(lastProof, d => { d.schemaVersion++; }) });
+run('second65 proof source pin mismatch', { [lastProof]: changed(lastProof, d => { d.sources.job.commit = '0'.repeat(40); }) });
+run('second65 proof dependency proofs pin mismatch', { [lastProof]: changed(lastProof, d => d.dependencyProofs.reverse()) });
+run('second65 proof dependency proofs pin mismatch', { [lastProof]: changed(lastProof, d => { d.dependencyProofs[1].path='wrong'; }) });
+run('second65 proof dependency proofs pin mismatch', { [lastProof]: changed(lastProof, d => { d.dependencyProofs[0].sha256='0'.repeat(64); }) });
+run('second65 proof bytes mismatch', { [lastProof]: originals.get(lastProof) + '\n' });
+run('duplicate second65 proof Equipment ID=188', { [lastProof]: changed(lastProof, (_,r) => { r[1]=r[0]; }) });
+run('second65 proof Equipment ID set or order mismatch', { [lastProof]: changed(lastProof, (_,r) => { [r[0],r[1]]=[r[1],r[0]]; }) });
+run('second65 proof Equipment ID set or order mismatch', { [lastProof]: changed(lastProof, (_,r) => r.pop()) });
+run('second65 equipment physical locator mismatch for ID=188', { [lastProof]: changed(lastProof, (_,r) => { r[0].recordLocator='/187'; }) });
+run('second65 equipment physical locator mismatch for ID=189', { [lastProof]: changed(lastProof, (_,r) => { r[1].recordLocator='/186'; }) });
+run('second65 equipment Rank mismatch for ID=188', { [lastProof]: changed(lastProof, (_,r) => { r[0].rawFields.Rank=3; }) });
+run('second65 equipment restriction field shape mismatch for ID=263', { [lastProof]: changed(lastProof, (_,r) => { delete r.find(x=>x.rawFields.ID===263).rawFields.JobIds; }) });
+run('second65 equipment restriction literal mismatch for ID=188', { [lastProof]: changed(lastProof, (_,r) => r[0].rawFields.JobIds.reverse()), [owner]: changed(owner,(_,r)=>r[70].specialJobIds.reverse()) });
+run('second65 Job dependency ID set or order mismatch', { [lastProof]: changed(lastProof,d=>d.jobs.push(read(proof).jobs[0])) });
+run('second65 Army dependency ID set or order mismatch', { [lastProof]: changed(lastProof,d=>d.armies.push(read(proof).armies[0])) });
+changeOwner('owner ID set or order mismatch', r => { r[4].equipmentId=599; });
+changeOwner('duplicate owner Equipment ID=188', r => { r[5]=r[70]; });
+changeOwner('owner ID set or order mismatch', r => { [r[69],r[70]]=[r[70],r[69]]; });
+changeOwner('owner proof pointer mismatch for ID=188', r => { r[70].provenance=nextProof+'#/records/0'; });
+changeOwner('owner proof pointer mismatch for ID=7', r => { r[5].provenance=lastProof+'#/records/0'; });
+changeOwner('first65 owner restoration mismatch', r => { const x=r[5]; r[5]={mode:x.mode,equipmentId:x.equipmentId,generalArmyIds:x.generalArmyIds,specialJobIds:x.specialJobIds,redundantJobIdsCount:x.redundantJobIdsCount,provenance:x.provenance}; });
+assert.deepEqual(read(owner).records.find(r=>r.equipmentId===263).specialJobIds, []);
+assert.equal(read(owner).records.find(r=>r.equipmentId===263).redundantJobIdsCount,3);
+assert.deepEqual(read(owner).records.find(r=>r.equipmentId===270).specialJobIds,[1204,1207,1220]);
+assert.equal(read(owner).records.find(r=>r.equipmentId===270).redundantJobIdsCount,0);
 // Synthetic logic-only example: repeated IDs and mixed redundant/special jobs.
 assert.deepEqual(projectRestrictionDisplay(
   { ArmyIds: [6, 2, 6], JobIds: [13, 11, 13, 12, 11] },
