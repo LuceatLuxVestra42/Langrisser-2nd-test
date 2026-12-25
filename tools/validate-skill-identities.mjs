@@ -178,6 +178,7 @@ async function validateHero15OrdinarySkillCooldowns(root) {
     evidenceFile: hero15CooldownEvidencePath,
     rawField: 'CDText', ownerField: 'cdText', claim: 'CD', sourceTexts,
   });
+  return canonical;
 }
 
 async function validateHero15OrdinarySkillDistances(root) {
@@ -193,6 +194,7 @@ async function validateHero15OrdinarySkillDistances(root) {
     evidenceFile: hero15DistanceEvidencePath,
     rawField: 'DistanceText', ownerField: 'distanceText', claim: 'DISTANCE', sourceTexts,
   });
+  return canonical;
 }
 
 export function validateHero15OrdinarySkillAreas(evidence, canonical) {
@@ -277,6 +279,7 @@ async function checkAcquisitionEndpoints(root) {
       && endpoint?.ID === skillId && endpoint.recordIndex === index,
     'ENDPOINT', `Acquisition endpoint mismatch for ${skillId}`);
   }
+  return { acquisitions: owner, endpoints: proof };
 }
 
 async function checkExistingCosts(root, owner) {
@@ -298,7 +301,8 @@ async function checkExistingCosts(root, owner) {
         skillId, ownerReference: `${hero15CostCanonicalPath}#/records/${index}/skillCost`,
       });
   }), 'REUSE', 'Reused cost references mismatch');
-  return [...acquiredSkillFacts.keys()].filter(id => !reused.some(([skillId]) => skillId === id));
+  const ids = [...acquiredSkillFacts.keys()].filter(id => !reused.some(([skillId]) => skillId === id));
+  return { ids, hero16 };
 }
 
 async function validateAcquiredSkillCosts(root) {
@@ -334,8 +338,8 @@ async function validateAcquiredSkillCosts(root) {
     bytes: sourcePin.sizeBytes, sha256: sourcePin.sha256, gitBlob: sourcePin.gitBlobSha1,
   }), 'SOURCE', 'Frozen source pin mismatch');
 
-  await checkAcquisitionEndpoints(root);
-  const ids = await checkExistingCosts(root, owner);
+  const bindings = await checkAcquisitionEndpoints(root);
+  const { ids, hero16 } = await checkExistingCosts(root, owner);
   costCheck(isDeepStrictEqual(owner.records.map(row => row.skillId), ids), 'SET', 'New owner ID set or order mismatch');
   costCheck(isDeepStrictEqual(proof.records.map(row => row.rawRecord.ID), ids), 'SET', 'Proof ID set or order mismatch');
   for (const { sourceRecordIndex, fieldLocator, rawRecord: { ID, SkillCost } } of proof.records) {
@@ -359,6 +363,7 @@ async function validateAcquiredSkillCosts(root) {
   await validateSecond65(root, secondOwner, secondBytes);
   await validateThird65(root, thirdOwner, thirdBytes);
   await validateFinal65(root, fullOwner, rawOwnerBytes);
+  return { ...bindings, hero16 };
 }
 
 const PILOT_SCOPE = "NORMAL job-level acquired ordinary SkillCost pilot, Heroes 3–7";
@@ -479,6 +484,162 @@ async function validateFinal65(root, owner, ownerBytes) {
  costCheck(costHash(JSON.stringify(proof.records))==='44e486f44af2f792786ef5bb0f1898581dfe05c1a830cd84ee2cf8221b336555','FINAL_VALUE','Final65 ordered proof records digest mismatch');
  for(const [i,r] of owner.records.slice(529).entries()){costCheck(r.skillCost===proof.records[i].rawRecord.SkillCost,'FINAL_CANONICAL',`Canonical SkillCost mismatch for ${r.skillId}`);costCheck(r.provenance===`${FINAL_PROOF}#/records/${i}/rawRecord/SkillCost`,'FINAL_CANONICAL',`Proof pointer mismatch for ${r.skillId}`);}
  costCheck(costHash(bytes)==='cc573ec1b07d7ce053ff726f74523ec0bed919c79306266e9553817ddd519c13','FINAL_BYTES','Final65 proof bytes mismatch');costCheck(costHash(ownerBytes)==='d5a81f8f5a536b015a291cb346d8e1b03e6c2ed6144dd631dc927a85a3438f34','FINAL_BYTES','Owner bytes mismatch');
+}
+
+const geometryOwner = 'canonical/ordinary-acquired-skill-geometry-internal.v1.json';
+const geometryProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-3-7.v1.json';
+const geometryFields = ['CDText', 'DistanceText', 'RangeText'];
+// Frozen SkillInfo ID -> physical row, acquisition endpoint ordinal, then the three native strings.
+const geometryFacts = new Map([
+  [5003, [1768, 0, "-", "-", "-"]],
+  [5007, [1772, 1, "-", "-", "-"]],
+  [5015, [1779, 2, "-", "-", "-"]],
+  [5020, [1783, 3, "-", "-", "-"]],
+  [5023, [1786, 4, "-", "-", "-"]],
+  [5093, [1792, 5, "-", "-", "-"]],
+  [6003, [1799, 6, "1回合", "3格", "单体"]],
+  [6004, [1800, 7, "1回合", "3格", "单体"]],
+  [6005, [1801, 8, "1回合", "3格", "单体"]],
+  [6006, [1802, 9, "1回合", "2格", "3格"]],
+  [6009, [1805, 10, "-", "-", "-"]],
+  [10102, [1807, 11, "2回合", "自身", "单体"]],
+  [10113, [1816, 12, "2回合", "1格", "单体"]],
+  [10204, [1824, 13, "-", "-", "-"]],
+  [10206, [1826, 14, "3回合", "1格", "单体"]],
+  [10207, [1828, 15, "-", "-", "-"]],
+  [10209, [1830, 16, "-", "-", "-"]],
+  [10211, [1832, 17, "-", "-", "-"]],
+  [10224, [1839, 18, "-", "-", "-"]],
+  [10225, [1840, 19, "2回合", "自身", "单体"]],
+  [10301, [1841, 20, "2回合", "1格", "单体"]],
+  [10302, [1843, 21, "5回合", "1格", "单体"]],
+  [10314, [1853, 22, "-", "-", "-"]],
+  [10324, [1857, 23, "2回合", "1格", "单体"]],
+  [10328, [1860, 24, "4回合", "自身", "单体"]],
+  [10708, [1897, 25, "3回合", "3格", "3格"]],
+  [10802, [1914, 26, "1回合", "3格", "3格"]],
+  [10803, [1915, 27, "2回合", "3格", "3格"]],
+  [10804, [1916, 28, "2回合", "3格", "3格"]],
+  [10808, [1923, 29, "2回合", "2格", "单体"]],
+  [10811, [1926, 30, "1回合", "2格", "单体"]],
+  [10815, [1931, 31, "3回合", "自身", "2格"]],
+  [10838, [1947, 32, "-", "-", "-"]],
+  [10840, [1948, 33, "5回合", "3格", "3格"]],
+  [11749, [1991, 34, "-", "-", "-"]],
+  [11807, [3281, 37, "3回合", "自身", "全场"]],
+  [11811, [3282, 38, "3回合", "自身", "全场"]],
+  [11817, [3286, 39, "3回合", "自身", "全场"]],
+  [12046, [2089, 35, "5回合", "5格", "直线"]],
+  [12047, [2090, 36, "-", "-", "-"]],
+]);
+
+function geometryCheck(condition, code, reason) {
+  if (!condition) throw new Error(`[ACQUIRED_GEOMETRY_${code}] ${reason}`);
+}
+
+async function readGeometry(root, path, role) {
+  let bytes;
+  try {
+    bytes = await readFile(resolve(root, path));
+  } catch (error) {
+    geometryCheck(error.code !== 'ENOENT', 'LOAD', `Geometry ${role} file missing`);
+    throw error;
+  }
+  try {
+    return { bytes, value: JSON.parse(bytes.toString('utf8')) };
+  } catch {
+    throw new Error(`[ACQUIRED_GEOMETRY_LOAD] Geometry ${role} JSON invalid`);
+  }
+}
+
+export function validateGeometryAcquisitions(acquisitions, endpoints) {
+  const rows = acquisitions.records.filter(row => [3, 4, 5, 6, 7].includes(row.heroId));
+  const tuples = rows.map(({ heroId, skillId, jobConnectionId, jobId, jobLevelId }) =>
+    [heroId, skillId, jobConnectionId, jobId, jobLevelId]);
+  geometryCheck(rows.every(row => row.referenceKind === 'JOB_LEVEL_SKILL_ACQUISITION'
+    && row.sourceField === 'ConfigDataJobLevelInfo.GotSkill_ID' && row.endpointNamespace === 'ConfigDataSkillInfo.ID')
+    && costHash(JSON.stringify(tuples)) === 'f5f694050ea877cf861ee413bd242934778261723bc2edb1bf07df93db7b1a6b',
+  'RELATION', 'Approved geometry acquisition projection mismatch');
+  for (const { skillId, provenance } of rows) {
+    const [index, ordinal] = geometryFacts.get(skillId);
+    const endpoint = endpoints.skills?.[ordinal];
+    geometryCheck(provenance?.endpoint === `${acquisitionProof}#/skills/${ordinal}/ID`
+      && endpoint?.ID === skillId && endpoint.recordIndex === index,
+    'ENDPOINT', `Acquisition endpoint mismatch for ${skillId}`);
+  }
+}
+
+function checkGeometryOwnership(owner, { cooldowns, distances, areas, hero16 }) {
+  const fields = [
+    [hero15CooldownCanonicalPath, cooldowns, 'cdText'],
+    [hero15DistanceCanonicalPath, distances, 'distanceText'],
+    [hero15AreaCanonicalPath, areas, 'rangeText'],
+  ];
+  const owned = new Set([...hero16.records, ...fields.flatMap(([, doc]) => doc.records)].map(row => row.skillId));
+  for (const { skillId } of owner.records) {
+    geometryCheck(!owned.has(skillId), 'OWNER_CONFLICT', `Existing geometry owner for ${skillId}`);
+  }
+  // Each reference must resolve directly to the corresponding field on its authenticated Hero 15 row.
+  const reused = [[6009, 7], [10804, 5]];
+  geometryCheck(owner.reused.length === reused.length && reused.every(([skillId, index], i) => {
+    const refs = {};
+    if (hero16.records.some(row => row.skillId === skillId)) return false;
+    for (const [j, [path, doc, key]] of fields.entries()) {
+      const row = doc.records[index];
+      if (row?.skillId !== skillId || row[key] !== geometryFacts.get(skillId)[2 + j]) return false;
+      refs[geometryFields[j]] = `${path}#/records/${index}/${key}`;
+    }
+    return isDeepStrictEqual(owner.reused[i], { skillId, ownerReferences: refs });
+  }), 'REUSE', 'Reused geometry references mismatch');
+  return [...geometryFacts.keys()].filter(id => !reused.some(([skillId]) => skillId === id));
+}
+
+async function validateAcquiredGeometry(root, inputs) {
+  const { value: owner, bytes: ownerBytes } = await readGeometry(root, geometryOwner, 'owner');
+  const { value: proof, bytes: proofBytes } = await readGeometry(root, geometryProof, 'proof');
+  geometryCheck(hasCostKeys(owner, ['schemaVersion', 'scope', 'records', 'reused']) && owner.schemaVersion === 1
+    && owner.scope === 'NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot, Heroes 3–7'
+    && Array.isArray(owner.reused) && Array.isArray(owner.records)
+    && owner.records.every(row => hasCostKeys(row, ['skillId', ...geometryFields, 'provenance'])),
+  'SCHEMA', 'Geometry owner scope or schema mismatch');
+  geometryCheck(hasCostKeys(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
+    && Array.isArray(proof.records)
+    && proof.records.every(row => hasCostKeys(row, ['sourceRecordIndex', 'fieldLocators', 'rawRecord'])
+      && hasCostKeys(row.fieldLocators, geometryFields) && hasCostKeys(row.rawRecord, ['ID', ...geometryFields])),
+  'SCHEMA', 'Geometry proof schema mismatch');
+  geometryCheck(isDeepStrictEqual(proof.source, {
+    repository: sourcePin.repository, ref: sourcePin.commit, path: sourcePin.path,
+    bytes: sourcePin.sizeBytes, sha256: sourcePin.sha256, gitBlob: sourcePin.gitBlobSha1,
+  }), 'SOURCE', 'Frozen source pin mismatch');
+
+  validateGeometryAcquisitions(inputs.acquisitions, inputs.endpoints);
+  const ids = checkGeometryOwnership(owner, inputs);
+  geometryCheck(isDeepStrictEqual(owner.records.map(row => row.skillId), ids),
+    'SET', 'Geometry owner ID set or order mismatch');
+  geometryCheck(isDeepStrictEqual(proof.records.map(row => row.rawRecord.ID), ids),
+    'SET', 'Geometry proof ID set or order mismatch');
+  for (const { sourceRecordIndex, fieldLocators, rawRecord } of proof.records) {
+    const [index, , ...values] = geometryFacts.get(rawRecord.ID);
+    geometryCheck(sourceRecordIndex === index && geometryFields.every(key => fieldLocators[key] === `/${index}/${key}`),
+      'LOCATOR', `Physical source locator mismatch for ${rawRecord.ID}`);
+    for (const [j, key] of geometryFields.entries()) {
+      geometryCheck(rawRecord[key] === values[j], 'VALUE', `Frozen ${key} mismatch for ${rawRecord.ID}`);
+    }
+  }
+  geometryCheck(costHash(JSON.stringify(proof.records)) === '98b438af7bc4245047941df1dbe13c5be90fab5e0b75fd445f0d0b38e6e24919',
+    'VALUE', 'Ordered geometry proof records digest mismatch');
+  for (const [i, row] of owner.records.entries()) {
+    for (const key of geometryFields) {
+      geometryCheck(row[key] === proof.records[i].rawRecord[key],
+        'CANONICAL', `Canonical ${key} mismatch for ${row.skillId}`);
+    }
+    geometryCheck(row.provenance === `${geometryProof}#/records/${i}/rawRecord`,
+      'CANONICAL', `Proof pointer mismatch for ${row.skillId}`);
+  }
+  geometryCheck(costHash(proofBytes) === '5bb6bdc77929bb27721b97b4db721f953367d362799ea1e60a2f032566895ea7',
+    'BYTES', 'Geometry proof bytes mismatch');
+  geometryCheck(costHash(ownerBytes) === '5305e40d0110a6a18668d68b4e1b2080a0f084b96315970c04f536cd5e7b565b',
+    'BYTES', 'Geometry owner bytes mismatch');
 }
 
 export async function validateSkillIdentities(root = process.cwd()) {
@@ -935,8 +1096,8 @@ export async function validateSkillIdentities(root = process.cwd()) {
   check(isDeepStrictEqual(talent.records.map(row=>[row.heroId,row.star,row.skillId]),expectedTalentRows),
     'TALENT_PARITY','All 12 prior Talent references must remain unchanged');
   await validateHero15OrdinarySkillCosts(root);
-  await validateHero15OrdinarySkillCooldowns(root);
-  await validateHero15OrdinarySkillDistances(root);
+  const cooldowns = await validateHero15OrdinarySkillCooldowns(root);
+  const distances = await validateHero15OrdinarySkillDistances(root);
   const [areaEvidence, areas] = await Promise.all([
     readJson(root, hero15AreaEvidencePath), readJson(root, hero15AreaCanonicalPath),
   ]);
@@ -945,7 +1106,8 @@ export async function validateSkillIdentities(root = process.cwd()) {
     readJson(root, hero15TypeEvidencePath), readJson(root, hero15TypeCanonicalPath),
   ]);
   validateHero15OrdinarySkillTypes(typeEvidence, types);
-  await validateAcquiredSkillCosts(root);
+  const bindings = await validateAcquiredSkillCosts(root);
+  await validateAcquiredGeometry(root, { ...bindings, cooldowns, distances, areas });
   console.log(`Skill identity validation: PASS (records=${canonical.records.length}; priorPopulationPreserved=108; Hero15CentralDiscipline=1; Hero15Awakening=1; Hero15Fetter=54; Hero15HeartFetter=1; Hero15HeartFetterLv10=1; Hero15Talent=4; Hero15General=9; TalentReferences=17; SoldierSkills=30; ID/Name/Desc only)`);
   console.log('Hero 15 ordinary SkillCost validation: PASS (9 exact source-native rows)');
   console.log('Hero 15 ordinary CDText validation: PASS (9 exact source-native strings)');
@@ -957,6 +1119,7 @@ export async function validateSkillIdentities(root = process.cwd()) {
   console.log('NORMAL acquired SkillCost second65: PASS (477 relations; 169 new; 119 reused IDs)');
   console.log('NORMAL acquired SkillCost third65: PASS (461 relations; 132 new; 120 reused IDs)');
   console.log('NORMAL acquired SkillCost final65: PASS (421 relations; 132 new; 100 reused IDs; total 265 Heroes; 1895 relations)');
+  console.log('NORMAL acquired Skill geometry: PASS (40 relations; 38 new IDs; 114 new literals; 2 reused IDs)');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-skill-identities.mjs')) {

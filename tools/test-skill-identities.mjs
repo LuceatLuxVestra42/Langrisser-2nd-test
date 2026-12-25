@@ -1,3 +1,4 @@
+import { validateGeometryAcquisitions } from './validate-skill-identities.mjs';
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -22,7 +23,10 @@ const acquiredOwner = 'canonical/ordinary-acquired-skill-costs-internal.v1.json'
 const acquiredProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-3-7.v1.json';
 const acquisitionOwner = 'canonical/hero-job-level-skill-acquisition-references-internal.v1.json';
 const acquisitionProof = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json';
+const geometryOwner = 'canonical/ordinary-acquired-skill-geometry-internal.v1.json';
+const geometryProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-3-7.v1.json';
 const paths = [
+  geometryOwner, geometryProof,
   acquiredOwner, acquiredProof, acquisitionOwner, acquisitionProof,
   "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-final65.v1.json",
   "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-99269-99287.v1.json",
@@ -287,8 +291,137 @@ async function testFinal65(){
  ];assert.equal(cases.length,22);let count=0;for(const [reason,mutations] of cases){const changed=[];try{for(const [key,fn] of Object.entries(mutations)){const path=join(repo,paths[key]),original=await readFile(path,'utf8'),next=fn(original);changed.push([path,original]);if(next===null)await rm(path);else await writeFile(path,next)}const result=run();assert.equal(result.status,1,reason);assert.equal(result.stderr.split('\n').find(x=>x.startsWith('Error: ')),'Error: '+reason);count++}finally{for(const [path,original] of changed)await writeFile(path,original)}}assert.equal(count,22);console.log(`NORMAL acquired SkillCost final65 tests: PASS (${count} negative cases)`);
 }
 
+async function testAcquiredGeometry() {
+  const edit = mutate => original => {
+    const doc = JSON.parse(original);
+    mutate(doc);
+    return JSON.stringify(doc, null, 2) + '\n';
+  };
+  const raw = (proof, id) => proof.records.find(row => row.rawRecord.ID === id);
+  const owned = (owner, id) => owner.records.find(row => row.skillId === id);
+  const literal = (id, key, value) => edit(doc => { raw(doc, id).rawRecord[key] = value; });
+  const canonical = (id, key, value) => edit(doc => { owned(doc, id)[key] = value; });
+  const appendLF = original => original + '\n';
+  const cases = [
+    ['01', '[ACQUIRED_GEOMETRY_LOAD] Geometry owner file missing', { owner: () => null }],
+    ['02', '[ACQUIRED_GEOMETRY_LOAD] Geometry proof JSON invalid', { proof: () => '{' }],
+    ['03', '[ACQUIRED_GEOMETRY_SCHEMA] Geometry owner scope or schema mismatch', {
+      owner: edit(doc => { doc.scope += ' changed'; }),
+    }],
+    ['04', '[ACQUIRED_GEOMETRY_SCHEMA] Geometry proof schema mismatch', {
+      proof: edit(doc => { doc.records[0].rawRecord.extra = true; }),
+    }],
+    ['05', '[ACQUIRED_GEOMETRY_SOURCE] Frozen source pin mismatch', {
+      proof: edit(doc => { doc.source.ref = 'main'; }),
+    }],
+    // The cost stage authenticates these same inputs first in the CLI.
+    ['06', '[ACQUIRED_GEOMETRY_RELATION] Approved geometry acquisition projection mismatch', {
+      pure: relations => {
+        const row = relations.records.find(r => r.heroId === 3 && r.skillId === 10113);
+        assert.equal(row.jobLevelId, 312);
+        row.jobLevelId = 322;
+      },
+    }],
+    ['07', '[ACQUIRED_GEOMETRY_ENDPOINT] Acquisition endpoint mismatch for 10113', {
+      pure: (_, endpoints) => { endpoints.skills.find(r => r.ID === 10113).recordIndex = 1841; },
+    }],
+    ['08', '[ACQUIRED_GEOMETRY_OWNER_CONFLICT] Existing geometry owner for 6009', {
+      owner: edit(doc => { doc.records[0].skillId = 6009; }),
+    }],
+    ['09', '[ACQUIRED_GEOMETRY_REUSE] Reused geometry references mismatch', {
+      owner: edit(doc => {
+        const refs = doc.reused[0].ownerReferences;
+        refs.DistanceText = refs.CDText;
+      }),
+    }],
+    ['10', '[ACQUIRED_GEOMETRY_REUSE] Reused geometry references mismatch', {
+      owner: edit(doc => { doc.reused[1].CDText = '2回合'; }),
+    }],
+    ['11', '[ACQUIRED_GEOMETRY_SET] Geometry owner ID set or order mismatch', {
+      owner: edit(({ records }) => { [records[0], records[1]] = [records[1], records[0]]; }),
+    }],
+    ['12', '[ACQUIRED_GEOMETRY_SET] Geometry proof ID set or order mismatch', {
+      proof: edit(doc => doc.records.pop()),
+    }],
+    ['13', '[ACQUIRED_GEOMETRY_LOCATOR] Physical source locator mismatch for 6004', {
+      proof: edit(doc => {
+        const row = raw(doc, 6004);
+        row.sourceRecordIndex = 1801;
+        row.fieldLocators = raw(doc, 6005).fieldLocators;
+      }),
+    }],
+    ['14', '[ACQUIRED_GEOMETRY_VALUE] Frozen CDText mismatch for 10113', { proof: literal(10113, 'CDText', '3回合') }],
+    ['15', '[ACQUIRED_GEOMETRY_VALUE] Frozen DistanceText mismatch for 10113', { proof: literal(10113, 'DistanceText', '2格') }],
+    ['16', '[ACQUIRED_GEOMETRY_VALUE] Frozen RangeText mismatch for 10113', { proof: literal(10113, 'RangeText', '全场') }],
+    ['17', '[ACQUIRED_GEOMETRY_VALUE] Frozen CDText mismatch for 5015', {
+      proof: literal(5015, 'CDText', ''), owner: canonical(5015, 'CDText', ''),
+    }],
+    ['18', '[ACQUIRED_GEOMETRY_VALUE] Frozen RangeText mismatch for 5015', {
+      proof: literal(5015, 'RangeText', 0), owner: canonical(5015, 'RangeText', 0),
+    }],
+    ['19', '[ACQUIRED_GEOMETRY_CANONICAL] Canonical DistanceText mismatch for 10113', {
+      owner: canonical(10113, 'DistanceText', '2格'),
+    }],
+    ['20', '[ACQUIRED_GEOMETRY_CANONICAL] Proof pointer mismatch for 10113', {
+      owner: edit(doc => { owned(doc, 10113).provenance = owned(doc, 10301).provenance; }),
+    }],
+    ['21', '[ACQUIRED_GEOMETRY_BYTES] Geometry proof bytes mismatch', { proof: appendLF, owner: appendLF }],
+    ['22', '[ACQUIRED_GEOMETRY_BYTES] Geometry owner bytes mismatch', { owner: appendLF }],
+    ['23', '[ACQUIRED_GEOMETRY_VALUE] Ordered geometry proof records digest mismatch', {
+      proof: edit(doc => {
+        const record = raw(doc, 10113).rawRecord;
+        const { ID } = record;
+        delete record.ID;
+        record.ID = ID;
+      }),
+    }],
+    ['24', '[ACQUIRED_GEOMETRY_SET] Geometry owner ID set or order mismatch', {
+      owner: edit(doc => { doc.records[1].skillId = doc.records[0].skillId; }),
+    }],
+  ];
+  assert.equal(cases.length, 24);
+  const files = { owner: geometryOwner, proof: geometryProof };
+  let directCount = 0;
+  let pureCount = 0;
+  for (const [number, expected, mutations] of cases) {
+    assert.equal(number, String(directCount + pureCount + 1).padStart(2, '0'));
+    if (mutations.pure) {
+      const relations = JSON.parse(await readFile(join(repo, acquisitionOwner), 'utf8'));
+      const endpoints = JSON.parse(await readFile(join(repo, acquisitionProof), 'utf8'));
+      mutations.pure(relations, endpoints);
+      assert.throws(() => validateGeometryAcquisitions(relations, endpoints), { message: expected }, number);
+      pureCount++;
+      continue;
+    }
+    const changed = [];
+    try {
+      for (const [key, mutate] of Object.entries(mutations)) {
+        const file = join(repo, files[key]);
+        const original = await readFile(file, 'utf8');
+        const next = mutate(original);
+        assert.notEqual(next, original, number);
+        changed.push([file, original]);
+        if (next === null) await rm(file);
+        else await writeFile(file, next);
+      }
+      const result = run();
+      assert.equal(result.status, 1, number);
+      assert.equal(result.stderr.split('\n').find(line => line.startsWith('Error: ')), 'Error: ' + expected, number);
+      directCount++;
+    } finally {
+      for (const [file, original] of changed) await writeFile(file, original);
+    }
+  }
+  assert.equal(directCount, 22);
+  assert.equal(pureCount, 2);
+  assert.equal(directCount + pureCount, 24);
+  console.log(`NORMAL acquired Skill geometry tests: PASS (${directCount} CLI negatives; ${pureCount} pure negatives)`);
+}
+
 try {
   const baseline = run();
+  assert.deepEqual(baseline.stdout.split('\n').filter(line => line.startsWith('NORMAL acquired Skill geometry:')),
+    ['NORMAL acquired Skill geometry: PASS (40 relations; 38 new IDs; 114 new literals; 2 reused IDs)']);
   assertPass(baseline, 'normal 124-record fixture');
   assert.ok(baseline.stdout.includes('NORMAL acquired SkillCost final65: PASS (421 relations; 132 new; 100 reused IDs; total 265 Heroes; 1895 relations)\n'));
   assert.equal(baseline.stderr, '');
@@ -569,6 +702,7 @@ try {
   await testThird65();
   await writeFile(join(repo, acquiredOwner), full);
   await testFinal65();
+  await testAcquiredGeometry();
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
