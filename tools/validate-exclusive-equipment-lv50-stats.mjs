@@ -11,6 +11,9 @@ const scope = 'Internal Exclusive Equipment level-50 numeric stats pilot';
 const firstScope = 'Internal Exclusive Equipment level-50 numeric stats pilot and first batch';
 const firstPath = 'evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json';
 const first = [[277, "/234"], [278, "/235"], [279, "/236"], [280, "/237"], [281, "/238"], [286, "/243"], [287, "/244"], [292, "/249"], [293, "/250"], [294, "/251"], [295, "/252"], [296, "/253"], [297, "/254"], [298, "/255"], [403, "/260"], [404, "/261"], [405, "/262"], [406, "/263"], [411, "/268"], [412, "/269"], [413, "/270"], [414, "/271"], [415, "/272"], [416, "/273"], [417, "/274"], [418, "/275"], [423, "/280"], [424, "/281"], [425, "/282"], [426, "/283"], [427, "/284"], [428, "/285"], [429, "/286"], [434, "/291"], [435, "/292"], [436, "/293"], [437, "/294"], [438, "/295"], [439, "/296"], [440, "/297"], [441, "/298"], [446, "/303"], [447, "/304"], [448, "/305"], [449, "/306"], [450, "/307"], [451, "/308"], [452, "/309"], [453, "/310"], [454, "/311"], [455, "/312"], [460, "/317"], [461, "/318"], [462, "/319"], [463, "/320"], [464, "/321"], [465, "/322"], [466, "/323"], [467, "/324"], [472, "/329"], [473, "/330"], [474, "/331"], [475, "/332"], [476, "/333"], [477, "/334"]];
+const secondScope = 'Internal Exclusive Equipment level-50 numeric stats pilot and two batches';
+const secondPath = 'evidence/source/equipment/exclusive-equipment-lv50-stats-second65.v1.json';
+const second = [[478, "/335"], [479, "/336"], [484, "/341"], [485, "/342"], [486, "/343"], [487, "/344"], [488, "/345"], [489, "/346"], [490, "/347"], [495, "/352"], [496, "/353"], [497, "/354"], [498, "/355"], [499, "/356"], [500, "/357"], [501, "/358"], [502, "/359"], [507, "/364"], [508, "/365"], [509, "/366"], [510, "/367"], [511, "/368"], [512, "/369"], [513, "/370"], [514, "/371"], [519, "/376"], [520, "/377"], [521, "/378"], [522, "/379"], [523, "/380"], [524, "/381"], [525, "/382"], [526, "/383"], [531, "/388"], [532, "/389"], [533, "/390"], [534, "/391"], [535, "/392"], [536, "/393"], [537, "/394"], [538, "/395"], [539, "/396"], [540, "/397"], [545, "/402"], [546, "/403"], [547, "/404"], [548, "/405"], [549, "/406"], [550, "/407"], [551, "/408"], [552, "/409"], [557, "/414"], [558, "/415"], [559, "/416"], [560, "/417"], [561, "/418"], [562, "/419"], [567, "/424"], [568, "/425"], [569, "/426"], [570, "/427"], [571, "/428"], [572, "/429"], [573, "/430"], [578, "/435"]];
 const sources = {
   equipment: {
     repository: 'LuceatLuxVestra42/langrisser-future-guide',
@@ -127,7 +130,9 @@ export async function loadAndValidateExclusiveEquipmentLv50Stats(root) {
   const owner = await load(resolve(root, ownerPath), 'owner');
   const proof = await load(resolve(root, proofPath), 'proof');
   const approved = new Set(canonical.records.map(row => row.equipmentId));
-  const full = owner.data;
+  const whole = owner.data;
+  const isSecond = whole && !Array.isArray(whole) && whole.scope === secondScope;
+  const full = isSecond ? {...whole, scope:firstScope, records:Array.isArray(whole.records) ? whole.records.slice(0,70) : whole.records} : whole;
   const isFirst = full && !Array.isArray(full) && full.scope === firstScope;
   const previous = isFirst ? { ...full, scope, records: Array.isArray(full.records) ? full.records.slice(0, 5) : full.records } : full;
   validatePilot(previous, proof.data, approved);
@@ -159,8 +164,23 @@ export async function loadAndValidateExclusiveEquipmentLv50Stats(root) {
     check(row.provenance===firstPath+'#/records/'+i,'first65 owner proof pointer mismatch for ID='+row.equipmentId);
   }
   check(sha256(next.bytes)==='d9ceb0146f00c9e5c1e3aaf6b386453a2b672cdc2703ff222f8c1f2a434b1349','first65 proof bytes mismatch');
-  check(sha256(owner.bytes)==='3f0d38e9566acb199f7fed8ff70bb61609fea1c6edc4c55d931f10f72f94eadf','owner bytes mismatch');
-  return full.records;
+  const restored70=isSecond ? Buffer.from(JSON.stringify(full,null,2)+'\n') : owner.bytes;
+  check(sha256(restored70)==='3f0d38e9566acb199f7fed8ff70bb61609fea1c6edc4c55d931f10f72f94eadf',isSecond ? 'first65 owner restore bytes mismatch' : 'owner bytes mismatch');
+  check(isSecond,'second65 owner scope mismatch');
+  check(Array.isArray(whole.records),'second65 owner schema mismatch');
+  const last=await load(resolve(root,secondPath),'second65 proof');
+  const tail=whole.records.slice(70);
+  check(tail.every(row=>exactKeys(row,['equipmentId','properties','provenance']) && Number.isSafeInteger(row.equipmentId) && Array.isArray(row.properties) && row.properties.length===2 && row.properties.every(x=>exactKeys(x,['slot','propertyId','maxValue']))),'second65 owner schema mismatch');
+  check(exactKeys(last.data,['schemaVersion','sources','records']) && last.data.schemaVersion===1 && Array.isArray(last.data.records) && last.data.records.every(row=>exactKeys(row,['recordLocator','rawFields']) && exactKeys(row.rawFields,rawKeys) && Number.isSafeInteger(row.rawFields.ID)),'second65 proof schema mismatch');
+  check(equal(last.data.sources,sources),'second65 proof source pin mismatch');
+  const all=whole.records.map(x=>x.equipmentId);unique(all,'owner');for(const id of all)check(approved.has(id),'owner Equipment ID is not approved Exclusive Equipment: '+id);
+  check(equal(tail.map(x=>x.equipmentId),second.map(x=>x[0])),'second65 owner ID set or order mismatch');
+  const proofIds2=last.data.records.map(x=>x.rawFields.ID);unique(proofIds2,'second65 proof');check(equal(proofIds2,second.map(x=>x[0])),'second65 proof Equipment ID set or order mismatch');
+  for(const [i,[id,loc]] of second.entries()) {const row=last.data.records[i];check(row.recordLocator===loc,'second65 equipment physical locator mismatch for ID='+id);check(row.rawFields.Rank===4,'second65 equipment Rank mismatch for ID='+id);check(rawKeys.every(k=>Number.isSafeInteger(row.rawFields[k])&&row.rawFields[k]>=0),'second65 equipment raw integer mismatch for ID='+id)}
+  check(sha256(JSON.stringify(last.data.records))==='43082a573763623d237d88ca3e4350c8007a8d00c545649bb4538201704d6719','second65 proof ordered raw projection digest mismatch');
+  for(const [i,row] of tail.entries()){const raw=last.data.records[i].rawFields;const expected=[1,2].map(slot=>({slot,propertyId:raw['Property'+slot+'_ID'],maxValue:Math.round(raw['Property'+slot+'_Value']+raw['Property'+slot+'_LevelUpValue']*49/10)}));check(equal(row.properties,expected),'second65 owner typed Lv50 stats mismatch for ID='+row.equipmentId);check(row.provenance===secondPath+'#/records/'+i,'second65 owner proof pointer mismatch for ID='+row.equipmentId)}
+  check(sha256(last.bytes)==='1623214b07957a2adb05adbb152c91b18ad3375c3baa3c0d4875d7f51f592e41','second65 proof bytes mismatch');
+  check(sha256(owner.bytes)==='995baa417743ce0246385f4151d2e857c0f69676f52e5d754e6429d6907181d2','owner bytes mismatch');return whole.records;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
