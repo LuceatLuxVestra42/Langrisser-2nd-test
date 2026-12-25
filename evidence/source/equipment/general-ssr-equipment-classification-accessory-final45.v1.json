@@ -1,0 +1,1675 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "equipment": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentInfo.json",
+      "bytes": 1343806,
+      "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+      "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+    },
+    "label": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentLabelInfo.json",
+      "bytes": 1603,
+      "sha256": "936b4bca698e92f80990b34f5a24ad8573a6da271cd20fe81a74538daa4c8c4c",
+      "gitBlob": "20f119691731207c00d1e55a6d6159bef6b9f4af"
+    },
+    "olderList": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/generated/equipment_stage3_3_general_list.json",
+      "bytes": 127929,
+      "sha256": "3ab163ca2e952019d66a30d59b070fc30921c925a38078d5ff68f6c61543be29",
+      "gitBlob": "0a6bd77bfcd6995395b1936598f4b4ebf1f0c49f"
+    },
+    "deployed": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "f80ba567a418298ce5727b655448a37cae26dd81",
+      "path": "equipment/index.html",
+      "bytes": 265404,
+      "sha256": "2d5db00b60fd7ffae740b7c2d4bc5e36efc36c26569136e30d1e8bdc0564fd01",
+      "gitBlob": "c4d1f15d0c0871438da5396074a01ee241fa905a"
+    },
+    "projection": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "7318905d9bc95f058b9599823a199f54793ebe26",
+      "path": "src/lib/equipment-page.functions.ts",
+      "bytes": 8674,
+      "sha256": "2aef4f4cbc484ba787e213df58e8aebf587f85fd1e8fde62d2cffbdf45a79145",
+      "gitBlob": "451e8119921aa96ca7e9a50a2bb821f7418a8a19"
+    }
+  },
+  "records": [
+    {
+      "recordLocator": "/105",
+      "rawFields": {
+        "ID": 106,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/31",
+      "older": {
+        "range": [
+          44386,
+          44927
+        ],
+        "sha256": "f3e29907110bde3440470c2117236b70c2ed28d16b6585684edd3acb0fafd50d",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          200044,
+          200256
+        ],
+        "sha256": "c59fde68d5cde3ab53a563b5e1d1641c836afe1e864de5dcb8a450a32f575603",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/107",
+      "rawFields": {
+        "ID": 108,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/33",
+      "older": {
+        "range": [
+          48383,
+          48957
+        ],
+        "sha256": "c32016dc1015a4488223d7f1f4aabacc428d2f3530158a66129049abfb96b1ad",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          1
+        ]
+      },
+      "deployed": {
+        "range": [
+          203170,
+          203387
+        ],
+        "sha256": "8e61e998ad817923889267cb9311bc589ffca4e547d432dd6d8ed322edd7e2d7",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/113",
+      "rawFields": {
+        "ID": 114,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/34",
+      "older": {
+        "range": [
+          44933,
+          45485
+        ],
+        "sha256": "5aeb6a69cae013af5d10d60d3307747264df60b3723d04f3c03ac64519132245",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          200467,
+          200680
+        ],
+        "sha256": "80e51e6b71958e74ae83819a3dd46bdd9e1616555cf86756c7b371e4a7f0e1a3",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/115",
+      "rawFields": {
+        "ID": 116,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/35",
+      "older": {
+        "range": [
+          48963,
+          49549
+        ],
+        "sha256": "23d65a7aeb624705b0264f528aa1eeb1d04d86093e718f15ebd9e059f02fe00a",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          1
+        ]
+      },
+      "deployed": {
+        "range": [
+          203626,
+          203838
+        ],
+        "sha256": "2e1a52e8bf80095a6f6821228efb7cfa47cc4749adc324031152180791683042",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/119",
+      "rawFields": {
+        "ID": 120,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/36",
+      "older": {
+        "range": [
+          52408,
+          52943
+        ],
+        "sha256": "3302a5057c9ac27bcae1b4f1f4cbac2ceda0b158be4f4f2be68e3a7673b5939b",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          206341,
+          206554
+        ],
+        "sha256": "edd473801a82504e03c62b0e9a9c89ab9ed135868bb2ba4a1a1e867dfeb1fd50",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/120",
+      "rawFields": {
+        "ID": 121,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/37",
+      "older": {
+        "range": [
+          49555,
+          50115
+        ],
+        "sha256": "eeacd32c731f2afbd5f7d126083aaf101bc433854efae830df3cf3f076647236",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          1
+        ]
+      },
+      "deployed": {
+        "range": [
+          204094,
+          204306
+        ],
+        "sha256": "507a9074f1407406c391b491b27525e6a93c941e58106a9ad77ddc8004374734",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/121",
+      "rawFields": {
+        "ID": 122,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/38",
+      "older": {
+        "range": [
+          45491,
+          46082
+        ],
+        "sha256": "934e5114b0ef75d31d73c7acdd3aa92b6dce8c339c8968e7900f413fcafcbdc2",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          200898,
+          201110
+        ],
+        "sha256": "b6533f47252da3c4b2b788a96b209cbb9e08c017c04a2ccb810444ca9b403591",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/125",
+      "rawFields": {
+        "ID": 126,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/39",
+      "older": {
+        "range": [
+          52949,
+          53478
+        ],
+        "sha256": "13122e1ac63860e58c9b2b83c40e8c1a97f55efbbaebe9360026338bfda1673b",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          206759,
+          206953
+        ],
+        "sha256": "507b67bec3ea1dc353e103f45f3f0721ece9b659ad8f72d16e089cf11958e4dd",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/126",
+      "rawFields": {
+        "ID": 127,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/40",
+      "older": {
+        "range": [
+          56828,
+          57395
+        ],
+        "sha256": "7c4b9cda95abba191f7336b9b4ad9d77f9c819262d0c21fc4c3a06b9c88f399f",
+        "tuple": [
+          "accessory",
+          "healing",
+          3,
+          3
+        ]
+      },
+      "deployed": {
+        "range": [
+          209817,
+          210025
+        ],
+        "sha256": "c17d6fc15902b404375fac1c95746f72e5a440ebca68962c6a35408abfadd9e8",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/127",
+      "rawFields": {
+        "ID": 128,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/41",
+      "older": {
+        "range": [
+          50121,
+          50699
+        ],
+        "sha256": "b4e571cd2f55a3a6fecc69a915a2e13a15d02227a7b741072e7cf06826d89658",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          1
+        ]
+      },
+      "deployed": {
+        "range": [
+          204536,
+          204732
+        ],
+        "sha256": "70d39182970913b1e9cecfed3929d7c96babb4446c7c55d6af7ac0ea5c63a0f5",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/131",
+      "rawFields": {
+        "ID": 132,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/42",
+      "older": {
+        "range": [
+          53484,
+          54045
+        ],
+        "sha256": "4da9af10f9da4d9f4a5480d128ed3ecee57d3c931f566ea40b3e3f4cf9a07fe6",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          207175,
+          207387
+        ],
+        "sha256": "300c3ce290a27ffb875b990ba48aba071ab3a5608228e60529e37a5d9bc04ec0",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/132",
+      "rawFields": {
+        "ID": 133,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/43",
+      "older": {
+        "range": [
+          57401,
+          57944
+        ],
+        "sha256": "f0edce64c3f862545944bba4819fde2a1ac736c9be74a8549c22eeaec857d401",
+        "tuple": [
+          "accessory",
+          "healing",
+          3,
+          3
+        ]
+      },
+      "deployed": {
+        "range": [
+          210269,
+          210487
+        ],
+        "sha256": "55fb65f10adcbd5001f813f015f20b8e0c90b79b7b8885bda22cbbab83180000",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/133",
+      "rawFields": {
+        "ID": 134,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-pilot.v1.json#/records/4",
+      "older": {
+        "range": [
+          54051,
+          54614
+        ],
+        "sha256": "7a1f30f963d86b60c3c6c73450d809d6f0ff71490a7f1935627b1ed6d7960a53",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          207619,
+          207832
+        ],
+        "sha256": "c8dab59e23f4bc2f738433b3d380470f18082b1f6ee1ecc45dc3ae6053327516",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/214",
+      "rawFields": {
+        "ID": 256,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/16",
+      "older": {
+        "range": [
+          54620,
+          55146
+        ],
+        "sha256": "ee76de3eb41db92303086d76ab1ddf999f305527d9eae06c5eb9cb56c66abdbf",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          208065,
+          208278
+        ],
+        "sha256": "84e00396e4b143d4df6be7243e02e57ef8d46a7fdf1c591e666fd3d4980eef7e",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/215",
+      "rawFields": {
+        "ID": 257,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/17",
+      "older": {
+        "range": [
+          55152,
+          55678
+        ],
+        "sha256": "b714b02c0949b1a8fcf7c204d838faedc0f709077e4ab7defbf82679bace9924",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          208491,
+          208704
+        ],
+        "sha256": "a0f9e53abb5df500092899f81b91e7de242b0a8ba77941c51d4e9d08f0b63f67",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/216",
+      "rawFields": {
+        "ID": 258,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/18",
+      "older": {
+        "range": [
+          46088,
+          46649
+        ],
+        "sha256": "d3c247a5de532bfd7eabc4286c58ad73df5851c3ce616a9862fca3623d2165f4",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          201371,
+          201592
+        ],
+        "sha256": "9aef4e1e717dae2bc45f454c5f52045e1998eb22bbab419afbee60f1a6a77320",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/217",
+      "rawFields": {
+        "ID": 260,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/19",
+      "older": {
+        "range": [
+          46655,
+          47272
+        ],
+        "sha256": "5e69742879369f8ff743d630d7f7c8a7c3655b4b74ea823224406397c390ea18",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          201814,
+          202034
+        ],
+        "sha256": "02ee233a27dfe49ca878c81782693423d604ee210ed3de049ce5578a50b58d28",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/218",
+      "rawFields": {
+        "ID": 261,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/20",
+      "older": {
+        "range": [
+          47278,
+          47828
+        ],
+        "sha256": "ddd292eb8a48525ab0c1c7da7d63a1b271b330a25300e686ef829ef9568bc9de",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          202313,
+          202527
+        ],
+        "sha256": "5a0cb11d444dfa7ff15359a2a399edfe3a76aef7ad4ba2679d393494f494b2de",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/219",
+      "rawFields": {
+        "ID": 262,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/21",
+      "older": {
+        "range": [
+          50705,
+          51290
+        ],
+        "sha256": "de1a49beff05e5fd6955c35d298fe1778d9d98512126bb40fe11b1be2b7349b4",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          1
+        ]
+      },
+      "deployed": {
+        "range": [
+          204996,
+          205213
+        ],
+        "sha256": "55d56254f2f77acb2e420aa600fc8f86aa9dac989686aeb8612e6316a59005bc",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/220",
+      "rawFields": {
+        "ID": 263,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/22",
+      "older": {
+        "range": [
+          55684,
+          56229
+        ],
+        "sha256": "d25604e81916802b48a3c33b5a02bbc209af5606a6f92fa8469ae8b635a73bd5",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          208917,
+          209134
+        ],
+        "sha256": "2e2e8df83c72a1586de80b9f45242798156b750ecc8010099db04235b9f6efd4",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/221",
+      "rawFields": {
+        "ID": 264,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/23",
+      "older": {
+        "range": [
+          51296,
+          51892
+        ],
+        "sha256": "2eb5c5d51c4cf6d0c2040bb39cf1c5a3330864a14fbabb8eecbb7f32b0bad072",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          1
+        ]
+      },
+      "deployed": {
+        "range": [
+          205477,
+          205706
+        ],
+        "sha256": "e870411ad5811c7d7a440374c5882014e1dc6fafac264e9643b2c275eeaa597d",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/227",
+      "rawFields": {
+        "ID": 270,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/25",
+      "older": {
+        "range": [
+          101518,
+          102049
+        ],
+        "sha256": "795722468bfc262d2581e5c8f003adfa63f016a00d2e7a68b622c3cf1a26c62d",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          244132,
+          244345
+        ],
+        "sha256": "bb6b367655a413f0a4cdfab37e3ada578d4b0c7e619c5e91d59ae8d1dd3a954b",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/242",
+      "rawFields": {
+        "ID": 285,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/31",
+      "older": {
+        "range": [
+          105200,
+          105787
+        ],
+        "sha256": "9b8d5b36bb35f0ccb611281a2e4640776746070c0b3e49db5c460771bfca6ea2",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          247065,
+          247280
+        ],
+        "sha256": "4d6175c67e8d1f7531295379118f43f46e204d503f4fc05417af56c7fccc7a89",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/259",
+      "rawFields": {
+        "ID": 402,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/35",
+      "older": {
+        "range": [
+          127345,
+          127922
+        ],
+        "sha256": "93848dae45924e8d05189d2472ab705d9b081c30e18f3b7a6ffbc07e2542dbd3",
+        "tuple": [
+          "accessory",
+          "healing",
+          3,
+          3
+        ]
+      },
+      "deployed": {
+        "range": [
+          263286,
+          263499
+        ],
+        "sha256": "1f4ed2dadec5396894925236a317c3874abf240de06ec0adf8caf00eb54bc6eb",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/290",
+      "rawFields": {
+        "ID": 433,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/47",
+      "older": {
+        "range": [
+          100216,
+          100781
+        ],
+        "sha256": "922a0788083c535eaeda132dcd62f84ab4db210bdb37bbda5ae730bf73221e40",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          243059,
+          243276
+        ],
+        "sha256": "a49d1195942848bd55abe7788e0092bca9ee0ee097638afae916f97dc254b49e",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/302",
+      "rawFields": {
+        "ID": 445,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/51",
+      "older": {
+        "range": [
+          99572,
+          100210
+        ],
+        "sha256": "8d625f2eda759b7967bbf8676e6fe350081c4a2a343cc9391f784346bae89b24",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          242538,
+          242753
+        ],
+        "sha256": "a08d9aeb8ee55f77a5178d378721f8657c60cd468ec2d003ee45c078d7a0bafc",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/316",
+      "rawFields": {
+        "ID": 459,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/55",
+      "older": {
+        "range": [
+          98985,
+          99566
+        ],
+        "sha256": "0e22085990658dad8ac08521e385afe1602b201816f542f91fed93600dfab3e1",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          242074,
+          242298
+        ],
+        "sha256": "cb8e95b9e7d06b7b8f2c59b77697c11a39058783880e54ec3d488989c65fb114",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/328",
+      "rawFields": {
+        "ID": 471,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/59",
+      "older": {
+        "range": [
+          104592,
+          105194
+        ],
+        "sha256": "576fcfebeac9c04ee26b49cfbed7ad6d6d8774ffe38e5b2f5945486717ea8910",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          246580,
+          246793
+        ],
+        "sha256": "c9a9dd96319f382a93c5b190a6c7a07c5327083a51c7b7db3cbf9de80eab659d",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/337",
+      "rawFields": {
+        "ID": 480,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/60",
+      "older": {
+        "range": [
+          106571,
+          107130
+        ],
+        "sha256": "2cd1eefeb99cc91e6d93ddf74940c6363c30b2b2664f876d77f3f0aa2a18cc87",
+        "tuple": [
+          "accessory",
+          "healing",
+          3,
+          3
+        ]
+      },
+      "deployed": {
+        "range": [
+          248189,
+          248407
+        ],
+        "sha256": "f4de41cbdda6eb313d0665ff53a5abf5ac417cf276897f1a97db0282067e3168",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/351",
+      "rawFields": {
+        "ID": 494,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/2",
+      "older": {
+        "range": [
+          98403,
+          98979
+        ],
+        "sha256": "8cd61e8d8655856bb6c1e9304036aab29df6800aa3dcc974968c3443bbf034b4",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          241624,
+          241843
+        ],
+        "sha256": "ecfd71f1b04eb99599be76066c86803901e1a987f2c0d8765bad95f9d3435062",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/361",
+      "rawFields": {
+        "ID": 504,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/4",
+      "older": {
+        "range": [
+          102705,
+          103344
+        ],
+        "sha256": "1bd693a2e7a1a7b2a3e06717698e356dbc5cb7758a82960869dde0bb626f0786",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          1
+        ]
+      },
+      "deployed": {
+        "range": [
+          245060,
+          245281
+        ],
+        "sha256": "2a55303285d3bfa5df4e54b2260b52e15ab2cb3003d12bcbc552e3e388fe759f",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/375",
+      "rawFields": {
+        "ID": 518,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/10",
+      "older": {
+        "range": [
+          102055,
+          102699
+        ],
+        "sha256": "760373fc794db399d6160df4e960ba5c55a80c5cd56ce426de03a6bf5df1753a",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          1
+        ]
+      },
+      "deployed": {
+        "range": [
+          244546,
+          244770
+        ],
+        "sha256": "24038deb6232118dce08e3d514b68bc86b6d2bf3311fde905c9a9c4b86adb1e4",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/387",
+      "rawFields": {
+        "ID": 530,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/14",
+      "older": {
+        "range": [
+          103997,
+          104586
+        ],
+        "sha256": "031cf804d354d9d8fab62ace8a82a5e59a4e026b56eee048efe0beb920a80cc1",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          246112,
+          246334
+        ],
+        "sha256": "91d6408be51d5750035f521707ca181890cea04c78a776f54dde0bda93f23a8b",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/401",
+      "rawFields": {
+        "ID": 544,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/18",
+      "older": {
+        "range": [
+          97773,
+          98397
+        ],
+        "sha256": "3fed209ad55f3e15da0feb440ce0f5e683989cd57ae51b8e78e19f4cfac14d50",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          241114,
+          241329
+        ],
+        "sha256": "edffd9462850b2943634428808c645850716aa2e3f5f52e8c526fde985a7fe57",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/413",
+      "rawFields": {
+        "ID": 556,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/22",
+      "older": {
+        "range": [
+          97064,
+          97767
+        ],
+        "sha256": "7f04ff12494fc8d468993132224b1392630047583dbb5b269254415a7c8bdf88",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          240511,
+          240743
+        ],
+        "sha256": "70046bb3c586ba1fb543b613bd8efddd5bdd73983b8ea9d210431289de140207",
+        "tuple": [
+          "accessory",
+          "attack-intellect",
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "recordLocator": "/423",
+      "rawFields": {
+        "ID": 566,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/26",
+      "older": {
+        "range": [
+          96325,
+          97058
+        ],
+        "sha256": "3a51aa2a6c04d3a1fe8770fd23410228432f4d0c836fa26c472ba9b389a99e01",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          239908,
+          240130
+        ],
+        "sha256": "a699d0fbc0c71ed9bb2ba0484b15153f6f9a66982e870492ccc802bddbd543f0",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/434",
+      "rawFields": {
+        "ID": 577,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/30",
+      "older": {
+        "range": [
+          103350,
+          103991
+        ],
+        "sha256": "97beb933b085fe4acee18a645e43c4067cf75b423ad4f3635a175353bd31d0bb",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          245585,
+          245808
+        ],
+        "sha256": "c2062019c8f3286de2ab814d3422b6e2bdf5d97cb81fe0c2fd5bdccd6ffb2d03",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/443",
+      "rawFields": {
+        "ID": 586,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/34",
+      "older": {
+        "range": [
+          95621,
+          96319
+        ],
+        "sha256": "2b643ac229cc430a8cc2db39164a310be408d5e8aacdf9bb8212dbedd8f76516",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          239310,
+          239542
+        ],
+        "sha256": "64f3281e5c77cd704f60811910c2652405c0dd05fc077433ffde09762cf33341",
+        "tuple": [
+          "accessory",
+          "attack-intellect",
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "recordLocator": "/451",
+      "rawFields": {
+        "ID": 594,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/38",
+      "older": {
+        "range": [
+          105793,
+          106565
+        ],
+        "sha256": "07ab9d1d378b53ccacb9f2dad73e2b6ebc260997945f2d2c7aa9d79f2c559ea5",
+        "tuple": [
+          "accessory",
+          "healing",
+          3,
+          3
+        ]
+      },
+      "deployed": {
+        "range": [
+          247536,
+          247754
+        ],
+        "sha256": "64d4be480439dad94777d61c2f93168bb07a413ea65808d3e11f8d21b24ede85",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/456",
+      "rawFields": {
+        "ID": 599,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/39",
+      "older": {
+        "range": [
+          125299,
+          126043
+        ],
+        "sha256": "1663a5e162f93612c905374cadf4afc23bd11c7620371d22525c91062f941f74",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          262017,
+          262232
+        ],
+        "sha256": "30dde664aa0e3eec5cdb56788df0366f8b9877865ee21656889deeb4c650856f",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/464",
+      "rawFields": {
+        "ID": 607,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/43",
+      "older": {
+        "range": [
+          124696,
+          125293
+        ],
+        "sha256": "a4ded3dfb953d0a6f1b5ada22acd8d8876e8c606ccdcc5625544651e87424e6f",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          261498,
+          261733
+        ],
+        "sha256": "e460628da969d117f61b60893bbec1ce0862aaf12bc636726719f1540e05760f",
+        "tuple": [
+          "accessory",
+          "attack-intellect",
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "recordLocator": "/475",
+      "rawFields": {
+        "ID": 618,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/50",
+      "older": {
+        "range": [
+          124025,
+          124690
+        ],
+        "sha256": "23f135b1bcc3346ce411be9e3a96e43f91007151dd3651deddfddcfe8943583d",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          260908,
+          261143
+        ],
+        "sha256": "07b67d8eac2707c75c65715a49f10ebedb6a25382e3a716dbd7f01047b399c75",
+        "tuple": [
+          "accessory",
+          "attack-intellect",
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "recordLocator": "/483",
+      "rawFields": {
+        "ID": 626,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/54",
+      "older": {
+        "range": [
+          123280,
+          124019
+        ],
+        "sha256": "778f41bbee373b5d2e0de74d8976c2e22bcb3a3fe80ad5de6bdaa9a4cdf93e82",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          260247,
+          260479
+        ],
+        "sha256": "22129fc96f499a4870f837a91f44ec154baa26402ff67491aca58be68fd614d7",
+        "tuple": [
+          "accessory",
+          "attack-intellect",
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "recordLocator": "/490",
+      "rawFields": {
+        "ID": 633,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/58",
+      "older": {
+        "range": [
+          126624,
+          127339
+        ],
+        "sha256": "68e24a3447b31b971fba7c4c9f961980763493e7a72f241c21454b616c561ddd",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          262666,
+          262882
+        ],
+        "sha256": "adb686befbdbdbafbf5f5867fb20716d479ffbdf340c7c32018c8c012b5a91dd",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/499",
+      "rawFields": {
+        "ID": 642,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json#/records/62",
+      "older": {
+        "range": [
+          122494,
+          123274
+        ],
+        "sha256": "59bf1474dd5153796148b3dabc29954ac409ce6d7990485451f2361c2f0a73c4",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          259548,
+          259777
+        ],
+        "sha256": "0bb2c2e569ba811df42dc3613115314ad19d6b38f2a9061d00903b1084f4c4d1",
+        "tuple": [
+          "accessory",
+          "attack-intellect",
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "labels": [
+    {
+      "recordLocator": "/14",
+      "rawFields": {
+        "ID": 14
+      }
+    }
+  ]
+}
