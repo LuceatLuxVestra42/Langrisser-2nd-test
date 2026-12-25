@@ -10,11 +10,12 @@ const owner = 'canonical/general-ssr-equipment-classification.v1.json';
 const proof = 'evidence/source/equipment/general-ssr-equipment-classification-pilot.v1.json';
 const nextProof = 'evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json';
 const armorProof = 'evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json';
+const headgearProof = 'evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json';
 const identity = 'canonical/general-ssr-equipment.v1.json';
 const decision = 'docs/decisions/general-ssr-equipment-publication.v1.json';
 const cli = resolve('tools/validate-general-ssr-equipment-classification.mjs');
 const prefix = 'General SSR Equipment classification validation failed: ';
-const inputs = [owner, proof, nextProof, armorProof, identity, decision, 'canonical/general-ssr-equipment-localizations-ko.v1.json',
+const inputs = [owner, proof, nextProof, armorProof, headgearProof, identity, decision, 'canonical/general-ssr-equipment-localizations-ko.v1.json',
   'evidence/source/equipment/general-ssr-equipment-population-contract.v1.json',
   'evidence/source/equipment/general-ssr-equipment-population.v1.json', 'evidence/localization/general-ssr-equipment-ko.v1.json'];
 const originals = new Map(inputs.map(path => [path, readFileSync(path)]));
@@ -34,7 +35,7 @@ function run(reason, changes = {}, errorPrefix = prefix) {
     const result = spawnSync(process.execPath, [cli], { cwd, encoding: 'utf8' });
     assert.ifError(result.error);
     assert.equal(result.status, reason ? 1 : 0, reason || result.stderr);
-    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment classification: PASS (106 records)\n');
+    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment classification: PASS (148 records)\n');
     assert.equal(result.stderr, reason ? errorPrefix + reason + '\n' : '');
     count++;
   } finally {
@@ -91,7 +92,7 @@ for (const [path, key, name, duplicate] of [
 }
 changeOwner('owner identity mismatch for ID=304', rows => { rows[0].equipmentId = 304; });
 changeOwner('owner public eligibility mismatch for ID=265', rows => { rows[0].equipmentId = 265; });
-for (const id of [81, 99]) changeOwner('owner ID set or order mismatch', rows => { rows[1].equipmentId = id; });
+for (const id of [99]) changeOwner('owner ID set or order mismatch', rows => { rows[1].equipmentId = id; });
 
 // Equipment 13 and 14 have matching Rank, Label and absent EquipmentType.
 changeProof('equipment physical locator mismatch for ID=13', (_, rows) => { rows[1].recordLocator = '/13'; });
@@ -178,4 +179,39 @@ run('weapons proof bytes mismatch',{[armorProof]:null,[nextProof]:originals.get(
 changeOwner('owner proof pointer mismatch for ID=60', r=>{r[64].provenance=nextProof+'#/records/0';});
 changeOwner('owner classification mismatch for ID=60', r=>{r[64].subtype='light';});
 changeOwner('duplicate owner Equipment ID=60', r=>{r[1].equipmentId=60;});
+
+for (const [change, reason] of [
+  [null, 'headgear proof file missing'], ['{', 'headgear proof JSON invalid'],
+  [changed(headgearProof, d => { d.schemaVersion++; }), 'headgear proof schema mismatch'],
+  [changed(headgearProof, d => { d.sources.label.commit='0'.repeat(40); }), 'headgear proof source pin mismatch'],
+  [originals.get(headgearProof)+'\n', 'headgear proof bytes mismatch'],
+  [changed(headgearProof, (_,r) => { r[1].recordLocator='/87'; }), 'headgear equipment physical locator mismatch for ID=87'],
+  [changed(headgearProof, (_,r) => { r[1].recordLocator='/247'; }), 'headgear equipment physical locator mismatch for ID=87'],
+  [changed(headgearProof, (_,r) => { r[1].rawFields.ID=290; }), 'headgear proof Equipment ID set or order mismatch'],
+  [changed(headgearProof, (_,r) => { r[1].rawFields.Rank=3; }), 'headgear equipment Rank mismatch for ID=87'],
+  [changed(headgearProof, (_,r) => { delete r[1].rawFields.EquipmentType; }), 'headgear equipment EquipmentType shape mismatch for ID=87'],
+  [changed(headgearProof, (_,r) => { r[1].rawFields.EquipmentType=null; }), 'headgear equipment EquipmentType shape mismatch for ID=87'],
+  [changed(headgearProof, (_,r) => { r[1].rawFields.EquipmentType='2'; }), 'headgear equipment EquipmentType shape mismatch for ID=87'],
+  [changed(headgearProof, (_,r) => { r[1].rawFields.EquipmentType=1; }), 'headgear equipment EquipmentType literal mismatch for ID=87'],
+  [changed(headgearProof, (_,r) => { r[1].rawFields.Label=13; }), 'headgear equipment Label literal mismatch for ID=87'],
+  [changed(headgearProof, d => { d.labels[1].recordLocator='/13'; }), 'headgear Label physical locator mismatch for ID=12'],
+  [changed(headgearProof, (_,r) => { r[1]=r[0]; }), 'duplicate headgear proof Equipment ID=81'],
+  [changed(headgearProof, (_,r) => swap(r)), 'headgear proof Equipment ID set or order mismatch'],
+  [changed(headgearProof, (_,r) => r.pop()), 'headgear proof Equipment ID set or order mismatch'],
+  [changed(headgearProof, d => { d.labels[1]=d.labels[0]; }), 'duplicate headgear Label ID=11'],
+  [changed(headgearProof, d => swap(d.labels)), 'headgear Label ID set or order mismatch'],
+  [changed(headgearProof, d => d.labels.pop()), 'headgear Label ID set or order mismatch']
+]) run(reason, {[headgearProof]:change});
+run('headgear equipment Label literal mismatch for ID=87',{[headgearProof]:changed(headgearProof,(_,r)=>{r[1].rawFields.Label=13;}),[owner]:changed(owner,(_,r)=>{r[107].subtype='cloth';r[107].subtypeOrder=2;})});
+run('equipment physical locator mismatch for ID=13',{[headgearProof]:null,[proof]:changed(proof,(_,r)=>{r[1].recordLocator='/13';})});
+run('weapons equipment physical locator mismatch for ID=7',{[headgearProof]:null,[nextProof]:changed(nextProof,(_,r)=>{r[0].recordLocator='/7';})});
+run('armor equipment physical locator mismatch for ID=60',{[headgearProof]:null,[armorProof]:changed(armorProof,(_,r)=>{r[0].recordLocator='/161';})});
+run('proof bytes mismatch',{[nextProof]:null,[proof]:originals.get(proof)+'\n'});
+run('armor proof bytes mismatch',{[headgearProof]:null,[armorProof]:originals.get(armorProof)+'\n'});
+run('headgear proof bytes mismatch',{[headgearProof]:originals.get(headgearProof)+'\n',[owner]:originals.get(owner)+'\n'});
+for (const i of [0,5,64]) run('owner bytes mismatch',{[headgearProof]:null,[owner]:changed(owner,(_,r)=>{const {equipmentId,...rest}=r[i];r[i]={...rest,equipmentId};})});
+changeOwner('owner public eligibility mismatch for ID=290',r=>{r[107].equipmentId=290;});
+changeOwner('duplicate owner Equipment ID=81',r=>{r[1].equipmentId=81;});
+changeOwner('owner proof pointer mismatch for ID=87',r=>{r[107].provenance=armorProof+'#/records/0';});
+changeOwner('owner classification mismatch for ID=87',r=>{r[107].group='armor';r[107].groupOrder=1;});
 console.log('General SSR Equipment classification: PASS (' + count + ' isolated CLI cases, 1 injected identity case)');

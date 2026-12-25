@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal General SSR Equipment frozen filter classification pilot, weapons and armor batches",
+  "scope": "Internal General SSR Equipment frozen filter classification pilot, weapons, armor and headgear batches",
   "records": [
     {
       "equipmentId": 6,
@@ -849,6 +849,342 @@
       "groupOrder": 1,
       "subtypeOrder": 1,
       "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/41"
+    },
+    {
+      "equipmentId": 81,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/0"
+    },
+    {
+      "equipmentId": 87,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/1"
+    },
+    {
+      "equipmentId": 88,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/2"
+    },
+    {
+      "equipmentId": 94,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/3"
+    },
+    {
+      "equipmentId": 95,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/4"
+    },
+    {
+      "equipmentId": 187,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/5"
+    },
+    {
+      "equipmentId": 188,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/6"
+    },
+    {
+      "equipmentId": 189,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/7"
+    },
+    {
+      "equipmentId": 190,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/8"
+    },
+    {
+      "equipmentId": 195,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/9"
+    },
+    {
+      "equipmentId": 196,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/10"
+    },
+    {
+      "equipmentId": 197,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/11"
+    },
+    {
+      "equipmentId": 198,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/12"
+    },
+    {
+      "equipmentId": 203,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/13"
+    },
+    {
+      "equipmentId": 204,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/14"
+    },
+    {
+      "equipmentId": 205,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/15"
+    },
+    {
+      "equipmentId": 206,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/16"
+    },
+    {
+      "equipmentId": 269,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/17"
+    },
+    {
+      "equipmentId": 401,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/18"
+    },
+    {
+      "equipmentId": 407,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/19"
+    },
+    {
+      "equipmentId": 420,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/20"
+    },
+    {
+      "equipmentId": 431,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/21"
+    },
+    {
+      "equipmentId": 442,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/22"
+    },
+    {
+      "equipmentId": 458,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/23"
+    },
+    {
+      "equipmentId": 470,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/24"
+    },
+    {
+      "equipmentId": 481,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/25"
+    },
+    {
+      "equipmentId": 493,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/26"
+    },
+    {
+      "equipmentId": 505,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/27"
+    },
+    {
+      "equipmentId": 517,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/28"
+    },
+    {
+      "equipmentId": 529,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/29"
+    },
+    {
+      "equipmentId": 543,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/30"
+    },
+    {
+      "equipmentId": 555,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/31"
+    },
+    {
+      "equipmentId": 565,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/32"
+    },
+    {
+      "equipmentId": 576,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/33"
+    },
+    {
+      "equipmentId": 585,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/34"
+    },
+    {
+      "equipmentId": 593,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/35"
+    },
+    {
+      "equipmentId": 600,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/36"
+    },
+    {
+      "equipmentId": 608,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/37"
+    },
+    {
+      "equipmentId": 616,
+      "group": "headgear",
+      "subtype": "light",
+      "groupOrder": 2,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/38"
+    },
+    {
+      "equipmentId": 625,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/39"
+    },
+    {
+      "equipmentId": 632,
+      "group": "headgear",
+      "subtype": "heavy",
+      "groupOrder": 2,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/40"
+    },
+    {
+      "equipmentId": 641,
+      "group": "headgear",
+      "subtype": "cloth",
+      "groupOrder": 2,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/41"
     }
   ]
 }

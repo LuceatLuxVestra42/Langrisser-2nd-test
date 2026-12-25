@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "equipment": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentInfo.json",
+      "bytes": 1343806,
+      "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+      "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+    },
+    "label": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentLabelInfo.json",
+      "bytes": 1603,
+      "sha256": "936b4bca698e92f80990b34f5a24ad8573a6da271cd20fe81a74538daa4c8c4c",
+      "gitBlob": "20f119691731207c00d1e55a6d6159bef6b9f4af"
+    }
+  },
+  "records": [
+    {
+      "recordLocator": "/80",
+      "rawFields": {
+        "ID": 81,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/86",
+      "rawFields": {
+        "ID": 87,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/87",
+      "rawFields": {
+        "ID": 88,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/93",
+      "rawFields": {
+        "ID": 94,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/94",
+      "rawFields": {
+        "ID": 95,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/185",
+      "rawFields": {
+        "ID": 187,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/186",
+      "rawFields": {
+        "ID": 188,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/187",
+      "rawFields": {
+        "ID": 189,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/188",
+      "rawFields": {
+        "ID": 190,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/193",
+      "rawFields": {
+        "ID": 195,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/194",
+      "rawFields": {
+        "ID": 196,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/195",
+      "rawFields": {
+        "ID": 197,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/196",
+      "rawFields": {
+        "ID": 198,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/201",
+      "rawFields": {
+        "ID": 203,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/202",
+      "rawFields": {
+        "ID": 204,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/203",
+      "rawFields": {
+        "ID": 205,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/204",
+      "rawFields": {
+        "ID": 206,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/226",
+      "rawFields": {
+        "ID": 269,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/258",
+      "rawFields": {
+        "ID": 401,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/264",
+      "rawFields": {
+        "ID": 407,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/277",
+      "rawFields": {
+        "ID": 420,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/288",
+      "rawFields": {
+        "ID": 431,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/299",
+      "rawFields": {
+        "ID": 442,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/315",
+      "rawFields": {
+        "ID": 458,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/327",
+      "rawFields": {
+        "ID": 470,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/338",
+      "rawFields": {
+        "ID": 481,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/350",
+      "rawFields": {
+        "ID": 493,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/362",
+      "rawFields": {
+        "ID": 505,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/374",
+      "rawFields": {
+        "ID": 517,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/386",
+      "rawFields": {
+        "ID": 529,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/400",
+      "rawFields": {
+        "ID": 543,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/412",
+      "rawFields": {
+        "ID": 555,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/422",
+      "rawFields": {
+        "ID": 565,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/433",
+      "rawFields": {
+        "ID": 576,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/442",
+      "rawFields": {
+        "ID": 585,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/450",
+      "rawFields": {
+        "ID": 593,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/457",
+      "rawFields": {
+        "ID": 600,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/465",
+      "rawFields": {
+        "ID": 608,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/473",
+      "rawFields": {
+        "ID": 616,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 12
+      }
+    },
+    {
+      "recordLocator": "/482",
+      "rawFields": {
+        "ID": 625,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    },
+    {
+      "recordLocator": "/489",
+      "rawFields": {
+        "ID": 632,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 11
+      }
+    },
+    {
+      "recordLocator": "/498",
+      "rawFields": {
+        "ID": 641,
+        "Rank": 4,
+        "EquipmentType": 2,
+        "Label": 13
+      }
+    }
+  ],
+  "labels": [
+    {
+      "recordLocator": "/11",
+      "rawFields": {
+        "ID": 11
+      }
+    },
+    {
+      "recordLocator": "/12",
+      "rawFields": {
+        "ID": 12
+      }
+    },
+    {
+      "recordLocator": "/13",
+      "rawFields": {
+        "ID": 13
+      }
+    }
+  ]
+}
