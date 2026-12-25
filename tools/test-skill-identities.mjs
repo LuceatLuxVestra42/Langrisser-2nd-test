@@ -24,6 +24,9 @@ const acquisitionOwner = 'canonical/hero-job-level-skill-acquisition-references-
 const acquisitionProof = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json';
 const paths = [
   acquiredOwner, acquiredProof, acquisitionOwner, acquisitionProof,
+  "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json",
+  "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-99169-99218.v1.json",
+  "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-99219-99268.v1.json",
   "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-second65.v1.json",
   "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-104-99168.v1.json",
   "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-first65.v1.json",
@@ -224,6 +227,32 @@ async function testSecond65() {
  ['[ACQUIRED_COST_SECOND_SET] Second65 owner ID set or order mismatch',{owner:edit(v=>{[v.records[228],v.records[229]]=[v.records[229],v.records[228]]})}],
  ['[ACQUIRED_COST_SECOND_CANONICAL] Canonical SkillCost mismatch for 12003',{owner:edit(v=>row(v,12003).skillCost=1)}],
  ];assert.equal(cases.length,16);let count=0;for(const [reason,mutations] of cases){const changed=[];try{for(const [key,fn] of Object.entries(mutations)){const path=join(repo,paths[key]),original=await readFile(path,'utf8'),next=fn(original);changed.push([path,original]);if(next===null)await rm(path);else await writeFile(path,next)}const result=run();assert.equal(result.status,1,reason);assert.equal(result.stderr.split('\n').find(x=>x.startsWith('Error: ')),'Error: '+reason);count++}finally{for(const [path,original] of changed)await writeFile(path,original)}}assert.equal(count,16);console.log(`NORMAL acquired SkillCost second65 tests: PASS (${count} negative cases)`);
+}
+async function testThird65() {
+ const second="evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json",first="evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-second65.v1.json",paths={owner:acquiredOwner,proof:second,first,relations:acquisitionOwner};
+ const edit=fn=>text=>{let x=JSON.parse(text);fn(x);return JSON.stringify(x,null,2)+'\n'};const lf=x=>x+'\n';const row=(v,id)=>v.records.find(r=>r.skillId===id),raw=(v,id)=>v.records.find(r=>r.rawRecord.ID===id);
+ const cases=[
+ ['[ACQUIRED_COST_THIRD_SCOPE] Third65 owner scope mismatch',{owner:edit(v=>{v.scope="NORMAL job-level acquired ordinary SkillCost pilot and two 65 Hero batches";v.records.length=397;v.reused.length=124}),proof:()=>null}],
+ ['[ACQUIRED_COST_SECOND_BYTES] Second65 proof bytes mismatch',{first:lf,proof:()=>null}],
+ ['[ACQUIRED_COST_SECOND_BYTES] Owner bytes mismatch',{owner:edit(v=>{let r=row(v,12003),i=r.skillId;delete r.skillId;r.skillId=i}),proof:()=>null}],
+ ['[ACQUIRED_COST_THIRD_LOAD] Third65 proof file missing',{proof:()=>null}],
+ ['[ACQUIRED_COST_THIRD_SOURCE] Frozen source pin mismatch',{proof:edit(v=>v.source.ref='0')}],
+ ['[ACQUIRED_COST_THIRD_RELATION] Approved third65 acquisition projection mismatch',{relations:edit(v=>v.records.find(r=>r.heroId===146).heroId=99223)}],
+ ['[ACQUIRED_COST_THIRD_ENDPOINT] Third65 acquisition endpoint mismatch',{relations:edit(v=>{let r=v.records.find(r=>r.heroId===146);r.provenance.endpoint=r.provenance.endpoint.replace(/skills\/(\d+)/,(_,n)=>'skills/'+(Number(n)+1))})}],
+ ['[ACQUIRED_COST_THIRD_OWNER_CONFLICT] Existing cost owner for 12003',{owner:edit(v=>v.records[397].skillId=12003)}],
+ ['[ACQUIRED_COST_THIRD_REUSE] Third65 reused cost references mismatch',{owner:edit(v=>v.reused[124]=structuredClone(v.reused[0]))}],
+ ['[ACQUIRED_COST_THIRD_REUSE] Third65 reused cost references mismatch',{owner:edit(v=>v.reused[124].ownerReference=acquiredOwner+'#/reused/0/ownerReference')}],
+ ['[ACQUIRED_COST_THIRD_SET] Third65 proof ID set or order mismatch',{proof:edit(v=>{[v.records[0],v.records[1]]=[v.records[1],v.records[0]]})}],
+ ['[ACQUIRED_COST_THIRD_LOCATOR] Physical source locator mismatch for 10415',{proof:edit(v=>{let r=raw(v,10415);r.sourceRecordIndex=1888;r.fieldLocator='/1888/SkillCost'})}],
+ ['[ACQUIRED_COST_THIRD_VALUE] Frozen source SkillCost mismatch for 10415',{proof:edit(v=>raw(v,10415).rawRecord.SkillCost='2'),owner:edit(v=>row(v,10415).skillCost='2')}],
+ ['[ACQUIRED_COST_THIRD_CANONICAL] Proof pointer mismatch for 10415',{owner:edit(v=>row(v,10415).provenance=row(v,10605).provenance)}],
+ ['[ACQUIRED_COST_THIRD_BYTES] Third65 proof bytes mismatch',{proof:lf,owner:lf}],
+ ['[ACQUIRED_COST_THIRD_BYTES] Owner bytes mismatch',{owner:lf}],
+ ['[ACQUIRED_COST_THIRD_SCHEMA] Third65 owner schema mismatch',{owner:edit(v=>v.extra=true)}],
+ ['[ACQUIRED_COST_THIRD_SCHEMA] Third65 proof schema mismatch',{proof:edit(v=>v.extra=true)}],
+  ['[ACQUIRED_COST_THIRD_SET] Third65 owner ID set or order mismatch',{owner:edit(v=>{[v.records[397],v.records[398]]=[v.records[398],v.records[397]]})}],
+ ['[ACQUIRED_COST_THIRD_CANONICAL] Canonical SkillCost mismatch for 10415',{owner:edit(v=>row(v,10415).skillCost=1)}],
+ ];assert.equal(cases.length,20);let count=0;for(const [reason,mutations] of cases){const changed=[];try{for(const [key,fn] of Object.entries(mutations)){const path=join(repo,paths[key]),original=await readFile(path,'utf8'),next=fn(original);changed.push([path,original]);if(next===null)await rm(path);else await writeFile(path,next)}const result=run();assert.equal(result.status,1,reason);assert.equal(result.stderr.split('\n').find(x=>x.startsWith('Error: ')),'Error: '+reason);count++}finally{for(const [path,original] of changed)await writeFile(path,original)}}assert.equal(count,20);console.log(`NORMAL acquired SkillCost third65 tests: PASS (${count} negative cases)`);
 }
 
 try {
@@ -498,7 +527,11 @@ try {
   await writeFile(join(repo, acquiredOwner), JSON.stringify(first,null,2)+'\n');
   await testFirst65();
   await writeFile(join(repo, acquiredOwner), full);
+  const second = {...parsed, scope:"NORMAL job-level acquired ordinary SkillCost pilot and two 65 Hero batches",records:parsed.records.slice(0,397),reused:parsed.reused.slice(0,124)};
+  await writeFile(join(repo, acquiredOwner), JSON.stringify(second,null,2)+'\n');
   await testSecond65();
+  await writeFile(join(repo, acquiredOwner), full);
+  await testThird65();
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
