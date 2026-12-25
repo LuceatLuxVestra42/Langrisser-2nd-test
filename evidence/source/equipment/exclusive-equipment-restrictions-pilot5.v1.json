@@ -1,0 +1,839 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "equipment": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentInfo.json",
+      "bytes": 1343806,
+      "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+      "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+    },
+    "job": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataJobInfo.json",
+      "bytes": 2424034,
+      "sha256": "2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf",
+      "gitBlob": "4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133"
+    },
+    "army": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataArmyInfo.json",
+      "bytes": 24527,
+      "sha256": "a7548167b1f7fdd2085a85f59e3f80a31e2a97145a48d413b9863483e139e7ad",
+      "gitBlob": "d412bab69675ada2dd89ea9e0c6a4c0f73e658f5"
+    },
+    "consumer": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "7318905d9bc95f058b9599823a199f54793ebe26",
+      "path": "data/generated/equipment_stage3_5_exclusive_consumer.json",
+      "bytes": 685033,
+      "sha256": "a10c2a7e1c4f5ff5d4d15d6a2526bcf72216ca508c6ae8f5735217063278b56a",
+      "gitBlob": "014885f23a507f6c0171172290f010a351e015c5"
+    },
+    "rule": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "7318905d9bc95f058b9599823a199f54793ebe26",
+      "path": "scripts/build-equipment-stage2-6-restrictions.mjs",
+      "bytes": 4367,
+      "sha256": "2901f8352868ea124ea2be846798dc8eb9c449de12149a426975d447bfa9ced4",
+      "gitBlob": "1a95d5536365a118f07b9bef0e37b0f94236967e"
+    }
+  },
+  "records": [
+    {
+      "recordLocator": "/234",
+      "rawFields": {
+        "ID": 277,
+        "Rank": 4
+      }
+    },
+    {
+      "recordLocator": "/243",
+      "rawFields": {
+        "ID": 286,
+        "Rank": 4,
+        "JobIds": [
+          1204,
+          1207,
+          1220
+        ]
+      }
+    },
+    {
+      "recordLocator": "/335",
+      "rawFields": {
+        "ID": 478,
+        "Rank": 4,
+        "ArmyIds": [
+          2,
+          3,
+          8
+        ],
+        "JobIds": [
+          804,
+          809,
+          1025,
+          1026,
+          838,
+          839,
+          1034,
+          1035,
+          736,
+          737,
+          719,
+          841,
+          858,
+          1044,
+          1045,
+          1046,
+          862,
+          863,
+          1049,
+          1050,
+          1051,
+          878,
+          1059,
+          1060,
+          1063,
+          1064,
+          886,
+          887,
+          1067,
+          1068,
+          1069,
+          1214,
+          1215,
+          1216,
+          1217,
+          1070,
+          1071,
+          1072,
+          426,
+          1076,
+          1077,
+          1078,
+          893,
+          894,
+          1079,
+          1080,
+          1081,
+          1087,
+          1088,
+          1092,
+          1093,
+          1094,
+          1095,
+          1096,
+          1218,
+          1219,
+          20814,
+          201001,
+          201002,
+          201003,
+          201006,
+          201007,
+          201008,
+          201009,
+          201010,
+          201011,
+          201012,
+          201013,
+          201014,
+          201015,
+          201016,
+          20710,
+          20711,
+          20712,
+          201017,
+          201018,
+          1220
+        ]
+      }
+    },
+    {
+      "recordLocator": "/344",
+      "rawFields": {
+        "ID": 487,
+        "Rank": 4,
+        "ArmyIds": [
+          2,
+          9
+        ],
+        "JobIds": [
+          804,
+          809,
+          1025,
+          1026,
+          838,
+          839,
+          1034,
+          1035,
+          736,
+          737,
+          719,
+          841,
+          858,
+          1044,
+          1045,
+          1046,
+          862,
+          863,
+          1049,
+          1050,
+          1051,
+          878,
+          1059,
+          1060,
+          1063,
+          1064,
+          886,
+          887,
+          1067,
+          1068,
+          1069,
+          1214,
+          1215,
+          1216,
+          1217,
+          1070,
+          1071,
+          1072,
+          426,
+          1076,
+          1077,
+          1078,
+          893,
+          894,
+          1079,
+          1080,
+          1081,
+          1087,
+          1088,
+          1092,
+          1093,
+          1094,
+          1095,
+          1096,
+          1218,
+          1219,
+          20814,
+          201001,
+          201002,
+          201003,
+          201006,
+          201007,
+          201008,
+          201009,
+          201010,
+          201011,
+          201012,
+          201013,
+          201014,
+          201015,
+          201016,
+          20710,
+          20711,
+          20712,
+          201017,
+          201018,
+          1220
+        ]
+      }
+    },
+    {
+      "recordLocator": "/428",
+      "rawFields": {
+        "ID": 571,
+        "Rank": 4,
+        "ArmyIds": [
+          8,
+          3
+        ]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "recordLocator": "/277",
+      "rawFields": {
+        "ID": 426,
+        "Army_ID": 4
+      }
+    },
+    {
+      "recordLocator": "/393",
+      "rawFields": {
+        "ID": 719,
+        "Army_ID": 7
+      }
+    },
+    {
+      "recordLocator": "/410",
+      "rawFields": {
+        "ID": 736,
+        "Army_ID": 7
+      }
+    },
+    {
+      "recordLocator": "/411",
+      "rawFields": {
+        "ID": 737,
+        "Army_ID": 7
+      }
+    },
+    {
+      "recordLocator": "/492",
+      "rawFields": {
+        "ID": 804,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/497",
+      "rawFields": {
+        "ID": 809,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/526",
+      "rawFields": {
+        "ID": 838,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/527",
+      "rawFields": {
+        "ID": 839,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/529",
+      "rawFields": {
+        "ID": 841,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/546",
+      "rawFields": {
+        "ID": 858,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/550",
+      "rawFields": {
+        "ID": 862,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/551",
+      "rawFields": {
+        "ID": 863,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/566",
+      "rawFields": {
+        "ID": 878,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/574",
+      "rawFields": {
+        "ID": 886,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/575",
+      "rawFields": {
+        "ID": 887,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/581",
+      "rawFields": {
+        "ID": 893,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/582",
+      "rawFields": {
+        "ID": 894,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/643",
+      "rawFields": {
+        "ID": 1025,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/644",
+      "rawFields": {
+        "ID": 1026,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/652",
+      "rawFields": {
+        "ID": 1034,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/653",
+      "rawFields": {
+        "ID": 1035,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/662",
+      "rawFields": {
+        "ID": 1044,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/663",
+      "rawFields": {
+        "ID": 1045,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/664",
+      "rawFields": {
+        "ID": 1046,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/667",
+      "rawFields": {
+        "ID": 1049,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/668",
+      "rawFields": {
+        "ID": 1050,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/669",
+      "rawFields": {
+        "ID": 1051,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/677",
+      "rawFields": {
+        "ID": 1059,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/678",
+      "rawFields": {
+        "ID": 1060,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/681",
+      "rawFields": {
+        "ID": 1063,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/682",
+      "rawFields": {
+        "ID": 1064,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/685",
+      "rawFields": {
+        "ID": 1067,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/686",
+      "rawFields": {
+        "ID": 1068,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/687",
+      "rawFields": {
+        "ID": 1069,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/688",
+      "rawFields": {
+        "ID": 1070,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/689",
+      "rawFields": {
+        "ID": 1071,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/690",
+      "rawFields": {
+        "ID": 1072,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/694",
+      "rawFields": {
+        "ID": 1076,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/695",
+      "rawFields": {
+        "ID": 1077,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/696",
+      "rawFields": {
+        "ID": 1078,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/697",
+      "rawFields": {
+        "ID": 1079,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/698",
+      "rawFields": {
+        "ID": 1080,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/699",
+      "rawFields": {
+        "ID": 1081,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/705",
+      "rawFields": {
+        "ID": 1087,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/706",
+      "rawFields": {
+        "ID": 1088,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/710",
+      "rawFields": {
+        "ID": 1092,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/711",
+      "rawFields": {
+        "ID": 1093,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/712",
+      "rawFields": {
+        "ID": 1094,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/713",
+      "rawFields": {
+        "ID": 1095,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/714",
+      "rawFields": {
+        "ID": 1096,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/817",
+      "rawFields": {
+        "ID": 1204,
+        "Army_ID": 27
+      }
+    },
+    {
+      "recordLocator": "/820",
+      "rawFields": {
+        "ID": 1207,
+        "Army_ID": 27
+      }
+    },
+    {
+      "recordLocator": "/827",
+      "rawFields": {
+        "ID": 1214,
+        "Army_ID": 27
+      }
+    },
+    {
+      "recordLocator": "/828",
+      "rawFields": {
+        "ID": 1215,
+        "Army_ID": 27
+      }
+    },
+    {
+      "recordLocator": "/829",
+      "rawFields": {
+        "ID": 1216,
+        "Army_ID": 27
+      }
+    },
+    {
+      "recordLocator": "/830",
+      "rawFields": {
+        "ID": 1217,
+        "Army_ID": 27
+      }
+    },
+    {
+      "recordLocator": "/831",
+      "rawFields": {
+        "ID": 1218,
+        "Army_ID": 27
+      }
+    },
+    {
+      "recordLocator": "/832",
+      "rawFields": {
+        "ID": 1219,
+        "Army_ID": 27
+      }
+    },
+    {
+      "recordLocator": "/833",
+      "rawFields": {
+        "ID": 1220,
+        "Army_ID": 27
+      }
+    },
+    {
+      "recordLocator": "/481",
+      "rawFields": {
+        "ID": 20710,
+        "Army_ID": 7
+      }
+    },
+    {
+      "recordLocator": "/482",
+      "rawFields": {
+        "ID": 20711,
+        "Army_ID": 7
+      }
+    },
+    {
+      "recordLocator": "/483",
+      "rawFields": {
+        "ID": 20712,
+        "Army_ID": 7
+      }
+    },
+    {
+      "recordLocator": "/600",
+      "rawFields": {
+        "ID": 20814,
+        "Army_ID": 8
+      }
+    },
+    {
+      "recordLocator": "/718",
+      "rawFields": {
+        "ID": 201001,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/719",
+      "rawFields": {
+        "ID": 201002,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/720",
+      "rawFields": {
+        "ID": 201003,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/723",
+      "rawFields": {
+        "ID": 201006,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/724",
+      "rawFields": {
+        "ID": 201007,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/725",
+      "rawFields": {
+        "ID": 201008,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/726",
+      "rawFields": {
+        "ID": 201009,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/727",
+      "rawFields": {
+        "ID": 201010,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/728",
+      "rawFields": {
+        "ID": 201011,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/729",
+      "rawFields": {
+        "ID": 201012,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/730",
+      "rawFields": {
+        "ID": 201013,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/731",
+      "rawFields": {
+        "ID": 201014,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/732",
+      "rawFields": {
+        "ID": 201015,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/733",
+      "rawFields": {
+        "ID": 201016,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/734",
+      "rawFields": {
+        "ID": 201017,
+        "Army_ID": 9
+      }
+    },
+    {
+      "recordLocator": "/735",
+      "rawFields": {
+        "ID": 201018,
+        "Army_ID": 9
+      }
+    }
+  ],
+  "armies": [
+    {
+      "recordLocator": "/1",
+      "rawFields": {
+        "ID": 2
+      }
+    },
+    {
+      "recordLocator": "/2",
+      "rawFields": {
+        "ID": 3
+      }
+    },
+    {
+      "recordLocator": "/7",
+      "rawFields": {
+        "ID": 8
+      }
+    },
+    {
+      "recordLocator": "/8",
+      "rawFields": {
+        "ID": 9
+      }
+    }
+  ]
+}
