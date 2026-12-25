@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "scope": "Internal Exclusive Equipment level-50 numeric stats pilot",
+  "level": 50,
+  "records": [
+    {
+      "equipmentId": 273,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 107
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-pilot5.v1.json#/records/0"
+    },
+    {
+      "equipmentId": 638,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 107
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-pilot5.v1.json#/records/1"
+    },
+    {
+      "equipmentId": 274,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 48
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-pilot5.v1.json#/records/2"
+    },
+    {
+      "equipmentId": 275,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 54
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-pilot5.v1.json#/records/3"
+    },
+    {
+      "equipmentId": 276,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-pilot5.v1.json#/records/4"
+    }
+  ]
+}

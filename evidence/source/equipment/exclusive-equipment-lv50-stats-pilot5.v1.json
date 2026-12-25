@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "equipment": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentInfo.json",
+      "bytes": 1343806,
+      "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+      "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+    },
+    "consumer": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "7318905d9bc95f058b9599823a199f54793ebe26",
+      "path": "data/generated/equipment_stage3_5_exclusive_consumer.json",
+      "bytes": 685033,
+      "sha256": "a10c2a7e1c4f5ff5d4d15d6a2526bcf72216ca508c6ae8f5735217063278b56a",
+      "gitBlob": "014885f23a507f6c0171172290f010a351e015c5"
+    },
+    "formula": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "7318905d9bc95f058b9599823a199f54793ebe26",
+      "path": "scripts/build-equipment-stage2-4-stats.mjs",
+      "bytes": 3266,
+      "sha256": "9554947a60659405d4ec0d4d7622a81cb421b4e0c02f01767f829f9d8c6d7589",
+      "gitBlob": "1497d9f37d5299ad7019c7c50e2cdc6661ed58b4"
+    }
+  },
+  "records": [
+    {
+      "recordLocator": "/230",
+      "rawFields": {
+        "ID": 273,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/495",
+      "rawFields": {
+        "ID": 638,
+        "Rank": 4,
+        "Property1_ID": 2,
+        "Property1_Value": 9,
+        "Property1_LevelUpValue": 20,
+        "Property2_ID": 1,
+        "Property2_Value": 25,
+        "Property2_LevelUpValue": 84
+      }
+    },
+    {
+      "recordLocator": "/231",
+      "rawFields": {
+        "ID": 274,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 4,
+        "Property1_LevelUpValue": 9,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/232",
+      "rawFields": {
+        "ID": 275,
+        "Rank": 4,
+        "Property1_ID": 3,
+        "Property1_Value": 5,
+        "Property1_LevelUpValue": 10,
+        "Property2_ID": 1,
+        "Property2_Value": 34,
+        "Property2_LevelUpValue": 112
+      }
+    },
+    {
+      "recordLocator": "/233",
+      "rawFields": {
+        "ID": 276,
+        "Rank": 4,
+        "Property1_ID": 5,
+        "Property1_Value": 6,
+        "Property1_LevelUpValue": 12,
+        "Property2_ID": 1,
+        "Property2_Value": 21,
+        "Property2_LevelUpValue": 70
+      }
+    }
+  ]
+}
