@@ -24,6 +24,8 @@ const acquisitionOwner = 'canonical/hero-job-level-skill-acquisition-references-
 const acquisitionProof = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json';
 const paths = [
   acquiredOwner, acquiredProof, acquisitionOwner, acquisitionProof,
+  "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-final65.v1.json",
+  "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-99269-99287.v1.json",
   "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json",
   "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-99169-99218.v1.json",
   "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-99219-99268.v1.json",
@@ -255,9 +257,40 @@ async function testThird65() {
  ];assert.equal(cases.length,20);let count=0;for(const [reason,mutations] of cases){const changed=[];try{for(const [key,fn] of Object.entries(mutations)){const path=join(repo,paths[key]),original=await readFile(path,'utf8'),next=fn(original);changed.push([path,original]);if(next===null)await rm(path);else await writeFile(path,next)}const result=run();assert.equal(result.status,1,reason);assert.equal(result.stderr.split('\n').find(x=>x.startsWith('Error: ')),'Error: '+reason);count++}finally{for(const [path,original] of changed)await writeFile(path,original)}}assert.equal(count,20);console.log(`NORMAL acquired SkillCost third65 tests: PASS (${count} negative cases)`);
 }
 
+
+async function testFinal65(){
+ const proofPath="evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-final65.v1.json",third="evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json", paths={owner:acquiredOwner,proof:proofPath,third,relations:acquisitionOwner};
+ const edit=fn=>text=>{const v=JSON.parse(text);fn(v);return JSON.stringify(v,null,2)+'\n'},lf=x=>x+'\n',row=(v,id)=>v.records.find(r=>r.skillId===id),raw=(v,id)=>v.records.find(r=>r.rawRecord.ID===id);
+ const cases=[
+ ['[ACQUIRED_COST_FINAL_SCOPE] Final65 owner scope mismatch',{owner:edit(v=>{v.scope="NORMAL job-level acquired ordinary SkillCost pilot and three 65 Hero batches";v.records.length=529;v.reused.length=154}),proof:()=>null}],
+ ['[ACQUIRED_COST_THIRD_BYTES] Third65 proof bytes mismatch',{third:lf,proof:()=>null}],
+ ['[ACQUIRED_COST_THIRD_BYTES] Owner bytes mismatch',{owner:edit(v=>{let r=row(v,10415),x=r.skillId;delete r.skillId;r.skillId=x}),proof:()=>null}],
+ ['[ACQUIRED_COST_FINAL_LOAD] Final65 proof file missing',{proof:()=>null}],
+ ['[ACQUIRED_COST_FINAL_LOAD] Final65 proof JSON invalid',{proof:()=>'{'}],
+ ['[ACQUIRED_COST_FINAL_SCHEMA] Final65 owner schema mismatch',{owner:edit(v=>row(v,12618).extra=true)}],
+ ['[ACQUIRED_COST_FINAL_SCHEMA] Final65 proof schema mismatch',{proof:edit(v=>v.records[0].rawRecord.extra=true)}],
+ ['[ACQUIRED_COST_FINAL_SOURCE] Frozen source pin mismatch',{proof:edit(v=>v.source.ref='0')}],
+ ['[ACQUIRED_COST_FINAL_RELATION] Approved final65 acquisition projection mismatch',{relations:edit(v=>{let i=v.records.findIndex(r=>r.heroId===99232&&r.skillId===12659&&r.jobLevelId===9923221);assert.ok(i>=0);v.records.splice(i,1)})}],
+ ['[ACQUIRED_COST_FINAL_COVERAGE] Complete approved acquisition projection mismatch',{relations:edit(v=>v.records.push({...v.records.at(-1),heroId:99999}))}],
+ ['[ACQUIRED_COST_FINAL_ENDPOINT] Final65 acquisition endpoint mismatch',{relations:edit(v=>{let r=v.records.find(r=>r.heroId===99223);r.provenance.endpoint=r.provenance.endpoint.replace(/skills\/(\d+)/,(_,n)=>'skills/'+(Number(n)+1))})}],
+ ['[ACQUIRED_COST_FINAL_OWNER_CONFLICT] Existing cost owner for 10415',{owner:edit(v=>v.records[529].skillId=10415)}],
+ ['[ACQUIRED_COST_FINAL_REUSE] Final65 reused cost references mismatch',{owner:edit(v=>v.reused[154]=structuredClone(v.reused[0]))}],
+ ['[ACQUIRED_COST_FINAL_REUSE] Final65 reused cost references mismatch',{owner:edit(v=>v.reused[154].ownerReference=acquiredOwner+'#/reused/0/ownerReference')}],
+ ['[ACQUIRED_COST_FINAL_SET] Final65 owner ID set or order mismatch',{owner:edit(v=>{[v.records[529],v.records[530]]=[v.records[530],v.records[529]]})}],
+ ['[ACQUIRED_COST_FINAL_SET] Final65 proof ID set or order mismatch',{proof:edit(v=>v.records.pop())}],
+ ['[ACQUIRED_COST_FINAL_LOCATOR] Physical source locator mismatch for 12618',{proof:edit(v=>{let r=raw(v,12618);r.sourceRecordIndex=2841;r.fieldLocator='/2841/SkillCost'})}],
+ ['[ACQUIRED_COST_FINAL_VALUE] Frozen source SkillCost mismatch for 12618',{proof:edit(v=>raw(v,12618).rawRecord.SkillCost='1'),owner:edit(v=>row(v,12618).skillCost='1')}],
+ ['[ACQUIRED_COST_FINAL_CANONICAL] Canonical SkillCost mismatch for 12618',{owner:edit(v=>row(v,12618).skillCost=2)}],
+ ['[ACQUIRED_COST_FINAL_CANONICAL] Proof pointer mismatch for 12618',{owner:edit(v=>row(v,12618).provenance=row(v,12619).provenance)}],
+ ['[ACQUIRED_COST_FINAL_BYTES] Final65 proof bytes mismatch',{proof:lf,owner:lf}],
+ ['[ACQUIRED_COST_FINAL_BYTES] Owner bytes mismatch',{owner:lf}],
+ ];assert.equal(cases.length,22);let count=0;for(const [reason,mutations] of cases){const changed=[];try{for(const [key,fn] of Object.entries(mutations)){const path=join(repo,paths[key]),original=await readFile(path,'utf8'),next=fn(original);changed.push([path,original]);if(next===null)await rm(path);else await writeFile(path,next)}const result=run();assert.equal(result.status,1,reason);assert.equal(result.stderr.split('\n').find(x=>x.startsWith('Error: ')),'Error: '+reason);count++}finally{for(const [path,original] of changed)await writeFile(path,original)}}assert.equal(count,22);console.log(`NORMAL acquired SkillCost final65 tests: PASS (${count} negative cases)`);
+}
+
 try {
   const baseline = run();
   assertPass(baseline, 'normal 124-record fixture');
+  assert.ok(baseline.stdout.includes('NORMAL acquired SkillCost final65: PASS (421 relations; 132 new; 100 reused IDs; total 265 Heroes; 1895 relations)\n'));
   assert.equal(baseline.stderr, '');
   assert.deepEqual(baseline.stdout.split('\n').filter(line => line.startsWith('NORMAL acquired SkillCost:')),
     ['NORMAL acquired SkillCost: PASS (40 relations; 38 new; 2 reused)']);
@@ -531,7 +564,11 @@ try {
   await writeFile(join(repo, acquiredOwner), JSON.stringify(second,null,2)+'\n');
   await testSecond65();
   await writeFile(join(repo, acquiredOwner), full);
+  const third = {...parsed, scope:"NORMAL job-level acquired ordinary SkillCost pilot and three 65 Hero batches",records:parsed.records.slice(0,529),reused:parsed.reused.slice(0,154)};
+  await writeFile(join(repo, acquiredOwner), JSON.stringify(third,null,2)+'\n');
   await testThird65();
+  await writeFile(join(repo, acquiredOwner), full);
+  await testFinal65();
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
