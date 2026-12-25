@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal Exclusive Equipment level-50 numeric stats pilot",
+  "scope": "Internal Exclusive Equipment level-50 numeric stats pilot and first batch",
   "level": 50,
   "records": [
     {
@@ -82,6 +82,1046 @@
         }
       ],
       "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-pilot5.v1.json#/records/4"
+    },
+    {
+      "equipmentId": 277,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 75
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 509
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/0"
+    },
+    {
+      "equipmentId": 278,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/1"
+    },
+    {
+      "equipmentId": 279,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 54
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/2"
+    },
+    {
+      "equipmentId": 280,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 48
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/3"
+    },
+    {
+      "equipmentId": 281,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 107
+        },
+        {
+          "slot": 2,
+          "propertyId": 4,
+          "maxValue": 107
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/4"
+    },
+    {
+      "equipmentId": 286,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 4,
+          "maxValue": 75
+        },
+        {
+          "slot": 2,
+          "propertyId": 5,
+          "maxValue": 43
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/5"
+    },
+    {
+      "equipmentId": 287,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 48
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/6"
+    },
+    {
+      "equipmentId": 292,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 509
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/7"
+    },
+    {
+      "equipmentId": 293,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/8"
+    },
+    {
+      "equipmentId": 294,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/9"
+    },
+    {
+      "equipmentId": 295,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/10"
+    },
+    {
+      "equipmentId": 296,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 48
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/11"
+    },
+    {
+      "equipmentId": 297,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/12"
+    },
+    {
+      "equipmentId": 298,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/13"
+    },
+    {
+      "equipmentId": 403,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/14"
+    },
+    {
+      "equipmentId": 404,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 4,
+          "maxValue": 85
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/15"
+    },
+    {
+      "equipmentId": 405,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 54
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/16"
+    },
+    {
+      "equipmentId": 406,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 85
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/17"
+    },
+    {
+      "equipmentId": 411,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/18"
+    },
+    {
+      "equipmentId": 412,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/19"
+    },
+    {
+      "equipmentId": 413,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 4,
+          "maxValue": 75
+        },
+        {
+          "slot": 2,
+          "propertyId": 5,
+          "maxValue": 43
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/20"
+    },
+    {
+      "equipmentId": 414,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/21"
+    },
+    {
+      "equipmentId": 415,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 48
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/22"
+    },
+    {
+      "equipmentId": 416,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/23"
+    },
+    {
+      "equipmentId": 417,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/24"
+    },
+    {
+      "equipmentId": 418,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 48
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/25"
+    },
+    {
+      "equipmentId": 423,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/26"
+    },
+    {
+      "equipmentId": 424,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 4,
+          "maxValue": 107
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/27"
+    },
+    {
+      "equipmentId": 425,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/28"
+    },
+    {
+      "equipmentId": 426,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/29"
+    },
+    {
+      "equipmentId": 427,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 75
+        },
+        {
+          "slot": 2,
+          "propertyId": 6,
+          "maxValue": 37
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/30"
+    },
+    {
+      "equipmentId": 428,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/31"
+    },
+    {
+      "equipmentId": 429,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/32"
+    },
+    {
+      "equipmentId": 434,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 54
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/33"
+    },
+    {
+      "equipmentId": 435,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 48
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/34"
+    },
+    {
+      "equipmentId": 436,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/35"
+    },
+    {
+      "equipmentId": 437,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/36"
+    },
+    {
+      "equipmentId": 438,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/37"
+    },
+    {
+      "equipmentId": 439,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/38"
+    },
+    {
+      "equipmentId": 440,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 107
+        },
+        {
+          "slot": 2,
+          "propertyId": 4,
+          "maxValue": 107
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/39"
+    },
+    {
+      "equipmentId": 441,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/40"
+    },
+    {
+      "equipmentId": 446,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 54
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/41"
+    },
+    {
+      "equipmentId": 447,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/42"
+    },
+    {
+      "equipmentId": 448,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 85
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/43"
+    },
+    {
+      "equipmentId": 449,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 4,
+          "maxValue": 107
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/44"
+    },
+    {
+      "equipmentId": 450,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/45"
+    },
+    {
+      "equipmentId": 451,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 48
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/46"
+    },
+    {
+      "equipmentId": 452,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 75
+        },
+        {
+          "slot": 2,
+          "propertyId": 6,
+          "maxValue": 37
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/47"
+    },
+    {
+      "equipmentId": 453,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 85
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/48"
+    },
+    {
+      "equipmentId": 454,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/49"
+    },
+    {
+      "equipmentId": 455,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 107
+        },
+        {
+          "slot": 2,
+          "propertyId": 4,
+          "maxValue": 107
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/50"
+    },
+    {
+      "equipmentId": 460,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 4,
+          "maxValue": 107
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/51"
+    },
+    {
+      "equipmentId": 461,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/52"
+    },
+    {
+      "equipmentId": 462,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/53"
+    },
+    {
+      "equipmentId": 463,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/54"
+    },
+    {
+      "equipmentId": 464,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/55"
+    },
+    {
+      "equipmentId": 465,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/56"
+    },
+    {
+      "equipmentId": 466,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 2,
+          "maxValue": 85
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/57"
+    },
+    {
+      "equipmentId": 467,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/58"
+    },
+    {
+      "equipmentId": 472,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/59"
+    },
+    {
+      "equipmentId": 473,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/60"
+    },
+    {
+      "equipmentId": 474,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 54
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 583
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/61"
+    },
+    {
+      "equipmentId": 475,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 437
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/62"
+    },
+    {
+      "equipmentId": 476,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 3,
+          "maxValue": 59
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 509
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/63"
+    },
+    {
+      "equipmentId": 477,
+      "properties": [
+        {
+          "slot": 1,
+          "propertyId": 5,
+          "maxValue": 65
+        },
+        {
+          "slot": 2,
+          "propertyId": 1,
+          "maxValue": 364
+        }
+      ],
+      "provenance": "evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json#/records/64"
     }
   ]
 }
