@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "NORMAL job-level acquired ordinary SkillCost pilot and two 65 Hero batches",
+  "scope": "NORMAL job-level acquired ordinary SkillCost pilot and three 65 Hero batches",
   "records": [
     {
       "skillId": 5003,
@@ -1986,6 +1986,666 @@
       "skillId": 12412,
       "skillCost": 2,
       "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-second65.v1.json#/records/168/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 10415,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/0/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 10605,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/1/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 10711,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/2/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 11778,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/3/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12278,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/4/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12279,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/5/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12330,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/6/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12331,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/7/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12332,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/8/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12340,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/9/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12341,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/10/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12342,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/11/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12364,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/12/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12365,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/13/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12366,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/14/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12368,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/15/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12369,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/16/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12378,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/17/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12379,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/18/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12380,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/19/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12381,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/20/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12383,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/21/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12384,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/22/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12385,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/23/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12387,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/24/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12388,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/25/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12399,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/26/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12400,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/27/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12401,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/28/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12402,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/29/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12403,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/30/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12417,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/31/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12419,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/32/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12423,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/33/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12424,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/34/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12426,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/35/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12427,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/36/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12430,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/37/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12437,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/38/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12439,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/39/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12443,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/40/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12444,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/41/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12445,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/42/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12448,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/43/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12450,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/44/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12451,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/45/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12454,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/46/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12455,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/47/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12456,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/48/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12457,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/49/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12462,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/50/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12463,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/51/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12465,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/52/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12468,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/53/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12469,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/54/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12470,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/55/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12472,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/56/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12473,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/57/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12476,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/58/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12477,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/59/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12481,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/60/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12483,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/61/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12484,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/62/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12486,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/63/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12487,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/64/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12489,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/65/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12490,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/66/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12492,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/67/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12493,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/68/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12496,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/69/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12497,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/70/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12500,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/71/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12506,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/72/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12507,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/73/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12508,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/74/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12510,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/75/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12511,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/76/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12522,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/77/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12524,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/78/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12525,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/79/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12529,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/80/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12532,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/81/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12534,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/82/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12536,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/83/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12537,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/84/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12543,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/85/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12544,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/86/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12547,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/87/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12548,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/88/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12550,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/89/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12551,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/90/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12553,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/91/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12554,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/92/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12556,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/93/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12557,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/94/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12558,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/95/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12561,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/96/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12563,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/97/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12564,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/98/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12566,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/99/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12567,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/100/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12569,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/101/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12570,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/102/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12573,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/103/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12574,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/104/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12576,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/105/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12577,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/106/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12579,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/107/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12583,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/108/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12584,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/109/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12588,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/110/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12589,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/111/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12591,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/112/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12592,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/113/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12594,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/114/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12595,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/115/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12597,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/116/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12598,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/117/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12602,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/118/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12603,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/119/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12605,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/120/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12606,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/121/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12608,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/122/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12609,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/123/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12611,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/124/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12613,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/125/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12615,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/126/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12616,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/127/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12624,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/128/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12625,
+      "skillCost": 1,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/129/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12626,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/130/rawRecord/SkillCost"
+    },
+    {
+      "skillId": 12627,
+      "skillCost": 2,
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-third65.v1.json#/records/131/rawRecord/SkillCost"
     }
   ],
   "reused": [
@@ -2484,6 +3144,126 @@
     {
       "skillId": 20001,
       "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/226/skillCost"
+    },
+    {
+      "skillId": 10108,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/60/skillCost"
+    },
+    {
+      "skillId": 10114,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/62/skillCost"
+    },
+    {
+      "skillId": 10404,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/80/skillCost"
+    },
+    {
+      "skillId": 10501,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/86/skillCost"
+    },
+    {
+      "skillId": 10504,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/88/skillCost"
+    },
+    {
+      "skillId": 10603,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/91/skillCost"
+    },
+    {
+      "skillId": 10701,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/94/skillCost"
+    },
+    {
+      "skillId": 10709,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/99/skillCost"
+    },
+    {
+      "skillId": 10719,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/108/skillCost"
+    },
+    {
+      "skillId": 10807,
+      "ownerReference": "canonical/hero-15-ordinary-skill-costs.v1.json#/records/6/skillCost"
+    },
+    {
+      "skillId": 10842,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/120/skillCost"
+    },
+    {
+      "skillId": 11701,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/121/skillCost"
+    },
+    {
+      "skillId": 11713,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/129/skillCost"
+    },
+    {
+      "skillId": 11719,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/130/skillCost"
+    },
+    {
+      "skillId": 11728,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/135/skillCost"
+    },
+    {
+      "skillId": 11739,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/228/skillCost"
+    },
+    {
+      "skillId": 11750,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/153/skillCost"
+    },
+    {
+      "skillId": 11780,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/176/skillCost"
+    },
+    {
+      "skillId": 11782,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/178/skillCost"
+    },
+    {
+      "skillId": 11785,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/180/skillCost"
+    },
+    {
+      "skillId": 12049,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/251/skillCost"
+    },
+    {
+      "skillId": 12052,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/252/skillCost"
+    },
+    {
+      "skillId": 12059,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/255/skillCost"
+    },
+    {
+      "skillId": 12068,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/216/skillCost"
+    },
+    {
+      "skillId": 12069,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/260/skillCost"
+    },
+    {
+      "skillId": 12081,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/267/skillCost"
+    },
+    {
+      "skillId": 12102,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/271/skillCost"
+    },
+    {
+      "skillId": 12210,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/326/skillCost"
+    },
+    {
+      "skillId": 12215,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/327/skillCost"
+    },
+    {
+      "skillId": 12217,
+      "ownerReference": "canonical/ordinary-acquired-skill-costs-internal.v1.json#/records/329/skillCost"
     }
   ]
 }
