@@ -3,7 +3,7 @@
   "responsibility": "soldier-training-tech-level-costs",
   "scope": {
     "sourceScope": "Pinned CN ConfigData at 6475e63ee23d18adf733756c26a14fa9e3ed662c",
-    "claim": "Preserve the two raw cost fields for the ten LevelInfo IDs explicitly referenced by TrainingTech 223.",
+    "claim": "Preserve the two raw cost fields for explicit TrainingTech 223 and five admitted NORMAL T3 source reference lists.",
     "excluded": [
       "Actual game level mapping",
       "NORMAL/SP application costs",
@@ -12,7 +12,7 @@
       "Skill reference semantics",
       "Material item identity",
       "Cumulative costs",
-      "Other TrainingTech records"
+      "TrainingTech records outside the admitted cost slices"
     ]
   },
   "records": [
@@ -264,6 +264,1241 @@
       "provenance": {
         "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-223-level-costs.v1.json#LevelInfoID=2239/LevelupGoldCost&LevelupMaterialsCost",
         "trainingTechLink": "evidence/source/configdata/soldier-training-tech-223-level-costs.v1.json#TrainingTechID=223/TechLevelupInfoList&contains=2239"
+      }
+    },
+    {
+      "trainingTechId": 207,
+      "levelInfoId": 2070,
+      "levelupGoldCost": 8000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 3
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 3
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/0/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/0/trainingTech/TechLevelupInfoList/0"
+      }
+    },
+    {
+      "trainingTechId": 207,
+      "levelInfoId": 2071,
+      "levelupGoldCost": 12000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 4
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/1/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/0/trainingTech/TechLevelupInfoList/1"
+      }
+    },
+    {
+      "trainingTechId": 207,
+      "levelInfoId": 2072,
+      "levelupGoldCost": 18000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 8
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 6
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6035,
+          "Count": 2
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/2/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/0/trainingTech/TechLevelupInfoList/2"
+      }
+    },
+    {
+      "trainingTechId": 207,
+      "levelInfoId": 2073,
+      "levelupGoldCost": 27000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 12
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 8
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6035,
+          "Count": 4
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/3/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/0/trainingTech/TechLevelupInfoList/3"
+      }
+    },
+    {
+      "trainingTechId": 207,
+      "levelInfoId": 2074,
+      "levelupGoldCost": 41000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 15
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 10
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6035,
+          "Count": 6
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/4/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/0/trainingTech/TechLevelupInfoList/4"
+      }
+    },
+    {
+      "trainingTechId": 207,
+      "levelInfoId": 2075,
+      "levelupGoldCost": 62000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 2
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6041,
+          "Count": 2
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/5/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/0/trainingTech/TechLevelupInfoList/5"
+      }
+    },
+    {
+      "trainingTechId": 207,
+      "levelInfoId": 2076,
+      "levelupGoldCost": 93000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 10
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 3
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6041,
+          "Count": 3
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/6/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/0/trainingTech/TechLevelupInfoList/6"
+      }
+    },
+    {
+      "trainingTechId": 207,
+      "levelInfoId": 2077,
+      "levelupGoldCost": 140000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 20
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6041,
+          "Count": 5
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/7/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/0/trainingTech/TechLevelupInfoList/7"
+      }
+    },
+    {
+      "trainingTechId": 207,
+      "levelInfoId": 2078,
+      "levelupGoldCost": 210000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 30
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 7
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6041,
+          "Count": 7
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/8/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/0/trainingTech/TechLevelupInfoList/8"
+      }
+    },
+    {
+      "trainingTechId": 207,
+      "levelInfoId": 2079,
+      "levelupGoldCost": 320000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 40
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 9
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6041,
+          "Count": 9
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/9/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/0/trainingTech/TechLevelupInfoList/9"
+      }
+    },
+    {
+      "trainingTechId": 215,
+      "levelInfoId": 2150,
+      "levelupGoldCost": 8000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 3
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6033,
+          "Count": 3
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/10/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/1/trainingTech/TechLevelupInfoList/0"
+      }
+    },
+    {
+      "trainingTechId": 215,
+      "levelInfoId": 2151,
+      "levelupGoldCost": 12000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6033,
+          "Count": 4
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/11/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/1/trainingTech/TechLevelupInfoList/1"
+      }
+    },
+    {
+      "trainingTechId": 215,
+      "levelInfoId": 2152,
+      "levelupGoldCost": 18000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 8
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6033,
+          "Count": 6
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6034,
+          "Count": 2
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/12/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/1/trainingTech/TechLevelupInfoList/2"
+      }
+    },
+    {
+      "trainingTechId": 215,
+      "levelInfoId": 2153,
+      "levelupGoldCost": 27000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 12
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6033,
+          "Count": 8
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6034,
+          "Count": 4
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/13/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/1/trainingTech/TechLevelupInfoList/3"
+      }
+    },
+    {
+      "trainingTechId": 215,
+      "levelInfoId": 2154,
+      "levelupGoldCost": 41000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 15
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6033,
+          "Count": 10
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6034,
+          "Count": 6
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/14/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/1/trainingTech/TechLevelupInfoList/4"
+      }
+    },
+    {
+      "trainingTechId": 215,
+      "levelInfoId": 2155,
+      "levelupGoldCost": 62000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6039,
+          "Count": 2
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 2
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/15/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/1/trainingTech/TechLevelupInfoList/5"
+      }
+    },
+    {
+      "trainingTechId": 215,
+      "levelInfoId": 2156,
+      "levelupGoldCost": 93000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 10
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6039,
+          "Count": 3
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 3
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/16/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/1/trainingTech/TechLevelupInfoList/6"
+      }
+    },
+    {
+      "trainingTechId": 215,
+      "levelInfoId": 2157,
+      "levelupGoldCost": 140000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 20
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6039,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 5
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/17/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/1/trainingTech/TechLevelupInfoList/7"
+      }
+    },
+    {
+      "trainingTechId": 215,
+      "levelInfoId": 2158,
+      "levelupGoldCost": 210000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 30
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6039,
+          "Count": 7
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 7
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/18/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/1/trainingTech/TechLevelupInfoList/8"
+      }
+    },
+    {
+      "trainingTechId": 215,
+      "levelInfoId": 2159,
+      "levelupGoldCost": 320000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 40
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6039,
+          "Count": 9
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 9
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/19/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/1/trainingTech/TechLevelupInfoList/9"
+      }
+    },
+    {
+      "trainingTechId": 208,
+      "levelInfoId": 2080,
+      "levelupGoldCost": 10000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 1
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/20/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/2/trainingTech/TechLevelupInfoList/0"
+      }
+    },
+    {
+      "trainingTechId": 208,
+      "levelInfoId": 2081,
+      "levelupGoldCost": 15000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 6
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/21/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/2/trainingTech/TechLevelupInfoList/1"
+      }
+    },
+    {
+      "trainingTechId": 208,
+      "levelInfoId": 2082,
+      "levelupGoldCost": 23000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 15
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 10
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6034,
+          "Count": 6
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/22/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/2/trainingTech/TechLevelupInfoList/2"
+      }
+    },
+    {
+      "trainingTechId": 208,
+      "levelInfoId": 2083,
+      "levelupGoldCost": 35000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 25
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 12
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6034,
+          "Count": 8
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/23/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/2/trainingTech/TechLevelupInfoList/3"
+      }
+    },
+    {
+      "trainingTechId": 208,
+      "levelInfoId": 2084,
+      "levelupGoldCost": 53000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 3
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 14
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6034,
+          "Count": 10
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/24/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/2/trainingTech/TechLevelupInfoList/4"
+      }
+    },
+    {
+      "trainingTechId": 208,
+      "levelInfoId": 2085,
+      "levelupGoldCost": 80000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 2
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 2
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/25/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/2/trainingTech/TechLevelupInfoList/5"
+      }
+    },
+    {
+      "trainingTechId": 208,
+      "levelInfoId": 2086,
+      "levelupGoldCost": 120000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 10
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 3
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 3
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/26/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/2/trainingTech/TechLevelupInfoList/6"
+      }
+    },
+    {
+      "trainingTechId": 208,
+      "levelInfoId": 2087,
+      "levelupGoldCost": 180000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 20
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 5
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/27/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/2/trainingTech/TechLevelupInfoList/7"
+      }
+    },
+    {
+      "trainingTechId": 208,
+      "levelInfoId": 2088,
+      "levelupGoldCost": 270000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 30
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 7
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 7
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/28/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/2/trainingTech/TechLevelupInfoList/8"
+      }
+    },
+    {
+      "trainingTechId": 208,
+      "levelInfoId": 2089,
+      "levelupGoldCost": 410000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 40
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 9
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 9
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/29/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/2/trainingTech/TechLevelupInfoList/9"
+      }
+    },
+    {
+      "trainingTechId": 216,
+      "levelInfoId": 2160,
+      "levelupGoldCost": 10000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 1
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/30/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/3/trainingTech/TechLevelupInfoList/0"
+      }
+    },
+    {
+      "trainingTechId": 216,
+      "levelInfoId": 2161,
+      "levelupGoldCost": 15000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 6
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/31/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/3/trainingTech/TechLevelupInfoList/1"
+      }
+    },
+    {
+      "trainingTechId": 216,
+      "levelInfoId": 2162,
+      "levelupGoldCost": 23000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 15
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 10
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6036,
+          "Count": 6
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/32/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/3/trainingTech/TechLevelupInfoList/2"
+      }
+    },
+    {
+      "trainingTechId": 216,
+      "levelInfoId": 2163,
+      "levelupGoldCost": 35000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 25
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 12
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6036,
+          "Count": 8
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/33/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/3/trainingTech/TechLevelupInfoList/3"
+      }
+    },
+    {
+      "trainingTechId": 216,
+      "levelInfoId": 2164,
+      "levelupGoldCost": 53000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 3
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6031,
+          "Count": 14
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6036,
+          "Count": 10
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/34/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/3/trainingTech/TechLevelupInfoList/4"
+      }
+    },
+    {
+      "trainingTechId": 216,
+      "levelInfoId": 2165,
+      "levelupGoldCost": 80000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 2
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6042,
+          "Count": 2
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/35/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/3/trainingTech/TechLevelupInfoList/5"
+      }
+    },
+    {
+      "trainingTechId": 216,
+      "levelInfoId": 2166,
+      "levelupGoldCost": 120000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 10
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 3
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6042,
+          "Count": 3
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/36/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/3/trainingTech/TechLevelupInfoList/6"
+      }
+    },
+    {
+      "trainingTechId": 216,
+      "levelInfoId": 2167,
+      "levelupGoldCost": 180000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 20
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6042,
+          "Count": 5
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/37/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/3/trainingTech/TechLevelupInfoList/7"
+      }
+    },
+    {
+      "trainingTechId": 216,
+      "levelInfoId": 2168,
+      "levelupGoldCost": 270000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 30
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 7
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6042,
+          "Count": 7
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/38/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/3/trainingTech/TechLevelupInfoList/8"
+      }
+    },
+    {
+      "trainingTechId": 216,
+      "levelInfoId": 2169,
+      "levelupGoldCost": 410000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 40
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6037,
+          "Count": 9
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6042,
+          "Count": 9
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/39/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/3/trainingTech/TechLevelupInfoList/9"
+      }
+    },
+    {
+      "trainingTechId": 224,
+      "levelInfoId": 2240,
+      "levelupGoldCost": 10000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 1
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/40/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/4/trainingTech/TechLevelupInfoList/0"
+      }
+    },
+    {
+      "trainingTechId": 224,
+      "levelInfoId": 2241,
+      "levelupGoldCost": 15000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6033,
+          "Count": 6
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/41/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/4/trainingTech/TechLevelupInfoList/1"
+      }
+    },
+    {
+      "trainingTechId": 224,
+      "levelInfoId": 2242,
+      "levelupGoldCost": 23000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 15
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6033,
+          "Count": 10
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6034,
+          "Count": 6
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/42/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/4/trainingTech/TechLevelupInfoList/2"
+      }
+    },
+    {
+      "trainingTechId": 224,
+      "levelInfoId": 2243,
+      "levelupGoldCost": 35000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6006,
+          "Count": 25
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6033,
+          "Count": 12
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6034,
+          "Count": 8
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/43/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/4/trainingTech/TechLevelupInfoList/3"
+      }
+    },
+    {
+      "trainingTechId": 224,
+      "levelInfoId": 2244,
+      "levelupGoldCost": 53000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 3
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6033,
+          "Count": 14
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6034,
+          "Count": 10
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/44/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/4/trainingTech/TechLevelupInfoList/4"
+      }
+    },
+    {
+      "trainingTechId": 224,
+      "levelInfoId": 2245,
+      "levelupGoldCost": 80000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6039,
+          "Count": 2
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 2
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/45/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/4/trainingTech/TechLevelupInfoList/5"
+      }
+    },
+    {
+      "trainingTechId": 224,
+      "levelInfoId": 2246,
+      "levelupGoldCost": 120000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 10
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6039,
+          "Count": 3
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 3
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/46/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/4/trainingTech/TechLevelupInfoList/6"
+      }
+    },
+    {
+      "trainingTechId": 224,
+      "levelInfoId": 2247,
+      "levelupGoldCost": 180000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 20
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6039,
+          "Count": 5
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 5
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/47/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/4/trainingTech/TechLevelupInfoList/7"
+      }
+    },
+    {
+      "trainingTechId": 224,
+      "levelInfoId": 2248,
+      "levelupGoldCost": 270000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 30
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6039,
+          "Count": 7
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 7
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/48/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/4/trainingTech/TechLevelupInfoList/8"
+      }
+    },
+    {
+      "trainingTechId": 224,
+      "levelInfoId": 2249,
+      "levelupGoldCost": 410000,
+      "levelupMaterialsCost": [
+        {
+          "GoodsType": 6,
+          "Id": 6044,
+          "Count": 40
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6039,
+          "Count": 9
+        },
+        {
+          "GoodsType": 6,
+          "Id": 6040,
+          "Count": 9
+        }
+      ],
+      "provenance": {
+        "sourceCostRecord": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/rawLevelInfoCostRecords/49/rawFields",
+        "trainingTechLink": "evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json#/selections/4/trainingTech/TechLevelupInfoList/9"
       }
     }
   ]

@@ -144,18 +144,174 @@ export function validateSoldierTrainingTechLevelCosts({ evidence, canonical, sol
   return {recordCount:canonical.records.length,levelInfoIds:EXPECTED_IDS,materialRowCount:raw.reduce((sum,row)=>sum+row.LevelupMaterialsCost.length,0)};
 }
 
+export const PILOT_PATH = 'evidence/source/configdata/soldier-training-tech-normal-t3-pilot5-level-costs.v1.json';
+const PILOT_SCOPE = {
+  sourceScope: EXPECTED_SCOPE.sourceScope,
+  claim: 'Preserve the two raw cost fields for explicit TrainingTech 223 and five admitted NORMAL T3 source reference lists.',
+  excluded: [...EXPECTED_SCOPE.excluded.slice(0, -1), 'TrainingTech records outside the admitted cost slices'],
+};
+const PILOT_SOURCES = {
+  "trainingTech": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataTrainingTechInfo.json",
+    "bytes": 109874,
+    "sha256": "dd871099d14a32be0bb7f0658420a3f1a0190dc32627989f6d7b9c6f63ddc6c2",
+    "gitBlob": "ad8b290f0e34de24b6eab9538894068a06e086d4"
+  },
+  "levelInfo": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataTrainingTechLevelInfo.json",
+    "bytes": 1862920,
+    "sha256": "4d4afb874c0540bf4999cd5aa7c2f8a6ce5d3fa5838a7522c343365e165e8905",
+    "gitBlob": "30789c3e4fb0d79b56514e720bb71a053df78c72"
+  },
+  "soldier": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSoldierInfo.json",
+    "bytes": 1078582,
+    "sha256": "8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4",
+    "gitBlob": "23649493c4d4c602e8d990db7bb5fade11747cc3"
+  }
+};
+
+// Frozen config rows. LevelInfo IDs are explicit TechLevelupInfoList entries, paired
+// with their physical LevelInfo rows. Neither list is inferred from an ID sequence.
+const PILOT = [
+  {soldier:102, soldierRow:2, tech:207, techRow:46, related:[102],
+    levels:[[2070,460],[2071,461],[2072,462],[2073,463],[2074,464],[2075,465],[2076,466],[2077,467],[2078,468],[2079,469]]},
+  {soldier:105, soldierRow:5, tech:215, techRow:54, related:[105],
+    levels:[[2150,540],[2151,541],[2152,542],[2153,543],[2154,544],[2155,545],[2156,546],[2157,547],[2158,548],[2159,549]]},
+  {soldier:106, soldierRow:6, tech:208, techRow:47, related:[106],
+    levels:[[2080,470],[2081,471],[2082,472],[2083,473],[2084,474],[2085,475],[2086,476],[2087,477],[2088,478],[2089,479]]},
+  {soldier:112, soldierRow:8, tech:216, techRow:55, related:[112],
+    levels:[[2160,550],[2161,551],[2162,552],[2163,553],[2164,554],[2165,555],[2166,556],[2167,557],[2168,558],[2169,559]]},
+  {soldier:118, soldierRow:10, tech:224, techRow:63, related:[118, 5118],
+    levels:[[2240,665],[2241,666],[2242,667],[2243,668],[2244,669],[2245,670],[2246,671],[2247,672],[2248,673],[2249,674]]},
+];
+const LEVELS = PILOT.flatMap(({tech, levels}, selection) =>
+  levels.map(([id, physical], offset) => ({tech, id, physical, selection, offset})));
+
+// UTF-8 JSON.stringify of the two arrays alone, without indentation or LF.
+// selections: soldierLocator, soldier(ID,Rank,Useable), trainingTechLocator,
+// trainingTech(ID,SoldierIDRelated,TechLevelupInfoList), in frozen link order.
+// rawLevelInfoCostRecords: recordLocator, rawFields(ID,LevelupGoldCost,
+// LevelupMaterialsCost[{GoodsType,Id,Count}]), in the explicit list order.
+const SELECTION_HASH = 'fa305b4158b81bca874c63ed07f78f242a989ca1283a8bd60e189024aa8fe557';
+const ROWS_HASH = '702278df936cc4f733394af0638e5a3eb9a5b12bf289e86acb956b5e7bf3fe47';
+const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const keysAre = (value, keys) => object(value) && Object.keys(value).length === keys.length
+  && keys.every(key => Object.hasOwn(value, key));
+function requirePilot(condition, reason) {
+  if (!condition) throw new Error('Soldier NORMAL T3 TrainingTech raw cost validation failed: ' + reason);
+}
+
+function validateSelections(selections, soldiers) {
+  requirePilot(Array.isArray(selections) && same(selections.map(x => [x?.soldier?.ID, x?.trainingTech?.ID]),
+    PILOT.map(x => [x.soldier, x.tech])), 'pilot Tech selection set or order mismatch');
+  for (const [i, {soldier, soldierRow, tech, techRow, related, levels}] of PILOT.entries()) {
+    const matches = soldiers.records.filter(x => x.entity === 'Soldier' && x.id === soldier);
+    requirePilot(matches.length === 1 && matches[0].variant === 'NORMAL', 'NORMAL Soldier identity mismatch for ID=' + soldier);
+    const link = selections[i];
+    requirePilot(keysAre(link, ['soldierLocator','soldier','trainingTechLocator','trainingTech']), 'pilot proof schema mismatch');
+    requirePilot(link.soldierLocator === '/' + soldierRow && same(link.soldier, {ID:soldier, Rank:3, Useable:true}),
+      'Soldier source binding mismatch for ID=' + soldier);
+    requirePilot(link.trainingTechLocator === '/' + techRow
+      && same(link.trainingTech, {ID:tech, SoldierIDRelated:related, TechLevelupInfoList:levels.map(([id]) => id)}),
+      'TrainingTech source binding mismatch for ID=' + tech);
+  }
+  requirePilot(hashJson(selections) === SELECTION_HASH, 'pilot selection digest mismatch');
+}
+
+function validateRawCosts(rows) {
+  requirePilot(Array.isArray(rows) && same(rows.map(row => row?.rawFields?.ID), LEVELS.map(x => x.id)),
+    'LevelInfo ID set or order mismatch');
+  const itemKeys = ['GoodsType','Id','Count'];
+  for (const [i, {id, physical}] of LEVELS.entries()) {
+    const row = rows[i], fields = row.rawFields;
+    requirePilot(row.recordLocator === '/' + physical, 'LevelInfo physical locator mismatch for ID=' + id);
+    requirePilot(keysAre(row, ['recordLocator','rawFields']) && keysAre(fields, ['ID','LevelupGoldCost','LevelupMaterialsCost']),
+      'LevelInfo schema mismatch for ID=' + id);
+    requirePilot(Number.isSafeInteger(fields.LevelupGoldCost), 'gold source integer mismatch for ID=' + id);
+    requirePilot(Array.isArray(fields.LevelupMaterialsCost), 'materials source array mismatch for ID=' + id);
+    for (const [j, item] of fields.LevelupMaterialsCost.entries()) {
+      requirePilot(keysAre(item, itemKeys), 'material source schema mismatch for ID=' + id + '/' + j);
+      for (const key of itemKeys) {
+        requirePilot(Number.isSafeInteger(item[key]), 'material source integer mismatch for ID=' + id + '/' + j + '/' + key);
+      }
+    }
+  }
+  requirePilot(hashJson(rows) === ROWS_HASH, 'raw cost projection digest mismatch');
+}
+
+function validatePilotOwner(records, rows) {
+  requirePilot(records.length === EXPECTED_IDS.length + LEVELS.length, 'canonical pilot row count mismatch');
+  const suffix = records.slice(EXPECTED_IDS.length);
+  requirePilot(same(suffix.map(r => [r?.trainingTechId, r?.levelInfoId]), LEVELS.map(x => [x.tech, x.id])),
+    'canonical pilot key set or order mismatch');
+  for (const [i, {id, selection, offset}] of LEVELS.entries()) {
+    const record = suffix[i], source = rows[i].rawFields;
+    requirePilot(record.levelupGoldCost === source.LevelupGoldCost
+      && same(record.levelupMaterialsCost, source.LevelupMaterialsCost), 'canonical pilot cost mismatch for ID=' + id);
+    requirePilot(same(record.provenance, {
+      sourceCostRecord: PILOT_PATH + '#/rawLevelInfoCostRecords/' + i + '/rawFields',
+      trainingTechLink: PILOT_PATH + '#/selections/' + selection + '/trainingTech/TechLevelupInfoList/' + offset,
+    }), 'canonical pilot provenance mismatch for ID=' + id);
+    requirePilot(keysAre(record, ['trainingTechId','levelInfoId','levelupGoldCost','levelupMaterialsCost','provenance']),
+      'canonical pilot row schema mismatch for ID=' + id);
+  }
+}
+
 export function loadAndValidateSoldierTrainingTechLevelCosts(root = process.cwd()) {
-  const read = relativePath => JSON.parse(fs.readFileSync(path.resolve(root, relativePath), 'utf8'));
-  return validateSoldierTrainingTechLevelCosts({
-    evidence:read(COST_EVIDENCE_PATH),
-    canonical:read(COST_CANONICAL_PATH),
-    soldiers:read('canonical/soldiers.v1.json'),
-    spRelations:read('canonical/sp-soldier-normal-relations.v1.json'),
-  });
+  const read = relativePath => fs.readFileSync(path.resolve(root, relativePath));
+  const evidenceBytes = read(COST_EVIDENCE_PATH);
+  const evidence = JSON.parse(evidenceBytes);
+  const ownerBytes = read(COST_CANONICAL_PATH);
+  const owner = JSON.parse(ownerBytes);
+  const soldiers = JSON.parse(read('canonical/soldiers.v1.json'));
+  const spRelations = JSON.parse(read('canonical/sp-soldier-normal-relations.v1.json'));
+  const canonical = object(owner) ? {...owner} : owner;
+  if (object(canonical)) {
+    if (same(canonical.scope, PILOT_SCOPE)) canonical.scope = EXPECTED_SCOPE;
+    if (Array.isArray(canonical.records)) canonical.records = canonical.records.slice(0, EXPECTED_IDS.length);
+  }
+  const legacy = validateSoldierTrainingTechLevelCosts({evidence, canonical, soldiers, spRelations});
+  requirePilot(same(owner.scope, PILOT_SCOPE), 'canonical pilot scope mismatch');
+  requirePilot(sha256(evidenceBytes) === 'd35faa0f2c543e50a34086f756190627fb1e2a23ae9818a3a5232d115894645c', '223 proof bytes mismatch');
+  requirePilot(sha256(JSON.stringify(canonical, null, 2) + '\n') === '313a09703df235f045c9de2a914004bb32ac419ec99a3c5c5a64685e3525cf6f',
+    '223 owner restore bytes mismatch');
+
+  let bytes, proof;
+  try {
+    bytes = read(PILOT_PATH);
+    proof = JSON.parse(bytes);
+  } catch (error) {
+    requirePilot(error.code !== 'ENOENT', 'pilot proof file missing');
+    requirePilot(!(error instanceof SyntaxError), 'pilot proof JSON invalid');
+    throw error;
+  }
+  requirePilot(keysAre(proof, ['schemaVersion','responsibility','sources','selections','rawLevelInfoCostRecords'])
+    && proof.schemaVersion === 1 && proof.responsibility === 'soldier-training-tech-level-cost-source-slice',
+    'pilot proof schema mismatch');
+  requirePilot(same(proof.sources, PILOT_SOURCES), 'pilot proof source pin mismatch');
+  validateSelections(proof.selections, soldiers);
+  validateRawCosts(proof.rawLevelInfoCostRecords);
+  validatePilotOwner(owner.records, proof.rawLevelInfoCostRecords);
+  requirePilot(sha256(bytes) === '89e6acf2f3c722ac4fcac5bfe85edb756c3bc7fc1252c2bef40abe8789c10e5d', 'pilot proof bytes mismatch');
+  requirePilot(sha256(ownerBytes) === '460e01653d621cf0fa9e7524e170aedf25d24af36f6e3f87644fe516cee9430e', 'full owner bytes mismatch');
+  return {legacy, pilotCount:LEVELS.length, total:owner.records.length};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
-  const result = loadAndValidateSoldierTrainingTechLevelCosts();
-  process.stdout.write('Soldier TrainingTech 223 raw costs: PASS (' + result.recordCount + ' records; source field types, values, order, provenance and scope)\\n');
+  try {
+    const {legacy, pilotCount, total} = loadAndValidateSoldierTrainingTechLevelCosts();
+    process.stdout.write('Soldier TrainingTech 223 raw costs: PASS (' + legacy.recordCount + ' records; source field types, values, order, provenance and scope)\\n\n');
+    process.stdout.write('Soldier NORMAL T3 TrainingTech raw costs: PASS (' + pilotCount + ' records; ' + total + ' total)\n');
+  } catch (error) {
+    process.stderr.write(error.message + '\n');
+    process.exitCode = 1;
+  }
 }
-
