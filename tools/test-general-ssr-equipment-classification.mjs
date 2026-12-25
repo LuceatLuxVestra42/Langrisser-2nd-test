@@ -8,11 +8,12 @@ import { loadAndValidateGeneralSsrPublication } from './validate-general-ssr-equ
 
 const owner = 'canonical/general-ssr-equipment-classification.v1.json';
 const proof = 'evidence/source/equipment/general-ssr-equipment-classification-pilot.v1.json';
+const nextProof = 'evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json';
 const identity = 'canonical/general-ssr-equipment.v1.json';
 const decision = 'docs/decisions/general-ssr-equipment-publication.v1.json';
 const cli = resolve('tools/validate-general-ssr-equipment-classification.mjs');
 const prefix = 'General SSR Equipment classification validation failed: ';
-const inputs = [owner, proof, identity, decision, 'canonical/general-ssr-equipment-localizations-ko.v1.json',
+const inputs = [owner, proof, nextProof, identity, decision, 'canonical/general-ssr-equipment-localizations-ko.v1.json',
   'evidence/source/equipment/general-ssr-equipment-population-contract.v1.json',
   'evidence/source/equipment/general-ssr-equipment-population.v1.json', 'evidence/localization/general-ssr-equipment-ko.v1.json'];
 const originals = new Map(inputs.map(path => [path, readFileSync(path)]));
@@ -32,7 +33,7 @@ function run(reason, changes = {}, errorPrefix = prefix) {
     const result = spawnSync(process.execPath, [cli], { cwd, encoding: 'utf8' });
     assert.ifError(result.error);
     assert.equal(result.status, reason ? 1 : 0, reason || result.stderr);
-    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment classification: PASS (5 records)\n');
+    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment classification: PASS (64 records)\n');
     assert.equal(result.stderr, reason ? errorPrefix + reason + '\n' : '');
     count++;
   } finally {
@@ -89,7 +90,7 @@ for (const [path, key, name, duplicate] of [
 }
 changeOwner('owner identity mismatch for ID=304', rows => { rows[0].equipmentId = 304; });
 changeOwner('owner public eligibility mismatch for ID=265', rows => { rows[0].equipmentId = 265; });
-for (const id of [14, 99]) changeOwner('owner ID set or order mismatch', rows => { rows[1].equipmentId = id; });
+for (const id of [60, 99]) changeOwner('owner ID set or order mismatch', rows => { rows[1].equipmentId = id; });
 
 // Equipment 13 and 14 have matching Rank, Label and absent EquipmentType.
 changeProof('equipment physical locator mismatch for ID=13', (_, rows) => { rows[1].recordLocator = '/13'; });
@@ -118,4 +119,30 @@ changeOwner('owner proof pointer mismatch for ID=6', rows => { rows[0].provenanc
 changeOwner('owner classification mismatch for ID=6', rows => { rows[0].groupOrder = 1; });
 changeOwner('owner classification mismatch for ID=6', rows => { rows[0].subtypeOrder = 0; });
 changeOwner('owner classification mismatch for ID=6', rows => { rows[0].subtype = 'sword'; });
+
+for (const [change, reason] of [
+  [null, 'weapons proof file missing'], ['{', 'weapons proof JSON invalid'],
+  [changed(nextProof, d => { d.schemaVersion++; }), 'weapons proof schema mismatch'],
+  [changed(nextProof, d => { d.sources.label.commit = '0'.repeat(40); }), 'weapons proof source pin mismatch'],
+  [originals.get(nextProof) + '\n', 'weapons proof bytes mismatch'],
+  [changed(nextProof, (_,r) => { r[0].recordLocator='/7'; }), 'weapons equipment physical locator mismatch for ID=7'],
+  [changed(nextProof, (_,r) => { r[0].rawFields.EquipmentType=0; }), 'weapons equipment EquipmentType shape mismatch for ID=7'],
+  [changed(nextProof, (_,r) => { r[0].rawFields.EquipmentType=null; }), 'weapons equipment EquipmentType shape mismatch for ID=7'],
+  [changed(nextProof, (_,r) => { r[0].rawFields.Label=5; }), 'weapons equipment Label literal mismatch for ID=7'],
+  [changed(nextProof, (_,r) => { r[0].rawFields.Rank=3; }), 'weapons equipment Rank mismatch for ID=7'],
+  [changed(nextProof, d => { d.labels[3].recordLocator='/3'; }), 'weapons Label physical locator mismatch for ID=4'],
+  [changed(nextProof, (_,r) => { r[1]=r[0]; }), 'duplicate weapons proof Equipment ID=7'],
+  [changed(nextProof, (_,r) => swap(r)), 'weapons proof Equipment ID set or order mismatch'],
+  [changed(nextProof, (_,r) => r.pop()), 'weapons proof Equipment ID set or order mismatch'],
+  [changed(nextProof, d => { d.labels[1]=d.labels[0]; }), 'duplicate weapons Label ID=1'],
+  [changed(nextProof, d => swap(d.labels)), 'weapons Label ID set or order mismatch'],
+  [changed(nextProof, d => d.labels.pop()), 'weapons Label ID set or order mismatch']
+]) run(reason, {[nextProof]:change});
+run('equipment physical locator mismatch for ID=13', {[nextProof]:null,[proof]:changed(proof,(_,r)=>{r[1].recordLocator='/13';})});
+run('owner proof pointer mismatch for ID=6', {[nextProof]:null,[owner]:changed(owner,(_,r)=>{r[0].provenance='wrong';})});
+run('owner classification mismatch for ID=6', {[nextProof]:null,[owner]:changed(owner,(_,r)=>{r[0].groupOrder=1;})});
+changeOwner('owner proof pointer mismatch for ID=7', r=>{r[5].provenance=proof+'#/records/0';});
+changeOwner('owner classification mismatch for ID=7', r=>{r[5].subtypeOrder=0;});
+changeOwner('owner bytes mismatch', r=>{const {equipmentId,...rest}=r[0];r[0]={...rest,equipmentId};});
+run('weapons equipment Label literal mismatch for ID=7', {[nextProof]:changed(nextProof,(_,r)=>{r[0].rawFields.Label=5;}),[owner]:changed(owner,(_,r)=>{r[5].subtype='hammer';r[5].subtypeOrder=4;})});
 console.log('General SSR Equipment classification: PASS (' + count + ' isolated CLI cases, 1 injected identity case)');
