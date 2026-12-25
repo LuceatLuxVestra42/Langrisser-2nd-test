@@ -327,6 +327,68 @@ function validateFirstOwner(records, rows) {
   }
 }
 
+const FINAL_PATH = "evidence/source/configdata/soldier-training-tech-normal-t3-final56-level-costs.v1.json";
+const FINAL_SCOPE = {"sourceScope": "Pinned CN ConfigData at 6475e63ee23d18adf733756c26a14fa9e3ed662c", "claim": "Preserve the two raw cost fields for explicit TrainingTech 223 and all admitted NORMAL T3 source reference lists.", "excluded": ["Actual game level mapping", "NORMAL/SP application costs", "SP slot/application stage", "Prerequisite or unlock interpretation", "Skill reference semantics", "Material item identity", "Cumulative costs", "TrainingTech records outside the admitted cost slices"]};
+const FINAL = [{"soldier":602,"soldierRow":125,"tech":508,"techRow":175,"related":[602,5602],"levels":[[5080,1800],[5081,1801],[5082,1802],[5083,1803],[5084,1804],[5085,1805],[5086,1806],[5087,1807],[5088,1808],[5089,1809]]},{"soldier":610,"soldierRow":130,"tech":514,"techRow":181,"related":[610,5610],"levels":[[5140,1850],[5141,1851],[5142,1852],[5143,1853],[5144,1854],[5145,1855],[5146,1856],[5147,1857],[5148,1858],[5149,1859]]},{"soldier":616,"soldierRow":132,"tech":515,"techRow":182,"related":[616],"levels":[[5150,1860],[5151,1861],[5152,1862],[5153,1863],[5154,1864],[5155,1865],[5156,1866],[5157,1867],[5158,1868],[5159,1869]]},{"soldier":1101,"soldierRow":210,"tech":516,"techRow":183,"related":[1101,6101],"levels":[[5160,1870],[5161,1871],[5162,1872],[5163,1873],[5164,1874],[5165,1875],[5166,1876],[5167,1877],[5168,1878],[5169,1879]]},{"soldier":631,"soldierRow":140,"tech":521,"techRow":188,"related":[631,5631],"levels":[[5210,1920],[5211,1921],[5212,1922],[5213,1923],[5214,1924],[5215,1925],[5216,1926],[5217,1927],[5218,1928],[5219,1929]]},{"soldier":1111,"soldierRow":215,"tech":523,"techRow":190,"related":[1111,6111],"levels":[[5230,1940],[5231,1941],[5232,1942],[5233,1943],[5234,1944],[5235,1945],[5236,1946],[5237,1947],[5238,1948],[5239,1949]]},{"soldier":634,"soldierRow":141,"tech":524,"techRow":191,"related":[634,5634],"levels":[[5240,1950],[5241,1951],[5242,1952],[5243,1953],[5244,1954],[5245,1955],[5246,1956],[5247,1957],[5248,1958],[5249,1959]]},{"soldier":1104,"soldierRow":212,"tech":530,"techRow":197,"related":[1104],"levels":[[5300,2040],[5301,2041],[5302,2042],[5303,2043],[5304,2044],[5305,2045],[5306,2046],[5307,2047],[5308,2048],[5309,2049]]},{"soldier":613,"soldierRow":131,"tech":531,"techRow":198,"related":[613],"levels":[[5310,2050],[5311,2051],[5312,2052],[5313,2053],[5314,2054],[5315,2055],[5316,2056],[5317,2057],[5318,2058],[5319,2059]]},{"soldier":1105,"soldierRow":213,"tech":532,"techRow":199,"related":[1105,6105],"levels":[[5320,2060],[5321,2061],[5322,2062],[5323,2063],[5324,2064],[5325,2065],[5326,2066],[5327,2067],[5328,2068],[5329,2069]]},{"soldier":1112,"soldierRow":216,"tech":538,"techRow":205,"related":[1112],"levels":[[5380,2120],[5381,2121],[5382,2122],[5383,2123],[5384,2124],[5385,2125],[5386,2126],[5387,2127],[5388,2128],[5389,2129]]},{"soldier":635,"soldierRow":142,"tech":539,"techRow":206,"related":[635],"levels":[[5390,2130],[5391,2131],[5392,2132],[5393,2133],[5394,2134],[5395,2135],[5396,2136],[5397,2137],[5398,2138],[5399,2139]]},{"soldier":637,"soldierRow":144,"tech":542,"techRow":209,"related":[637,5637],"levels":[[5420,2160],[5421,2161],[5422,2162],[5423,2163],[5424,2164],[5425,2165],[5426,2166],[5427,2167],[5428,2168],[5429,2169]]},{"soldier":1113,"soldierRow":217,"tech":543,"techRow":210,"related":[1113,6113],"levels":[[5430,2170],[5431,2171],[5432,2172],[5433,2173],[5434,2174],[5435,2175],[5436,2176],[5437,2177],[5438,2178],[5439,2179]]},{"soldier":639,"soldierRow":146,"tech":544,"techRow":211,"related":[639],"levels":[[5440,2180],[5441,2181],[5442,2182],[5443,2183],[5444,2184],[5445,2185],[5446,2186],[5447,2187],[5448,2188],[5449,2189]]},{"soldier":1114,"soldierRow":218,"tech":545,"techRow":212,"related":[1114],"levels":[[5450,2190],[5451,2191],[5452,2192],[5453,2193],[5454,2194],[5455,2195],[5456,2196],[5457,2197],[5458,2198],[5459,2199]]},{"soldier":1115,"soldierRow":219,"tech":546,"techRow":213,"related":[1115],"levels":[[5460,2200],[5461,2201],[5462,2202],[5463,2203],[5464,2204],[5465,2205],[5466,2206],[5467,2207],[5468,2208],[5469,2209]]},{"soldier":642,"soldierRow":149,"tech":547,"techRow":214,"related":[642],"levels":[[5470,2210],[5471,2211],[5472,2212],[5473,2213],[5474,2214],[5475,2215],[5476,2216],[5477,2217],[5478,2218],[5479,2219]]},{"soldier":643,"soldierRow":150,"tech":548,"techRow":215,"related":[643],"levels":[[5480,2220],[5481,2221],[5482,2222],[5483,2223],[5484,2224],[5485,2225],[5486,2226],[5487,2227],[5488,2228],[5489,2229]]},{"soldier":1116,"soldierRow":220,"tech":549,"techRow":216,"related":[1116],"levels":[[5490,2230],[5491,2231],[5492,2232],[5493,2233],[5494,2234],[5495,2235],[5496,2236],[5497,2237],[5498,2238],[5499,2239]]},{"soldier":1117,"soldierRow":221,"tech":550,"techRow":217,"related":[1117],"levels":[[5500,2240],[5501,2241],[5502,2242],[5503,2243],[5504,2244],[5505,2245],[5506,2246],[5507,2247],[5508,2248],[5509,2249]]},{"soldier":646,"soldierRow":153,"tech":551,"techRow":218,"related":[646],"levels":[[5510,2250],[5511,2251],[5512,2252],[5513,2253],[5514,2254],[5515,2255],[5516,2256],[5517,2257],[5518,2258],[5519,2259]]},{"soldier":648,"soldierRow":155,"tech":552,"techRow":219,"related":[648],"levels":[[5520,2260],[5521,2261],[5522,2262],[5523,2263],[5524,2264],[5525,2265],[5526,2266],[5527,2267],[5528,2268],[5529,2269]]},{"soldier":1118,"soldierRow":222,"tech":553,"techRow":220,"related":[1118],"levels":[[5530,2270],[5531,2271],[5532,2272],[5533,2273],[5534,2274],[5535,2275],[5536,2276],[5537,2277],[5538,2278],[5539,2279]]},{"soldier":802,"soldierRow":158,"tech":607,"techRow":227,"related":[802,5802],"levels":[[6070,2325],[6071,2326],[6072,2327],[6073,2328],[6074,2329],[6075,2330],[6076,2331],[6077,2332],[6078,2333],[6079,2334]]},{"soldier":805,"soldierRow":160,"tech":608,"techRow":228,"related":[805,5805],"levels":[[6080,2335],[6081,2336],[6082,2337],[6083,2338],[6084,2339],[6085,2340],[6086,2341],[6087,2342],[6088,2343],[6089,2344]]},{"soldier":812,"soldierRow":164,"tech":609,"techRow":229,"related":[812,5812],"levels":[[6090,2345],[6091,2346],[6092,2347],[6093,2348],[6094,2349],[6095,2350],[6096,2351],[6097,2352],[6098,2353],[6099,2354]]},{"soldier":1006,"soldierRow":184,"tech":615,"techRow":235,"related":[1006],"levels":[[6150,2395],[6151,2396],[6152,2397],[6153,2398],[6154,2399],[6155,2400],[6156,2401],[6157,2402],[6158,2403],[6159,2404]]},{"soldier":811,"soldierRow":163,"tech":616,"techRow":236,"related":[811,5811],"levels":[[6160,2405],[6161,2406],[6162,2407],[6163,2408],[6164,2409],[6165,2410],[6166,2411],[6167,2412],[6168,2413],[6169,2414]]},{"soldier":1015,"soldierRow":189,"tech":617,"techRow":237,"related":[1015,6015],"levels":[[6170,2415],[6171,2416],[6172,2417],[6173,2418],[6174,2419],[6175,2420],[6176,2421],[6177,2422],[6178,2423],[6179,2424]]},{"soldier":621,"soldierRow":136,"tech":624,"techRow":244,"related":[621,5621],"levels":[[6240,2485],[6241,2486],[6242,2487],[6243,2488],[6244,2489],[6245,2490],[6246,2491],[6247,2492],[6248,2493],[6249,2494]]},{"soldier":622,"soldierRow":137,"tech":625,"techRow":245,"related":[622,5622],"levels":[[6250,2495],[6251,2496],[6252,2497],[6253,2498],[6254,2499],[6255,2500],[6256,2501],[6257,2502],[6258,2503],[6259,2504]]},{"soldier":806,"soldierRow":161,"tech":633,"techRow":253,"related":[806],"levels":[[6330,2605],[6331,2606],[6332,2607],[6333,2608],[6334,2609],[6335,2610],[6336,2611],[6337,2612],[6338,2613],[6339,2614]]},{"soldier":1009,"soldierRow":186,"tech":634,"techRow":254,"related":[1009],"levels":[[6340,2615],[6341,2616],[6342,2617],[6343,2618],[6344,2619],[6345,2620],[6346,2621],[6347,2622],[6348,2623],[6349,2624]]},{"soldier":1031,"soldierRow":200,"tech":641,"techRow":261,"related":[1031,6031],"levels":[[6410,2685],[6411,2686],[6412,2687],[6413,2688],[6414,2689],[6415,2690],[6416,2691],[6417,2692],[6418,2693],[6419,2694]]},{"soldier":636,"soldierRow":143,"tech":642,"techRow":262,"related":[636,5636],"levels":[[6420,2695],[6421,2696],[6422,2697],[6423,2698],[6424,2699],[6425,2700],[6426,2701],[6427,2702],[6428,2703],[6429,2704]]},{"soldier":813,"soldierRow":165,"tech":643,"techRow":263,"related":[813],"levels":[[6430,2705],[6431,2706],[6432,2707],[6433,2708],[6434,2709],[6435,2710],[6436,2711],[6437,2712],[6438,2713],[6439,2714]]},{"soldier":814,"soldierRow":166,"tech":644,"techRow":264,"related":[814],"levels":[[6440,2715],[6441,2716],[6442,2717],[6443,2718],[6444,2719],[6445,2720],[6446,2721],[6447,2722],[6448,2723],[6449,2724]]},{"soldier":638,"soldierRow":145,"tech":648,"techRow":268,"related":[638,5638],"levels":[[6480,2755],[6481,2756],[6482,2757],[6483,2758],[6484,2759],[6485,2760],[6486,2761],[6487,2762],[6488,2763],[6489,2764]]},{"soldier":1032,"soldierRow":201,"tech":649,"techRow":269,"related":[1032],"levels":[[6490,2765],[6491,2766],[6492,2767],[6493,2768],[6494,2769],[6495,2770],[6496,2771],[6497,2772],[6498,2773],[6499,2774]]},{"soldier":815,"soldierRow":167,"tech":650,"techRow":270,"related":[815,5815],"levels":[[6500,2775],[6501,2776],[6502,2777],[6503,2778],[6504,2779],[6505,2780],[6506,2781],[6507,2782],[6508,2783],[6509,2784]]},{"soldier":1033,"soldierRow":202,"tech":651,"techRow":271,"related":[1033],"levels":[[6510,2785],[6511,2786],[6512,2787],[6513,2788],[6514,2789],[6515,2790],[6516,2791],[6517,2792],[6518,2793],[6519,2794]]},{"soldier":640,"soldierRow":147,"tech":652,"techRow":272,"related":[640],"levels":[[6520,2795],[6521,2796],[6522,2797],[6523,2798],[6524,2799],[6525,2800],[6526,2801],[6527,2802],[6528,2803],[6529,2804]]},{"soldier":641,"soldierRow":148,"tech":653,"techRow":273,"related":[641,5641],"levels":[[6530,2805],[6531,2806],[6532,2807],[6533,2808],[6534,2809],[6535,2810],[6536,2811],[6537,2812],[6538,2813],[6539,2814]]},{"soldier":1034,"soldierRow":203,"tech":654,"techRow":274,"related":[1034,6034],"levels":[[6540,2815],[6541,2816],[6542,2817],[6543,2818],[6544,2819],[6545,2820],[6546,2821],[6547,2822],[6548,2823],[6549,2824]]},{"soldier":816,"soldierRow":168,"tech":655,"techRow":275,"related":[816,5816],"levels":[[6550,2825],[6551,2826],[6552,2827],[6553,2828],[6554,2829],[6555,2830],[6556,2831],[6557,2832],[6558,2833],[6559,2834]]},{"soldier":1035,"soldierRow":204,"tech":656,"techRow":276,"related":[1035],"levels":[[6560,2835],[6561,2836],[6562,2837],[6563,2838],[6564,2839],[6565,2840],[6566,2841],[6567,2842],[6568,2843],[6569,2844]]},{"soldier":817,"soldierRow":169,"tech":657,"techRow":277,"related":[817],"levels":[[6570,2845],[6571,2846],[6572,2847],[6573,2848],[6574,2849],[6575,2850],[6576,2851],[6577,2852],[6578,2853],[6579,2854]]},{"soldier":644,"soldierRow":151,"tech":658,"techRow":278,"related":[644,5644],"levels":[[6580,2855],[6581,2856],[6582,2857],[6583,2858],[6584,2859],[6585,2860],[6586,2861],[6587,2862],[6588,2863],[6589,2864]]},{"soldier":645,"soldierRow":152,"tech":659,"techRow":279,"related":[645],"levels":[[6590,2865],[6591,2866],[6592,2867],[6593,2868],[6594,2869],[6595,2870],[6596,2871],[6597,2872],[6598,2873],[6599,2874]]},{"soldier":818,"soldierRow":170,"tech":660,"techRow":280,"related":[818],"levels":[[6600,2875],[6601,2876],[6602,2877],[6603,2878],[6604,2879],[6605,2880],[6606,2881],[6607,2882],[6608,2883],[6609,2884]]},{"soldier":1036,"soldierRow":205,"tech":661,"techRow":281,"related":[1036],"levels":[[6610,2885],[6611,2886],[6612,2887],[6613,2888],[6614,2889],[6615,2890],[6616,2891],[6617,2892],[6618,2893],[6619,2894]]},{"soldier":647,"soldierRow":154,"tech":662,"techRow":282,"related":[647],"levels":[[6620,2895],[6621,2896],[6622,2897],[6623,2898],[6624,2899],[6625,2900],[6626,2901],[6627,2902],[6628,2903],[6629,2904]]},{"soldier":1037,"soldierRow":206,"tech":663,"techRow":283,"related":[1037],"levels":[[6630,2905],[6631,2906],[6632,2907],[6633,2908],[6634,2909],[6635,2910],[6636,2911],[6637,2912],[6638,2913],[6639,2914]]},{"soldier":1038,"soldierRow":207,"tech":664,"techRow":284,"related":[1038],"levels":[[6640,2915],[6641,2916],[6642,2917],[6643,2918],[6644,2919],[6645,2920],[6646,2921],[6647,2922],[6648,2923],[6649,2924]]},{"soldier":819,"soldierRow":171,"tech":665,"techRow":285,"related":[819],"levels":[[6650,2925],[6651,2926],[6652,2927],[6653,2928],[6654,2929],[6655,2930],[6656,2931],[6657,2932],[6658,2933],[6659,2934]]}];
+const FINAL_LEVELS = FINAL.flatMap(({tech, levels}, selection) => levels.map(([id, physical], offset) => ({tech,id,physical,selection,offset})));
+const FINAL_SELECTION_HASH = "f9ad8dd734b6a76fcd7359f94f3050b13eed920d7e6c3828282d2d409616f030";
+const FINAL_ROWS_HASH = "28dbd3b08a701337be84a8c0a2c29bf6dfce678564094aec51572e6cb8346a3f";
+function validateFinalSelections(selections, soldiers) {
+  requirePilot(Array.isArray(selections) && same(selections.map(x => [x?.soldier?.ID, x?.trainingTech?.ID]),
+    FINAL.map(x => [x.soldier, x.tech])), 'final56 Tech selection set or order mismatch');
+  for (const [i, {soldier, soldierRow, tech, techRow, related, levels}] of FINAL.entries()) {
+    const matches = soldiers.records.filter(x => x.entity === 'Soldier' && x.id === soldier);
+    requirePilot(matches.length === 1 && matches[0].variant === 'NORMAL', 'final56 NORMAL Soldier identity mismatch for ID=' + soldier);
+    const link = selections[i];
+    requirePilot(keysAre(link, ['soldierLocator','soldier','trainingTechLocator','trainingTech']), 'final56 proof schema mismatch');
+    requirePilot(link.soldierLocator === '/' + soldierRow && same(link.soldier, {ID:soldier, Rank:3, Useable:true}),
+      'final56 Soldier source binding mismatch for ID=' + soldier);
+    requirePilot(link.trainingTechLocator === '/' + techRow
+      && same(link.trainingTech, {ID:tech, SoldierIDRelated:related, TechLevelupInfoList:levels.map(([id]) => id)}),
+      'final56 TrainingTech source binding mismatch for ID=' + tech);
+  }
+  requirePilot(hashJson(selections) === FINAL_SELECTION_HASH, 'final56 selection digest mismatch');
+}
+
+function validateFinalRawCosts(rows) {
+  requirePilot(Array.isArray(rows) && same(rows.map(row => row?.rawFields?.ID), FINAL_LEVELS.map(x => x.id)),
+    'final56 LevelInfo ID set or order mismatch');
+  const itemKeys = ['GoodsType','Id','Count'];
+  for (const [i, {id, physical}] of FINAL_LEVELS.entries()) {
+    const row = rows[i], fields = row.rawFields;
+    requirePilot(row.recordLocator === '/' + physical, 'final56 LevelInfo physical locator mismatch for ID=' + id);
+    requirePilot(keysAre(row, ['recordLocator','rawFields']) && keysAre(fields, ['ID','LevelupGoldCost','LevelupMaterialsCost']),
+      'final56 LevelInfo schema mismatch for ID=' + id);
+    requirePilot(Number.isSafeInteger(fields.LevelupGoldCost), 'final56 gold source integer mismatch for ID=' + id);
+    requirePilot(Array.isArray(fields.LevelupMaterialsCost), 'final56 materials source array mismatch for ID=' + id);
+    for (const [j, item] of fields.LevelupMaterialsCost.entries()) {
+      requirePilot(keysAre(item, itemKeys), 'final56 material source schema mismatch for ID=' + id + '/' + j);
+      for (const key of itemKeys) {
+        requirePilot(Number.isSafeInteger(item[key]), 'final56 material source integer mismatch for ID=' + id + '/' + j + '/' + key);
+      }
+    }
+  }
+  requirePilot(hashJson(rows) === FINAL_ROWS_HASH, 'final56 raw cost projection digest mismatch');
+}
+
+function validateFinalOwner(records, rows) {
+  requirePilot(records.length === 710 + FINAL_LEVELS.length, 'canonical final56 row count mismatch');
+  const suffix = records.slice(710);
+  requirePilot(same(suffix.map(r => [r?.trainingTechId, r?.levelInfoId]), FINAL_LEVELS.map(x => [x.tech, x.id])),
+    'canonical final56 key set or order mismatch');
+  for (const [i, {id, selection, offset}] of FINAL_LEVELS.entries()) {
+    const record = suffix[i], source = rows[i].rawFields;
+    requirePilot(record.levelupGoldCost === source.LevelupGoldCost
+      && same(record.levelupMaterialsCost, source.LevelupMaterialsCost), 'canonical final56 cost mismatch for ID=' + id);
+    requirePilot(same(record.provenance, {
+      sourceCostRecord: FINAL_PATH + '#/rawLevelInfoCostRecords/' + i + '/rawFields',
+      trainingTechLink: FINAL_PATH + '#/selections/' + selection + '/trainingTech/TechLevelupInfoList/' + offset,
+    }), 'canonical final56 provenance mismatch for ID=' + id);
+    requirePilot(keysAre(record, ['trainingTechId','levelInfoId','levelupGoldCost','levelupMaterialsCost','provenance']),
+      'canonical final56 row schema mismatch for ID=' + id);
+  }
+}
+
 export function loadAndValidateSoldierTrainingTechLevelCosts(root = process.cwd()) {
   const read = relativePath => fs.readFileSync(path.resolve(root, relativePath));
   const evidenceBytes = read(COST_EVIDENCE_PATH);
@@ -335,7 +397,9 @@ export function loadAndValidateSoldierTrainingTechLevelCosts(root = process.cwd(
   const owner = JSON.parse(ownerBytes);
   const soldiers = JSON.parse(read('canonical/soldiers.v1.json'));
   const spRelations = JSON.parse(read('canonical/sp-soldier-normal-relations.v1.json'));
-  const prior = object(owner) ? {...owner} : owner;
+  const firstView = object(owner) ? {...owner} : owner;
+  if (object(firstView) && same(firstView.scope, FINAL_SCOPE)) { firstView.scope = FIRST_SCOPE; if (Array.isArray(firstView.records)) firstView.records = firstView.records.slice(0,710); }
+  const prior = object(firstView) ? {...firstView} : firstView;
   if (object(prior) && same(prior.scope, FIRST_SCOPE)) { prior.scope = PILOT_SCOPE; if (Array.isArray(prior.records)) prior.records = prior.records.slice(0,60); }
   const canonical = object(prior) ? {...prior} : prior;
   if (object(canonical)) {
@@ -366,8 +430,8 @@ export function loadAndValidateSoldierTrainingTechLevelCosts(root = process.cwd(
   validatePilotOwner(prior.records, proof.rawLevelInfoCostRecords);
   requirePilot(sha256(bytes) === '89e6acf2f3c722ac4fcac5bfe85edb756c3bc7fc1252c2bef40abe8789c10e5d', 'pilot proof bytes mismatch');
   requirePilot(sha256(JSON.stringify(prior,null,2)+'\n') === '460e01653d621cf0fa9e7524e170aedf25d24af36f6e3f87644fe516cee9430e', 'pilot owner restore bytes mismatch');
-  requirePilot(same(owner.scope, FIRST_SCOPE), 'canonical first65 scope mismatch');
-  requirePilot(Array.isArray(owner.records), 'canonical first65 records schema mismatch');
+  requirePilot(same(firstView.scope, FIRST_SCOPE), 'canonical first65 scope mismatch');
+  requirePilot(Array.isArray(firstView.records), 'canonical first65 records schema mismatch');
   let firstBytes, firstProof;
   try { firstBytes = read(FIRST_PATH); firstProof = JSON.parse(firstBytes); }
   catch(error) { requirePilot(error.code !== 'ENOENT','first65 proof file missing'); requirePilot(!(error instanceof SyntaxError),'first65 proof JSON invalid'); throw error; }
@@ -375,9 +439,21 @@ export function loadAndValidateSoldierTrainingTechLevelCosts(root = process.cwd(
   requirePilot(same(firstProof.sources,PILOT_SOURCES),'first65 proof source pin mismatch');
   validateFirstSelections(firstProof.selections,soldiers);
   validateFirstRawCosts(firstProof.rawLevelInfoCostRecords);
-  validateFirstOwner(owner.records,firstProof.rawLevelInfoCostRecords);
+  validateFirstOwner(firstView.records,firstProof.rawLevelInfoCostRecords);
   requirePilot(sha256(firstBytes)==='c5c5fe60ebd12510040305e9dbd4748e7be0fd4defd067eff3939073150eacb5','first65 proof bytes mismatch');
-  requirePilot(sha256(ownerBytes)==='57832ef170032459844015fb2fba5c7949e3ec8484cd60c198d0c03c81045882','full owner bytes mismatch');
+  requirePilot(sha256(JSON.stringify(firstView,null,2)+'\n')==='57832ef170032459844015fb2fba5c7949e3ec8484cd60c198d0c03c81045882','first65 owner restore bytes mismatch');
+  requirePilot(same(owner.scope,FINAL_SCOPE),'canonical final56 scope mismatch');
+  requirePilot(Array.isArray(owner.records),'canonical final56 records schema mismatch');
+  let finalBytes, finalProof;
+  try { finalBytes=read(FINAL_PATH); finalProof=JSON.parse(finalBytes); }
+  catch(error) { requirePilot(error.code!=='ENOENT','final56 proof file missing'); requirePilot(!(error instanceof SyntaxError),'final56 proof JSON invalid'); throw error; }
+  requirePilot(keysAre(finalProof,['schemaVersion','responsibility','sources','selections','rawLevelInfoCostRecords']) && finalProof.schemaVersion===1 && finalProof.responsibility==='soldier-training-tech-level-cost-source-slice','final56 proof schema mismatch');
+  requirePilot(same(finalProof.sources,PILOT_SOURCES),'final56 proof source pin mismatch');
+  validateFinalSelections(finalProof.selections,soldiers);
+  validateFinalRawCosts(finalProof.rawLevelInfoCostRecords);
+  validateFinalOwner(owner.records,finalProof.rawLevelInfoCostRecords);
+  requirePilot(sha256(finalBytes)==='2a660b9e10644986751a2e9bd532e15b489dd4d065021dd7e9a0bab05d38645d','final56 proof bytes mismatch');
+  requirePilot(sha256(ownerBytes)==='dc6d8a345912962d7e56722d7bd8ef83d82d65d8a7880df9903fd0b9ae664c16','full owner bytes mismatch');
   return {legacy, pilotCount:LEVELS.length, total:owner.records.length};
 }
 
@@ -387,6 +463,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     process.stdout.write('Soldier TrainingTech 223 raw costs: PASS (' + legacy.recordCount + ' records; source field types, values, order, provenance and scope)\\n\n');
     process.stdout.write('Soldier NORMAL T3 TrainingTech raw costs: PASS (' + pilotCount + ' records; ' + total + ' total)\n');
     process.stdout.write('Soldier NORMAL T3 first65 TrainingTech raw costs: PASS (650 records; ' + total + ' total)\n');
+    process.stdout.write('Soldier NORMAL T3 final56 TrainingTech raw costs: PASS (560 records; ' + total + ' total)\n');
   } catch (error) {
     process.stderr.write(error.message + '\n');
     process.exitCode = 1;
