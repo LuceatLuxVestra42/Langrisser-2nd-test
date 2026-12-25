@@ -18,7 +18,13 @@ const areaEvidence = 'evidence/source/configdata/ConfigDataSkillInfo.records-her
 const areaOwner = 'canonical/hero-15-ordinary-skill-areas.v1.json';
 const typeEvidence = 'evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-ordinary-skill-types.v1.json';
 const typeOwner = 'canonical/hero-15-ordinary-skill-types.v1.json';
+const acquiredOwner = 'canonical/ordinary-acquired-skill-costs-internal.v1.json';
+const acquiredProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-3-7.v1.json';
+const acquisitionOwner = 'canonical/hero-job-level-skill-acquisition-references-internal.v1.json';
+const acquisitionProof = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json';
 const paths = [
+  acquiredOwner, acquiredProof, acquisitionOwner, acquisitionProof,
+  'canonical/hero-16-ordinary-skills.v1.json',
   'tools/hero-16-ordinary-skills-publication-contract.mjs',
   'evidence/source/configdata/hero-16-ordinary-skills.v1.json',
   'evidence/source/configdata/hero-16-talent.v1.json',
@@ -81,9 +87,84 @@ async function mutateJson(path, mutate, label, pattern) {
   }
 }
 
+async function testAcquiredCosts() {
+  const swap = rows => { [rows[0], rows[1]] = [rows[1], rows[0]]; };
+  const raw10113 = proof => proof.records.find(row => row.rawRecord.ID === 10113).rawRecord;
+  const owned10113 = owner => owner.records.find(row => row.skillId === 10113);
+  const edit = change => text => {
+    const data = JSON.parse(text);
+    change(data);
+    return JSON.stringify(data, null, 2) + '\n';
+  };
+  const appendLF = text => text + '\n';
+  const cases = [
+    ['01', '[ACQUIRED_COST_LOAD] Owner file missing', { owner: () => null }],
+    ['02', '[ACQUIRED_COST_LOAD] Proof JSON invalid', { proof: () => '{' }],
+    ['03', '[ACQUIRED_COST_SCHEMA] Owner scope or schema mismatch', { owner: edit(owner => { owner.scope += '!'; }) }],
+    ['04', '[ACQUIRED_COST_SCHEMA] Proof schema mismatch', { proof: edit(proof => { proof.records[0].extra = true; }) }],
+    ['05', '[ACQUIRED_COST_SOURCE] Frozen source pin mismatch', { proof: edit(proof => { proof.source.ref = '0'.repeat(40); }) }],
+    ['06', '[ACQUIRED_COST_RELATION] Approved NORMAL acquisition projection mismatch', { relations: edit(relations => { relations.records.find(r => r.heroId === 3 && r.skillId === 10113).jobLevelId = 322; }) }],
+    ['07', '[ACQUIRED_COST_RELATION] Approved NORMAL acquisition projection mismatch', { relations: edit(relations => { relations.records.find(r => r.heroId === 7).referenceKind = 'HERO_DIRECT_SKILL_REFERENCE'; }) }],
+    ['08', '[ACQUIRED_COST_RELATION] Approved NORMAL acquisition projection mismatch', { relations: edit(relations => { relations.records.push(relations.records.find(r => r.heroId === 3)); }) }],
+    ['09', '[ACQUIRED_COST_ENDPOINT] Acquisition endpoint mismatch for 10113', { endpoints: edit(endpoints => { endpoints.skills.find(row => row.ID === 10113).recordIndex = 1841; }) }],
+    ['10', '[ACQUIRED_COST_OWNER_CONFLICT] Existing cost owner for 6009', { owner: edit(owner => { owner.records[0].skillId = 6009; }) }],
+    ['11', '[ACQUIRED_COST_OWNER_CONFLICT] Existing cost owner for 10418', { owner: edit(owner => { owner.records[0].skillId = 10418; }) }],
+    ['12', '[ACQUIRED_COST_REUSE] Reused cost references mismatch', { owner: edit(owner => { owner.reused.pop(); }) }],
+    ['13', '[ACQUIRED_COST_REUSE] Reused cost references mismatch', { owner: edit(owner => { owner.reused[0].ownerReference = owner.reused[1].ownerReference; }) }],
+    ['14', '[ACQUIRED_COST_REUSE] Reused cost references mismatch', { owner: edit(owner => { owner.reused[0].skillCost = 1; }) }],
+    ['15', '[ACQUIRED_COST_SET] New owner ID set or order mismatch', { owner: edit(owner => swap(owner.records)) }],
+    ['16', '[ACQUIRED_COST_SET] New owner ID set or order mismatch', { owner: edit(owner => { owner.records.at(-1).skillId = 20233; }) }],
+    ['17', '[ACQUIRED_COST_SET] Proof ID set or order mismatch', { proof: edit(proof => { proof.records.pop(); }) }],
+    ['18', '[ACQUIRED_COST_LOCATOR] Physical source locator mismatch for 6004', { proof: edit(proof => {
+      const row = proof.records.find(r => r.rawRecord.ID === 6004);
+      row.sourceRecordIndex = 1801;
+      row.fieldLocator = '/1801/SkillCost';
+    }) }],
+    ['19', '[ACQUIRED_COST_VALUE] Frozen source SkillCost mismatch for 10113', {
+      proof: edit(proof => { raw10113(proof).SkillCost = 1; }),
+      owner: edit(owner => { owned10113(owner).skillCost = 1; }),
+    }],
+    ['20', '[ACQUIRED_COST_VALUE] Frozen source SkillCost mismatch for 10113', { proof: edit(proof => { raw10113(proof).SkillCost = '2'; }) }],
+    ['21', '[ACQUIRED_COST_CANONICAL] Canonical SkillCost mismatch for 10113', { owner: edit(owner => { owned10113(owner).skillCost = 1; }) }],
+    ['22', '[ACQUIRED_COST_CANONICAL] Proof pointer mismatch for 10113', { owner: edit(owner => { owned10113(owner).provenance = owner.records[0].provenance; }) }],
+    ['23', '[ACQUIRED_COST_BYTES] Proof bytes mismatch', { proof: appendLF, owner: appendLF }],
+    ['24', '[ACQUIRED_COST_BYTES] Owner bytes mismatch', { owner: appendLF }],
+  ];
+  assert.equal(cases.length, 24);
+  const inputs = { owner: acquiredOwner, proof: acquiredProof, relations: acquisitionOwner, endpoints: acquisitionProof };
+  let count = 0;
+  for (const [number, expected, mutations] of cases) {
+    assert.equal(number, String(count + 1).padStart(2, '0'));
+    const changed = [];
+    try {
+      for (const [key, mutate] of Object.entries(mutations)) {
+        const file = join(repo, inputs[key]);
+        const original = await readFile(file, 'utf8');
+        const next = mutate(original);
+        assert.notEqual(next, original, number);
+        changed.push([file, original]);
+        if (next === null) await rm(file);
+        else await writeFile(file, next);
+      }
+      assert.ok(changed.length, number);
+      const result = run();
+      assert.equal(result.status, 1, number);
+      assert.equal(result.stderr.split('\n').find(line => line.startsWith('Error: ')), 'Error: ' + expected, number);
+      count++;
+    } finally {
+      for (const [file, original] of changed) await writeFile(file, original);
+    }
+  }
+  assert.equal(count, 24);
+  console.log(`NORMAL acquired SkillCost tests: PASS (${count} negative cases)`);
+}
+
 try {
   const baseline = run();
   assertPass(baseline, 'normal 124-record fixture');
+  assert.equal(baseline.stderr, '');
+  assert.deepEqual(baseline.stdout.split('\n').filter(line => line.startsWith('NORMAL acquired SkillCost:')),
+    ['NORMAL acquired SkillCost: PASS (40 relations; 38 new; 2 reused)']);
   assert.match(baseline.stdout, /ordinary SkillCost validation: PASS \(9 exact source-native rows\)/);
   assert.match(baseline.stdout, /ordinary CDText validation: PASS \(9 exact source-native strings\)/);
   assert.match(baseline.stdout, /ordinary DistanceText validation: PASS \(9 exact source-native strings\)/);
@@ -340,6 +421,7 @@ try {
   await mutateJson(c, doc => { doc.records.find(row => row.skillId === 90092).descriptionCn += '改'; },
     'Lance central identity changed', /Lance central Skill identity or provenance mismatch/);
   console.log('Skill identity tests: PASS (124 records; prior 123 identities preserved; Central Discipline source text and scope checked)');
+  await testAcquiredCosts();
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
