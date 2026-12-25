@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal General SSR Equipment frozen filter classification pilot and weapons batch",
+  "scope": "Internal General SSR Equipment frozen filter classification pilot, weapons and armor batches",
   "records": [
     {
       "equipmentId": 6,
@@ -513,6 +513,342 @@
       "groupOrder": 0,
       "subtypeOrder": 1,
       "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/58"
+    },
+    {
+      "equipmentId": 60,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/0"
+    },
+    {
+      "equipmentId": 66,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/1"
+    },
+    {
+      "equipmentId": 67,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/2"
+    },
+    {
+      "equipmentId": 74,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/3"
+    },
+    {
+      "equipmentId": 163,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/4"
+    },
+    {
+      "equipmentId": 164,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/5"
+    },
+    {
+      "equipmentId": 165,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/6"
+    },
+    {
+      "equipmentId": 166,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/7"
+    },
+    {
+      "equipmentId": 171,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/8"
+    },
+    {
+      "equipmentId": 172,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/9"
+    },
+    {
+      "equipmentId": 173,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/10"
+    },
+    {
+      "equipmentId": 174,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/11"
+    },
+    {
+      "equipmentId": 179,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/12"
+    },
+    {
+      "equipmentId": 180,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/13"
+    },
+    {
+      "equipmentId": 181,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/14"
+    },
+    {
+      "equipmentId": 182,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/15"
+    },
+    {
+      "equipmentId": 271,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/16"
+    },
+    {
+      "equipmentId": 400,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/17"
+    },
+    {
+      "equipmentId": 409,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/18"
+    },
+    {
+      "equipmentId": 410,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/19"
+    },
+    {
+      "equipmentId": 419,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/20"
+    },
+    {
+      "equipmentId": 430,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/21"
+    },
+    {
+      "equipmentId": 443,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/22"
+    },
+    {
+      "equipmentId": 457,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/23"
+    },
+    {
+      "equipmentId": 469,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/24"
+    },
+    {
+      "equipmentId": 482,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/25"
+    },
+    {
+      "equipmentId": 492,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/26"
+    },
+    {
+      "equipmentId": 503,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/27"
+    },
+    {
+      "equipmentId": 516,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/28"
+    },
+    {
+      "equipmentId": 528,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/29"
+    },
+    {
+      "equipmentId": 542,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/30"
+    },
+    {
+      "equipmentId": 554,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/31"
+    },
+    {
+      "equipmentId": 564,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/32"
+    },
+    {
+      "equipmentId": 575,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/33"
+    },
+    {
+      "equipmentId": 584,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/34"
+    },
+    {
+      "equipmentId": 592,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/35"
+    },
+    {
+      "equipmentId": 601,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/36"
+    },
+    {
+      "equipmentId": 609,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/37"
+    },
+    {
+      "equipmentId": 617,
+      "group": "armor",
+      "subtype": "cloth",
+      "groupOrder": 1,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/38"
+    },
+    {
+      "equipmentId": 624,
+      "group": "armor",
+      "subtype": "heavy",
+      "groupOrder": 1,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/39"
+    },
+    {
+      "equipmentId": 631,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/40"
+    },
+    {
+      "equipmentId": 640,
+      "group": "armor",
+      "subtype": "light",
+      "groupOrder": 1,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-armor42.v1.json#/records/41"
     }
   ]
 }
