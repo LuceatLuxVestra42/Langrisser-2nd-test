@@ -60,11 +60,14 @@ const paths = {
   owner: 'canonical/exclusive-equipment-lv50-stats.v1.json',
   proof: 'evidence/source/equipment/exclusive-equipment-lv50-stats-pilot5.v1.json',
   first: 'evidence/source/equipment/exclusive-equipment-lv50-stats-first65.v1.json',
-  second: 'evidence/source/equipment/exclusive-equipment-lv50-stats-second65.v1.json'
+  second: 'evidence/source/equipment/exclusive-equipment-lv50-stats-second65.v1.json',
+  final: 'evidence/source/equipment/exclusive-equipment-lv50-stats-final32.v1.json'
 };
 const original = {};
 for (const [key, path] of Object.entries(paths)) original[key] = await readFile(path, 'utf8');
-const allOwner = JSON.parse(original.owner);
+const entireOwner = JSON.parse(original.owner);
+const allOwner = {...entireOwner, scope:'Internal Exclusive Equipment level-50 numeric stats pilot and two batches', records:entireOwner.records.slice(0,135)};
+const final = JSON.parse(original.final);
 const fullOwner = {...allOwner, scope:'Internal Exclusive Equipment level-50 numeric stats pilot and first batch', records:allOwner.records.slice(0,70)};
 const second = JSON.parse(original.second);
 const owner = {...fullOwner, scope:'Internal Exclusive Equipment level-50 numeric stats pilot', records:fullOwner.records.slice(0,5)};
@@ -83,7 +86,7 @@ assert.deepEqual(proof.records.map(row => [row.rawFields.ID, row.recordLocator])
   [[273, '/230'], [638, '/495'], [274, '/231'], [275, '/232'], [276, '/233']]);
 
 const prefix = 'Exclusive Equipment Lv50 stats validation failed: ';
-const success = 'Exclusive Equipment Lv50 stats: PASS (135 records; 270 properties)\n';
+const success = 'Exclusive Equipment Lv50 stats: PASS (167 records; 334 properties)\n';
 let checks = 0;
 async function runCli(stderr, overrides = {}) {
   const cwd = await mkdtemp(join(tmpdir(), 'exclusive-lv50-'));
@@ -111,7 +114,7 @@ async function reject(reason, mutate) {
   await runCli(prefix + reason + '\n', { owner: json(o), proof: json(p) });
 }
 
-await runCli('', { owner: json(allOwner) });
+await runCli('', { owner: json(entireOwner) });
 await runCli('Exclusive Equipment identity validation failed [EVIDENCE_INTEGRITY_MISMATCH]: preserved predecessor evidence blob does not match its pinned content\n',
   { evidence: original.evidence + '\n', proof: null });
 for (const role of ['owner', 'proof']) {
@@ -240,5 +243,47 @@ await runCli(prefix+'proof bytes mismatch\n',{owner:json(allOwner),proof:origina
 await rejectSecond('first65 equipment physical locator mismatch for ID=278',(_,q,f)=>{f.records[1].recordLocator='/251'},{second:null});
 await runCli(prefix+'first65 proof bytes mismatch\n',{owner:json(allOwner),first:original.first+'\n',second:null});
 await rejectSecond('first65 owner restore bytes mismatch',o=>{const r=o.records[6];const id=r.equipmentId;delete r.equipmentId;r.equipmentId=id},{second:null});
-assert.equal(checks, 103);
+
+await runCli(prefix+'final32 owner scope mismatch\n',{owner:json(allOwner),final:null});
+const rejectFinal=async(reason,change,extra={})=>{const o=structuredClone(entireOwner),z=structuredClone(final),q=structuredClone(second),f=structuredClone(first),p=structuredClone(proof);change(o,z,q,f,p);await runCli(prefix+reason+'\n',{owner:json(o),final:json(z),second:json(q),first:json(f),proof:json(p),...extra})};
+await runCli(prefix+'final32 proof file missing\n',{owner:json(entireOwner),final:null});
+await runCli(prefix+'final32 proof JSON invalid\n',{owner:json(entireOwner),final:'{'});
+await rejectFinal('final32 proof schema mismatch',(_,z)=>{z.schemaVersion=2});
+await rejectFinal('final32 proof source pin mismatch',(_,z)=>{z.sources.consumer.ref='main'});
+await rejectFinal('final32 owner schema mismatch',o=>{delete o.records[135].provenance});
+await rejectFinal('final32 owner schema mismatch',o=>{o.records[135].properties[0].extra=1});
+await rejectFinal('final32 owner schema mismatch',o=>{o.records[135].properties.pop()});
+await rejectFinal('final32 owner row count mismatch',o=>{o.records.pop()});
+await rejectFinal('final32 owner row count mismatch',o=>{o.records.push(structuredClone(o.records[135]))});
+await rejectFinal('duplicate owner Equipment ID=579',o=>{o.records[136].equipmentId=579});
+await rejectFinal('owner Equipment ID is not approved Exclusive Equipment: 6',o=>{o.records[135].equipmentId=6});
+await rejectFinal('final32 owner ID set or order mismatch',o=>{[o.records[135],o.records[136]]=[o.records[136],o.records[135]]});
+await rejectFinal('final32 proof Equipment ID set or order mismatch',(_,z)=>{z.records.pop()});
+await rejectFinal('duplicate final32 proof Equipment ID=579',(_,z)=>{z.records[1].rawFields.ID=579});
+await rejectFinal('final32 proof Equipment ID set or order mismatch',(_,z)=>{[z.records[0],z.records[1]]=[z.records[1],z.records[0]]});
+await rejectFinal('final32 equipment physical locator mismatch for ID=579',(_,z)=>{z.records[0].recordLocator='/455'});
+await rejectFinal('final32 equipment Rank mismatch for ID=579',(_,z)=>{z.records[0].rawFields.Rank=3});
+await rejectFinal('final32 proof schema mismatch',(_,z)=>{delete z.records[0].rawFields.Property1_ID});
+await rejectFinal('final32 equipment raw integer mismatch for ID=579',(_,z)=>{z.records[0].rawFields.Property1_Value=null});
+await rejectFinal('final32 equipment raw integer mismatch for ID=579',(_,z)=>{z.records[0].rawFields.Property1_Value='3'});
+await rejectFinal('final32 proof ordered raw projection digest mismatch',(_,z)=>{z.records[0].rawFields.Property1_Value++});
+await rejectFinal('final32 owner typed Lv50 stats mismatch for ID=622',o=>{o.records.find(x=>x.equipmentId===622).properties[1].propertyId=1});
+await rejectFinal('final32 owner typed Lv50 stats mismatch for ID=622',o=>{const v=o.records.find(x=>x.equipmentId===622).properties;[v[0].slot,v[1].slot]=[v[1].slot,v[0].slot]});
+await rejectFinal('final32 owner proof pointer mismatch for ID=579',o=>{o.records[135].provenance=o.records[0].provenance});
+await rejectFinal('final32 owner proof pointer mismatch for ID=579',o=>{o.records[135].provenance=o.records[136].provenance});
+await runCli(prefix+'final32 proof bytes mismatch\n',{owner:json(entireOwner)+'\n',final:original.final+'\n'});
+await runCli(prefix+'owner bytes mismatch\n',{owner:json(entireOwner)+'\n'});
+await rejectFinal('second65 equipment physical locator mismatch for ID=478',(_,z,q)=>{q.records[0].recordLocator='/343'},{final:null});
+await runCli(prefix+'second65 proof bytes mismatch\n',{owner:json(entireOwner),second:original.second+'\n',final:null});
+await rejectFinal('second65 owner restore bytes mismatch',o=>{const r=o.records[70];const id=r.equipmentId;delete r.equipmentId;r.equipmentId=id},{final:null});
+await rejectFinal('first65 equipment physical locator mismatch for ID=278',(_,z,q,f)=>{f.records[1].recordLocator='/251'},{final:null});
+await rejectFinal('equipment physical locator mismatch for ID=273',(_,z,q,f,p)=>{p.records[0].recordLocator='/495'},{final:null});
+await runCli(prefix+'proof bytes mismatch\n',{owner:json(entireOwner),proof:original.proof+'\n',final:null});
+await runCli(prefix+'first65 proof bytes mismatch\n',{owner:json(entireOwner),first:original.first+'\n',final:null});
+const oldExtra=structuredClone(allOwner);oldExtra.records.push(structuredClone(entireOwner.records[135]));
+await runCli(prefix+'second65 owner ID set or order mismatch\n',{owner:json(oldExtra),final:null});
+const oldShort=structuredClone(allOwner);oldShort.records.pop();
+await runCli(prefix+'second65 owner ID set or order mismatch\n',{owner:json(oldShort),final:null});
+await runCli(prefix+'owner bytes mismatch\n',{owner:json(allOwner)+'\n',final:null});
+assert.equal(checks, 141);
 process.stdout.write('Exclusive Equipment Lv50 stats tests: PASS (' + checks + ' checks)\n');
