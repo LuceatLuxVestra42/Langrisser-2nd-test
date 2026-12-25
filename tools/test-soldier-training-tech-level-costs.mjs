@@ -80,7 +80,7 @@ process.stdout.write('Soldier TrainingTech 223 raw cost negative tests: PASS (' 
 
 assert.equal(checks, 27);
 const paths = {
-  old: COST_EVIDENCE_PATH, owner: COST_CANONICAL_PATH, pilot: PILOT_PATH, first: 'evidence/source/configdata/soldier-training-tech-normal-t3-first65-level-costs.v1.json',
+  final: 'evidence/source/configdata/soldier-training-tech-normal-t3-final56-level-costs.v1.json', old: COST_EVIDENCE_PATH, owner: COST_CANONICAL_PATH, pilot: PILOT_PATH, first: 'evidence/source/configdata/soldier-training-tech-normal-t3-first65-level-costs.v1.json',
   soldiers: 'canonical/soldiers.v1.json', relations: 'canonical/sp-soldier-normal-relations.v1.json',
 };
 const pristine = Object.fromEntries(Object.entries(paths).map(([key, file]) => [key, fs.readFileSync(path.join(root, file), 'utf8')]));
@@ -109,8 +109,9 @@ function runCase(reason, mutate = () => {}, legacy = false) {
     assert.equal(result.status, reason ? 1 : 0);
     assert.equal(result.stdout, reason ? '' :
       'Soldier TrainingTech 223 raw costs: PASS (10 records; source field types, values, order, provenance and scope)\\n\n' +
-      'Soldier NORMAL T3 TrainingTech raw costs: PASS (50 records; 710 total)\n' +
-      'Soldier NORMAL T3 first65 TrainingTech raw costs: PASS (650 records; 710 total)\n');
+      'Soldier NORMAL T3 TrainingTech raw costs: PASS (50 records; 1270 total)\n' +
+      'Soldier NORMAL T3 first65 TrainingTech raw costs: PASS (650 records; 1270 total)\n' +
+      'Soldier NORMAL T3 final56 TrainingTech raw costs: PASS (560 records; 1270 total)\n');
     cases++;
   } finally {
     fs.rmSync(cwd, {recursive:true, force:true});
@@ -208,8 +209,8 @@ first('first65 gold source integer mismatch for ID=1070',x=>{x.rawLevelInfoCostR
 first('first65 materials source array mismatch for ID=1070',x=>{x.rawLevelInfoCostRecords[0].rawFields.LevelupMaterialsCost=null;});
 first('first65 material source schema mismatch for ID=1070/0',x=>{delete x.rawLevelInfoCostRecords[0].rawFields.LevelupMaterialsCost[0].Id;});
 first('first65 raw cost projection digest mismatch',x=>{x.rawLevelInfoCostRecords[0].rawFields.LevelupGoldCost++;});
-owner('canonical first65 row count mismatch',x=>x.records.pop());
-owner('canonical first65 row count mismatch',x=>x.records.push(x.records[60]));
+owner('canonical first65 row count mismatch',x=>{x.scope={"sourceScope": "Pinned CN ConfigData at 6475e63ee23d18adf733756c26a14fa9e3ed662c", "claim": "Preserve the two raw cost fields for explicit TrainingTech 223 and admitted NORMAL T3 pilot and first batch source reference lists.", "excluded": ["Actual game level mapping", "NORMAL/SP application costs", "SP slot/application stage", "Prerequisite or unlock interpretation", "Skill reference semantics", "Material item identity", "Cumulative costs", "TrainingTech records outside the admitted cost slices"]};x.records=x.records.slice(0,709);});
+owner('canonical first65 row count mismatch',x=>{x.scope={"sourceScope": "Pinned CN ConfigData at 6475e63ee23d18adf733756c26a14fa9e3ed662c", "claim": "Preserve the two raw cost fields for explicit TrainingTech 223 and admitted NORMAL T3 pilot and first batch source reference lists.", "excluded": ["Actual game level mapping", "NORMAL/SP application costs", "SP slot/application stage", "Prerequisite or unlock interpretation", "Skill reference semantics", "Material item identity", "Cumulative costs", "TrainingTech records outside the admitted cost slices"]};x.records=x.records.slice(0,711);});
 owner('canonical first65 key set or order mismatch',x=>swap(x.records,60,61));
 owner('canonical first65 cost mismatch for ID=1070',x=>{x.records[60].levelupGoldCost++;});
 owner('canonical first65 provenance mismatch for ID=1070',x=>{x.records[60].provenance.sourceCostRecord='bad';});
@@ -227,3 +228,45 @@ runCase('pilot owner restore bytes mismatch',(f,change)=>{change('owner',x=>move
 runCase('pilot proof bytes mismatch',f=>{f.pilot+='\n';delete f.first;});
 runCase('LevelInfo physical locator mismatch for ID=2070',(f,change)=>{change('pilot',x=>{x.rawLevelInfoCostRecords[0].recordLocator='/655';});delete f.first;});
 process.stdout.write('First65 additional boundaries: PASS (15 cases)\n');
+const beforeFinal=cases;
+const final=(reason,fn)=>runCase(reason,(_,change)=>change('final',fn));
+runCase('final56 proof file missing',f=>{delete f.final;});
+runCase('final56 proof JSON invalid',f=>{f.final='{';});
+final('final56 proof schema mismatch',x=>{x.schemaVersion++;});
+final('final56 proof source pin mismatch',x=>{x.sources.soldier.gitBlob='bad';});
+final('final56 Tech selection set or order mismatch',x=>swap(x.selections,0,1));
+final('final56 selection digest mismatch',x=>moveKey(x.selections[0],'soldierLocator'));
+final('final56 Soldier source binding mismatch for ID=602',x=>{x.selections[0].soldier.Rank=2;});
+final('final56 TrainingTech source binding mismatch for ID=508',x=>{x.selections[0].trainingTechLocator='/174';});
+final('final56 LevelInfo physical locator mismatch for ID=5080',x=>{x.rawLevelInfoCostRecords[0].recordLocator='/0';});
+final('final56 LevelInfo ID set or order mismatch',x=>swap(x.rawLevelInfoCostRecords,0,1));
+final('final56 LevelInfo schema mismatch for ID=5080',x=>{delete x.rawLevelInfoCostRecords[0].rawFields.LevelupGoldCost;});
+final('final56 gold source integer mismatch for ID=5080',x=>{x.rawLevelInfoCostRecords[0].rawFields.LevelupGoldCost=null;});
+final('final56 materials source array mismatch for ID=5080',x=>{x.rawLevelInfoCostRecords[0].rawFields.LevelupMaterialsCost=null;});
+final('final56 material source schema mismatch for ID=5080/0',x=>{delete x.rawLevelInfoCostRecords[0].rawFields.LevelupMaterialsCost[0].Id;});
+final('final56 raw cost projection digest mismatch',x=>{x.rawLevelInfoCostRecords[0].rawFields.LevelupGoldCost++;});
+owner('canonical final56 row count mismatch',x=>x.records.pop());
+owner('canonical final56 row count mismatch',x=>x.records.push(x.records[710]));
+owner('canonical final56 key set or order mismatch',x=>swap(x.records,710,711));
+owner('canonical final56 cost mismatch for ID=5080',x=>{x.records[710].levelupGoldCost++;});
+owner('canonical final56 provenance mismatch for ID=5080',x=>{x.records[710].provenance.sourceCostRecord='bad';});
+owner('canonical final56 row schema mismatch for ID=5080',x=>{x.records[710].extra=true;});
+runCase('final56 proof bytes mismatch',f=>{f.final+='\n';});
+runCase('final56 proof file missing',(f,change)=>{change('owner',x=>x.records.push(x.records[710]));delete f.final;});
+runCase('first65 proof bytes mismatch',f=>{f.first+='\n';delete f.final;});
+runCase('first65 owner restore bytes mismatch',(f,change)=>{change('owner',x=>moveKey(x.records[60],'trainingTechId'));delete f.final;});
+process.stdout.write('Final56 CLI: PASS ('+(cases-beforeFinal)+' cases)\n');
+for(const id of [136,1039,5602]) final('final56 Tech selection set or order mismatch',x=>{x.selections[0].soldier.ID=id;});
+for(const fn of [a=>a.pop(),a=>a.push(a[0]),a=>{a[1]=a[0];}]) final('final56 Tech selection set or order mismatch',x=>fn(x.selections));
+for(const fn of [(a,i)=>a.splice(i,1),(a,i)=>a.push(a[i]),(a,i)=>{a[i].variant='SP';}]) runCase('final56 NORMAL Soldier identity mismatch for ID=602',(_,change)=>change('soldiers',x=>fn(x.records,x.records.findIndex(r=>r.id===602))));
+final('final56 material source integer mismatch for ID=5080/0/Count',x=>{x.rawLevelInfoCostRecords[0].rawFields.LevelupMaterialsCost[0].Count='3';});
+final('final56 material source schema mismatch for ID=5080/0',x=>{x.rawLevelInfoCostRecords[0].rawFields.LevelupMaterialsCost[0].extra=0;});
+runCase('final56 raw cost projection digest mismatch',(_,change)=>{change('final',x=>{x.rawLevelInfoCostRecords[0].rawFields.LevelupGoldCost++;});change('owner',x=>{x.records[710].levelupGoldCost++;});});
+runCase('first65 LevelInfo physical locator mismatch for ID=1070',(f,change)=>{change('first',x=>{x.rawLevelInfoCostRecords[0].recordLocator='/255';});delete f.final;});
+final('final56 LevelInfo physical locator mismatch for ID=5300',x=>{x.rawLevelInfoCostRecords.find(a=>a.rawFields.ID===5300).recordLocator='/2130';});
+runCase('full owner bytes mismatch',f=>{f.owner+='\n';});
+process.stdout.write('Final56 additional boundaries: PASS (15 cases)\n');
+final('final56 Tech selection set or order mismatch',x=>{const a=structuredClone(x.selections[0]);a.soldier.ID=134;a.trainingTech.ID=405;x.selections.push(a);});
+runCase('first65 Tech selection set or order mismatch',(f,change)=>{change('first',x=>{x.selections.find(a=>a.trainingTech.ID===237).trainingTech.ID=405;});delete f.final;});
+runCase('canonical final56 scope mismatch',(_,change)=>change('owner',x=>{x.scope=JSON.parse(fs.readFileSync(path.join(root,COST_CANONICAL_PATH),'utf8')).scope;x.scope.claim='Preserve the two raw cost fields for explicit TrainingTech 223 and admitted NORMAL T3 pilot and first batch source reference lists.';x.records=x.records.slice(0,710);}));
+process.stdout.write('Passive exclusions and previous scope: PASS (3 cases)\n');
