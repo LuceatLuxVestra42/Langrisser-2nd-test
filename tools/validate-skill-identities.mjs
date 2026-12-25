@@ -219,6 +219,128 @@ export function validateHero15OrdinarySkillTypes(evidence, canonical) {
   });
 }
 
+const acquiredCostOwner = 'canonical/ordinary-acquired-skill-costs-internal.v1.json';
+const acquiredCostProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-3-7.v1.json';
+const acquisitionProof = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json';
+
+// Frozen SkillInfo ID -> [physical index, SkillCost, acquisition evidence ordinal].
+// These facts are independent of both the submitted proof and the display order.
+const acquiredSkillFacts = new Map([
+  [5003, [1768, 1, 0]], [5007, [1772, 1, 1]], [5015, [1779, 1, 2]], [5020, [1783, 1, 3]],
+  [5023, [1786, 1, 4]], [5093, [1792, 2, 5]], [6003, [1799, 1, 6]], [6004, [1800, 1, 7]],
+  [6005, [1801, 1, 8]], [6006, [1802, 2, 9]], [6009, [1805, 1, 10]], [10102, [1807, 2, 11]],
+  [10113, [1816, 2, 12]], [10204, [1824, 1, 13]], [10206, [1826, 2, 14]], [10207, [1828, 1, 15]],
+  [10209, [1830, 2, 16]], [10211, [1832, 1, 17]], [10224, [1839, 1, 18]], [10225, [1840, 2, 19]],
+  [10301, [1841, 2, 20]], [10302, [1843, 2, 21]], [10314, [1853, 1, 22]], [10324, [1857, 2, 23]],
+  [10328, [1860, 2, 24]], [10708, [1897, 2, 25]], [10802, [1914, 2, 26]], [10803, [1915, 2, 27]],
+  [10804, [1916, 2, 28]], [10808, [1923, 2, 29]], [10811, [1926, 2, 30]], [10815, [1931, 2, 31]],
+  [10838, [1947, 1, 32]], [10840, [1948, 2, 33]], [11749, [1991, 2, 34]], [11807, [3281, 2, 37]],
+  [11811, [3282, 2, 38]], [11817, [3286, 2, 39]], [12046, [2089, 2, 35]], [12047, [2090, 1, 36]],
+]);
+const costHash = bytes => createHash('sha256').update(bytes).digest('hex');
+const hasCostKeys = (value, keys) => value !== null && typeof value === 'object' && !Array.isArray(value)
+  && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
+
+function costCheck(condition, code, message) {
+  if (!condition) throw new Error(`[ACQUIRED_COST_${code}] ${message}`);
+}
+
+async function readCostFile(root, path, role) {
+  let bytes;
+  try {
+    bytes = await readFile(resolve(root, path));
+  } catch (error) {
+    costCheck(error.code !== 'ENOENT', 'LOAD', `${role} file missing`);
+    throw error;
+  }
+  try {
+    return { bytes, value: JSON.parse(bytes.toString('utf8')) };
+  } catch {
+    throw new Error(`[ACQUIRED_COST_LOAD] ${role} JSON invalid`);
+  }
+}
+
+async function checkAcquisitionEndpoints(root) {
+  const owner = await readJson(root, 'canonical/hero-job-level-skill-acquisition-references-internal.v1.json');
+  const proof = await readJson(root, acquisitionProof);
+  const rows = owner.records.filter(row => [3, 4, 5, 6, 7].includes(row.heroId));
+  const tuples = rows.map(({ heroId, skillId, jobConnectionId, jobId, jobLevelId }) =>
+    [heroId, skillId, jobConnectionId, jobId, jobLevelId]);
+  costCheck(rows.every(row => row.referenceKind === 'JOB_LEVEL_SKILL_ACQUISITION'
+    && row.sourceField === 'ConfigDataJobLevelInfo.GotSkill_ID' && row.endpointNamespace === 'ConfigDataSkillInfo.ID')
+    && costHash(JSON.stringify(tuples)) === 'f5f694050ea877cf861ee413bd242934778261723bc2edb1bf07df93db7b1a6b',
+  'RELATION', 'Approved NORMAL acquisition projection mismatch');
+  for (const { skillId, provenance } of rows) {
+    const [index, , ordinal] = acquiredSkillFacts.get(skillId);
+    const endpoint = proof.skills?.[ordinal];
+    costCheck(provenance?.endpoint === `${acquisitionProof}#/skills/${ordinal}/ID`
+      && endpoint?.ID === skillId && endpoint.recordIndex === index,
+    'ENDPOINT', `Acquisition endpoint mismatch for ${skillId}`);
+  }
+}
+
+async function checkExistingCosts(root, owner) {
+  const hero15 = await readJson(root, hero15CostCanonicalPath);
+  const hero16 = await readJson(root, 'canonical/hero-16-ordinary-skills.v1.json');
+  const existing = new Set(hero15.records.map(row => row.skillId));
+  for (const { skillId } of hero16.records) {
+    costCheck(!existing.has(skillId), 'OWNER_CONFLICT', `Conflicting existing cost owners for ${skillId}`);
+    existing.add(skillId);
+  }
+  for (const { skillId } of owner.records) {
+    costCheck(!existing.has(skillId), 'OWNER_CONFLICT', `Existing cost owner for ${skillId}`);
+  }
+  const reused = [[6009, 7], [10804, 5]];
+  costCheck(owner.reused.length === reused.length && reused.every(([skillId, index], i) => {
+    const row = hero15.records[index];
+    return row?.skillId === skillId && row.skillCost === acquiredSkillFacts.get(skillId)[1]
+      && isDeepStrictEqual(owner.reused[i], {
+        skillId, ownerReference: `${hero15CostCanonicalPath}#/records/${index}/skillCost`,
+      });
+  }), 'REUSE', 'Reused cost references mismatch');
+  return [...acquiredSkillFacts.keys()].filter(id => !reused.some(([skillId]) => skillId === id));
+}
+
+async function validateAcquiredSkillCosts(root) {
+  const { value: owner, bytes: ownerBytes } = await readCostFile(root, acquiredCostOwner, 'Owner');
+  const { value: proof, bytes: proofBytes } = await readCostFile(root, acquiredCostProof, 'Proof');
+  costCheck(hasCostKeys(owner, ['schemaVersion', 'scope', 'records', 'reused']) && owner.schemaVersion === 1
+    && owner.scope === 'NORMAL job-level acquired ordinary SkillCost pilot, Heroes 3–7'
+    && Array.isArray(owner.reused) && Array.isArray(owner.records)
+    && owner.records.every(row => hasCostKeys(row, ['skillId', 'skillCost', 'provenance'])),
+  'SCHEMA', 'Owner scope or schema mismatch');
+  costCheck(hasCostKeys(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
+    && Array.isArray(proof.records)
+    && proof.records.every(row => hasCostKeys(row, ['sourceRecordIndex', 'fieldLocator', 'rawRecord'])
+      && hasCostKeys(row.rawRecord, ['ID', 'SkillCost'])), 'SCHEMA', 'Proof schema mismatch');
+  costCheck(isDeepStrictEqual(proof.source, {
+    repository: sourcePin.repository, ref: sourcePin.commit, path: sourcePin.path,
+    bytes: sourcePin.sizeBytes, sha256: sourcePin.sha256, gitBlob: sourcePin.gitBlobSha1,
+  }), 'SOURCE', 'Frozen source pin mismatch');
+
+  await checkAcquisitionEndpoints(root);
+  const ids = await checkExistingCosts(root, owner);
+  costCheck(isDeepStrictEqual(owner.records.map(row => row.skillId), ids), 'SET', 'New owner ID set or order mismatch');
+  costCheck(isDeepStrictEqual(proof.records.map(row => row.rawRecord.ID), ids), 'SET', 'Proof ID set or order mismatch');
+  for (const { sourceRecordIndex, fieldLocator, rawRecord: { ID, SkillCost } } of proof.records) {
+    const [index, cost] = acquiredSkillFacts.get(ID);
+    costCheck(sourceRecordIndex === index && fieldLocator === `/${index}/SkillCost`,
+      'LOCATOR', `Physical source locator mismatch for ${ID}`);
+    costCheck(SkillCost === cost, 'VALUE', `Frozen source SkillCost mismatch for ${ID}`);
+  }
+  costCheck(costHash(JSON.stringify(proof.records)) === '84e64bddd3e2d8c1ceea2abaa5177250bc6d8a08467751e18293dcb12cc5552c',
+    'VALUE', 'Ordered proof records digest mismatch');
+  for (const [i, { skillId, skillCost, provenance }] of owner.records.entries()) {
+    costCheck(skillCost === proof.records[i].rawRecord.SkillCost, 'CANONICAL', `Canonical SkillCost mismatch for ${skillId}`);
+    costCheck(provenance === `${acquiredCostProof}#/records/${i}/rawRecord/SkillCost`,
+      'CANONICAL', `Proof pointer mismatch for ${skillId}`);
+  }
+  costCheck(costHash(proofBytes) === '455d7877ce9979bb9e324fafdf20ce83ad831e60e04942d5c623b5e335ca9232',
+    'BYTES', 'Proof bytes mismatch');
+  costCheck(costHash(ownerBytes) === '6b25970f4df96dbb016a03ae4f49dd2b9a42923091831fd6b29f5a3db8e0ffc5',
+    'BYTES', 'Owner bytes mismatch');
+}
+
 export async function validateSkillIdentities(root = process.cwd()) {
   const [evidence, soldierEvidence, canonical, talent, hero15Evidence, hero15GeneralEvidence, hero15FetterEvidence, hero15FetterReferenceEvidence, hero15FetterReferenceCanonical, hero15AwakeningEvidence, awakeningReferences, hero15HeartFetterSkillEvidence, heartFetterRawDetails, hero15HeartFetterLv10SkillEvidence, heartFetterRawConditions, centralSkillEvidence] = await Promise.all([
     readJson(root, evidencePath), readJson(root, soldierEvidencePath), readJson(root, canonicalPath), readJson(root, talentPath), readJson(root, hero15EvidencePath), readJson(root, hero15GeneralEvidencePath),
@@ -683,12 +805,14 @@ export async function validateSkillIdentities(root = process.cwd()) {
     readJson(root, hero15TypeEvidencePath), readJson(root, hero15TypeCanonicalPath),
   ]);
   validateHero15OrdinarySkillTypes(typeEvidence, types);
+  await validateAcquiredSkillCosts(root);
   console.log(`Skill identity validation: PASS (records=${canonical.records.length}; priorPopulationPreserved=108; Hero15CentralDiscipline=1; Hero15Awakening=1; Hero15Fetter=54; Hero15HeartFetter=1; Hero15HeartFetterLv10=1; Hero15Talent=4; Hero15General=9; TalentReferences=17; SoldierSkills=30; ID/Name/Desc only)`);
   console.log('Hero 15 ordinary SkillCost validation: PASS (9 exact source-native rows)');
   console.log('Hero 15 ordinary CDText validation: PASS (9 exact source-native strings)');
   console.log('Hero 15 ordinary DistanceText validation: PASS (9 exact source-native strings)');
   console.log('Hero 15 ordinary RangeText validation: PASS (9 exact source-native strings)');
   console.log('Hero 15 ordinary TypeText validation: PASS (9 exact source-native strings)');
+  console.log('NORMAL acquired SkillCost: PASS (40 relations; 38 new; 2 reused)');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-skill-identities.mjs')) {
