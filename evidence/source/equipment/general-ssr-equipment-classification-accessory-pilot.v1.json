@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "equipment": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentInfo.json",
+      "bytes": 1343806,
+      "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+      "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+    },
+    "label": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentLabelInfo.json",
+      "bytes": 1603,
+      "sha256": "936b4bca698e92f80990b34f5a24ad8573a6da271cd20fe81a74538daa4c8c4c",
+      "gitBlob": "20f119691731207c00d1e55a6d6159bef6b9f4af"
+    },
+    "olderList": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/generated/equipment_stage3_3_general_list.json",
+      "bytes": 127929,
+      "sha256": "3ab163ca2e952019d66a30d59b070fc30921c925a38078d5ff68f6c61543be29",
+      "gitBlob": "0a6bd77bfcd6995395b1936598f4b4ebf1f0c49f"
+    },
+    "deployed": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "f80ba567a418298ce5727b655448a37cae26dd81",
+      "path": "equipment/index.html",
+      "bytes": 265404,
+      "sha256": "2d5db00b60fd7ffae740b7c2d4bc5e36efc36c26569136e30d1e8bdc0564fd01",
+      "gitBlob": "c4d1f15d0c0871438da5396074a01ee241fa905a"
+    },
+    "projection": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "ref": "7318905d9bc95f058b9599823a199f54793ebe26",
+      "path": "src/lib/equipment-page.functions.ts",
+      "bytes": 8674,
+      "sha256": "2aef4f4cbc484ba787e213df58e8aebf587f85fd1e8fde62d2cffbdf45a79145",
+      "gitBlob": "451e8119921aa96ca7e9a50a2bb821f7418a8a19"
+    }
+  },
+  "records": [
+    {
+      "recordLocator": "/98",
+      "rawFields": {
+        "ID": 99,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/29",
+      "older": {
+        "range": [
+          43857,
+          44380
+        ],
+        "sha256": "8b4beb2e8e4031cef7550a8928ff790b2fe4a0b14ba3e18e3406f91ef66e7fd2",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          199639,
+          199845
+        ],
+        "sha256": "1ddbcc4a62a477d2d98f5fea0d14041f16ddef347a3b1c63e60171e4907f6857",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "recordLocator": "/99",
+      "rawFields": {
+        "ID": 100,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/30",
+      "older": {
+        "range": [
+          51898,
+          52402
+        ],
+        "sha256": "ce9d560776f67a304e277faa2414498a5ce903c8144a3078a4593f8f1b992b0b",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          2
+        ]
+      },
+      "deployed": {
+        "range": [
+          205955,
+          206160
+        ],
+        "sha256": "7f16be0e35bbe25d2ab2e1a93a84528d800f989890996de3146629e9e4ea1329",
+        "tuple": [
+          "accessory",
+          "defense",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "recordLocator": "/106",
+      "rawFields": {
+        "ID": 107,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json#/records/32",
+      "older": {
+        "range": [
+          47834,
+          48377
+        ],
+        "sha256": "07765e0c58257de271db40ceed34f4537ca70bbdc0c8e48a74372dfe5da108e7",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          1
+        ]
+      },
+      "deployed": {
+        "range": [
+          202745,
+          202957
+        ],
+        "sha256": "8d9e7d51bc7ee51642cf826ffb03cfe55e53b405b5e04e57df52a5c16af881f4",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/114",
+      "rawFields": {
+        "ID": 115,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-pilot.v1.json#/records/3",
+      "older": {
+        "range": [
+          56235,
+          56822
+        ],
+        "sha256": "c092649b376b0b03871759e22246976e01bb65725a2f583114614d57d371efb1",
+        "tuple": [
+          "accessory",
+          "healing",
+          3,
+          3
+        ]
+      },
+      "deployed": {
+        "range": [
+          209345,
+          209561
+        ],
+        "sha256": "b8cc2e84cd26b2b8fcaf0fddebccacfda0f7d864c47b3affbf4699652aa411d6",
+        "tuple": [
+          "accessory",
+          "intellect",
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "recordLocator": "/278",
+      "rawFields": {
+        "ID": 421,
+        "Rank": 4,
+        "EquipmentType": 3,
+        "Label": 14
+      },
+      "lv50ProofPointer": "evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json#/records/42",
+      "older": {
+        "range": [
+          100787,
+          101512
+        ],
+        "sha256": "8e218fefeff948cf0f3c29edd647e695036d0da2137e4c30e91a25ccafb8464d",
+        "tuple": [
+          "accessory",
+          "attack",
+          3,
+          0
+        ]
+      },
+      "deployed": {
+        "range": [
+          243507,
+          243739
+        ],
+        "sha256": "2136814d12b8ca3d09fd3d3eb90bbb7ffed5262a5c8230b03ba65eb047c38241",
+        "tuple": [
+          "accessory",
+          "attack-intellect",
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "labels": [
+    {
+      "recordLocator": "/14",
+      "rawFields": {
+        "ID": 14
+      }
+    }
+  ]
+}

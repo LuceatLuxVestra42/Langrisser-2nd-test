@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal General SSR Equipment frozen filter classification pilot, weapons, armor and headgear batches",
+  "scope": "Internal General SSR Equipment frozen filter classification pilot, weapons, armor, headgear and accessory pilot batches",
   "records": [
     {
       "equipmentId": 6,
@@ -1185,6 +1185,46 @@
       "groupOrder": 2,
       "subtypeOrder": 2,
       "provenance": "evidence/source/equipment/general-ssr-equipment-classification-headgear42.v1.json#/records/41"
+    },
+    {
+      "equipmentId": 99,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-pilot.v1.json#/records/0"
+    },
+    {
+      "equipmentId": 100,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-pilot.v1.json#/records/1"
+    },
+    {
+      "equipmentId": 107,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-pilot.v1.json#/records/2"
+    },
+    {
+      "equipmentId": 115,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-pilot.v1.json#/records/3"
+    },
+    {
+      "equipmentId": 421,
+      "group": "accessory",
+      "subtype": "attack-intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-pilot.v1.json#/records/4"
     }
   ]
 }
