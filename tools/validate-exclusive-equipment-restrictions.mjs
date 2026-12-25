@@ -9,6 +9,12 @@ import { projectRestrictionDisplay } from './validate-general-ssr-equipment-rest
 const ownerPath = 'canonical/exclusive-equipment-restrictions.v1.json';
 const proofPath = 'evidence/source/equipment/exclusive-equipment-restrictions-pilot5.v1.json';
 const scope = 'Internal Exclusive Equipment frozen restriction display pilot';
+const firstScope = 'Internal Exclusive Equipment frozen restriction display pilot and first batch';
+const firstPath = 'evidence/source/equipment/exclusive-equipment-restrictions-first65.v1.json';
+const firstPilot = [[273, 230, ["ArmyIds", "JobIds"]], [274, 231, ["ArmyIds", "JobIds"]], [275, 232, ["ArmyIds", "JobIds"]], [276, 233, ["ArmyIds", "JobIds"]], [278, 235, ["ArmyIds", "JobIds"]], [279, 236, ["ArmyIds", "JobIds"]], [280, 237, ["ArmyIds", "JobIds"]], [281, 238, ["ArmyIds", "JobIds"]], [287, 244, ["ArmyIds", "JobIds"]], [292, 249, ["ArmyIds", "JobIds"]], [293, 250, ["ArmyIds", "JobIds"]], [294, 251, ["ArmyIds", "JobIds"]], [295, 252, ["ArmyIds", "JobIds"]], [296, 253, ["ArmyIds", "JobIds"]], [297, 254, ["ArmyIds", "JobIds"]], [298, 255, ["ArmyIds", "JobIds"]], [403, 260, ["ArmyIds", "JobIds"]], [404, 261, ["ArmyIds", "JobIds"]], [405, 262, ["ArmyIds", "JobIds"]], [406, 263, ["ArmyIds", "JobIds"]], [411, 268, ["ArmyIds", "JobIds"]], [412, 269, ["ArmyIds", "JobIds"]], [413, 270, []], [414, 271, ["ArmyIds", "JobIds"]], [415, 272, ["ArmyIds", "JobIds"]], [416, 273, ["ArmyIds", "JobIds"]], [417, 274, ["ArmyIds", "JobIds"]], [418, 275, ["ArmyIds", "JobIds"]], [423, 280, ["ArmyIds", "JobIds"]], [424, 281, ["ArmyIds", "JobIds"]], [425, 282, ["ArmyIds", "JobIds"]], [426, 283, ["ArmyIds", "JobIds"]], [427, 284, []], [428, 285, ["ArmyIds", "JobIds"]], [429, 286, ["ArmyIds", "JobIds"]], [434, 291, ["ArmyIds", "JobIds"]], [435, 292, ["ArmyIds", "JobIds"]], [436, 293, ["ArmyIds", "JobIds"]], [437, 294, ["ArmyIds", "JobIds"]], [438, 295, ["ArmyIds", "JobIds"]], [439, 296, ["ArmyIds", "JobIds"]], [440, 297, ["ArmyIds", "JobIds"]], [441, 298, ["ArmyIds", "JobIds"]], [446, 303, ["ArmyIds", "JobIds"]], [447, 304, ["ArmyIds", "JobIds"]], [448, 305, ["ArmyIds", "JobIds"]], [449, 306, ["ArmyIds", "JobIds"]], [450, 307, ["ArmyIds", "JobIds"]], [451, 308, ["ArmyIds", "JobIds"]], [452, 309, []], [453, 310, ["ArmyIds", "JobIds"]], [454, 311, ["ArmyIds", "JobIds"]], [455, 312, ["ArmyIds", "JobIds"]], [460, 317, ["ArmyIds", "JobIds"]], [461, 318, ["ArmyIds", "JobIds"]], [462, 319, ["ArmyIds", "JobIds"]], [463, 320, ["ArmyIds", "JobIds"]], [464, 321, ["ArmyIds", "JobIds"]], [465, 322, ["ArmyIds", "JobIds"]], [466, 323, ["ArmyIds", "JobIds"]], [467, 324, ["ArmyIds", "JobIds"]], [472, 329, ["ArmyIds", "JobIds"]], [473, 330, ["ArmyIds", "JobIds"]], [474, 331, ["ArmyIds", "JobIds"]], [475, 332, ["ArmyIds", "JobIds"]]];
+const firstJobs = [[244, 88, 8], [286, 130, 2], [287, 131, 2], [363, 210, 3], [364, 211, 3], [365, 212, 3], [388, 235, 3], [389, 236, 3], [407, 258, 4], [408, 259, 4], [424, 275, 4], [425, 276, 4], [427, 278, 4], [428, 279, 4], [432, 283, 4], [433, 284, 4], [444, 294, 4], [445, 295, 4], [446, 296, 4], [447, 297, 4], [510, 312, 5], [511, 313, 5], [512, 314, 5], [519, 321, 5], [520, 322, 5], [521, 323, 5], [616, 339, 8], [633, 356, 6], [726, 400, 7], [727, 401, 7], [769, 443, 7], [780, 454, 7], [781, 455, 7], [807, 495, 8], [812, 500, 8], [817, 505, 8], [820, 508, 7], [821, 509, 7], [831, 519, 8], [832, 520, 8], [836, 524, 8], [837, 525, 8], [844, 532, 8], [845, 533, 8], [846, 534, 8], [847, 535, 8], [848, 536, 8], [851, 539, 8], [852, 540, 8], [853, 541, 8], [854, 542, 8], [869, 557, 8], [870, 558, 8], [871, 559, 8], [872, 560, 8], [873, 561, 8], [879, 567, 8], [880, 568, 8], [881, 569, 8], [882, 570, 8], [883, 571, 8], [888, 576, 8], [889, 577, 8], [890, 578, 8], [891, 579, 8], [892, 580, 8], [1006, 624, 9], [1007, 625, 9], [1008, 626, 9], [1009, 627, 9], [1010, 628, 9], [1011, 629, 9], [1012, 630, 9], [1013, 631, 9], [1014, 632, 9], [1015, 633, 9], [1018, 636, 9], [1019, 637, 9], [1020, 638, 9], [1021, 639, 9], [1031, 649, 9], [1032, 650, 9], [1033, 651, 9], [1036, 654, 9], [1037, 655, 9], [1089, 707, 9], [1090, 708, 9], [1091, 709, 9], [1106, 743, 9], [1107, 744, 9], [1125, 762, 11], [1126, 763, 11], [1127, 764, 11], [1128, 765, 11], [1129, 766, 11], [1208, 821, 27], [1209, 822, 27], [1210, 823, 27], [1211, 824, 27], [1212, 825, 27], [1213, 826, 27], [20229, 170, 2], [20243, 184, 2], [20815, 601, 8], [20816, 602, 8], [20817, 603, 8], [20818, 604, 8], [20819, 605, 8], [201004, 721, 9], [201005, 722, 9]];
+const firstArmies = [[1, 0], [4, 3], [5, 4], [6, 5], [7, 6], [11, 10], [27, 26]];
+
 const sources = {
   'equipment': {
     'repository': 'LuceatLuxVestra42/langrisser-future-guide',
@@ -136,32 +142,32 @@ function unique(values, role) {
   }
 }
 
-function validateEquipment(records) {
+function validateEquipment(records, expected = pilot, label = '') {
   const actual = records.map(row => row.rawFields.ID);
-  unique(actual, 'proof Equipment');
-  check(equal(actual, ids), 'proof Equipment ID set or order mismatch');
-  for (const [i, [id, row, fields]] of pilot.entries()) {
+  unique(actual, label + 'proof Equipment');
+  check(equal(actual, expected.map(([id]) => id)), label + 'proof Equipment ID set or order mismatch');
+  for (const [i, [id, row, fields]] of expected.entries()) {
     const { recordLocator, rawFields: raw } = records[i];
-    check(recordLocator === '/' + row, 'equipment physical locator mismatch for ID=' + id);
-    check(raw.Rank === 4, 'equipment Rank mismatch for ID=' + id);
+    check(recordLocator === '/' + row, label + 'equipment physical locator mismatch for ID=' + id);
+    check(raw.Rank === 4, label + 'equipment Rank mismatch for ID=' + id);
     check(['ArmyIds', 'JobIds'].every(key => Object.hasOwn(raw, key) === fields.includes(key)),
-      'equipment restriction key presence mismatch for ID=' + id);
+      label + 'equipment restriction key presence mismatch for ID=' + id);
     check(fields.every(key => Array.isArray(raw[key]) && raw[key].every(integer)),
-      'equipment restriction array type mismatch for ID=' + id);
+      label + 'equipment restriction array type mismatch for ID=' + id);
   }
-  check(digest(records) === '0caf7f7fb4dee4dfc7f26dcfacd2ba3ac5881313cdc86b41acb4f286a16f40f6',
-    'equipment raw projection digest mismatch');
+  check(digest(records) === (label ? '61e9aede4664010915c54a7f2835d93afd7ad50518df3b4eccac6a4f30310a90' : '0caf7f7fb4dee4dfc7f26dcfacd2ba3ac5881313cdc86b41acb4f286a16f40f6'),
+    label + 'equipment raw projection digest mismatch');
 }
 
-function validateDependencies(rows, pins, role, expectedDigest) {
+function validateDependencies(rows, pins, role, expectedDigest, label = '') {
   const actual = rows.map(row => row.rawFields.ID);
-  unique(actual, role + ' dependency');
-  check(equal(actual, pins.map(([id]) => id)), role + ' dependency ID set or order mismatch');
+  unique(actual, label + role + ' dependency');
+  check(equal(actual, pins.map(([id]) => id)), label + role + ' dependency ID set or order mismatch');
   for (const [i, [id, row, army]] of pins.entries()) {
-    check(rows[i].recordLocator === '/' + row, role + ' physical locator mismatch for ID=' + id);
-    if (role === 'Job') check(rows[i].rawFields.Army_ID === army, 'Job Army_ID mismatch for ID=' + id);
+    check(rows[i].recordLocator === '/' + row, label + role + ' physical locator mismatch for ID=' + id);
+    if (role === 'Job') check(rows[i].rawFields.Army_ID === army, label + 'Job Army_ID mismatch for ID=' + id);
   }
-  check(digest(rows) === expectedDigest, role + ' dependency digest mismatch');
+  check(digest(rows) === expectedDigest, label + role + ' dependency digest mismatch');
 }
 
 export async function loadAndValidateExclusiveEquipmentRestrictions(root) {
@@ -170,9 +176,12 @@ export async function loadAndValidateExclusiveEquipmentRestrictions(root) {
   validateExclusiveEquipmentIdentity({ canonical, evidence: JSON.parse(evidenceText), evidenceText });
   const owner = await load(resolve(root, ownerPath), 'owner');
   const proof = await load(resolve(root, proofPath), 'proof');
-  validateSchema(owner.data, proof.data);
+  const full = owner.data;
+  const extended = full && !Array.isArray(full) && full.scope === firstScope;
+  const view = extended ? {...full, scope, records:Array.isArray(full.records) ? full.records.slice(0,5) : full.records} : full;
+  validateSchema(view, proof.data);
   const approved = new Set(canonical.records.map(row => row.equipmentId));
-  const actual = owner.data.records.map(row => row.equipmentId);
+  const actual = view.records.map(row => row.equipmentId);
   unique(actual, 'owner Equipment');
   for (const id of actual) {
     check(approved.has(id), 'owner Equipment ID is not approved Exclusive Equipment: ' + id);
@@ -183,14 +192,41 @@ export async function loadAndValidateExclusiveEquipmentRestrictions(root) {
   validateDependencies(proof.data.armies, armies, 'Army', 'b639f8802427d4593df5f59b5d5481e11cb10ca9182ff97fab91a76b62aaf26c');
 
   const armyByJob = new Map(proof.data.jobs.map(({ rawFields }) => [rawFields.ID, rawFields.Army_ID]));
-  for (const [index, { equipmentId, provenance, ...display }] of owner.data.records.entries()) {
+  for (const [index, { equipmentId, provenance, ...display }] of view.records.entries()) {
     const raw = proof.data.records[index].rawFields;
     check(equal(display, projectRestrictionDisplay(raw, armyByJob)), 'owner display projection mismatch for ID=' + equipmentId);
     check(provenance === proofPath + '#/records/' + index, 'owner proof pointer mismatch for ID=' + equipmentId);
   }
   check(sha256(proof.bytes) === '95d399dbfe4d504f1159af9a3a0703efe1e3678353ae2a45a0d702030077bad4', 'proof bytes mismatch');
-  check(sha256(owner.bytes) === '35ae3fe85e86bddfeef6e965effb08ad4fc6f9d51f6af44c222981017cdbcae2', 'owner bytes mismatch');
-  return owner.data.records;
+  const restored = Buffer.from(JSON.stringify(view, null, 2) + '\n');
+  check(sha256(extended ? restored : owner.bytes) === '35ae3fe85e86bddfeef6e965effb08ad4fc6f9d51f6af44c222981017cdbcae2', extended ? 'owner restore bytes mismatch' : 'owner bytes mismatch');
+  check(extended, 'first65 owner scope mismatch');
+  check(Array.isArray(full.records), 'first65 owner schema mismatch');
+  const next = await load(resolve(root, firstPath), 'first65 proof');
+  const suffix = full.records.slice(5);
+  check(suffix.every(row => keys(row, ['equipmentId','mode','generalArmyIds','specialJobIds','redundantJobIdsCount','provenance']) && integer(row.equipmentId) && typeof row.mode === 'string' && typeof row.provenance === 'string' && Array.isArray(row.generalArmyIds) && Array.isArray(row.specialJobIds) && integer(row.redundantJobIdsCount)), 'first65 owner schema mismatch');
+  check(keys(next.data,['schemaVersion','sources','records','jobs','armies']) && next.data.schemaVersion === 1 && proofRows(next.data.records,['ID','Rank'],['ArmyIds','JobIds']) && proofRows(next.data.jobs,['ID','Army_ID']) && proofRows(next.data.armies,['ID']), 'first65 proof schema mismatch');
+  check(equal(next.data.sources,sources), 'first65 proof source pin mismatch');
+  const all = full.records.map(row => row.equipmentId);
+  unique(all,'owner Equipment');
+  for (const id of all) check(approved.has(id), 'owner Equipment ID is not approved Exclusive Equipment: ' + id);
+  check(equal(suffix.map(row => row.equipmentId),firstPilot.map(([id]) => id)), 'first65 owner ID set or order mismatch');
+  validateEquipment(next.data.records,firstPilot,'first65 ');
+  validateDependencies(next.data.jobs,firstJobs,'Job','b683672d26f50ecd2fffa1c73e83031b43c004c0353fb5e1add61aea259a02cc','first65 ');
+  validateDependencies(next.data.armies,firstArmies,'Army','0f84d05a1370ce4c5c405e13938db7c54c314f7f56463615a1786418c13616c4','first65 ');
+  const combined = new Map([...proof.data.jobs,...next.data.jobs].map(({rawFields}) => [rawFields.ID,rawFields.Army_ID]));
+  const allowedArmy = new Set([...proof.data.armies,...next.data.armies].map(({rawFields}) => rawFields.ID));
+  for (const row of next.data.records) {
+    check((row.rawFields.JobIds ?? []).every(id => combined.has(id)), 'first65 Job dependency ID set or order mismatch');
+    check((row.rawFields.ArmyIds ?? []).every(id => allowedArmy.has(id)), 'first65 Army dependency ID set or order mismatch');
+  }
+  for (const [i,{equipmentId,provenance,...display}] of suffix.entries()) {
+    check(equal(display,projectRestrictionDisplay(next.data.records[i].rawFields,combined)), 'first65 owner display projection mismatch for ID='+equipmentId);
+    check(provenance === firstPath+'#/records/'+i,'first65 owner proof pointer mismatch for ID='+equipmentId);
+  }
+  check(sha256(next.bytes)==='c0ff394a5a451067fff33933fb68ddbb4d8d8aa6892ca0c6e9483a405bab7344','first65 proof bytes mismatch');
+  check(sha256(owner.bytes)==='5674d30c3e6bbf2d3cef7381fd8f8f1c9cc2d489a3d83a396fce39142cca01f1','owner bytes mismatch');
+  return full.records;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

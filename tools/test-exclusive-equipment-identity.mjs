@@ -296,11 +296,14 @@ process.stdout.write('Exclusive Equipment Lv50 stats tests: PASS (' + checks + '
     identity: paths.identity,
     evidence: paths.evidence,
     owner: 'canonical/exclusive-equipment-restrictions.v1.json',
-    proof: 'evidence/source/equipment/exclusive-equipment-restrictions-pilot5.v1.json'
+    proof: 'evidence/source/equipment/exclusive-equipment-restrictions-pilot5.v1.json',
+    first: 'evidence/source/equipment/exclusive-equipment-restrictions-first65.v1.json'
   };
   const pristine = {};
   for (const [role, path] of Object.entries(files)) pristine[role] = await readFile(path, 'utf8');
-  const owner = JSON.parse(pristine.owner);
+  const entire = JSON.parse(pristine.owner);
+  const owner = {...entire,scope:'Internal Exclusive Equipment frozen restriction display pilot',records:entire.records.slice(0,5)};
+  pristine.owner = json(owner);
   const proof = JSON.parse(pristine.proof);
   assert.deepEqual(owner.records.map(r => [r.equipmentId, r.mode, r.generalArmyIds,
     r.specialJobIds.length, r.redundantJobIdsCount, r.specialJobIds.includes(804)]), [
@@ -332,7 +335,7 @@ process.stdout.write('Exclusive Equipment Lv50 stats tests: PASS (' + checks + '
   }
 
   const prefix = 'Exclusive Equipment restrictions validation failed: ';
-  const success = 'Exclusive Equipment restrictions: PASS (5 records)\n';
+  const success = 'Exclusive Equipment restrictions: PASS (70 records)\n';
   let count = 0;
   async function run(stderr, overrides = {}) {
     const cwd = await mkdtemp(join(tmpdir(), 'exclusive-restrictions-'));
@@ -352,7 +355,7 @@ process.stdout.write('Exclusive Equipment Lv50 stats tests: PASS (' + checks + '
       await rm(cwd, { recursive: true, force: true });
     }
   }
-  await run('');
+  await run('', {owner:json(entire)});
   await run('Exclusive Equipment identity validation failed [EVIDENCE_INTEGRITY_MISMATCH]: preserved predecessor evidence blob does not match its pinned content\n',
     { evidence: pristine.evidence + '\n', proof: null });
   for (const role of ['owner', 'proof']) {
@@ -432,4 +435,59 @@ process.stdout.write('Exclusive Equipment Lv50 stats tests: PASS (' + checks + '
   await run(prefix + 'owner bytes mismatch\n', { owner: pristine.owner + '\n' });
   assert.equal(count, 53);
   process.stdout.write('Exclusive Equipment restrictions tests: PASS (' + count + ' checks)\n');
+  const first = JSON.parse(pristine.first);
+  await run(prefix + 'first65 owner scope mismatch\n', {first:null});
+  let firstChecks = 1;
+  const firstCases = [
+    ['first65 proof file missing', (o,p) => null],
+    ['first65 proof JSON invalid', (o,p) => '{'],
+    ['first65 proof schema mismatch', (o,p) => {p.schemaVersion++;}],
+    ['first65 proof source pin mismatch', (o,p) => {p.sources.job.ref='bad';}],
+    ['duplicate owner Equipment ID=273', (o,p) => {o.records[6].equipmentId=273;}],
+    ['owner Equipment ID is not approved Exclusive Equipment: 6', (o,p) => {o.records[5].equipmentId=6;}],
+    ['first65 owner ID set or order mismatch', (o,p) => {o.records.pop();}],
+    ['first65 owner schema mismatch', (o,p) => {delete o.records[5].mode;}],
+    ['first65 owner schema mismatch', (o,p) => {o.records[5].extra=1;}],
+    ['duplicate first65 proof Equipment ID=273', (o,p) => {p.records[1].rawFields.ID=273;}],
+    ['first65 proof Equipment ID set or order mismatch', (o,p) => {p.records.pop();}],
+    ['first65 equipment physical locator mismatch for ID=275', (o,p) => {p.records.find(x=>x.rawFields.ID===275).recordLocator='/236';}],
+    ['first65 equipment restriction key presence mismatch for ID=413', (o,p) => {p.records.find(x=>x.rawFields.ID===413).rawFields.ArmyIds=[];}],
+    ['first65 equipment Rank mismatch for ID=274', (o,p) => {p.records.find(x=>x.rawFields.ID===274).rawFields.Rank=3;}],
+    ['first65 equipment restriction array type mismatch for ID=274', (o,p) => {p.records.find(x=>x.rawFields.ID===274).rawFields.JobIds=null;}],
+    ['first65 equipment raw projection digest mismatch', (o,p) => {p.records.find(x=>x.rawFields.ID===274).rawFields.JobIds.reverse();}],
+    ['first65 Job dependency ID set or order mismatch', (o,p) => {p.jobs.shift();}],
+    ['first65 Job dependency ID set or order mismatch', (o,p) => {p.jobs.push(proof.jobs.find(x=>x.rawFields.ID===804));}],
+    ['first65 owner display projection mismatch for ID=274', (o,p) => {const r=o.records.find(x=>x.equipmentId===274);r.specialJobIds=r.specialJobIds.filter(id=>id!==804 && id!==1214);}],
+    ['first65 owner display projection mismatch for ID=280', (o,p) => {o.records.find(x=>x.equipmentId===280).specialJobIds.push(804,1214);}],
+    ['duplicate first65 Job dependency ID=286', (o,p) => {p.jobs.push(p.jobs.find(x=>x.rawFields.ID===286));}],
+    ['first65 Job physical locator mismatch for ID=286', (o,p) => {p.jobs.find(x=>x.rawFields.ID===286).recordLocator='/131';}],
+    ['first65 Job Army_ID mismatch for ID=286', (o,p) => {p.jobs.find(x=>x.rawFields.ID===286).rawFields.Army_ID=3;}],
+    ['first65 Job dependency digest mismatch', (o,p) => {const r=p.jobs.find(x=>x.rawFields.ID===286).rawFields; p.jobs.find(x=>x.rawFields.ID===286).rawFields={Army_ID:r.Army_ID,ID:r.ID};}],
+    ['duplicate first65 Army dependency ID=27', (o,p) => {p.armies.push(p.armies.find(x=>x.rawFields.ID===27));}],
+    ['first65 Army dependency ID set or order mismatch', (o,p) => {p.armies.pop();}],
+    ['first65 Army physical locator mismatch for ID=27', (o,p) => {p.armies.find(x=>x.rawFields.ID===27).recordLocator='/25';}],
+    ['first65 Army dependency digest mismatch', (o,p) => {const r=p.armies[0]; p.armies[0]={rawFields:r.rawFields,recordLocator:r.recordLocator};}],
+    ['first65 owner display projection mismatch for ID=413', (o,p) => {o.records.find(x=>x.equipmentId===413).mode='army-only';}],
+    ['first65 owner proof pointer mismatch for ID=273', (o,p) => {o.records[5].provenance=o.records[0].provenance;}]
+  ];
+  for (const [reason,mutate] of firstCases) {
+    const o=structuredClone(entire), p=structuredClone(first);
+    const result=mutate(o,p);
+    await run(prefix+reason+'\n',{owner:json(o),first:result===null ? null : typeof result==='string' ? result : json(p)});
+    firstChecks++;
+  }
+  await run(prefix+'first65 proof bytes mismatch\n',{owner:json(entire)+'\n',first:pristine.first+'\n'});firstChecks++;
+  await run(prefix+'owner bytes mismatch\n',{owner:json(entire)+'\n'});firstChecks++;
+  for (const [reason, mutate] of [
+    ['equipment physical locator mismatch for ID=478', (o,p)=>{p.records[2].recordLocator='/344';}],
+    ['Job physical locator mismatch for ID=804', (o,p)=>{p.jobs.find(x=>x.rawFields.ID===804).recordLocator='/497';}],
+    ['proof bytes mismatch', (o,p)=>{}],
+    ['owner restore bytes mismatch', (o,p)=>{const r=o.records[2];delete r.equipmentId;r.equipmentId=478;}]
+  ]) {
+    const o=structuredClone(entire),p=structuredClone(proof);mutate(o,p);
+    await run(prefix+reason+'\n',{owner:json(o),proof:json(p)+(reason==='proof bytes mismatch'?'\n':''),first:null});firstChecks++;
+  }
+  assert.equal(firstChecks,37);
+  process.stdout.write('Exclusive Equipment restrictions first65 tests: PASS ('+firstChecks+' checks)\n');
+
 }
