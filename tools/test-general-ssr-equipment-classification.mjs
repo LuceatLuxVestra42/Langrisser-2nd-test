@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { projectAccessory, validateAccessoryProjection, validateGeneralSsrEquipmentClassification } from './validate-general-ssr-equipment-classification.mjs';
+import { projectAccessory, validateAccessoryProjection, validateFinalAccessoryProjection, validateGeneralSsrEquipmentClassification } from './validate-general-ssr-equipment-classification.mjs';
 import { loadAndValidateGeneralSsrPublication } from './validate-general-ssr-equipment-publication.mjs';
 
 const owner = 'canonical/general-ssr-equipment-classification.v1.json';
@@ -16,11 +16,13 @@ const lv50OwnerPath = 'canonical/general-ssr-equipment-lv50-stats.v1.json';
 const firstStats = 'evidence/source/equipment/general-ssr-equipment-lv50-stats-first65.v1.json';
 const pilotStats = 'evidence/source/equipment/general-ssr-equipment-lv50-stats-pilot.v1.json';
 const secondStats = 'evidence/source/equipment/general-ssr-equipment-lv50-stats-second65.v1.json';
+const finalAccessoryPath = 'evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json';
+const finalStats = 'evidence/source/equipment/general-ssr-equipment-lv50-stats-final63.v1.json';
 const identity = 'canonical/general-ssr-equipment.v1.json';
 const decision = 'docs/decisions/general-ssr-equipment-publication.v1.json';
 const cli = resolve('tools/validate-general-ssr-equipment-classification.mjs');
 const prefix = 'General SSR Equipment classification validation failed: ';
-const inputs = [owner, proof, nextProof, armorProof, headgearProof, accessoryPath, lv50OwnerPath, firstStats, pilotStats, secondStats,
+const inputs = [owner, proof, nextProof, armorProof, headgearProof, accessoryPath, finalAccessoryPath, lv50OwnerPath, firstStats, pilotStats, secondStats, finalStats,
   identity, decision, 'canonical/general-ssr-equipment-localizations-ko.v1.json',
   'evidence/source/equipment/general-ssr-equipment-population-contract.v1.json',
   'evidence/source/equipment/general-ssr-equipment-population.v1.json', 'evidence/localization/general-ssr-equipment-ko.v1.json'];
@@ -41,7 +43,7 @@ function run(reason, changes = {}, errorPrefix = prefix) {
     const result = spawnSync(process.execPath, [cli], { cwd, encoding: 'utf8' });
     assert.ifError(result.error);
     assert.equal(result.status, reason ? 1 : 0, reason || result.stderr);
-    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment classification: PASS (153 records)\n');
+    assert.equal(result.stdout, reason ? '' : 'General SSR Equipment classification: PASS (198 records)\n');
     assert.equal(result.stderr, reason ? errorPrefix + reason + '\n' : '');
     count++;
   } finally {
@@ -98,7 +100,7 @@ for (const [path, key, name, duplicate] of [
 }
 changeOwner('owner identity mismatch for ID=304', rows => { rows[0].equipmentId = 304; });
 changeOwner('owner public eligibility mismatch for ID=265', rows => { rows[0].equipmentId = 265; });
-for (const id of [556]) changeOwner('owner ID set or order mismatch', rows => { rows[1].equipmentId = id; });
+changeOwner('owner ID set or order mismatch', rows => { [rows[1], rows[187]] = [rows[187], rows[1]]; });
 
 // Equipment 13 and 14 have matching Rank, Label and absent EquipmentType.
 changeProof('equipment physical locator mismatch for ID=13', (_, rows) => { rows[1].recordLocator = '/13'; });
@@ -312,4 +314,46 @@ for (const [a, b] of [[2, 4], [4, 2]]) {
   assert.deepEqual(projectAccessory('healing', { ...synthetic, Property1_ID: a, Property1_Value: 6, Property2_ID: b }),
     ['accessory', 'attack-intellect', 3, 1]);
 }
-console.log('General SSR Equipment classification: PASS (' + count + ' isolated CLI cases, 1 injected identity, 3 injected Lv50 and 3 synthetic projection cases)');
+
+run('accessory proof bytes mismatch', {[accessoryPath]:originals.get(accessoryPath)+'\n',[finalStats]:null});
+run('final accessory proof file missing', {[finalAccessoryPath]:null});
+run('final accessory proof JSON invalid', {[finalAccessoryPath]:'{'});
+const finalCase=(reason,fn,other={})=>run(reason,{[finalAccessoryPath]:changed(finalAccessoryPath,fn),...other});
+finalCase('final accessory proof schema mismatch', d=>{d.schemaVersion++;});
+finalCase('final accessory proof source pin mismatch', d=>{d.sources.label.commit='0'.repeat(40);});
+finalCase('duplicate final accessory proof Equipment ID=106',(_,r)=>{r[1]=r[0];});
+finalCase('final accessory proof Equipment ID set or order mismatch',(_,r)=>r.pop());
+finalCase('final accessory proof Equipment ID set or order mismatch',(_,r)=>swap(r));
+finalCase('duplicate final accessory Label ID=14',d=>d.labels.push(d.labels[0]));
+finalCase('final accessory Label ID set or order mismatch',d=>d.labels.pop());
+finalCase('final accessory Label physical locator mismatch for ID=14',d=>{d.labels[0].recordLocator='/13';});
+const index556=read(finalAccessoryPath).records.findIndex(r=>r.rawFields.ID===556);
+finalCase('final accessory equipment physical locator mismatch for ID=556',(_,r)=>{r[index556].recordLocator='/278';});
+for(const [field,value,reason] of [['Rank',3,'Rank'],['EquipmentType',null,'EquipmentType shape'],['EquipmentType',2,'EquipmentType literal'],['Label',13,'Label literal']])
+ finalCase('final accessory equipment '+reason+' mismatch for ID=556',(_,r)=>{r[index556].rawFields[field]=value;});
+for(const role of ['older','deployed']) {
+ finalCase('final accessory '+role+' binding mismatch for ID=556',(_,r)=>{r[index556][role]=read(accessoryPath).records[4][role];});
+ run('accessory '+role+' binding mismatch for ID=421',{[accessoryPath]:changed(accessoryPath,(_,r)=>{r[4][role]=read(finalAccessoryPath).records[index556][role];}),[finalAccessoryPath]:null});
+}
+finalCase('final accessory Lv50 pointer mismatch for ID=556',(_,r)=>{r[index556].lv50ProofPointer=read(accessoryPath).records[4].lv50ProofPointer;});
+run('final accessory Lv50 proof '+finalStats+' file missing',{[finalStats]:null});
+run('final accessory Lv50 proof '+finalStats+' JSON invalid',{[finalStats]:'{'});
+run('final accessory Lv50 proof bytes mismatch for '+finalStats,{[finalStats]:originals.get(finalStats)+'\n'});
+run('accessory proof bytes mismatch',{[accessoryPath]:originals.get(accessoryPath)+'\n',[finalAccessoryPath]:null});
+run('accessory equipment physical locator mismatch for ID=421',{[accessoryPath]:changed(accessoryPath,(_,r)=>{r[4].recordLocator='/413';}),[finalAccessoryPath]:null});
+run('accessory Lv50 pointer mismatch for ID=421',{[accessoryPath]:changed(accessoryPath,(_,r)=>{r[4].lv50ProofPointer=read(finalAccessoryPath).records[index556].lv50ProofPointer;}),[finalAccessoryPath]:null});
+run('owner bytes mismatch',{[owner]:changed(owner,(_,r)=>{const {equipmentId,...rest}=r[152];r[152]={...rest,equipmentId};}),[finalAccessoryPath]:null});
+run('final accessory proof bytes mismatch',{[finalAccessoryPath]:originals.get(finalAccessoryPath)+'\n',[owner]:originals.get(owner)+'\n'});
+const owner556=read(lv50OwnerPath).records.find(r=>r.equipmentId===556);
+const row556=read(finalStats).records[22];
+for(const fn of [r=>{r.rawFields.ID=421;},r=>{r.recordLocator='/278';}]){
+ const r=structuredClone(row556);fn(r);
+ assert.throws(()=>validateFinalAccessoryProjection(556,owner556,r),{message:prefix+'final accessory Lv50 row binding mismatch for ID=556'});
+}
+const altered556=structuredClone(row556);altered556.rawFields.Property2_Value=0;
+assert.throws(()=>validateFinalAccessoryProjection(556,owner556,altered556),{message:prefix+'final accessory projection mismatch for ID=556'});
+const indexOwner556=read(owner).records.findIndex(r=>r.equipmentId===556);
+changeOwner('duplicate owner Equipment ID=556',r=>{r[1].equipmentId=556;});
+changeOwner('owner proof pointer mismatch for ID=556',r=>{r[indexOwner556].provenance=accessoryPath+'#/records/4';});
+changeOwner('owner classification mismatch for ID=556',r=>{r[indexOwner556].subtype='attack';});
+console.log('General SSR Equipment classification: PASS ('+count+' isolated CLI cases, 1 injected identity, 6 injected Lv50 and 3 synthetic projection cases)');

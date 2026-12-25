@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal General SSR Equipment frozen filter classification pilot, weapons, armor, headgear and accessory pilot batches",
+  "scope": "Internal General SSR Equipment frozen filter classification pilot, weapons, armor, headgear and accessory batches",
   "records": [
     {
       "equipmentId": 6,
@@ -1225,6 +1225,366 @@
       "groupOrder": 3,
       "subtypeOrder": 1,
       "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-pilot.v1.json#/records/4"
+    },
+    {
+      "equipmentId": 106,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/0"
+    },
+    {
+      "equipmentId": 108,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/1"
+    },
+    {
+      "equipmentId": 114,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/2"
+    },
+    {
+      "equipmentId": 116,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/3"
+    },
+    {
+      "equipmentId": 120,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/4"
+    },
+    {
+      "equipmentId": 121,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/5"
+    },
+    {
+      "equipmentId": 122,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/6"
+    },
+    {
+      "equipmentId": 126,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/7"
+    },
+    {
+      "equipmentId": 127,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/8"
+    },
+    {
+      "equipmentId": 128,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/9"
+    },
+    {
+      "equipmentId": 132,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/10"
+    },
+    {
+      "equipmentId": 133,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/11"
+    },
+    {
+      "equipmentId": 134,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/12"
+    },
+    {
+      "equipmentId": 256,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/13"
+    },
+    {
+      "equipmentId": 257,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/14"
+    },
+    {
+      "equipmentId": 258,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/15"
+    },
+    {
+      "equipmentId": 260,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/16"
+    },
+    {
+      "equipmentId": 261,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/17"
+    },
+    {
+      "equipmentId": 262,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/18"
+    },
+    {
+      "equipmentId": 263,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/19"
+    },
+    {
+      "equipmentId": 264,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/20"
+    },
+    {
+      "equipmentId": 270,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/21"
+    },
+    {
+      "equipmentId": 285,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/22"
+    },
+    {
+      "equipmentId": 402,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/23"
+    },
+    {
+      "equipmentId": 433,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/24"
+    },
+    {
+      "equipmentId": 445,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/25"
+    },
+    {
+      "equipmentId": 459,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/26"
+    },
+    {
+      "equipmentId": 471,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/27"
+    },
+    {
+      "equipmentId": 480,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/28"
+    },
+    {
+      "equipmentId": 494,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/29"
+    },
+    {
+      "equipmentId": 504,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/30"
+    },
+    {
+      "equipmentId": 518,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/31"
+    },
+    {
+      "equipmentId": 530,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/32"
+    },
+    {
+      "equipmentId": 544,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/33"
+    },
+    {
+      "equipmentId": 556,
+      "group": "accessory",
+      "subtype": "attack-intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/34"
+    },
+    {
+      "equipmentId": 566,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/35"
+    },
+    {
+      "equipmentId": 577,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/36"
+    },
+    {
+      "equipmentId": 586,
+      "group": "accessory",
+      "subtype": "attack-intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/37"
+    },
+    {
+      "equipmentId": 594,
+      "group": "accessory",
+      "subtype": "intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/38"
+    },
+    {
+      "equipmentId": 599,
+      "group": "accessory",
+      "subtype": "attack",
+      "groupOrder": 3,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/39"
+    },
+    {
+      "equipmentId": 607,
+      "group": "accessory",
+      "subtype": "attack-intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/40"
+    },
+    {
+      "equipmentId": 618,
+      "group": "accessory",
+      "subtype": "attack-intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/41"
+    },
+    {
+      "equipmentId": 626,
+      "group": "accessory",
+      "subtype": "attack-intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/42"
+    },
+    {
+      "equipmentId": 633,
+      "group": "accessory",
+      "subtype": "defense",
+      "groupOrder": 3,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/43"
+    },
+    {
+      "equipmentId": 642,
+      "group": "accessory",
+      "subtype": "attack-intellect",
+      "groupOrder": 3,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-accessory-final45.v1.json#/records/44"
     }
   ]
 }
