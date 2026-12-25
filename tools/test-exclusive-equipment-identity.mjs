@@ -287,3 +287,149 @@ await runCli(prefix+'second65 owner ID set or order mismatch\n',{owner:json(oldS
 await runCli(prefix+'owner bytes mismatch\n',{owner:json(allOwner)+'\n',final:null});
 assert.equal(checks, 141);
 process.stdout.write('Exclusive Equipment Lv50 stats tests: PASS (' + checks + ' checks)\n');
+
+// The restriction CLI uses identity and its own two documents only.
+{
+  const { projectRestrictionDisplay } = await import('./validate-general-ssr-equipment-restrictions.mjs');
+  const restrictionCli = resolve('tools/validate-exclusive-equipment-restrictions.mjs');
+  const files = {
+    identity: paths.identity,
+    evidence: paths.evidence,
+    owner: 'canonical/exclusive-equipment-restrictions.v1.json',
+    proof: 'evidence/source/equipment/exclusive-equipment-restrictions-pilot5.v1.json'
+  };
+  const pristine = {};
+  for (const [role, path] of Object.entries(files)) pristine[role] = await readFile(path, 'utf8');
+  const owner = JSON.parse(pristine.owner);
+  const proof = JSON.parse(pristine.proof);
+  assert.deepEqual(owner.records.map(r => [r.equipmentId, r.mode, r.generalArmyIds,
+    r.specialJobIds.length, r.redundantJobIdsCount, r.specialJobIds.includes(804)]), [
+    [277, 'unrestricted-by-fields', [], 0, 0, false],
+    [286, 'job-only', [], 3, 0, false],
+    [478, 'army-plus-job-exceptions', [2, 3, 8], 63, 14, false],
+    [487, 'army-plus-job-exceptions', [2, 9], 28, 49, true],
+    [571, 'army-only', [8, 3], 0, 0, false]
+  ]);
+  const armyByJob = new Map(proof.jobs.map(({ rawFields }) => [rawFields.ID, rawFields.Army_ID]));
+  assert.equal(armyByJob.get(804), 8);
+  assert.deepEqual(proof.records[2].rawFields.JobIds, proof.records[3].rawFields.JobIds);
+
+  // Synthetic duplicates exercise the projection alone, outside frozen raw admission.
+  for (const i of [2, 3]) {
+    const raw = structuredClone(proof.records[i].rawFields);
+    assert.equal(raw.JobIds[0], 804);
+    assert.equal(new Set(raw.JobIds).size, 77);
+    if (i === 2) raw.JobIds.splice(1, 0, 804);
+    else raw.JobIds.push(804);
+    const display = projectRestrictionDisplay(raw, armyByJob);
+    const { equipmentId, provenance, ...expected } = owner.records[i];
+    assert.deepEqual(display, expected);
+    assert.equal(display.redundantJobIdsCount, equipmentId === 478 ? 14 : 49);
+    if (equipmentId === 487) {
+      assert.equal(display.specialJobIds[0], 804);
+      assert.equal(display.specialJobIds.filter(id => id === 804).length, 1);
+    }
+  }
+
+  const prefix = 'Exclusive Equipment restrictions validation failed: ';
+  const success = 'Exclusive Equipment restrictions: PASS (5 records)\n';
+  let count = 0;
+  async function run(stderr, overrides = {}) {
+    const cwd = await mkdtemp(join(tmpdir(), 'exclusive-restrictions-'));
+    try {
+      await mkdir(join(cwd, 'canonical'));
+      await mkdir(join(cwd, 'evidence/source/equipment'), { recursive: true });
+      for (const [key, text] of Object.entries({ ...pristine, ...overrides })) {
+        if (text !== null) await writeFile(join(cwd, files[key]), text);
+      }
+      const result = spawnSync(process.execPath, [restrictionCli], { cwd, encoding: 'utf8' });
+      assert.ifError(result.error);
+      assert.equal(result.status, stderr ? 1 : 0, stderr || success);
+      assert.equal(result.stdout, stderr ? '' : success);
+      assert.equal(result.stderr, stderr);
+      count++;
+    } finally {
+      await rm(cwd, { recursive: true, force: true });
+    }
+  }
+  await run('');
+  await run('Exclusive Equipment identity validation failed [EVIDENCE_INTEGRITY_MISMATCH]: preserved predecessor evidence blob does not match its pinned content\n',
+    { evidence: pristine.evidence + '\n', proof: null });
+  for (const role of ['owner', 'proof']) {
+    await run(prefix + role + ' file missing\n', { [role]: null });
+    await run(prefix + role + ' JSON invalid\n', { [role]: '{' });
+  }
+
+  const job804 = p => p.jobs.find(row => row.rawFields.ID === 804);
+  const swap = (array, i, j) => { [array[i], array[j]] = [array[j], array[i]]; };
+  const cases = [
+    ['owner schema mismatch', o => delete o.scope],
+    ['owner schema mismatch', o => delete o.records[0].mode],
+    ['proof schema mismatch', (o, p) => p.schemaVersion++],
+    ['proof schema mismatch', (o, p) => delete p.records[0].rawFields.Rank],
+    ['proof schema mismatch', (o, p) => delete job804(p).rawFields.Army_ID],
+    ['proof schema mismatch', (o, p) => p.armies[0].rawFields.extra = 1],
+    ['proof source pin mismatch', (o, p) => p.sources.job.ref = p.sources.consumer.ref],
+    ['duplicate owner Equipment ID=277', o => o.records[1].equipmentId = 277],
+    ['owner Equipment ID is not approved Exclusive Equipment: 6', o => o.records[0].equipmentId = 6],
+    ['owner ID set or order mismatch', o => swap(o.records, 2, 3)],
+    ['owner ID set or order mismatch', o => o.records.pop()],
+    ['duplicate proof Equipment ID=277', (o, p) => p.records[1].rawFields.ID = 277],
+    ['proof Equipment ID set or order mismatch', (o, p) => p.records[0].rawFields.ID = 275],
+    ['proof Equipment ID set or order mismatch', (o, p) => p.records.pop()],
+    ['proof Equipment ID set or order mismatch', (o, p) => swap(p.records, 2, 3)],
+    ['equipment physical locator mismatch for ID=478', (o, p) => p.records[2].recordLocator = '/344'],
+    ['equipment Rank mismatch for ID=478', (o, p) => p.records[2].rawFields.Rank = 3],
+    ['equipment restriction key presence mismatch for ID=277', (o, p) => p.records[0].rawFields.ArmyIds = []],
+    ['equipment restriction key presence mismatch for ID=571', (o, p) => delete p.records[4].rawFields.ArmyIds],
+    ['equipment restriction array type mismatch for ID=286', (o, p) => p.records[1].rawFields.JobIds = null],
+    ['equipment restriction array type mismatch for ID=286', (o, p) => p.records[1].rawFields.JobIds = '1204'],
+    ['equipment restriction array type mismatch for ID=286', (o, p) => p.records[1].rawFields.JobIds = ['1204']],
+    ['equipment restriction array type mismatch for ID=286', (o, p) => p.records[1].rawFields.JobIds[0] = '1204'],
+    ['equipment raw projection digest mismatch', (o, p) => {
+      p.records[4].rawFields.ArmyIds.reverse();
+      o.records[4].generalArmyIds.reverse();
+    }],
+    ['equipment raw projection digest mismatch', (o, p) => {
+      swap(p.records[2].rawFields.JobIds, 2, 3);
+      swap(o.records[2].specialJobIds, 0, 1);
+    }],
+    ['equipment raw projection digest mismatch', (o, p) => p.records[2].rawFields.JobIds.push(804)],
+    ['duplicate Job dependency ID=804', (o, p) => p.jobs.push(job804(p))],
+    ['Job dependency ID set or order mismatch', (o, p) => p.jobs.pop()],
+    ['Job dependency ID set or order mismatch', (o, p) =>
+      p.jobs.push({ recordLocator: '/498', rawFields: { ID: 810, Army_ID: 8 } })],
+    ['Job dependency ID set or order mismatch', (o, p) => swap(p.jobs, 0, 1)],
+    ['duplicate Army dependency ID=2', (o, p) => p.armies.push(p.armies[0])],
+    ['Army dependency ID set or order mismatch', (o, p) => p.armies.pop()],
+    ['Army dependency ID set or order mismatch', (o, p) => swap(p.armies, 0, 1)],
+    ['Job physical locator mismatch for ID=804', (o, p) => job804(p).recordLocator = '/497'],
+    ['Job Army_ID mismatch for ID=804', (o, p) => job804(p).rawFields.Army_ID = 9],
+    ['Job Army_ID mismatch for ID=804', (o, p) => job804(p).rawFields.Army_ID = '8'],
+    ['Army physical locator mismatch for ID=8', (o, p) => p.armies[2].recordLocator = '/8'],
+    ['Job dependency digest mismatch', (o, p) => {
+      const { ID, Army_ID } = job804(p).rawFields;
+      job804(p).rawFields = { Army_ID, ID };
+    }],
+    ['Army dependency digest mismatch', (o, p) => {
+      const { recordLocator, rawFields } = p.armies[2];
+      p.armies[2] = { rawFields, recordLocator };
+    }],
+    ['owner display projection mismatch for ID=478', o => o.records[2].specialJobIds.unshift(804)],
+    ['owner display projection mismatch for ID=487', o => o.records[3].specialJobIds.shift()],
+    ['owner display projection mismatch for ID=277', o => o.records[0].mode = 'army-only'],
+    ['owner display projection mismatch for ID=571', o => o.records[4].generalArmyIds.reverse()],
+    ['owner display projection mismatch for ID=571', o => o.records[4].redundantJobIdsCount++],
+    ['owner proof pointer mismatch for ID=478', o => o.records[2].provenance = o.records[3].provenance]
+  ];
+  for (const [reason, mutate] of cases) {
+    const o = structuredClone(owner);
+    const p = structuredClone(proof);
+    mutate(o, p);
+    await run(prefix + reason + '\n', { owner: json(o), proof: json(p) });
+  }
+  await run(prefix + 'proof bytes mismatch\n', { proof: pristine.proof + '\n', owner: pristine.owner + '\n' });
+  await run(prefix + 'owner bytes mismatch\n', { owner: pristine.owner + '\n' });
+  assert.equal(count, 53);
+  process.stdout.write('Exclusive Equipment restrictions tests: PASS (' + count + ' checks)\n');
+}
