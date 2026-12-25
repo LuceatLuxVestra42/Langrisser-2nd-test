@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSkillInfo.json",
+    "bytes": 20948140,
+    "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+    "gitBlob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19"
+  },
+  "records": [
+    {
+      "sourceRecordIndex": 1768,
+      "fieldLocators": {
+        "CDText": "/1768/CDText",
+        "DistanceText": "/1768/DistanceText",
+        "RangeText": "/1768/RangeText"
+      },
+      "rawRecord": {
+        "ID": 5003,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1772,
+      "fieldLocators": {
+        "CDText": "/1772/CDText",
+        "DistanceText": "/1772/DistanceText",
+        "RangeText": "/1772/RangeText"
+      },
+      "rawRecord": {
+        "ID": 5007,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1779,
+      "fieldLocators": {
+        "CDText": "/1779/CDText",
+        "DistanceText": "/1779/DistanceText",
+        "RangeText": "/1779/RangeText"
+      },
+      "rawRecord": {
+        "ID": 5015,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1783,
+      "fieldLocators": {
+        "CDText": "/1783/CDText",
+        "DistanceText": "/1783/DistanceText",
+        "RangeText": "/1783/RangeText"
+      },
+      "rawRecord": {
+        "ID": 5020,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1786,
+      "fieldLocators": {
+        "CDText": "/1786/CDText",
+        "DistanceText": "/1786/DistanceText",
+        "RangeText": "/1786/RangeText"
+      },
+      "rawRecord": {
+        "ID": 5023,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1792,
+      "fieldLocators": {
+        "CDText": "/1792/CDText",
+        "DistanceText": "/1792/DistanceText",
+        "RangeText": "/1792/RangeText"
+      },
+      "rawRecord": {
+        "ID": 5093,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1799,
+      "fieldLocators": {
+        "CDText": "/1799/CDText",
+        "DistanceText": "/1799/DistanceText",
+        "RangeText": "/1799/RangeText"
+      },
+      "rawRecord": {
+        "ID": 6003,
+        "CDText": "1回合",
+        "DistanceText": "3格",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1800,
+      "fieldLocators": {
+        "CDText": "/1800/CDText",
+        "DistanceText": "/1800/DistanceText",
+        "RangeText": "/1800/RangeText"
+      },
+      "rawRecord": {
+        "ID": 6004,
+        "CDText": "1回合",
+        "DistanceText": "3格",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1801,
+      "fieldLocators": {
+        "CDText": "/1801/CDText",
+        "DistanceText": "/1801/DistanceText",
+        "RangeText": "/1801/RangeText"
+      },
+      "rawRecord": {
+        "ID": 6005,
+        "CDText": "1回合",
+        "DistanceText": "3格",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1802,
+      "fieldLocators": {
+        "CDText": "/1802/CDText",
+        "DistanceText": "/1802/DistanceText",
+        "RangeText": "/1802/RangeText"
+      },
+      "rawRecord": {
+        "ID": 6006,
+        "CDText": "1回合",
+        "DistanceText": "2格",
+        "RangeText": "3格"
+      }
+    },
+    {
+      "sourceRecordIndex": 1807,
+      "fieldLocators": {
+        "CDText": "/1807/CDText",
+        "DistanceText": "/1807/DistanceText",
+        "RangeText": "/1807/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10102,
+        "CDText": "2回合",
+        "DistanceText": "自身",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1816,
+      "fieldLocators": {
+        "CDText": "/1816/CDText",
+        "DistanceText": "/1816/DistanceText",
+        "RangeText": "/1816/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10113,
+        "CDText": "2回合",
+        "DistanceText": "1格",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1824,
+      "fieldLocators": {
+        "CDText": "/1824/CDText",
+        "DistanceText": "/1824/DistanceText",
+        "RangeText": "/1824/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10204,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1826,
+      "fieldLocators": {
+        "CDText": "/1826/CDText",
+        "DistanceText": "/1826/DistanceText",
+        "RangeText": "/1826/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10206,
+        "CDText": "3回合",
+        "DistanceText": "1格",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1828,
+      "fieldLocators": {
+        "CDText": "/1828/CDText",
+        "DistanceText": "/1828/DistanceText",
+        "RangeText": "/1828/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10207,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1830,
+      "fieldLocators": {
+        "CDText": "/1830/CDText",
+        "DistanceText": "/1830/DistanceText",
+        "RangeText": "/1830/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10209,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1832,
+      "fieldLocators": {
+        "CDText": "/1832/CDText",
+        "DistanceText": "/1832/DistanceText",
+        "RangeText": "/1832/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10211,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1839,
+      "fieldLocators": {
+        "CDText": "/1839/CDText",
+        "DistanceText": "/1839/DistanceText",
+        "RangeText": "/1839/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10224,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1840,
+      "fieldLocators": {
+        "CDText": "/1840/CDText",
+        "DistanceText": "/1840/DistanceText",
+        "RangeText": "/1840/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10225,
+        "CDText": "2回合",
+        "DistanceText": "自身",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1841,
+      "fieldLocators": {
+        "CDText": "/1841/CDText",
+        "DistanceText": "/1841/DistanceText",
+        "RangeText": "/1841/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10301,
+        "CDText": "2回合",
+        "DistanceText": "1格",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1843,
+      "fieldLocators": {
+        "CDText": "/1843/CDText",
+        "DistanceText": "/1843/DistanceText",
+        "RangeText": "/1843/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10302,
+        "CDText": "5回合",
+        "DistanceText": "1格",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1853,
+      "fieldLocators": {
+        "CDText": "/1853/CDText",
+        "DistanceText": "/1853/DistanceText",
+        "RangeText": "/1853/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10314,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1857,
+      "fieldLocators": {
+        "CDText": "/1857/CDText",
+        "DistanceText": "/1857/DistanceText",
+        "RangeText": "/1857/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10324,
+        "CDText": "2回合",
+        "DistanceText": "1格",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1860,
+      "fieldLocators": {
+        "CDText": "/1860/CDText",
+        "DistanceText": "/1860/DistanceText",
+        "RangeText": "/1860/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10328,
+        "CDText": "4回合",
+        "DistanceText": "自身",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1897,
+      "fieldLocators": {
+        "CDText": "/1897/CDText",
+        "DistanceText": "/1897/DistanceText",
+        "RangeText": "/1897/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10708,
+        "CDText": "3回合",
+        "DistanceText": "3格",
+        "RangeText": "3格"
+      }
+    },
+    {
+      "sourceRecordIndex": 1914,
+      "fieldLocators": {
+        "CDText": "/1914/CDText",
+        "DistanceText": "/1914/DistanceText",
+        "RangeText": "/1914/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10802,
+        "CDText": "1回合",
+        "DistanceText": "3格",
+        "RangeText": "3格"
+      }
+    },
+    {
+      "sourceRecordIndex": 1915,
+      "fieldLocators": {
+        "CDText": "/1915/CDText",
+        "DistanceText": "/1915/DistanceText",
+        "RangeText": "/1915/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10803,
+        "CDText": "2回合",
+        "DistanceText": "3格",
+        "RangeText": "3格"
+      }
+    },
+    {
+      "sourceRecordIndex": 1923,
+      "fieldLocators": {
+        "CDText": "/1923/CDText",
+        "DistanceText": "/1923/DistanceText",
+        "RangeText": "/1923/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10808,
+        "CDText": "2回合",
+        "DistanceText": "2格",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1926,
+      "fieldLocators": {
+        "CDText": "/1926/CDText",
+        "DistanceText": "/1926/DistanceText",
+        "RangeText": "/1926/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10811,
+        "CDText": "1回合",
+        "DistanceText": "2格",
+        "RangeText": "单体"
+      }
+    },
+    {
+      "sourceRecordIndex": 1931,
+      "fieldLocators": {
+        "CDText": "/1931/CDText",
+        "DistanceText": "/1931/DistanceText",
+        "RangeText": "/1931/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10815,
+        "CDText": "3回合",
+        "DistanceText": "自身",
+        "RangeText": "2格"
+      }
+    },
+    {
+      "sourceRecordIndex": 1947,
+      "fieldLocators": {
+        "CDText": "/1947/CDText",
+        "DistanceText": "/1947/DistanceText",
+        "RangeText": "/1947/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10838,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 1948,
+      "fieldLocators": {
+        "CDText": "/1948/CDText",
+        "DistanceText": "/1948/DistanceText",
+        "RangeText": "/1948/RangeText"
+      },
+      "rawRecord": {
+        "ID": 10840,
+        "CDText": "5回合",
+        "DistanceText": "3格",
+        "RangeText": "3格"
+      }
+    },
+    {
+      "sourceRecordIndex": 1991,
+      "fieldLocators": {
+        "CDText": "/1991/CDText",
+        "DistanceText": "/1991/DistanceText",
+        "RangeText": "/1991/RangeText"
+      },
+      "rawRecord": {
+        "ID": 11749,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    },
+    {
+      "sourceRecordIndex": 3281,
+      "fieldLocators": {
+        "CDText": "/3281/CDText",
+        "DistanceText": "/3281/DistanceText",
+        "RangeText": "/3281/RangeText"
+      },
+      "rawRecord": {
+        "ID": 11807,
+        "CDText": "3回合",
+        "DistanceText": "自身",
+        "RangeText": "全场"
+      }
+    },
+    {
+      "sourceRecordIndex": 3282,
+      "fieldLocators": {
+        "CDText": "/3282/CDText",
+        "DistanceText": "/3282/DistanceText",
+        "RangeText": "/3282/RangeText"
+      },
+      "rawRecord": {
+        "ID": 11811,
+        "CDText": "3回合",
+        "DistanceText": "自身",
+        "RangeText": "全场"
+      }
+    },
+    {
+      "sourceRecordIndex": 3286,
+      "fieldLocators": {
+        "CDText": "/3286/CDText",
+        "DistanceText": "/3286/DistanceText",
+        "RangeText": "/3286/RangeText"
+      },
+      "rawRecord": {
+        "ID": 11817,
+        "CDText": "3回合",
+        "DistanceText": "自身",
+        "RangeText": "全场"
+      }
+    },
+    {
+      "sourceRecordIndex": 2089,
+      "fieldLocators": {
+        "CDText": "/2089/CDText",
+        "DistanceText": "/2089/DistanceText",
+        "RangeText": "/2089/RangeText"
+      },
+      "rawRecord": {
+        "ID": 12046,
+        "CDText": "5回合",
+        "DistanceText": "5格",
+        "RangeText": "直线"
+      }
+    },
+    {
+      "sourceRecordIndex": 2090,
+      "fieldLocators": {
+        "CDText": "/2090/CDText",
+        "DistanceText": "/2090/DistanceText",
+        "RangeText": "/2090/RangeText"
+      },
+      "rawRecord": {
+        "ID": 12047,
+        "CDText": "-",
+        "DistanceText": "-",
+        "RangeText": "-"
+      }
+    }
+  ]
+}
