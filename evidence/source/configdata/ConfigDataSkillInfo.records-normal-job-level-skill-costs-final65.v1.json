@@ -1,0 +1,1069 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSkillInfo.json",
+    "bytes": 20948140,
+    "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+    "gitBlob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19"
+  },
+  "records": [
+    {
+      "sourceRecordIndex": 2838,
+      "fieldLocator": "/2838/SkillCost",
+      "rawRecord": {
+        "ID": 12618,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2841,
+      "fieldLocator": "/2841/SkillCost",
+      "rawRecord": {
+        "ID": 12619,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2851,
+      "fieldLocator": "/2851/SkillCost",
+      "rawRecord": {
+        "ID": 12629,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2852,
+      "fieldLocator": "/2852/SkillCost",
+      "rawRecord": {
+        "ID": 12630,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2855,
+      "fieldLocator": "/2855/SkillCost",
+      "rawRecord": {
+        "ID": 12633,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2863,
+      "fieldLocator": "/2863/SkillCost",
+      "rawRecord": {
+        "ID": 12639,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2864,
+      "fieldLocator": "/2864/SkillCost",
+      "rawRecord": {
+        "ID": 12640,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2865,
+      "fieldLocator": "/2865/SkillCost",
+      "rawRecord": {
+        "ID": 12641,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2868,
+      "fieldLocator": "/2868/SkillCost",
+      "rawRecord": {
+        "ID": 12644,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2869,
+      "fieldLocator": "/2869/SkillCost",
+      "rawRecord": {
+        "ID": 12645,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2872,
+      "fieldLocator": "/2872/SkillCost",
+      "rawRecord": {
+        "ID": 12647,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2873,
+      "fieldLocator": "/2873/SkillCost",
+      "rawRecord": {
+        "ID": 12648,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2876,
+      "fieldLocator": "/2876/SkillCost",
+      "rawRecord": {
+        "ID": 12651,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2878,
+      "fieldLocator": "/2878/SkillCost",
+      "rawRecord": {
+        "ID": 12653,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2881,
+      "fieldLocator": "/2881/SkillCost",
+      "rawRecord": {
+        "ID": 12656,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2882,
+      "fieldLocator": "/2882/SkillCost",
+      "rawRecord": {
+        "ID": 12657,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2884,
+      "fieldLocator": "/2884/SkillCost",
+      "rawRecord": {
+        "ID": 12659,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2891,
+      "fieldLocator": "/2891/SkillCost",
+      "rawRecord": {
+        "ID": 12661,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2904,
+      "fieldLocator": "/2904/SkillCost",
+      "rawRecord": {
+        "ID": 12669,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2905,
+      "fieldLocator": "/2905/SkillCost",
+      "rawRecord": {
+        "ID": 12670,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2908,
+      "fieldLocator": "/2908/SkillCost",
+      "rawRecord": {
+        "ID": 12672,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2911,
+      "fieldLocator": "/2911/SkillCost",
+      "rawRecord": {
+        "ID": 12674,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2912,
+      "fieldLocator": "/2912/SkillCost",
+      "rawRecord": {
+        "ID": 12675,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2919,
+      "fieldLocator": "/2919/SkillCost",
+      "rawRecord": {
+        "ID": 12678,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2920,
+      "fieldLocator": "/2920/SkillCost",
+      "rawRecord": {
+        "ID": 12679,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2922,
+      "fieldLocator": "/2922/SkillCost",
+      "rawRecord": {
+        "ID": 12681,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2923,
+      "fieldLocator": "/2923/SkillCost",
+      "rawRecord": {
+        "ID": 12682,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2925,
+      "fieldLocator": "/2925/SkillCost",
+      "rawRecord": {
+        "ID": 12683,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2927,
+      "fieldLocator": "/2927/SkillCost",
+      "rawRecord": {
+        "ID": 12685,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2929,
+      "fieldLocator": "/2929/SkillCost",
+      "rawRecord": {
+        "ID": 12687,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2931,
+      "fieldLocator": "/2931/SkillCost",
+      "rawRecord": {
+        "ID": 12688,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2934,
+      "fieldLocator": "/2934/SkillCost",
+      "rawRecord": {
+        "ID": 12691,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2935,
+      "fieldLocator": "/2935/SkillCost",
+      "rawRecord": {
+        "ID": 12692,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2938,
+      "fieldLocator": "/2938/SkillCost",
+      "rawRecord": {
+        "ID": 12694,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2942,
+      "fieldLocator": "/2942/SkillCost",
+      "rawRecord": {
+        "ID": 12695,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2947,
+      "fieldLocator": "/2947/SkillCost",
+      "rawRecord": {
+        "ID": 12697,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2948,
+      "fieldLocator": "/2948/SkillCost",
+      "rawRecord": {
+        "ID": 12698,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2952,
+      "fieldLocator": "/2952/SkillCost",
+      "rawRecord": {
+        "ID": 12978,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2954,
+      "fieldLocator": "/2954/SkillCost",
+      "rawRecord": {
+        "ID": 12979,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2955,
+      "fieldLocator": "/2955/SkillCost",
+      "rawRecord": {
+        "ID": 12980,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2957,
+      "fieldLocator": "/2957/SkillCost",
+      "rawRecord": {
+        "ID": 12982,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2958,
+      "fieldLocator": "/2958/SkillCost",
+      "rawRecord": {
+        "ID": 12983,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2964,
+      "fieldLocator": "/2964/SkillCost",
+      "rawRecord": {
+        "ID": 12986,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2965,
+      "fieldLocator": "/2965/SkillCost",
+      "rawRecord": {
+        "ID": 12987,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2967,
+      "fieldLocator": "/2967/SkillCost",
+      "rawRecord": {
+        "ID": 12989,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2973,
+      "fieldLocator": "/2973/SkillCost",
+      "rawRecord": {
+        "ID": 12991,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2977,
+      "fieldLocator": "/2977/SkillCost",
+      "rawRecord": {
+        "ID": 12995,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2978,
+      "fieldLocator": "/2978/SkillCost",
+      "rawRecord": {
+        "ID": 12996,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2980,
+      "fieldLocator": "/2980/SkillCost",
+      "rawRecord": {
+        "ID": 12998,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2982,
+      "fieldLocator": "/2982/SkillCost",
+      "rawRecord": {
+        "ID": 12999,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2983,
+      "fieldLocator": "/2983/SkillCost",
+      "rawRecord": {
+        "ID": 13000,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2984,
+      "fieldLocator": "/2984/SkillCost",
+      "rawRecord": {
+        "ID": 13001,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2988,
+      "fieldLocator": "/2988/SkillCost",
+      "rawRecord": {
+        "ID": 13004,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2989,
+      "fieldLocator": "/2989/SkillCost",
+      "rawRecord": {
+        "ID": 13005,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2993,
+      "fieldLocator": "/2993/SkillCost",
+      "rawRecord": {
+        "ID": 13009,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2994,
+      "fieldLocator": "/2994/SkillCost",
+      "rawRecord": {
+        "ID": 13010,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 2996,
+      "fieldLocator": "/2996/SkillCost",
+      "rawRecord": {
+        "ID": 13011,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 2997,
+      "fieldLocator": "/2997/SkillCost",
+      "rawRecord": {
+        "ID": 13012,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3001,
+      "fieldLocator": "/3001/SkillCost",
+      "rawRecord": {
+        "ID": 13014,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3002,
+      "fieldLocator": "/3002/SkillCost",
+      "rawRecord": {
+        "ID": 13015,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3003,
+      "fieldLocator": "/3003/SkillCost",
+      "rawRecord": {
+        "ID": 13016,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3007,
+      "fieldLocator": "/3007/SkillCost",
+      "rawRecord": {
+        "ID": 13020,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3008,
+      "fieldLocator": "/3008/SkillCost",
+      "rawRecord": {
+        "ID": 13021,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3012,
+      "fieldLocator": "/3012/SkillCost",
+      "rawRecord": {
+        "ID": 13023,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3014,
+      "fieldLocator": "/3014/SkillCost",
+      "rawRecord": {
+        "ID": 13024,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3023,
+      "fieldLocator": "/3023/SkillCost",
+      "rawRecord": {
+        "ID": 13025,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3030,
+      "fieldLocator": "/3030/SkillCost",
+      "rawRecord": {
+        "ID": 13029,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3031,
+      "fieldLocator": "/3031/SkillCost",
+      "rawRecord": {
+        "ID": 13030,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3033,
+      "fieldLocator": "/3033/SkillCost",
+      "rawRecord": {
+        "ID": 13032,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3034,
+      "fieldLocator": "/3034/SkillCost",
+      "rawRecord": {
+        "ID": 13033,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3036,
+      "fieldLocator": "/3036/SkillCost",
+      "rawRecord": {
+        "ID": 13035,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3037,
+      "fieldLocator": "/3037/SkillCost",
+      "rawRecord": {
+        "ID": 13036,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3041,
+      "fieldLocator": "/3041/SkillCost",
+      "rawRecord": {
+        "ID": 13040,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3042,
+      "fieldLocator": "/3042/SkillCost",
+      "rawRecord": {
+        "ID": 13041,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3044,
+      "fieldLocator": "/3044/SkillCost",
+      "rawRecord": {
+        "ID": 13043,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3045,
+      "fieldLocator": "/3045/SkillCost",
+      "rawRecord": {
+        "ID": 13044,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3067,
+      "fieldLocator": "/3067/SkillCost",
+      "rawRecord": {
+        "ID": 13049,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3075,
+      "fieldLocator": "/3075/SkillCost",
+      "rawRecord": {
+        "ID": 13054,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3076,
+      "fieldLocator": "/3076/SkillCost",
+      "rawRecord": {
+        "ID": 13055,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3081,
+      "fieldLocator": "/3081/SkillCost",
+      "rawRecord": {
+        "ID": 13060,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3082,
+      "fieldLocator": "/3082/SkillCost",
+      "rawRecord": {
+        "ID": 13061,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3084,
+      "fieldLocator": "/3084/SkillCost",
+      "rawRecord": {
+        "ID": 13063,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3085,
+      "fieldLocator": "/3085/SkillCost",
+      "rawRecord": {
+        "ID": 13064,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3089,
+      "fieldLocator": "/3089/SkillCost",
+      "rawRecord": {
+        "ID": 13067,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3091,
+      "fieldLocator": "/3091/SkillCost",
+      "rawRecord": {
+        "ID": 13068,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3093,
+      "fieldLocator": "/3093/SkillCost",
+      "rawRecord": {
+        "ID": 13069,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3099,
+      "fieldLocator": "/3099/SkillCost",
+      "rawRecord": {
+        "ID": 13071,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3100,
+      "fieldLocator": "/3100/SkillCost",
+      "rawRecord": {
+        "ID": 13072,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3101,
+      "fieldLocator": "/3101/SkillCost",
+      "rawRecord": {
+        "ID": 13073,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3104,
+      "fieldLocator": "/3104/SkillCost",
+      "rawRecord": {
+        "ID": 13075,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3105,
+      "fieldLocator": "/3105/SkillCost",
+      "rawRecord": {
+        "ID": 13076,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3109,
+      "fieldLocator": "/3109/SkillCost",
+      "rawRecord": {
+        "ID": 13080,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3110,
+      "fieldLocator": "/3110/SkillCost",
+      "rawRecord": {
+        "ID": 13081,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3121,
+      "fieldLocator": "/3121/SkillCost",
+      "rawRecord": {
+        "ID": 13086,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3123,
+      "fieldLocator": "/3123/SkillCost",
+      "rawRecord": {
+        "ID": 13087,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3128,
+      "fieldLocator": "/3128/SkillCost",
+      "rawRecord": {
+        "ID": 13091,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3138,
+      "fieldLocator": "/3138/SkillCost",
+      "rawRecord": {
+        "ID": 13096,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3149,
+      "fieldLocator": "/3149/SkillCost",
+      "rawRecord": {
+        "ID": 13102,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3151,
+      "fieldLocator": "/3151/SkillCost",
+      "rawRecord": {
+        "ID": 13104,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3157,
+      "fieldLocator": "/3157/SkillCost",
+      "rawRecord": {
+        "ID": 13108,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3160,
+      "fieldLocator": "/3160/SkillCost",
+      "rawRecord": {
+        "ID": 13110,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3162,
+      "fieldLocator": "/3162/SkillCost",
+      "rawRecord": {
+        "ID": 13112,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3166,
+      "fieldLocator": "/3166/SkillCost",
+      "rawRecord": {
+        "ID": 13113,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3167,
+      "fieldLocator": "/3167/SkillCost",
+      "rawRecord": {
+        "ID": 13114,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3170,
+      "fieldLocator": "/3170/SkillCost",
+      "rawRecord": {
+        "ID": 13116,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3171,
+      "fieldLocator": "/3171/SkillCost",
+      "rawRecord": {
+        "ID": 13117,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3178,
+      "fieldLocator": "/3178/SkillCost",
+      "rawRecord": {
+        "ID": 13122,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3180,
+      "fieldLocator": "/3180/SkillCost",
+      "rawRecord": {
+        "ID": 13123,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3181,
+      "fieldLocator": "/3181/SkillCost",
+      "rawRecord": {
+        "ID": 13124,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3186,
+      "fieldLocator": "/3186/SkillCost",
+      "rawRecord": {
+        "ID": 13127,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3190,
+      "fieldLocator": "/3190/SkillCost",
+      "rawRecord": {
+        "ID": 13129,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3193,
+      "fieldLocator": "/3193/SkillCost",
+      "rawRecord": {
+        "ID": 13130,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3197,
+      "fieldLocator": "/3197/SkillCost",
+      "rawRecord": {
+        "ID": 13133,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3200,
+      "fieldLocator": "/3200/SkillCost",
+      "rawRecord": {
+        "ID": 13135,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3202,
+      "fieldLocator": "/3202/SkillCost",
+      "rawRecord": {
+        "ID": 13136,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3207,
+      "fieldLocator": "/3207/SkillCost",
+      "rawRecord": {
+        "ID": 13139,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3208,
+      "fieldLocator": "/3208/SkillCost",
+      "rawRecord": {
+        "ID": 13140,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3220,
+      "fieldLocator": "/3220/SkillCost",
+      "rawRecord": {
+        "ID": 13145,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3222,
+      "fieldLocator": "/3222/SkillCost",
+      "rawRecord": {
+        "ID": 13147,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3223,
+      "fieldLocator": "/3223/SkillCost",
+      "rawRecord": {
+        "ID": 13148,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3229,
+      "fieldLocator": "/3229/SkillCost",
+      "rawRecord": {
+        "ID": 13153,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3230,
+      "fieldLocator": "/3230/SkillCost",
+      "rawRecord": {
+        "ID": 13154,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3232,
+      "fieldLocator": "/3232/SkillCost",
+      "rawRecord": {
+        "ID": 13156,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3236,
+      "fieldLocator": "/3236/SkillCost",
+      "rawRecord": {
+        "ID": 13159,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3237,
+      "fieldLocator": "/3237/SkillCost",
+      "rawRecord": {
+        "ID": 13160,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3240,
+      "fieldLocator": "/3240/SkillCost",
+      "rawRecord": {
+        "ID": 13162,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3241,
+      "fieldLocator": "/3241/SkillCost",
+      "rawRecord": {
+        "ID": 13163,
+        "SkillCost": 1
+      }
+    },
+    {
+      "sourceRecordIndex": 3242,
+      "fieldLocator": "/3242/SkillCost",
+      "rawRecord": {
+        "ID": 13164,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3245,
+      "fieldLocator": "/3245/SkillCost",
+      "rawRecord": {
+        "ID": 13167,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3249,
+      "fieldLocator": "/3249/SkillCost",
+      "rawRecord": {
+        "ID": 13170,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3262,
+      "fieldLocator": "/3262/SkillCost",
+      "rawRecord": {
+        "ID": 13173,
+        "SkillCost": 2
+      }
+    },
+    {
+      "sourceRecordIndex": 3271,
+      "fieldLocator": "/3271/SkillCost",
+      "rawRecord": {
+        "ID": 13179,
+        "SkillCost": 2
+      }
+    }
+  ]
+}
