@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Internal General SSR Equipment frozen filter classification pilot",
+  "scope": "Internal General SSR Equipment frozen filter classification pilot and weapons batch",
   "records": [
     {
       "equipmentId": 6,
@@ -41,6 +41,478 @@
       "groupOrder": 2,
       "subtypeOrder": 0,
       "provenance": "evidence/source/equipment/general-ssr-equipment-classification-pilot.v1.json#/records/4"
+    },
+    {
+      "equipmentId": 7,
+      "group": "weapon",
+      "subtype": "dagger",
+      "groupOrder": 0,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/0"
+    },
+    {
+      "equipmentId": 8,
+      "group": "weapon",
+      "subtype": "dagger",
+      "groupOrder": 0,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/1"
+    },
+    {
+      "equipmentId": 14,
+      "group": "weapon",
+      "subtype": "sword",
+      "groupOrder": 0,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/2"
+    },
+    {
+      "equipmentId": 15,
+      "group": "weapon",
+      "subtype": "sword",
+      "groupOrder": 0,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/3"
+    },
+    {
+      "equipmentId": 22,
+      "group": "weapon",
+      "subtype": "axe",
+      "groupOrder": 0,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/4"
+    },
+    {
+      "equipmentId": 23,
+      "group": "weapon",
+      "subtype": "axe",
+      "groupOrder": 0,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/5"
+    },
+    {
+      "equipmentId": 24,
+      "group": "weapon",
+      "subtype": "axe",
+      "groupOrder": 0,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/6"
+    },
+    {
+      "equipmentId": 30,
+      "group": "weapon",
+      "subtype": "hammer",
+      "groupOrder": 0,
+      "subtypeOrder": 4,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/7"
+    },
+    {
+      "equipmentId": 31,
+      "group": "weapon",
+      "subtype": "hammer",
+      "groupOrder": 0,
+      "subtypeOrder": 4,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/8"
+    },
+    {
+      "equipmentId": 32,
+      "group": "weapon",
+      "subtype": "hammer",
+      "groupOrder": 0,
+      "subtypeOrder": 4,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/9"
+    },
+    {
+      "equipmentId": 38,
+      "group": "weapon",
+      "subtype": "spear",
+      "groupOrder": 0,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/10"
+    },
+    {
+      "equipmentId": 39,
+      "group": "weapon",
+      "subtype": "spear",
+      "groupOrder": 0,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/11"
+    },
+    {
+      "equipmentId": 40,
+      "group": "weapon",
+      "subtype": "spear",
+      "groupOrder": 0,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/12"
+    },
+    {
+      "equipmentId": 46,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/13"
+    },
+    {
+      "equipmentId": 47,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/14"
+    },
+    {
+      "equipmentId": 48,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/15"
+    },
+    {
+      "equipmentId": 52,
+      "group": "weapon",
+      "subtype": "bow",
+      "groupOrder": 0,
+      "subtypeOrder": 5,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/16"
+    },
+    {
+      "equipmentId": 53,
+      "group": "weapon",
+      "subtype": "bow",
+      "groupOrder": 0,
+      "subtypeOrder": 5,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/17"
+    },
+    {
+      "equipmentId": 137,
+      "group": "weapon",
+      "subtype": "dagger",
+      "groupOrder": 0,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/18"
+    },
+    {
+      "equipmentId": 140,
+      "group": "weapon",
+      "subtype": "sword",
+      "groupOrder": 0,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/19"
+    },
+    {
+      "equipmentId": 144,
+      "group": "weapon",
+      "subtype": "axe",
+      "groupOrder": 0,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/20"
+    },
+    {
+      "equipmentId": 147,
+      "group": "weapon",
+      "subtype": "hammer",
+      "groupOrder": 0,
+      "subtypeOrder": 4,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/21"
+    },
+    {
+      "equipmentId": 150,
+      "group": "weapon",
+      "subtype": "spear",
+      "groupOrder": 0,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/22"
+    },
+    {
+      "equipmentId": 153,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/23"
+    },
+    {
+      "equipmentId": 157,
+      "group": "weapon",
+      "subtype": "bow",
+      "groupOrder": 0,
+      "subtypeOrder": 5,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/24"
+    },
+    {
+      "equipmentId": 158,
+      "group": "weapon",
+      "subtype": "bow",
+      "groupOrder": 0,
+      "subtypeOrder": 5,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/25"
+    },
+    {
+      "equipmentId": 209,
+      "group": "weapon",
+      "subtype": "hammer",
+      "groupOrder": 0,
+      "subtypeOrder": 4,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/26"
+    },
+    {
+      "equipmentId": 210,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/27"
+    },
+    {
+      "equipmentId": 212,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/28"
+    },
+    {
+      "equipmentId": 213,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/29"
+    },
+    {
+      "equipmentId": 214,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/30"
+    },
+    {
+      "equipmentId": 272,
+      "group": "weapon",
+      "subtype": "hammer",
+      "groupOrder": 0,
+      "subtypeOrder": 4,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/31"
+    },
+    {
+      "equipmentId": 282,
+      "group": "weapon",
+      "subtype": "sword",
+      "groupOrder": 0,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/32"
+    },
+    {
+      "equipmentId": 283,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/33"
+    },
+    {
+      "equipmentId": 284,
+      "group": "weapon",
+      "subtype": "spear",
+      "groupOrder": 0,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/34"
+    },
+    {
+      "equipmentId": 299,
+      "group": "weapon",
+      "subtype": "sword",
+      "groupOrder": 0,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/35"
+    },
+    {
+      "equipmentId": 408,
+      "group": "weapon",
+      "subtype": "hammer",
+      "groupOrder": 0,
+      "subtypeOrder": 4,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/36"
+    },
+    {
+      "equipmentId": 422,
+      "group": "weapon",
+      "subtype": "axe",
+      "groupOrder": 0,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/37"
+    },
+    {
+      "equipmentId": 432,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/38"
+    },
+    {
+      "equipmentId": 444,
+      "group": "weapon",
+      "subtype": "dagger",
+      "groupOrder": 0,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/39"
+    },
+    {
+      "equipmentId": 456,
+      "group": "weapon",
+      "subtype": "sword",
+      "groupOrder": 0,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/40"
+    },
+    {
+      "equipmentId": 468,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/41"
+    },
+    {
+      "equipmentId": 483,
+      "group": "weapon",
+      "subtype": "spear",
+      "groupOrder": 0,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/42"
+    },
+    {
+      "equipmentId": 491,
+      "group": "weapon",
+      "subtype": "hammer",
+      "groupOrder": 0,
+      "subtypeOrder": 4,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/43"
+    },
+    {
+      "equipmentId": 506,
+      "group": "weapon",
+      "subtype": "bow",
+      "groupOrder": 0,
+      "subtypeOrder": 5,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/44"
+    },
+    {
+      "equipmentId": 515,
+      "group": "weapon",
+      "subtype": "spear",
+      "groupOrder": 0,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/45"
+    },
+    {
+      "equipmentId": 527,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/46"
+    },
+    {
+      "equipmentId": 541,
+      "group": "weapon",
+      "subtype": "bow",
+      "groupOrder": 0,
+      "subtypeOrder": 5,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/47"
+    },
+    {
+      "equipmentId": 553,
+      "group": "weapon",
+      "subtype": "sword",
+      "groupOrder": 0,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/48"
+    },
+    {
+      "equipmentId": 563,
+      "group": "weapon",
+      "subtype": "spear",
+      "groupOrder": 0,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/49"
+    },
+    {
+      "equipmentId": 574,
+      "group": "weapon",
+      "subtype": "bow",
+      "groupOrder": 0,
+      "subtypeOrder": 5,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/50"
+    },
+    {
+      "equipmentId": 583,
+      "group": "weapon",
+      "subtype": "staff",
+      "groupOrder": 0,
+      "subtypeOrder": 6,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/51"
+    },
+    {
+      "equipmentId": 591,
+      "group": "weapon",
+      "subtype": "dagger",
+      "groupOrder": 0,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/52"
+    },
+    {
+      "equipmentId": 602,
+      "group": "weapon",
+      "subtype": "sword",
+      "groupOrder": 0,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/53"
+    },
+    {
+      "equipmentId": 610,
+      "group": "weapon",
+      "subtype": "hammer",
+      "groupOrder": 0,
+      "subtypeOrder": 4,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/54"
+    },
+    {
+      "equipmentId": 615,
+      "group": "weapon",
+      "subtype": "axe",
+      "groupOrder": 0,
+      "subtypeOrder": 3,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/55"
+    },
+    {
+      "equipmentId": 623,
+      "group": "weapon",
+      "subtype": "spear",
+      "groupOrder": 0,
+      "subtypeOrder": 2,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/56"
+    },
+    {
+      "equipmentId": 630,
+      "group": "weapon",
+      "subtype": "sword",
+      "groupOrder": 0,
+      "subtypeOrder": 0,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/57"
+    },
+    {
+      "equipmentId": 639,
+      "group": "weapon",
+      "subtype": "dagger",
+      "groupOrder": 0,
+      "subtypeOrder": 1,
+      "provenance": "evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json#/records/58"
     }
   ]
 }

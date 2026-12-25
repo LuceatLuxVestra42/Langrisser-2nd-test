@@ -34,6 +34,9 @@ const labels = [
   [3, 3, 'weapon', 'sword'], [4, 4, 'weapon', 'dagger'],
   [8, 8, 'armor', 'heavy'], [10, 10, 'armor', 'cloth'], [11, 11, 'headgear', 'heavy']
 ];
+const weaponsPath = 'evidence/source/equipment/general-ssr-equipment-classification-weapons59.v1.json';
+const weapons = [[7,6,4],[8,7,4],[14,13,3],[15,14,3],[22,21,2],[23,22,2],[24,23,2],[30,29,5],[31,30,5],[32,31,5],[38,37,1],[39,38,1],[40,39,1],[46,45,7],[47,46,7],[48,47,7],[52,51,6],[53,52,6],[137,136,4],[140,139,3],[144,142,2],[147,145,5],[150,148,1],[153,151,7],[157,155,6],[158,156,6],[209,207,5],[210,208,7],[212,209,7],[213,210,7],[214,211,7],[272,229,5],[282,239,3],[283,240,7],[284,241,1],[299,256,3],[408,265,5],[422,279,2],[432,289,7],[444,301,4],[456,313,3],[468,325,7],[483,340,1],[491,348,5],[506,363,6],[515,372,1],[527,384,7],[541,398,6],[553,410,3],[563,420,1],[574,431,6],[583,440,7],[591,448,4],[602,459,3],[610,467,5],[615,472,2],[623,480,1],[630,487,3],[639,496,4]];
+const weaponLabels = [[1,1,'weapon','spear'],[2,2,'weapon','axe'],[3,3,'weapon','sword'],[4,4,'weapon','dagger'],[5,5,'weapon','hammer'],[6,6,'weapon','bow'],[7,7,'weapon','staff']];
 const groups = ['weapon', 'armor', 'headgear'];
 const subtypes = {
   weapon: ['sword', 'dagger', 'spear', 'axe', 'hammer', 'bow', 'staff'],
@@ -82,7 +85,7 @@ function proofRows(rows, required, optional) {
 
 export function validateGeneralSsrEquipmentClassification(owner, proof, equipmentIdentity, approvedPublicIds) {
   check(keys(owner, ['schemaVersion', 'scope', 'records']) && owner.schemaVersion === 1
-    && owner.scope === 'Internal General SSR Equipment frozen filter classification pilot'
+    && owner.scope === 'Internal General SSR Equipment frozen filter classification pilot and weapons batch'
     && Array.isArray(owner.records) && owner.records.every(row =>
       keys(row, ['equipmentId', 'group', 'subtype', 'groupOrder', 'subtypeOrder', 'provenance'])
       && Number.isSafeInteger(row.equipmentId)), 'owner schema mismatch');
@@ -99,7 +102,7 @@ export function validateGeneralSsrEquipmentClassification(owner, proof, equipmen
       'owner identity mismatch for ID=' + id);
   }
   for (const id of ids) check(approvedPublicIds.includes(id), 'owner public eligibility mismatch for ID=' + id);
-  check(equal(ids, equipment.map(([id]) => id)), 'owner ID set or order mismatch');
+  check(equal(ids, [...equipment, ...weapons].map(([id]) => id)), 'owner ID set or order mismatch');
   for (const [rows, expected, name] of [[proof.records, equipment, 'proof Equipment'], [proof.labels, labels, 'Label']]) {
     const actual = rows.map(row => row.rawFields.ID);
     unique(actual, name);
@@ -120,7 +123,7 @@ export function validateGeneralSsrEquipmentClassification(owner, proof, equipmen
     check(proof.labels[i].recordLocator === '/' + index, 'Label physical locator mismatch for ID=' + id);
     byLabel.set(id, { group, subtype });
   }
-  for (const [i, { equipmentId, provenance, ...actual }] of owner.records.entries()) {
+  for (const [i, { equipmentId, provenance, ...actual }] of owner.records.slice(0, 5).entries()) {
     const raw = proof.records[i].rawFields;
     const { group, subtype } = byLabel.get(raw.Label);
     const groupOrder = groups.indexOf(group);
@@ -131,12 +134,48 @@ export function validateGeneralSsrEquipmentClassification(owner, proof, equipmen
   }
 }
 
+export function validateWeaponsClassification(owner, proof) {
+  check(keys(proof, ['schemaVersion', 'sources', 'records', 'labels']) && proof.schemaVersion === 1
+    && proofRows(proof.records, ['ID', 'Rank', 'Label'], ['EquipmentType'])
+    && proofRows(proof.labels, ['ID']), 'weapons proof schema mismatch');
+  check(equal(proof.sources, sources), 'weapons proof source pin mismatch');
+  for (const [rows, expected, name] of [[proof.records, weapons, 'weapons proof Equipment'], [proof.labels, weaponLabels, 'weapons Label']]) {
+    const ids = rows.map(row => row.rawFields.ID);
+    unique(ids, name);
+    check(equal(ids, expected.map(([id]) => id)), name + ' ID set or order mismatch');
+  }
+  for (const [i, [id, index, label]] of weapons.entries()) {
+    const {recordLocator, rawFields: raw} = proof.records[i];
+    check(recordLocator === '/' + index, 'weapons equipment physical locator mismatch for ID=' + id);
+    check(raw.Rank === 4, 'weapons equipment Rank mismatch for ID=' + id);
+    check(!Object.hasOwn(raw, 'EquipmentType'), 'weapons equipment EquipmentType shape mismatch for ID=' + id);
+    check(raw.Label === label, 'weapons equipment Label literal mismatch for ID=' + id);
+  }
+  const byLabel = new Map();
+  for (const [i, [id,index,group,subtype]] of weaponLabels.entries()) {
+    check(proof.labels[i].recordLocator === '/' + index, 'weapons Label physical locator mismatch for ID=' + id);
+    byLabel.set(id, {group, subtype});
+  }
+  for (const [i, {equipmentId, provenance, ...actual}] of owner.records.slice(5).entries()) {
+    const {group, subtype} = byLabel.get(proof.records[i].rawFields.Label);
+    check(provenance === weaponsPath + '#/records/' + i, 'owner proof pointer mismatch for ID=' + equipmentId);
+    check(equal(actual, {group, subtype, groupOrder: groups.indexOf(group), subtypeOrder: subtypes[group].indexOf(subtype)}),
+      'owner classification mismatch for ID=' + equipmentId);
+  }
+
+}
+
 export async function loadAndValidateGeneralSsrEquipmentClassification(root, equipmentIdentity, approvedPublicIds) {
   const owner = await readDocument(root, ownerPath, 'owner');
   const proof = await readDocument(root, proofPath, 'proof');
   validateGeneralSsrEquipmentClassification(owner.data, proof.data, equipmentIdentity, approvedPublicIds);
   check(sha(proof.bytes) === 'fb0c3fb2a626a5c2504d826cd6fd93a65719ed386a447e4d5c12212007f88bd1', 'proof bytes mismatch');
-  check(sha(owner.bytes) === 'f24eb1cdbcad454de4f8706975d91edb66f50d1724d9edea71e77ce4ca1f439c', 'owner bytes mismatch');
+  const restored = {...owner.data, scope:'Internal General SSR Equipment frozen filter classification pilot', records:owner.data.records.slice(0,5)};
+  check(sha(Buffer.from(JSON.stringify(restored,null,2)+'\n')) === 'f24eb1cdbcad454de4f8706975d91edb66f50d1724d9edea71e77ce4ca1f439c', 'owner bytes mismatch');
+  const nextProof = await readDocument(root, weaponsPath, 'weapons proof');
+  validateWeaponsClassification(owner.data, nextProof.data);
+  check(sha(nextProof.bytes) === '58f34fbf9f0fe37b7a76fbfe8ce9a46a10e198a9a4cfcefa9b6906554104f7c4', 'weapons proof bytes mismatch');
+  check(sha(owner.bytes) === 'a9879d43f7db42e67b034e88f2c56c03f4e2776821a7262163c31ebf0008e7f2', 'owner bytes mismatch');
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
@@ -144,7 +183,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     const { approvedPublicIds } = await loadAndValidateGeneralSsrPublication();
     const identity = JSON.parse(await readFile('canonical/general-ssr-equipment.v1.json'));
     await loadAndValidateGeneralSsrEquipmentClassification(process.cwd(), identity, approvedPublicIds);
-    console.log('General SSR Equipment classification: PASS (' + equipment.length + ' records)');
+    console.log('General SSR Equipment classification: PASS (' + (equipment.length + weapons.length) + ' records)');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
