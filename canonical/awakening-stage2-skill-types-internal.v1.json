@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "NORMAL stage2 awakening skill TypeText pilot, Heroes 3–7",
+  "records": [
+    {
+      "skillId": 12300,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-3-7.v1.json#/records/0/rawRecord"
+    },
+    {
+      "skillId": 12155,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-3-7.v1.json#/records/1/rawRecord"
+    },
+    {
+      "skillId": 12078,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-3-7.v1.json#/records/2/rawRecord"
+    },
+    {
+      "skillId": 12079,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-3-7.v1.json#/records/3/rawRecord"
+    },
+    {
+      "skillId": 12263,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-3-7.v1.json#/records/4/rawRecord"
+    }
+  ]
+}

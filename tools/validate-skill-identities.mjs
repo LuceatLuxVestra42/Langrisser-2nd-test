@@ -1104,6 +1104,7 @@ async function validateAcquiredTypes(root, types, { acquisitions, endpoints, her
   await validateSecondTypes(root, secondOwner, secondBytes, firstOwner, { acquisitions, hero16, types });
   await validateThirdTypes(root, thirdOwner, thirdBytes, secondOwner, { acquisitions, hero16, types });
   await validateFinalTypes(root, fullOwner, fullBytes, thirdOwner, { acquisitions, hero16, types });
+  return fullOwner;
 }
 
 
@@ -1276,8 +1277,132 @@ async function validateFinalTypes(root, owner, ownerBytes, prior, inputs) {
   typeCheck(costHash(ownerBytes)==='a68f853fd6785f62bc3fd7df2d50902b97e33cc744f947c56d1f15b536227e3b','FINAL_BYTES','Final65 TypeText owner bytes mismatch');
 }
 
+const stage2TypeOwner = 'canonical/awakening-stage2-skill-types-internal.v1.json';
+const stage2TypeProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-3-7.v1.json';
+const stage2EndpointPaths = [
+  'evidence/source/awakening/hero-awakening-references-1-3-5-6-7.v1.json',
+  'evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json',
+];
+// Hero order is independent of both proof file order and SkillInfo array order.
+const stage2Facts = [
+  { heroId: 3, file: 0, ordinal: 1, awakenIndex: 1, skillId: 12300, skillIndex: 2426, literal: '主动' },
+  { heroId: 4, file: 1, ordinal: 0, awakenIndex: 2, skillId: 12155, skillIndex: 2218, literal: '支援' },
+  { heroId: 5, file: 0, ordinal: 2, awakenIndex: 3, skillId: 12078, skillIndex: 2125, literal: '魔法伤害' },
+  { heroId: 6, file: 0, ordinal: 3, awakenIndex: 4, skillId: 12079, skillIndex: 2126, literal: '物理伤害' },
+  { heroId: 7, file: 0, ordinal: 4, awakenIndex: 5, skillId: 12263, skillIndex: 2371, literal: '超绝强化' },
+];
 
+function stage2Check(condition, code, message) {
+  if (!condition) throw new Error(`[AWAKEN_STAGE2_TYPE_${code}] ${message}`);
+}
 
+async function readStage2Type(root, path, role) {
+  let bytes;
+  try {
+    bytes = await readFile(resolve(root, path));
+  } catch (error) {
+    stage2Check(error.code !== 'ENOENT', 'LOAD', `Stage2 TypeText ${role} file missing`);
+    throw error;
+  }
+  try {
+    return { bytes, value: JSON.parse(bytes.toString('utf8')) };
+  } catch {
+    throw new Error(`[AWAKEN_STAGE2_TYPE_LOAD] Stage2 TypeText ${role} JSON invalid`);
+  }
+}
+
+const stage2RelationError = 'Approved Stage2 TypeText relation mismatch';
+const stage2EndpointError = 'Stage2 TypeText endpoint mismatch';
+
+export function validateStage2TypeRelations(references) {
+  stage2Check(Array.isArray(references?.records), 'RELATION', stage2RelationError);
+  const rows = stage2Facts.map(({ heroId, skillId }) => {
+    const matches = references.records.filter(row => row?.heroId === heroId);
+    const row = matches[0];
+    const ref = row?.stage2SkillReference;
+    stage2Check(matches.length === 1 && row.awakenInfoId === heroId
+      && row.awakeningSourceNamespace === 'ConfigDataAwakenInfo.ID'
+      && ref?.sourceField === 'Level2SkillID' && ref.skillId === skillId
+      && ref.endpointNamespace === 'ConfigDataSkillInfo.ID', 'RELATION', stage2RelationError);
+    return row;
+  });
+
+  // Check all provenance against the two fixed paths before opening either file.
+  return rows.map((row, i) => {
+    const { file, ordinal } = stage2Facts[i];
+    const base = `${stage2EndpointPaths[file]}#/heroes/${ordinal}`;
+    const ref = row.stage2SkillReference;
+    stage2Check(row.evidenceProvenance === `${base}/awakenInfo`
+      && ref.evidenceProvenance === `${base}/awakenInfo/fields/Level2SkillID`
+      && ref.endpointProvenance === `${base}/skillEndpoint`, 'ENDPOINT', stage2EndpointError);
+    return [row.heroId, row.awakenInfoId, ref.sourceField, ref.skillId, ref.endpointNamespace,
+      ref.evidenceProvenance, ref.endpointProvenance];
+  });
+}
+
+export function validateStage2TypeEndpoints(tuples, endpoints) {
+  for (const { heroId, file, ordinal, awakenIndex, skillId, skillIndex } of stage2Facts) {
+    const heroes = endpoints?.[file]?.heroes;
+    const endpoint = heroes?.[ordinal];
+    stage2Check(Array.isArray(heroes) && endpoint?.heroId === heroId
+      && endpoint.awakenInfo?.sourceArrayIndex === awakenIndex
+      && endpoint.awakenInfo.fields?.ID === heroId && endpoint.awakenInfo.fields.Level2SkillID === skillId
+      && endpoint.skillEndpoint?.ID === skillId && endpoint.skillEndpoint.sourceArrayIndex === skillIndex,
+    'ENDPOINT', stage2EndpointError);
+  }
+  stage2Check(costHash(JSON.stringify(tuples)) === 'e4fc3fe2f284f7d622803dfb541459d721ea95ee4b988e7f2efa493f71037047',
+    'RELATION', stage2RelationError);
+}
+
+async function validateStage2Types(root, references, types, hero16, acquiredTypes) {
+  const { value: owner, bytes: ownerBytes } = await readStage2Type(root, stage2TypeOwner, 'owner');
+  const { value: proof, bytes: proofBytes } = await readStage2Type(root, stage2TypeProof, 'proof');
+  stage2Check(owner?.scope === 'NORMAL stage2 awakening skill TypeText pilot, Heroes 3–7',
+    'SCOPE', 'Stage2 TypeText owner scope mismatch');
+  stage2Check(hasCostKeys(owner, ['schemaVersion', 'scope', 'records']) && owner.schemaVersion === 1
+    && Array.isArray(owner.records) && owner.records.every(row => hasCostKeys(row, ['skillId', 'TypeText', 'provenance'])),
+  'SCHEMA', 'Stage2 TypeText owner schema mismatch');
+  stage2Check(hasCostKeys(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
+    && Array.isArray(proof.records) && proof.records.every(row =>
+      hasCostKeys(row, ['heroId', 'sourceRecordIndex', 'fieldLocator', 'rawRecord'])
+      && hasCostKeys(row.rawRecord, ['ID', 'TypeText'])),
+  'SCHEMA', 'Stage2 TypeText proof schema mismatch');
+  stage2Check(isDeepStrictEqual(proof.source, {
+    repository: sourcePin.repository, ref: sourcePin.commit, path: sourcePin.path,
+    bytes: sourcePin.sizeBytes, sha256: sourcePin.sha256, gitBlob: sourcePin.gitBlobSha1,
+  }), 'SOURCE', 'Frozen Stage2 TypeText source pin mismatch');
+
+  const tuples = validateStage2TypeRelations(references);
+  const endpoints = await Promise.all(stage2EndpointPaths.map(path => readJson(root, path)))
+    .catch(error => { throw new Error(`[AWAKEN_STAGE2_TYPE_ENDPOINT] ${stage2EndpointError}`, { cause: error }); });
+  validateStage2TypeEndpoints(tuples, endpoints);
+  const owned = new Set([types, hero16, acquiredTypes].flatMap(doc => doc.records.map(row => row.skillId)));
+  for (const { skillId } of owner.records) {
+    stage2Check(!owned.has(skillId), 'OWNERSHIP', `Existing TypeText owner for ${skillId}`);
+  }
+  stage2Check(isDeepStrictEqual(owner.records.map(row => row.skillId), stage2Facts.map(row => row.skillId)),
+    'SET', 'Stage2 TypeText owner ID set or order mismatch');
+  stage2Check(isDeepStrictEqual(proof.records.map(row => [row.heroId, row.rawRecord.ID]),
+    stage2Facts.map(row => [row.heroId, row.skillId])), 'SET', 'Stage2 TypeText proof Hero or Skill set or order mismatch');
+  for (const [i, row] of proof.records.entries()) {
+    const { skillId, skillIndex, literal } = stage2Facts[i];
+    stage2Check(row.sourceRecordIndex === skillIndex && row.fieldLocator === `/${skillIndex}/TypeText`,
+      'LOCATOR', `Physical TypeText locator mismatch for ${skillId}`);
+    stage2Check(row.rawRecord.TypeText === literal, 'VALUE', `Frozen TypeText mismatch for ${skillId}`);
+  }
+  stage2Check(costHash(JSON.stringify(proof.records)) === 'b66b6cbc16289a9a0a12d51950a70761ab177c4c665473cd64e4ba9a77e35817',
+    'VALUE', 'Ordered Stage2 TypeText proof records digest mismatch');
+  for (const [i, row] of owner.records.entries()) {
+    stage2Check(row.TypeText === proof.records[i].rawRecord.TypeText,
+      'CANONICAL', `Canonical TypeText mismatch for ${row.skillId}`);
+    stage2Check(row.provenance === `${stage2TypeProof}#/records/${i}/rawRecord`,
+      'CANONICAL', `Stage2 TypeText proof pointer mismatch for ${row.skillId}`);
+  }
+  stage2Check(costHash(proofBytes) === '84797582de6bcdf3bc895084b5c7ae3e7d9f6f98ea4b2834613be3e038ff53c6',
+    'BYTES', 'Stage2 TypeText proof bytes mismatch');
+  stage2Check(costHash(ownerBytes) === '28e87ee5463449940129e31c11372f2cf061532be9b89829682d1b61fbefe337',
+    'BYTES', 'Stage2 TypeText owner bytes mismatch');
+}
 
 export async function validateSkillIdentities(root = process.cwd()) {
   const [evidence, soldierEvidence, canonical, talent, hero15Evidence, hero15GeneralEvidence, hero15FetterEvidence, hero15FetterReferenceEvidence, hero15FetterReferenceCanonical, hero15AwakeningEvidence, awakeningReferences, hero15HeartFetterSkillEvidence, heartFetterRawDetails, hero15HeartFetterLv10SkillEvidence, heartFetterRawConditions, centralSkillEvidence] = await Promise.all([
@@ -1745,7 +1870,8 @@ export async function validateSkillIdentities(root = process.cwd()) {
   validateHero15OrdinarySkillTypes(typeEvidence, types);
   const bindings = await validateAcquiredSkillCosts(root);
   await validateAcquiredGeometry(root, { ...bindings, cooldowns, distances, areas });
-  await validateAcquiredTypes(root, types, bindings);
+  const acquiredTypes = await validateAcquiredTypes(root, types, bindings);
+  await validateStage2Types(root, awakeningReferences, types, bindings.hero16, acquiredTypes);
   console.log(`Skill identity validation: PASS (records=${canonical.records.length}; priorPopulationPreserved=108; Hero15CentralDiscipline=1; Hero15Awakening=1; Hero15Fetter=54; Hero15HeartFetter=1; Hero15HeartFetterLv10=1; Hero15Talent=4; Hero15General=9; TalentReferences=17; SoldierSkills=30; ID/Name/Desc only)`);
   console.log('Hero 15 ordinary SkillCost validation: PASS (9 exact source-native rows)');
   console.log('Hero 15 ordinary CDText validation: PASS (9 exact source-native strings)');
@@ -1767,6 +1893,7 @@ export async function validateSkillIdentities(root = process.cwd()) {
   console.log('NORMAL acquired Skill TypeText second65: PASS (477 relations; 169 new IDs; 119 reused IDs)');
   console.log('NORMAL acquired Skill TypeText third65: PASS (461 relations; 132 new IDs; 120 reused IDs)');
   console.log('NORMAL acquired Skill TypeText final65: PASS (421 relations; 132 new IDs; 100 reused IDs; total 265 Heroes; 1895 relations)');
+  console.log('NORMAL Stage2 awakening Skill TypeText: PASS (5 Heroes; 5 new IDs)');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-skill-identities.mjs')) {

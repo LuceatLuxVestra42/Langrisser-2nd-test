@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSkillInfo.json",
+    "bytes": 20948140,
+    "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+    "gitBlob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19"
+  },
+  "records": [
+    {
+      "heroId": 3,
+      "sourceRecordIndex": 2426,
+      "fieldLocator": "/2426/TypeText",
+      "rawRecord": {
+        "ID": 12300,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 4,
+      "sourceRecordIndex": 2218,
+      "fieldLocator": "/2218/TypeText",
+      "rawRecord": {
+        "ID": 12155,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "heroId": 5,
+      "sourceRecordIndex": 2125,
+      "fieldLocator": "/2125/TypeText",
+      "rawRecord": {
+        "ID": 12078,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 6,
+      "sourceRecordIndex": 2126,
+      "fieldLocator": "/2126/TypeText",
+      "rawRecord": {
+        "ID": 12079,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 7,
+      "sourceRecordIndex": 2371,
+      "fieldLocator": "/2371/TypeText",
+      "rawRecord": {
+        "ID": 12263,
+        "TypeText": "超绝强化"
+      }
+    }
+  ]
+}
