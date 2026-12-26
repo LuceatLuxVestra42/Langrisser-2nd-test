@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSkillInfo.json",
+    "bytes": 20948140,
+    "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+    "gitBlob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19"
+  },
+  "records": [
+    {
+      "heroId": 85,
+      "sourceRecordIndex": 2219,
+      "fieldLocator": "/2219/TypeText",
+      "rawRecord": {
+        "ID": 12156,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 86,
+      "sourceRecordIndex": 2379,
+      "fieldLocator": "/2379/TypeText",
+      "rawRecord": {
+        "ID": 12265,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 87,
+      "sourceRecordIndex": 2293,
+      "fieldLocator": "/2293/TypeText",
+      "rawRecord": {
+        "ID": 12213,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 88,
+      "sourceRecordIndex": 2237,
+      "fieldLocator": "/2237/TypeText",
+      "rawRecord": {
+        "ID": 12169,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 89,
+      "sourceRecordIndex": 2391,
+      "fieldLocator": "/2391/TypeText",
+      "rawRecord": {
+        "ID": 12273,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 91,
+      "sourceRecordIndex": 2205,
+      "fieldLocator": "/2205/TypeText",
+      "rawRecord": {
+        "ID": 12145,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 92,
+      "sourceRecordIndex": 2332,
+      "fieldLocator": "/2332/TypeText",
+      "rawRecord": {
+        "ID": 12237,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 93,
+      "sourceRecordIndex": 2357,
+      "fieldLocator": "/2357/TypeText",
+      "rawRecord": {
+        "ID": 12255,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 94,
+      "sourceRecordIndex": 2424,
+      "fieldLocator": "/2424/TypeText",
+      "rawRecord": {
+        "ID": 12298,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 95,
+      "sourceRecordIndex": 2515,
+      "fieldLocator": "/2515/TypeText",
+      "rawRecord": {
+        "ID": 12372,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 96,
+      "sourceRecordIndex": 2493,
+      "fieldLocator": "/2493/TypeText",
+      "rawRecord": {
+        "ID": 12351,
+        "TypeText": "治疗"
+      }
+    },
+    {
+      "heroId": 97,
+      "sourceRecordIndex": 2172,
+      "fieldLocator": "/2172/TypeText",
+      "rawRecord": {
+        "ID": 12117,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 98,
+      "sourceRecordIndex": 2352,
+      "fieldLocator": "/2352/TypeText",
+      "rawRecord": {
+        "ID": 12253,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 99,
+      "sourceRecordIndex": 2280,
+      "fieldLocator": "/2280/TypeText",
+      "rawRecord": {
+        "ID": 12206,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 100,
+      "sourceRecordIndex": 2278,
+      "fieldLocator": "/2278/TypeText",
+      "rawRecord": {
+        "ID": 12205,
+        "TypeText": "变身"
+      }
+    },
+    {
+      "heroId": 101,
+      "sourceRecordIndex": 2235,
+      "fieldLocator": "/2235/TypeText",
+      "rawRecord": {
+        "ID": 12168,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 102,
+      "sourceRecordIndex": 2231,
+      "fieldLocator": "/2231/TypeText",
+      "rawRecord": {
+        "ID": 12165,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 103,
+      "sourceRecordIndex": 2173,
+      "fieldLocator": "/2173/TypeText",
+      "rawRecord": {
+        "ID": 12118,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 104,
+      "sourceRecordIndex": 2483,
+      "fieldLocator": "/2483/TypeText",
+      "rawRecord": {
+        "ID": 12343,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 105,
+      "sourceRecordIndex": 2450,
+      "fieldLocator": "/2450/TypeText",
+      "rawRecord": {
+        "ID": 12322,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 106,
+      "sourceRecordIndex": 2441,
+      "fieldLocator": "/2441/TypeText",
+      "rawRecord": {
+        "ID": 12315,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 108,
+      "sourceRecordIndex": 2367,
+      "fieldLocator": "/2367/TypeText",
+      "rawRecord": {
+        "ID": 12262,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 109,
+      "sourceRecordIndex": 2407,
+      "fieldLocator": "/2407/TypeText",
+      "rawRecord": {
+        "ID": 12284,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 110,
+      "sourceRecordIndex": 2159,
+      "fieldLocator": "/2159/TypeText",
+      "rawRecord": {
+        "ID": 12107,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "heroId": 111,
+      "sourceRecordIndex": 2162,
+      "fieldLocator": "/2162/TypeText",
+      "rawRecord": {
+        "ID": 12108,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 112,
+      "sourceRecordIndex": 2382,
+      "fieldLocator": "/2382/TypeText",
+      "rawRecord": {
+        "ID": 12268,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 113,
+      "sourceRecordIndex": 2305,
+      "fieldLocator": "/2305/TypeText",
+      "rawRecord": {
+        "ID": 12221,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 114,
+      "sourceRecordIndex": 2306,
+      "fieldLocator": "/2306/TypeText",
+      "rawRecord": {
+        "ID": 12222,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 115,
+      "sourceRecordIndex": 2220,
+      "fieldLocator": "/2220/TypeText",
+      "rawRecord": {
+        "ID": 12157,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 116,
+      "sourceRecordIndex": 2221,
+      "fieldLocator": "/2221/TypeText",
+      "rawRecord": {
+        "ID": 12158,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "heroId": 118,
+      "sourceRecordIndex": 2435,
+      "fieldLocator": "/2435/TypeText",
+      "rawRecord": {
+        "ID": 12309,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 119,
+      "sourceRecordIndex": 2436,
+      "fieldLocator": "/2436/TypeText",
+      "rawRecord": {
+        "ID": 12310,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 120,
+      "sourceRecordIndex": 2243,
+      "fieldLocator": "/2243/TypeText",
+      "rawRecord": {
+        "ID": 12175,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 121,
+      "sourceRecordIndex": 2246,
+      "fieldLocator": "/2246/TypeText",
+      "rawRecord": {
+        "ID": 12178,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 122,
+      "sourceRecordIndex": 2316,
+      "fieldLocator": "/2316/TypeText",
+      "rawRecord": {
+        "ID": 12231,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 123,
+      "sourceRecordIndex": 2319,
+      "fieldLocator": "/2319/TypeText",
+      "rawRecord": {
+        "ID": 12232,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 124,
+      "sourceRecordIndex": 2460,
+      "fieldLocator": "/2460/TypeText",
+      "rawRecord": {
+        "ID": 12327,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "heroId": 125,
+      "sourceRecordIndex": 2184,
+      "fieldLocator": "/2184/TypeText",
+      "rawRecord": {
+        "ID": 12128,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 126,
+      "sourceRecordIndex": 2389,
+      "fieldLocator": "/2389/TypeText",
+      "rawRecord": {
+        "ID": 12272,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 127,
+      "sourceRecordIndex": 2185,
+      "fieldLocator": "/2185/TypeText",
+      "rawRecord": {
+        "ID": 12129,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 129,
+      "sourceRecordIndex": 2567,
+      "fieldLocator": "/2567/TypeText",
+      "rawRecord": {
+        "ID": 12415,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 130,
+      "sourceRecordIndex": 2568,
+      "fieldLocator": "/2568/TypeText",
+      "rawRecord": {
+        "ID": 12416,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 131,
+      "sourceRecordIndex": 2204,
+      "fieldLocator": "/2204/TypeText",
+      "rawRecord": {
+        "ID": 12144,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 132,
+      "sourceRecordIndex": 2203,
+      "fieldLocator": "/2203/TypeText",
+      "rawRecord": {
+        "ID": 12143,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 133,
+      "sourceRecordIndex": 2201,
+      "fieldLocator": "/2201/TypeText",
+      "rawRecord": {
+        "ID": 12142,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 134,
+      "sourceRecordIndex": 2260,
+      "fieldLocator": "/2260/TypeText",
+      "rawRecord": {
+        "ID": 12192,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 135,
+      "sourceRecordIndex": 2258,
+      "fieldLocator": "/2258/TypeText",
+      "rawRecord": {
+        "ID": 12190,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 136,
+      "sourceRecordIndex": 2259,
+      "fieldLocator": "/2259/TypeText",
+      "rawRecord": {
+        "ID": 12191,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 137,
+      "sourceRecordIndex": 2342,
+      "fieldLocator": "/2342/TypeText",
+      "rawRecord": {
+        "ID": 12246,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 138,
+      "sourceRecordIndex": 2343,
+      "fieldLocator": "/2343/TypeText",
+      "rawRecord": {
+        "ID": 12247,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 139,
+      "sourceRecordIndex": 2344,
+      "fieldLocator": "/2344/TypeText",
+      "rawRecord": {
+        "ID": 12248,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 140,
+      "sourceRecordIndex": 2422,
+      "fieldLocator": "/2422/TypeText",
+      "rawRecord": {
+        "ID": 12296,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 141,
+      "sourceRecordIndex": 2412,
+      "fieldLocator": "/2412/TypeText",
+      "rawRecord": {
+        "ID": 12287,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 142,
+      "sourceRecordIndex": 2423,
+      "fieldLocator": "/2423/TypeText",
+      "rawRecord": {
+        "ID": 12297,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 143,
+      "sourceRecordIndex": 2503,
+      "fieldLocator": "/2503/TypeText",
+      "rawRecord": {
+        "ID": 12361,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 144,
+      "sourceRecordIndex": 2505,
+      "fieldLocator": "/2505/TypeText",
+      "rawRecord": {
+        "ID": 12362,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 145,
+      "sourceRecordIndex": 2506,
+      "fieldLocator": "/2506/TypeText",
+      "rawRecord": {
+        "ID": 12363,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 146,
+      "sourceRecordIndex": 2590,
+      "fieldLocator": "/2590/TypeText",
+      "rawRecord": {
+        "ID": 12433,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 147,
+      "sourceRecordIndex": 2592,
+      "fieldLocator": "/2592/TypeText",
+      "rawRecord": {
+        "ID": 12434,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 148,
+      "sourceRecordIndex": 2594,
+      "fieldLocator": "/2594/TypeText",
+      "rawRecord": {
+        "ID": 12435,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 99161,
+      "sourceRecordIndex": 2406,
+      "fieldLocator": "/2406/TypeText",
+      "rawRecord": {
+        "ID": 12283,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "heroId": 99162,
+      "sourceRecordIndex": 2467,
+      "fieldLocator": "/2467/TypeText",
+      "rawRecord": {
+        "ID": 12333,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 99163,
+      "sourceRecordIndex": 2485,
+      "fieldLocator": "/2485/TypeText",
+      "rawRecord": {
+        "ID": 12344,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "heroId": 99164,
+      "sourceRecordIndex": 2516,
+      "fieldLocator": "/2516/TypeText",
+      "rawRecord": {
+        "ID": 12373,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "heroId": 99165,
+      "sourceRecordIndex": 2525,
+      "fieldLocator": "/2525/TypeText",
+      "rawRecord": {
+        "ID": 12382,
+        "TypeText": "魔法伤害"
+      }
+    }
+  ]
+}
