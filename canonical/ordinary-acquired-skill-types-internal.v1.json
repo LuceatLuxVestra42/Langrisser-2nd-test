@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "scope": "NORMAL job-level acquired ordinary TypeText pilot, Heroes 3–7",
+  "records": [
+    {
+      "skillId": 5003,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/0/rawRecord"
+    },
+    {
+      "skillId": 5007,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/1/rawRecord"
+    },
+    {
+      "skillId": 5015,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/2/rawRecord"
+    },
+    {
+      "skillId": 5020,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/3/rawRecord"
+    },
+    {
+      "skillId": 5023,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/4/rawRecord"
+    },
+    {
+      "skillId": 5093,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/5/rawRecord"
+    },
+    {
+      "skillId": 6003,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/6/rawRecord"
+    },
+    {
+      "skillId": 6004,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/7/rawRecord"
+    },
+    {
+      "skillId": 6005,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/8/rawRecord"
+    },
+    {
+      "skillId": 6006,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/9/rawRecord"
+    },
+    {
+      "skillId": 10102,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/10/rawRecord"
+    },
+    {
+      "skillId": 10113,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/11/rawRecord"
+    },
+    {
+      "skillId": 10204,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/12/rawRecord"
+    },
+    {
+      "skillId": 10206,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/13/rawRecord"
+    },
+    {
+      "skillId": 10207,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/14/rawRecord"
+    },
+    {
+      "skillId": 10209,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/15/rawRecord"
+    },
+    {
+      "skillId": 10211,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/16/rawRecord"
+    },
+    {
+      "skillId": 10224,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/17/rawRecord"
+    },
+    {
+      "skillId": 10225,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/18/rawRecord"
+    },
+    {
+      "skillId": 10301,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/19/rawRecord"
+    },
+    {
+      "skillId": 10302,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/20/rawRecord"
+    },
+    {
+      "skillId": 10314,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/21/rawRecord"
+    },
+    {
+      "skillId": 10324,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/22/rawRecord"
+    },
+    {
+      "skillId": 10328,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/23/rawRecord"
+    },
+    {
+      "skillId": 10708,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/24/rawRecord"
+    },
+    {
+      "skillId": 10802,
+      "TypeText": "治疗",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/25/rawRecord"
+    },
+    {
+      "skillId": 10803,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/26/rawRecord"
+    },
+    {
+      "skillId": 10808,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/27/rawRecord"
+    },
+    {
+      "skillId": 10811,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/28/rawRecord"
+    },
+    {
+      "skillId": 10815,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/29/rawRecord"
+    },
+    {
+      "skillId": 10838,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/30/rawRecord"
+    },
+    {
+      "skillId": 10840,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/31/rawRecord"
+    },
+    {
+      "skillId": 11749,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/32/rawRecord"
+    },
+    {
+      "skillId": 11807,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/33/rawRecord"
+    },
+    {
+      "skillId": 11811,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/34/rawRecord"
+    },
+    {
+      "skillId": 11817,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/35/rawRecord"
+    },
+    {
+      "skillId": 12046,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/36/rawRecord"
+    },
+    {
+      "skillId": 12047,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json#/records/37/rawRecord"
+    }
+  ],
+  "reused": [
+    {
+      "skillId": 6009,
+      "ownerReference": "canonical/hero-15-ordinary-skill-types.v1.json#/records/7/typeText"
+    },
+    {
+      "skillId": 10804,
+      "ownerReference": "canonical/hero-15-ordinary-skill-types.v1.json#/records/5/typeText"
+    }
+  ]
+}

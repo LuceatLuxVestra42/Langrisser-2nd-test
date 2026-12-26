@@ -1,4 +1,4 @@
-import { validateGeometryAcquisitions, validateFirstGeometryAcquisitions, validateSecondGeometryAcquisitions, validateThirdGeometryAcquisitions, validateFinalGeometryAcquisitions } from './validate-skill-identities.mjs';
+import { validateGeometryAcquisitions, validateFirstGeometryAcquisitions, validateSecondGeometryAcquisitions, validateThirdGeometryAcquisitions, validateFinalGeometryAcquisitions, validateTypeAcquisitions } from './validate-skill-identities.mjs';
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -25,7 +25,10 @@ const acquisitionOwner = 'canonical/hero-job-level-skill-acquisition-references-
 const acquisitionProof = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-3-7.v1.json';
 const geometryOwner = 'canonical/ordinary-acquired-skill-geometry-internal.v1.json';
 const geometryProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-3-7.v1.json';
+const acquiredTypeOwner = 'canonical/ordinary-acquired-skill-types-internal.v1.json';
+const acquiredTypeProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json';
 const paths = [
+  acquiredTypeOwner, acquiredTypeProof,
   geometryOwner, geometryProof, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-final65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-second65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-first65.v1.json",
   acquiredOwner, acquiredProof, acquisitionOwner, acquisitionProof,
   "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-final65.v1.json",
@@ -668,12 +671,133 @@ async function testFinalGeometry() {
 
 
 
+async function testAcquiredTypes() {
+  const files = {
+    owner: acquiredTypeOwner,
+    proof: acquiredTypeProof,
+    geometry: 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-final65.v1.json',
+  };
+  const edit = mutate => original => {
+    const doc = JSON.parse(original);
+    mutate(doc);
+    return JSON.stringify(doc, null, 2) + '\n';
+  };
+  const lf = original => original + '\n';
+  const remove = () => null;
+  const raw = doc => doc.records.find(row => row.rawRecord.ID === 6004);
+  const cases = [
+    ['01', '[ACQUIRED_GEOMETRY_FINAL_BYTES] Final65 geometry proof bytes mismatch', { geometry: lf, proof: remove }],
+    ['02', '[ACQUIRED_TYPE_LOAD] TypeText owner file missing', { owner: remove }],
+    ['03', '[ACQUIRED_TYPE_LOAD] TypeText proof file missing', { proof: remove }],
+    ['04', '[ACQUIRED_TYPE_LOAD] TypeText proof JSON invalid', { proof: () => '{' }],
+    ['05', '[ACQUIRED_TYPE_SCOPE] TypeText owner scope mismatch', {
+      owner: edit(doc => { doc.scope = doc.scope.replace('Heroes 3–7', 'Heroes 3–8'); }),
+    }],
+    ['06', '[ACQUIRED_TYPE_SCHEMA] TypeText owner schema mismatch', {
+      owner: edit(doc => { doc.records[0].SkillType = 1; }),
+    }],
+    ['07', '[ACQUIRED_TYPE_SCHEMA] TypeText proof schema mismatch', {
+      proof: edit(doc => { doc.records[0].rawRecord.extra = 1; }),
+    }],
+    ['08', '[ACQUIRED_TYPE_SOURCE] Frozen TypeText source pin mismatch', {
+      proof: edit(doc => { doc.source.ref = 'main'; }),
+    }],
+    ['09', '[ACQUIRED_TYPE_SOURCE] Frozen TypeText source pin mismatch', {
+      proof: edit(doc => { doc.source.gitBlob = '0' + doc.source.gitBlob.slice(1); }),
+    }],
+    ['10', '[ACQUIRED_TYPE_RELATION] Approved TypeText acquisition projection mismatch', {
+      pure: relations => {
+        const row = relations.records.find(r => r.heroId === 3 && r.skillId === 10113);
+        assert.equal(row.jobLevelId, 312);
+        row.jobLevelId = 313;
+      },
+    }],
+    ['11', '[ACQUIRED_TYPE_ENDPOINT] TypeText acquisition endpoint mismatch', {
+      pure: (_, ordinals) => {
+        assert.equal(ordinals.get(10113), 12);
+        ordinals.set(10113, 13);
+      },
+    }],
+    ['12', '[ACQUIRED_TYPE_OWNER_CONFLICT] Existing TypeText owner for 6009', {
+      owner: edit(doc => { doc.records[0].skillId = 6009; }),
+    }],
+    ['13', '[ACQUIRED_TYPE_REUSE] TypeText reused references mismatch', {
+      owner: edit(doc => { doc.reused[1].ownerReference = doc.reused[0].ownerReference; }),
+    }],
+    ['14', '[ACQUIRED_TYPE_REUSE] TypeText reused references mismatch', {
+      owner: edit(doc => { doc.reused[1] = doc.reused[0]; }),
+    }],
+    ['15', '[ACQUIRED_TYPE_SET] TypeText owner ID set or order mismatch', {
+      owner: edit(({ records }) => { [records[0], records[1]] = [records[1], records[0]]; }),
+    }],
+    ['16', '[ACQUIRED_TYPE_SET] TypeText proof ID set or order mismatch', { proof: edit(doc => doc.records.pop()) }],
+    ['17', '[ACQUIRED_TYPE_LOCATOR] Physical TypeText locator mismatch for 6004', {
+      proof: edit(doc => {
+        raw(doc).sourceRecordIndex = 1801;
+        raw(doc).fieldLocator = '/1801/TypeText';
+      }),
+    }],
+    ['18', '[ACQUIRED_TYPE_VALUE] Frozen TypeText mismatch for 6004', {
+      proof: edit(doc => { raw(doc).rawRecord.TypeText = 1; }),
+    }],
+    ['19', '[ACQUIRED_TYPE_VALUE] Frozen TypeText mismatch for 6004', {
+      proof: edit(doc => { raw(doc).rawRecord.TypeText = '被动'; }),
+    }],
+    ['20', '[ACQUIRED_TYPE_CANONICAL] TypeText proof pointer mismatch for 6004', {
+      owner: edit(({ records }) => {
+        records.find(r => r.skillId === 6004).provenance = records.find(r => r.skillId === 6005).provenance;
+      }),
+    }],
+    ['21', '[ACQUIRED_TYPE_BYTES] TypeText proof bytes mismatch', { proof: lf, owner: lf }],
+    ['22', '[ACQUIRED_TYPE_BYTES] TypeText owner bytes mismatch', { owner: lf }],
+  ];
+  assert.equal(cases.length, 22);
+  const endpoints = JSON.parse(await readFile(join(repo, acquisitionProof), 'utf8'));
+  const bindings = new Map(endpoints.skills.map((row, ordinal) => [row.ID, ordinal]));
+  let directCount = 0, pureCount = 0;
+  for (const [number, reason, mutations] of cases) {
+    assert.equal(number, String(directCount + pureCount + 1).padStart(2, '0'));
+    if (mutations.pure) {
+      // The CLI authenticates these shared inputs in the cost and geometry stages first.
+      const relations = JSON.parse(await readFile(join(repo, acquisitionOwner), 'utf8'));
+      const ordinals = new Map(bindings);
+      mutations.pure(relations, ordinals);
+      assert.throws(() => validateTypeAcquisitions(relations, endpoints, ordinals), { message: reason }, number);
+      pureCount++;
+      continue;
+    }
+    const changed = [];
+    try {
+      for (const [key, mutate] of Object.entries(mutations)) {
+        const path = join(repo, files[key]);
+        const original = await readFile(path, 'utf8');
+        const next = mutate(original);
+        assert.notEqual(next, original, number);
+        changed.push([path, original]);
+        if (next === null) await rm(path);
+        else await writeFile(path, next);
+      }
+      const result = run();
+      assert.equal(result.status, 1, number);
+      assert.equal(result.stderr.split('\n').find(line => line.startsWith('Error: ')), 'Error: ' + reason, number);
+      directCount++;
+    } finally {
+      for (const [path, original] of changed) await writeFile(path, original);
+    }
+  }
+  assert.equal(directCount, 20);
+  assert.equal(pureCount, 2);
+  console.log(`NORMAL acquired Skill TypeText tests: PASS (${directCount} CLI negatives; ${pureCount} pure negatives)`);
+}
+
 const thirdScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and three 65 Hero batches";
 const secondScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and two 65 Hero batches";
 const firstScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and first 65 Heroes";
 const pilotScope = 'NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot, Heroes 3–7';
 try {
   const baseline = run();
+  assert.deepEqual(baseline.stdout.split('\n').filter(line => line.startsWith('NORMAL acquired Skill TypeText:')),
+    ['NORMAL acquired Skill TypeText: PASS (40 relations; 38 new IDs; 2 reused IDs)']);
   assert.ok(baseline.stdout.includes('NORMAL acquired Skill geometry first65: PASS (496 relations; 190 new IDs; 570 new literals; 40 reused IDs)\n'));
   assert.ok(baseline.stdout.includes('NORMAL acquired Skill geometry second65: PASS (477 relations; 169 new IDs; 507 new literals; 119 reused IDs)\n'));
   assert.ok(baseline.stdout.includes('NORMAL acquired Skill geometry third65: PASS (461 relations; 132 new IDs; 396 new literals; 120 reused IDs)\n'));
@@ -991,6 +1115,7 @@ try {
     await writeFile(join(repo, geometryOwner), geometryFull);
   }
   await testFinalGeometry();
+  await testAcquiredTypes();
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
