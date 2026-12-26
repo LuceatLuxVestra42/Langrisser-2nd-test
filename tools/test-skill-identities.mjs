@@ -1,4 +1,4 @@
-import { validateGeometryAcquisitions } from './validate-skill-identities.mjs';
+import { validateGeometryAcquisitions, validateFirstGeometryAcquisitions } from './validate-skill-identities.mjs';
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -26,7 +26,7 @@ const acquisitionProof = 'evidence/source/configdata/hero-job-level-skill-acquis
 const geometryOwner = 'canonical/ordinary-acquired-skill-geometry-internal.v1.json';
 const geometryProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-3-7.v1.json';
 const paths = [
-  geometryOwner, geometryProof,
+  geometryOwner, geometryProof, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-first65.v1.json",
   acquiredOwner, acquiredProof, acquisitionOwner, acquisitionProof,
   "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-final65.v1.json",
   "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-99269-99287.v1.json",
@@ -418,8 +418,71 @@ async function testAcquiredGeometry() {
   console.log(`NORMAL acquired Skill geometry tests: PASS (${directCount} CLI negatives; ${pureCount} pure negatives)`);
 }
 
+
+async function testFirstGeometry() {
+  const firstProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-first65.v1.json';
+  const edit = fn => text => { const value = JSON.parse(text); fn(value); return JSON.stringify(value, null, 2) + '\n'; };
+  const row=(obj,id)=>obj.records.find(x=>x.skillId===id);
+  const raw=(obj,id)=>obj.records.find(x=>x.rawRecord.ID===id);
+  const lf=text=>text+'\n';
+  const cases = [
+    ['01','[ACQUIRED_GEOMETRY_FIRST_SCOPE] First65 owner scope mismatch',{owner:edit(o=>{o.scope=pilotScope;o.records=o.records.slice(0,38);o.reused=o.reused.slice(0,2)}),newProof:()=>null}],
+    ['02','[ACQUIRED_GEOMETRY_BYTES] Geometry proof bytes mismatch',{pilotProof:lf,newProof:()=>null}],
+    ['03','[ACQUIRED_GEOMETRY_BYTES] Geometry owner bytes mismatch',{owner:edit(o=>{const r=row(o,10113),id=r.skillId;delete r.skillId;r.skillId=id}),newProof:()=>null}],
+    ['04','[ACQUIRED_GEOMETRY_FIRST_LOAD] First65 geometry proof file missing',{newProof:()=>null}],
+    ['05','[ACQUIRED_GEOMETRY_FIRST_SOURCE] Frozen source pin mismatch',{newProof:edit(p=>{p.source.ref='main'})}],
+    ['06','[ACQUIRED_GEOMETRY_FIRST_RELATION] Approved first65 geometry acquisition projection mismatch',{pure:(a)=>{a.records.find(r=>r.heroId===8&&r.skillId===10705).jobLevelId=803}}],
+    ['07','[ACQUIRED_GEOMETRY_FIRST_ENDPOINT] First65 geometry acquisition endpoint mismatch',{pure:(_,__,b)=>{b[0][1]=38}}],
+    ['08','[ACQUIRED_GEOMETRY_FIRST_OWNER_CONFLICT] Existing geometry owner for 5003',{owner:edit(o=>{o.records[38].skillId=5003})}],
+    ['09','[ACQUIRED_GEOMETRY_FIRST_OWNER_CONFLICT] Existing geometry owner for 5025',{owner:edit(o=>{o.records[38].skillId=5025})}],
+    ['10','[ACQUIRED_GEOMETRY_FIRST_REUSE] First65 reused geometry references mismatch',{owner:edit(o=>{const r=o.reused.find(x=>x.skillId===5003).ownerReferences;r.DistanceText=r.CDText})}],
+    ['11','[ACQUIRED_GEOMETRY_FIRST_REUSE] First65 reused geometry references mismatch',{owner:edit(o=>{o.reused[2]=o.reused[0]})}],
+    ['12','[ACQUIRED_GEOMETRY_FIRST_SCHEMA] First65 geometry owner schema mismatch',{owner:edit(o=>{o.records[38].extra=1})}],
+    ['13','[ACQUIRED_GEOMETRY_FIRST_SCHEMA] First65 geometry proof schema mismatch',{newProof:edit(p=>{p.records[0].rawRecord.extra=1})}],
+    ['14','[ACQUIRED_GEOMETRY_FIRST_SET] First65 geometry owner ID set or order mismatch',{owner:edit(o=>{[o.records[38],o.records[39]]=[o.records[39],o.records[38]]})}],
+    ['15','[ACQUIRED_GEOMETRY_FIRST_SET] First65 geometry proof ID set or order mismatch',{newProof:edit(p=>p.records.pop())}],
+    ['16','[ACQUIRED_GEOMETRY_FIRST_LOCATOR] Physical source locator mismatch for 5004',{newProof:edit(p=>{raw(p,5004).sourceRecordIndex=1770;raw(p,5004).fieldLocators=raw(p,5005).fieldLocators})}],
+    ['17','[ACQUIRED_GEOMETRY_FIRST_VALUE] Frozen CDText mismatch for 12099',{newProof:edit(p=>{raw(p,12099).rawRecord.CDText='-'})}],
+    ['18','[ACQUIRED_GEOMETRY_FIRST_VALUE] Frozen DistanceText mismatch for 5100',{newProof:edit(p=>{raw(p,5100).rawRecord.DistanceText='2格'})}],
+    ['19','[ACQUIRED_GEOMETRY_FIRST_VALUE] Frozen RangeText mismatch for 5100',{newProof:edit(p=>{raw(p,5100).rawRecord.RangeText='全场'})}],
+    ['20','[ACQUIRED_GEOMETRY_FIRST_CANONICAL] Proof pointer mismatch for 5100',{owner:edit(o=>{row(o,5100).provenance=o.records[38].provenance})}],
+    ['21','[ACQUIRED_GEOMETRY_FIRST_BYTES] First65 geometry proof bytes mismatch',{owner:lf,newProof:lf}],
+    ['22','[ACQUIRED_GEOMETRY_FIRST_BYTES] Geometry owner bytes mismatch',{owner:lf}],
+  ];
+  assert.equal(cases.length,22);
+  const files={owner:geometryOwner,pilotProof:geometryProof,newProof:firstProof};
+  const endpointPaths=["evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-8-19.v1.json", "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-20-51.v1.json", "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-52-103.v1.json", "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-matthew.v1.json"];
+  let directCount=0,pureCount=0;
+  for(const [number,reason,mutations] of cases){
+    assert.equal(number,String(directCount+pureCount+1).padStart(2,'0'));
+    if(mutations.pure){
+      const relations=JSON.parse(await readFile(join(repo,acquisitionOwner),'utf8'));
+      const endpoints=await Promise.all(endpointPaths.map(async path=>JSON.parse(await readFile(join(repo,path),'utf8'))));
+      const bindings=[[0, 37], [0, 35], [0, 38], [0, 64], [0, 56], [0, 51], [0, 15], [0, 45], [0, 33], [0, 44], [0, 41], [0, 64], [0, 63], [0, 39], [0, 47], [0, 45], [0, 18], [0, 12], [0, 19], [0, 55], [0, 61], [0, 16], [0, 50], [0, 54], [0, 32], [0, 6], [0, 30], [0, 26], [0, 3], [0, 31], [0, 4], [0, 27], [0, 17], [0, 1], [0, 21], [0, 0], [0, 62], [0, 20], [0, 14], [0, 13], [0, 35], [0, 56], [0, 46], [0, 9], [0, 36], [0, 34], [0, 10], [0, 42], [0, 5], [0, 8], [0, 7], [0, 58], [0, 25], [0, 24], [0, 57], [0, 59], [0, 33], [0, 40], [0, 43], [0, 7], [0, 42], [0, 44], [0, 35], [0, 60], [0, 49], [0, 52], [0, 38], [0, 17], [0, 48], [0, 36], [0, 53], [0, 11], [0, 28], [0, 22], [0, 2], [0, 23], [0, 29], [0, 8], [1, 52], [1, 81], [1, 44], [1, 16], [1, 5], [1, 55], [1, 0], [1, 23], [1, 11], [1, 47], [1, 30], [1, 26], [1, 40], [1, 10], [1, 41], [1, 33], [1, 78], [1, 20], [1, 79], [1, 75], [1, 13], [1, 71], [1, 94], [1, 41], [1, 16], [1, 6], [1, 7], [1, 93], [1, 46], [1, 52], [1, 44], [1, 27], [1, 49], [1, 80], [1, 14], [1, 28], [1, 43], [1, 8], [1, 59], [1, 58], [1, 117], [1, 34], [1, 64], [1, 49], [1, 62], [1, 86], [1, 67], [1, 28], [1, 116], [1, 59], [1, 49], [1, 50], [1, 95], [1, 37], [1, 17], [1, 45], [1, 115], [1, 98], [1, 5], [1, 99], [1, 94], [1, 90], [1, 91], [1, 120], [1, 103], [1, 20], [1, 11], [1, 79], [1, 86], [1, 89], [1, 82], [1, 70], [1, 112], [1, 13], [1, 75], [1, 72], [1, 68], [1, 21], [1, 110], [1, 23], [1, 77], [1, 19], [1, 86], [1, 79], [1, 73], [1, 85], [1, 87], [1, 11], [1, 83], [1, 51], [1, 1], [1, 49], [1, 29], [1, 46], [1, 55], [1, 40], [1, 43], [1, 31], [1, 35], [1, 27], [1, 81], [1, 118], [1, 40], [1, 102], [1, 88], [1, 36], [1, 95], [1, 42], [1, 69], [1, 18], [1, 7], [1, 96], [1, 6], [1, 113], [1, 80], [1, 74], [1, 0], [1, 79], [1, 114], [1, 122], [1, 111], [1, 95], [1, 37], [1, 96], [1, 91], [1, 0], [1, 97], [1, 69], [1, 15], [1, 29], [1, 15], [1, 104], [1, 41], [1, 121], [1, 107], [1, 9], [1, 105], [1, 106], [1, 60], [1, 49], [1, 108], [1, 109], [1, 54], [1, 48], [1, 83], [1, 25], [1, 14], [1, 91], [1, 100], [1, 32], [1, 4], [1, 69], [1, 94], [1, 47], [1, 37], [1, 31], [1, 41], [1, 52], [1, 28], [1, 39], [1, 20], [1, 12], [1, 6], [1, 92], [1, 66], [1, 65], [1, 0], [1, 65], [1, 69], [1, 55], [1, 2], [1, 68], [1, 87], [1, 19], [1, 81], [1, 123], [1, 22], [1, 86], [1, 44], [1, 54], [1, 1], [1, 3], [1, 9], [1, 45], [1, 63], [1, 65], [1, 56], [1, 46], [1, 8], [1, 57], [1, 49], [1, 63], [1, 53], [1, 11], [1, 46], [1, 61], [1, 35], [1, 38], [1, 33], [1, 37], [1, 14], [1, 26], [1, 80], [1, 68], [1, 62], [1, 14], [1, 24], [1, 69], [1, 8], [1, 57], [1, 2], [1, 76], [1, 101], [1, 12], [1, 14], [1, 23], [1, 119], [1, 84], [2, 97], [2, 59], [2, 44], [2, 23], [2, 95], [2, 43], [2, 47], [2, 54], [2, 48], [2, 41], [2, 8], [2, 1], [2, 18], [2, 100], [2, 224], [2, 52], [2, 105], [2, 104], [2, 73], [2, 75], [2, 103], [2, 101], [2, 10], [2, 102], [2, 45], [2, 26], [2, 107], [2, 38], [2, 108], [2, 93], [2, 225], [2, 106], [2, 81], [2, 74], [2, 96], [2, 24], [2, 14], [2, 109], [2, 83], [2, 78], [2, 19], [2, 8], [2, 76], [2, 139], [2, 23], [2, 138], [2, 10], [2, 77], [2, 135], [2, 37], [2, 31], [2, 47], [2, 13], [2, 151], [2, 30], [2, 22], [2, 64], [2, 21], [2, 65], [2, 62], [2, 228], [2, 137], [2, 72], [2, 136], [2, 128], [2, 130], [2, 61], [2, 89], [2, 227], [2, 0], [2, 6], [2, 129], [2, 69], [2, 66], [2, 134], [2, 132], [2, 20], [2, 65], [2, 131], [2, 133], [2, 10], [2, 176], [2, 23], [2, 3], [2, 20], [2, 198], [2, 16], [2, 174], [2, 87], [2, 33], [2, 92], [2, 11], [2, 7], [2, 175], [2, 147], [2, 172], [2, 0], [2, 25], [2, 45], [2, 89], [2, 13], [2, 27], [2, 46], [2, 191], [2, 57], [2, 0], [2, 10], [2, 183], [2, 170], [2, 28], [2, 41], [2, 9], [2, 16], [2, 148], [2, 41], [2, 48], [2, 3], [2, 149], [2, 140], [2, 147], [2, 7], [2, 140], [2, 156], [2, 29], [2, 9], [2, 157], [2, 90], [2, 155], [2, 118], [2, 115], [2, 113], [2, 39], [2, 25], [2, 34], [2, 114], [2, 92], [2, 17], [2, 112], [2, 226], [2, 111], [2, 89], [2, 110], [2, 66], [2, 119], [2, 121], [2, 62], [2, 70], [2, 68], [2, 120], [2, 33], [2, 34], [2, 38], [2, 122], [2, 124], [2, 6], [2, 123], [2, 126], [2, 60], [2, 22], [2, 4], [2, 127], [2, 1], [2, 125], [2, 98], [2, 86], [2, 76], [2, 84], [2, 116], [2, 67], [2, 117], [2, 78], [2, 196], [2, 2], [2, 10], [2, 194], [2, 193], [2, 195], [2, 48], [2, 15], [2, 50], [2, 54], [2, 202], [2, 0], [2, 201], [3, 2], [3, 4], [3, 5], [3, 8], [3, 13], [3, 11], [3, 6], [3, 7], [3, 15], [3, 3], [3, 9], [3, 10], [3, 14], [3, 1], [3, 12], [3, 0]];
+      mutations.pure(relations,endpoints,bindings);
+      assert.throws(()=>validateFirstGeometryAcquisitions(relations,endpoints,bindings),{message:reason},number);
+      pureCount++;continue;
+    }
+    const changed=[];
+    try{
+      for(const [key,fn] of Object.entries(mutations)){
+        const path=join(repo,files[key]),original=await readFile(path,'utf8'),next=fn(original);
+        assert.notEqual(next,original,number);changed.push([path,original]);
+        if(next===null)await rm(path);else await writeFile(path,next);
+      }
+      const result=run();assert.equal(result.status,1,number);
+      assert.equal(result.stderr.split('\n').find(x=>x.startsWith('Error: ')),'Error: '+reason,number);
+      directCount++;
+    }finally{for(const [path,original] of changed)await writeFile(path,original);}
+  }
+  assert.equal(directCount,20);assert.equal(pureCount,2);assert.equal(directCount+pureCount,22);
+  console.log(`NORMAL acquired Skill geometry first65 tests: PASS (${directCount} CLI negatives; ${pureCount} pure negatives)`);
+}
+
+const pilotScope = 'NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot, Heroes 3–7';
 try {
   const baseline = run();
+  assert.ok(baseline.stdout.includes('NORMAL acquired Skill geometry first65: PASS (496 relations; 190 new IDs; 570 new literals; 40 reused IDs)\n'));
   assert.deepEqual(baseline.stdout.split('\n').filter(line => line.startsWith('NORMAL acquired Skill geometry:')),
     ['NORMAL acquired Skill geometry: PASS (40 relations; 38 new IDs; 114 new literals; 2 reused IDs)']);
   assertPass(baseline, 'normal 124-record fixture');
@@ -702,7 +765,16 @@ try {
   await testThird65();
   await writeFile(join(repo, acquiredOwner), full);
   await testFinal65();
-  await testAcquiredGeometry();
+  const geometryFull = await readFile(join(repo, geometryOwner), 'utf8');
+  const geometry = JSON.parse(geometryFull);
+  const geometryPilot = {...geometry, scope: pilotScope, records: geometry.records.slice(0,38), reused: geometry.reused.slice(0,2)};
+  try {
+    await writeFile(join(repo, geometryOwner), JSON.stringify(geometryPilot,null,2)+'\n');
+    await testAcquiredGeometry();
+  } finally {
+    await writeFile(join(repo, geometryOwner), geometryFull);
+  }
+  await testFirstGeometry();
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
