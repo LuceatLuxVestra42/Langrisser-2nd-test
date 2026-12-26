@@ -595,7 +595,11 @@ function checkGeometryOwnership(owner, { cooldowns, distances, areas, hero16 }) 
 }
 
 async function validateAcquiredGeometry(root, inputs) {
-  const { value: rootOwner, bytes: rootBytes } = await readGeometry(root, geometryOwner, 'owner');
+  const { value: finalOwner, bytes: finalBytes } = await readGeometry(root, geometryOwner, 'owner');
+  const finalExpanded = finalOwner?.scope === geometryFinalScope && Array.isArray(finalOwner.records) && Array.isArray(finalOwner.reused);
+  const rootOwner = finalExpanded ? { ...finalOwner, scope: geometryThirdScope, records: finalOwner.records.slice(0, 529), reused: finalOwner.reused.slice(0, 154) } : finalOwner;
+  if (finalExpanded) for (const key of Object.keys(rootOwner)) if (!['schemaVersion','scope','records','reused'].includes(key)) delete rootOwner[key];
+  const rootBytes = finalExpanded ? Buffer.from(JSON.stringify(rootOwner, null, 2) + '\n') : finalBytes;
   const thirdExpanded = rootOwner?.scope === geometryThirdScope && Array.isArray(rootOwner.records) && Array.isArray(rootOwner.reused);
   const actualOwner = thirdExpanded ? { ...rootOwner, scope: geometrySecondScope, records: rootOwner.records.slice(0, 397), reused: rootOwner.reused.slice(0, 124) } : rootOwner;
   if (thirdExpanded) for (const key of Object.keys(actualOwner)) if (!['schemaVersion','scope','records','reused'].includes(key)) delete actualOwner[key];
@@ -655,6 +659,7 @@ async function validateAcquiredGeometry(root, inputs) {
   await validateFirstGeometry(root, fullOwner, fullBytes, owner, inputs);
   await validateSecondGeometry(root, actualOwner, actualBytes, fullOwner, inputs);
   await validateThirdGeometry(root, rootOwner, rootBytes, actualOwner, inputs);
+  await validateFinalGeometry(root, finalOwner, finalBytes, rootOwner, inputs);
 }
 
 
@@ -879,6 +884,80 @@ async function validateThirdGeometry(root, owner, ownerBytes, prior, inputs) {
   }
   geometryCheck(costHash(bytes)==='05ce136b9a1ccba4ea614c712c0944235e419cecc983baba89a540c953eb4eb5','THIRD_BYTES','Third65 geometry proof bytes mismatch');
   geometryCheck(costHash(ownerBytes)==='82db7561a9b0ed15795200025f30e08f122788299933c9e8e7b2a85e51166c67','THIRD_BYTES','Geometry owner bytes mismatch');
+}
+
+
+const geometryFinalScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and four 65 Hero batches";
+const geometryFinalProof = "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-final65.v1.json";
+const geometryFinalFacts = new Map([[5003,[1768,"-","-","-"]],[5004,[1769,"-","-","-"]],[5005,[1770,"-","-","-"]],[5007,[1772,"-","-","-"]],[5008,[1773,"-","-","-"]],[5009,[1774,"-","-","-"]],[5013,[1777,"-","-","-"]],[5016,[1780,"-","-","-"]],[5020,[1783,"-","-","-"]],[5024,[1787,"-","-","-"]],[5028,[1791,"-","-","-"]],[5098,[1794,"-","-","-"]],[5100,[1795,"1回合","1格","单体"]],[6003,[1799,"1回合","3格","单体"]],[6007,[1803,"-","-","-"]],[6008,[1804,"-","-","-"]],[10101,[1806,"2回合","1格","单体"]],[10103,[1808,"5回合","1格","单体"]],[10104,[1809,"-","-","-"]],[10105,[1810,"-","-","-"]],[10116,[1818,"-","-","-"]],[10201,[1821,"2回合","2格","单体"]],[10203,[1823,"-","-","-"]],[10204,[1824,"-","-","-"]],[10205,[1825,"2回合","自身","1圈"]],[10206,[1826,"3回合","1格","单体"]],[10208,[1829,"2回合","1格","单体"]],[10209,[1830,"-","-","-"]],[10210,[1831,"-","-","-"]],[10214,[2099,"-","-","-"]],[10218,[1835,"5回合","1格","单体"]],[10223,[1838,"2回合","1格","单体"]],[10225,[1840,"2回合","自身","单体"]],[10301,[1841,"2回合","1格","单体"]],[10302,[1843,"5回合","1格","单体"]],[10303,[1844,"-","-","-"]],[10304,[1845,"-","-","-"]],[10305,[1846,"-","-","-"]],[10311,[1852,"2回合","1格","单体"]],[10314,[1853,"-","-","-"]],[10321,[1855,"2回合","1格","单体"]],[10326,[1859,"3回合","1格","单体"]],[10328,[1860,"4回合","自身","单体"]],[10401,[1862,"3回合","1格","单体"]],[10403,[1864,"2回合","自身","1圈"]],[10404,[1865,"5回合","自身","2格"]],[10406,[1867,"-","-","-"]],[10410,[1871,"-","-","-"]],[10415,[1874,"2回合","1格","单体"]],[10418,[1876,"-","-","-"]],[10501,[1879,"2回合","1格","单体"]],[10601,[1884,"2回合","2格","单体"]],[10602,[1885,"5回合","2格","单体"]],[10604,[1887,"2回合","2格","单体"]],[10701,[1890,"1回合","2格","单体"]],[10703,[1892,"1回合","2格","单体"]],[10704,[1893,"3回合","3格","3格"]],[10705,[1894,"1回合","2格","单体"]],[10706,[1895,"3回合","3格","3格"]],[10707,[1896,"1回合","2格","单体"]],[10708,[1897,"3回合","3格","3格"]],[10709,[1898,"5回合","3格","4格"]],[10711,[1900,"3回合","2格","1格"]],[10713,[1902,"3回合","3格","3格"]],[10715,[1904,"3回合","3格","3格"]],[10716,[1905,"2回合","2格","单体"]],[10717,[1907,"5回合","3格","4格"]],[10802,[1914,"1回合","3格","3格"]],[10803,[1915,"2回合","3格","3格"]],[10808,[1923,"2回合","2格","单体"]],[10811,[1926,"1回合","2格","单体"]],[10813,[1929,"5回合","自身","5格"]],[10819,[1935,"2回合","3格","3格"]],[10829,[1942,"-","-","-"]],[10838,[1947,"-","-","-"]],[10841,[1949,"2回合","2格","单体"]],[10842,[1950,"1回合","2格","单体"]],[11701,[1951,"2回合","2格","单体"]],[11703,[1953,"-","-","-"]],[11704,[1954,"2回合","2格","单体"]],[11706,[1956,"-","-","-"]],[11711,[1960,"2回合","2格","单体"]],[11719,[1963,"3回合","2格","单体"]],[11720,[1964,"-","-","-"]],[11723,[1965,"-","-","-"]],[11728,[1969,"3回合","3格","3格"]],[11739,[1981,"2回合","2格","单体"]],[11746,[1988,"2回合","1格","单体"]],[11750,[1992,"5回合","3格","4格"]],[11788,[2030,"-","-","-"]],[11791,[2033,"5回合","5格","直线"]],[12010,[2052,"-","-","-"]],[12046,[2089,"5回合","5格","直线"]],[12048,[2091,"-","-","-"]],[12068,[2112,"1回合","1格","单体"]],[12081,[2129,"-","-","-"]],[12090,[2139,"-","-","-"]],[12102,[2154,"5回合","5格","直线"]],[12217,[2297,"无","1格","单体"]],[12492,[2684,"2回合","3格","直线"]],[12618,[2838,"-","-","-"]],[12619,[2841,"-","-","-"]],[12629,[2851,"1回合","2格","单体"]],[12630,[2852,"3回合","6格","直线"]],[12633,[2855,"4回合","4格","1格"]],[12639,[2863,"-","-","-"]],[12640,[2864,"2回合","1格","单体"]],[12641,[2865,"2回合","自身","单体"]],[12644,[2868,"4回合","3格","单体"]],[12645,[2869,"3回合","1格","单体"]],[12647,[2872,"-","3格","单体"]],[12648,[2873,"2回合","3格","单体"]],[12651,[2876,"2回合","1格","单体"]],[12653,[2878,"-","-","-"]],[12656,[2881,"3回合","全场","单体"]],[12657,[2882,"3回合","4格","直线"]],[12659,[2884,"2回合","自身","3格"]],[12661,[2891,"3回合","自身","全场"]],[12669,[2904,"2回合","2格","单体"]],[12670,[2905,"4回合","自身","单体"]],[12672,[2908,"3回合","自身","全场"]],[12674,[2911,"3回合","自身","单体"]],[12675,[2912,"1回合","全场","直线"]],[12678,[2919,"3回合","1格","1格"]],[12679,[2920,"3回合","3格","1格"]],[12681,[2922,"-","-","-"]],[12682,[2923,"2回合","2格","单体"]],[12683,[2925,"2回合","5格","直线"]],[12685,[2927,"1回合","2格","单体"]],[12687,[2929,"-","-","-"]],[12688,[2931,"3回合","6格","直线"]],[12691,[2934,"4回合","3格","单体"]],[12692,[2935,"4回合","全场","5格"]],[12694,[2938,"1回合","2格","单体"]],[12695,[2942,"2回合","2格","单体"]],[12697,[2947,"4回合","自身","单体"]],[12698,[2948,"3回合","自身","2格"]],[12978,[2952,"2回合","3格","单体"]],[12979,[2954,"1回合","1格","单体"]],[12980,[2955,"2回合","2格","单体"]],[12982,[2957,"3回合","自身","单体"]],[12983,[2958,"2回合","自身","单体"]],[12986,[2964,"2回合","7格","直线"]],[12987,[2965,"2回合","2格","单体"]],[12989,[2967,"无","自身","单体"]],[12991,[2973,"3回合","2格","单体"]],[12995,[2977,"3回合","3格","单体"]],[12996,[2978,"3回合","1格","单体"]],[12998,[2980,"3回合","自身","单体"]],[12999,[2982,"3回合","4格","直线"]],[13000,[2983,"3回合","自身","1圈"]],[13001,[2984,"3回合","1格","单体"]],[13004,[2988,"3回合","4格","直线"]],[13005,[2989,"3回合","1格","单体"]],[13009,[2993,"-","-","-"]],[13010,[2994,"-","-","-"]],[13011,[2996,"2回合","3格","单体"]],[13012,[2997,"3回合","自身","全场"]],[13014,[3001,"-","-","-"]],[13015,[3002,"1回合","6格","直线"]],[13016,[3003,"3回合","2格","2格"]],[13020,[3007,"3回合","7格","单体"]],[13021,[3008,"2回合","2格","单体"]],[13023,[3012,"3回合","4格","单体"]],[13024,[3014,"3回合","-","-"]],[13025,[3023,"3回合","全场","直线"]],[13029,[3030,"2回合","自身","单体"]],[13030,[3031,"3回合","3格","直线"]],[13032,[3033,"4回合","自身","单体"]],[13033,[3034,"2回合","2格","单体"]],[13035,[3036,"4回合","自身","单体"]],[13036,[3037,"无","3格","直线"]],[13040,[3041,"-","-","-"]],[13041,[3042,"2回合","2格","单体"]],[13043,[3044,"2回合","1格","单体"]],[13044,[3045,"6回合","自身","单体"]],[13049,[3067,"3回合","2格","单体"]],[13054,[3075,"4回合","自身","单体"]],[13055,[3076,"2回合","2格","单体"]],[13060,[3081,"-","-","-"]],[13061,[3082,"3回合","3格","3格"]],[13063,[3084,"-","-","-"]],[13064,[3085,"2回合","5格","直线"]],[13067,[3089,"3回合","3格","单体"]],[13068,[3091,"2回合","2格","单体"]],[13069,[3093,"3回合","自身","全场"]],[13071,[3099,"4回合","3格","1格"]],[13072,[3100,"2回合","自身","单体"]],[13073,[3101,"2回合","1格","单体"]],[13075,[3104,"4回合","4格","单体"]],[13076,[3105,"2回合","1格","单体"]],[13080,[3109,"3回合","自身","单体"]],[13081,[3110,"-","-","-"]],[13086,[3121,"-","-","-"]],[13087,[3123,"2回合","自身","2格"]],[13091,[3128,"2回合","1格","单体"]],[13096,[3138,"5回合","自身","单体"]],[13102,[3149,"3回合","2格","单体"]],[13104,[3151,"4回合","自身","单体"]],[13108,[3157,"4回合","4格","单体"]],[13110,[3160,"5回合","5格","直线"]],[13112,[3162,"2回合","自身","单体"]],[13113,[3166,"2回合","2格","单体"]],[13114,[3167,"3回合","自身","全场"]],[13116,[3170,"4回合","自身","单体"]],[13117,[3171,"-","-","-"]],[13122,[3178,"4回合","全场","单体"]],[13123,[3180,"2回合","自身","2格"]],[13124,[3181,"3回合","自身","全场"]],[13127,[3186,"-","-","-"]],[13129,[3190,"1回合","自身","单体"]],[13130,[3193,"5回合","自身","3格"]],[13133,[3197,"2回合","2格","单体"]],[13135,[3200,"3回合","4格","直线"]],[13136,[3202,"2回合","2格","单体"]],[13139,[3207,"3回合","7格","1格"]],[13140,[3208,"2回合","1格","单体"]],[13145,[3220,"3回合","1格","单体"]],[13147,[3222,"3回合","全场","单体"]],[13148,[3223,"2回合","全场","直线"]],[13153,[3229,"3回合","5格","单体"]],[13154,[3230,"3回合","5格","单体"]],[13156,[3232,"3回合","5格","直线"]],[13159,[3236,"3回合","2格","单体"]],[13160,[3237,"4回合","2格","单体"]],[13162,[3240,"4回合","自身","单体"]],[13163,[3241,"-","-","-"]],[13164,[3242,"2回合","1格","单体"]],[13167,[3245,"-","-","-"]],[13170,[3249,"4回合","自身","单体"]],[13173,[3262,"3回合","4格","4格"]],[13179,[3271,"3回合","3格","直线"]]]);
+const geometryFinalReuse = [{"skillId":5013,"ownerReferences":{"CDText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/43/CDText","DistanceText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/43/DistanceText","RangeText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/43/RangeText"}},{"skillId":10410,"ownerReferences":{"CDText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/84/CDText","DistanceText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/84/DistanceText","RangeText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/84/RangeText"}},{"skillId":10415,"ownerReferences":{"CDText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/397/CDText","DistanceText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/397/DistanceText","RangeText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/397/RangeText"}},{"skillId":10602,"ownerReferences":{"CDText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/90/CDText","DistanceText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/90/DistanceText","RangeText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/90/RangeText"}},{"skillId":10711,"ownerReferences":{"CDText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/399/CDText","DistanceText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/399/DistanceText","RangeText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/399/RangeText"}},{"skillId":11746,"ownerReferences":{"CDText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/150/CDText","DistanceText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/150/DistanceText","RangeText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/150/RangeText"}},{"skillId":12010,"ownerReferences":{"CDText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/206/CDText","DistanceText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/206/DistanceText","RangeText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/206/RangeText"}},{"skillId":12492,"ownerReferences":{"CDText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/464/CDText","DistanceText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/464/DistanceText","RangeText":"canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/464/RangeText"}}];
+export function validateFinalGeometryAcquisitions(acquisitions, endpoints, bindings = FINAL_ENDPOINTS) {
+  const rows = acquisitions.records.filter(row => FINAL_HEROES.includes(row.heroId));
+  geometryCheck(rows.every(row => row.referenceKind === 'JOB_LEVEL_SKILL_ACQUISITION'
+    && row.sourceField === 'ConfigDataJobLevelInfo.GotSkill_ID' && row.endpointNamespace === 'ConfigDataSkillInfo.ID')
+    && costHash(JSON.stringify(rows.map(r => [r.heroId,r.skillId,r.jobConnectionId,r.jobId,r.jobLevelId]))) === '5f61a876f2ee57d0378a629260a4b07e71ff30d3b9801473836f294582768a03',
+  'FINAL_RELATION', 'Approved final65 geometry acquisition projection mismatch');
+  for (const [i, row] of rows.entries()) {
+    const [file, ordinal] = bindings[i];
+    const entry = endpoints[file]?.skills?.[ordinal];
+    geometryCheck(row.provenance?.endpoint === `${FINAL_FILES[file]}#/skills/${ordinal}/ID`
+      && entry?.ID === row.skillId && entry.recordIndex === geometryFinalFacts.get(row.skillId)?.[0],
+    'FINAL_ENDPOINT', 'Final65 geometry acquisition endpoint mismatch');
+  }
+}
+async function validateFinalGeometry(root, owner, ownerBytes, prior, inputs) {
+  geometryCheck(owner?.scope === geometryFinalScope, 'FINAL_SCOPE', 'Final65 owner scope mismatch');
+  const { value: proof, bytes } = await readGeometry(root, geometryFinalProof, 'proof').catch(error => {
+    throw new Error(error.message.replace('[ACQUIRED_GEOMETRY_LOAD] Geometry proof', '[ACQUIRED_GEOMETRY_FINAL_LOAD] Final65 geometry proof'));
+  });
+  geometryCheck(hasCostKeys(owner,['schemaVersion','scope','records','reused']) && Array.isArray(owner.records) && Array.isArray(owner.reused)
+    && owner.records.slice(529).every(row => hasCostKeys(row,['skillId',...geometryFields,'provenance'])),
+  'FINAL_SCHEMA','Final65 geometry owner schema mismatch');
+  geometryCheck(hasCostKeys(proof,['schemaVersion','source','records']) && proof.schemaVersion === 1 && Array.isArray(proof.records)
+    && proof.records.every(row => hasCostKeys(row,['sourceRecordIndex','fieldLocators','rawRecord'])
+      && hasCostKeys(row.fieldLocators,geometryFields) && hasCostKeys(row.rawRecord,['ID',...geometryFields])),
+  'FINAL_SCHEMA','Final65 geometry proof schema mismatch');
+  geometryCheck(isDeepStrictEqual(proof.source,{repository:sourcePin.repository,ref:sourcePin.commit,path:sourcePin.path,bytes:sourcePin.sizeBytes,sha256:sourcePin.sha256,gitBlob:sourcePin.gitBlobSha1}),
+    'FINAL_SOURCE','Frozen source pin mismatch');
+  const endpoints = await Promise.all(FINAL_FILES.map(path => readJson(root,path)));
+  validateFinalGeometryAcquisitions(inputs.acquisitions,endpoints);
+  const docs = [inputs.cooldowns,inputs.distances,inputs.areas,inputs.hero16,prior];
+  const old = new Set(docs.flatMap(doc => doc.records.map(row => row.skillId)));
+  for (const row of owner.records.slice(529))
+    geometryCheck(!old.has(row.skillId),'FINAL_OWNER_CONFLICT',`Existing geometry owner for ${row.skillId}`);
+  geometryCheck(isDeepStrictEqual(owner.reused.slice(154), geometryFinalReuse) && new Set(owner.reused.map(row=>row.skillId)).size === owner.reused.length,
+    'FINAL_REUSE','Final65 reused geometry references mismatch');
+  for (const r of owner.reused) {
+    if (!geometryFinalFacts.has(r.skillId)) continue;
+    for (const [i,key] of geometryFields.entries()) {
+      const ref = r.ownerReferences[key];
+      const [path, fragment] = ref.split('#/records/');
+      const [offset, field] = fragment.split('/');
+      const doc = path === geometryOwner ? prior : path === hero15CooldownCanonicalPath ? docs[0] :
+        path === hero15DistanceCanonicalPath ? docs[1] : path === hero15AreaCanonicalPath ? docs[2] :
+        path === 'canonical/hero-16-ordinary-skills.v1.json' ? docs[3] : null;
+      const row = doc?.records[Number(offset)];
+      geometryCheck(row?.skillId === r.skillId && row[field] === geometryFinalFacts.get(r.skillId)[i+1]
+        && (path !== geometryOwner || Number(offset) < 529),
+      'FINAL_REUSE','Final65 reused geometry references mismatch');
+    }
+  }
+  const ids = [...geometryFinalFacts.keys()].filter(id => !old.has(id));
+  geometryCheck(isDeepStrictEqual(owner.records.slice(529).map(r=>r.skillId),ids),'FINAL_SET','Final65 geometry owner ID set or order mismatch');
+  geometryCheck(isDeepStrictEqual(proof.records.map(r=>r.rawRecord.ID),ids),'FINAL_SET','Final65 geometry proof ID set or order mismatch');
+  for (const row of proof.records) {
+    const id=row.rawRecord.ID, [index,...values]=geometryFinalFacts.get(id);
+    geometryCheck(row.sourceRecordIndex===index && geometryFields.every(k=>row.fieldLocators[k]===`/${index}/${k}`),'FINAL_LOCATOR',`Physical source locator mismatch for ${id}`);
+    for (const [i,key] of geometryFields.entries())
+      geometryCheck(row.rawRecord[key]===values[i],'FINAL_VALUE',`Frozen ${key} mismatch for ${id}`);
+  }
+  geometryCheck(costHash(JSON.stringify(proof.records))==='4d6f4a0e1adece92aab1dc369d16190c075a3db6ec0a9661f8aba240fe5bc7b0','FINAL_VALUE','Final65 ordered geometry proof records digest mismatch');
+  for (const [i,row] of owner.records.slice(529).entries()) {
+    for(const key of geometryFields) geometryCheck(row[key]===proof.records[i].rawRecord[key],'FINAL_CANONICAL',`Canonical ${key} mismatch for ${row.skillId}`);
+    geometryCheck(row.provenance===`${geometryFinalProof}#/records/${i}/rawRecord`,'FINAL_CANONICAL',`Proof pointer mismatch for ${row.skillId}`);
+  }
+  geometryCheck(costHash(bytes)==='d4daea53427f048868a738e00d73f866dd4e9fbdb925dd2fda294997407aee4b','FINAL_BYTES','Final65 geometry proof bytes mismatch');
+  geometryCheck(costHash(ownerBytes)==='d9233b03926c0f0e331cc7d9118eb29da078cad7fe56a7be3c85b21b0c9d7d08','FINAL_BYTES','Geometry owner bytes mismatch');
 }
 
 export async function validateSkillIdentities(root = process.cwd()) {
@@ -1362,6 +1441,7 @@ export async function validateSkillIdentities(root = process.cwd()) {
   console.log('NORMAL acquired Skill geometry first65: PASS (496 relations; 190 new IDs; 570 new literals; 40 reused IDs)');
   console.log('NORMAL acquired Skill geometry second65: PASS (477 relations; 169 new IDs; 507 new literals; 119 reused IDs)');
   console.log('NORMAL acquired Skill geometry third65: PASS (461 relations; 132 new IDs; 396 new literals; 120 reused IDs)');
+  console.log('NORMAL acquired Skill geometry final65: PASS (421 relations; 132 new IDs; 396 new literals; 100 reused IDs; total 265 Heroes; 1895 relations)');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-skill-identities.mjs')) {
