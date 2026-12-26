@@ -960,6 +960,132 @@ async function validateFinalGeometry(root, owner, ownerBytes, prior, inputs) {
   geometryCheck(costHash(ownerBytes)==='d9233b03926c0f0e331cc7d9118eb29da078cad7fe56a7be3c85b21b0c9d7d08','FINAL_BYTES','Geometry owner bytes mismatch');
 }
 
+const acquiredTypeOwner = 'canonical/ordinary-acquired-skill-types-internal.v1.json';
+const acquiredTypeProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json';
+// SkillInfo ID -> [physical row, literal TypeText, acquisition proof skills ordinal].
+// The new proof omits the two previously owned rows, so its ordinals are independent.
+const typeFacts = new Map([
+  [5003, [1768, '被动', 0]], [5007, [1772, '被动', 1]], [5015, [1779, '被动', 2]],
+  [5020, [1783, '被动', 3]], [5023, [1786, '被动', 4]], [5093, [1792, '被动', 5]],
+  [6003, [1799, '支援', 6]], [6004, [1800, '支援', 7]], [6005, [1801, '支援', 8]],
+  [6006, [1802, '支援', 9]], [6009, [1805, '被动', 10]], [10102, [1807, '主动', 11]],
+  [10113, [1816, '物理伤害', 12]], [10204, [1824, '被动', 13]], [10206, [1826, '物理伤害', 14]],
+  [10207, [1828, '被动', 15]], [10209, [1830, '被动', 16]], [10211, [1832, '被动', 17]],
+  [10224, [1839, '被动', 18]], [10225, [1840, '主动', 19]], [10301, [1841, '物理伤害', 20]],
+  [10302, [1843, '物理伤害', 21]], [10314, [1853, '被动', 22]], [10324, [1857, '物理伤害', 23]],
+  [10328, [1860, '支援', 24]], [10708, [1897, '魔法伤害', 25]], [10802, [1914, '治疗', 26]],
+  [10803, [1915, '支援', 27]], [10804, [1916, '支援', 28]], [10808, [1923, '魔法伤害', 29]],
+  [10811, [1926, '魔法伤害', 30]], [10815, [1931, '魔法伤害', 31]], [10838, [1947, '被动', 32]],
+  [10840, [1948, '魔法伤害', 33]], [11749, [1991, '被动', 34]], [11807, [3281, '超绝强化', 37]],
+  [11811, [3282, '超绝强化', 38]], [11817, [3286, '超绝强化', 39]], [12046, [2089, '魔法伤害', 35]],
+  [12047, [2090, '被动', 36]],
+]);
+
+function typeCheck(condition, code, message) {
+  if (!condition) throw new Error(`[ACQUIRED_TYPE_${code}] ${message}`);
+}
+
+async function readAcquiredType(root, path, role) {
+  let bytes;
+  try {
+    bytes = await readFile(resolve(root, path));
+  } catch (error) {
+    typeCheck(error.code !== 'ENOENT', 'LOAD', `TypeText ${role} file missing`);
+    throw error;
+  }
+  try {
+    return { bytes, value: JSON.parse(bytes.toString('utf8')) };
+  } catch {
+    throw new Error(`[ACQUIRED_TYPE_LOAD] TypeText ${role} JSON invalid`);
+  }
+}
+
+export function validateTypeAcquisitions(acquisitions, endpoints, ordinals) {
+  const rows = acquisitions.records.filter(row => [3, 4, 5, 6, 7].includes(row.heroId));
+  const mismatch = 'Approved TypeText acquisition projection mismatch';
+  typeCheck(rows.length === 40 && new Set(rows.map(row => row.skillId)).size === 40
+    && rows.every(row => row.referenceKind === 'JOB_LEVEL_SKILL_ACQUISITION'
+      && row.sourceField === 'ConfigDataJobLevelInfo.GotSkill_ID' && row.endpointNamespace === 'ConfigDataSkillInfo.ID'),
+  'RELATION', mismatch);
+  const tuples = rows.map(({ heroId, skillId, jobConnectionId, jobId, jobLevelId }) =>
+    [heroId, skillId, jobConnectionId, jobId, jobLevelId]);
+  tuples.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3] || a[4] - b[4]);
+  typeCheck(costHash(JSON.stringify(tuples)) === '39a517063436ae9b9f9aab09df154c3468c6ef26b0cce38cd9b187fb6b86fe25',
+    'RELATION', mismatch);
+  for (const { skillId, provenance } of rows) {
+    const ordinal = ordinals.get(skillId);
+    const endpoint = endpoints.skills?.[ordinal];
+    typeCheck(provenance?.endpoint === `${acquisitionProof}#/skills/${ordinal}/ID`
+      && endpoint?.ID === skillId && endpoint.recordIndex === typeFacts.get(skillId)[0],
+    'ENDPOINT', 'TypeText acquisition endpoint mismatch');
+  }
+}
+
+function checkTypeOwnership(owner, types, hero16) {
+  const owned = new Set(types.records.map(row => row.skillId));
+  for (const { skillId } of hero16.records) {
+    typeCheck(!owned.has(skillId), 'OWNER_CONFLICT', `Existing TypeText owner for ${skillId}`);
+    owned.add(skillId);
+  }
+  for (const { skillId } of owner.records) {
+    typeCheck(!owned.has(skillId), 'OWNER_CONFLICT', `Existing TypeText owner for ${skillId}`);
+  }
+  const reused = [[6009, 7], [10804, 5]];
+  typeCheck(owner.reused.length === reused.length && reused.every(([skillId, index], i) => {
+    const row = types.records[index];
+    return row?.skillId === skillId && row.typeText === typeFacts.get(skillId)[1]
+      && isDeepStrictEqual(owner.reused[i], {
+        skillId, ownerReference: `${hero15TypeCanonicalPath}#/records/${index}/typeText`,
+      });
+  }), 'REUSE', 'TypeText reused references mismatch');
+  return [...typeFacts.keys()].filter(id => !owned.has(id));
+}
+
+async function validateAcquiredTypes(root, types, { acquisitions, endpoints, hero16 }) {
+  const { value: owner, bytes: ownerBytes } = await readAcquiredType(root, acquiredTypeOwner, 'owner');
+  const { value: proof, bytes: proofBytes } = await readAcquiredType(root, acquiredTypeProof, 'proof');
+  typeCheck(owner?.scope === 'NORMAL job-level acquired ordinary TypeText pilot, Heroes 3–7',
+    'SCOPE', 'TypeText owner scope mismatch');
+  typeCheck(hasCostKeys(owner, ['schemaVersion', 'scope', 'records', 'reused']) && owner.schemaVersion === 1
+    && Array.isArray(owner.records) && owner.records.every(row => hasCostKeys(row, ['skillId', 'TypeText', 'provenance']))
+    && Array.isArray(owner.reused) && owner.reused.every(row => hasCostKeys(row, ['skillId', 'ownerReference'])),
+  'SCHEMA', 'TypeText owner schema mismatch');
+  typeCheck(hasCostKeys(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
+    && Array.isArray(proof.records) && proof.records.every(row =>
+      hasCostKeys(row, ['sourceRecordIndex', 'fieldLocator', 'rawRecord']) && hasCostKeys(row.rawRecord, ['ID', 'TypeText'])),
+  'SCHEMA', 'TypeText proof schema mismatch');
+  typeCheck(isDeepStrictEqual(proof.source, {
+    repository: sourcePin.repository, ref: sourcePin.commit, path: sourcePin.path,
+    bytes: sourcePin.sizeBytes, sha256: sourcePin.sha256, gitBlob: sourcePin.gitBlobSha1,
+  }), 'SOURCE', 'Frozen TypeText source pin mismatch');
+
+  const ordinals = new Map([...typeFacts].map(([id, fact]) => [id, fact[2]]));
+  validateTypeAcquisitions(acquisitions, endpoints, ordinals);
+  const ids = checkTypeOwnership(owner, types, hero16);
+  typeCheck(ids.length === 38 && isDeepStrictEqual(owner.records.map(row => row.skillId), ids),
+    'SET', 'TypeText owner ID set or order mismatch');
+  typeCheck(isDeepStrictEqual(proof.records.map(row => row.rawRecord.ID), ids),
+    'SET', 'TypeText proof ID set or order mismatch');
+  for (const { sourceRecordIndex, fieldLocator, rawRecord } of proof.records) {
+    const [index, literal] = typeFacts.get(rawRecord.ID);
+    typeCheck(sourceRecordIndex === index && fieldLocator === `/${index}/TypeText`,
+      'LOCATOR', `Physical TypeText locator mismatch for ${rawRecord.ID}`);
+    typeCheck(rawRecord.TypeText === literal, 'VALUE', `Frozen TypeText mismatch for ${rawRecord.ID}`);
+  }
+  typeCheck(costHash(JSON.stringify(proof.records)) === '03f3f0e749a3467463809066e7679334f816f6509fe8400037337b21c940e595',
+    'VALUE', 'Ordered TypeText proof records digest mismatch');
+  for (const [i, row] of owner.records.entries()) {
+    typeCheck(row.TypeText === proof.records[i].rawRecord.TypeText,
+      'CANONICAL', `Canonical TypeText mismatch for ${row.skillId}`);
+    typeCheck(row.provenance === `${acquiredTypeProof}#/records/${i}/rawRecord`,
+      'CANONICAL', `TypeText proof pointer mismatch for ${row.skillId}`);
+  }
+  typeCheck(costHash(proofBytes) === '2a75e359db56b73615a058bb90c792646822750f9bbcb8dbc62d37ea7af58f7f',
+    'BYTES', 'TypeText proof bytes mismatch');
+  typeCheck(costHash(ownerBytes) === 'bc9b59868d82cbf59779569d9383f0cd2134c3a29eb7a8e4a578bfdb0918eb6a',
+    'BYTES', 'TypeText owner bytes mismatch');
+}
+
 export async function validateSkillIdentities(root = process.cwd()) {
   const [evidence, soldierEvidence, canonical, talent, hero15Evidence, hero15GeneralEvidence, hero15FetterEvidence, hero15FetterReferenceEvidence, hero15FetterReferenceCanonical, hero15AwakeningEvidence, awakeningReferences, hero15HeartFetterSkillEvidence, heartFetterRawDetails, hero15HeartFetterLv10SkillEvidence, heartFetterRawConditions, centralSkillEvidence] = await Promise.all([
     readJson(root, evidencePath), readJson(root, soldierEvidencePath), readJson(root, canonicalPath), readJson(root, talentPath), readJson(root, hero15EvidencePath), readJson(root, hero15GeneralEvidencePath),
@@ -1426,6 +1552,7 @@ export async function validateSkillIdentities(root = process.cwd()) {
   validateHero15OrdinarySkillTypes(typeEvidence, types);
   const bindings = await validateAcquiredSkillCosts(root);
   await validateAcquiredGeometry(root, { ...bindings, cooldowns, distances, areas });
+  await validateAcquiredTypes(root, types, bindings);
   console.log(`Skill identity validation: PASS (records=${canonical.records.length}; priorPopulationPreserved=108; Hero15CentralDiscipline=1; Hero15Awakening=1; Hero15Fetter=54; Hero15HeartFetter=1; Hero15HeartFetterLv10=1; Hero15Talent=4; Hero15General=9; TalentReferences=17; SoldierSkills=30; ID/Name/Desc only)`);
   console.log('Hero 15 ordinary SkillCost validation: PASS (9 exact source-native rows)');
   console.log('Hero 15 ordinary CDText validation: PASS (9 exact source-native strings)');
@@ -1442,6 +1569,7 @@ export async function validateSkillIdentities(root = process.cwd()) {
   console.log('NORMAL acquired Skill geometry second65: PASS (477 relations; 169 new IDs; 507 new literals; 119 reused IDs)');
   console.log('NORMAL acquired Skill geometry third65: PASS (461 relations; 132 new IDs; 396 new literals; 120 reused IDs)');
   console.log('NORMAL acquired Skill geometry final65: PASS (421 relations; 132 new IDs; 396 new literals; 100 reused IDs; total 265 Heroes; 1895 relations)');
+  console.log('NORMAL acquired Skill TypeText: PASS (40 relations; 38 new IDs; 2 reused IDs)');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-skill-identities.mjs')) {
