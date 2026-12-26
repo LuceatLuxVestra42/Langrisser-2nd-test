@@ -1,4 +1,4 @@
-import { validateThirdStage2Relations, validateThirdStage2Endpoints, validateSecondStage2Relations, validateSecondStage2Endpoints, validateFirstStage2Relations, validateFirstStage2Endpoints, validateGeometryAcquisitions, validateFirstGeometryAcquisitions, validateSecondGeometryAcquisitions, validateThirdGeometryAcquisitions, validateFinalGeometryAcquisitions, validateTypeAcquisitions, validateFirstTypeAcquisitions, validateSecondTypeAcquisitions, validateThirdTypeAcquisitions, validateFinalTypeAcquisitions, validateTypeClosure, validateStage2TypeRelations, validateStage2TypeEndpoints } from './validate-skill-identities.mjs';
+import { validateFinalStage2Relations, validateFinalStage2Endpoints, validateThirdStage2Relations, validateThirdStage2Endpoints, validateSecondStage2Relations, validateSecondStage2Endpoints, validateFirstStage2Relations, validateFirstStage2Endpoints, validateGeometryAcquisitions, validateFirstGeometryAcquisitions, validateSecondGeometryAcquisitions, validateThirdGeometryAcquisitions, validateFinalGeometryAcquisitions, validateTypeAcquisitions, validateFirstTypeAcquisitions, validateSecondTypeAcquisitions, validateThirdTypeAcquisitions, validateFinalTypeAcquisitions, validateTypeClosure, validateStage2TypeRelations, validateStage2TypeEndpoints } from './validate-skill-identities.mjs';
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -34,7 +34,7 @@ const stage2EndpointPaths = [
   'evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json',
 ];
 const paths = [
-  stage2TypeOwner, stage2TypeProof, ...stage2EndpointPaths, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-third65.v1.json", "evidence/source/awakening/hero-awakening-references-99190-99239.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-second65.v1.json", "evidence/source/awakening/hero-awakening-references-127-99189.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-first65.v1.json", "evidence/source/awakening/hero-awakening-references-8-18.v1.json", "evidence/source/awakening/hero15-awakening-references.v1.json", "evidence/source/awakening/hero-awakening-references-20-73.v1.json", "evidence/source/awakening/hero-awakening-references-74-126.v1.json",
+  stage2TypeOwner, stage2TypeProof, ...stage2EndpointPaths, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json", "evidence/source/awakening/hero-awakening-references-99240-99287.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-third65.v1.json", "evidence/source/awakening/hero-awakening-references-99190-99239.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-second65.v1.json", "evidence/source/awakening/hero-awakening-references-127-99189.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-first65.v1.json", "evidence/source/awakening/hero-awakening-references-8-18.v1.json", "evidence/source/awakening/hero15-awakening-references.v1.json", "evidence/source/awakening/hero-awakening-references-20-73.v1.json", "evidence/source/awakening/hero-awakening-references-74-126.v1.json",
   acquiredTypeOwner, acquiredTypeProof, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-final65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-third65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-first65.v1.json",
   geometryOwner, geometryProof, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-final65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-second65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-first65.v1.json",
   acquiredOwner, acquiredProof, acquisitionOwner, acquisitionProof,
@@ -1334,12 +1334,94 @@ async function testThirdStage2Types() {
   console.log(`NORMAL Stage2 awakening Skill TypeText third65 tests: PASS (${directCount} CLI negatives; ${pureCount} pure negatives)`);
 }
 
+async function testFinalStage2Types() {
+  const files = {
+    owner: stage2TypeOwner,
+    proof: "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json",
+    prior: "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-third65.v1.json",
+  };
+  const edit = mutate => original => {
+    const doc = JSON.parse(original);
+    mutate(doc);
+    return JSON.stringify(doc, null, 2) + '\n';
+  };
+  const remove = () => null;
+  const lf = original => original + '\n';
+  const cases = [
+ ['01','[AWAKEN_STAGE2_TYPE_THIRD_BYTES] Third65 Stage2 TypeText proof bytes mismatch',{prior:lf,proof:remove}],
+ ['02','[AWAKEN_STAGE2_TYPE_THIRD_BYTES] Third65 Stage2 TypeText owner bytes mismatch',{owner:edit(d=>{let r=d.records[135],v=r.skillId;delete r.skillId;r.skillId=v;}),proof:remove}],
+ ['03','[AWAKEN_STAGE2_TYPE_FINAL_SCOPE] Final57 Stage2 TypeText owner scope mismatch',{owner:edit(d=>{d.scope='NORMAL stage2 awakening skill TypeText pilot and three 65 Hero batches';d.records=d.records.slice(0,200)}),proof:remove}],
+ ['04','[AWAKEN_STAGE2_TYPE_FINAL_LOAD] Final57 Stage2 TypeText proof file missing',{proof:remove}],
+ ['05','[AWAKEN_STAGE2_TYPE_FINAL_LOAD] Final57 Stage2 TypeText proof JSON invalid',{proof:()=>'{'}],
+ ['06','[AWAKEN_STAGE2_TYPE_FINAL_SCHEMA] Final57 Stage2 TypeText owner schema mismatch',{owner:edit(d=>{d.extra=1})}],
+ ['07','[AWAKEN_STAGE2_TYPE_FINAL_SCHEMA] Final57 Stage2 TypeText proof schema mismatch',{proof:edit(d=>{d.records[0].rawRecord.SkillCost=1})}],
+ ['08','[AWAKEN_STAGE2_TYPE_FINAL_SOURCE] Frozen Final57 Stage2 TypeText source pin mismatch',{proof:edit(d=>{d.source.ref='0'+d.source.ref.slice(1)})}],
+ ['09','[AWAKEN_STAGE2_TYPE_FINAL_RELATION] Approved Final57 Stage2 TypeText relation mismatch',{pure:(hero)=>{delete hero(99231).stage2SkillReference}}],
+ ['10','[AWAKEN_STAGE2_TYPE_FINAL_RELATION] Approved Final57 Stage2 TypeText relation mismatch',{pure:(hero)=>{hero(19).stage2SkillReference=structuredClone(hero(99231).stage2SkillReference)}}],
+ ['11','[AWAKEN_STAGE2_TYPE_FINAL_ENDPOINT] Final57 Stage2 TypeText endpoint mismatch',{pure:(hero)=>{hero(99231).stage2SkillReference.endpointProvenance=hero(99231).stage2SkillReference.endpointProvenance.replace('99190-99239','99240-99287')}}],
+ ['12','[AWAKEN_STAGE2_TYPE_FINAL_ENDPOINT] Final57 Stage2 TypeText endpoint mismatch',{pure:(hero)=>{hero(99231).stage2SkillReference.endpointProvenance=hero(99240).stage2SkillReference.endpointProvenance}}],
+ ['13','[AWAKEN_STAGE2_TYPE_FINAL_ENDPOINT] Final57 Stage2 TypeText endpoint mismatch',{pure:(_,endpoint)=>{endpoint.skillEndpoint.sourceArrayIndex=2956}}],
+ ['14','[AWAKEN_STAGE2_TYPE_FINAL_OWNERSHIP] Existing TypeText owner for 12367',{owner:edit(d=>{d.records[200].skillId=12367})}],
+ ['15','[AWAKEN_STAGE2_TYPE_FINAL_SET] Final57 Stage2 TypeText owner ID set or order mismatch',{owner:edit(d=>{[d.records[200],d.records[201]]=[d.records[201],d.records[200]]})}],
+ ['16','[AWAKEN_STAGE2_TYPE_FINAL_SET] Final57 Stage2 TypeText proof Hero or Skill set or order mismatch',{proof:edit(d=>{d.records.pop()})}],
+ ['17','[AWAKEN_STAGE2_TYPE_FINAL_SET] Final57 Stage2 TypeText proof Hero or Skill set or order mismatch',{proof:edit(d=>{d.records[0].heroId=19})}],
+ ['18','[AWAKEN_STAGE2_TYPE_FINAL_LOCATOR] Physical TypeText locator mismatch for 12655',{proof:edit(d=>{let r=d.records.find(r=>r.rawRecord.ID===12655);r.sourceRecordIndex=2956;r.fieldLocator='/2956/TypeText'})}],
+ ['19','[AWAKEN_STAGE2_TYPE_FINAL_VALUE] Frozen TypeText mismatch for 12655',{proof:edit(d=>{d.records.find(r=>r.rawRecord.ID===12655).rawRecord.TypeText=1})}],
+ ['20','[AWAKEN_STAGE2_TYPE_FINAL_CANONICAL] Stage2 TypeText proof pointer mismatch for 12655',{owner:edit(d=>{let r=d.records.find(r=>r.skillId===12655);r.provenance=d.records.find(r=>r.skillId===12981).provenance})}],
+ ['21','[AWAKEN_STAGE2_TYPE_FINAL_BYTES] Final57 Stage2 TypeText proof bytes mismatch',{proof:lf,owner:lf}],
+ ['22','[AWAKEN_STAGE2_TYPE_FINAL_BYTES] Final57 Stage2 TypeText owner bytes mismatch',{owner:lf}],
+ ];
+  assert.equal(cases.length, 22);
+  const referenceBytes = await readFile(join(repo, 'canonical/hero-awakening-references.v1.json'), 'utf8');
+  const endpointBytes = await Promise.all(["evidence/source/awakening/hero-awakening-references-99190-99239.v1.json", "evidence/source/awakening/hero-awakening-references-99240-99287.v1.json"].map(path => readFile(join(repo, path), 'utf8')));
+  let directCount = 0, pureCount = 0;
+  for (const [number, reason, mutations] of cases) {
+    assert.equal(number, String(directCount + pureCount + 1).padStart(2, '0'));
+    if (mutations.pure) {
+      const references = JSON.parse(referenceBytes);
+      const endpoints = endpointBytes.map(bytes => JSON.parse(bytes));
+      const hero = id => references.records.find(row => row.heroId === id);
+      const endpoint = endpoints[0].heroes[41];
+      assert.equal(endpoint.heroId, 99231);
+      assert.equal(hero(99231).heroId, 99231);
+      mutations.pure(hero, endpoint);
+      assert.throws(() => validateFinalStage2Endpoints(validateFinalStage2Relations(references), endpoints),
+        { message: reason }, number);
+      pureCount++;
+      continue;
+    }
+    const saved = [];
+    try {
+      for (const [key, mutate] of Object.entries(mutations)) {
+        const path = join(repo, files[key]);
+        const original = await readFile(path, 'utf8');
+        const next = mutate(original);
+        assert.notEqual(next, original, number);
+        saved.push([path, original]);
+        if (next === null) await rm(path);
+        else await writeFile(path, next);
+      }
+      const result = run();
+      assert.equal(result.status, 1, number);
+      assert.equal(result.stderr.split('\n').find(line => line.startsWith('Error: ')), 'Error: ' + reason, number);
+      directCount++;
+    } finally {
+      for (const [path, original] of saved) await writeFile(path, original);
+    }
+  }
+  assert.equal(directCount, 17);
+  assert.equal(pureCount, 5);
+  assert.equal(directCount + pureCount, 22);
+  console.log(`NORMAL Stage2 awakening Skill TypeText final57 tests: PASS (${directCount} CLI negatives; ${pureCount} pure negatives)`);
+}
+
 const thirdScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and three 65 Hero batches";
 const secondScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and two 65 Hero batches";
 const firstScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and first 65 Heroes";
 const pilotScope = 'NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot, Heroes 3–7';
 try {
   const baseline = run();
+  assert.ok(baseline.stdout.includes('NORMAL Stage2 awakening Skill TypeText final57: PASS (57 Heroes; 57 new IDs; total 257 Heroes)\n'));
   assert.ok(baseline.stdout.includes('NORMAL Stage2 awakening Skill TypeText third65: PASS (65 Heroes; 65 new IDs; total 200 Heroes)\n'));
   assert.ok(baseline.stdout.includes('NORMAL Stage2 awakening Skill TypeText second65: PASS (65 Heroes; 65 new IDs; total 135 Heroes)\n'));
   assert.ok(baseline.stdout.includes('NORMAL Stage2 awakening Skill TypeText first65: PASS (65 Heroes; 65 new IDs; total 70 Heroes)\n'));
@@ -1685,7 +1767,9 @@ try {
   try { await writeFile(join(repo,stage2TypeOwner),JSON.stringify(firstStage2,null,2)+'\n'); await testFirstStage2Types(); } finally { await writeFile(join(repo,stage2TypeOwner),fullStage2); }
   const secondStage2=JSON.parse(fullStage2);secondStage2.scope='NORMAL stage2 awakening skill TypeText pilot and two 65 Hero batches';secondStage2.records=secondStage2.records.slice(0,135);
   try { await writeFile(join(repo,stage2TypeOwner),JSON.stringify(secondStage2,null,2)+'\n'); await testSecondStage2Types(); } finally { await writeFile(join(repo,stage2TypeOwner),fullStage2); }
-  await testThirdStage2Types();
+  const thirdStage2=JSON.parse(fullStage2);thirdStage2.scope='NORMAL stage2 awakening skill TypeText pilot and three 65 Hero batches';thirdStage2.records=thirdStage2.records.slice(0,200);
+  try { await writeFile(join(repo,stage2TypeOwner),JSON.stringify(thirdStage2,null,2)+'\n'); await testThirdStage2Types(); } finally { await writeFile(join(repo,stage2TypeOwner),fullStage2); }
+  await testFinalStage2Types();
 } finally {
   await rm(temp, { recursive: true, force: true });
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "NORMAL stage2 awakening skill TypeText pilot and three 65 Hero batches",
+  "scope": "NORMAL stage2 awakening skill TypeText all 257 approved Heroes",
   "records": [
     {
       "skillId": 12300,
@@ -1001,6 +1001,291 @@
       "skillId": 12658,
       "TypeText": "物理伤害",
       "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-third65.v1.json#/records/64/rawRecord"
+    },
+    {
+      "skillId": 12655,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/0/rawRecord"
+    },
+    {
+      "skillId": 12662,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/1/rawRecord"
+    },
+    {
+      "skillId": 12673,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/2/rawRecord"
+    },
+    {
+      "skillId": 12676,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/3/rawRecord"
+    },
+    {
+      "skillId": 12680,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/4/rawRecord"
+    },
+    {
+      "skillId": 12684,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/5/rawRecord"
+    },
+    {
+      "skillId": 12689,
+      "TypeText": "召唤",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/6/rawRecord"
+    },
+    {
+      "skillId": 12696,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/7/rawRecord"
+    },
+    {
+      "skillId": 12693,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/8/rawRecord"
+    },
+    {
+      "skillId": 12981,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/9/rawRecord"
+    },
+    {
+      "skillId": 12699,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/10/rawRecord"
+    },
+    {
+      "skillId": 12984,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/11/rawRecord"
+    },
+    {
+      "skillId": 12988,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/12/rawRecord"
+    },
+    {
+      "skillId": 12992,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/13/rawRecord"
+    },
+    {
+      "skillId": 13002,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/14/rawRecord"
+    },
+    {
+      "skillId": 13006,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/15/rawRecord"
+    },
+    {
+      "skillId": 12997,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/16/rawRecord"
+    },
+    {
+      "skillId": 13013,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/17/rawRecord"
+    },
+    {
+      "skillId": 13022,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/18/rawRecord"
+    },
+    {
+      "skillId": 13017,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/19/rawRecord"
+    },
+    {
+      "skillId": 13026,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/20/rawRecord"
+    },
+    {
+      "skillId": 13034,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/21/rawRecord"
+    },
+    {
+      "skillId": 13031,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/22/rawRecord"
+    },
+    {
+      "skillId": 13039,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/23/rawRecord"
+    },
+    {
+      "skillId": 13042,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/24/rawRecord"
+    },
+    {
+      "skillId": 13057,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/25/rawRecord"
+    },
+    {
+      "skillId": 13050,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/26/rawRecord"
+    },
+    {
+      "skillId": 13045,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/27/rawRecord"
+    },
+    {
+      "skillId": 13062,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/28/rawRecord"
+    },
+    {
+      "skillId": 13065,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/29/rawRecord"
+    },
+    {
+      "skillId": 13070,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/30/rawRecord"
+    },
+    {
+      "skillId": 13074,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/31/rawRecord"
+    },
+    {
+      "skillId": 13077,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/32/rawRecord"
+    },
+    {
+      "skillId": 13083,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/33/rawRecord"
+    },
+    {
+      "skillId": 13094,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/34/rawRecord"
+    },
+    {
+      "skillId": 13088,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/35/rawRecord"
+    },
+    {
+      "skillId": 13103,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/36/rawRecord"
+    },
+    {
+      "skillId": 13107,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/37/rawRecord"
+    },
+    {
+      "skillId": 13099,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/38/rawRecord"
+    },
+    {
+      "skillId": 13115,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/39/rawRecord"
+    },
+    {
+      "skillId": 13111,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/40/rawRecord"
+    },
+    {
+      "skillId": 13125,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/41/rawRecord"
+    },
+    {
+      "skillId": 13118,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/42/rawRecord"
+    },
+    {
+      "skillId": 13131,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/43/rawRecord"
+    },
+    {
+      "skillId": 13128,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/44/rawRecord"
+    },
+    {
+      "skillId": 13134,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/45/rawRecord"
+    },
+    {
+      "skillId": 13137,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/46/rawRecord"
+    },
+    {
+      "skillId": 13141,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/47/rawRecord"
+    },
+    {
+      "skillId": 13149,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/48/rawRecord"
+    },
+    {
+      "skillId": 13146,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/49/rawRecord"
+    },
+    {
+      "skillId": 13157,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/50/rawRecord"
+    },
+    {
+      "skillId": 13165,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/51/rawRecord"
+    },
+    {
+      "skillId": 13161,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/52/rawRecord"
+    },
+    {
+      "skillId": 13168,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/53/rawRecord"
+    },
+    {
+      "skillId": 13171,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/54/rawRecord"
+    },
+    {
+      "skillId": 13180,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/55/rawRecord"
+    },
+    {
+      "skillId": 13174,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json#/records/56/rawRecord"
     }
   ]
 }
