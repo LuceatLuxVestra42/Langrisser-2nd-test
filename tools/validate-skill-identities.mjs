@@ -660,6 +660,7 @@ async function validateAcquiredGeometry(root, inputs) {
   await validateSecondGeometry(root, actualOwner, actualBytes, fullOwner, inputs);
   await validateThirdGeometry(root, rootOwner, rootBytes, actualOwner, inputs);
   await validateFinalGeometry(root, finalOwner, finalBytes, rootOwner, inputs);
+  return finalOwner;
 }
 
 
@@ -1423,10 +1424,11 @@ export function validateFirstStage2Endpoints(tuples, endpoints) {
  firstStage2Check(info?.sourceArrayIndex===f[7] && info?.fields?.ID===f[1] && info?.fields?.Level2SkillID===f[3] && endpoint?.ID===f[3] && endpoint?.sourceArrayIndex===f[8],'ENDPOINT','First65 Stage2 TypeText endpoint mismatch');}
  firstStage2Check(costHash(JSON.stringify(tuples.map(r=>r.slice(0,7))))==="3ea8a963e2b400d626cf3fa57774e93284c59be3c3247cee02e7f92e1c76a89b",'RELATION','Approved First65 Stage2 TypeText relation mismatch');
 }
-async function validateFirstStage2Phase(root, references, types, hero16, acquiredTypes, full, fullBytes) {
+async function validateFirstStage2Phase(root, references, types, hero16, acquiredTypes, full, fullBytes, pilotEndpoints) {
  const expanded=full?.scope===firstStage2Scope && Array.isArray(full.records);
  const old=expanded?Object.fromEntries(Object.entries(full).filter(([k])=>['schemaVersion','scope','records'].includes(k)).map(([k,v])=>[k,k==='scope'?'NORMAL stage2 awakening skill TypeText pilot, Heroes 3–7':k==='records'?v.slice(0,5):v])):full;
  const endpoints=await validateStage2Pilot(root,references,types,hero16,acquiredTypes,old,expanded?Buffer.from(JSON.stringify(old,null,2)+'\n'):fullBytes);
+ stage2EndpointPaths.forEach((path, i) => pilotEndpoints.set(path, endpoints[i]));
  firstStage2Check(expanded,'SCOPE','First65 Stage2 TypeText owner scope mismatch');
  let bytes;try{bytes=await readFile(resolve(root,firstStage2Proof));}catch(e){if(e.code==='ENOENT')throw new Error('[AWAKEN_STAGE2_TYPE_FIRST_LOAD] First65 Stage2 TypeText proof file missing');throw e;}
  let proof;try{proof=JSON.parse(bytes.toString('utf8'));}catch{throw new Error('[AWAKEN_STAGE2_TYPE_FIRST_LOAD] First65 Stage2 TypeText proof JSON invalid');}
@@ -1462,10 +1464,10 @@ export function validateSecondStage2Endpoints(tuples, endpoints) {
  secondStage2Check(info?.sourceArrayIndex===f[7] && info?.fields?.ID===f[1] && info?.fields?.Level2SkillID===f[3] && endpoint?.ID===f[3] && endpoint?.sourceArrayIndex===f[8],'ENDPOINT','Second65 Stage2 TypeText endpoint mismatch');}
  secondStage2Check(costHash(JSON.stringify(tuples.map(r=>r.slice(0,7))))==="710d5c4c96a676a7c80df0f2b6965bcb61cf206e09224b35fff6dac11a4cd12e",'RELATION','Approved Second65 Stage2 TypeText relation mismatch');
 }
-async function validateSecondStage2Phase(root, references, types, hero16, acquiredTypes, full, fullBytes) {
+async function validateSecondStage2Phase(root, references, types, hero16, acquiredTypes, full, fullBytes, pilotEndpoints) {
  const expanded=full?.scope===secondStage2Scope && Array.isArray(full.records);
  const old=expanded?Object.fromEntries(Object.entries(full).filter(([k])=>['schemaVersion','scope','records'].includes(k)).map(([k,v])=>[k,k==='scope'?firstStage2Scope:k==='records'?v.slice(0,70):v])):full;
- const endpoints=await validateFirstStage2Phase(root,references,types,hero16,acquiredTypes,old,expanded?Buffer.from(JSON.stringify(old,null,2)+'\n'):fullBytes);
+ const endpoints=await validateFirstStage2Phase(root,references,types,hero16,acquiredTypes,old,expanded?Buffer.from(JSON.stringify(old,null,2)+'\n'):fullBytes,pilotEndpoints);
  secondStage2Check(expanded,'SCOPE','Second65 Stage2 TypeText owner scope mismatch');
  let bytes;try{bytes=await readFile(resolve(root,secondStage2Proof));}catch(e){if(e.code==='ENOENT')throw new Error('[AWAKEN_STAGE2_TYPE_SECOND_LOAD] Second65 Stage2 TypeText proof file missing');throw e;}
  let proof;try{proof=JSON.parse(bytes.toString('utf8'));}catch{throw new Error('[AWAKEN_STAGE2_TYPE_SECOND_LOAD] Second65 Stage2 TypeText proof JSON invalid');}
@@ -1501,10 +1503,10 @@ export function validateThirdStage2Endpoints(tuples, endpoints) {
  thirdStage2Check(info?.sourceArrayIndex===f[7] && info?.fields?.ID===f[1] && info?.fields?.Level2SkillID===f[3] && endpoint?.ID===f[3] && endpoint?.sourceArrayIndex===f[8],'ENDPOINT','Third65 Stage2 TypeText endpoint mismatch');}
  thirdStage2Check(costHash(JSON.stringify(tuples.map(r=>r.slice(0,7))))==="61eb0ef22bd75a6db7aeb6eb0b305c8518b7b2dc990117b32de10b3b16d0513f",'RELATION','Approved Third65 Stage2 TypeText relation mismatch');
 }
-async function validateFinalStage2Phase(root, references, types, hero16, acquiredTypes, full, fullBytes) {
+async function validateFinalStage2Phase(root, references, types, hero16, acquiredTypes, full, fullBytes, pilotEndpoints) {
  const expanded=full?.scope===thirdStage2Scope && Array.isArray(full.records);
  const old=expanded?Object.fromEntries(Object.entries(full).filter(([k])=>['schemaVersion','scope','records'].includes(k)).map(([k,v])=>[k,k==='scope'?secondStage2Scope:k==='records'?v.slice(0,135):v])):full;
- const endpoints=await validateSecondStage2Phase(root,references,types,hero16,acquiredTypes,old,expanded?Buffer.from(JSON.stringify(old,null,2)+'\n'):fullBytes);
+ const endpoints=await validateSecondStage2Phase(root,references,types,hero16,acquiredTypes,old,expanded?Buffer.from(JSON.stringify(old,null,2)+'\n'):fullBytes,pilotEndpoints);
  thirdStage2Check(expanded,'SCOPE','Third65 Stage2 TypeText owner scope mismatch');
  let bytes;try{bytes=await readFile(resolve(root,thirdStage2Proof));}catch(e){if(e.code==='ENOENT')throw new Error('[AWAKEN_STAGE2_TYPE_THIRD_LOAD] Third65 Stage2 TypeText proof file missing');throw e;}
  let proof;try{proof=JSON.parse(bytes.toString('utf8'));}catch{throw new Error('[AWAKEN_STAGE2_TYPE_THIRD_LOAD] Third65 Stage2 TypeText proof JSON invalid');}
@@ -1543,10 +1545,12 @@ export function validateFinalStage2Endpoints(tuples, endpoints) {
  finalStage2Check(costHash(JSON.stringify(tuples.map(r=>r.slice(0,7))))==="98cdd7a0c13f15f3d4c7bdf015ef907761b2fde6618d5f41beeb42e9aa23424f",'RELATION','Approved Final57 Stage2 TypeText relation mismatch');
 }
 async function validateStage2Types(root, references, types, hero16, acquiredTypes) {
+ // Later cohorts use different path arrays. Retain the authenticated pilot pair for this invocation only.
+ const pilotEndpoints = new Map();
  const {value:full,bytes:fullBytes}=await readStage2Type(root,stage2TypeOwner,'owner');
  const expanded=full?.scope===finalStage2Scope && Array.isArray(full.records);
  const old=expanded?Object.fromEntries(Object.entries(full).filter(([k])=>['schemaVersion','scope','records'].includes(k)).map(([k,v])=>[k,k==='scope'?thirdStage2Scope:k==='records'?v.slice(0,200):v])):full;
- const endpoints=await validateFinalStage2Phase(root,references,types,hero16,acquiredTypes,old,expanded?Buffer.from(JSON.stringify(old,null,2)+'\n'):fullBytes);
+ const endpoints=await validateFinalStage2Phase(root,references,types,hero16,acquiredTypes,old,expanded?Buffer.from(JSON.stringify(old,null,2)+'\n'):fullBytes,pilotEndpoints);
  finalStage2Check(expanded,'SCOPE','Final57 Stage2 TypeText owner scope mismatch');
  let bytes;try{bytes=await readFile(resolve(root,finalStage2Proof));}catch(e){if(e.code==='ENOENT')throw new Error('[AWAKEN_STAGE2_TYPE_FINAL_LOAD] Final57 Stage2 TypeText proof file missing');throw e;}
  let proof;try{proof=JSON.parse(bytes.toString('utf8'));}catch{throw new Error('[AWAKEN_STAGE2_TYPE_FINAL_LOAD] Final57 Stage2 TypeText proof JSON invalid');}
@@ -1561,6 +1565,141 @@ async function validateStage2Types(root, references, types, hero16, acquiredType
  finalStage2Check(costHash(JSON.stringify(proof.records))==="c1ef41e3bae917b617b98deb10bdc7405e9322ec762b81a110d16429a194ab9a",'VALUE','Ordered Final57 Stage2 TypeText proof records digest mismatch');
  for(const [i,r] of full.records.slice(200).entries()){finalStage2Check(r.TypeText===proof.records[i].rawRecord.TypeText,'CANONICAL',`Canonical TypeText mismatch for ${r.skillId}`);finalStage2Check(r.provenance===`${finalStage2Proof}#/records/${i}/rawRecord`,'CANONICAL',`Stage2 TypeText proof pointer mismatch for ${r.skillId}`);}
  finalStage2Check(costHash(bytes)==="30aa3f0ebb18733b3cdb3f428ed9a0585b5eb3acb244391518faa4de5f3adcbd",'BYTES','Final57 Stage2 TypeText proof bytes mismatch');finalStage2Check(costHash(fullBytes)==="4af577b05f2a27315dc95793d5f966f85c7f940b33f52b159036bd835d5b10df",'BYTES','Final57 Stage2 TypeText owner bytes mismatch');
+ return pilotEndpoints;
+}
+
+const stage2GeometryOwner = 'canonical/awakening-stage2-skill-geometry-internal.v1.json';
+const stage2GeometryProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-3-7.v1.json';
+// The pilot shares the approved Hero/Skill and physical row bindings in stage2Facts.
+const stage2GeometryLiterals = new Map([
+  [12300, ['3回合', '自身', '单体']],
+  [12155, ['5回合', '自身', '4格']],
+  [12078, ['4回合', '2格', '单体']],
+  [12079, ['5回合', '1格', '单体']],
+  [12263, ['3回合', '自身', '全场']],
+]);
+
+function stage2GeometryCheck(condition, code, message) {
+  if (!condition) throw new Error(`[AWAKEN_STAGE2_GEOMETRY_${code}] ${message}`);
+}
+
+async function readStage2Geometry(root, path, role) {
+  let bytes;
+  try {
+    bytes = await readFile(resolve(root, path));
+  } catch (error) {
+    stage2GeometryCheck(error.code !== 'ENOENT', 'LOAD', `Stage2 geometry ${role} file missing`);
+    throw error;
+  }
+  try {
+    return { value: JSON.parse(bytes.toString('utf8')), bytes };
+  } catch {
+    throw new Error(`[AWAKEN_STAGE2_GEOMETRY_LOAD] Stage2 geometry ${role} JSON invalid`);
+  }
+}
+
+export function validateStage2GeometryBindings(references, endpoints, ordinaryOwners, owner, proof) {
+  const relation = condition => stage2GeometryCheck(condition, 'RELATION', 'Approved Stage2 geometry relation mismatch');
+  const undefinedHeroes = new Set([19, 22, 23, 24, 41, 42, 43, 45, 47, 48]);
+  const heroes = new Map();
+  const skills = new Set();
+  relation(Array.isArray(references?.records) && references.records.length === 267);
+  const universe = references.records.map(row => {
+    relation(Number.isInteger(row?.heroId) && !heroes.has(row.heroId)
+      && row.awakeningSourceNamespace === 'ConfigDataAwakenInfo.ID' && row.awakenInfoId === row.heroId);
+    heroes.set(row.heroId, row);
+    const key = [row.heroId, row.awakeningSourceNamespace, row.awakenInfoId];
+    if (undefinedHeroes.has(row.heroId)) {
+      relation(!Object.hasOwn(row, 'stage2SkillReference'));
+      return [...key, null];
+    }
+    const ref = row.stage2SkillReference;
+    relation(ref?.sourceField === 'Level2SkillID' && ref.endpointNamespace === 'ConfigDataSkillInfo.ID'
+      && Number.isInteger(ref.skillId) && !skills.has(ref.skillId));
+    skills.add(ref.skillId);
+    return [...key, [ref.sourceField, ref.skillId, ref.endpointNamespace, ref.evidenceProvenance, ref.endpointProvenance]];
+  });
+  relation(skills.size === 257);
+  for (const { heroId, skillId } of stage2Facts) {
+    relation(heroes.get(heroId)?.stage2SkillReference?.skillId === skillId);
+  }
+
+  // Resolve only the pinned path and ordinal. Diagnose pointer or physical drift before hashing either projection.
+  const tuples = stage2Facts.map(({ heroId, skillId, file, ordinal, awakenIndex, skillIndex }) => {
+    const row = heroes.get(heroId);
+    const ref = row.stage2SkillReference;
+    const path = stage2EndpointPaths[file];
+    const base = `${path}#/heroes/${ordinal}`;
+    const rows = endpoints.get(path)?.heroes;
+    const endpoint = rows?.[ordinal];
+    stage2GeometryCheck(row.evidenceProvenance === `${base}/awakenInfo`
+      && ref.evidenceProvenance === `${base}/awakenInfo/fields/Level2SkillID`
+      && ref.endpointProvenance === `${base}/skillEndpoint`
+      && Array.isArray(rows) && endpoint?.heroId === heroId
+      && endpoint.awakenInfo?.sourceArrayIndex === awakenIndex
+      && endpoint.awakenInfo.fields?.ID === row.awakenInfoId && endpoint.awakenInfo.fields.Level2SkillID === skillId
+      && endpoint.skillEndpoint?.ID === skillId && endpoint.skillEndpoint.sourceArrayIndex === skillIndex,
+    'ENDPOINT', 'Stage2 geometry endpoint mismatch');
+    return [row.heroId, row.awakenInfoId, ref.sourceField, ref.skillId, ref.endpointNamespace,
+      ref.evidenceProvenance, ref.endpointProvenance];
+  });
+  relation(costHash(JSON.stringify(tuples)) === 'e4fc3fe2f284f7d622803dfb541459d721ea95ee4b988e7f2efa493f71037047');
+  relation(costHash(JSON.stringify(universe)) === 'f395d6273df07ca13dff0fc9ccdc0b63f2c804503f4c1daa8d9d3cc158ac1355');
+
+  const owned = new Set(ordinaryOwners.flatMap(doc => doc.records.map(row => row.skillId)));
+  for (const { skillId } of owner.records) {
+    stage2GeometryCheck(!owned.has(skillId), 'OWNERSHIP', `Existing geometry owner for ${skillId}`);
+  }
+  stage2GeometryCheck(isDeepStrictEqual(owner.records.map(row => row.skillId), stage2Facts.map(row => row.skillId)),
+    'SET', 'Stage2 geometry owner ID set or order mismatch');
+  stage2GeometryCheck(isDeepStrictEqual(proof.records.map(row => [row.heroId, row.rawRecord.ID]),
+    stage2Facts.map(row => [row.heroId, row.skillId])), 'SET', 'Stage2 geometry proof Hero or Skill set or order mismatch');
+}
+
+async function validateStage2Geometry(root, references, endpoints, ordinaryOwners) {
+  const { value: owner, bytes: ownerBytes } = await readStage2Geometry(root, stage2GeometryOwner, 'owner');
+  const { value: proof, bytes: proofBytes } = await readStage2Geometry(root, stage2GeometryProof, 'proof');
+  stage2GeometryCheck(hasCostKeys(owner, ['schemaVersion', 'scope', 'records']) && owner.schemaVersion === 1
+    && owner.scope === 'NORMAL stage2 awakening skill CDText DistanceText RangeText pilot Heroes 3–7'
+    && Array.isArray(owner.records) && owner.records.every(row => hasCostKeys(row, ['skillId', ...geometryFields, 'provenance'])),
+  'SCHEMA', 'Stage2 geometry owner schema mismatch');
+  stage2GeometryCheck(hasCostKeys(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
+    && Array.isArray(proof.records) && proof.records.every(row =>
+      hasCostKeys(row, ['heroId', 'sourceRecordIndex', 'fieldLocators', 'rawRecord'])
+      && hasCostKeys(row.fieldLocators, geometryFields) && hasCostKeys(row.rawRecord, ['ID', ...geometryFields])),
+  'SCHEMA', 'Stage2 geometry proof schema mismatch');
+  stage2GeometryCheck(isDeepStrictEqual(proof.source, {
+    repository: sourcePin.repository, ref: sourcePin.commit, path: sourcePin.path,
+    bytes: sourcePin.sizeBytes, sha256: sourcePin.sha256, gitBlob: sourcePin.gitBlobSha1,
+  }), 'SOURCE', 'Frozen Stage2 geometry source pin mismatch');
+
+  validateStage2GeometryBindings(references, endpoints, ordinaryOwners, owner, proof);
+  for (const [i, { sourceRecordIndex, fieldLocators }] of proof.records.entries()) {
+    const { skillId, skillIndex } = stage2Facts[i];
+    stage2GeometryCheck(sourceRecordIndex === skillIndex
+      && geometryFields.every(key => fieldLocators[key] === `/${skillIndex}/${key}`),
+    'LOCATOR', `Physical geometry locator mismatch for ${skillId}`);
+  }
+  for (const { rawRecord } of proof.records) {
+    const values = stage2GeometryLiterals.get(rawRecord.ID);
+    for (const [j, key] of geometryFields.entries()) {
+      stage2GeometryCheck(rawRecord[key] === values[j], 'VALUE', `Frozen geometry ${key} mismatch for ${rawRecord.ID}`);
+    }
+  }
+  stage2GeometryCheck(costHash(JSON.stringify(proof.records)) === 'cb89c17e96b0db673641965a235242653ba9c65022dd733a95cf94d730dcf6c7',
+    'VALUE', 'Ordered Stage2 geometry proof records digest mismatch');
+  for (const [i, row] of owner.records.entries()) {
+    for (const key of geometryFields) {
+      stage2GeometryCheck(row[key] === proof.records[i].rawRecord[key],
+        'CANONICAL', `Canonical geometry ${key} mismatch for ${row.skillId}`);
+    }
+    stage2GeometryCheck(row.provenance === `${stage2GeometryProof}#/records/${i}/rawRecord`,
+      'CANONICAL', `Stage2 geometry proof pointer mismatch for ${row.skillId}`);
+  }
+  stage2GeometryCheck(costHash(proofBytes) === 'caf222bba7bc32f5c3025491838f6148e5183af93ec840f8ee4e9457a13f2d3b',
+    'BYTES', 'Stage2 geometry proof bytes mismatch');
+  stage2GeometryCheck(costHash(ownerBytes) === '3f4fe4cbb17d6f9d577c3611e2f9776c7a65f8b89fafb3463aa2fd1bd89044b3',
+    'BYTES', 'Stage2 geometry owner bytes mismatch');
 }
 
 export async function validateSkillIdentities(root = process.cwd()) {
@@ -2028,9 +2167,11 @@ export async function validateSkillIdentities(root = process.cwd()) {
   ]);
   validateHero15OrdinarySkillTypes(typeEvidence, types);
   const bindings = await validateAcquiredSkillCosts(root);
-  await validateAcquiredGeometry(root, { ...bindings, cooldowns, distances, areas });
+  const acquiredGeometry = await validateAcquiredGeometry(root, { ...bindings, cooldowns, distances, areas });
   const acquiredTypes = await validateAcquiredTypes(root, types, bindings);
-  await validateStage2Types(root, awakeningReferences, types, bindings.hero16, acquiredTypes);
+  const pilotEndpoints = await validateStage2Types(root, awakeningReferences, types, bindings.hero16, acquiredTypes);
+  await validateStage2Geometry(root, awakeningReferences, pilotEndpoints,
+    [acquiredGeometry, cooldowns, distances, areas, bindings.hero16]);
   console.log(`Skill identity validation: PASS (records=${canonical.records.length}; priorPopulationPreserved=108; Hero15CentralDiscipline=1; Hero15Awakening=1; Hero15Fetter=54; Hero15HeartFetter=1; Hero15HeartFetterLv10=1; Hero15Talent=4; Hero15General=9; TalentReferences=17; SoldierSkills=30; ID/Name/Desc only)`);
   console.log('Hero 15 ordinary SkillCost validation: PASS (9 exact source-native rows)');
   console.log('Hero 15 ordinary CDText validation: PASS (9 exact source-native strings)');
@@ -2057,6 +2198,7 @@ export async function validateSkillIdentities(root = process.cwd()) {
   console.log('NORMAL Stage2 awakening Skill TypeText second65: PASS (65 Heroes; 65 new IDs; total 135 Heroes)');
   console.log('NORMAL Stage2 awakening Skill TypeText third65: PASS (65 Heroes; 65 new IDs; total 200 Heroes)');
   console.log('NORMAL Stage2 awakening Skill TypeText final57: PASS (57 Heroes; 57 new IDs; total 257 Heroes)');
+  console.log('NORMAL Stage2 awakening Skill geometry: PASS (5 Heroes; 5 new IDs; 15 new literals)');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-skill-identities.mjs')) {

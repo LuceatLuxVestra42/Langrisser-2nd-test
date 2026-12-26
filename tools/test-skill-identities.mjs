@@ -1,4 +1,4 @@
-import { validateFinalStage2Relations, validateFinalStage2Endpoints, validateThirdStage2Relations, validateThirdStage2Endpoints, validateSecondStage2Relations, validateSecondStage2Endpoints, validateFirstStage2Relations, validateFirstStage2Endpoints, validateGeometryAcquisitions, validateFirstGeometryAcquisitions, validateSecondGeometryAcquisitions, validateThirdGeometryAcquisitions, validateFinalGeometryAcquisitions, validateTypeAcquisitions, validateFirstTypeAcquisitions, validateSecondTypeAcquisitions, validateThirdTypeAcquisitions, validateFinalTypeAcquisitions, validateTypeClosure, validateStage2TypeRelations, validateStage2TypeEndpoints } from './validate-skill-identities.mjs';
+import { validateStage2GeometryBindings, validateFinalStage2Relations, validateFinalStage2Endpoints, validateThirdStage2Relations, validateThirdStage2Endpoints, validateSecondStage2Relations, validateSecondStage2Endpoints, validateFirstStage2Relations, validateFirstStage2Endpoints, validateGeometryAcquisitions, validateFirstGeometryAcquisitions, validateSecondGeometryAcquisitions, validateThirdGeometryAcquisitions, validateFinalGeometryAcquisitions, validateTypeAcquisitions, validateFirstTypeAcquisitions, validateSecondTypeAcquisitions, validateThirdTypeAcquisitions, validateFinalTypeAcquisitions, validateTypeClosure, validateStage2TypeRelations, validateStage2TypeEndpoints } from './validate-skill-identities.mjs';
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -29,11 +29,14 @@ const acquiredTypeOwner = 'canonical/ordinary-acquired-skill-types-internal.v1.j
 const acquiredTypeProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json';
 const stage2TypeOwner = 'canonical/awakening-stage2-skill-types-internal.v1.json';
 const stage2TypeProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-3-7.v1.json';
+const stage2GeometryOwner = 'canonical/awakening-stage2-skill-geometry-internal.v1.json';
+const stage2GeometryProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-3-7.v1.json';
 const stage2EndpointPaths = [
   'evidence/source/awakening/hero-awakening-references-1-3-5-6-7.v1.json',
   'evidence/source/awakening/hero-awakening-references-pilot-4-19-44.v1.json',
 ];
 const paths = [
+  stage2GeometryOwner, stage2GeometryProof,
   stage2TypeOwner, stage2TypeProof, ...stage2EndpointPaths, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-final57.v1.json", "evidence/source/awakening/hero-awakening-references-99240-99287.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-third65.v1.json", "evidence/source/awakening/hero-awakening-references-99190-99239.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-second65.v1.json", "evidence/source/awakening/hero-awakening-references-127-99189.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-types-first65.v1.json", "evidence/source/awakening/hero-awakening-references-8-18.v1.json", "evidence/source/awakening/hero15-awakening-references.v1.json", "evidence/source/awakening/hero-awakening-references-20-73.v1.json", "evidence/source/awakening/hero-awakening-references-74-126.v1.json",
   acquiredTypeOwner, acquiredTypeProof, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-final65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-third65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-first65.v1.json",
   geometryOwner, geometryProof, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-final65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-second65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-first65.v1.json",
@@ -1415,12 +1418,151 @@ async function testFinalStage2Types() {
   console.log(`NORMAL Stage2 awakening Skill TypeText final57 tests: PASS (${directCount} CLI negatives; ${pureCount} pure negatives)`);
 }
 
+async function testStage2Geometry() {
+  const files = { owner: stage2GeometryOwner, proof: stage2GeometryProof };
+  const edit = mutate => original => {
+    const doc = JSON.parse(original);
+    mutate(doc);
+    return JSON.stringify(doc, null, 2) + '\n';
+  };
+  const remove = () => null;
+  const lf = original => original + '\n';
+  const cases = [
+    ['01', '[AWAKEN_STAGE2_GEOMETRY_LOAD] Stage2 geometry owner file missing', { owner: remove }],
+    ['02', '[AWAKEN_STAGE2_GEOMETRY_LOAD] Stage2 geometry proof file missing', { proof: remove }],
+    ['03', '[AWAKEN_STAGE2_GEOMETRY_LOAD] Stage2 geometry proof JSON invalid', { proof: () => '{' }],
+    ['04', '[AWAKEN_STAGE2_GEOMETRY_SCHEMA] Stage2 geometry owner schema mismatch', {
+      owner: edit(doc => { doc.extra = 1; }),
+    }],
+    ['05', '[AWAKEN_STAGE2_GEOMETRY_SCHEMA] Stage2 geometry proof schema mismatch', {
+      proof: edit(doc => { doc.records[0].rawRecord.SkillCost = 1; }),
+    }],
+    ['06', '[AWAKEN_STAGE2_GEOMETRY_SOURCE] Frozen Stage2 geometry source pin mismatch', {
+      proof: edit(doc => { doc.source.ref = 'main'; }),
+    }],
+    ['07', '[AWAKEN_STAGE2_GEOMETRY_RELATION] Approved Stage2 geometry relation mismatch', {
+      pure: ({ references, hero }) => { references.records.push(structuredClone(hero(3))); },
+    }],
+    ['08', '[AWAKEN_STAGE2_GEOMETRY_RELATION] Approved Stage2 geometry relation mismatch', {
+      pure: ({ hero }) => { hero(19).stage2SkillReference = structuredClone(hero(3).stage2SkillReference); },
+    }],
+    ['09', '[AWAKEN_STAGE2_GEOMETRY_RELATION] Approved Stage2 geometry relation mismatch', {
+      pure: ({ hero }) => { hero(3).stage2SkillReference.sourceField = 'Awaken1LevelID'; },
+    }],
+    ['10', '[AWAKEN_STAGE2_GEOMETRY_ENDPOINT] Stage2 geometry endpoint mismatch', {
+      pure: ({ hero }) => {
+        const ref = hero(3).stage2SkillReference;
+        ref.endpointProvenance = ref.endpointProvenance.replace(stage2EndpointPaths[0],
+          'evidence/source/awakening/hero-awakening-references-99240-99287.v1.json');
+      },
+    }],
+    ['11', '[AWAKEN_STAGE2_GEOMETRY_ENDPOINT] Stage2 geometry endpoint mismatch', {
+      pure: ({ hero }) => { hero(3).stage2SkillReference.endpointProvenance = hero(5).stage2SkillReference.endpointProvenance; },
+    }],
+    ['12', '[AWAKEN_STAGE2_GEOMETRY_ENDPOINT] Stage2 geometry endpoint mismatch', {
+      pure: ({ endpoints }) => { endpoints.get(stage2EndpointPaths[0]).heroes[1].skillEndpoint.sourceArrayIndex = 1788; },
+    }],
+    ['13', '[AWAKEN_STAGE2_GEOMETRY_OWNERSHIP] Existing geometry owner for 12300', {
+      pure: ({ ordinaryOwners, owner }) => {
+        ordinaryOwners[0].records[0].skillId = 12300;
+        owner.records.pop();
+      },
+    }],
+    ['14', '[AWAKEN_STAGE2_GEOMETRY_SET] Stage2 geometry proof Hero or Skill set or order mismatch', {
+      proof: edit(({ records }) => { [records[0], records[1]] = [records[1], records[0]]; }),
+    }],
+    ['15', '[AWAKEN_STAGE2_GEOMETRY_SET] Stage2 geometry owner ID set or order mismatch', {
+      owner: edit(doc => { doc.records.pop(); }),
+    }],
+    ['16', '[AWAKEN_STAGE2_GEOMETRY_SET] Stage2 geometry proof Hero or Skill set or order mismatch', {
+      proof: edit(doc => { doc.records[0].heroId = 19; }),
+    }],
+    ['17', '[AWAKEN_STAGE2_GEOMETRY_LOCATOR] Physical geometry locator mismatch for 12300', {
+      proof: edit(doc => {
+        const row = doc.records[0];
+        row.sourceRecordIndex = 1788;
+        for (const key of Object.keys(row.fieldLocators)) row.fieldLocators[key] = `/1788/${key}`;
+      }),
+    }],
+    ['18', '[AWAKEN_STAGE2_GEOMETRY_LOCATOR] Physical geometry locator mismatch for 12078', {
+      proof: edit(doc => {
+        const fields = doc.records[2].fieldLocators;
+        [fields.DistanceText, fields.RangeText] = [fields.RangeText, fields.DistanceText];
+      }),
+    }],
+    ['19', '[AWAKEN_STAGE2_GEOMETRY_VALUE] Frozen geometry CDText mismatch for 12300', {
+      proof: edit(doc => { doc.records[0].rawRecord.CDText = 3; }),
+    }],
+    ['20', '[AWAKEN_STAGE2_GEOMETRY_VALUE] Frozen geometry DistanceText mismatch for 12078', {
+      proof: edit(doc => {
+        const raw = doc.records[2].rawRecord;
+        [raw.DistanceText, raw.RangeText] = [raw.RangeText, raw.DistanceText];
+      }),
+    }],
+    ['21', '[AWAKEN_STAGE2_GEOMETRY_CANONICAL] Canonical geometry RangeText mismatch for 12300', {
+      owner: edit(doc => { doc.records[0].RangeText = '-'; }),
+    }],
+    ['22', '[AWAKEN_STAGE2_GEOMETRY_CANONICAL] Stage2 geometry proof pointer mismatch for 12300', {
+      owner: edit(doc => { doc.records[0].provenance = doc.records[2].provenance; }),
+    }],
+    ['23', '[AWAKEN_STAGE2_GEOMETRY_BYTES] Stage2 geometry proof bytes mismatch', { owner: lf, proof: lf }],
+    ['24', '[AWAKEN_STAGE2_GEOMETRY_BYTES] Stage2 geometry owner bytes mismatch', { owner: lf }],
+  ];
+  assert.equal(cases.length, 24);
+  const ordinaryPaths = [geometryOwner, cooldownOwner, distanceOwner, areaOwner, 'canonical/hero-16-ordinary-skills.v1.json'];
+  const inputs = new Map(await Promise.all([
+    'canonical/hero-awakening-references.v1.json', ...stage2EndpointPaths, ...ordinaryPaths, ...Object.values(files),
+  ].map(async path => [path, await readFile(join(repo, path), 'utf8')])));
+  const fresh = path => JSON.parse(inputs.get(path));
+  let directCount = 0, pureCount = 0;
+  for (const [number, reason, mutations] of cases) {
+    assert.equal(number, String(directCount + pureCount + 1).padStart(2, '0'));
+    if (mutations.pure) {
+      const references = fresh('canonical/hero-awakening-references.v1.json');
+      const hero = id => references.records.find(row => row.heroId === id);
+      const endpoints = new Map(stage2EndpointPaths.map(path => [path, fresh(path)]));
+      const ordinaryOwners = ordinaryPaths.map(fresh);
+      const owner = fresh(files.owner);
+      const proof = fresh(files.proof);
+      mutations.pure({ references, hero, endpoints, ordinaryOwners, owner });
+      assert.throws(() => validateStage2GeometryBindings(references, endpoints, ordinaryOwners, owner, proof),
+        { message: reason }, number);
+      pureCount++;
+      continue;
+    }
+    const saved = [];
+    try {
+      for (const [role, mutate] of Object.entries(mutations)) {
+        const path = join(repo, files[role]);
+        const original = inputs.get(files[role]);
+        const next = mutate(original);
+        assert.notEqual(next, original, number);
+        saved.push([path, original]);
+        if (next === null) await rm(path);
+        else await writeFile(path, next);
+      }
+      const result = run();
+      assert.equal(result.status, 1, number);
+      assert.equal(result.stderr.split('\n').find(line => line.startsWith('Error: ')), 'Error: ' + reason, number);
+      directCount++;
+    } finally {
+      for (const [path, original] of saved) await writeFile(path, original);
+    }
+  }
+  assert.equal(directCount, 17);
+  assert.equal(pureCount, 7);
+  assert.equal(directCount + pureCount, 24);
+  console.log(`NORMAL Stage2 awakening Skill geometry tests: PASS (${directCount} CLI negatives; ${pureCount} pure negatives)`);
+}
+
 const thirdScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and three 65 Hero batches";
 const secondScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and two 65 Hero batches";
 const firstScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and first 65 Heroes";
 const pilotScope = 'NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot, Heroes 3–7';
 try {
   const baseline = run();
+  assert.deepEqual(baseline.stdout.split('\n').filter(line => line.startsWith('NORMAL Stage2 awakening Skill geometry:')),
+    ['NORMAL Stage2 awakening Skill geometry: PASS (5 Heroes; 5 new IDs; 15 new literals)']);
   assert.ok(baseline.stdout.includes('NORMAL Stage2 awakening Skill TypeText final57: PASS (57 Heroes; 57 new IDs; total 257 Heroes)\n'));
   assert.ok(baseline.stdout.includes('NORMAL Stage2 awakening Skill TypeText third65: PASS (65 Heroes; 65 new IDs; total 200 Heroes)\n'));
   assert.ok(baseline.stdout.includes('NORMAL Stage2 awakening Skill TypeText second65: PASS (65 Heroes; 65 new IDs; total 135 Heroes)\n'));
@@ -1770,6 +1912,7 @@ try {
   const thirdStage2=JSON.parse(fullStage2);thirdStage2.scope='NORMAL stage2 awakening skill TypeText pilot and three 65 Hero batches';thirdStage2.records=thirdStage2.records.slice(0,200);
   try { await writeFile(join(repo,stage2TypeOwner),JSON.stringify(thirdStage2,null,2)+'\n'); await testThirdStage2Types(); } finally { await writeFile(join(repo,stage2TypeOwner),fullStage2); }
   await testFinalStage2Types();
+  await testStage2Geometry();
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
