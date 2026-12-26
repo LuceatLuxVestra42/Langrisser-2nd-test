@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "scope": "NORMAL stage2 awakening skill CDText DistanceText RangeText pilot Heroes 3–7",
+  "records": [
+    {
+      "skillId": 12300,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-3-7.v1.json#/records/0/rawRecord"
+    },
+    {
+      "skillId": 12155,
+      "CDText": "5回合",
+      "DistanceText": "自身",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-3-7.v1.json#/records/1/rawRecord"
+    },
+    {
+      "skillId": 12078,
+      "CDText": "4回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-3-7.v1.json#/records/2/rawRecord"
+    },
+    {
+      "skillId": 12079,
+      "CDText": "5回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-3-7.v1.json#/records/3/rawRecord"
+    },
+    {
+      "skillId": 12263,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "全场",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-3-7.v1.json#/records/4/rawRecord"
+    }
+  ]
+}
