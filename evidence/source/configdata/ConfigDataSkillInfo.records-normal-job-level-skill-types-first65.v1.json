@@ -1,0 +1,1533 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSkillInfo.json",
+    "bytes": 20948140,
+    "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+    "gitBlob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19"
+  },
+  "records": [
+    {
+      "sourceRecordIndex": 1769,
+      "fieldLocator": "/1769/TypeText",
+      "rawRecord": {
+        "ID": 5004,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1770,
+      "fieldLocator": "/1770/TypeText",
+      "rawRecord": {
+        "ID": 5005,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1773,
+      "fieldLocator": "/1773/TypeText",
+      "rawRecord": {
+        "ID": 5008,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1774,
+      "fieldLocator": "/1774/TypeText",
+      "rawRecord": {
+        "ID": 5009,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1776,
+      "fieldLocator": "/1776/TypeText",
+      "rawRecord": {
+        "ID": 5012,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1777,
+      "fieldLocator": "/1777/TypeText",
+      "rawRecord": {
+        "ID": 5013,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1778,
+      "fieldLocator": "/1778/TypeText",
+      "rawRecord": {
+        "ID": 5014,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1780,
+      "fieldLocator": "/1780/TypeText",
+      "rawRecord": {
+        "ID": 5016,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1784,
+      "fieldLocator": "/1784/TypeText",
+      "rawRecord": {
+        "ID": 5021,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1785,
+      "fieldLocator": "/1785/TypeText",
+      "rawRecord": {
+        "ID": 5022,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1787,
+      "fieldLocator": "/1787/TypeText",
+      "rawRecord": {
+        "ID": 5024,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1791,
+      "fieldLocator": "/1791/TypeText",
+      "rawRecord": {
+        "ID": 5028,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1793,
+      "fieldLocator": "/1793/TypeText",
+      "rawRecord": {
+        "ID": 5095,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1794,
+      "fieldLocator": "/1794/TypeText",
+      "rawRecord": {
+        "ID": 5098,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1795,
+      "fieldLocator": "/1795/TypeText",
+      "rawRecord": {
+        "ID": 5100,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1803,
+      "fieldLocator": "/1803/TypeText",
+      "rawRecord": {
+        "ID": 6007,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1804,
+      "fieldLocator": "/1804/TypeText",
+      "rawRecord": {
+        "ID": 6008,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1806,
+      "fieldLocator": "/1806/TypeText",
+      "rawRecord": {
+        "ID": 10101,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1808,
+      "fieldLocator": "/1808/TypeText",
+      "rawRecord": {
+        "ID": 10103,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1809,
+      "fieldLocator": "/1809/TypeText",
+      "rawRecord": {
+        "ID": 10104,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1811,
+      "fieldLocator": "/1811/TypeText",
+      "rawRecord": {
+        "ID": 10106,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1812,
+      "fieldLocator": "/1812/TypeText",
+      "rawRecord": {
+        "ID": 10107,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1813,
+      "fieldLocator": "/1813/TypeText",
+      "rawRecord": {
+        "ID": 10108,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1814,
+      "fieldLocator": "/1814/TypeText",
+      "rawRecord": {
+        "ID": 10109,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1817,
+      "fieldLocator": "/1817/TypeText",
+      "rawRecord": {
+        "ID": 10114,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1818,
+      "fieldLocator": "/1818/TypeText",
+      "rawRecord": {
+        "ID": 10116,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1821,
+      "fieldLocator": "/1821/TypeText",
+      "rawRecord": {
+        "ID": 10201,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1822,
+      "fieldLocator": "/1822/TypeText",
+      "rawRecord": {
+        "ID": 10202,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1823,
+      "fieldLocator": "/1823/TypeText",
+      "rawRecord": {
+        "ID": 10203,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1825,
+      "fieldLocator": "/1825/TypeText",
+      "rawRecord": {
+        "ID": 10205,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1829,
+      "fieldLocator": "/1829/TypeText",
+      "rawRecord": {
+        "ID": 10208,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1831,
+      "fieldLocator": "/1831/TypeText",
+      "rawRecord": {
+        "ID": 10210,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2099,
+      "fieldLocator": "/2099/TypeText",
+      "rawRecord": {
+        "ID": 10214,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1834,
+      "fieldLocator": "/1834/TypeText",
+      "rawRecord": {
+        "ID": 10216,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1835,
+      "fieldLocator": "/1835/TypeText",
+      "rawRecord": {
+        "ID": 10218,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1838,
+      "fieldLocator": "/1838/TypeText",
+      "rawRecord": {
+        "ID": 10223,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1845,
+      "fieldLocator": "/1845/TypeText",
+      "rawRecord": {
+        "ID": 10304,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1847,
+      "fieldLocator": "/1847/TypeText",
+      "rawRecord": {
+        "ID": 10306,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1850,
+      "fieldLocator": "/1850/TypeText",
+      "rawRecord": {
+        "ID": 10309,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1855,
+      "fieldLocator": "/1855/TypeText",
+      "rawRecord": {
+        "ID": 10321,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1859,
+      "fieldLocator": "/1859/TypeText",
+      "rawRecord": {
+        "ID": 10326,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1863,
+      "fieldLocator": "/1863/TypeText",
+      "rawRecord": {
+        "ID": 10402,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1865,
+      "fieldLocator": "/1865/TypeText",
+      "rawRecord": {
+        "ID": 10404,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1866,
+      "fieldLocator": "/1866/TypeText",
+      "rawRecord": {
+        "ID": 10405,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1867,
+      "fieldLocator": "/1867/TypeText",
+      "rawRecord": {
+        "ID": 10406,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1869,
+      "fieldLocator": "/1869/TypeText",
+      "rawRecord": {
+        "ID": 10408,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1871,
+      "fieldLocator": "/1871/TypeText",
+      "rawRecord": {
+        "ID": 10410,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1878,
+      "fieldLocator": "/1878/TypeText",
+      "rawRecord": {
+        "ID": 10420,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1879,
+      "fieldLocator": "/1879/TypeText",
+      "rawRecord": {
+        "ID": 10501,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1881,
+      "fieldLocator": "/1881/TypeText",
+      "rawRecord": {
+        "ID": 10503,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1882,
+      "fieldLocator": "/1882/TypeText",
+      "rawRecord": {
+        "ID": 10504,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1884,
+      "fieldLocator": "/1884/TypeText",
+      "rawRecord": {
+        "ID": 10601,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1885,
+      "fieldLocator": "/1885/TypeText",
+      "rawRecord": {
+        "ID": 10602,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1886,
+      "fieldLocator": "/1886/TypeText",
+      "rawRecord": {
+        "ID": 10603,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1887,
+      "fieldLocator": "/1887/TypeText",
+      "rawRecord": {
+        "ID": 10604,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1889,
+      "fieldLocator": "/1889/TypeText",
+      "rawRecord": {
+        "ID": 10606,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1890,
+      "fieldLocator": "/1890/TypeText",
+      "rawRecord": {
+        "ID": 10701,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1891,
+      "fieldLocator": "/1891/TypeText",
+      "rawRecord": {
+        "ID": 10702,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1892,
+      "fieldLocator": "/1892/TypeText",
+      "rawRecord": {
+        "ID": 10703,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1893,
+      "fieldLocator": "/1893/TypeText",
+      "rawRecord": {
+        "ID": 10704,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1895,
+      "fieldLocator": "/1895/TypeText",
+      "rawRecord": {
+        "ID": 10706,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1898,
+      "fieldLocator": "/1898/TypeText",
+      "rawRecord": {
+        "ID": 10709,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1899,
+      "fieldLocator": "/1899/TypeText",
+      "rawRecord": {
+        "ID": 10710,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1901,
+      "fieldLocator": "/1901/TypeText",
+      "rawRecord": {
+        "ID": 10712,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1902,
+      "fieldLocator": "/1902/TypeText",
+      "rawRecord": {
+        "ID": 10713,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1903,
+      "fieldLocator": "/1903/TypeText",
+      "rawRecord": {
+        "ID": 10714,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1904,
+      "fieldLocator": "/1904/TypeText",
+      "rawRecord": {
+        "ID": 10715,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1905,
+      "fieldLocator": "/1905/TypeText",
+      "rawRecord": {
+        "ID": 10716,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1907,
+      "fieldLocator": "/1907/TypeText",
+      "rawRecord": {
+        "ID": 10717,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1908,
+      "fieldLocator": "/1908/TypeText",
+      "rawRecord": {
+        "ID": 10718,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1910,
+      "fieldLocator": "/1910/TypeText",
+      "rawRecord": {
+        "ID": 10719,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1919,
+      "fieldLocator": "/1919/TypeText",
+      "rawRecord": {
+        "ID": 10806,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1924,
+      "fieldLocator": "/1924/TypeText",
+      "rawRecord": {
+        "ID": 10809,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1929,
+      "fieldLocator": "/1929/TypeText",
+      "rawRecord": {
+        "ID": 10813,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1933,
+      "fieldLocator": "/1933/TypeText",
+      "rawRecord": {
+        "ID": 10817,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1934,
+      "fieldLocator": "/1934/TypeText",
+      "rawRecord": {
+        "ID": 10818,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1935,
+      "fieldLocator": "/1935/TypeText",
+      "rawRecord": {
+        "ID": 10819,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1939,
+      "fieldLocator": "/1939/TypeText",
+      "rawRecord": {
+        "ID": 10825,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1942,
+      "fieldLocator": "/1942/TypeText",
+      "rawRecord": {
+        "ID": 10829,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1944,
+      "fieldLocator": "/1944/TypeText",
+      "rawRecord": {
+        "ID": 10832,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1946,
+      "fieldLocator": "/1946/TypeText",
+      "rawRecord": {
+        "ID": 10837,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1949,
+      "fieldLocator": "/1949/TypeText",
+      "rawRecord": {
+        "ID": 10841,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1950,
+      "fieldLocator": "/1950/TypeText",
+      "rawRecord": {
+        "ID": 10842,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1951,
+      "fieldLocator": "/1951/TypeText",
+      "rawRecord": {
+        "ID": 11701,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1953,
+      "fieldLocator": "/1953/TypeText",
+      "rawRecord": {
+        "ID": 11703,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1954,
+      "fieldLocator": "/1954/TypeText",
+      "rawRecord": {
+        "ID": 11704,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1955,
+      "fieldLocator": "/1955/TypeText",
+      "rawRecord": {
+        "ID": 11705,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1956,
+      "fieldLocator": "/1956/TypeText",
+      "rawRecord": {
+        "ID": 11706,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1958,
+      "fieldLocator": "/1958/TypeText",
+      "rawRecord": {
+        "ID": 11708,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1959,
+      "fieldLocator": "/1959/TypeText",
+      "rawRecord": {
+        "ID": 11710,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1960,
+      "fieldLocator": "/1960/TypeText",
+      "rawRecord": {
+        "ID": 11711,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1961,
+      "fieldLocator": "/1961/TypeText",
+      "rawRecord": {
+        "ID": 11713,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1963,
+      "fieldLocator": "/1963/TypeText",
+      "rawRecord": {
+        "ID": 11719,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1964,
+      "fieldLocator": "/1964/TypeText",
+      "rawRecord": {
+        "ID": 11720,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1965,
+      "fieldLocator": "/1965/TypeText",
+      "rawRecord": {
+        "ID": 11723,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1967,
+      "fieldLocator": "/1967/TypeText",
+      "rawRecord": {
+        "ID": 11725,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1968,
+      "fieldLocator": "/1968/TypeText",
+      "rawRecord": {
+        "ID": 11726,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1969,
+      "fieldLocator": "/1969/TypeText",
+      "rawRecord": {
+        "ID": 11728,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1970,
+      "fieldLocator": "/1970/TypeText",
+      "rawRecord": {
+        "ID": 11729,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1971,
+      "fieldLocator": "/1971/TypeText",
+      "rawRecord": {
+        "ID": 11730,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1973,
+      "fieldLocator": "/1973/TypeText",
+      "rawRecord": {
+        "ID": 11731,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1974,
+      "fieldLocator": "/1974/TypeText",
+      "rawRecord": {
+        "ID": 11732,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1975,
+      "fieldLocator": "/1975/TypeText",
+      "rawRecord": {
+        "ID": 11733,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1976,
+      "fieldLocator": "/1976/TypeText",
+      "rawRecord": {
+        "ID": 11734,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1978,
+      "fieldLocator": "/1978/TypeText",
+      "rawRecord": {
+        "ID": 11736,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1979,
+      "fieldLocator": "/1979/TypeText",
+      "rawRecord": {
+        "ID": 11737,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1980,
+      "fieldLocator": "/1980/TypeText",
+      "rawRecord": {
+        "ID": 11738,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 1982,
+      "fieldLocator": "/1982/TypeText",
+      "rawRecord": {
+        "ID": 11740,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1983,
+      "fieldLocator": "/1983/TypeText",
+      "rawRecord": {
+        "ID": 11741,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1985,
+      "fieldLocator": "/1985/TypeText",
+      "rawRecord": {
+        "ID": 11743,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1986,
+      "fieldLocator": "/1986/TypeText",
+      "rawRecord": {
+        "ID": 11744,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1987,
+      "fieldLocator": "/1987/TypeText",
+      "rawRecord": {
+        "ID": 11745,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1988,
+      "fieldLocator": "/1988/TypeText",
+      "rawRecord": {
+        "ID": 11746,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1989,
+      "fieldLocator": "/1989/TypeText",
+      "rawRecord": {
+        "ID": 11747,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1990,
+      "fieldLocator": "/1990/TypeText",
+      "rawRecord": {
+        "ID": 11748,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 1992,
+      "fieldLocator": "/1992/TypeText",
+      "rawRecord": {
+        "ID": 11750,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1993,
+      "fieldLocator": "/1993/TypeText",
+      "rawRecord": {
+        "ID": 11751,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1994,
+      "fieldLocator": "/1994/TypeText",
+      "rawRecord": {
+        "ID": 11752,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1996,
+      "fieldLocator": "/1996/TypeText",
+      "rawRecord": {
+        "ID": 11754,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1998,
+      "fieldLocator": "/1998/TypeText",
+      "rawRecord": {
+        "ID": 11756,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 1999,
+      "fieldLocator": "/1999/TypeText",
+      "rawRecord": {
+        "ID": 11757,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2000,
+      "fieldLocator": "/2000/TypeText",
+      "rawRecord": {
+        "ID": 11758,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 2001,
+      "fieldLocator": "/2001/TypeText",
+      "rawRecord": {
+        "ID": 11759,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2002,
+      "fieldLocator": "/2002/TypeText",
+      "rawRecord": {
+        "ID": 11760,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 2003,
+      "fieldLocator": "/2003/TypeText",
+      "rawRecord": {
+        "ID": 11761,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2004,
+      "fieldLocator": "/2004/TypeText",
+      "rawRecord": {
+        "ID": 11762,
+        "TypeText": "召唤"
+      }
+    },
+    {
+      "sourceRecordIndex": 2007,
+      "fieldLocator": "/2007/TypeText",
+      "rawRecord": {
+        "ID": 11765,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2008,
+      "fieldLocator": "/2008/TypeText",
+      "rawRecord": {
+        "ID": 11766,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2010,
+      "fieldLocator": "/2010/TypeText",
+      "rawRecord": {
+        "ID": 11768,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2011,
+      "fieldLocator": "/2011/TypeText",
+      "rawRecord": {
+        "ID": 11769,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 2012,
+      "fieldLocator": "/2012/TypeText",
+      "rawRecord": {
+        "ID": 11770,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2013,
+      "fieldLocator": "/2013/TypeText",
+      "rawRecord": {
+        "ID": 11771,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2014,
+      "fieldLocator": "/2014/TypeText",
+      "rawRecord": {
+        "ID": 11772,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2015,
+      "fieldLocator": "/2015/TypeText",
+      "rawRecord": {
+        "ID": 11773,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2016,
+      "fieldLocator": "/2016/TypeText",
+      "rawRecord": {
+        "ID": 11774,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 2018,
+      "fieldLocator": "/2018/TypeText",
+      "rawRecord": {
+        "ID": 11776,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 2019,
+      "fieldLocator": "/2019/TypeText",
+      "rawRecord": {
+        "ID": 11777,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2021,
+      "fieldLocator": "/2021/TypeText",
+      "rawRecord": {
+        "ID": 11779,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2022,
+      "fieldLocator": "/2022/TypeText",
+      "rawRecord": {
+        "ID": 11780,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2023,
+      "fieldLocator": "/2023/TypeText",
+      "rawRecord": {
+        "ID": 11781,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2024,
+      "fieldLocator": "/2024/TypeText",
+      "rawRecord": {
+        "ID": 11782,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2025,
+      "fieldLocator": "/2025/TypeText",
+      "rawRecord": {
+        "ID": 11783,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2027,
+      "fieldLocator": "/2027/TypeText",
+      "rawRecord": {
+        "ID": 11785,
+        "TypeText": "召唤"
+      }
+    },
+    {
+      "sourceRecordIndex": 2030,
+      "fieldLocator": "/2030/TypeText",
+      "rawRecord": {
+        "ID": 11788,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2031,
+      "fieldLocator": "/2031/TypeText",
+      "rawRecord": {
+        "ID": 11789,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2032,
+      "fieldLocator": "/2032/TypeText",
+      "rawRecord": {
+        "ID": 11790,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2033,
+      "fieldLocator": "/2033/TypeText",
+      "rawRecord": {
+        "ID": 11791,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2034,
+      "fieldLocator": "/2034/TypeText",
+      "rawRecord": {
+        "ID": 11792,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 2035,
+      "fieldLocator": "/2035/TypeText",
+      "rawRecord": {
+        "ID": 11793,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 3277,
+      "fieldLocator": "/3277/TypeText",
+      "rawRecord": {
+        "ID": 11800,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3278,
+      "fieldLocator": "/3278/TypeText",
+      "rawRecord": {
+        "ID": 11802,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3279,
+      "fieldLocator": "/3279/TypeText",
+      "rawRecord": {
+        "ID": 11804,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3280,
+      "fieldLocator": "/3280/TypeText",
+      "rawRecord": {
+        "ID": 11805,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3283,
+      "fieldLocator": "/3283/TypeText",
+      "rawRecord": {
+        "ID": 11813,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3284,
+      "fieldLocator": "/3284/TypeText",
+      "rawRecord": {
+        "ID": 11815,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3285,
+      "fieldLocator": "/3285/TypeText",
+      "rawRecord": {
+        "ID": 11816,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3287,
+      "fieldLocator": "/3287/TypeText",
+      "rawRecord": {
+        "ID": 11818,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3289,
+      "fieldLocator": "/3289/TypeText",
+      "rawRecord": {
+        "ID": 11820,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3290,
+      "fieldLocator": "/3290/TypeText",
+      "rawRecord": {
+        "ID": 11821,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3291,
+      "fieldLocator": "/3291/TypeText",
+      "rawRecord": {
+        "ID": 11822,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3292,
+      "fieldLocator": "/3292/TypeText",
+      "rawRecord": {
+        "ID": 11823,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3293,
+      "fieldLocator": "/3293/TypeText",
+      "rawRecord": {
+        "ID": 11824,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3294,
+      "fieldLocator": "/3294/TypeText",
+      "rawRecord": {
+        "ID": 11825,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3295,
+      "fieldLocator": "/3295/TypeText",
+      "rawRecord": {
+        "ID": 11826,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3296,
+      "fieldLocator": "/3296/TypeText",
+      "rawRecord": {
+        "ID": 11827,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 3297,
+      "fieldLocator": "/3297/TypeText",
+      "rawRecord": {
+        "ID": 11831,
+        "TypeText": "超绝强化"
+      }
+    },
+    {
+      "sourceRecordIndex": 2043,
+      "fieldLocator": "/2043/TypeText",
+      "rawRecord": {
+        "ID": 12001,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2051,
+      "fieldLocator": "/2051/TypeText",
+      "rawRecord": {
+        "ID": 12009,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2052,
+      "fieldLocator": "/2052/TypeText",
+      "rawRecord": {
+        "ID": 12010,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2053,
+      "fieldLocator": "/2053/TypeText",
+      "rawRecord": {
+        "ID": 12011,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2055,
+      "fieldLocator": "/2055/TypeText",
+      "rawRecord": {
+        "ID": 12013,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2059,
+      "fieldLocator": "/2059/TypeText",
+      "rawRecord": {
+        "ID": 12017,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2061,
+      "fieldLocator": "/2061/TypeText",
+      "rawRecord": {
+        "ID": 12018,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2062,
+      "fieldLocator": "/2062/TypeText",
+      "rawRecord": {
+        "ID": 12019,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2091,
+      "fieldLocator": "/2091/TypeText",
+      "rawRecord": {
+        "ID": 12048,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2094,
+      "fieldLocator": "/2094/TypeText",
+      "rawRecord": {
+        "ID": 12051,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2096,
+      "fieldLocator": "/2096/TypeText",
+      "rawRecord": {
+        "ID": 12053,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 2098,
+      "fieldLocator": "/2098/TypeText",
+      "rawRecord": {
+        "ID": 12055,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2112,
+      "fieldLocator": "/2112/TypeText",
+      "rawRecord": {
+        "ID": 12068,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2128,
+      "fieldLocator": "/2128/TypeText",
+      "rawRecord": {
+        "ID": 12080,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2139,
+      "fieldLocator": "/2139/TypeText",
+      "rawRecord": {
+        "ID": 12090,
+        "TypeText": "被动"
+      }
+    },
+    {
+      "sourceRecordIndex": 2140,
+      "fieldLocator": "/2140/TypeText",
+      "rawRecord": {
+        "ID": 12091,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2141,
+      "fieldLocator": "/2141/TypeText",
+      "rawRecord": {
+        "ID": 12092,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 2142,
+      "fieldLocator": "/2142/TypeText",
+      "rawRecord": {
+        "ID": 12093,
+        "TypeText": "魔法伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2144,
+      "fieldLocator": "/2144/TypeText",
+      "rawRecord": {
+        "ID": 12095,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2148,
+      "fieldLocator": "/2148/TypeText",
+      "rawRecord": {
+        "ID": 12099,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2149,
+      "fieldLocator": "/2149/TypeText",
+      "rawRecord": {
+        "ID": 12100,
+        "TypeText": "物理伤害"
+      }
+    },
+    {
+      "sourceRecordIndex": 2301,
+      "fieldLocator": "/2301/TypeText",
+      "rawRecord": {
+        "ID": 12220,
+        "TypeText": "主动"
+      }
+    },
+    {
+      "sourceRecordIndex": 3301,
+      "fieldLocator": "/3301/TypeText",
+      "rawRecord": {
+        "ID": 20001,
+        "TypeText": "支援"
+      }
+    },
+    {
+      "sourceRecordIndex": 3302,
+      "fieldLocator": "/3302/TypeText",
+      "rawRecord": {
+        "ID": 20002,
+        "TypeText": "支援"
+      }
+    }
+  ]
+}
