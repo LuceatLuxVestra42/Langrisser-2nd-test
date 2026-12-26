@@ -1043,10 +1043,14 @@ function checkTypeOwnership(owner, types, hero16) {
 
 async function validateAcquiredTypes(root, types, { acquisitions, endpoints, hero16 }) {
   const { value: fullOwner, bytes: fullBytes } = await readAcquiredType(root, acquiredTypeOwner, 'owner');
-  const thirdExpanded = fullOwner?.scope === typeThirdScope && Array.isArray(fullOwner.records) && Array.isArray(fullOwner.reused);
-  const secondOwner = thirdExpanded ? { ...fullOwner, scope: typeSecondScope, records: fullOwner.records.slice(0,397), reused: fullOwner.reused.slice(0,124) } : fullOwner;
+  const finalExpanded = fullOwner?.scope === typeFinalScope && Array.isArray(fullOwner.records) && Array.isArray(fullOwner.reused);
+  const thirdOwner = finalExpanded ? { ...fullOwner, scope: typeThirdScope, records: fullOwner.records.slice(0,529), reused: fullOwner.reused.slice(0,154) } : fullOwner;
+  if (finalExpanded) for (const key of Object.keys(thirdOwner)) if (!['schemaVersion','scope','records','reused'].includes(key)) delete thirdOwner[key];
+  const thirdBytes = finalExpanded ? Buffer.from(JSON.stringify(thirdOwner,null,2)+'\n') : fullBytes;
+  const thirdExpanded = thirdOwner?.scope === typeThirdScope && Array.isArray(thirdOwner.records) && Array.isArray(thirdOwner.reused);
+  const secondOwner = thirdExpanded ? { ...thirdOwner, scope: typeSecondScope, records: thirdOwner.records.slice(0,397), reused: thirdOwner.reused.slice(0,124) } : thirdOwner;
   if (thirdExpanded) for (const key of Object.keys(secondOwner)) if (!['schemaVersion','scope','records','reused'].includes(key)) delete secondOwner[key];
-  const secondBytes = thirdExpanded ? Buffer.from(JSON.stringify(secondOwner,null,2)+'\n') : fullBytes;
+  const secondBytes = thirdExpanded ? Buffer.from(JSON.stringify(secondOwner,null,2)+'\n') : thirdBytes;
   const secondExpanded = secondOwner?.scope === typeSecondScope && Array.isArray(secondOwner.records) && Array.isArray(secondOwner.reused);
   const firstOwner = secondExpanded ? { ...secondOwner, scope: typeFirstScope, records: secondOwner.records.slice(0,228), reused: secondOwner.reused.slice(0,40) } : secondOwner;
   if (secondExpanded) for (const key of Object.keys(firstOwner)) if (!['schemaVersion','scope','records','reused'].includes(key)) delete firstOwner[key];
@@ -1098,7 +1102,8 @@ async function validateAcquiredTypes(root, types, { acquisitions, endpoints, her
     'BYTES', 'TypeText owner bytes mismatch');
   await validateFirstTypes(root, firstOwner, firstBytes, owner, { acquisitions, hero16, types });
   await validateSecondTypes(root, secondOwner, secondBytes, firstOwner, { acquisitions, hero16, types });
-  await validateThirdTypes(root, fullOwner, fullBytes, secondOwner, { acquisitions, hero16, types });
+  await validateThirdTypes(root, thirdOwner, thirdBytes, secondOwner, { acquisitions, hero16, types });
+  await validateFinalTypes(root, fullOwner, fullBytes, thirdOwner, { acquisitions, hero16, types });
 }
 
 
@@ -1218,6 +1223,59 @@ async function validateThirdTypes(root, owner, ownerBytes, prior, inputs) {
   typeCheck(costHash(bytes)==='1a2b546aa121f79f9dab8fbb1b0f7a2bef0eebc3ae8376ea8affbd4c115f97b9','THIRD_BYTES','Third65 TypeText proof bytes mismatch');
   typeCheck(costHash(ownerBytes)==='25ab51a9e6c37e59e3fe1d0b7570d0726b833adf123b51d4d28e3076986bac9f','THIRD_BYTES','Third65 TypeText owner bytes mismatch');
 }
+
+
+
+export function validateTypeClosure(acquisitions,owner,types,hero16) {
+  const rows=acquisitions.records, tuples=rows.map(r=>[r.heroId,r.skillId,r.jobConnectionId,r.jobId,r.jobLevelId]);
+  typeCheck(rows.length===1895 && new Set(rows.map(r=>r.heroId)).size===265 && rows.every(r=>r.referenceKind==='JOB_LEVEL_SKILL_ACQUISITION' && r.sourceField==='ConfigDataJobLevelInfo.GotSkill_ID' && r.endpointNamespace==='ConfigDataSkillInfo.ID') && costHash(JSON.stringify(tuples))==='100e70a9b89829a59c14d2eb5222e0f0e01a83264ae1e8cc03a7fe24337efe45','FINAL_CLOSURE_RELATION','Final TypeText approved relation coverage mismatch');
+  const direct=new Map(owner.records.map(r=>[r.skillId,r]));const refs=new Set();const approved=new Set(rows.map(r=>r.skillId));const external=new Set();let valid=owner.records.length===661 && direct.size===661 && owner.reused.length===162 && approved.size===675;
+  const externalOwners=new Map([[hero15TypeCanonicalPath,types],['canonical/hero-16-ordinary-skills.v1.json',hero16]]);
+  for(const r of owner.reused){if(refs.has(r.skillId)){valid=false;continue;}refs.add(r.skillId);const parts=r.ownerReference?.match(/^(.*)#\/records\/(\d+)\/(TypeText|typeText)$/);if(!parts){valid=false;continue;}const [,path,offset,field]=parts;const doc=path===acquiredTypeOwner?owner:externalOwners.get(path);const target=doc?.records[Number(offset)];if(!target || target.skillId!==r.skillId || typeof target[field]!=='string' || (path===acquiredTypeOwner && (field!=='TypeText' || Number(offset)>=529)) || (path===hero15TypeCanonicalPath && field!=='typeText') || (path==='canonical/hero-16-ordinary-skills.v1.json' && field!=='TypeText'))valid=false;if(path!==acquiredTypeOwner){external.add(r.skillId);if(direct.has(r.skillId))valid=false;}}
+  const all=new Set([...direct.keys(),...external]);valid &&= external.size===14 && all.size===675 && [...all].every(id=>approved.has(id)) && [...refs].every(id=>approved.has(id));
+  typeCheck(valid,'FINAL_CLOSURE_OWNER','Final TypeText approved ownership coverage mismatch');
+}
+const typeFinalScope = "NORMAL job-level acquired ordinary TypeText pilot and four 65 Hero batches";
+const typeFinalProof = "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-final65.v1.json";
+const typeFinalFacts = new Map([[5003, 1768, "被动"], [5004, 1769, "被动"], [5005, 1770, "被动"], [5007, 1772, "被动"], [5008, 1773, "被动"], [5009, 1774, "被动"], [5013, 1777, "被动"], [5016, 1780, "被动"], [5020, 1783, "被动"], [5024, 1787, "被动"], [5028, 1791, "被动"], [5098, 1794, "被动"], [5100, 1795, "物理伤害"], [6003, 1799, "支援"], [6007, 1803, "被动"], [6008, 1804, "被动"], [10101, 1806, "物理伤害"], [10103, 1808, "物理伤害"], [10104, 1809, "被动"], [10105, 1810, "被动"], [10116, 1818, "被动"], [10201, 1821, "物理伤害"], [10203, 1823, "被动"], [10204, 1824, "被动"], [10205, 1825, "物理伤害"], [10206, 1826, "物理伤害"], [10208, 1829, "物理伤害"], [10209, 1830, "被动"], [10210, 1831, "被动"], [10214, 2099, "被动"], [10218, 1835, "物理伤害"], [10223, 1838, "物理伤害"], [10225, 1840, "主动"], [10301, 1841, "物理伤害"], [10302, 1843, "物理伤害"], [10303, 1844, "被动"], [10304, 1845, "被动"], [10305, 1846, "被动"], [10311, 1852, "物理伤害"], [10314, 1853, "被动"], [10321, 1855, "物理伤害"], [10326, 1859, "物理伤害"], [10328, 1860, "支援"], [10401, 1862, "物理伤害"], [10403, 1864, "物理伤害"], [10404, 1865, "物理伤害"], [10406, 1867, "被动"], [10410, 1871, "被动"], [10415, 1874, "物理伤害"], [10418, 1876, "被动"], [10501, 1879, "物理伤害"], [10601, 1884, "物理伤害"], [10602, 1885, "物理伤害"], [10604, 1887, "物理伤害"], [10701, 1890, "魔法伤害"], [10703, 1892, "魔法伤害"], [10704, 1893, "魔法伤害"], [10705, 1894, "魔法伤害"], [10706, 1895, "魔法伤害"], [10707, 1896, "魔法伤害"], [10708, 1897, "魔法伤害"], [10709, 1898, "魔法伤害"], [10711, 1900, "魔法伤害"], [10713, 1902, "魔法伤害"], [10715, 1904, "魔法伤害"], [10716, 1905, "魔法伤害"], [10717, 1907, "魔法伤害"], [10802, 1914, "治疗"], [10803, 1915, "支援"], [10808, 1923, "魔法伤害"], [10811, 1926, "魔法伤害"], [10813, 1929, "魔法伤害"], [10819, 1935, "支援"], [10829, 1942, "被动"], [10838, 1947, "被动"], [10841, 1949, "魔法伤害"], [10842, 1950, "魔法伤害"], [11701, 1951, "物理伤害"], [11703, 1953, "被动"], [11704, 1954, "物理伤害"], [11706, 1956, "被动"], [11711, 1960, "物理伤害"], [11719, 1963, "物理伤害"], [11720, 1964, "被动"], [11723, 1965, "被动"], [11728, 1969, "魔法伤害"], [11739, 1981, "物理伤害"], [11746, 1988, "魔法伤害"], [11750, 1992, "魔法伤害"], [11788, 2030, "被动"], [11791, 2033, "魔法伤害"], [12010, 2052, "被动"], [12046, 2089, "魔法伤害"], [12048, 2091, "被动"], [12068, 2112, "物理伤害"], [12081, 2129, "被动"], [12090, 2139, "被动"], [12102, 2154, "魔法伤害"], [12217, 2297, "治疗"], [12492, 2684, "物理伤害"], [12618, 2838, "被动"], [12619, 2841, "被动"], [12629, 2851, "物理伤害"], [12630, 2852, "物理伤害"], [12633, 2855, "主动"], [12639, 2863, "被动"], [12640, 2864, "物理伤害"], [12641, 2865, "主动"], [12644, 2868, "主动"], [12645, 2869, "物理伤害"], [12647, 2872, "支援"], [12648, 2873, "支援"], [12651, 2876, "物理伤害"], [12653, 2878, "被动"], [12656, 2881, "主动"], [12657, 2882, "物理伤害"], [12659, 2884, "召唤"], [12661, 2891, "超绝强化"], [12669, 2904, "魔法伤害"], [12670, 2905, "主动"], [12672, 2908, "超绝强化"], [12674, 2911, "主动"], [12675, 2912, "物理伤害"], [12678, 2919, "物理伤害"], [12679, 2920, "物理伤害"], [12681, 2922, "被动"], [12682, 2923, "物理伤害"], [12683, 2925, "物理伤害"], [12685, 2927, "魔法伤害"], [12687, 2929, "被动"], [12688, 2931, "魔法伤害"], [12691, 2934, "支援"], [12692, 2935, "魔法伤害"], [12694, 2938, "主动"], [12695, 2942, "魔法伤害"], [12697, 2947, "主动"], [12698, 2948, "物理伤害"], [12978, 2952, "支援"], [12979, 2954, "魔法伤害"], [12980, 2955, "魔法伤害"], [12982, 2957, "支援"], [12983, 2958, "主动"], [12986, 2964, "物理伤害"], [12987, 2965, "物理伤害"], [12989, 2967, "主动"], [12991, 2973, "主动"], [12995, 2977, "主动"], [12996, 2978, "物理伤害"], [12998, 2980, "主动"], [12999, 2982, "物理伤害"], [13000, 2983, "物理伤害"], [13001, 2984, "物理伤害"], [13004, 2988, "物理伤害"], [13005, 2989, "物理伤害"], [13009, 2993, "被动"], [13010, 2994, "被动"], [13011, 2996, "支援"], [13012, 2997, "超绝强化"], [13014, 3001, "被动"], [13015, 3002, "物理伤害"], [13016, 3003, "物理伤害"], [13020, 3007, "主动"], [13021, 3008, "物理伤害"], [13023, 3012, "主动"], [13024, 3014, "主动"], [13025, 3023, "物理伤害"], [13029, 3030, "主动"], [13030, 3031, "物理伤害"], [13032, 3033, "主动"], [13033, 3034, "物理伤害"], [13035, 3036, "主动"], [13036, 3037, "物理伤害"], [13040, 3041, "被动"], [13041, 3042, "物理伤害"], [13043, 3044, "物理伤害"], [13044, 3045, "变身"], [13049, 3067, "魔法伤害"], [13054, 3075, "变身"], [13055, 3076, "物理伤害"], [13060, 3081, "被动"], [13061, 3082, "物理伤害"], [13063, 3084, "被动"], [13064, 3085, "物理伤害"], [13067, 3089, "主动"], [13068, 3091, "魔法伤害"], [13069, 3093, "超绝强化"], [13071, 3099, "主动"], [13072, 3100, "主动"], [13073, 3101, "物理伤害"], [13075, 3104, "主动"], [13076, 3105, "物理伤害"], [13080, 3109, "主动"], [13081, 3110, "被动"], [13086, 3121, "被动"], [13087, 3123, "物理伤害"], [13091, 3128, "物理伤害"], [13096, 3138, "主动"], [13102, 3149, "物理伤害"], [13104, 3151, "主动"], [13108, 3157, "支援"], [13110, 3160, "魔法伤害"], [13112, 3162, "主动"], [13113, 3166, "物理伤害"], [13114, 3167, "超绝强化"], [13116, 3170, "主动"], [13117, 3171, "被动"], [13122, 3178, "主动"], [13123, 3180, "物理伤害"], [13124, 3181, "超绝强化"], [13127, 3186, "主动"], [13129, 3190, "主动"], [13130, 3193, "魔法伤害"], [13133, 3197, "物理伤害"], [13135, 3200, "物理伤害"], [13136, 3202, "物理伤害"], [13139, 3207, "物理伤害"], [13140, 3208, "物理伤害"], [13145, 3220, "魔法伤害"], [13147, 3222, "主动"], [13148, 3223, "物理伤害"], [13153, 3229, "主动"], [13154, 3230, "主动"], [13156, 3232, "治疗"], [13159, 3236, "治疗"], [13160, 3237, "支援"], [13162, 3240, "主动"], [13163, 3241, "被动"], [13164, 3242, "物理伤害"], [13167, 3245, "被动"], [13170, 3249, "主动"], [13173, 3262, "主动"], [13179, 3271, "物理伤害"]].map(([id,index,value])=>[id,[index,value]]));
+const typeFinalRefs = [{"skillId": 5013, "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/43/TypeText"}, {"skillId": 10410, "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/84/TypeText"}, {"skillId": 10415, "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/397/TypeText"}, {"skillId": 10602, "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/90/TypeText"}, {"skillId": 10711, "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/399/TypeText"}, {"skillId": 11746, "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/150/TypeText"}, {"skillId": 12010, "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/206/TypeText"}, {"skillId": 12492, "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/464/TypeText"}];
+export function validateFinalTypeAcquisitions(acquisitions, endpoints, bindings = FINAL_ENDPOINTS) {
+  const rows = acquisitions.records.filter(row => FINAL_HEROES.includes(row.heroId));
+  typeCheck(rows.length === 421 && rows.every(row => row.referenceKind === 'JOB_LEVEL_SKILL_ACQUISITION' && row.sourceField === 'ConfigDataJobLevelInfo.GotSkill_ID' && row.endpointNamespace === 'ConfigDataSkillInfo.ID') && costHash(JSON.stringify(rows.map(r=>[r.heroId,r.skillId,r.jobConnectionId,r.jobId,r.jobLevelId]))) === '5f61a876f2ee57d0378a629260a4b07e71ff30d3b9801473836f294582768a03', 'FINAL_RELATION', 'Approved Final65 TypeText acquisition projection mismatch');
+  for (const [i,row] of rows.entries()) {
+    const [file,ordinal] = bindings[i]; const endpoint = endpoints[file]?.skills?.[ordinal];
+    typeCheck(row.provenance?.endpoint === `${FINAL_FILES[file]}#/skills/${ordinal}/ID` && endpoint?.ID === row.skillId && endpoint.recordIndex === typeFinalFacts.get(row.skillId)?.[0], 'FINAL_ENDPOINT', 'Final65 TypeText acquisition endpoint mismatch');
+  }
+}
+async function validateFinalTypes(root, owner, ownerBytes, prior, inputs) {
+  typeCheck(owner?.scope === typeFinalScope,'FINAL_SCOPE','Final65 TypeText owner scope mismatch');
+  const {value:proof,bytes} = await readAcquiredType(root,typeFinalProof,'proof').catch(error=>{throw new Error(error.message.replace('[ACQUIRED_TYPE_LOAD] TypeText proof','[ACQUIRED_TYPE_FINAL_LOAD] Final65 TypeText proof'));});
+  typeCheck(hasCostKeys(owner,['schemaVersion','scope','records','reused']) && owner.schemaVersion === 1 && Array.isArray(owner.records) && Array.isArray(owner.reused) && owner.records.slice(529).every(r=>hasCostKeys(r,['skillId','TypeText','provenance'])),'FINAL_SCHEMA','Final65 TypeText owner schema mismatch');
+  typeCheck(hasCostKeys(proof,['schemaVersion','source','records']) && proof.schemaVersion === 1 && Array.isArray(proof.records) && proof.records.every(r=>hasCostKeys(r,['sourceRecordIndex','fieldLocator','rawRecord']) && hasCostKeys(r.rawRecord,['ID','TypeText'])),'FINAL_SCHEMA','Final65 TypeText proof schema mismatch');
+  typeCheck(isDeepStrictEqual(proof.source,{repository:sourcePin.repository,ref:sourcePin.commit,path:sourcePin.path,bytes:sourcePin.sizeBytes,sha256:sourcePin.sha256,gitBlob:sourcePin.gitBlobSha1}),'FINAL_SOURCE','Frozen Final65 TypeText source pin mismatch');
+  const endpoints=await Promise.all(FINAL_FILES.map(path=>readJson(root,path)));
+  validateFinalTypeAcquisitions(inputs.acquisitions,endpoints);
+  const docs=[inputs.types,inputs.hero16,prior]; const old=new Set(docs.flatMap(doc=>doc.records.map(r=>r.skillId)));
+  for(const r of owner.records.slice(529)) typeCheck(!old.has(r.skillId),'FINAL_OWNER_CONFLICT',`Existing TypeText owner for ${r.skillId}`);
+  typeCheck(isDeepStrictEqual(owner.reused.slice(154),typeFinalRefs) && new Set(owner.reused.map(r=>r.skillId)).size===owner.reused.length,'FINAL_REUSE','Final65 TypeText reused references mismatch');
+  let checkedReuse = 0;
+  for(const r of owner.reused) { if(!typeFinalFacts.has(r.skillId)) continue; checkedReuse++;
+    const [path,fragment]=r.ownerReference.split('#/records/'); const [offset,field]=fragment.split('/');
+    const doc=path===acquiredTypeOwner?prior:path===hero15TypeCanonicalPath?inputs.types:path==='canonical/hero-16-ordinary-skills.v1.json'?inputs.hero16:null;
+    const row=doc?.records[Number(offset)]; typeCheck(row?.skillId===r.skillId && row[field]===typeFinalFacts.get(r.skillId)[1] && (path!==acquiredTypeOwner || Number(offset)<529),'FINAL_REUSE','Final65 TypeText reused references mismatch');
+  }
+  typeCheck(checkedReuse === 100,'FINAL_REUSE','Final65 TypeText reused references mismatch');
+  const ids=[...typeFinalFacts.keys()].filter(id=>!old.has(id));
+  typeCheck(isDeepStrictEqual(owner.records.slice(529).map(r=>r.skillId),ids),'FINAL_SET','Final65 TypeText owner ID set or order mismatch');
+  typeCheck(isDeepStrictEqual(proof.records.map(r=>r.rawRecord.ID),ids),'FINAL_SET','Final65 TypeText proof ID set or order mismatch');
+  for(const row of proof.records) {const id=row.rawRecord.ID,[index,value]=typeFinalFacts.get(id); typeCheck(row.sourceRecordIndex===index && row.fieldLocator===`/${index}/TypeText`,'FINAL_LOCATOR',`Physical TypeText locator mismatch for ${id}`);typeCheck(row.rawRecord.TypeText===value,'FINAL_VALUE',`Frozen TypeText mismatch for ${id}`);}
+  typeCheck(costHash(JSON.stringify(proof.records))==='e563c12eaff45a902d578b5442551b70728daddddb678f901e9c98b4cc66907a','FINAL_VALUE','Ordered Final65 TypeText proof records digest mismatch');
+  for(const [i,row] of owner.records.slice(529).entries()){typeCheck(row.TypeText===proof.records[i].rawRecord.TypeText,'FINAL_CANONICAL',`Canonical TypeText mismatch for ${row.skillId}`);typeCheck(row.provenance===`${typeFinalProof}#/records/${i}/rawRecord`,'FINAL_CANONICAL',`TypeText proof pointer mismatch for ${row.skillId}`);}
+  validateTypeClosure(inputs.acquisitions,owner,inputs.types,inputs.hero16);
+  typeCheck(costHash(bytes)==='517100655a9a51d1f9616f92a2cc095de17ca524ea65c3313db5bf9ebbdf68cf','FINAL_BYTES','Final65 TypeText proof bytes mismatch');
+  typeCheck(costHash(ownerBytes)==='a68f853fd6785f62bc3fd7df2d50902b97e33cc744f947c56d1f15b536227e3b','FINAL_BYTES','Final65 TypeText owner bytes mismatch');
+}
+
 
 
 
@@ -1708,6 +1766,7 @@ export async function validateSkillIdentities(root = process.cwd()) {
   console.log('NORMAL acquired Skill TypeText first65: PASS (496 relations; 190 new IDs; 40 reused IDs)');
   console.log('NORMAL acquired Skill TypeText second65: PASS (477 relations; 169 new IDs; 119 reused IDs)');
   console.log('NORMAL acquired Skill TypeText third65: PASS (461 relations; 132 new IDs; 120 reused IDs)');
+  console.log('NORMAL acquired Skill TypeText final65: PASS (421 relations; 132 new IDs; 100 reused IDs; total 265 Heroes; 1895 relations)');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve('tools/validate-skill-identities.mjs')) {
