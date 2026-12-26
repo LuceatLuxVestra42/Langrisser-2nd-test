@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "NORMAL job-level acquired ordinary TypeText pilot and first 65 Heroes",
+  "scope": "NORMAL job-level acquired ordinary TypeText pilot and two 65 Hero batches",
   "records": [
     {
       "skillId": 5003,
@@ -1141,6 +1141,851 @@
       "skillId": 20002,
       "TypeText": "支援",
       "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-first65.v1.json#/records/189/rawRecord"
+    },
+    {
+      "skillId": 11739,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/0/rawRecord"
+    },
+    {
+      "skillId": 12003,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/1/rawRecord"
+    },
+    {
+      "skillId": 12004,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/2/rawRecord"
+    },
+    {
+      "skillId": 12005,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/3/rawRecord"
+    },
+    {
+      "skillId": 12006,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/4/rawRecord"
+    },
+    {
+      "skillId": 12007,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/5/rawRecord"
+    },
+    {
+      "skillId": 12008,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/6/rawRecord"
+    },
+    {
+      "skillId": 12012,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/7/rawRecord"
+    },
+    {
+      "skillId": 12014,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/8/rawRecord"
+    },
+    {
+      "skillId": 12015,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/9/rawRecord"
+    },
+    {
+      "skillId": 12016,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/10/rawRecord"
+    },
+    {
+      "skillId": 12021,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/11/rawRecord"
+    },
+    {
+      "skillId": 12023,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/12/rawRecord"
+    },
+    {
+      "skillId": 12025,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/13/rawRecord"
+    },
+    {
+      "skillId": 12026,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/14/rawRecord"
+    },
+    {
+      "skillId": 12030,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/15/rawRecord"
+    },
+    {
+      "skillId": 12031,
+      "TypeText": "变身",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/16/rawRecord"
+    },
+    {
+      "skillId": 12032,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/17/rawRecord"
+    },
+    {
+      "skillId": 12034,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/18/rawRecord"
+    },
+    {
+      "skillId": 12037,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/19/rawRecord"
+    },
+    {
+      "skillId": 12038,
+      "TypeText": "变身",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/20/rawRecord"
+    },
+    {
+      "skillId": 12040,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/21/rawRecord"
+    },
+    {
+      "skillId": 12041,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/22/rawRecord"
+    },
+    {
+      "skillId": 12049,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/23/rawRecord"
+    },
+    {
+      "skillId": 12052,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/24/rawRecord"
+    },
+    {
+      "skillId": 12057,
+      "TypeText": "变身",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/25/rawRecord"
+    },
+    {
+      "skillId": 12058,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/26/rawRecord"
+    },
+    {
+      "skillId": 12059,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/27/rawRecord"
+    },
+    {
+      "skillId": 12060,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/28/rawRecord"
+    },
+    {
+      "skillId": 12061,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/29/rawRecord"
+    },
+    {
+      "skillId": 12062,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/30/rawRecord"
+    },
+    {
+      "skillId": 12063,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/31/rawRecord"
+    },
+    {
+      "skillId": 12069,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/32/rawRecord"
+    },
+    {
+      "skillId": 12070,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/33/rawRecord"
+    },
+    {
+      "skillId": 12071,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/34/rawRecord"
+    },
+    {
+      "skillId": 12072,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/35/rawRecord"
+    },
+    {
+      "skillId": 12073,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/36/rawRecord"
+    },
+    {
+      "skillId": 12074,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/37/rawRecord"
+    },
+    {
+      "skillId": 12075,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/38/rawRecord"
+    },
+    {
+      "skillId": 12081,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/39/rawRecord"
+    },
+    {
+      "skillId": 12094,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/40/rawRecord"
+    },
+    {
+      "skillId": 12096,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/41/rawRecord"
+    },
+    {
+      "skillId": 12097,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/42/rawRecord"
+    },
+    {
+      "skillId": 12102,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/43/rawRecord"
+    },
+    {
+      "skillId": 12103,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/44/rawRecord"
+    },
+    {
+      "skillId": 12104,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/45/rawRecord"
+    },
+    {
+      "skillId": 12105,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/46/rawRecord"
+    },
+    {
+      "skillId": 12106,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/47/rawRecord"
+    },
+    {
+      "skillId": 12112,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/48/rawRecord"
+    },
+    {
+      "skillId": 12113,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/49/rawRecord"
+    },
+    {
+      "skillId": 12114,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/50/rawRecord"
+    },
+    {
+      "skillId": 12115,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/51/rawRecord"
+    },
+    {
+      "skillId": 12116,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/52/rawRecord"
+    },
+    {
+      "skillId": 12123,
+      "TypeText": "变身",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/53/rawRecord"
+    },
+    {
+      "skillId": 12124,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/54/rawRecord"
+    },
+    {
+      "skillId": 12125,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/55/rawRecord"
+    },
+    {
+      "skillId": 12126,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/56/rawRecord"
+    },
+    {
+      "skillId": 12127,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/57/rawRecord"
+    },
+    {
+      "skillId": 12133,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/58/rawRecord"
+    },
+    {
+      "skillId": 12134,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/59/rawRecord"
+    },
+    {
+      "skillId": 12136,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/60/rawRecord"
+    },
+    {
+      "skillId": 12137,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/61/rawRecord"
+    },
+    {
+      "skillId": 12138,
+      "TypeText": "变身",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/62/rawRecord"
+    },
+    {
+      "skillId": 12139,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/63/rawRecord"
+    },
+    {
+      "skillId": 12140,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/64/rawRecord"
+    },
+    {
+      "skillId": 12147,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/65/rawRecord"
+    },
+    {
+      "skillId": 12148,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/66/rawRecord"
+    },
+    {
+      "skillId": 12149,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/67/rawRecord"
+    },
+    {
+      "skillId": 12150,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/68/rawRecord"
+    },
+    {
+      "skillId": 12151,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/69/rawRecord"
+    },
+    {
+      "skillId": 12152,
+      "TypeText": "召唤",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/70/rawRecord"
+    },
+    {
+      "skillId": 12153,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/71/rawRecord"
+    },
+    {
+      "skillId": 12162,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/72/rawRecord"
+    },
+    {
+      "skillId": 12163,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/73/rawRecord"
+    },
+    {
+      "skillId": 12164,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/74/rawRecord"
+    },
+    {
+      "skillId": 12166,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/75/rawRecord"
+    },
+    {
+      "skillId": 12167,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/76/rawRecord"
+    },
+    {
+      "skillId": 12172,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/77/rawRecord"
+    },
+    {
+      "skillId": 12173,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/78/rawRecord"
+    },
+    {
+      "skillId": 12174,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/79/rawRecord"
+    },
+    {
+      "skillId": 12176,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/80/rawRecord"
+    },
+    {
+      "skillId": 12177,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/81/rawRecord"
+    },
+    {
+      "skillId": 12179,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/82/rawRecord"
+    },
+    {
+      "skillId": 12180,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/83/rawRecord"
+    },
+    {
+      "skillId": 12181,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/84/rawRecord"
+    },
+    {
+      "skillId": 12182,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/85/rawRecord"
+    },
+    {
+      "skillId": 12183,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/86/rawRecord"
+    },
+    {
+      "skillId": 12185,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/87/rawRecord"
+    },
+    {
+      "skillId": 12186,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/88/rawRecord"
+    },
+    {
+      "skillId": 12187,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/89/rawRecord"
+    },
+    {
+      "skillId": 12188,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/90/rawRecord"
+    },
+    {
+      "skillId": 12189,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/91/rawRecord"
+    },
+    {
+      "skillId": 12195,
+      "TypeText": "治疗",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/92/rawRecord"
+    },
+    {
+      "skillId": 12196,
+      "TypeText": "治疗",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/93/rawRecord"
+    },
+    {
+      "skillId": 12197,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/94/rawRecord"
+    },
+    {
+      "skillId": 12198,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/95/rawRecord"
+    },
+    {
+      "skillId": 12199,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/96/rawRecord"
+    },
+    {
+      "skillId": 12200,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/97/rawRecord"
+    },
+    {
+      "skillId": 12210,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/98/rawRecord"
+    },
+    {
+      "skillId": 12215,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/99/rawRecord"
+    },
+    {
+      "skillId": 12216,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/100/rawRecord"
+    },
+    {
+      "skillId": 12217,
+      "TypeText": "治疗",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/101/rawRecord"
+    },
+    {
+      "skillId": 12218,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/102/rawRecord"
+    },
+    {
+      "skillId": 12219,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/103/rawRecord"
+    },
+    {
+      "skillId": 12223,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/104/rawRecord"
+    },
+    {
+      "skillId": 12224,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/105/rawRecord"
+    },
+    {
+      "skillId": 12225,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/106/rawRecord"
+    },
+    {
+      "skillId": 12226,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/107/rawRecord"
+    },
+    {
+      "skillId": 12227,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/108/rawRecord"
+    },
+    {
+      "skillId": 12228,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/109/rawRecord"
+    },
+    {
+      "skillId": 12238,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/110/rawRecord"
+    },
+    {
+      "skillId": 12239,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/111/rawRecord"
+    },
+    {
+      "skillId": 12240,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/112/rawRecord"
+    },
+    {
+      "skillId": 12241,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/113/rawRecord"
+    },
+    {
+      "skillId": 12242,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/114/rawRecord"
+    },
+    {
+      "skillId": 12244,
+      "TypeText": "治疗",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/115/rawRecord"
+    },
+    {
+      "skillId": 12245,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/116/rawRecord"
+    },
+    {
+      "skillId": 12249,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/117/rawRecord"
+    },
+    {
+      "skillId": 12250,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/118/rawRecord"
+    },
+    {
+      "skillId": 12251,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/119/rawRecord"
+    },
+    {
+      "skillId": 12252,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/120/rawRecord"
+    },
+    {
+      "skillId": 12260,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/121/rawRecord"
+    },
+    {
+      "skillId": 12261,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/122/rawRecord"
+    },
+    {
+      "skillId": 12266,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/123/rawRecord"
+    },
+    {
+      "skillId": 12267,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/124/rawRecord"
+    },
+    {
+      "skillId": 12269,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/125/rawRecord"
+    },
+    {
+      "skillId": 12270,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/126/rawRecord"
+    },
+    {
+      "skillId": 12271,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/127/rawRecord"
+    },
+    {
+      "skillId": 12280,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/128/rawRecord"
+    },
+    {
+      "skillId": 12281,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/129/rawRecord"
+    },
+    {
+      "skillId": 12282,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/130/rawRecord"
+    },
+    {
+      "skillId": 12288,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/131/rawRecord"
+    },
+    {
+      "skillId": 12289,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/132/rawRecord"
+    },
+    {
+      "skillId": 12290,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/133/rawRecord"
+    },
+    {
+      "skillId": 12291,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/134/rawRecord"
+    },
+    {
+      "skillId": 12292,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/135/rawRecord"
+    },
+    {
+      "skillId": 12293,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/136/rawRecord"
+    },
+    {
+      "skillId": 12294,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/137/rawRecord"
+    },
+    {
+      "skillId": 12295,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/138/rawRecord"
+    },
+    {
+      "skillId": 12303,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/139/rawRecord"
+    },
+    {
+      "skillId": 12304,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/140/rawRecord"
+    },
+    {
+      "skillId": 12305,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/141/rawRecord"
+    },
+    {
+      "skillId": 12306,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/142/rawRecord"
+    },
+    {
+      "skillId": 12307,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/143/rawRecord"
+    },
+    {
+      "skillId": 12308,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/144/rawRecord"
+    },
+    {
+      "skillId": 12311,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/145/rawRecord"
+    },
+    {
+      "skillId": 12313,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/146/rawRecord"
+    },
+    {
+      "skillId": 12314,
+      "TypeText": "超绝强化",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/147/rawRecord"
+    },
+    {
+      "skillId": 12318,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/148/rawRecord"
+    },
+    {
+      "skillId": 12319,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/149/rawRecord"
+    },
+    {
+      "skillId": 12320,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/150/rawRecord"
+    },
+    {
+      "skillId": 12321,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/151/rawRecord"
+    },
+    {
+      "skillId": 12324,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/152/rawRecord"
+    },
+    {
+      "skillId": 12325,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/153/rawRecord"
+    },
+    {
+      "skillId": 12326,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/154/rawRecord"
+    },
+    {
+      "skillId": 12337,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/155/rawRecord"
+    },
+    {
+      "skillId": 12338,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/156/rawRecord"
+    },
+    {
+      "skillId": 12339,
+      "TypeText": "主动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/157/rawRecord"
+    },
+    {
+      "skillId": 12352,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/158/rawRecord"
+    },
+    {
+      "skillId": 12354,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/159/rawRecord"
+    },
+    {
+      "skillId": 12355,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/160/rawRecord"
+    },
+    {
+      "skillId": 12356,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/161/rawRecord"
+    },
+    {
+      "skillId": 12357,
+      "TypeText": "支援",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/162/rawRecord"
+    },
+    {
+      "skillId": 12358,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/163/rawRecord"
+    },
+    {
+      "skillId": 12359,
+      "TypeText": "被动",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/164/rawRecord"
+    },
+    {
+      "skillId": 12360,
+      "TypeText": "治疗",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/165/rawRecord"
+    },
+    {
+      "skillId": 12410,
+      "TypeText": "魔法伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/166/rawRecord"
+    },
+    {
+      "skillId": 12411,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/167/rawRecord"
+    },
+    {
+      "skillId": 12412,
+      "TypeText": "物理伤害",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json#/records/168/rawRecord"
     }
   ],
   "reused": [
@@ -1303,6 +2148,342 @@
     {
       "skillId": 11749,
       "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/32/TypeText"
+    },
+    {
+      "skillId": 5004,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/38/TypeText"
+    },
+    {
+      "skillId": 5005,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/39/TypeText"
+    },
+    {
+      "skillId": 5008,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/40/TypeText"
+    },
+    {
+      "skillId": 5009,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/41/TypeText"
+    },
+    {
+      "skillId": 5012,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/42/TypeText"
+    },
+    {
+      "skillId": 5014,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/44/TypeText"
+    },
+    {
+      "skillId": 5016,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/45/TypeText"
+    },
+    {
+      "skillId": 5021,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/46/TypeText"
+    },
+    {
+      "skillId": 5022,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/47/TypeText"
+    },
+    {
+      "skillId": 5024,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/48/TypeText"
+    },
+    {
+      "skillId": 5028,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/49/TypeText"
+    },
+    {
+      "skillId": 5093,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/5/TypeText"
+    },
+    {
+      "skillId": 5098,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/51/TypeText"
+    },
+    {
+      "skillId": 5100,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/52/TypeText"
+    },
+    {
+      "skillId": 6007,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/53/TypeText"
+    },
+    {
+      "skillId": 6008,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/54/TypeText"
+    },
+    {
+      "skillId": 10101,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/55/TypeText"
+    },
+    {
+      "skillId": 10103,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/56/TypeText"
+    },
+    {
+      "skillId": 10104,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/57/TypeText"
+    },
+    {
+      "skillId": 10109,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/61/TypeText"
+    },
+    {
+      "skillId": 10116,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/63/TypeText"
+    },
+    {
+      "skillId": 10201,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/64/TypeText"
+    },
+    {
+      "skillId": 10203,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/66/TypeText"
+    },
+    {
+      "skillId": 10205,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/67/TypeText"
+    },
+    {
+      "skillId": 10208,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/68/TypeText"
+    },
+    {
+      "skillId": 10210,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/69/TypeText"
+    },
+    {
+      "skillId": 10214,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/70/TypeText"
+    },
+    {
+      "skillId": 10216,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/71/TypeText"
+    },
+    {
+      "skillId": 10218,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/72/TypeText"
+    },
+    {
+      "skillId": 10223,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/73/TypeText"
+    },
+    {
+      "skillId": 10225,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/18/TypeText"
+    },
+    {
+      "skillId": 10304,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/74/TypeText"
+    },
+    {
+      "skillId": 10306,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/75/TypeText"
+    },
+    {
+      "skillId": 10309,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/76/TypeText"
+    },
+    {
+      "skillId": 10321,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/77/TypeText"
+    },
+    {
+      "skillId": 10326,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/78/TypeText"
+    },
+    {
+      "skillId": 10405,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/81/TypeText"
+    },
+    {
+      "skillId": 10406,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/82/TypeText"
+    },
+    {
+      "skillId": 10408,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/83/TypeText"
+    },
+    {
+      "skillId": 10503,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/87/TypeText"
+    },
+    {
+      "skillId": 10601,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/89/TypeText"
+    },
+    {
+      "skillId": 10604,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/92/TypeText"
+    },
+    {
+      "skillId": 10606,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/93/TypeText"
+    },
+    {
+      "skillId": 10702,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/95/TypeText"
+    },
+    {
+      "skillId": 10703,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/96/TypeText"
+    },
+    {
+      "skillId": 10704,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/97/TypeText"
+    },
+    {
+      "skillId": 10706,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/98/TypeText"
+    },
+    {
+      "skillId": 10712,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/101/TypeText"
+    },
+    {
+      "skillId": 10713,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/102/TypeText"
+    },
+    {
+      "skillId": 10714,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/103/TypeText"
+    },
+    {
+      "skillId": 10715,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/104/TypeText"
+    },
+    {
+      "skillId": 10716,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/105/TypeText"
+    },
+    {
+      "skillId": 10717,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/106/TypeText"
+    },
+    {
+      "skillId": 10718,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/107/TypeText"
+    },
+    {
+      "skillId": 10806,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/109/TypeText"
+    },
+    {
+      "skillId": 10808,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/27/TypeText"
+    },
+    {
+      "skillId": 10809,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/110/TypeText"
+    },
+    {
+      "skillId": 10813,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/111/TypeText"
+    },
+    {
+      "skillId": 10815,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/29/TypeText"
+    },
+    {
+      "skillId": 10819,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/114/TypeText"
+    },
+    {
+      "skillId": 10829,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/116/TypeText"
+    },
+    {
+      "skillId": 10841,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/119/TypeText"
+    },
+    {
+      "skillId": 11703,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/122/TypeText"
+    },
+    {
+      "skillId": 11704,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/123/TypeText"
+    },
+    {
+      "skillId": 11706,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/125/TypeText"
+    },
+    {
+      "skillId": 11708,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/126/TypeText"
+    },
+    {
+      "skillId": 11710,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/127/TypeText"
+    },
+    {
+      "skillId": 11711,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/128/TypeText"
+    },
+    {
+      "skillId": 11720,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/131/TypeText"
+    },
+    {
+      "skillId": 11723,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/132/TypeText"
+    },
+    {
+      "skillId": 11748,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/152/TypeText"
+    },
+    {
+      "skillId": 11779,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/175/TypeText"
+    },
+    {
+      "skillId": 11781,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/177/TypeText"
+    },
+    {
+      "skillId": 11788,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/181/TypeText"
+    },
+    {
+      "skillId": 11790,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/183/TypeText"
+    },
+    {
+      "skillId": 11791,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/184/TypeText"
+    },
+    {
+      "skillId": 12001,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/204/TypeText"
+    },
+    {
+      "skillId": 12009,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/205/TypeText"
+    },
+    {
+      "skillId": 12018,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/210/TypeText"
+    },
+    {
+      "skillId": 12046,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/36/TypeText"
+    },
+    {
+      "skillId": 12048,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/212/TypeText"
+    },
+    {
+      "skillId": 12090,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/218/TypeText"
+    },
+    {
+      "skillId": 12095,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/222/TypeText"
+    },
+    {
+      "skillId": 20001,
+      "ownerReference": "canonical/ordinary-acquired-skill-types-internal.v1.json#/records/226/TypeText"
     }
   ]
 }

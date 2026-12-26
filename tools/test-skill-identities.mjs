@@ -1,4 +1,4 @@
-import { validateGeometryAcquisitions, validateFirstGeometryAcquisitions, validateSecondGeometryAcquisitions, validateThirdGeometryAcquisitions, validateFinalGeometryAcquisitions, validateTypeAcquisitions, validateFirstTypeAcquisitions } from './validate-skill-identities.mjs';
+import { validateGeometryAcquisitions, validateFirstGeometryAcquisitions, validateSecondGeometryAcquisitions, validateThirdGeometryAcquisitions, validateFinalGeometryAcquisitions, validateTypeAcquisitions, validateFirstTypeAcquisitions, validateSecondTypeAcquisitions } from './validate-skill-identities.mjs';
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -28,7 +28,7 @@ const geometryProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-no
 const acquiredTypeOwner = 'canonical/ordinary-acquired-skill-types-internal.v1.json';
 const acquiredTypeProof = 'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-3-7.v1.json';
 const paths = [
-  acquiredTypeOwner, acquiredTypeProof, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-first65.v1.json",
+  acquiredTypeOwner, acquiredTypeProof, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-first65.v1.json",
   geometryOwner, geometryProof, "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-final65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-second65.v1.json", "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-first65.v1.json",
   acquiredOwner, acquiredProof, acquisitionOwner, acquisitionProof,
   "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-costs-final65.v1.json",
@@ -833,12 +833,56 @@ async function testFirstTypes() {
  console.log(`NORMAL acquired Skill TypeText first65 tests: PASS (${direct} CLI negatives; ${pure} pure negatives)`);
 }
 
+async function testSecondTypes() {
+ const proof='evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-second65.v1.json';
+ const files={owner:acquiredTypeOwner,old:'evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-types-first65.v1.json',proof};
+ const edit=fn=>x=>{const d=JSON.parse(x);fn(d);return JSON.stringify(d,null,2)+'\n';}; const lf=x=>x+'\n',gone=()=>null;
+ const row=(d,id)=>d.records.find(r=>(r.skillId??r.rawRecord?.ID)===id);
+ const cases=[
+ ['01','[ACQUIRED_TYPE_FIRST_BYTES] First65 TypeText proof bytes mismatch',{old:lf,proof:gone}],
+ ['02','[ACQUIRED_TYPE_FIRST_BYTES] First65 TypeText owner bytes mismatch',{owner:edit(d=>{let r=row(d,5004),id=r.skillId;delete r.skillId;r.skillId=id}),proof:gone}],
+ ['03','[ACQUIRED_TYPE_SECOND_SCOPE] Second65 TypeText owner scope mismatch',{owner:edit(d=>{d.scope='NORMAL job-level acquired ordinary TypeText pilot and first 65 Heroes';d.records=d.records.slice(0,228);d.reused=d.reused.slice(0,40)}),proof:gone}],
+ ['04','[ACQUIRED_TYPE_SECOND_LOAD] Second65 TypeText proof file missing',{proof:gone}],
+ ['05','[ACQUIRED_TYPE_SECOND_LOAD] Second65 TypeText proof JSON invalid',{proof:()=>'{'}],
+ ['06','[ACQUIRED_TYPE_SECOND_SCHEMA] Second65 TypeText owner schema mismatch',{owner:edit(d=>d.extra=1)}],
+ ['07','[ACQUIRED_TYPE_SECOND_SCHEMA] Second65 TypeText proof schema mismatch',{proof:edit(d=>d.records[0].rawRecord.extra=1)}],
+ ['08','[ACQUIRED_TYPE_SECOND_SOURCE] Frozen Second65 TypeText source pin mismatch',{proof:edit(d=>d.source.ref=(d.source.ref[0]==='0'?'1':'0')+d.source.ref.slice(1))}],
+ ['09','[ACQUIRED_TYPE_SECOND_RELATION] Approved Second65 TypeText acquisition projection mismatch',{pure:(a)=>{a.records.find(r=>r.heroId===77&&r.skillId===5014).jobLevelId=7703}}],
+ ['10','[ACQUIRED_TYPE_SECOND_ENDPOINT] Second65 TypeText acquisition endpoint mismatch',{pure:(_,b)=>{b[0][1]=9}}],
+ ['11','[ACQUIRED_TYPE_SECOND_RELATION] Approved Second65 TypeText acquisition projection mismatch',{pure:(a)=>{let x=a.records.findIndex(r=>r.heroId===77&&r.skillId===5014),y=a.records.findIndex(r=>r.heroId===77&&r.skillId===10223);[a.records[x],a.records[y]]=[a.records[y],a.records[x]]}}],
+ ['12','[ACQUIRED_TYPE_SECOND_OWNER_CONFLICT] Existing TypeText owner for 5004',{owner:edit(d=>d.records[228].skillId=5004)}],
+ ['13','[ACQUIRED_TYPE_SECOND_REUSE] Second65 TypeText reused references mismatch',{owner:edit(d=>d.reused.find(r=>r.skillId===5004).ownerReference='canonical/ordinary-acquired-skill-types-internal.v1.json#/records/39/TypeText')}],
+ ['14','[ACQUIRED_TYPE_SECOND_REUSE] Second65 TypeText reused references mismatch',{owner:edit(d=>d.reused[40]=d.reused[0])}],
+ ['15','[ACQUIRED_TYPE_SECOND_SET] Second65 TypeText owner ID set or order mismatch',{owner:edit(d=>{[d.records[228],d.records[229]]=[d.records[229],d.records[228]]})}],
+ ['16','[ACQUIRED_TYPE_SECOND_SET] Second65 TypeText proof ID set or order mismatch',{proof:edit(d=>d.records.pop())}],
+ ['17','[ACQUIRED_TYPE_SECOND_LOCATOR] Physical TypeText locator mismatch for 12014',{proof:edit(d=>{let r=row(d,12014);r.sourceRecordIndex=2057;r.fieldLocator='/2057/TypeText'})}],
+ ['18','[ACQUIRED_TYPE_SECOND_VALUE] Frozen TypeText mismatch for 12014',{proof:edit(d=>row(d,12014).rawRecord.TypeText=1)}],
+ ['19','[ACQUIRED_TYPE_SECOND_VALUE] Frozen TypeText mismatch for 12014',{proof:edit(d=>row(d,12014).rawRecord.TypeText='主动')}],
+ ['20','[ACQUIRED_TYPE_SECOND_CANONICAL] TypeText proof pointer mismatch for 12014',{owner:edit(d=>row(d,12014).provenance=row(d,12015).provenance)}],
+ ['21','[ACQUIRED_TYPE_SECOND_BYTES] Second65 TypeText proof bytes mismatch',{proof:lf,owner:lf}],
+ ['22','[ACQUIRED_TYPE_SECOND_BYTES] Second65 TypeText owner bytes mismatch',{owner:lf}],
+ ];
+ assert.equal(cases.length,22);let direct=0,pure=0;
+ const evidence={"bindings": [[0, 8], [0, 41], [0, 197], [0, 35], [0, 192], [0, 47], [0, 51], [0, 90], [0, 44], [0, 88], [0, 12], [0, 200], [0, 87], [0, 199], [0, 41], [0, 50], [0, 141], [0, 8], [0, 142], [0, 35], [0, 5], [0, 107], [0, 46], [0, 143], [0, 9], [0, 144], [0, 25], [0, 108], [0, 20], [0, 145], [0, 82], [0, 76], [0, 55], [0, 10], [0, 146], [0, 158], [0, 135], [0, 159], [0, 80], [0, 5], [0, 160], [0, 28], [0, 89], [0, 43], [0, 161], [0, 34], [0, 162], [0, 140], [0, 94], [0, 165], [0, 163], [0, 21], [0, 10], [0, 71], [0, 12], [0, 164], [0, 48], [0, 29], [0, 166], [0, 4], [0, 167], [0, 49], [0, 9], [0, 6], [0, 36], [0, 168], [0, 22], [0, 169], [0, 8], [0, 39], [0, 107], [0, 42], [0, 176], [0, 170], [0, 40], [0, 108], [0, 135], [0, 171], [0, 8], [0, 154], [0, 147], [0, 49], [0, 61], [0, 12], [0, 150], [0, 2], [0, 32], [0, 84], [0, 83], [0, 152], [0, 8], [0, 153], [0, 180], [0, 179], [0, 23], [0, 14], [0, 108], [0, 181], [0, 83], [0, 182], [0, 19], [0, 76], [0, 85], [0, 82], [0, 177], [0, 178], [0, 13], [0, 63], [0, 185], [0, 72], [0, 64], [0, 20], [0, 186], [0, 179], [0, 184], [0, 187], [0, 189], [0, 188], [0, 21], [0, 190], [0, 192], [0, 99], [0, 89], [0, 17], [0, 45], [0, 16], [0, 91], [0, 171], [0, 156], [0, 20], [0, 66], [0, 85], [0, 82], [0, 67], [0, 214], [0, 78], [0, 204], [0, 39], [0, 58], [0, 32], [0, 171], [0, 173], [0, 208], [0, 56], [0, 47], [0, 53], [0, 223], [0, 34], [0, 43], [0, 222], [0, 2], [0, 219], [0, 218], [0, 220], [0, 36], [0, 221], [0, 63], [0, 2], [0, 215], [0, 23], [0, 216], [0, 79], [0, 217], [0, 203], [0, 212], [0, 47], [0, 51], [0, 48], [0, 213], [0, 0], [0, 52], [0, 13], [0, 211], [0, 85], [0, 210], [0, 136], [0, 93], [0, 209], [0, 205], [0, 60], [0, 19], [0, 6], [0, 206], [0, 1], [0, 207], [1, 10], [1, 38], [1, 210], [1, 39], [1, 209], [1, 208], [1, 23], [1, 198], [1, 78], [1, 63], [1, 199], [1, 201], [1, 64], [1, 200], [1, 28], [1, 94], [1, 108], [1, 195], [1, 196], [1, 197], [1, 33], [1, 67], [1, 66], [1, 69], [1, 169], [1, 70], [1, 170], [1, 97], [1, 178], [1, 72], [1, 78], [1, 6], [1, 179], [1, 73], [1, 180], [1, 30], [1, 113], [1, 10], [1, 18], [1, 50], [1, 49], [1, 112], [1, 114], [1, 2], [1, 84], [1, 65], [1, 87], [1, 103], [1, 95], [1, 115], [1, 111], [1, 171], [1, 109], [1, 99], [1, 51], [1, 102], [1, 94], [1, 19], [1, 172], [1, 62], [1, 60], [1, 16], [1, 149], [1, 71], [1, 59], [1, 150], [1, 100], [1, 4], [1, 73], [1, 44], [1, 151], [1, 82], [1, 19], [1, 152], [1, 153], [1, 46], [1, 128], [1, 48], [1, 4], [1, 129], [1, 130], [1, 5], [1, 42], [1, 26], [1, 62], [1, 84], [1, 133], [1, 131], [1, 134], [1, 108], [1, 132], [1, 191], [1, 31], [1, 13], [1, 40], [1, 39], [1, 189], [1, 190], [1, 102], [1, 62], [1, 84], [1, 193], [1, 192], [1, 73], [1, 79], [1, 194], [1, 70], [1, 17], [1, 5], [1, 73], [1, 136], [1, 107], [1, 137], [1, 81], [1, 135], [1, 92], [1, 25], [1, 88], [1, 56], [1, 138], [1, 139], [1, 110], [1, 12], [1, 45], [1, 22], [1, 155], [1, 106], [1, 34], [1, 156], [1, 157], [1, 154], [1, 45], [1, 41], [1, 6], [1, 29], [1, 158], [1, 159], [1, 47], [1, 53], [1, 103], [1, 0], [1, 105], [1, 204], [1, 52], [1, 202], [1, 24], [1, 203], [1, 72], [1, 116], [1, 80], [1, 81], [1, 117], [1, 97], [1, 103], [1, 74], [1, 68], [1, 60], [1, 26], [1, 174], [1, 69], [1, 173], [1, 175], [1, 67], [1, 98], [1, 94], [1, 118], [1, 11], [1, 43], [1, 7], [1, 120], [1, 119], [1, 61], [1, 5], [1, 62], [1, 60], [1, 241], [1, 70], [1, 81], [1, 233], [1, 21], [1, 10], [1, 27], [1, 32], [1, 235], [1, 93], [1, 38], [1, 234], [1, 17], [1, 84], [1, 121], [1, 6], [1, 81], [1, 10], [1, 122], [1, 21], [1, 13], [1, 104], [1, 123], [1, 98], [1, 124], [1, 77], [1, 38], [1, 127], [1, 15], [1, 36], [1, 125], [1, 14], [1, 126], [1, 146], [1, 147], [1, 145], [1, 148], [1, 69], [1, 9], [1, 70], [1, 32], [1, 43], [1, 141], [1, 27], [1, 142], [1, 35], [1, 140], [1, 108], [1, 101], [1, 21], [1, 19], [1, 143], [1, 10], [1, 144], [1, 0], [1, 44], [1, 168], [1, 160], [1, 37], [1, 162], [1, 161], [1, 89], [1, 86], [1, 90], [1, 164], [1, 167], [1, 87], [1, 163], [1, 107], [1, 14], [1, 21], [1, 33], [1, 165], [1, 35], [1, 166], [1, 1], [1, 33], [1, 98], [1, 19], [1, 184], [1, 185], [1, 186], [1, 87], [1, 182], [1, 83], [1, 181], [1, 183], [1, 75], [1, 76], [1, 58], [1, 56], [1, 10], [1, 187], [1, 188], [1, 5], [1, 99], [1, 3], [1, 216], [1, 214], [1, 215], [1, 37], [1, 15], [1, 44], [1, 0], [1, 217], [1, 218], [1, 5], [1, 23], [1, 8], [1, 219], [1, 4], [1, 40], [1, 11], [1, 220], [1, 33], [1, 82], [1, 221]], "endpointPaths": [{"path": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-52-103.v1.json"}, {"path": "evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-104-99168.v1.json"}]};
+ const endpointPaths=evidence.endpointPaths.map(x=>x.path);
+ for(const [number,reason,changes] of cases){
+  if(changes.pure){const a=JSON.parse(await readFile(join(repo,acquisitionOwner),'utf8'));const b=structuredClone(evidence.bindings);const e=await Promise.all(endpointPaths.map(async p=>JSON.parse(await readFile(join(repo,p),'utf8'))));changes.pure(a,b);assert.throws(()=>validateSecondTypeAcquisitions(a,e,b),{message:reason},number);pure++;continue;}
+  const saved=[];try{for(const [key,fn] of Object.entries(changes)){const path=join(repo,files[key]),original=await readFile(path,'utf8'),next=fn(original);assert.notEqual(next,original,number);saved.push([path,original]);if(next===null)await rm(path);else await writeFile(path,next);}
+   const result=run();assert.equal(result.status,1,number);assert.equal(result.stderr.split('\n').find(x=>x.startsWith('Error: ')),'Error: '+reason,number);direct++;
+  }finally{for(const [path,original] of saved)await writeFile(path,original);}
+ }
+ assert.equal(direct,19);assert.equal(pure,3);assert.equal(direct+pure,22);
+ console.log(`NORMAL acquired Skill TypeText second65 tests: PASS (${direct} CLI negatives; ${pure} pure negatives)`);
+}
+
+
 const thirdScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and three 65 Hero batches";
 const secondScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and two 65 Hero batches";
 const firstScope = "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and first 65 Heroes";
 const pilotScope = 'NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot, Heroes 3–7';
 try {
   const baseline = run();
+  assert.ok(baseline.stdout.includes('NORMAL acquired Skill TypeText second65: PASS (477 relations; 169 new IDs; 119 reused IDs)\n'));
   assert.ok(baseline.stdout.includes('NORMAL acquired Skill TypeText first65: PASS (496 relations; 190 new IDs; 40 reused IDs)\n'));
   assert.deepEqual(baseline.stdout.split('\n').filter(line => line.startsWith('NORMAL acquired Skill TypeText:')),
     ['NORMAL acquired Skill TypeText: PASS (40 relations; 38 new IDs; 2 reused IDs)']);
@@ -1162,7 +1206,9 @@ try {
   const typeFull=await readFile(join(repo,acquiredTypeOwner),'utf8');
   const typePilot=JSON.parse(typeFull);typePilot.scope='NORMAL job-level acquired ordinary TypeText pilot, Heroes 3–7';typePilot.records=typePilot.records.slice(0,38);typePilot.reused=typePilot.reused.slice(0,2);
   try { await writeFile(join(repo,acquiredTypeOwner),JSON.stringify(typePilot,null,2)+'\n'); await testAcquiredTypes(); } finally { await writeFile(join(repo,acquiredTypeOwner),typeFull); }
-  await testFirstTypes();
+  const typeFirst=JSON.parse(typeFull);typeFirst.scope='NORMAL job-level acquired ordinary TypeText pilot and first 65 Heroes';typeFirst.records=typeFirst.records.slice(0,228);typeFirst.reused=typeFirst.reused.slice(0,40);
+  try { await writeFile(join(repo,acquiredTypeOwner),JSON.stringify(typeFirst,null,2)+'\n'); await testFirstTypes(); } finally { await writeFile(join(repo,acquiredTypeOwner),typeFull); }
+  await testSecondTypes();
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
