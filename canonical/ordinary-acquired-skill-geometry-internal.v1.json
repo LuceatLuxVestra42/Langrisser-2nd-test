@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and two 65 Hero batches",
+  "scope": "NORMAL job-level acquired ordinary CDText DistanceText RangeText pilot and three 65 Hero batches",
   "records": [
     {
       "skillId": 5003,
@@ -2780,6 +2780,930 @@
       "DistanceText": "6格",
       "RangeText": "直线",
       "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-second65.v1.json#/records/168/rawRecord"
+    },
+    {
+      "skillId": 10415,
+      "CDText": "2回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/0/rawRecord"
+    },
+    {
+      "skillId": 10605,
+      "CDText": "2回合",
+      "DistanceText": "3格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/1/rawRecord"
+    },
+    {
+      "skillId": 10711,
+      "CDText": "3回合",
+      "DistanceText": "2格",
+      "RangeText": "1格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/2/rawRecord"
+    },
+    {
+      "skillId": 11778,
+      "CDText": "2回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/3/rawRecord"
+    },
+    {
+      "skillId": 12278,
+      "CDText": "5回合",
+      "DistanceText": "自身",
+      "RangeText": "5格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/4/rawRecord"
+    },
+    {
+      "skillId": 12279,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/5/rawRecord"
+    },
+    {
+      "skillId": 12330,
+      "CDText": "5回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/6/rawRecord"
+    },
+    {
+      "skillId": 12331,
+      "CDText": "无",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/7/rawRecord"
+    },
+    {
+      "skillId": 12332,
+      "CDText": "4回合",
+      "DistanceText": "7格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/8/rawRecord"
+    },
+    {
+      "skillId": 12340,
+      "CDText": "2回合",
+      "DistanceText": "6格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/9/rawRecord"
+    },
+    {
+      "skillId": 12341,
+      "CDText": "3回合",
+      "DistanceText": "5格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/10/rawRecord"
+    },
+    {
+      "skillId": 12342,
+      "CDText": "5回合",
+      "DistanceText": "自身",
+      "RangeText": "5格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/11/rawRecord"
+    },
+    {
+      "skillId": 12364,
+      "CDText": "4回合",
+      "DistanceText": "全场",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/12/rawRecord"
+    },
+    {
+      "skillId": 12365,
+      "CDText": "5回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/13/rawRecord"
+    },
+    {
+      "skillId": 12366,
+      "CDText": "5回合",
+      "DistanceText": "自身",
+      "RangeText": "2格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/14/rawRecord"
+    },
+    {
+      "skillId": 12368,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/15/rawRecord"
+    },
+    {
+      "skillId": 12369,
+      "CDText": "3回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/16/rawRecord"
+    },
+    {
+      "skillId": 12378,
+      "CDText": "1回合",
+      "DistanceText": "3格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/17/rawRecord"
+    },
+    {
+      "skillId": 12379,
+      "CDText": "1回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/18/rawRecord"
+    },
+    {
+      "skillId": 12380,
+      "CDText": "2回合",
+      "DistanceText": "2格",
+      "RangeText": "1格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/19/rawRecord"
+    },
+    {
+      "skillId": 12381,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/20/rawRecord"
+    },
+    {
+      "skillId": 12383,
+      "CDText": "3回合",
+      "DistanceText": "全场",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/21/rawRecord"
+    },
+    {
+      "skillId": 12384,
+      "CDText": "2回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/22/rawRecord"
+    },
+    {
+      "skillId": 12385,
+      "CDText": "5回合",
+      "DistanceText": "3格",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/23/rawRecord"
+    },
+    {
+      "skillId": 12387,
+      "CDText": "2回合",
+      "DistanceText": "7格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/24/rawRecord"
+    },
+    {
+      "skillId": 12388,
+      "CDText": "2回合",
+      "DistanceText": "3格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/25/rawRecord"
+    },
+    {
+      "skillId": 12399,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/26/rawRecord"
+    },
+    {
+      "skillId": 12400,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "全场",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/27/rawRecord"
+    },
+    {
+      "skillId": 12401,
+      "CDText": "2回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/28/rawRecord"
+    },
+    {
+      "skillId": 12402,
+      "CDText": "6回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/29/rawRecord"
+    },
+    {
+      "skillId": 12403,
+      "CDText": "4回合",
+      "DistanceText": "7格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/30/rawRecord"
+    },
+    {
+      "skillId": 12417,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/31/rawRecord"
+    },
+    {
+      "skillId": 12419,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/32/rawRecord"
+    },
+    {
+      "skillId": 12423,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/33/rawRecord"
+    },
+    {
+      "skillId": 12424,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/34/rawRecord"
+    },
+    {
+      "skillId": 12426,
+      "CDText": "1回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/35/rawRecord"
+    },
+    {
+      "skillId": 12427,
+      "CDText": "1回合",
+      "DistanceText": "3格",
+      "RangeText": "2格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/36/rawRecord"
+    },
+    {
+      "skillId": 12430,
+      "CDText": "3回合",
+      "DistanceText": "3格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/37/rawRecord"
+    },
+    {
+      "skillId": 12437,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/38/rawRecord"
+    },
+    {
+      "skillId": 12439,
+      "CDText": "2回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/39/rawRecord"
+    },
+    {
+      "skillId": 12443,
+      "CDText": "3回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/40/rawRecord"
+    },
+    {
+      "skillId": 12444,
+      "CDText": "2回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/41/rawRecord"
+    },
+    {
+      "skillId": 12445,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "2格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/42/rawRecord"
+    },
+    {
+      "skillId": 12448,
+      "CDText": "3回合",
+      "DistanceText": "3格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/43/rawRecord"
+    },
+    {
+      "skillId": 12450,
+      "CDText": "2回合",
+      "DistanceText": "4格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/44/rawRecord"
+    },
+    {
+      "skillId": 12451,
+      "CDText": "3回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/45/rawRecord"
+    },
+    {
+      "skillId": 12454,
+      "CDText": "4回合",
+      "DistanceText": "全场",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/46/rawRecord"
+    },
+    {
+      "skillId": 12455,
+      "CDText": "3回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/47/rawRecord"
+    },
+    {
+      "skillId": 12456,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/48/rawRecord"
+    },
+    {
+      "skillId": 12457,
+      "CDText": "5回合",
+      "DistanceText": "3格",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/49/rawRecord"
+    },
+    {
+      "skillId": 12462,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/50/rawRecord"
+    },
+    {
+      "skillId": 12463,
+      "CDText": "5回合",
+      "DistanceText": "5格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/51/rawRecord"
+    },
+    {
+      "skillId": 12465,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/52/rawRecord"
+    },
+    {
+      "skillId": 12468,
+      "CDText": "2回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/53/rawRecord"
+    },
+    {
+      "skillId": 12469,
+      "CDText": "2回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/54/rawRecord"
+    },
+    {
+      "skillId": 12470,
+      "CDText": "3回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/55/rawRecord"
+    },
+    {
+      "skillId": 12472,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/56/rawRecord"
+    },
+    {
+      "skillId": 12473,
+      "CDText": "2回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/57/rawRecord"
+    },
+    {
+      "skillId": 12476,
+      "CDText": "5回合",
+      "DistanceText": "全场",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/58/rawRecord"
+    },
+    {
+      "skillId": 12477,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "2圈",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/59/rawRecord"
+    },
+    {
+      "skillId": 12481,
+      "CDText": "5回合",
+      "DistanceText": "3格",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/60/rawRecord"
+    },
+    {
+      "skillId": 12483,
+      "CDText": "1回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/61/rawRecord"
+    },
+    {
+      "skillId": 12484,
+      "CDText": "5回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/62/rawRecord"
+    },
+    {
+      "skillId": 12486,
+      "CDText": "2回合",
+      "DistanceText": "6格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/63/rawRecord"
+    },
+    {
+      "skillId": 12487,
+      "CDText": "2回合",
+      "DistanceText": "7格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/64/rawRecord"
+    },
+    {
+      "skillId": 12489,
+      "CDText": "4回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/65/rawRecord"
+    },
+    {
+      "skillId": 12490,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/66/rawRecord"
+    },
+    {
+      "skillId": 12492,
+      "CDText": "2回合",
+      "DistanceText": "3格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/67/rawRecord"
+    },
+    {
+      "skillId": 12493,
+      "CDText": "2回合",
+      "DistanceText": "全场",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/68/rawRecord"
+    },
+    {
+      "skillId": 12496,
+      "CDText": "4回合",
+      "DistanceText": "3格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/69/rawRecord"
+    },
+    {
+      "skillId": 12497,
+      "CDText": "5回合",
+      "DistanceText": "自身",
+      "RangeText": "2格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/70/rawRecord"
+    },
+    {
+      "skillId": 12500,
+      "CDText": "2回合",
+      "DistanceText": "4格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/71/rawRecord"
+    },
+    {
+      "skillId": 12506,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/72/rawRecord"
+    },
+    {
+      "skillId": 12507,
+      "CDText": "3回合",
+      "DistanceText": "5格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/73/rawRecord"
+    },
+    {
+      "skillId": 12508,
+      "CDText": "3回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/74/rawRecord"
+    },
+    {
+      "skillId": 12510,
+      "CDText": "3回合",
+      "DistanceText": "6格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/75/rawRecord"
+    },
+    {
+      "skillId": 12511,
+      "CDText": "3回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/76/rawRecord"
+    },
+    {
+      "skillId": 12522,
+      "CDText": "3回合",
+      "DistanceText": "3格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/77/rawRecord"
+    },
+    {
+      "skillId": 12524,
+      "CDText": "1回合",
+      "DistanceText": "7格",
+      "RangeText": "1圈",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/78/rawRecord"
+    },
+    {
+      "skillId": 12525,
+      "CDText": "4回合",
+      "DistanceText": "6格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/79/rawRecord"
+    },
+    {
+      "skillId": 12529,
+      "CDText": "4回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/80/rawRecord"
+    },
+    {
+      "skillId": 12532,
+      "CDText": "1回合",
+      "DistanceText": "4格",
+      "RangeText": "1格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/81/rawRecord"
+    },
+    {
+      "skillId": 12534,
+      "CDText": "1回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/82/rawRecord"
+    },
+    {
+      "skillId": 12536,
+      "CDText": "4回合",
+      "DistanceText": "1格",
+      "RangeText": "1格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/83/rawRecord"
+    },
+    {
+      "skillId": 12537,
+      "CDText": "2回合",
+      "DistanceText": "3格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/84/rawRecord"
+    },
+    {
+      "skillId": 12543,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/85/rawRecord"
+    },
+    {
+      "skillId": 12544,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/86/rawRecord"
+    },
+    {
+      "skillId": 12547,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/87/rawRecord"
+    },
+    {
+      "skillId": 12548,
+      "CDText": "6回合",
+      "DistanceText": "2格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/88/rawRecord"
+    },
+    {
+      "skillId": 12550,
+      "CDText": "2回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/89/rawRecord"
+    },
+    {
+      "skillId": 12551,
+      "CDText": "2回合",
+      "DistanceText": "2格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/90/rawRecord"
+    },
+    {
+      "skillId": 12553,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "全场",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/91/rawRecord"
+    },
+    {
+      "skillId": 12554,
+      "CDText": "2回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/92/rawRecord"
+    },
+    {
+      "skillId": 12556,
+      "CDText": "1回合",
+      "DistanceText": "3格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/93/rawRecord"
+    },
+    {
+      "skillId": 12557,
+      "CDText": "2回合",
+      "DistanceText": "3格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/94/rawRecord"
+    },
+    {
+      "skillId": 12558,
+      "CDText": "3回合",
+      "DistanceText": "5格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/95/rawRecord"
+    },
+    {
+      "skillId": 12561,
+      "CDText": "2回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/96/rawRecord"
+    },
+    {
+      "skillId": 12563,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "1圈",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/97/rawRecord"
+    },
+    {
+      "skillId": 12564,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "2格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/98/rawRecord"
+    },
+    {
+      "skillId": 12566,
+      "CDText": "2回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/99/rawRecord"
+    },
+    {
+      "skillId": 12567,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/100/rawRecord"
+    },
+    {
+      "skillId": 12569,
+      "CDText": "4回合",
+      "DistanceText": "3格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/101/rawRecord"
+    },
+    {
+      "skillId": 12570,
+      "CDText": "3回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/102/rawRecord"
+    },
+    {
+      "skillId": 12573,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/103/rawRecord"
+    },
+    {
+      "skillId": 12574,
+      "CDText": "3回合",
+      "DistanceText": "4格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/104/rawRecord"
+    },
+    {
+      "skillId": 12576,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/105/rawRecord"
+    },
+    {
+      "skillId": 12577,
+      "CDText": "3回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/106/rawRecord"
+    },
+    {
+      "skillId": 12579,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/107/rawRecord"
+    },
+    {
+      "skillId": 12583,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/108/rawRecord"
+    },
+    {
+      "skillId": 12584,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "2格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/109/rawRecord"
+    },
+    {
+      "skillId": 12588,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/110/rawRecord"
+    },
+    {
+      "skillId": 12589,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/111/rawRecord"
+    },
+    {
+      "skillId": 12591,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/112/rawRecord"
+    },
+    {
+      "skillId": 12592,
+      "CDText": "2回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/113/rawRecord"
+    },
+    {
+      "skillId": 12594,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/114/rawRecord"
+    },
+    {
+      "skillId": 12595,
+      "CDText": "1回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/115/rawRecord"
+    },
+    {
+      "skillId": 12597,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/116/rawRecord"
+    },
+    {
+      "skillId": 12598,
+      "CDText": "2回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/117/rawRecord"
+    },
+    {
+      "skillId": 12602,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/118/rawRecord"
+    },
+    {
+      "skillId": 12603,
+      "CDText": "3回合",
+      "DistanceText": "5格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/119/rawRecord"
+    },
+    {
+      "skillId": 12605,
+      "CDText": "3回合",
+      "DistanceText": "5格",
+      "RangeText": "1格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/120/rawRecord"
+    },
+    {
+      "skillId": 12606,
+      "CDText": "3回合",
+      "DistanceText": "5格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/121/rawRecord"
+    },
+    {
+      "skillId": 12608,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/122/rawRecord"
+    },
+    {
+      "skillId": 12609,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/123/rawRecord"
+    },
+    {
+      "skillId": 12611,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/124/rawRecord"
+    },
+    {
+      "skillId": 12613,
+      "CDText": "3回合",
+      "DistanceText": "3格",
+      "RangeText": "2格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/125/rawRecord"
+    },
+    {
+      "skillId": 12615,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/126/rawRecord"
+    },
+    {
+      "skillId": 12616,
+      "CDText": "2回合",
+      "DistanceText": "3格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/127/rawRecord"
+    },
+    {
+      "skillId": 12624,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/128/rawRecord"
+    },
+    {
+      "skillId": 12625,
+      "CDText": "3回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/129/rawRecord"
+    },
+    {
+      "skillId": 12626,
+      "CDText": "4回合",
+      "DistanceText": "5格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/130/rawRecord"
+    },
+    {
+      "skillId": 12627,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-job-level-skill-geometry-third65.v1.json#/records/131/rawRecord"
     }
   ],
   "reused": [
@@ -3773,6 +4697,246 @@
         "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/226/CDText",
         "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/226/DistanceText",
         "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/226/RangeText"
+      }
+    },
+    {
+      "skillId": 10108,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/60/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/60/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/60/RangeText"
+      }
+    },
+    {
+      "skillId": 10114,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/62/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/62/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/62/RangeText"
+      }
+    },
+    {
+      "skillId": 10404,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/80/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/80/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/80/RangeText"
+      }
+    },
+    {
+      "skillId": 10501,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/86/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/86/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/86/RangeText"
+      }
+    },
+    {
+      "skillId": 10504,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/88/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/88/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/88/RangeText"
+      }
+    },
+    {
+      "skillId": 10603,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/91/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/91/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/91/RangeText"
+      }
+    },
+    {
+      "skillId": 10701,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/94/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/94/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/94/RangeText"
+      }
+    },
+    {
+      "skillId": 10709,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/99/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/99/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/99/RangeText"
+      }
+    },
+    {
+      "skillId": 10719,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/108/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/108/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/108/RangeText"
+      }
+    },
+    {
+      "skillId": 10807,
+      "ownerReferences": {
+        "CDText": "canonical/hero-15-ordinary-skill-cooldowns.v1.json#/records/6/cdText",
+        "DistanceText": "canonical/hero-15-ordinary-skill-distances.v1.json#/records/6/distanceText",
+        "RangeText": "canonical/hero-15-ordinary-skill-areas.v1.json#/records/6/rangeText"
+      }
+    },
+    {
+      "skillId": 10842,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/120/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/120/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/120/RangeText"
+      }
+    },
+    {
+      "skillId": 11701,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/121/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/121/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/121/RangeText"
+      }
+    },
+    {
+      "skillId": 11713,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/129/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/129/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/129/RangeText"
+      }
+    },
+    {
+      "skillId": 11719,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/130/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/130/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/130/RangeText"
+      }
+    },
+    {
+      "skillId": 11728,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/135/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/135/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/135/RangeText"
+      }
+    },
+    {
+      "skillId": 11739,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/228/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/228/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/228/RangeText"
+      }
+    },
+    {
+      "skillId": 11750,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/153/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/153/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/153/RangeText"
+      }
+    },
+    {
+      "skillId": 11780,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/176/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/176/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/176/RangeText"
+      }
+    },
+    {
+      "skillId": 11782,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/178/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/178/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/178/RangeText"
+      }
+    },
+    {
+      "skillId": 11785,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/180/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/180/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/180/RangeText"
+      }
+    },
+    {
+      "skillId": 12049,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/251/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/251/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/251/RangeText"
+      }
+    },
+    {
+      "skillId": 12052,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/252/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/252/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/252/RangeText"
+      }
+    },
+    {
+      "skillId": 12059,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/255/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/255/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/255/RangeText"
+      }
+    },
+    {
+      "skillId": 12068,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/216/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/216/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/216/RangeText"
+      }
+    },
+    {
+      "skillId": 12069,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/260/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/260/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/260/RangeText"
+      }
+    },
+    {
+      "skillId": 12081,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/267/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/267/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/267/RangeText"
+      }
+    },
+    {
+      "skillId": 12102,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/271/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/271/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/271/RangeText"
+      }
+    },
+    {
+      "skillId": 12210,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/326/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/326/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/326/RangeText"
+      }
+    },
+    {
+      "skillId": 12215,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/327/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/327/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/327/RangeText"
+      }
+    },
+    {
+      "skillId": 12217,
+      "ownerReferences": {
+        "CDText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/329/CDText",
+        "DistanceText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/329/DistanceText",
+        "RangeText": "canonical/ordinary-acquired-skill-geometry-internal.v1.json#/records/329/RangeText"
       }
     }
   ]
