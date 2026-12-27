@@ -19,7 +19,8 @@ const skills=[10801,10816,10805,10707,10705,10804,10807,6009,11786];
 
 export const lanceCentralEvidence = 'evidence/source/configdata/hero-16-central-discipline-skill.v1.json';
 export const lanceDescDigest = '51dfe79791536a5903dd527027c97dc855ad2c9c15c8795a905380482009dc34';
-export const sharedSkillReferenceScope = 'Hero 15: direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16: CastingLawSkill_ID reference only; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24. No equipping, unlock condition, combat effect, or publication claim.';
+const directPilotScope = "Hero 15: direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16: CastingLawSkill_ID reference only; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24. No equipping, unlock condition, combat effect, or publication claim.";
+export const sharedSkillReferenceScope = "Hero 15 historical direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16 historical CastingLawSkill_ID reference; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24; NORMAL singleton direct HeroInfo Skills_ID continuation: 29 selected-endpoint references, including Hero 16 Skill 10403. No equipping, unlock condition, combat effect, or publication claim.";
 
 export function lanceCentralSource(evidence) {
   const { source, heroInfo, skillInfo } = evidence;
@@ -162,7 +163,16 @@ export async function validateHero15SkillReferences(root=process.cwd()){
   }
  }
  console.log('Hero 15 Skill reference validation: PASS (references=11; HeroDirect=1; JobLevelGotSkill=8; CentralDiscipline=2; no publication)');
- await validateDirectPilot(root, canonical, canonicalBytes, expectedCanonical, heroIdentities, skillsCanon, idEvidence);
+ const pilotView = { ...canonical, scope: directPilotScope, records: canonical.records.slice(0, 16) };
+ await validateDirectBatch(root, pilotView, Buffer.from(JSON.stringify(pilotView, null, 2) + '\n'), expectedCanonical,
+   heroIdentities, skillsCanon, idEvidence, directPilot, pilotProofPath, pilotCheck,
+   'c91f965542599f9929e179cea177c44dd6ee1c43747ae4e3ee2d7128b88a3646', '605e250050ac693b73ea52ea35ffabf9fb3a567c724a97d18ecfcecaca34c963');
+ // The first 16 exact rows are verified before loading the continuation proof.
+ await validateDirectBatch(root, canonical, canonicalBytes, pilotView.records,
+   heroIdentities, skillsCanon, idEvidence, directContinuation, continuationProofPath, continuationCheck,
+   '2d6014fed321750f1f59cf0fa21725c660785c15d893e33725662c257691677c', 'aac55ba198cb2c9fb73f4de67830ce8e151a5f0ee1a9eb9289c062d7fb201a0e');
+ console.log('NORMAL direct Skill reference pilot: PASS (five Heroes; five references; existing selected endpoints)');
+ console.log('NORMAL direct Skill reference continuation: PASS (29 Heroes; 29 references; existing selected endpoints)');
 }
 
 const canonicalMismatch = 'Canonical references differ from independently pinned source references';
@@ -191,31 +201,70 @@ function pilotCheck(condition, code, message) {
   if (!condition) throw new Error(`NORMAL direct Skill reference pilot failed [${code}]: ${message}`);
 }
 
-async function validateDirectPilot(root, canonical, canonicalBytes, historical, heroes, catalog, liana) {
-  const proofBytes = await readFile(resolve(root, pilotProofPath)).catch(error => {
+const continuationProofPath = 'evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json';
+const directContinuation = [
+  {"heroId":16,"heroIndex":15,"skillId":10403,"skillIndex":1864,"ordinal":2,"evidence":"evidence/source/configdata/hero-16-ordinary-skills.v1.json"},
+  {"heroId":29,"heroIndex":28,"skillId":10801,"skillIndex":1913,"ordinal":0,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":30,"heroIndex":29,"skillId":10707,"skillIndex":1896,"ordinal":3,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":31,"heroIndex":30,"skillId":10801,"skillIndex":1913,"ordinal":0,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":43,"heroIndex":42,"skillId":10801,"skillIndex":1913,"ordinal":0,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":52,"heroIndex":51,"skillId":10401,"skillIndex":1862,"ordinal":0,"evidence":"evidence/source/configdata/hero-16-ordinary-skills.v1.json"},
+  {"heroId":61,"heroIndex":60,"skillId":10707,"skillIndex":1896,"ordinal":3,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":66,"heroIndex":65,"skillId":10403,"skillIndex":1864,"ordinal":2,"evidence":"evidence/source/configdata/hero-16-ordinary-skills.v1.json"},
+  {"heroId":74,"heroIndex":72,"skillId":10801,"skillIndex":1913,"ordinal":0,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":75,"heroIndex":73,"skillId":10707,"skillIndex":1896,"ordinal":3,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":81,"heroIndex":79,"skillId":10801,"skillIndex":1913,"ordinal":0,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":84,"heroIndex":82,"skillId":10707,"skillIndex":1896,"ordinal":3,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":96,"heroIndex":93,"skillId":10801,"skillIndex":1913,"ordinal":0,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":100,"heroIndex":97,"skillId":10705,"skillIndex":1894,"ordinal":4,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":105,"heroIndex":102,"skillId":10705,"skillIndex":1894,"ordinal":4,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":109,"heroIndex":105,"skillId":10801,"skillIndex":1913,"ordinal":0,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":111,"heroIndex":107,"skillId":10705,"skillIndex":1894,"ordinal":4,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":120,"heroIndex":115,"skillId":10801,"skillIndex":1913,"ordinal":0,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":127,"heroIndex":122,"skillId":10401,"skillIndex":1862,"ordinal":0,"evidence":"evidence/source/configdata/hero-16-ordinary-skills.v1.json"},
+  {"heroId":99165,"heroIndex":147,"skillId":10707,"skillIndex":1896,"ordinal":3,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":99168,"heroIndex":150,"skillId":10801,"skillIndex":1913,"ordinal":0,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":99171,"heroIndex":153,"skillId":10705,"skillIndex":1894,"ordinal":4,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":99196,"heroIndex":178,"skillId":10707,"skillIndex":1896,"ordinal":3,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":99199,"heroIndex":181,"skillId":10707,"skillIndex":1896,"ordinal":3,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":99203,"heroIndex":185,"skillId":10705,"skillIndex":1894,"ordinal":4,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":99220,"heroIndex":202,"skillId":10707,"skillIndex":1896,"ordinal":3,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":99229,"heroIndex":211,"skillId":10801,"skillIndex":1913,"ordinal":0,"evidence":"evidence/source/configdata/ConfigDataSkillInfo.records-hero-15-general-skills.v1.json"},
+  {"heroId":99254,"heroIndex":236,"skillId":10401,"skillIndex":1862,"ordinal":0,"evidence":"evidence/source/configdata/hero-16-ordinary-skills.v1.json"},
+  {"heroId":99282,"heroIndex":264,"skillId":10401,"skillIndex":1862,"ordinal":0,"evidence":"evidence/source/configdata/hero-16-ordinary-skills.v1.json"},
+];
+
+function continuationCheck(condition, code, message) {
+  // Retain the legacy owner's first byte diagnostic for raw owner-only mutations.
+  if (code === 'BYTES' && message === 'Canonical references bytes differ') return pilotCheck(condition, code, message);
+  if (!condition) throw new Error(`NORMAL direct Skill reference continuation failed [${code}]: ${message}`);
+}
+
+async function validateDirectBatch(root, canonical, canonicalBytes, historical, heroes, catalog, liana, selection, proofPath, guard, proofDigest, ownerDigest) {
+  const proofBytes = await readFile(resolve(root, proofPath)).catch(error => {
     if (error.code !== 'ENOENT') throw error;
-    pilotCheck(false, 'LOAD', 'Pilot proof missing');
+    guard(false, 'LOAD', 'Pilot proof missing');
   });
   let proof;
   try {
     proof = JSON.parse(proofBytes);
   } catch {
-    pilotCheck(false, 'LOAD', 'Pilot proof JSON invalid');
+    guard(false, 'LOAD', 'Pilot proof JSON invalid');
   }
   const fields = (object, keys) => object && typeof object === 'object' && !Array.isArray(object)
     && isDeepStrictEqual(Object.keys(object).sort(), keys.sort());
-  pilotCheck(fields(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
+  guard(fields(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
     && fields(proof.source, Object.keys(pilotHeroSource)) && Array.isArray(proof.records)
     && proof.records.every(row => fields(row, ['heroSourceRecordIndex', 'fieldLocator', 'rawRecord'])
       && fields(row.rawRecord, ['ID', 'Skills_ID']) && Array.isArray(row.rawRecord.Skills_ID)),
     'SCHEMA', 'Pilot proof fields differ');
-  pilotCheck(isDeepStrictEqual(proof.source, pilotHeroSource), 'SOURCE', 'HeroInfo source pin differs');
-  pilotCheck(isDeepStrictEqual(proof.records.map(row => row.rawRecord),
-    directPilot.map(({ heroId, skillId }) => ({ ID: heroId, Skills_ID: [skillId] }))),
+  guard(isDeepStrictEqual(proof.source, pilotHeroSource), 'SOURCE', 'HeroInfo source pin differs');
+  guard(isDeepStrictEqual(proof.records.map(row => row.rawRecord),
+    selection.map(({ heroId, skillId }) => ({ ID: heroId, Skills_ID: [skillId] }))),
     'SET', 'Ordered Hero and Skill pairs differ');
-  for (const [i, { heroId, heroIndex }] of directPilot.entries()) {
+  for (const [i, { heroId, heroIndex }] of selection.entries()) {
     const row = proof.records[i];
-    pilotCheck(row.heroSourceRecordIndex === heroIndex && row.fieldLocator === `/${heroIndex}/Skills_ID/0`,
+    guard(row.heroSourceRecordIndex === heroIndex && row.fieldLocator === `/${heroIndex}/Skills_ID/0`,
       'LOCATOR', `HeroInfo physical locator differs for Hero ${heroId}`);
   }
 
@@ -226,38 +275,37 @@ async function validateDirectPilot(root, canonical, canonicalBytes, historical, 
   const lianaPinned = frozen(liana.source) && liana.source.path === skillPath && liana.source.gitBlobSha1 === skillBlob;
   const lancePinned = frozen(lance) && lance.files?.Skill?.path === skillPath && lance.files.Skill.blob === skillBlob
     && Array.isArray(lance.skills);
-  for (const { heroId, skillId, skillIndex, evidence, ordinal } of directPilot) {
+  for (const { heroId, skillId, skillIndex, evidence, ordinal } of selection) {
     const selectedHeroes = heroes.records.filter(row => row.heroId === heroId);
-    pilotCheck(selectedHeroes.length === 1 && selectedHeroes[0].provenance ===
+    guard(selectedHeroes.length === 1 && selectedHeroes[0].provenance ===
       `evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=${heroId}`,
       'ENDPOINT', `Hero identity differs for Hero ${heroId}`);
     const selectedSkills = catalog.records.filter(row => row.skillId === skillId);
     const fromLance = evidence === lanceOrdinaryPath;
     const identity = fromLance ? `${evidence}#/skills/${ordinal}/ID` : `${evidence}#ID=${skillId}`;
-    pilotCheck(selectedSkills.length === 1 && selectedSkills[0].provenance?.identity === identity,
+    guard(selectedSkills.length === 1 && selectedSkills[0].provenance?.identity === identity,
       'ENDPOINT', `Selected Skill identity differs for Hero ${heroId}`);
     const origin = fromLance ? lance?.skills?.[ordinal] : liana.records[ordinal];
-    pilotCheck(fromLance
+    guard(fromLance
       ? lancePinned && origin?.ID === skillId && origin.index === skillIndex
       : lianaPinned && origin?.rawRecord.ID === skillId && origin.sourceRecordIndex === skillIndex
         && origin.sourceRecordLocator === `${skillPath}#ID=${skillId}`,
       'ENDPOINT', `Selected Skill source origin differs for Hero ${heroId}`);
   }
-  const suffix = directPilot.map(({ heroId, skillId }, i) => ({
+  const suffix = selection.map(({ heroId, skillId }, i) => ({
     referenceKind: 'HERO_DIRECT_SKILL_REFERENCE', heroId, skillId,
     sourceField: 'ConfigDataHeroInfo.Skills_ID', endpointNamespace: 'ConfigDataSkillInfo.ID',
     provenance: {
-      reference: `${pilotProofPath}#/records/${i}/rawRecord/Skills_ID/0`,
+      reference: `${proofPath}#/records/${i}/rawRecord/Skills_ID/0`,
       endpoint: `canonical/skills.v1.json#skillId=${skillId}`,
     },
   }));
   check(isDeepStrictEqual(canonical.records, [...historical, ...suffix]), 'CANONICAL', canonicalMismatch);
   const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-  pilotCheck(digest(proofBytes) === 'c91f965542599f9929e179cea177c44dd6ee1c43747ae4e3ee2d7128b88a3646',
+  guard(digest(proofBytes) === proofDigest,
     'BYTES', 'Pilot proof bytes differ');
-  pilotCheck(digest(canonicalBytes) === '605e250050ac693b73ea52ea35ffabf9fb3a567c724a97d18ecfcecaca34c963',
+  guard(digest(canonicalBytes) === ownerDigest,
     'BYTES', 'Canonical references bytes differ');
-  console.log('NORMAL direct Skill reference pilot: PASS (five Heroes; five references; existing selected endpoints)');
 }
 
 // The CLI also checks the internal Normal JobLevel references in the approved evidence packets.

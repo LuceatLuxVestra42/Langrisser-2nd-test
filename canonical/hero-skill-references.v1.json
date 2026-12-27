@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Hero 15: direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16: CastingLawSkill_ID reference only; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24. No equipping, unlock condition, combat effect, or publication claim.",
+  "scope": "Hero 15 historical direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16 historical CastingLawSkill_ID reference; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24; NORMAL singleton direct HeroInfo Skills_ID continuation: 29 selected-endpoint references, including Hero 16 Skill 10403. No equipping, unlock condition, combat effect, or publication claim.",
   "records": [
     {
       "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
@@ -200,6 +200,325 @@
       "provenance": {
         "reference": "evidence/source/configdata/hero-direct-skill-references-normal-pilot-4-14-18-22-24.v1.json#/records/4/rawRecord/Skills_ID/0",
         "endpoint": "canonical/skills.v1.json#skillId=10311"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 16,
+      "skillId": 10403,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/0/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10403"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 29,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/1/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 30,
+      "skillId": 10707,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/2/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10707"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 31,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/3/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 43,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/4/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 52,
+      "skillId": 10401,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/5/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10401"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 61,
+      "skillId": 10707,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/6/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10707"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 66,
+      "skillId": 10403,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/7/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10403"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 74,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/8/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 75,
+      "skillId": 10707,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/9/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10707"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 81,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/10/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 84,
+      "skillId": 10707,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/11/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10707"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 96,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/12/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 100,
+      "skillId": 10705,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/13/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10705"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 105,
+      "skillId": 10705,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/14/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10705"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 109,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/15/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 111,
+      "skillId": 10705,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/16/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10705"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 120,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/17/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 127,
+      "skillId": 10401,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/18/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10401"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99165,
+      "skillId": 10707,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/19/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10707"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99168,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/20/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99171,
+      "skillId": 10705,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/21/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10705"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99196,
+      "skillId": 10707,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/22/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10707"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99199,
+      "skillId": 10707,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/23/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10707"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99203,
+      "skillId": 10705,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/24/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10705"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99220,
+      "skillId": 10707,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/25/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10707"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99229,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/26/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99254,
+      "skillId": 10401,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/27/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10401"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99282,
+      "skillId": 10401,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/28/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10401"
       }
     }
   ]

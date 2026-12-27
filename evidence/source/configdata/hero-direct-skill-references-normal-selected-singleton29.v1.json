@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a",
+    "path": "data/configdata/ConfigDataHeroInfo.json",
+    "bytes": 16894185,
+    "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b",
+    "gitBlob": "728daab3370f0c7779449663ea02e638677944d4"
+  },
+  "records": [
+    {
+      "heroSourceRecordIndex": 15,
+      "fieldLocator": "/15/Skills_ID/0",
+      "rawRecord": {
+        "ID": 16,
+        "Skills_ID": [
+          10403
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 28,
+      "fieldLocator": "/28/Skills_ID/0",
+      "rawRecord": {
+        "ID": 29,
+        "Skills_ID": [
+          10801
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 29,
+      "fieldLocator": "/29/Skills_ID/0",
+      "rawRecord": {
+        "ID": 30,
+        "Skills_ID": [
+          10707
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 30,
+      "fieldLocator": "/30/Skills_ID/0",
+      "rawRecord": {
+        "ID": 31,
+        "Skills_ID": [
+          10801
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 42,
+      "fieldLocator": "/42/Skills_ID/0",
+      "rawRecord": {
+        "ID": 43,
+        "Skills_ID": [
+          10801
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 51,
+      "fieldLocator": "/51/Skills_ID/0",
+      "rawRecord": {
+        "ID": 52,
+        "Skills_ID": [
+          10401
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 60,
+      "fieldLocator": "/60/Skills_ID/0",
+      "rawRecord": {
+        "ID": 61,
+        "Skills_ID": [
+          10707
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 65,
+      "fieldLocator": "/65/Skills_ID/0",
+      "rawRecord": {
+        "ID": 66,
+        "Skills_ID": [
+          10403
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 72,
+      "fieldLocator": "/72/Skills_ID/0",
+      "rawRecord": {
+        "ID": 74,
+        "Skills_ID": [
+          10801
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 73,
+      "fieldLocator": "/73/Skills_ID/0",
+      "rawRecord": {
+        "ID": 75,
+        "Skills_ID": [
+          10707
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 79,
+      "fieldLocator": "/79/Skills_ID/0",
+      "rawRecord": {
+        "ID": 81,
+        "Skills_ID": [
+          10801
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 82,
+      "fieldLocator": "/82/Skills_ID/0",
+      "rawRecord": {
+        "ID": 84,
+        "Skills_ID": [
+          10707
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 93,
+      "fieldLocator": "/93/Skills_ID/0",
+      "rawRecord": {
+        "ID": 96,
+        "Skills_ID": [
+          10801
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 97,
+      "fieldLocator": "/97/Skills_ID/0",
+      "rawRecord": {
+        "ID": 100,
+        "Skills_ID": [
+          10705
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 102,
+      "fieldLocator": "/102/Skills_ID/0",
+      "rawRecord": {
+        "ID": 105,
+        "Skills_ID": [
+          10705
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 105,
+      "fieldLocator": "/105/Skills_ID/0",
+      "rawRecord": {
+        "ID": 109,
+        "Skills_ID": [
+          10801
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 107,
+      "fieldLocator": "/107/Skills_ID/0",
+      "rawRecord": {
+        "ID": 111,
+        "Skills_ID": [
+          10705
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 115,
+      "fieldLocator": "/115/Skills_ID/0",
+      "rawRecord": {
+        "ID": 120,
+        "Skills_ID": [
+          10801
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 122,
+      "fieldLocator": "/122/Skills_ID/0",
+      "rawRecord": {
+        "ID": 127,
+        "Skills_ID": [
+          10401
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 147,
+      "fieldLocator": "/147/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99165,
+        "Skills_ID": [
+          10707
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 150,
+      "fieldLocator": "/150/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99168,
+        "Skills_ID": [
+          10801
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 153,
+      "fieldLocator": "/153/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99171,
+        "Skills_ID": [
+          10705
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 178,
+      "fieldLocator": "/178/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99196,
+        "Skills_ID": [
+          10707
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 181,
+      "fieldLocator": "/181/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99199,
+        "Skills_ID": [
+          10707
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 185,
+      "fieldLocator": "/185/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99203,
+        "Skills_ID": [
+          10705
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 202,
+      "fieldLocator": "/202/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99220,
+        "Skills_ID": [
+          10707
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 211,
+      "fieldLocator": "/211/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99229,
+        "Skills_ID": [
+          10801
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 236,
+      "fieldLocator": "/236/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99254,
+        "Skills_ID": [
+          10401
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 264,
+      "fieldLocator": "/264/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99282,
+        "Skills_ID": [
+          10401
+        ]
+      }
+    }
+  ]
+}
