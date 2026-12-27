@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { appendFile, cp, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -26,7 +26,11 @@ const eighthEvidence = 'evidence/source/configdata/hero-job-level-skill-acquisit
 const matthewEvidence = 'evidence/source/configdata/hero-job-level-skill-acquisition-references-normal-matthew.v1.json';
 const matthewRaw = 'evidence/source/configdata/hero-job-level-raw-stats-normal-matthew.v1.json';
 
+const pilotProof = 'evidence/source/configdata/hero-direct-skill-references-normal-pilot-4-14-18-22-24.v1.json';
+const lanceOrdinary = 'evidence/source/configdata/hero-16-ordinary-skills.v1.json';
+const pilotPass = 'NORMAL direct Skill reference pilot: PASS (five Heroes; five references; existing selected endpoints)';
 const paths=[
+ pilotProof, lanceOrdinary,
  matthewEvidence, matthewRaw,
  eighthEvidence,
  seventhEvidence, eighthRaw,
@@ -54,6 +58,10 @@ const reject=(r,label,pattern)=>{if(r.error||r.signal||r.status===0)throw new Er
 async function mutate(path,fn,label,pattern){const f=join(repo,path),original=await readFile(f,'utf8');try{const value=JSON.parse(original);fn(value);await writeFile(f,`${JSON.stringify(value,null,2)}\n`);reject(run(),label,pattern)}finally{await writeFile(f,original)}}
 function assertCoverage(result, records) {
   pass(result, 'candidate skill reference CLI');
+  assert.equal(result.stderr, '');
+  const lines = result.stdout.trimEnd().split(/\r?\n/);
+  assert.equal(lines[0], 'Hero 15 Skill reference validation: PASS (references=11; HeroDirect=1; JobLevelGotSkill=8; CentralDiscipline=2; no publication)');
+  assert.equal(lines[1], pilotPass);
   const providers = [...new Set(records.map(row => row.provenance.reference.split('#')[0]))];
   assert.deepEqual(providers, [acquisitionEvidence, nextEvidence, thirdEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence, eighthEvidence, matthewEvidence], 'Required acquisition evidence packets');
   assert.match(result.stdout, /Internal GotSkill references: PASS \(Heroes=265, Connections=1376, slots=5737, references=1895\)/);
@@ -77,6 +85,73 @@ function assertCoverage(result, records) {
   assert.equal(digest(records.slice(1879)), '6ed354ef92b7ffef84e87bc0504b9f28f7ea0bd4e1f4a4c642557e19a84ecd61');
   assert.equal(digest(records), '7ffe9771813750f56667099a51c954adeac53379dd138f1560f8440458589a8a');
 }
+
+async function testDirectPilot(owner, skills) {
+  const canonical = 'Hero 15 Skill reference validation failed [CANONICAL]: Canonical references differ from independently pinned source references';
+  const failure = (code, message) => `NORMAL direct Skill reference pilot failed [${code}]: ${message}`;
+  const setError = failure('SET', 'Ordered Hero and Skill pairs differ');
+  const edit = (path, change) => [path, async (file, original) => {
+    const input = JSON.parse(original);
+    change(input);
+    await writeFile(file, JSON.stringify(input, null, 2) + '\n');
+  }];
+  const removeProof = [pilotProof, file => unlink(file)];
+  const appendLF = path => [path, file => appendFile(file, '\n')];
+  const swap = (i, j) => ({ records }) => { [records[i], records[j]] = [records[j], records[i]]; };
+  const cases = [
+    [canonical, edit(owner, v => { v.records[0].heroId = 4; }), removeProof],
+    [canonical, edit(owner, swap(0, 11))],
+    [failure('LOAD', 'Pilot proof missing'), removeProof],
+    [failure('LOAD', 'Pilot proof JSON invalid'), [pilotProof, file => writeFile(file, '{')]],
+    [failure('SCHEMA', 'Pilot proof fields differ'), edit(pilotProof, v => { v.records[0].rawRecord.TypeText = '支援'; })],
+    [failure('SOURCE', 'HeroInfo source pin differs'), edit(pilotProof, v => { v.source.commit = 'main'; })],
+    [setError, edit(pilotProof, v => { v.records[0].rawRecord.ID = 15; })],
+    [setError, edit(pilotProof, v => { v.records[1].rawRecord.Skills_ID = [10705]; })],
+    [setError, edit(pilotProof, swap(0, 1))],
+    [failure('LOCATOR', 'HeroInfo physical locator differs for Hero 4'), edit(pilotProof, v => {
+      v.records[0].heroSourceRecordIndex = 14;
+      v.records[0].fieldLocator = '/14/Skills_ID/0';
+    })],
+    [failure('LOCATOR', 'HeroInfo physical locator differs for Hero 14'), edit(pilotProof, v => {
+      v.records[1].fieldLocator = '/13/GotSkill_ID';
+    })],
+    [failure('ENDPOINT', 'Selected Skill identity differs for Hero 14'), edit(skills, v => {
+      v.records = v.records.filter(row => row.skillId !== 10401);
+    })],
+    [failure('ENDPOINT', 'Selected Skill source origin differs for Hero 14'), edit(lanceOrdinary, v => {
+      assert.equal(v.skills[0].ID, 10401);
+      v.skills[0].index++;
+    })],
+    [canonical, edit(owner, v => { v.records[11].sourceField = 'ConfigDataJobLevelInfo.GotSkill_ID'; })],
+    [canonical, edit(owner, v => { v.records[11].endpointNamespace = 'ConfigDataJobInfo.ID'; })],
+    [canonical, edit(owner, v => { v.records.push(v.records.at(-1)); })],
+    [failure('BYTES', 'Pilot proof bytes differ'), appendLF(pilotProof), appendLF(owner)],
+    [failure('BYTES', 'Canonical references bytes differ'), appendLF(owner)],
+    [canonical, edit(owner, v => { v.records.pop(); })],
+    [canonical, edit(owner, swap(11, 12))],
+  ];
+  assert.equal(cases.length, 20);
+  for (const [i, [expected, ...changes]] of cases.entries()) {
+    const label = `Direct Skill pilot case ${i + 1}`;
+    const originals = new Map();
+    try {
+      for (const [path, change] of changes) {
+        const file = join(repo, path);
+        const original = await readFile(file);
+        originals.set(file, original);
+        await change(file, original);
+      }
+      const result = run();
+      assert.equal(result.status, 1, label);
+      assert.equal(result.stderr.split(/\r?\n/).find(line => line.startsWith('Error:')), 'Error: ' + expected, label);
+      assert.ok(!result.stdout.includes(pilotPass), label);
+    } finally {
+      for (const [file, original] of originals) await writeFile(file, original);
+    }
+  }
+  console.log('NORMAL direct Skill reference pilot tests: PASS (20 CLI negatives)');
+}
+
 try{
  const checkedIn = JSON.parse(await readFile(join(source, acquisitionCanonical), 'utf8'));
  assertCoverage(run(source), checkedIn.records);
@@ -112,9 +187,15 @@ try{
  await mutate(centralEvidence,v=>{v.predecessorResolver.namespace='ConfigDataHeroInfo.CastingLawSkill_ID -> ConfigDataJobInfo.ID'},'wrong Central Discipline namespace',/\[CENTRAL_NAMESPACE\]/);
  await mutate(c,v=>{v.records.find(row=>row.skillId===90089).referenceKind='HERO_DIRECT_SKILL_REFERENCE'},'Central Discipline conflated with ordinary Hero Skill',/\[CANONICAL\]/);
  await mutate(s,v=>{v.records=v.records.filter(row=>row.skillId!==90089)},'missing Central Discipline Skill identity',/\[CENTRAL_ENDPOINT\]/);
- await mutate(c,v=>{v.records.pop()},'missing Hero 16 reference',/\[CANONICAL\]/);
+ await mutate(c,v=>{
+  const index = v.records.findIndex(row => row.heroId === 16 && row.skillId === 90092
+    && row.referenceKind === 'HERO_CENTRAL_DISCIPLINE_SKILL_REFERENCE');
+  assert.notEqual(index, -1);
+  v.records.splice(index, 1);
+ },'missing Hero 16 reference',/\[CANONICAL\]/);
  console.log('Hero Skill reference tests: PASS (11 references, 29 negative controls)');
  assertCoverage(baseline, checkedIn.records);
+ await testDirectPilot(c, s);
  for (const path of [acquisitionCanonical, acquisitionEvidence, nextEvidence, thirdEvidence, thirdRaw, fourthEvidence, fourthRaw, fifthRaw, fifthEvidence, sixthRaw, sixthEvidence, seventhRaw, seventhEvidence, eighthRaw, eighthEvidence, matthewRaw, matthewEvidence]) {
    const target = join(repo, path);
    await rm(target);
@@ -404,7 +485,7 @@ try{
  assert.throws(() => assertCoverage(eighthOnlyResult, eighthOnlyCanonical.records), /Required acquisition evidence packets/);
 
  for (const [path, hash] of [
-   [c, 'c2b09e575567f02e6a6dae9018ef56462867b0d8955f1e10b72894e864ef3c05'],
+   [c, '605e250050ac693b73ea52ea35ffabf9fb3a567c724a97d18ecfcecaca34c963'],
    [s, 'fa2c4d94b651673e0338fc843e9802943d09ec76849a0fa15b62964a695f4f8b'],
    ['canonical/hero-16-ordinary-skills.v1.json', '8a026af3117e2bf874fbfc171c34fc2ffd5e9ac99a65fb80c6211baf4f9da098'],
    ['generated/hero-15-skill-detail-internal.v1.json', '27f12960aff3a141a4443939b024f81afe0097b3eb55f13f919ecf562748f400'],

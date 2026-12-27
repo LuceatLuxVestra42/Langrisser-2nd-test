@@ -19,7 +19,7 @@ const skills=[10801,10816,10805,10707,10705,10804,10807,6009,11786];
 
 export const lanceCentralEvidence = 'evidence/source/configdata/hero-16-central-discipline-skill.v1.json';
 export const lanceDescDigest = '51dfe79791536a5903dd527027c97dc855ad2c9c15c8795a905380482009dc34';
-export const sharedSkillReferenceScope = 'Hero 15: direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16: CastingLawSkill_ID reference only. No equipping, unlock condition, combat effect, or publication claim.';
+export const sharedSkillReferenceScope = 'Hero 15: direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16: CastingLawSkill_ID reference only; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24. No equipping, unlock condition, combat effect, or publication claim.';
 
 export function lanceCentralSource(evidence) {
   const { source, heroInfo, skillInfo } = evidence;
@@ -65,10 +65,11 @@ export function expectedLianaSkillReferences() {
 }
 
 export async function validateHero15SkillReferences(root=process.cwd()){
- const [e,idEvidence,canonical,skillsCanon,heroJobs,rawStats,advancement,talent,centralEvidence,heroIdentities]=await Promise.all([
-  read(root,evidencePath),read(root,identityEvidencePath),read(root,canonicalPath),read(root,'canonical/skills.v1.json'),read(root,'canonical/hero-job-relations.v1.json'),read(root,'canonical/hero-job-level-raw-stats.v1.json'),read(root,'canonical/hero-job-advancement-relations.v1.json'),read(root,'canonical/hero-talent-star-skills.v1.json'),
+ const [e,idEvidence,canonicalBytes,skillsCanon,heroJobs,rawStats,advancement,talent,centralEvidence,heroIdentities]=await Promise.all([
+  read(root,evidencePath),read(root,identityEvidencePath),readFile(resolve(root,canonicalPath)),read(root,'canonical/skills.v1.json'),read(root,'canonical/hero-job-relations.v1.json'),read(root,'canonical/hero-job-level-raw-stats.v1.json'),read(root,'canonical/hero-job-advancement-relations.v1.json'),read(root,'canonical/hero-talent-star-skills.v1.json'),
   read(root,centralEvidencePath),read(root,'canonical/hero-identities.v1.json')
  ]);
+ const canonical=JSON.parse(canonicalBytes);
  exact(e,['schemaVersion','responsibility','scope','sourceSnapshot','protobufFieldContract','meaningEvidence','heroInfoSource','jobConnectionEndpointSource','jobLevelSource','references','endpointNamespace','endpointEvidencePath','claimEvidence','canonical','generated','publicationApproval','productionRuntimeDependency'],'Evidence');
  check(e.schemaVersion===1&&e.responsibility==='hero15-skill-source-references','EVIDENCE','Evidence owner/scope drift');
  check(e.scope?.heroId===15&&e.scope?.claim==='Direct HeroInfo Skill_ID reference plus JobLevelInfo GotSkill_ID references for explicitly related Hero 15 JobConnections 150–155.','SCOPE','Hero reference scope drift');
@@ -150,7 +151,8 @@ export async function validateHero15SkillReferences(root=process.cwd()){
  expectedCanonical.push(lance.reference);
  exact(canonical,['schemaVersion','scope','records'],'Canonical');
  check(canonical.schemaVersion===1&&canonical.scope===sharedSkillReferenceScope
-  &&isDeepStrictEqual(canonical.records,expectedCanonical),'CANONICAL','Canonical references differ from independently pinned source references');
+  &&Array.isArray(canonical.records)&&isDeepStrictEqual(canonical.records.slice(0,expectedCanonical.length),expectedCanonical),
+  'CANONICAL',canonicalMismatch);
  for(const id of skills){check(idRows.has(id)&&skillRows.has(id),'SKILL_ENDPOINT',`SkillInfo endpoint ${id} missing`)}
  for(const r of expectedCanonical){
   if(r.referenceKind==='JOB_LEVEL_SKILL_ACQUISITION'){
@@ -160,6 +162,102 @@ export async function validateHero15SkillReferences(root=process.cwd()){
   }
  }
  console.log('Hero 15 Skill reference validation: PASS (references=11; HeroDirect=1; JobLevelGotSkill=8; CentralDiscipline=2; no publication)');
+ await validateDirectPilot(root, canonical, canonicalBytes, expectedCanonical, heroIdentities, skillsCanon, idEvidence);
+}
+
+const canonicalMismatch = 'Canonical references differ from independently pinned source references';
+const pilotProofPath = 'evidence/source/configdata/hero-direct-skill-references-normal-pilot-4-14-18-22-24.v1.json';
+const lanceOrdinaryPath = 'evidence/source/configdata/hero-16-ordinary-skills.v1.json';
+const pilotHeroSource = {
+  repository: 'LuceatLuxVestra42/langrisser-future-guide',
+  commit: '6475e63ee23d18adf733756c26a14fa9e3ed662c',
+  tree: '08e1e6c2773730e60b258940e31494f68d65f86a',
+  path: 'data/configdata/ConfigDataHeroInfo.json',
+  bytes: 16894185,
+  sha256: '2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b',
+  gitBlob: '728daab3370f0c7779449663ea02e638677944d4',
+};
+
+// The two physical source indices are independent of the existing evidence ordinal.
+const directPilot = [
+  { heroId: 4,  heroIndex: 3,  skillId: 10801, skillIndex: 1913, evidence: identityEvidencePath, ordinal: 0 },
+  { heroId: 14, heroIndex: 13, skillId: 10401, skillIndex: 1862, evidence: lanceOrdinaryPath,    ordinal: 0 },
+  { heroId: 18, heroIndex: 17, skillId: 10705, skillIndex: 1894, evidence: identityEvidencePath, ordinal: 4 },
+  { heroId: 22, heroIndex: 21, skillId: 10707, skillIndex: 1896, evidence: identityEvidencePath, ordinal: 3 },
+  { heroId: 24, heroIndex: 23, skillId: 10311, skillIndex: 1852, evidence: lanceOrdinaryPath,    ordinal: 1 },
+];
+
+function pilotCheck(condition, code, message) {
+  if (!condition) throw new Error(`NORMAL direct Skill reference pilot failed [${code}]: ${message}`);
+}
+
+async function validateDirectPilot(root, canonical, canonicalBytes, historical, heroes, catalog, liana) {
+  const proofBytes = await readFile(resolve(root, pilotProofPath)).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    pilotCheck(false, 'LOAD', 'Pilot proof missing');
+  });
+  let proof;
+  try {
+    proof = JSON.parse(proofBytes);
+  } catch {
+    pilotCheck(false, 'LOAD', 'Pilot proof JSON invalid');
+  }
+  const fields = (object, keys) => object && typeof object === 'object' && !Array.isArray(object)
+    && isDeepStrictEqual(Object.keys(object).sort(), keys.sort());
+  pilotCheck(fields(proof, ['schemaVersion', 'source', 'records']) && proof.schemaVersion === 1
+    && fields(proof.source, Object.keys(pilotHeroSource)) && Array.isArray(proof.records)
+    && proof.records.every(row => fields(row, ['heroSourceRecordIndex', 'fieldLocator', 'rawRecord'])
+      && fields(row.rawRecord, ['ID', 'Skills_ID']) && Array.isArray(row.rawRecord.Skills_ID)),
+    'SCHEMA', 'Pilot proof fields differ');
+  pilotCheck(isDeepStrictEqual(proof.source, pilotHeroSource), 'SOURCE', 'HeroInfo source pin differs');
+  pilotCheck(isDeepStrictEqual(proof.records.map(row => row.rawRecord),
+    directPilot.map(({ heroId, skillId }) => ({ ID: heroId, Skills_ID: [skillId] }))),
+    'SET', 'Ordered Hero and Skill pairs differ');
+  for (const [i, { heroId, heroIndex }] of directPilot.entries()) {
+    const row = proof.records[i];
+    pilotCheck(row.heroSourceRecordIndex === heroIndex && row.fieldLocator === `/${heroIndex}/Skills_ID/0`,
+      'LOCATOR', `HeroInfo physical locator differs for Hero ${heroId}`);
+  }
+
+  const lance = await read(root, lanceOrdinaryPath).catch(() => null);
+  const skillPath = 'data/configdata/ConfigDataSkillInfo.json';
+  const skillBlob = 'dbd7f8f94702bb43d2ceb0091e9755c9aebaed19';
+  const frozen = source => source?.repository === pilotHeroSource.repository && source.commit === pilotHeroSource.commit;
+  const lianaPinned = frozen(liana.source) && liana.source.path === skillPath && liana.source.gitBlobSha1 === skillBlob;
+  const lancePinned = frozen(lance) && lance.files?.Skill?.path === skillPath && lance.files.Skill.blob === skillBlob
+    && Array.isArray(lance.skills);
+  for (const { heroId, skillId, skillIndex, evidence, ordinal } of directPilot) {
+    const selectedHeroes = heroes.records.filter(row => row.heroId === heroId);
+    pilotCheck(selectedHeroes.length === 1 && selectedHeroes[0].provenance ===
+      `evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=${heroId}`,
+      'ENDPOINT', `Hero identity differs for Hero ${heroId}`);
+    const selectedSkills = catalog.records.filter(row => row.skillId === skillId);
+    const fromLance = evidence === lanceOrdinaryPath;
+    const identity = fromLance ? `${evidence}#/skills/${ordinal}/ID` : `${evidence}#ID=${skillId}`;
+    pilotCheck(selectedSkills.length === 1 && selectedSkills[0].provenance?.identity === identity,
+      'ENDPOINT', `Selected Skill identity differs for Hero ${heroId}`);
+    const origin = fromLance ? lance?.skills?.[ordinal] : liana.records[ordinal];
+    pilotCheck(fromLance
+      ? lancePinned && origin?.ID === skillId && origin.index === skillIndex
+      : lianaPinned && origin?.rawRecord.ID === skillId && origin.sourceRecordIndex === skillIndex
+        && origin.sourceRecordLocator === `${skillPath}#ID=${skillId}`,
+      'ENDPOINT', `Selected Skill source origin differs for Hero ${heroId}`);
+  }
+  const suffix = directPilot.map(({ heroId, skillId }, i) => ({
+    referenceKind: 'HERO_DIRECT_SKILL_REFERENCE', heroId, skillId,
+    sourceField: 'ConfigDataHeroInfo.Skills_ID', endpointNamespace: 'ConfigDataSkillInfo.ID',
+    provenance: {
+      reference: `${pilotProofPath}#/records/${i}/rawRecord/Skills_ID/0`,
+      endpoint: `canonical/skills.v1.json#skillId=${skillId}`,
+    },
+  }));
+  check(isDeepStrictEqual(canonical.records, [...historical, ...suffix]), 'CANONICAL', canonicalMismatch);
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  pilotCheck(digest(proofBytes) === 'c91f965542599f9929e179cea177c44dd6ee1c43747ae4e3ee2d7128b88a3646',
+    'BYTES', 'Pilot proof bytes differ');
+  pilotCheck(digest(canonicalBytes) === '605e250050ac693b73ea52ea35ffabf9fb3a567c724a97d18ecfcecaca34c963',
+    'BYTES', 'Canonical references bytes differ');
+  console.log('NORMAL direct Skill reference pilot: PASS (five Heroes; five references; existing selected endpoints)');
 }
 
 // The CLI also checks the internal Normal JobLevel references in the approved evidence packets.
