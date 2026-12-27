@@ -9024,3 +9024,38 @@ rejects((...inputs) => {
 }, 'Matthew selector form mismatch');
 
 process.stdout.write('Final-job base mobility: PASS (265 Heroes, 504 paths, 42 rejection cases)\n');
+
+{
+  const { validateHeroFinalJobArmyId, validateHeroFinalJobArmyIdFromRoot } =
+    await import('./validate-hero-final-job-army-id.mjs');
+  const input = {
+    owner: await read('canonical/hero-final-job-army-id-internal.v1.json'),
+    proof: await read('evidence/source/jobs/hero-final-job-army-id-3-7.v1.json'),
+    relations: await read('canonical/hero-job-relations.v1.json'),
+    mobility: await read('canonical/hero-final-job-base-mobility.v1.json'),
+  };
+  const cases = [
+    ['SOURCE', 'frozen JobInfo or ArmyInfo pin', d => { d.proof.source.job.ref = 'wrong'; }],
+    ['SET', 'ordered pilot Job IDs', d => { d.proof.jobs[1].jobId = d.proof.jobs[0].jobId; }],
+    ['SET', 'ordered pilot Job IDs', d => { d.proof.jobs[0].jobId = 262; }],
+    ['LOCATOR', 'JobInfo row for Job 808', d => { d.proof.jobs[2].sourceRecordIndex = d.proof.jobs[3].sourceRecordIndex; }],
+    ['VALUE', 'Army_ID for Job 104', d => { d.proof.jobs[0].Army_ID = 8; }],
+    ['ARMY', 'physical ArmyInfo endpoints', d => { d.proof.armyEndpoints[0].sourceRecordIndex = 1; }],
+    ['RELATION', 'ordered NORMAL final references', d => { d.proof.normalFinalReferences[0].jobConnectionId = 34; }],
+    ['RELATION', 'admitted Hero/connection/Job 3/35/104', d => {
+      d.mobility.records = d.mobility.records.filter(r => !(r.heroId === 3 && r.connectionId === 35 && r.jobId === 104));
+    }],
+    ['OWNER', 'unique ordered Army_ID records and provenance', d => { d.owner.records[0].provenance = 'wrong locator'; }],
+    ['OWNER', 'unique ordered Army_ID records and provenance', d => { d.owner.records.push(d.owner.records[0]); }],
+  ];
+  assert.equal(cases.length, 10);
+  await validateHeroFinalJobArmyIdFromRoot(new URL('..', import.meta.url).pathname);
+  for (const [code, message, mutate] of cases) {
+    const changed = structuredClone(input);
+    mutate(changed);
+    const expected = `NORMAL final Job Army_ID [${code}]: ${message}`;
+    assert.throws(() => validateHeroFinalJobArmyId(changed), error => error.message === expected);
+    console.log(expected);
+  }
+  console.log('NORMAL final Job Army_ID tests: PASS (10 focused negatives)');
+}
