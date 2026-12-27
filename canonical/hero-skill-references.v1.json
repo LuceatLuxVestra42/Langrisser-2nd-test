@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Hero 15 historical direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16 historical CastingLawSkill_ID reference; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24; NORMAL singleton direct HeroInfo Skills_ID continuation: 29 selected-endpoint references, including Hero 16 Skill 10403; NORMAL multi-slot HeroInfo Skills_ID pilot: six selected-endpoint edges for five Heroes. No equipping, unlock condition, combat effect, or publication claim.",
+  "scope": "Hero 15 historical direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16 historical CastingLawSkill_ID reference; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24; NORMAL singleton direct HeroInfo Skills_ID continuation: 29 selected-endpoint references, including Hero 16 Skill 10403; NORMAL multi-slot HeroInfo Skills_ID pilot: six selected-endpoint edges for five Heroes; NORMAL multi-slot HeroInfo Skills_ID completion: one final selected-endpoint edge for one Hero. No equipping, unlock condition, combat effect, or publication claim.",
   "records": [
     {
       "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
@@ -585,6 +585,17 @@
       "provenance": {
         "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-pilot.v1.json#/records/5/rawRecord/Skills_ID/1",
         "endpoint": "canonical/skills.v1.json#skillId=10804"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99286,
+      "skillId": 10403,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-final1.v1.json#/records/0/rawRecord/Skills_ID/2",
+        "endpoint": "canonical/skills.v1.json#skillId=10403"
       }
     }
   ]
