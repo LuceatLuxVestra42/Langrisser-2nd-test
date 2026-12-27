@@ -9034,6 +9034,8 @@ process.stdout.write('Final-job base mobility: PASS (265 Heroes, 504 paths, 42 r
     relations: await read('canonical/hero-job-relations.v1.json'),
     mobility: await read('canonical/hero-final-job-base-mobility.v1.json'),
   };
+  input.owner.scope = "NORMAL displayed final-job Army_ID, Heroes 3\u20137 pilot. Numeric JobInfo literal only.";
+  input.owner.records = input.owner.records.slice(0, 10);
   const cases = [
     ['SOURCE', 'frozen JobInfo or ArmyInfo pin', d => { d.proof.source.job.ref = 'wrong'; }],
     ['SET', 'ordered pilot Job IDs', d => { d.proof.jobs[1].jobId = d.proof.jobs[0].jobId; }],
@@ -9058,4 +9060,36 @@ process.stdout.write('Final-job base mobility: PASS (265 Heroes, 504 paths, 42 r
     console.log(expected);
   }
   console.log('NORMAL final Job Army_ID tests: PASS (10 focused negatives)');
+}
+
+{
+  const { validateHeroFinalJobArmyFirstBatch } = await import('./validate-hero-final-job-army-id.mjs');
+  const owner = await read('canonical/hero-final-job-army-id-internal.v1.json');
+  const historical = { ...owner, records: owner.records.slice(0, 10) };
+  const input = { owner, historical, proof: await read('evidence/source/jobs/hero-final-job-army-id-first65.v1.json'),
+    relations: await read('canonical/hero-job-relations.v1.json'),
+    mobility: await read('canonical/hero-final-job-base-mobility.v1.json') };
+  validateHeroFinalJobArmyFirstBatch(input);
+  const cases = [
+    ['SOURCE', 'first batch frozen pins', d => { d.proof.source.job.path = 'wrong'; }],
+    ['OWNER', 'first batch reuse for Job 104', d => { d.historical.records[0].Army_ID = 0; }],
+    ['SET', 'ordered first batch new Job IDs', d => { d.proof.jobs[0].jobId = 104; }],
+    ['LOCATOR', 'first batch JobInfo row for Job 206', d => { d.proof.jobs[0].sourceRecordIndex = d.proof.jobs[7].sourceRecordIndex; }],
+    ['VALUE', 'first batch Army_ID for Job 206', d => { d.proof.jobs[0].Army_ID = 0; }],
+    ['ARMY', 'first batch physical ArmyInfo endpoints', d => { d.proof.armyEndpoints.pop(); }],
+    ['RELATION', 'ordered first batch NORMAL final references', d => { d.proof.normalFinalReferences[0].heroId = 15; }],
+    ['RELATION', 'first batch admitted Hero/connection/Job 1/17/307', d => {
+      d.mobility.records = d.mobility.records.filter(r => !(r.heroId === 1 && r.connectionId === 17 && r.jobId === 307));
+    }],
+    ['OWNER', 'first batch unique ordered records and provenance', d => { d.owner.records.push(d.owner.records[0]); }],
+  ];
+  assert.equal(cases.length, 9);
+  for (const [code, message, mutate] of cases) {
+    const changed = structuredClone(input);
+    mutate(changed);
+    const expected = `NORMAL final Job Army_ID [${code}]: ${message}`;
+    assert.throws(() => validateHeroFinalJobArmyFirstBatch(changed), error => error.message === expected);
+    console.log(expected);
+  }
+  console.log('NORMAL final Job Army_ID first batch tests: PASS (9 focused negatives)');
 }
