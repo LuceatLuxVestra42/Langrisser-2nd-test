@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Hero 15 historical direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16 historical CastingLawSkill_ID reference; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24; NORMAL singleton direct HeroInfo Skills_ID continuation: 29 selected-endpoint references, including Hero 16 Skill 10403. No equipping, unlock condition, combat effect, or publication claim.",
+  "scope": "Hero 15 historical direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16 historical CastingLawSkill_ID reference; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24; NORMAL singleton direct HeroInfo Skills_ID continuation: 29 selected-endpoint references, including Hero 16 Skill 10403; NORMAL multi-slot HeroInfo Skills_ID pilot: six selected-endpoint edges for five Heroes. No equipping, unlock condition, combat effect, or publication claim.",
   "records": [
     {
       "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
@@ -519,6 +519,72 @@
       "provenance": {
         "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json#/records/28/rawRecord/Skills_ID/0",
         "endpoint": "canonical/skills.v1.json#skillId=10401"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99222,
+      "skillId": 6009,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-pilot.v1.json#/records/0/rawRecord/Skills_ID/1",
+        "endpoint": "canonical/skills.v1.json#skillId=6009"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99232,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-pilot.v1.json#/records/1/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99246,
+      "skillId": 10401,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-pilot.v1.json#/records/2/rawRecord/Skills_ID/1",
+        "endpoint": "canonical/skills.v1.json#skillId=10401"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99246,
+      "skillId": 10418,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-pilot.v1.json#/records/3/rawRecord/Skills_ID/2",
+        "endpoint": "canonical/skills.v1.json#skillId=10418"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99277,
+      "skillId": 10105,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-pilot.v1.json#/records/4/rawRecord/Skills_ID/2",
+        "endpoint": "canonical/skills.v1.json#skillId=10105"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 99285,
+      "skillId": 10804,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-pilot.v1.json#/records/5/rawRecord/Skills_ID/1",
+        "endpoint": "canonical/skills.v1.json#skillId=10804"
       }
     }
   ]

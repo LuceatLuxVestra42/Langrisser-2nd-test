@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "LuceatLuxVestra42/langrisser-future-guide",
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "tree": "08e1e6c2773730e60b258940e31494f68d65f86a",
+    "path": "data/configdata/ConfigDataHeroInfo.json",
+    "bytes": 16894185,
+    "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b",
+    "gitBlob": "728daab3370f0c7779449663ea02e638677944d4"
+  },
+  "records": [
+    {
+      "heroSourceRecordIndex": 204,
+      "sourceSkillSlot": 1,
+      "fieldLocator": "/204/Skills_ID/1",
+      "rawRecord": {
+        "ID": 99222,
+        "Skills_ID": [
+          10803,
+          6009,
+          10717
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 214,
+      "sourceSkillSlot": 0,
+      "fieldLocator": "/214/Skills_ID/0",
+      "rawRecord": {
+        "ID": 99232,
+        "Skills_ID": [
+          10801,
+          12668
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 228,
+      "sourceSkillSlot": 1,
+      "fieldLocator": "/228/Skills_ID/1",
+      "rawRecord": {
+        "ID": 99246,
+        "Skills_ID": [
+          13003,
+          10401,
+          10418
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 228,
+      "sourceSkillSlot": 2,
+      "fieldLocator": "/228/Skills_ID/2",
+      "rawRecord": {
+        "ID": 99246,
+        "Skills_ID": [
+          13003,
+          10401,
+          10418
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 259,
+      "sourceSkillSlot": 2,
+      "fieldLocator": "/259/Skills_ID/2",
+      "rawRecord": {
+        "ID": 99277,
+        "Skills_ID": [
+          10208,
+          5024,
+          10105
+        ]
+      }
+    },
+    {
+      "heroSourceRecordIndex": 267,
+      "sourceSkillSlot": 1,
+      "fieldLocator": "/267/Skills_ID/1",
+      "rawRecord": {
+        "ID": 99285,
+        "Skills_ID": [
+          13169,
+          10804,
+          10704
+        ]
+      }
+    }
+  ]
+}
