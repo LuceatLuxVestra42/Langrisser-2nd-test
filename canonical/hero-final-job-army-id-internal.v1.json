@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "NORMAL displayed final-job Army_ID, Heroes 3–7 pilot. Numeric JobInfo literal only.",
+  "scope": "NORMAL displayed final-job Army_ID, pilot and first qualified 65-Hero batch. Numeric JobInfo literal only.",
   "records": [
     {
       "jobId": 104,
@@ -51,6 +51,296 @@
       "jobId": 205,
       "Army_ID": 2,
       "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/9/Army_ID"
+    },
+    {
+      "jobId": 206,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/0/Army_ID"
+    },
+    {
+      "jobId": 405,
+      "Army_ID": 4,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/1/Army_ID"
+    },
+    {
+      "jobId": 1104,
+      "Army_ID": 11,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/2/Army_ID"
+    },
+    {
+      "jobId": 604,
+      "Army_ID": 6,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/3/Army_ID"
+    },
+    {
+      "jobId": 706,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/4/Army_ID"
+    },
+    {
+      "jobId": 903,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/5/Army_ID"
+    },
+    {
+      "jobId": 1003,
+      "Army_ID": 9,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/6/Army_ID"
+    },
+    {
+      "jobId": 209,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/7/Army_ID"
+    },
+    {
+      "jobId": 809,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/8/Army_ID"
+    },
+    {
+      "jobId": 406,
+      "Army_ID": 4,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/9/Army_ID"
+    },
+    {
+      "jobId": 704,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/10/Army_ID"
+    },
+    {
+      "jobId": 1105,
+      "Army_ID": 11,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/11/Army_ID"
+    },
+    {
+      "jobId": 708,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/12/Army_ID"
+    },
+    {
+      "jobId": 707,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/13/Army_ID"
+    },
+    {
+      "jobId": 705,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/14/Army_ID"
+    },
+    {
+      "jobId": 503,
+      "Army_ID": 5,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/15/Army_ID"
+    },
+    {
+      "jobId": 305,
+      "Army_ID": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/16/Army_ID"
+    },
+    {
+      "jobId": 352,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/17/Army_ID"
+    },
+    {
+      "jobId": 105,
+      "Army_ID": 1,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/18/Army_ID"
+    },
+    {
+      "jobId": 304,
+      "Army_ID": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/19/Army_ID"
+    },
+    {
+      "jobId": 1007,
+      "Army_ID": 9,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/20/Army_ID"
+    },
+    {
+      "jobId": 814,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/21/Army_ID"
+    },
+    {
+      "jobId": 811,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/22/Army_ID"
+    },
+    {
+      "jobId": 207,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/23/Army_ID"
+    },
+    {
+      "jobId": 709,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/24/Army_ID"
+    },
+    {
+      "jobId": 1205,
+      "Army_ID": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/25/Army_ID"
+    },
+    {
+      "jobId": 1206,
+      "Army_ID": 5,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/26/Army_ID"
+    },
+    {
+      "jobId": 1207,
+      "Army_ID": 27,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/27/Army_ID"
+    },
+    {
+      "jobId": 353,
+      "Army_ID": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/28/Army_ID"
+    },
+    {
+      "jobId": 819,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/29/Army_ID"
+    },
+    {
+      "jobId": 1108,
+      "Army_ID": 11,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/30/Army_ID"
+    },
+    {
+      "jobId": 1010,
+      "Army_ID": 9,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/31/Army_ID"
+    },
+    {
+      "jobId": 204,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/32/Army_ID"
+    },
+    {
+      "jobId": 818,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/33/Army_ID"
+    },
+    {
+      "jobId": 1014,
+      "Army_ID": 9,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/34/Army_ID"
+    },
+    {
+      "jobId": 1015,
+      "Army_ID": 9,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/35/Army_ID"
+    },
+    {
+      "jobId": 712,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/36/Army_ID"
+    },
+    {
+      "jobId": 826,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/37/Army_ID"
+    },
+    {
+      "jobId": 215,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/38/Army_ID"
+    },
+    {
+      "jobId": 714,
+      "Army_ID": 9,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/39/Army_ID"
+    },
+    {
+      "jobId": 716,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/40/Army_ID"
+    },
+    {
+      "jobId": 214,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/41/Army_ID"
+    },
+    {
+      "jobId": 823,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/42/Army_ID"
+    },
+    {
+      "jobId": 1114,
+      "Army_ID": 11,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/43/Army_ID"
+    },
+    {
+      "jobId": 117,
+      "Army_ID": 1,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/44/Army_ID"
+    },
+    {
+      "jobId": 505,
+      "Army_ID": 5,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/45/Army_ID"
+    },
+    {
+      "jobId": 218,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/46/Army_ID"
+    },
+    {
+      "jobId": 107,
+      "Army_ID": 1,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/47/Army_ID"
+    },
+    {
+      "jobId": 108,
+      "Army_ID": 1,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/48/Army_ID"
+    },
+    {
+      "jobId": 1106,
+      "Army_ID": 9,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/49/Army_ID"
+    },
+    {
+      "jobId": 1017,
+      "Army_ID": 9,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/50/Army_ID"
+    },
+    {
+      "jobId": 212,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/51/Army_ID"
+    },
+    {
+      "jobId": 211,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/52/Army_ID"
+    },
+    {
+      "jobId": 609,
+      "Army_ID": 6,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/53/Army_ID"
+    },
+    {
+      "jobId": 610,
+      "Army_ID": 6,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/54/Army_ID"
+    },
+    {
+      "jobId": 821,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/55/Army_ID"
+    },
+    {
+      "jobId": 229,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/56/Army_ID"
+    },
+    {
+      "jobId": 725,
+      "Army_ID": 7,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-first65.v1.json#/jobs/57/Army_ID"
     }
   ]
 }

@@ -1,0 +1,969 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "job": {
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataJobInfo.json",
+      "bytes": 2424034,
+      "sha256": "2e522fc464549cfe7ed1f5974e166b3952fa7398e07d0610ec2a90b950e094cf",
+      "gitBlob": "4cbcac591ff5bc8d7cf2dcbf971cf2465f0cb133"
+    },
+    "army": {
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataArmyInfo.json",
+      "bytes": 24527,
+      "sha256": "a7548167b1f7fdd2085a85f59e3f80a31e2a97145a48d413b9863483e139e7ad",
+      "gitBlob": "d412bab69675ada2dd89ea9e0c6a4c0f73e658f5"
+    }
+  },
+  "jobs": [
+    {
+      "jobId": 206,
+      "sourceRecordIndex": 50,
+      "Army_ID": 2
+    },
+    {
+      "jobId": 405,
+      "sourceRecordIndex": 256,
+      "Army_ID": 4
+    },
+    {
+      "jobId": 1104,
+      "sourceRecordIndex": 741,
+      "Army_ID": 11
+    },
+    {
+      "jobId": 604,
+      "sourceRecordIndex": 327,
+      "Army_ID": 6
+    },
+    {
+      "jobId": 706,
+      "sourceRecordIndex": 380,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 903,
+      "sourceRecordIndex": 619,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 1003,
+      "sourceRecordIndex": 621,
+      "Army_ID": 9
+    },
+    {
+      "jobId": 209,
+      "sourceRecordIndex": 53,
+      "Army_ID": 2
+    },
+    {
+      "jobId": 809,
+      "sourceRecordIndex": 497,
+      "Army_ID": 8
+    },
+    {
+      "jobId": 406,
+      "sourceRecordIndex": 257,
+      "Army_ID": 4
+    },
+    {
+      "jobId": 704,
+      "sourceRecordIndex": 378,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 1105,
+      "sourceRecordIndex": 742,
+      "Army_ID": 11
+    },
+    {
+      "jobId": 708,
+      "sourceRecordIndex": 382,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 707,
+      "sourceRecordIndex": 381,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 705,
+      "sourceRecordIndex": 379,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 503,
+      "sourceRecordIndex": 305,
+      "Army_ID": 5
+    },
+    {
+      "jobId": 305,
+      "sourceRecordIndex": 194,
+      "Army_ID": 3
+    },
+    {
+      "jobId": 352,
+      "sourceRecordIndex": 199,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 105,
+      "sourceRecordIndex": 4,
+      "Army_ID": 1
+    },
+    {
+      "jobId": 304,
+      "sourceRecordIndex": 193,
+      "Army_ID": 3
+    },
+    {
+      "jobId": 1007,
+      "sourceRecordIndex": 625,
+      "Army_ID": 9
+    },
+    {
+      "jobId": 814,
+      "sourceRecordIndex": 502,
+      "Army_ID": 8
+    },
+    {
+      "jobId": 811,
+      "sourceRecordIndex": 499,
+      "Army_ID": 8
+    },
+    {
+      "jobId": 207,
+      "sourceRecordIndex": 51,
+      "Army_ID": 2
+    },
+    {
+      "jobId": 709,
+      "sourceRecordIndex": 383,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 1205,
+      "sourceRecordIndex": 818,
+      "Army_ID": 3
+    },
+    {
+      "jobId": 1206,
+      "sourceRecordIndex": 819,
+      "Army_ID": 5
+    },
+    {
+      "jobId": 1207,
+      "sourceRecordIndex": 820,
+      "Army_ID": 27
+    },
+    {
+      "jobId": 353,
+      "sourceRecordIndex": 200,
+      "Army_ID": 3
+    },
+    {
+      "jobId": 819,
+      "sourceRecordIndex": 507,
+      "Army_ID": 8
+    },
+    {
+      "jobId": 1108,
+      "sourceRecordIndex": 745,
+      "Army_ID": 11
+    },
+    {
+      "jobId": 1010,
+      "sourceRecordIndex": 628,
+      "Army_ID": 9
+    },
+    {
+      "jobId": 204,
+      "sourceRecordIndex": 48,
+      "Army_ID": 2
+    },
+    {
+      "jobId": 818,
+      "sourceRecordIndex": 506,
+      "Army_ID": 8
+    },
+    {
+      "jobId": 1014,
+      "sourceRecordIndex": 632,
+      "Army_ID": 9
+    },
+    {
+      "jobId": 1015,
+      "sourceRecordIndex": 633,
+      "Army_ID": 9
+    },
+    {
+      "jobId": 712,
+      "sourceRecordIndex": 386,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 826,
+      "sourceRecordIndex": 514,
+      "Army_ID": 8
+    },
+    {
+      "jobId": 215,
+      "sourceRecordIndex": 59,
+      "Army_ID": 2
+    },
+    {
+      "jobId": 714,
+      "sourceRecordIndex": 388,
+      "Army_ID": 9
+    },
+    {
+      "jobId": 716,
+      "sourceRecordIndex": 390,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 214,
+      "sourceRecordIndex": 58,
+      "Army_ID": 2
+    },
+    {
+      "jobId": 823,
+      "sourceRecordIndex": 511,
+      "Army_ID": 8
+    },
+    {
+      "jobId": 1114,
+      "sourceRecordIndex": 751,
+      "Army_ID": 11
+    },
+    {
+      "jobId": 117,
+      "sourceRecordIndex": 16,
+      "Army_ID": 1
+    },
+    {
+      "jobId": 505,
+      "sourceRecordIndex": 307,
+      "Army_ID": 5
+    },
+    {
+      "jobId": 218,
+      "sourceRecordIndex": 62,
+      "Army_ID": 2
+    },
+    {
+      "jobId": 107,
+      "sourceRecordIndex": 6,
+      "Army_ID": 1
+    },
+    {
+      "jobId": 108,
+      "sourceRecordIndex": 7,
+      "Army_ID": 1
+    },
+    {
+      "jobId": 1106,
+      "sourceRecordIndex": 743,
+      "Army_ID": 9
+    },
+    {
+      "jobId": 1017,
+      "sourceRecordIndex": 635,
+      "Army_ID": 9
+    },
+    {
+      "jobId": 212,
+      "sourceRecordIndex": 56,
+      "Army_ID": 2
+    },
+    {
+      "jobId": 211,
+      "sourceRecordIndex": 55,
+      "Army_ID": 2
+    },
+    {
+      "jobId": 609,
+      "sourceRecordIndex": 332,
+      "Army_ID": 6
+    },
+    {
+      "jobId": 610,
+      "sourceRecordIndex": 333,
+      "Army_ID": 6
+    },
+    {
+      "jobId": 821,
+      "sourceRecordIndex": 509,
+      "Army_ID": 7
+    },
+    {
+      "jobId": 229,
+      "sourceRecordIndex": 73,
+      "Army_ID": 2
+    },
+    {
+      "jobId": 725,
+      "sourceRecordIndex": 399,
+      "Army_ID": 7
+    }
+  ],
+  "armyEndpoints": [
+    {
+      "sourceRecordIndex": 0,
+      "ID": 1
+    },
+    {
+      "sourceRecordIndex": 1,
+      "ID": 2
+    },
+    {
+      "sourceRecordIndex": 2,
+      "ID": 3
+    },
+    {
+      "sourceRecordIndex": 3,
+      "ID": 4
+    },
+    {
+      "sourceRecordIndex": 4,
+      "ID": 5
+    },
+    {
+      "sourceRecordIndex": 5,
+      "ID": 6
+    },
+    {
+      "sourceRecordIndex": 6,
+      "ID": 7
+    },
+    {
+      "sourceRecordIndex": 7,
+      "ID": 8
+    },
+    {
+      "sourceRecordIndex": 8,
+      "ID": 9
+    },
+    {
+      "sourceRecordIndex": 10,
+      "ID": 11
+    },
+    {
+      "sourceRecordIndex": 26,
+      "ID": 27
+    }
+  ],
+  "normalFinalReferences": [
+    {
+      "heroId": 1,
+      "jobConnectionId": 17,
+      "jobId": 307
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 18,
+      "jobId": 206
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 19,
+      "jobId": 405
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 20,
+      "jobId": 1104
+    },
+    {
+      "heroId": 1,
+      "jobConnectionId": 21,
+      "jobId": 604
+    },
+    {
+      "heroId": 8,
+      "jobConnectionId": 84,
+      "jobId": 810
+    },
+    {
+      "heroId": 8,
+      "jobConnectionId": 85,
+      "jobId": 706
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 94,
+      "jobId": 903
+    },
+    {
+      "heroId": 9,
+      "jobConnectionId": 95,
+      "jobId": 1003
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 104,
+      "jobId": 209
+    },
+    {
+      "heroId": 10,
+      "jobConnectionId": 105,
+      "jobId": 809
+    },
+    {
+      "heroId": 11,
+      "jobConnectionId": 114,
+      "jobId": 604
+    },
+    {
+      "heroId": 11,
+      "jobConnectionId": 115,
+      "jobId": 406
+    },
+    {
+      "heroId": 12,
+      "jobConnectionId": 124,
+      "jobId": 206
+    },
+    {
+      "heroId": 12,
+      "jobConnectionId": 125,
+      "jobId": 104
+    },
+    {
+      "heroId": 13,
+      "jobConnectionId": 134,
+      "jobId": 704
+    },
+    {
+      "heroId": 13,
+      "jobConnectionId": 135,
+      "jobId": 810
+    },
+    {
+      "heroId": 14,
+      "jobConnectionId": 144,
+      "jobId": 405
+    },
+    {
+      "heroId": 14,
+      "jobConnectionId": 145,
+      "jobId": 1105
+    },
+    {
+      "heroId": 17,
+      "jobConnectionId": 174,
+      "jobId": 708
+    },
+    {
+      "heroId": 17,
+      "jobConnectionId": 175,
+      "jobId": 707
+    },
+    {
+      "heroId": 18,
+      "jobConnectionId": 184,
+      "jobId": 705
+    },
+    {
+      "heroId": 18,
+      "jobConnectionId": 185,
+      "jobId": 808
+    },
+    {
+      "heroId": 19,
+      "jobConnectionId": 194,
+      "jobId": 503
+    },
+    {
+      "heroId": 20,
+      "jobConnectionId": 204,
+      "jobId": 305
+    },
+    {
+      "heroId": 20,
+      "jobConnectionId": 205,
+      "jobId": 352
+    },
+    {
+      "heroId": 21,
+      "jobConnectionId": 214,
+      "jobId": 105
+    },
+    {
+      "heroId": 21,
+      "jobConnectionId": 215,
+      "jobId": 208
+    },
+    {
+      "heroId": 22,
+      "jobConnectionId": 224,
+      "jobId": 704
+    },
+    {
+      "heroId": 23,
+      "jobConnectionId": 234,
+      "jobId": 1105
+    },
+    {
+      "heroId": 24,
+      "jobConnectionId": 244,
+      "jobId": 304
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 254,
+      "jobId": 405
+    },
+    {
+      "heroId": 25,
+      "jobConnectionId": 255,
+      "jobId": 104
+    },
+    {
+      "heroId": 26,
+      "jobConnectionId": 264,
+      "jobId": 605
+    },
+    {
+      "heroId": 26,
+      "jobConnectionId": 265,
+      "jobId": 406
+    },
+    {
+      "heroId": 27,
+      "jobConnectionId": 274,
+      "jobId": 306
+    },
+    {
+      "heroId": 27,
+      "jobConnectionId": 275,
+      "jobId": 1105
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 284,
+      "jobId": 1104
+    },
+    {
+      "heroId": 28,
+      "jobConnectionId": 285,
+      "jobId": 1007
+    },
+    {
+      "heroId": 29,
+      "jobConnectionId": 294,
+      "jobId": 814
+    },
+    {
+      "heroId": 29,
+      "jobConnectionId": 295,
+      "jobId": 352
+    },
+    {
+      "heroId": 30,
+      "jobConnectionId": 304,
+      "jobId": 707
+    },
+    {
+      "heroId": 30,
+      "jobConnectionId": 305,
+      "jobId": 704
+    },
+    {
+      "heroId": 31,
+      "jobConnectionId": 314,
+      "jobId": 811
+    },
+    {
+      "heroId": 31,
+      "jobConnectionId": 315,
+      "jobId": 810
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 324,
+      "jobId": 304
+    },
+    {
+      "heroId": 32,
+      "jobConnectionId": 325,
+      "jobId": 104
+    },
+    {
+      "heroId": 33,
+      "jobConnectionId": 334,
+      "jobId": 105
+    },
+    {
+      "heroId": 33,
+      "jobConnectionId": 335,
+      "jobId": 812
+    },
+    {
+      "heroId": 34,
+      "jobConnectionId": 344,
+      "jobId": 207
+    },
+    {
+      "heroId": 34,
+      "jobConnectionId": 345,
+      "jobId": 1104
+    },
+    {
+      "heroId": 35,
+      "jobConnectionId": 354,
+      "jobId": 808
+    },
+    {
+      "heroId": 35,
+      "jobConnectionId": 355,
+      "jobId": 709
+    },
+    {
+      "heroId": 36,
+      "jobConnectionId": 364,
+      "jobId": 1104
+    },
+    {
+      "heroId": 36,
+      "jobConnectionId": 365,
+      "jobId": 604
+    },
+    {
+      "heroId": 37,
+      "jobConnectionId": 374,
+      "jobId": 1205
+    },
+    {
+      "heroId": 37,
+      "jobConnectionId": 375,
+      "jobId": 1206
+    },
+    {
+      "heroId": 37,
+      "jobConnectionId": 376,
+      "jobId": 1207
+    },
+    {
+      "heroId": 38,
+      "jobConnectionId": 383,
+      "jobId": 353
+    },
+    {
+      "heroId": 38,
+      "jobConnectionId": 384,
+      "jobId": 819
+    },
+    {
+      "heroId": 39,
+      "jobConnectionId": 394,
+      "jobId": 1108
+    },
+    {
+      "heroId": 39,
+      "jobConnectionId": 395,
+      "jobId": 1010
+    },
+    {
+      "heroId": 40,
+      "jobConnectionId": 404,
+      "jobId": 204
+    },
+    {
+      "heroId": 41,
+      "jobConnectionId": 414,
+      "jobId": 503
+    },
+    {
+      "heroId": 42,
+      "jobConnectionId": 424,
+      "jobId": 605
+    },
+    {
+      "heroId": 43,
+      "jobConnectionId": 434,
+      "jobId": 808
+    },
+    {
+      "heroId": 44,
+      "jobConnectionId": 444,
+      "jobId": 304
+    },
+    {
+      "heroId": 45,
+      "jobConnectionId": 454,
+      "jobId": 405
+    },
+    {
+      "heroId": 47,
+      "jobConnectionId": 474,
+      "jobId": 304
+    },
+    {
+      "heroId": 48,
+      "jobConnectionId": 484,
+      "jobId": 104
+    },
+    {
+      "heroId": 49,
+      "jobConnectionId": 494,
+      "jobId": 604
+    },
+    {
+      "heroId": 49,
+      "jobConnectionId": 495,
+      "jobId": 405
+    },
+    {
+      "heroId": 51,
+      "jobConnectionId": 514,
+      "jobId": 704
+    },
+    {
+      "heroId": 51,
+      "jobConnectionId": 515,
+      "jobId": 818
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 524,
+      "jobId": 503
+    },
+    {
+      "heroId": 52,
+      "jobConnectionId": 525,
+      "jobId": 405
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 534,
+      "jobId": 207
+    },
+    {
+      "heroId": 53,
+      "jobConnectionId": 535,
+      "jobId": 304
+    },
+    {
+      "heroId": 54,
+      "jobConnectionId": 544,
+      "jobId": 1014
+    },
+    {
+      "heroId": 54,
+      "jobConnectionId": 545,
+      "jobId": 1015
+    },
+    {
+      "heroId": 55,
+      "jobConnectionId": 554,
+      "jobId": 104
+    },
+    {
+      "heroId": 55,
+      "jobConnectionId": 555,
+      "jobId": 306
+    },
+    {
+      "heroId": 56,
+      "jobConnectionId": 564,
+      "jobId": 712
+    },
+    {
+      "heroId": 56,
+      "jobConnectionId": 565,
+      "jobId": 808
+    },
+    {
+      "heroId": 57,
+      "jobConnectionId": 574,
+      "jobId": 826
+    },
+    {
+      "heroId": 57,
+      "jobConnectionId": 575,
+      "jobId": 811
+    },
+    {
+      "heroId": 58,
+      "jobConnectionId": 584,
+      "jobId": 215
+    },
+    {
+      "heroId": 58,
+      "jobConnectionId": 585,
+      "jobId": 105
+    },
+    {
+      "heroId": 59,
+      "jobConnectionId": 594,
+      "jobId": 714
+    },
+    {
+      "heroId": 59,
+      "jobConnectionId": 595,
+      "jobId": 716
+    },
+    {
+      "heroId": 60,
+      "jobConnectionId": 604,
+      "jobId": 214
+    },
+    {
+      "heroId": 60,
+      "jobConnectionId": 605,
+      "jobId": 604
+    },
+    {
+      "heroId": 61,
+      "jobConnectionId": 614,
+      "jobId": 704
+    },
+    {
+      "heroId": 61,
+      "jobConnectionId": 615,
+      "jobId": 823
+    },
+    {
+      "heroId": 62,
+      "jobConnectionId": 624,
+      "jobId": 204
+    },
+    {
+      "heroId": 62,
+      "jobConnectionId": 625,
+      "jobId": 503
+    },
+    {
+      "heroId": 63,
+      "jobConnectionId": 634,
+      "jobId": 207
+    },
+    {
+      "heroId": 63,
+      "jobConnectionId": 635,
+      "jobId": 1114
+    },
+    {
+      "heroId": 64,
+      "jobConnectionId": 644,
+      "jobId": 117
+    },
+    {
+      "heroId": 64,
+      "jobConnectionId": 645,
+      "jobId": 306
+    },
+    {
+      "heroId": 65,
+      "jobConnectionId": 654,
+      "jobId": 505
+    },
+    {
+      "heroId": 65,
+      "jobConnectionId": 655,
+      "jobId": 204
+    },
+    {
+      "heroId": 66,
+      "jobConnectionId": 664,
+      "jobId": 405
+    },
+    {
+      "heroId": 66,
+      "jobConnectionId": 665,
+      "jobId": 218
+    },
+    {
+      "heroId": 67,
+      "jobConnectionId": 674,
+      "jobId": 604
+    },
+    {
+      "heroId": 67,
+      "jobConnectionId": 675,
+      "jobId": 1105
+    },
+    {
+      "heroId": 69,
+      "jobConnectionId": 693,
+      "jobId": 107
+    },
+    {
+      "heroId": 69,
+      "jobConnectionId": 694,
+      "jobId": 108
+    },
+    {
+      "heroId": 70,
+      "jobConnectionId": 703,
+      "jobId": 1106
+    },
+    {
+      "heroId": 70,
+      "jobConnectionId": 704,
+      "jobId": 1104
+    },
+    {
+      "heroId": 71,
+      "jobConnectionId": 713,
+      "jobId": 704
+    },
+    {
+      "heroId": 71,
+      "jobConnectionId": 714,
+      "jobId": 1017
+    },
+    {
+      "heroId": 72,
+      "jobConnectionId": 723,
+      "jobId": 212
+    },
+    {
+      "heroId": 72,
+      "jobConnectionId": 724,
+      "jobId": 211
+    },
+    {
+      "heroId": 73,
+      "jobConnectionId": 733,
+      "jobId": 609
+    },
+    {
+      "heroId": 73,
+      "jobConnectionId": 734,
+      "jobId": 610
+    },
+    {
+      "heroId": 74,
+      "jobConnectionId": 743,
+      "jobId": 812
+    },
+    {
+      "heroId": 74,
+      "jobConnectionId": 744,
+      "jobId": 821
+    },
+    {
+      "heroId": 75,
+      "jobConnectionId": 753,
+      "jobId": 229
+    },
+    {
+      "heroId": 75,
+      "jobConnectionId": 754,
+      "jobId": 725
+    },
+    {
+      "heroId": 76,
+      "jobConnectionId": 763,
+      "jobId": 405
+    },
+    {
+      "heroId": 76,
+      "jobConnectionId": 764,
+      "jobId": 306
+    }
+  ]
+}
