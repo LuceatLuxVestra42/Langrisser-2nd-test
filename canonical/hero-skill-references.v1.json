@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Hero 15: direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16: CastingLawSkill_ID reference only. No equipping, unlock condition, combat effect, or publication claim.",
+  "scope": "Hero 15: direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16: CastingLawSkill_ID reference only; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24. No equipping, unlock condition, combat effect, or publication claim.",
   "records": [
     {
       "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
@@ -145,6 +145,61 @@
       "provenance": {
         "reference": "evidence/source/configdata/hero-16-central-discipline-skill.v1.json#heroInfo/rawRecord/CastingLawSkill_ID",
         "endpoint": "canonical/skills.v1.json#skillId=90092"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 4,
+      "skillId": 10801,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-pilot-4-14-18-22-24.v1.json#/records/0/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10801"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 14,
+      "skillId": 10401,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-pilot-4-14-18-22-24.v1.json#/records/1/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10401"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 18,
+      "skillId": 10705,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-pilot-4-14-18-22-24.v1.json#/records/2/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10705"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 22,
+      "skillId": 10707,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-pilot-4-14-18-22-24.v1.json#/records/3/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10707"
+      }
+    },
+    {
+      "referenceKind": "HERO_DIRECT_SKILL_REFERENCE",
+      "heroId": 24,
+      "skillId": 10311,
+      "sourceField": "ConfigDataHeroInfo.Skills_ID",
+      "endpointNamespace": "ConfigDataSkillInfo.ID",
+      "provenance": {
+        "reference": "evidence/source/configdata/hero-direct-skill-references-normal-pilot-4-14-18-22-24.v1.json#/records/4/rawRecord/Skills_ID/0",
+        "endpoint": "canonical/skills.v1.json#skillId=10311"
       }
     }
   ]
