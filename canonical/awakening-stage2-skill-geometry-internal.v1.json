@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "NORMAL stage2 awakening skill CDText DistanceText RangeText pilot and first 65 Heroes",
+  "scope": "NORMAL stage2 awakening skill CDText DistanceText RangeText pilot, first65 and second65 Heroes",
   "records": [
     {
       "skillId": 12300,
@@ -491,6 +491,461 @@
       "DistanceText": "自身",
       "RangeText": "4格",
       "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-first65.v1.json#/records/64/rawRecord"
+    },
+    {
+      "skillId": 12156,
+      "CDText": "5回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/0/rawRecord"
+    },
+    {
+      "skillId": 12265,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/1/rawRecord"
+    },
+    {
+      "skillId": 12213,
+      "CDText": "5回合",
+      "DistanceText": "自身",
+      "RangeText": "2圈",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/2/rawRecord"
+    },
+    {
+      "skillId": 12169,
+      "CDText": "5回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/3/rawRecord"
+    },
+    {
+      "skillId": 12273,
+      "CDText": "4回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/4/rawRecord"
+    },
+    {
+      "skillId": 12145,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/5/rawRecord"
+    },
+    {
+      "skillId": 12237,
+      "CDText": "5回合",
+      "DistanceText": "3格",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/6/rawRecord"
+    },
+    {
+      "skillId": 12255,
+      "CDText": "5回合",
+      "DistanceText": "5格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/7/rawRecord"
+    },
+    {
+      "skillId": 12298,
+      "CDText": "3回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/8/rawRecord"
+    },
+    {
+      "skillId": 12372,
+      "CDText": "4回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/9/rawRecord"
+    },
+    {
+      "skillId": 12351,
+      "CDText": "1回合",
+      "DistanceText": "3格",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/10/rawRecord"
+    },
+    {
+      "skillId": 12117,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/11/rawRecord"
+    },
+    {
+      "skillId": 12253,
+      "CDText": "5回合",
+      "DistanceText": "4格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/12/rawRecord"
+    },
+    {
+      "skillId": 12206,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/13/rawRecord"
+    },
+    {
+      "skillId": 12205,
+      "CDText": "5回合",
+      "DistanceText": "自身",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/14/rawRecord"
+    },
+    {
+      "skillId": 12168,
+      "CDText": "5回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/15/rawRecord"
+    },
+    {
+      "skillId": 12165,
+      "CDText": "5回合",
+      "DistanceText": "5格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/16/rawRecord"
+    },
+    {
+      "skillId": 12118,
+      "CDText": "5回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/17/rawRecord"
+    },
+    {
+      "skillId": 12343,
+      "CDText": "6回合",
+      "DistanceText": "自身",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/18/rawRecord"
+    },
+    {
+      "skillId": 12322,
+      "CDText": "4回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/19/rawRecord"
+    },
+    {
+      "skillId": 12315,
+      "CDText": "4回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/20/rawRecord"
+    },
+    {
+      "skillId": 12262,
+      "CDText": "5回合",
+      "DistanceText": "全场",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/21/rawRecord"
+    },
+    {
+      "skillId": 12284,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/22/rawRecord"
+    },
+    {
+      "skillId": 12107,
+      "CDText": "4回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/23/rawRecord"
+    },
+    {
+      "skillId": 12108,
+      "CDText": "5回合",
+      "DistanceText": "自身",
+      "RangeText": "5格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/24/rawRecord"
+    },
+    {
+      "skillId": 12268,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/25/rawRecord"
+    },
+    {
+      "skillId": 12221,
+      "CDText": "5回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/26/rawRecord"
+    },
+    {
+      "skillId": 12222,
+      "CDText": "7回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/27/rawRecord"
+    },
+    {
+      "skillId": 12157,
+      "CDText": "5回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/28/rawRecord"
+    },
+    {
+      "skillId": 12158,
+      "CDText": "5回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/29/rawRecord"
+    },
+    {
+      "skillId": 12309,
+      "CDText": "5回合",
+      "DistanceText": "6格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/30/rawRecord"
+    },
+    {
+      "skillId": 12310,
+      "CDText": "3回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/31/rawRecord"
+    },
+    {
+      "skillId": 12175,
+      "CDText": "5回合",
+      "DistanceText": "6格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/32/rawRecord"
+    },
+    {
+      "skillId": 12178,
+      "CDText": "4回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/33/rawRecord"
+    },
+    {
+      "skillId": 12231,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/34/rawRecord"
+    },
+    {
+      "skillId": 12232,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/35/rawRecord"
+    },
+    {
+      "skillId": 12327,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "全场",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/36/rawRecord"
+    },
+    {
+      "skillId": 12128,
+      "CDText": "5回合",
+      "DistanceText": "自身",
+      "RangeText": "5格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/37/rawRecord"
+    },
+    {
+      "skillId": 12272,
+      "CDText": "4回合",
+      "DistanceText": "6格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/38/rawRecord"
+    },
+    {
+      "skillId": 12129,
+      "CDText": "4回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/39/rawRecord"
+    },
+    {
+      "skillId": 12415,
+      "CDText": "5回合",
+      "DistanceText": "3格",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/40/rawRecord"
+    },
+    {
+      "skillId": 12416,
+      "CDText": "5回合",
+      "DistanceText": "3格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/41/rawRecord"
+    },
+    {
+      "skillId": 12144,
+      "CDText": "5回合",
+      "DistanceText": "3格",
+      "RangeText": "4格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/42/rawRecord"
+    },
+    {
+      "skillId": 12143,
+      "CDText": "6回合",
+      "DistanceText": "自身",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/43/rawRecord"
+    },
+    {
+      "skillId": 12142,
+      "CDText": "6回合",
+      "DistanceText": "3格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/44/rawRecord"
+    },
+    {
+      "skillId": 12192,
+      "CDText": "-",
+      "DistanceText": "-",
+      "RangeText": "-",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/45/rawRecord"
+    },
+    {
+      "skillId": 12190,
+      "CDText": "3回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/46/rawRecord"
+    },
+    {
+      "skillId": 12191,
+      "CDText": "5回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/47/rawRecord"
+    },
+    {
+      "skillId": 12246,
+      "CDText": "4回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/48/rawRecord"
+    },
+    {
+      "skillId": 12247,
+      "CDText": "6回合",
+      "DistanceText": "5格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/49/rawRecord"
+    },
+    {
+      "skillId": 12248,
+      "CDText": "5回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/50/rawRecord"
+    },
+    {
+      "skillId": 12296,
+      "CDText": "3回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/51/rawRecord"
+    },
+    {
+      "skillId": 12287,
+      "CDText": "3回合",
+      "DistanceText": "3格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/52/rawRecord"
+    },
+    {
+      "skillId": 12297,
+      "CDText": "5回合",
+      "DistanceText": "7格",
+      "RangeText": "直线",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/53/rawRecord"
+    },
+    {
+      "skillId": 12361,
+      "CDText": "5回合",
+      "DistanceText": "1格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/54/rawRecord"
+    },
+    {
+      "skillId": 12362,
+      "CDText": "6回合",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/55/rawRecord"
+    },
+    {
+      "skillId": 12363,
+      "CDText": "3回合",
+      "DistanceText": "5格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/56/rawRecord"
+    },
+    {
+      "skillId": 12433,
+      "CDText": "无",
+      "DistanceText": "自身",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/57/rawRecord"
+    },
+    {
+      "skillId": 12434,
+      "CDText": "5回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/58/rawRecord"
+    },
+    {
+      "skillId": 12435,
+      "CDText": "3回合",
+      "DistanceText": "4格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/59/rawRecord"
+    },
+    {
+      "skillId": 12283,
+      "CDText": "5回合",
+      "DistanceText": "4格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/60/rawRecord"
+    },
+    {
+      "skillId": 12333,
+      "CDText": "6回合",
+      "DistanceText": "5格",
+      "RangeText": "1圈",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/61/rawRecord"
+    },
+    {
+      "skillId": 12344,
+      "CDText": "3回合",
+      "DistanceText": "4格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/62/rawRecord"
+    },
+    {
+      "skillId": 12373,
+      "CDText": "4回合",
+      "DistanceText": "2格",
+      "RangeText": "单体",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/63/rawRecord"
+    },
+    {
+      "skillId": 12382,
+      "CDText": "6回合",
+      "DistanceText": "3格",
+      "RangeText": "3格",
+      "provenance": "evidence/source/configdata/ConfigDataSkillInfo.records-normal-stage2-awakening-skill-geometry-second65.v1.json#/records/64/rawRecord"
     }
   ]
 }
