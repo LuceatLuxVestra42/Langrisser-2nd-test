@@ -69,11 +69,20 @@ export async function validateHeroFinalJobArmyIdFromRoot(root) {
   check(digest(proof.bytes) === proofDigest
     && digest(JSON.stringify(historical, null, 2) + '\n') === ownerDigest, 'BYTES', 'pinned owner and proof bytes');
   const batch = await load(firstBatchPath);
-  validateHeroFinalJobArmyFirstBatch({ owner: owner.value, proof: batch.value, historical, relations: relations.value, mobility: mobility.value });
-  check(digest(batch.bytes) === firstProofDigest && digest(owner.bytes) === firstOwnerDigest,
+  const firstView = { ...owner.value, scope: firstScope,
+    records: Array.isArray(owner.value?.records) ? owner.value.records.slice(0, 68) : owner.value?.records };
+  validateHeroFinalJobArmyFirstBatch({ owner: firstView, proof: batch.value, historical, relations: relations.value, mobility: mobility.value });
+  check(digest(batch.bytes) === firstProofDigest && digest(JSON.stringify(firstView, null, 2) + '\n') === firstOwnerDigest,
     'BYTES', 'pinned first batch owner and proof bytes');
+  const second = await load(secondBatchPath);
+  validateHeroFinalJobArmySecondBatch({
+    owner: owner.value, proof: second.value, historical: firstView, relations: relations.value, mobility: mobility.value,
+  });
+  check(digest(second.bytes) === secondProofDigest && digest(owner.bytes) === secondOwnerDigest,
+    'BYTES', 'pinned second batch owner and proof bytes');
   console.log('NORMAL final Job Army_ID pilot: PASS (5 Heroes; 10 unique Jobs)');
   console.log('NORMAL final Job Army_ID first batch: PASS (65 Heroes; 122 references; 58 new Jobs)');
+  console.log('NORMAL final Job Army_ID second batch: PASS (65 Heroes; 130 references; 81 new Jobs)');
 }
 
 const scope = "NORMAL displayed final-job Army_ID, Heroes 3–7 pilot. Numeric JobInfo literal only.";
@@ -83,43 +92,54 @@ const endpointRows = [{"sourceRecordIndex": 0, "ID": 1}, {"sourceRecordIndex": 1
 const ownerDigest = "b538e0eb9730246cb95e8ca1ec831f884f1b06b07fbcab363f60236de7ca8840";
 const proofDigest = "101bba8e7b66ce192a43f088f4e83f533c225996bf0ca4a374c158f8423a2705";
 
-export function validateHeroFinalJobArmyFirstBatch({ owner, proof, historical, relations, mobility }) {
+export function validateHeroFinalJobArmyFirstBatch(input) {
+  return validateContinuation(input, { label: 'first', rows: firstBatch, endpoints: firstArmyRows,
+    proofPath: firstBatchPath, batchScope: firstScope });
+}
+
+export function validateHeroFinalJobArmySecondBatch(input) {
+  return validateContinuation(input, { label: 'second', rows: secondBatch, endpoints: secondArmyRows,
+    proofPath: secondBatchPath, batchScope: secondScope });
+}
+
+function validateContinuation({ owner, proof, historical, relations, mobility },
+  { label, rows, endpoints, proofPath, batchScope }) {
   check(keys(proof, ['schemaVersion', 'source', 'jobs', 'armyEndpoints', 'normalFinalReferences'])
     && proof.schemaVersion === 1 && Array.isArray(proof.jobs)
     && proof.jobs.every(row => keys(row, ['jobId', 'sourceRecordIndex', 'Army_ID']))
     && Array.isArray(proof.armyEndpoints) && Array.isArray(proof.normalFinalReferences),
-  'SCHEMA', 'first batch proof shape');
-  check(isDeepStrictEqual(proof.source, source), 'SOURCE', 'first batch frozen pins');
+  'SCHEMA', `${label} batch proof shape`);
+  check(isDeepStrictEqual(proof.source, source), 'SOURCE', `${label} batch frozen pins`);
   const priorJobs = new Map(historical.records.map(row => [row.jobId, row.Army_ID]));
   const newJobs = new Map();
-  for (const [, , jobId, sourceRecordIndex, Army_ID] of firstBatch) {
+  for (const [, , jobId, sourceRecordIndex, Army_ID] of rows) {
     if (priorJobs.has(jobId)) {
-      check(priorJobs.get(jobId) === Army_ID, 'OWNER', `first batch reuse for Job ${jobId}`);
+      check(priorJobs.get(jobId) === Army_ID, 'OWNER', `${label} batch reuse for Job ${jobId}`);
     } else if (!newJobs.has(jobId)) {
       newJobs.set(jobId, { jobId, sourceRecordIndex, Army_ID });
     }
   }
   const expectedJobs = [...newJobs.values()];
-  check(isDeepStrictEqual(proof.jobs.map(row => row.jobId), [...newJobs.keys()]), 'SET', 'ordered first batch new Job IDs');
+  check(isDeepStrictEqual(proof.jobs.map(row => row.jobId), [...newJobs.keys()]), 'SET', `ordered ${label} batch new Job IDs`);
   for (const [i, row] of proof.jobs.entries()) {
     const expected = expectedJobs[i];
-    check(row.sourceRecordIndex === expected.sourceRecordIndex, 'LOCATOR', `first batch JobInfo row for Job ${row.jobId}`);
-    check(row.Army_ID === expected.Army_ID, 'VALUE', `first batch Army_ID for Job ${row.jobId}`);
+    check(row.sourceRecordIndex === expected.sourceRecordIndex, 'LOCATOR', `${label} batch JobInfo row for Job ${row.jobId}`);
+    check(row.Army_ID === expected.Army_ID, 'VALUE', `${label} batch Army_ID for Job ${row.jobId}`);
   }
-  check(isDeepStrictEqual(proof.armyEndpoints, firstArmyRows), 'ARMY', 'first batch physical ArmyInfo endpoints');
-  const refs = firstBatch.map(([heroId, jobConnectionId, jobId]) => ({ heroId, jobConnectionId, jobId }));
-  check(isDeepStrictEqual(proof.normalFinalReferences, refs), 'RELATION', 'ordered first batch NORMAL final references');
+  check(isDeepStrictEqual(proof.armyEndpoints, endpoints), 'ARMY', `${label} batch physical ArmyInfo endpoints`);
+  const refs = rows.map(([heroId, jobConnectionId, jobId]) => ({ heroId, jobConnectionId, jobId }));
+  check(isDeepStrictEqual(proof.normalFinalReferences, refs), 'RELATION', `ordered ${label} batch NORMAL final references`);
   for (const { heroId, jobConnectionId, jobId } of refs) {
     check(relations.records.filter(r => r.heroId === heroId && r.jobId === jobId).length === 1
       && mobility.records.filter(r => r.heroId === heroId && r.connectionId === jobConnectionId && r.jobId === jobId).length === 1,
-    'RELATION', `first batch admitted Hero/connection/Job ${heroId}/${jobConnectionId}/${jobId}`);
+    'RELATION', `${label} batch admitted Hero/connection/Job ${heroId}/${jobConnectionId}/${jobId}`);
   }
   const canonical = [...historical.records, ...expectedJobs.map(({ jobId, Army_ID }, index) => ({
-    jobId, Army_ID, provenance: `${firstBatchPath}#/jobs/${index}/Army_ID`,
+    jobId, Army_ID, provenance: `${proofPath}#/jobs/${index}/Army_ID`,
   }))];
   check(keys(owner, ['schemaVersion', 'scope', 'records']) && owner.schemaVersion === 1
-    && owner.scope === firstScope && isDeepStrictEqual(owner.records, canonical),
-  'OWNER', 'first batch unique ordered records and provenance');
+    && owner.scope === batchScope && isDeepStrictEqual(owner.records, canonical),
+  'OWNER', `${label} batch unique ordered records and provenance`);
 }
 
 const firstBatchPath = "evidence/source/jobs/hero-final-job-army-id-first65.v1.json";
@@ -251,3 +271,146 @@ const firstBatch = [
 const firstArmyRows = [{"sourceRecordIndex": 0, "ID": 1}, {"sourceRecordIndex": 1, "ID": 2}, {"sourceRecordIndex": 2, "ID": 3}, {"sourceRecordIndex": 3, "ID": 4}, {"sourceRecordIndex": 4, "ID": 5}, {"sourceRecordIndex": 5, "ID": 6}, {"sourceRecordIndex": 6, "ID": 7}, {"sourceRecordIndex": 7, "ID": 8}, {"sourceRecordIndex": 8, "ID": 9}, {"sourceRecordIndex": 10, "ID": 11}, {"sourceRecordIndex": 26, "ID": 27}];
 const firstProofDigest = "af7b545e0ae3e7105aa58dc4afeea7539f77b2a2dc91bcf989e41c4bab0f630e";
 const firstOwnerDigest = "995638e5a3e314266f69df23bb62304b7bf6fca5cfea7f637f5162798b212819";
+
+const secondBatchPath = "evidence/source/jobs/hero-final-job-army-id-second65.v1.json";
+
+const secondScope = "NORMAL displayed final-job Army_ID, pilot and first two qualified 65-Hero batches. Numeric JobInfo literal only.";
+
+const secondBatch = [
+  [77, 773, 206, 50, 2],
+  [77, 774, 307, 196, 3],
+  [78, 783, 604, 327, 6],
+  [78, 784, 1118, 755, 11],
+  [79, 793, 355, 202, 3],
+  [79, 794, 217, 61, 2],
+  [80, 803, 357, 204, 3],
+  [80, 804, 110, 9, 1],
+  [81, 813, 828, 516, 8],
+  [81, 814, 359, 206, 7],
+  [82, 823, 832, 520, 8],
+  [82, 824, 1019, 637, 9],
+  [83, 833, 1111, 748, 11],
+  [83, 834, 1021, 639, 9],
+  [84, 843, 1024, 642, 9],
+  [84, 844, 718, 392, 7],
+  [85, 853, 1026, 644, 9],
+  [85, 854, 362, 209, 3],
+  [86, 863, 224, 68, 2],
+  [86, 864, 112, 11, 1],
+  [87, 874, 226, 70, 2],
+  [87, 875, 204, 48, 2],
+  [88, 883, 613, 336, 6],
+  [88, 884, 604, 327, 6],
+  [89, 893, 221, 65, 2],
+  [89, 894, 830, 518, 8],
+  [91, 914, 115, 14, 1],
+  [91, 915, 809, 497, 8],
+  [92, 924, 810, 498, 8],
+  [92, 925, 704, 378, 7],
+  [93, 933, 365, 212, 3],
+  [93, 934, 352, 199, 7],
+  [94, 943, 722, 396, 7],
+  [94, 944, 367, 214, 3],
+  [95, 953, 1105, 742, 11],
+  [95, 954, 1116, 753, 11],
+  [96, 963, 704, 378, 7],
+  [96, 964, 813, 501, 8],
+  [97, 973, 105, 4, 1],
+  [97, 974, 503, 305, 5],
+  [98, 983, 1037, 655, 9],
+  [98, 984, 411, 262, 4],
+  [99, 993, 236, 80, 2],
+  [99, 994, 719, 393, 7],
+  [100, 1003, 843, 531, 8],
+  [100, 1004, 735, 409, 7],
+  [101, 1013, 307, 196, 3],
+  [101, 1014, 306, 195, 3],
+  [102, 1023, 704, 378, 7],
+  [102, 1024, 840, 528, 8],
+  [103, 1033, 615, 338, 6],
+  [103, 1034, 207, 51, 2],
+  [104, 1043, 204, 48, 2],
+  [104, 1044, 123, 22, 1],
+  [105, 1053, 823, 511, 8],
+  [105, 1054, 704, 378, 7],
+  [106, 1063, 214, 58, 2],
+  [106, 1064, 1046, 664, 9],
+  [108, 1083, 743, 417, 7],
+  [108, 1084, 1040, 658, 9],
+  [109, 1093, 826, 514, 8],
+  [109, 1094, 707, 381, 7],
+  [110, 1104, 405, 256, 4],
+  [110, 1105, 205, 49, 2],
+  [111, 1114, 810, 498, 8],
+  [111, 1115, 727, 401, 7],
+  [112, 1124, 240, 84, 2],
+  [112, 1125, 412, 263, 4],
+  [113, 1134, 741, 415, 7],
+  [113, 1135, 810, 498, 8],
+  [114, 1144, 846, 534, 8],
+  [114, 1145, 848, 536, 8],
+  [115, 1154, 839, 527, 8],
+  [115, 1155, 306, 195, 3],
+  [116, 1164, 730, 404, 7],
+  [116, 1165, 704, 378, 7],
+  [118, 1184, 247, 91, 2],
+  [118, 1185, 205, 49, 2],
+  [119, 1194, 857, 545, 8],
+  [119, 1195, 707, 381, 7],
+  [120, 1204, 826, 514, 8],
+  [120, 1205, 731, 405, 7],
+  [121, 1214, 1104, 741, 11],
+  [121, 1215, 604, 327, 6],
+  [122, 1224, 104, 3, 1],
+  [122, 1225, 306, 195, 3],
+  [123, 1234, 370, 217, 3],
+  [123, 1235, 306, 195, 3],
+  [124, 1244, 306, 195, 3],
+  [124, 1245, 248, 92, 2],
+  [125, 1254, 1028, 646, 9],
+  [125, 1255, 835, 523, 8],
+  [126, 1264, 1043, 661, 9],
+  [126, 1265, 1126, 763, 11],
+  [127, 1274, 117, 16, 1],
+  [127, 1275, 1210, 823, 27],
+  [129, 1294, 1058, 676, 9],
+  [129, 1295, 704, 378, 7],
+  [130, 1304, 131, 29, 1],
+  [130, 1305, 214, 58, 2],
+  [131, 1313, 704, 378, 7],
+  [131, 1314, 408, 259, 4],
+  [132, 1323, 118, 17, 1],
+  [132, 1324, 837, 525, 8],
+  [133, 1333, 207, 51, 2],
+  [133, 1334, 231, 75, 2],
+  [134, 1343, 733, 407, 7],
+  [134, 1344, 1030, 648, 9],
+  [135, 1353, 1035, 653, 9],
+  [135, 1354, 234, 78, 2],
+  [136, 1363, 1033, 651, 9],
+  [136, 1364, 120, 19, 1],
+  [137, 1373, 206, 50, 2],
+  [137, 1374, 238, 82, 2],
+  [138, 1383, 1123, 760, 11],
+  [138, 1384, 1124, 761, 11],
+  [139, 1393, 207, 51, 2],
+  [139, 1394, 122, 21, 1],
+  [140, 1403, 246, 90, 2],
+  [140, 1404, 852, 540, 8],
+  [141, 1413, 1129, 766, 11],
+  [141, 1414, 856, 544, 8],
+  [142, 1423, 618, 341, 6],
+  [142, 1424, 854, 542, 8],
+  [143, 1433, 251, 95, 2],
+  [143, 1434, 207, 51, 2],
+  [144, 1443, 126, 25, 1],
+  [144, 1444, 307, 196, 3],
+  [145, 1453, 207, 51, 2],
+  [145, 1454, 863, 551, 8],
+];
+
+const secondArmyRows = [{"sourceRecordIndex": 0, "ID": 1}, {"sourceRecordIndex": 1, "ID": 2}, {"sourceRecordIndex": 2, "ID": 3}, {"sourceRecordIndex": 3, "ID": 4}, {"sourceRecordIndex": 4, "ID": 5}, {"sourceRecordIndex": 5, "ID": 6}, {"sourceRecordIndex": 6, "ID": 7}, {"sourceRecordIndex": 7, "ID": 8}, {"sourceRecordIndex": 8, "ID": 9}, {"sourceRecordIndex": 10, "ID": 11}, {"sourceRecordIndex": 26, "ID": 27}];
+
+const secondProofDigest = "1d1de4e6184e14c38417aa4238798cadc18d9bf9f3eab04796c0f4f3666c768d";
+
+const secondOwnerDigest = "b56037f79e9e6e53047edfce7f52aa9353e0ff49749bbddfd432c9a73918073c";

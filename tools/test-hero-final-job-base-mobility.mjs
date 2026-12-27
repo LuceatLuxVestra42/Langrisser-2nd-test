@@ -9064,7 +9064,8 @@ process.stdout.write('Final-job base mobility: PASS (265 Heroes, 504 paths, 42 r
 
 {
   const { validateHeroFinalJobArmyFirstBatch } = await import('./validate-hero-final-job-army-id.mjs');
-  const owner = await read('canonical/hero-final-job-army-id-internal.v1.json');
+  const current = await read('canonical/hero-final-job-army-id-internal.v1.json');
+  const owner = { ...current, scope: "NORMAL displayed final-job Army_ID, pilot and first qualified 65-Hero batch. Numeric JobInfo literal only.", records: current.records.slice(0, 68) };
   const historical = { ...owner, records: owner.records.slice(0, 10) };
   const input = { owner, historical, proof: await read('evidence/source/jobs/hero-final-job-army-id-first65.v1.json'),
     relations: await read('canonical/hero-job-relations.v1.json'),
@@ -9092,4 +9093,37 @@ process.stdout.write('Final-job base mobility: PASS (265 Heroes, 504 paths, 42 r
     console.log(expected);
   }
   console.log('NORMAL final Job Army_ID first batch tests: PASS (9 focused negatives)');
+}
+
+{
+  const { validateHeroFinalJobArmySecondBatch } = await import('./validate-hero-final-job-army-id.mjs');
+  const owner = await read('canonical/hero-final-job-army-id-internal.v1.json');
+  const historical = { ...owner, records: owner.records.slice(0, 68) };
+  const input = { owner, historical, proof: await read('evidence/source/jobs/hero-final-job-army-id-second65.v1.json'),
+    relations: await read('canonical/hero-job-relations.v1.json'),
+    mobility: await read('canonical/hero-final-job-base-mobility.v1.json') };
+  validateHeroFinalJobArmySecondBatch(input);
+  const cases = [
+    ['SCHEMA', 'second batch proof shape', d => { d.proof.jobs[0].extra = 1; }],
+    ['SOURCE', 'second batch frozen pins', d => { d.proof.source.job.path = 'wrong'; }],
+    ['OWNER', 'second batch reuse for Job 104', d => { d.historical.records[0].Army_ID = 0; }],
+    ['SET', 'ordered second batch new Job IDs', d => { d.proof.jobs[0].jobId = 104; }],
+    ['LOCATOR', 'second batch JobInfo row for Job 1118', d => { d.proof.jobs[0].sourceRecordIndex = d.proof.jobs[9].sourceRecordIndex; }],
+    ['VALUE', 'second batch Army_ID for Job 1118', d => { d.proof.jobs[0].Army_ID = 0; }],
+    ['ARMY', 'second batch physical ArmyInfo endpoints', d => { d.proof.armyEndpoints.pop(); }],
+    ['RELATION', 'ordered second batch NORMAL final references', d => { d.proof.normalFinalReferences[0].heroId = 15; }],
+    ['RELATION', 'second batch admitted Hero/connection/Job 77/773/206', d => {
+      d.mobility.records = d.mobility.records.filter(r => !(r.heroId === 77 && r.connectionId === 773 && r.jobId === 206));
+    }],
+    ['OWNER', 'second batch unique ordered records and provenance', d => { d.owner.records.push(d.owner.records[0]); }],
+  ];
+  assert.equal(cases.length, 10);
+  for (const [code, message, mutate] of cases) {
+    const changed = structuredClone(input);
+    mutate(changed);
+    const expected = `NORMAL final Job Army_ID [${code}]: ${message}`;
+    assert.throws(() => validateHeroFinalJobArmySecondBatch(changed), error => error.message === expected);
+    console.log(expected);
+  }
+  console.log('NORMAL final Job Army_ID second batch tests: PASS (10 focused negatives)');
 }
