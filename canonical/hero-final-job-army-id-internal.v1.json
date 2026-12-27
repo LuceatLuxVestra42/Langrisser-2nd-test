@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "scope": "NORMAL displayed final-job Army_ID, Heroes 3–7 pilot. Numeric JobInfo literal only.",
+  "records": [
+    {
+      "jobId": 104,
+      "Army_ID": 1,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/0/Army_ID"
+    },
+    {
+      "jobId": 605,
+      "Army_ID": 6,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/1/Army_ID"
+    },
+    {
+      "jobId": 808,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/2/Army_ID"
+    },
+    {
+      "jobId": 810,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/3/Army_ID"
+    },
+    {
+      "jobId": 812,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/4/Army_ID"
+    },
+    {
+      "jobId": 813,
+      "Army_ID": 8,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/5/Army_ID"
+    },
+    {
+      "jobId": 307,
+      "Army_ID": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/6/Army_ID"
+    },
+    {
+      "jobId": 306,
+      "Army_ID": 3,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/7/Army_ID"
+    },
+    {
+      "jobId": 208,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/8/Army_ID"
+    },
+    {
+      "jobId": 205,
+      "Army_ID": 2,
+      "provenance": "evidence/source/jobs/hero-final-job-army-id-3-7.v1.json#/jobs/9/Army_ID"
+    }
+  ]
+}
