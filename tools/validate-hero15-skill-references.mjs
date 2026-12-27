@@ -21,7 +21,8 @@ export const lanceCentralEvidence = 'evidence/source/configdata/hero-16-central-
 export const lanceDescDigest = '51dfe79791536a5903dd527027c97dc855ad2c9c15c8795a905380482009dc34';
 const directPilotScope = "Hero 15: direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16: CastingLawSkill_ID reference only; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24. No equipping, unlock condition, combat effect, or publication claim.";
 const singletonContinuationScope = "Hero 15 historical direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16 historical CastingLawSkill_ID reference; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24; NORMAL singleton direct HeroInfo Skills_ID continuation: 29 selected-endpoint references, including Hero 16 Skill 10403. No equipping, unlock condition, combat effect, or publication claim.";
-export const sharedSkillReferenceScope = "Hero 15 historical direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16 historical CastingLawSkill_ID reference; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24; NORMAL singleton direct HeroInfo Skills_ID continuation: 29 selected-endpoint references, including Hero 16 Skill 10403; NORMAL multi-slot HeroInfo Skills_ID pilot: six selected-endpoint edges for five Heroes. No equipping, unlock condition, combat effect, or publication claim.";
+const multiSlotPilotScope = "Hero 15 historical direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16 historical CastingLawSkill_ID reference; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24; NORMAL singleton direct HeroInfo Skills_ID continuation: 29 selected-endpoint references, including Hero 16 Skill 10403; NORMAL multi-slot HeroInfo Skills_ID pilot: six selected-endpoint edges for five Heroes. No equipping, unlock condition, combat effect, or publication claim.";
+export const sharedSkillReferenceScope = "Hero 15 historical direct HeroInfo Skills_ID, JobLevelInfo GotSkill_ID, and HeroInfo CastingLawSkill_ID references; Hero 16 historical CastingLawSkill_ID reference; NORMAL direct HeroInfo Skills_ID pilot: Heroes 4, 14, 18, 22, 24; NORMAL singleton direct HeroInfo Skills_ID continuation: 29 selected-endpoint references, including Hero 16 Skill 10403; NORMAL multi-slot HeroInfo Skills_ID pilot: six selected-endpoint edges for five Heroes; NORMAL multi-slot HeroInfo Skills_ID completion: one final selected-endpoint edge for one Hero. No equipping, unlock condition, combat effect, or publication claim.";
 
 export function lanceCentralSource(evidence) {
   const { source, heroInfo, skillInfo } = evidence;
@@ -173,12 +174,17 @@ export async function validateHero15SkillReferences(root=process.cwd()){
  await validateDirectBatch(root, singletonView, Buffer.from(JSON.stringify(singletonView, null, 2) + '\n'), pilotView.records,
    heroIdentities, skillsCanon, idEvidence, directContinuation, continuationProofPath, continuationCheck,
    '2d6014fed321750f1f59cf0fa21725c660785c15d893e33725662c257691677c', 'aac55ba198cb2c9fb73f4de67830ce8e151a5f0ee1a9eb9289c062d7fb201a0e');
- await validateDirectBatch(root, canonical, canonicalBytes, singletonView.records,
+ const multiSlotView = { ...canonical, scope: multiSlotPilotScope, records: canonical.records.slice(0, 51) };
+ await validateDirectBatch(root, multiSlotView, Buffer.from(JSON.stringify(multiSlotView, null, 2) + '\n'), singletonView.records,
    heroIdentities, skillsCanon, idEvidence, multiSlotPilot, multiSlotProofPath, multiSlotCheck,
    '2363a00ff33613662f91058b9703902a8d30200bdb6e334390aeee0469754d3c', '02d66a2df9fa66d13a485c40954b6908410176e33456bb034ad62a3f6dafd924', true);
+ await validateDirectBatch(root, canonical, canonicalBytes, multiSlotView.records,
+   heroIdentities, skillsCanon, idEvidence, multiSlotFinal, multiSlotFinalProofPath, multiSlotFinalCheck,
+   '72fa25bec0c12d650ebd83baf740f3e0c1cda57415b67da7e7cc166901d894ac', '9caf7fcd3fe5ec93c51be6378f82d5b666b2d98a476b7900a41c7319062a2736', true);
  console.log('NORMAL direct Skill reference pilot: PASS (five Heroes; five references; existing selected endpoints)');
  console.log('NORMAL direct Skill reference continuation: PASS (29 Heroes; 29 references; existing selected endpoints)');
  console.log('NORMAL direct Skill multi-slot pilot: PASS (five Heroes; six references; existing selected endpoints)');
+ console.log('NORMAL direct Skill multi-slot completion: PASS (one Hero; one reference; existing selected endpoint)');
 }
 
 const canonicalMismatch = 'Canonical references differ from independently pinned source references';
@@ -251,6 +257,13 @@ const multiSlotPilot = [{"heroId": 99222, "heroIndex": 204, "skillId": 6009, "sk
 function multiSlotCheck(condition, code, message) {
   if (code === 'BYTES' && message === 'Canonical references bytes differ') return pilotCheck(condition, code, message);
   if (!condition) throw new Error(`NORMAL direct Skill multi-slot pilot failed [${code}]: ${message}`);
+}
+
+const multiSlotFinalProofPath = 'evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-final1.v1.json';
+const multiSlotFinal = [{"heroId": 99286, "heroIndex": 268, "skillId": 10403, "skillIndex": 1864, "evidence": "evidence/source/configdata/hero-16-ordinary-skills.v1.json", "ordinal": 2, "sourceSkillSlot": 2, "rawSkills": [10208, 13178, 10403]}];
+function multiSlotFinalCheck(condition, code, message) {
+  if (code === 'BYTES' && message === 'Canonical references bytes differ') return pilotCheck(condition, code, message);
+  if (!condition) throw new Error(`NORMAL direct Skill multi-slot completion failed [${code}]: ${message}`);
 }
 
 async function validateDirectBatch(root, canonical, canonicalBytes, historical, heroes, catalog, liana, selection, proofPath, guard, proofDigest, ownerDigest, multiSlot = false) {

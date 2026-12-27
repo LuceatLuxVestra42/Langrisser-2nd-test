@@ -30,11 +30,13 @@ const pilotProof = 'evidence/source/configdata/hero-direct-skill-references-norm
 const lanceOrdinary = 'evidence/source/configdata/hero-16-ordinary-skills.v1.json';
 const continuationProof = "evidence/source/configdata/hero-direct-skill-references-normal-selected-singleton29.v1.json";
 const multiProof = 'evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-pilot.v1.json';
+const finalProof = 'evidence/source/configdata/hero-direct-skill-references-normal-selected-multislot-final1.v1.json';
+const finalPass = 'NORMAL direct Skill multi-slot completion: PASS (one Hero; one reference; existing selected endpoint)';
 const multiPass = 'NORMAL direct Skill multi-slot pilot: PASS (five Heroes; six references; existing selected endpoints)';
 const continuationPass = 'NORMAL direct Skill reference continuation: PASS (29 Heroes; 29 references; existing selected endpoints)';
 const pilotPass = 'NORMAL direct Skill reference pilot: PASS (five Heroes; five references; existing selected endpoints)';
 const paths=[
- pilotProof, continuationProof, multiProof, lanceOrdinary,
+ pilotProof, continuationProof, multiProof, finalProof, lanceOrdinary,
  matthewEvidence, matthewRaw,
  eighthEvidence,
  seventhEvidence, eighthRaw,
@@ -68,6 +70,7 @@ function assertCoverage(result, records) {
   assert.equal(lines[1], pilotPass);
   assert.equal(lines[2], continuationPass);
   assert.equal(lines[3], multiPass);
+  assert.equal(lines[4], finalPass);
   const providers = [...new Set(records.map(row => row.provenance.reference.split('#')[0]))];
   assert.deepEqual(providers, [acquisitionEvidence, nextEvidence, thirdEvidence, fourthEvidence, fifthEvidence, sixthEvidence, seventhEvidence, eighthEvidence, matthewEvidence], 'Required acquisition evidence packets');
   assert.match(result.stdout, /Internal GotSkill references: PASS \(Heroes=265, Connections=1376, slots=5737, references=1895\)/);
@@ -229,6 +232,41 @@ async function testMultiSlot(owner) {
   console.log('NORMAL direct Skill multi-slot pilot tests: PASS (9 CLI negatives)');
 }
 
+
+async function testMultiSlotCompletion(owner) {
+  const prefix = 'NORMAL direct Skill multi-slot completion failed';
+  const canonical = 'Hero 15 Skill reference validation failed [CANONICAL]: Canonical references differ from independently pinned source references';
+  const edit = fn => async (f, raw) => {
+    const data = JSON.parse(raw);
+    fn(data);
+    await writeFile(f, JSON.stringify(data, null, 2) + '\n');
+  };
+  const suite = [
+    [finalProof, f => unlink(f), `${prefix} [LOAD]: Pilot proof missing`],
+    [finalProof, edit(d => { d.records[0].rawRecord.Skills_ID.shift(); }), `${prefix} [SET]: Ordered Hero and Skill pairs differ`],
+    [finalProof, edit(d => { d.records[0].sourceSkillSlot = 1; d.records[0].fieldLocator = '/268/Skills_ID/1'; }), `${prefix} [LOCATOR]: HeroInfo physical locator differs for Hero 99286`],
+    [owner, edit(d => { d.records[51].provenance.reference = d.records[51].provenance.reference.replace(/2$/, '1'); }), canonical],
+    [finalProof, f => appendFile(f, '\n'), `${prefix} [BYTES]: Pilot proof bytes differ`],
+  ];
+  assert.equal(suite.length, 5);
+  for (const [path, change, expected] of suite) {
+    const file = join(repo, path);
+    const original = await readFile(file);
+    try {
+      await change(file, original);
+      const result = run();
+      assert.equal(result.status, 1);
+      const firstError = result.stderr.split(/\r?\n/).find(line => line.startsWith('Error:'));
+      assert.equal(firstError, 'Error: ' + expected);
+      assert.ok(!result.stdout.includes(finalPass));
+      console.log(firstError);
+    } finally {
+      await writeFile(file, original);
+    }
+  }
+  console.log('NORMAL direct Skill multi-slot completion tests: PASS (5 CLI negatives)');
+}
+
 try{
  const checkedIn = JSON.parse(await readFile(join(source, acquisitionCanonical), 'utf8'));
  assertCoverage(run(source), checkedIn.records);
@@ -275,6 +313,7 @@ try{
  await testDirectPilot(c, s);
  await testDirectContinuation(c);
  await testMultiSlot(c);
+ await testMultiSlotCompletion(c);
  for (const path of [acquisitionCanonical, acquisitionEvidence, nextEvidence, thirdEvidence, thirdRaw, fourthEvidence, fourthRaw, fifthRaw, fifthEvidence, sixthRaw, sixthEvidence, seventhRaw, seventhEvidence, eighthRaw, eighthEvidence, matthewRaw, matthewEvidence]) {
    const target = join(repo, path);
    await rm(target);
@@ -564,7 +603,7 @@ try{
  assert.throws(() => assertCoverage(eighthOnlyResult, eighthOnlyCanonical.records), /Required acquisition evidence packets/);
 
  for (const [path, hash] of [
-   [c, '02d66a2df9fa66d13a485c40954b6908410176e33456bb034ad62a3f6dafd924'],
+   [c, '9caf7fcd3fe5ec93c51be6378f82d5b666b2d98a476b7900a41c7319062a2736'],
    [s, 'fa2c4d94b651673e0338fc843e9802943d09ec76849a0fa15b62964a695f4f8b'],
    ['canonical/hero-16-ordinary-skills.v1.json', '8a026af3117e2bf874fbfc171c34fc2ffd5e9ac99a65fb80c6211baf4f9da098'],
    ['generated/hero-15-skill-detail-internal.v1.json', '27f12960aff3a141a4443939b024f81afe0097b3eb55f13f919ecf562748f400'],
