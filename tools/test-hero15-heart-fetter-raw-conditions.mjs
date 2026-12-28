@@ -796,7 +796,7 @@ console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases
   const relations=await json('canonical/hero-job-relations.v1.json');
   const mobility=await json('canonical/hero-final-job-base-mobility.v1.json');
   const before = count => ({...historical,records:[...historical.records,...allRecords.slice(0,count)]});
-  const input={internal:{...internal,records:allRecords.slice(975)},historical:before(975),
+  const input={internal:{...internal,records:allRecords.slice(975,976)},historical:before(975),
     proof:await json(ORDERED_FOUR_PASSIVE_EQUAL_PILOT1_PROOF_PATH),relations,mobility};
   validateNormalHeartFetterOrderedFourPassiveEqualPilot1Data(input);
   assert.equal(input.proof.claims.length,1);
@@ -837,4 +837,59 @@ console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases
     console.log(expected);
   }
   console.log('NORMAL Heart Fetter ordered four-passive equal pilot1 focused negatives: PASS (9)');
+}
+
+{
+  const { SINGLE_PASSIVE_THREE_NORMAL_JOBS_EQUAL_PILOT1_PROOF_PATH, validateNormalHeartFetterSinglePassiveThreeNormalJobsEqualPilot1Data,
+    ORDERED_FOUR_PASSIVE_EQUAL_PILOT1_PROOF_PATH, validateNormalHeartFetterOrderedFourPassiveEqualPilot1Data } =
+    await import('./validate-hero15-heart-fetter-raw-conditions.mjs');
+  const json = async p => JSON.parse(await readFile(`${root}/${p}`, 'utf8'));
+  const { internalNormalFinalJobRawConditions: internal, ...historical } = await json('canonical/hero-heart-fetter-raw-conditions.v1.json');
+  const allRecords=internal.records;
+  const relations=await json('canonical/hero-job-relations.v1.json');
+  const mobility=await json('canonical/hero-final-job-base-mobility.v1.json');
+  const before = count => ({...historical,records:[...historical.records,...allRecords.slice(0,count)]});
+  const input={internal:{...internal,records:allRecords.slice(976)},historical:before(976),
+    proof:await json(SINGLE_PASSIVE_THREE_NORMAL_JOBS_EQUAL_PILOT1_PROOF_PATH),relations,mobility};
+  validateNormalHeartFetterSinglePassiveThreeNormalJobsEqualPilot1Data(input);
+  assert.deepEqual(input.proof.claims.map(c=>[c.heroId,c.heartFetterLevel,c.normalFinalDisplayWitness.jobId,c.skillId]),[
+    [37,4,1205,70325],[37,4,1206,70326],[37,4,1207,70327],[37,7,1205,70328],[37,7,1206,70329],[37,7,1207,70330],
+  ]);
+  assert.deepEqual(input.proof.claims.map(c=>c.sourceProvenance.unlockSkillArrayIndex),[0,1,2,4,5,6]);
+
+  const prior={internal:{...internal,records:allRecords.slice(975,976)},historical:before(975),
+    proof:await json(ORDERED_FOUR_PASSIVE_EQUAL_PILOT1_PROOF_PATH),relations,mobility};
+  validateNormalHeartFetterOrderedFourPassiveEqualPilot1Data(prior);
+  assert.equal(prior.proof.claims[0].skillId,70621);
+
+  const claim=d=>d.proof.claims[0], where=d=>claim(d).sourceProvenance;
+  const sp = {...input.proof.claims[0],skillId:801861,passiveBuffIds:[801861],
+    conditions:[{conditionType:7,conditionParams:[1220]}],
+    sourceProvenance:{...input.proof.claims[0].sourceProvenance,unlockSkillArrayIndex:3,skillRecordIndex:20046,buffRecordIndices:[36376]},
+    normalFinalDisplayWitness:{connectionId:377,jobId:1220}};
+  const cases=[
+    ['SCHEMA','exact claim fields and population',d=>{d.proof.claims.pop();}],
+    ['SCHEMA','exact claim fields and population',d=>{d.proof.claims.push(sp);}],
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 37/4/70325',d=>{d.proof.claims[0]=sp;}],
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 37/4/70325',d=>{d.proof.claims[0]=d.proof.claims[1];}],
+    ['LOCATOR','physical source positions 37/4/70325',d=>{where(d).heroInfoRecordIndex=7;where(d).heroInformationRecordIndex=7;}],
+    ['LOCATOR','physical source positions 37/4/70325',d=>{where(d).unlockSkillArrayIndex=3;}],
+    ['PASSIVE','ordered passive Buff IDs 37/4/70325',d=>{claim(d).passiveBuffIds.push(70326);}],
+    ['CONDITION','literal Buff conditions 37/4/70325',d=>{claim(d).conditions[0].conditionParams=[1206];}],
+    ['RELATION','NORMAL final display witness 37/4/70325',d=>{d.mobility.records=d.mobility.records.filter(r=>r.heroId!==37||r.jobId!==1205);}],
+    ['RELATION','NORMAL final display witness 37/4/70325',d=>{d.relations.records=d.relations.records.filter(r=>r.heroId!==37||r.jobId!==1205);}],
+    ['RELATION','exact three NORMAL final mobility jobs for Hero37',d=>{d.mobility.records.push({heroId:37,jobId:1220,connectionId:377});}],
+    ['OWNER','duplicate historical claim 37/4/70325',d=>{d.historical.records.push(claim(d));}],
+    ['OWNER','Hero37 has no earlier raw-condition ownership',d=>{d.historical.records.push(sp);}],
+    ['OWNER','exact ordered internal claims',d=>{d.internal.records[0].provenance='evidence/source/bonds/heart-fetter-raw-conditions-normal-four-passive-ordered-equal-pilot1.v1.json#/claims/0';}],
+  ];
+  assert.equal(cases.length,14);
+  for (const [code,message,mutate] of cases) {
+    const d=structuredClone(input);
+    mutate(d);
+    const expected=`NORMAL Heart Fetter raw conditions [${code}]: ${message}`;
+    assert.throws(()=>validateNormalHeartFetterSinglePassiveThreeNormalJobsEqualPilot1Data(d),error=>error.message===expected);
+    console.log(expected);
+  }
+  console.log('NORMAL Heart Fetter single-passive three-job equal pilot1 focused negatives: PASS (14)');
 }
