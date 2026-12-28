@@ -27018,6 +27018,302 @@
         },
         "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
         "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-equal-pilot5.v1.json#/claims/10"
+      },
+      {
+        "heroId": 8,
+        "heartFetterId": 8,
+        "heartFetterLevel": 7,
+        "skillId": 70320,
+        "passiveBuffIds": [
+          70320,
+          9970320
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              706
+            ]
+          },
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              706
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 7,
+          "heroInformationRecordIndex": 7,
+          "heartFetterRecordIndex": 6,
+          "unlockSkillArrayIndex": 4,
+          "skillRecordIndex": 16511,
+          "buffRecordIndices": [
+            32752,
+            32753
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-two-passive-ordered-equal-pilot5.v1.json#/claims/0"
+      },
+      {
+        "heroId": 8,
+        "heartFetterId": 8,
+        "heartFetterLevel": 7,
+        "skillId": 70319,
+        "passiveBuffIds": [
+          70319,
+          9970319
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              810
+            ]
+          },
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              810
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 7,
+          "heroInformationRecordIndex": 7,
+          "heartFetterRecordIndex": 6,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 16510,
+          "buffRecordIndices": [
+            32750,
+            32751
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-two-passive-ordered-equal-pilot5.v1.json#/claims/1"
+      },
+      {
+        "heroId": 9,
+        "heartFetterId": 9,
+        "heartFetterLevel": 7,
+        "skillId": 70133,
+        "passiveBuffIds": [
+          70133,
+          9970133
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              903
+            ]
+          },
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              903
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 8,
+          "heroInformationRecordIndex": 8,
+          "heartFetterRecordIndex": 7,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 16324,
+          "buffRecordIndices": [
+            32556,
+            32557
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-two-passive-ordered-equal-pilot5.v1.json#/claims/2"
+      },
+      {
+        "heroId": 9,
+        "heartFetterId": 9,
+        "heartFetterLevel": 7,
+        "skillId": 70134,
+        "passiveBuffIds": [
+          70134,
+          9970134
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1003
+            ]
+          },
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1003
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 8,
+          "heroInformationRecordIndex": 8,
+          "heartFetterRecordIndex": 7,
+          "unlockSkillArrayIndex": 4,
+          "skillRecordIndex": 16325,
+          "buffRecordIndices": [
+            32558,
+            32559
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-two-passive-ordered-equal-pilot5.v1.json#/claims/3"
+      },
+      {
+        "heroId": 20,
+        "heartFetterId": 20,
+        "heartFetterLevel": 7,
+        "skillId": 70623,
+        "passiveBuffIds": [
+          70623,
+          9970623
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              305
+            ]
+          },
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              305
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 19,
+          "heroInformationRecordIndex": 19,
+          "heartFetterRecordIndex": 18,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 16814,
+          "buffRecordIndices": [
+            33066,
+            33067
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-two-passive-ordered-equal-pilot5.v1.json#/claims/4"
+      },
+      {
+        "heroId": 28,
+        "heartFetterId": 28,
+        "heartFetterLevel": 7,
+        "skillId": 70415,
+        "passiveBuffIds": [
+          70415,
+          9970415
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1007
+            ]
+          },
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1007
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 27,
+          "heroInformationRecordIndex": 27,
+          "heartFetterRecordIndex": 26,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 16606,
+          "buffRecordIndices": [
+            32848,
+            32849
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-two-passive-ordered-equal-pilot5.v1.json#/claims/5"
+      },
+      {
+        "heroId": 28,
+        "heartFetterId": 28,
+        "heartFetterLevel": 7,
+        "skillId": 70416,
+        "passiveBuffIds": [
+          70416,
+          9970416
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1104
+            ]
+          },
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1104
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 27,
+          "heroInformationRecordIndex": 27,
+          "heartFetterRecordIndex": 26,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 16607,
+          "buffRecordIndices": [
+            32850,
+            32851
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-two-passive-ordered-equal-pilot5.v1.json#/claims/6"
+      },
+      {
+        "heroId": 29,
+        "heartFetterId": 29,
+        "heartFetterLevel": 7,
+        "skillId": 70420,
+        "passiveBuffIds": [
+          70420,
+          9970420
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              352
+            ]
+          },
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              352
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 28,
+          "heroInformationRecordIndex": 28,
+          "heartFetterRecordIndex": 27,
+          "unlockSkillArrayIndex": 4,
+          "skillRecordIndex": 16611,
+          "buffRecordIndices": [
+            32855,
+            32856
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-two-passive-ordered-equal-pilot5.v1.json#/claims/7"
       }
     ]
   }

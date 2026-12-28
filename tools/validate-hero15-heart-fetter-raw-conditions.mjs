@@ -131,7 +131,11 @@ export function validateNormalHeartFetterMixedRowEqualPilot5Data(input) {
   return validateNormalRawBatch(input, mixedRowEqualPilot5Rows, MIXED_ROW_EQUAL_PILOT5_PROOF_PATH);
 }
 
-function validateNormalRawBatch({ proof, internal, historical, relations, mobility }, rows, proofPath) {
+export function validateNormalHeartFetterOrderedTwoPassiveEqualPilot5Data(input) {
+  return validateNormalRawBatch(input, orderedTwoPassiveEqualPilot5Rows, ORDERED_TWO_PASSIVE_EQUAL_PILOT5_PROOF_PATH, true);
+}
+
+function validateNormalRawBatch({ proof, internal, historical, relations, mobility }, rows, proofPath, orderedTwoPassive = false) {
   rawCheck(rawKeys(proof, ['schemaVersion','conditionType7Meaning','source','claims'])
     && proof.schemaVersion === 1 && Array.isArray(proof.claims), 'SCHEMA', 'proof shape');
   rawCheck(proof.conditionType7Meaning === 'MANUAL_REVIEW'
@@ -142,25 +146,29 @@ function validateNormalRawBatch({ proof, internal, historical, relations, mobili
     rawKeys(row, ['heroId','heartFetterId','heartFetterLevel','skillId','passiveBuffIds','conditions','sourceProvenance','normalFinalDisplayWitness'])),
   'SCHEMA', 'exact claim fields and population');
   const existing = new Set(historical.records.map(r => `${r.heroId}/${r.heartFetterLevel}/${r.skillId}`));
-  const expected = rows.map(([h,level,job,skill,si,bi,slot,info,fetter,connectionId,heroIndex = info], i) => {
+  const expected = rows.map(([h,level,job,skill,si,bi,slot,info,fetter,connectionId,heroIndex = info,orderedBuffIds], i) => {
     const row = proof.claims[i];
     const key = `${h}/${level}/${skill}`;
     rawCheck(!existing.has(key), 'OWNER', `duplicate historical claim ${key}`);
     rawCheck(row.heroId === h && row.heartFetterId === h && row.heartFetterLevel === level && row.skillId === skill,
       'SCOPE', `ordered NORMAL Lv4/Lv7 claim ${key}`);
     const sourceProvenance = { heroInfoRecordIndex:heroIndex, heroInformationRecordIndex:info, heartFetterRecordIndex:fetter,
-      unlockSkillArrayIndex:slot, skillRecordIndex:si, buffRecordIndices:[bi] };
+      unlockSkillArrayIndex:slot, skillRecordIndex:si, buffRecordIndices:orderedTwoPassive ? bi : [bi] };
     rawCheck(JSON.stringify(row.sourceProvenance) === JSON.stringify(sourceProvenance),
       'LOCATOR', `physical source positions ${key}`);
-    rawCheck(Array.isArray(row.passiveBuffIds) && row.passiveBuffIds.length === 1 && row.passiveBuffIds[0] === skill,
+    const passiveBuffIds = orderedTwoPassive ? orderedBuffIds : [skill];
+    rawCheck(Array.isArray(row.passiveBuffIds) && (orderedTwoPassive
+      ? row.passiveBuffIds.length === 2 && row.passiveBuffIds[0] === skill
+        && row.passiveBuffIds[0] !== row.passiveBuffIds[1] && row.passiveBuffIds[1] === passiveBuffIds[1]
+      : row.passiveBuffIds.length === 1 && row.passiveBuffIds[0] === skill),
       'PASSIVE', `ordered passive Buff IDs ${key}`);
-    const conditions = [{ conditionType:7, conditionParams:[job] }];
+    const conditions = passiveBuffIds.map(() => ({ conditionType:7, conditionParams:[job] }));
     rawCheck(JSON.stringify(row.conditions) === JSON.stringify(conditions), 'CONDITION', `literal Buff conditions ${key}`);
     rawCheck(JSON.stringify(row.normalFinalDisplayWitness) === JSON.stringify({connectionId,jobId:job})
       && relations.records.filter(r => r.heroId === h && r.jobId === job).length === 1
       && mobility.records.filter(r => r.heroId === h && r.jobId === job && r.connectionId === connectionId).length === 1,
     'RELATION', `NORMAL final display witness ${key}`);
-    return {heroId:h,heartFetterId:h,heartFetterLevel:level,skillId:skill,passiveBuffIds:[skill],conditions,sourceProvenance,
+    return {heroId:h,heartFetterId:h,heartFetterLevel:level,skillId:skill,passiveBuffIds,conditions,sourceProvenance,
       sourceField:'ConfigDataBuffInfo.ConditionType+ConditionParam',provenance:`${proofPath}#/claims/${i}`};
   });
   rawCheck(rawKeys(internal, ['schemaVersion','conditionType7Meaning','records']) && internal.schemaVersion === 1
@@ -1119,6 +1127,20 @@ const mixedRowEqualPilot5Rows = [
 const mixedRowEqualPilot5ProofSha256 = "575f671c39eeb7132dba71eb9c81ad7ed639e1aee7bc77a47f286e2c3db49fd4";
 const mixedRowEqualPilot5OwnerSha256 = "7497f7311f6e9adc3faa95399f984cc1b6b05d8e791967f3e0a9f99374580f00";
 
+export const ORDERED_TWO_PASSIVE_EQUAL_PILOT5_PROOF_PATH = "evidence/source/bonds/heart-fetter-raw-conditions-normal-two-passive-ordered-equal-pilot5.v1.json";
+const orderedTwoPassiveEqualPilot5Rows = [
+  [8, 7, 706, 70320, 16511, [32752, 32753], 4, 7, 6, 85, 7, [70320, 9970320]],
+  [8, 7, 810, 70319, 16510, [32750, 32751], 3, 7, 6, 84, 7, [70319, 9970319]],
+  [9, 7, 903, 70133, 16324, [32556, 32557], 3, 8, 7, 94, 8, [70133, 9970133]],
+  [9, 7, 1003, 70134, 16325, [32558, 32559], 4, 8, 7, 95, 8, [70134, 9970134]],
+  [20, 7, 305, 70623, 16814, [33066, 33067], 2, 19, 18, 204, 19, [70623, 9970623]],
+  [28, 7, 1007, 70415, 16606, [32848, 32849], 2, 27, 26, 285, 27, [70415, 9970415]],
+  [28, 7, 1104, 70416, 16607, [32850, 32851], 3, 27, 26, 284, 27, [70416, 9970416]],
+  [29, 7, 352, 70420, 16611, [32855, 32856], 4, 28, 27, 295, 28, [70420, 9970420]],
+];
+const orderedTwoPassiveEqualPilot5ProofSha256 = "3bdff330dadc06e99e3f558c199683e0a7e397b0011ec147e4db1b9924b9d0a1";
+const orderedTwoPassiveEqualPilot5OwnerSha256 = "ed05ec3e63837855954455f3f3210f5b7792bed13d7cf048046948c9a1600ae1";
+
 export async function validateHero15HeartFetterRawConditions(root=process.cwd()) {
   const read = async p=>lianaFetterInput(p, JSON.parse(await readFile(resolve(root,p),'utf8')), root);
   const canonicalBytes = await readFile(resolve(root, CANONICAL_PATH));
@@ -1227,9 +1249,21 @@ export async function validateHero15HeartFetterRawConditions(root=process.cwd())
   });
   const priorWithFirst26 = { ...historical, records: [...historical.records, ...allRecords.slice(0, 913)] };
   validateNormalHeartFetterMixedRowEqualPilot5Data({ proof: JSON.parse(equalBytes),
-    internal: { ...internal, records: allRecords.slice(913) }, historical: priorWithFirst26, relations, mobility });
-  rawCheck(hash(equalBytes) === mixedRowEqualPilot5ProofSha256 && hash(canonicalBytes) === mixedRowEqualPilot5OwnerSha256,
+    internal: { ...internal, records: allRecords.slice(913, 924) }, historical: priorWithFirst26, relations, mobility });
+  const mixedEqualPilotDocument = { ...historical, internalNormalFinalJobRawConditions: { ...internal, records: allRecords.slice(0, 924) } };
+  rawCheck(hash(equalBytes) === mixedRowEqualPilot5ProofSha256
+    && hash(JSON.stringify(mixedEqualPilotDocument, null, 2) + '\n') === mixedRowEqualPilot5OwnerSha256,
     'BYTES', 'NORMAL mixed row equal pilot5 proof and owner pins');
+  const twoPassiveBytes = await readFile(resolve(root, ORDERED_TWO_PASSIVE_EQUAL_PILOT5_PROOF_PATH)).catch(error => {
+    if (error.code === 'ENOENT') rawCheck(false, 'LOAD', 'NORMAL ordered two-passive equal pilot5 proof missing');
+    throw error;
+  });
+  const priorWithEqualPilot = { ...historical, records: [...historical.records, ...allRecords.slice(0, 924)] };
+  validateNormalHeartFetterOrderedTwoPassiveEqualPilot5Data({ proof: JSON.parse(twoPassiveBytes),
+    internal: { ...internal, records: allRecords.slice(924) }, historical: priorWithEqualPilot, relations, mobility });
+  rawCheck(hash(twoPassiveBytes) === orderedTwoPassiveEqualPilot5ProofSha256 && hash(canonicalBytes) === orderedTwoPassiveEqualPilot5OwnerSha256,
+    'BYTES', 'NORMAL ordered two-passive equal pilot5 proof and owner pins');
+  process.stdout.write('NORMAL Heart Fetter ordered two-passive equal pilot5 raw conditions: PASS (5 Heroes; 8 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter mixed row equal pilot5 raw conditions: PASS (5 Heroes; 11 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter mixed row first26 raw conditions: PASS (26 Heroes; 68 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter mixed row pilot5 raw conditions: PASS (5 Heroes; 13 claims; MANUAL_REVIEW)\n');
