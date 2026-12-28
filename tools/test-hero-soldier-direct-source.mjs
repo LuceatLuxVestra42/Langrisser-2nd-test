@@ -1,4 +1,4 @@
-import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations } from './validate-hero-soldier-relations.mjs';
+import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations, rank3DirectPilotPath, validateRank3DirectPilot } from './validate-hero-soldier-relations.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -479,6 +479,46 @@ try {
     semantics.edgeSourceKinds.SP_SOLDIER_INHERIT.allowedParentKinds = ['BASE_SOLDIER_HERO'];
   });
   restores.push(restore); expectFailure(primaryValidator, 'source-semantics inheritance eligibility mutation', /SP inheritance\/support semantics drift/); await restore(); restores.pop();
+
+  const pilotProof = await readDocument(rank3DirectPilotPath);
+  const pilotKeys = new Set(pilotProof.records.map(({claim}) => claim.heroId + ':' + claim.soldierId));
+  const pilotInput = {
+    records: inputs.records.filter(row => pilotKeys.has(row.heroId + ':' + row.soldierId)),
+    evidence: pilotProof,
+    heroIds: new Set(inputs.heroes.map(row => row.heroId)),
+    variants: new Map(inputs.identities.map(row => [row.id,row.variant])),
+    names: inputs.names,
+    publicIds: new Set((await readDocument('docs/decisions/hero-index-publication.v1.json')).approvedScope.detailHeroIds),
+  };
+  const verifyPilot = p => validateRank3DirectPilot(p.records, p.evidence, p.heroIds, p.variants, p.names, p.publicIds);
+  assert.equal(verifyPilot(pilotInput).length, 62);
+  for (const [mutate, diagnostic] of [
+    [p => p.evidence.records.pop(), /Rank3 pilot claim population/],
+    [p => p.records.pop(), /Rank3 pilot canonical population/],
+    [p => p.records[1] = structuredClone(p.records[0]), /Rank3 pilot canonical pair\/provenance 17:610/],
+    [p => p.evidence.records[0].rawFields.Rank = 2, /Rank3 pilot original Rank\/element 17:203/],
+    [p => p.evidence.records[0].rawFields.ID = 610, /Rank3 pilot original Rank\/element 17:203/],
+    [p => p.evidence.records[0].rawFields.GetSoldierHeros_ID[10] = 21, /Rank3 pilot original Rank\/element 17:203/],
+    [p => p.evidence.records[0].claim.fieldLocator = '/28/GetSoldierHeros_ID/3', /Rank3 pilot physical locator 17:203/],
+    [p => p.evidence.records[0].recordLocator = '/130', /Rank3 pilot physical locator 17:203/],
+    [p => p.variants.set(203, 'SP'), /Rank3 pilot identity 17:203/],
+    [p => p.heroIds.delete(17), /Rank3 pilot identity 17:203/],
+    [p => p.publicIds.add(17), /Rank3 pilot public Hero 17/],
+    [p => p.names = p.names.filter(r => r.soldierId !== 203), /Rank3 pilot localization 17:203/],
+    [p => p.records[0].provenance[0].sourceClass = 'INHERITED', /Rank3 pilot canonical pair\/provenance 17:203/],
+  ]) {
+    const fixture = structuredClone(pilotInput);
+    mutate(fixture);
+    assert.throws(() => verifyPilot(fixture), diagnostic);
+  }
+  let pilotRestore = await editJson(rank3DirectPilotPath, doc => { doc.records.pop(); });
+  restores.push(pilotRestore);
+  expectFailure(primaryValidator, 'Rank3 pilot evidence byte drift', /Rank3 pilot evidence SHA-256 mismatch/);
+  const earlierRestore = await editJson(canonicalPath, doc => { delete doc.records[0].evidenceClass; });
+  restores.push(earlierRestore);
+  expectFailure(primaryValidator, 'prior canonical guard before damaged pilot evidence', /canonical Hero-Soldier 1:210 has unexpected or missing fields/);
+  await earlierRestore(); restores.pop();
+  await pilotRestore(); restores.pop();
 
   expectFailure(primaryValidator, 'validator argument misuse', /Usage: node tools\/validate-hero-soldier-relations\.mjs/, 'sync', '--apply');
 
