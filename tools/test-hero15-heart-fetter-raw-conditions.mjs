@@ -336,7 +336,7 @@ console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases
   const json = async p => JSON.parse(await readFile(`${root}/${p}`, 'utf8'));
   const { internalNormalFinalJobRawConditions: internal, ...historical } = await json('canonical/hero-heart-fetter-raw-conditions.v1.json');
   historical.records = [...historical.records, ...internal.records.slice(0, 845)];
-  internal.records = internal.records.slice(845);
+  internal.records = internal.records.slice(845, 913);
   const input = { internal, historical, proof:await json(MIXED_ROW_FIRST26_PROOF_PATH),
     relations:await json('canonical/hero-job-relations.v1.json'), mobility:await json('canonical/hero-final-job-base-mobility.v1.json') };
   validateNormalHeartFetterMixedRowFirst26Data(input);
@@ -376,4 +376,56 @@ console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases
     console.log(expected);
   }
   console.log('NORMAL Heart Fetter mixed row first26 focused negatives: PASS (16)');
+}
+
+{
+  const { MIXED_ROW_EQUAL_PILOT5_PROOF_PATH, validateNormalHeartFetterMixedRowEqualPilot5Data } =
+    await import('./validate-hero15-heart-fetter-raw-conditions.mjs');
+  const json = async p => JSON.parse(await readFile(`${root}/${p}`, 'utf8'));
+  const { internalNormalFinalJobRawConditions: internal, ...historical } = await json('canonical/hero-heart-fetter-raw-conditions.v1.json');
+  historical.records = [...historical.records, ...internal.records.slice(0, 913)];
+  internal.records = internal.records.slice(913);
+  const input = { internal, historical, proof:await json(MIXED_ROW_EQUAL_PILOT5_PROOF_PATH),
+    relations:await json('canonical/hero-job-relations.v1.json'), mobility:await json('canonical/hero-final-job-base-mobility.v1.json') };
+  validateNormalHeartFetterMixedRowEqualPilot5Data(input);
+  const cases = [
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 8/4/70318', d => { d.proof.claims[0].heroId=3; }],
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 8/4/70318', d => { d.proof.claims[0].heartFetterLevel=10; }],
+    ['LOCATOR','physical source positions 8/4/70318', d => { d.proof.claims[0].sourceProvenance.heroInformationRecordIndex=8; }],
+    ['LOCATOR','physical source positions 8/4/70318', d => {
+      const p=d.proof.claims[0].sourceProvenance;
+      p.heroInfoRecordIndex=8; p.heroInformationRecordIndex=8;
+    }],
+    ['LOCATOR','physical source positions 8/4/70318', d => {
+      const rows=d.proof.claims;
+      [rows[0].sourceProvenance, rows[2].sourceProvenance]=[rows[2].sourceProvenance,rows[0].sourceProvenance];
+    }],
+    ['LOCATOR','physical source positions 8/4/70318', d => { d.proof.claims[0].sourceProvenance.unlockSkillArrayIndex++; }],
+    ['LOCATOR','physical source positions 8/4/70318', d => { d.proof.claims[0].sourceProvenance.buffRecordIndices=[32752]; }],
+    ['SCHEMA','exact claim fields and population', d => {
+      d.proof.claims.push({ ...d.proof.claims[0], skillId:70320, passiveBuffIds:[70320, 9970320] });
+    }],
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 8/4/70318', d => {
+      d.proof.claims[0].skillId=70320; d.proof.claims[0].passiveBuffIds=[70320, 9970320];
+    }],
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 8/4/70318', d => { d.proof.claims[0]=structuredClone(d.proof.claims[1]); }],
+    ['CONDITION','literal Buff conditions 8/4/70318', d => { d.proof.claims[0].conditions[0].conditionParams=[810]; }],
+    ['PASSIVE','ordered passive Buff IDs 8/4/70318', d => { d.proof.claims[0].passiveBuffIds.push(70318); }],
+    ['CONDITION','literal Buff conditions 8/4/70318', d => { d.proof.claims[0].conditions[0].conditionParams=706; }],
+    ['RELATION','NORMAL final display witness 8/4/70318', d => {
+      d.mobility.records=d.mobility.records.filter(r=>r.heroId!==8||r.jobId!==706);
+    }],
+    ['OWNER','duplicate historical claim 8/4/70318', d => { d.historical.records.push(d.proof.claims[0]); }],
+    ['OWNER','exact ordered internal claims', d => { d.internal.records[0].provenance='wrong'; }],
+    ['SEMANTIC','MANUAL_REVIEW raw fields only', d => { d.internal.records[0].jobRestricted=true; }],
+  ];
+  assert.equal(cases.length, 17);
+  for (const [code,message,mutate] of cases) {
+    const d=structuredClone(input);
+    mutate(d);
+    const expected=`NORMAL Heart Fetter raw conditions [${code}]: ${message}`;
+    assert.throws(()=>validateNormalHeartFetterMixedRowEqualPilot5Data(d),error=>error.message===expected);
+    console.log(expected);
+  }
+  console.log('NORMAL Heart Fetter mixed row equal pilot5 focused negatives: PASS (17)');
 }
