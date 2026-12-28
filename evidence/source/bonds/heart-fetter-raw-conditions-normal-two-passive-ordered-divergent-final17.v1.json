@@ -1,0 +1,940 @@
+{
+  "schemaVersion": 1,
+  "conditionType7Meaning": "MANUAL_REVIEW",
+  "source": {
+    "HeroInfo": {
+      "path": "data/configdata/ConfigDataHeroInfo.json",
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "bytes": 16894185,
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b",
+      "gitBlob": "728daab3370f0c7779449663ea02e638677944d4"
+    },
+    "HeroInformationInfo": {
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataHeroInformationInfo.json",
+      "bytes": 313302,
+      "sha256": "ee9f81f161f79939e771b16db97329bfaa45872edad0ecbf9dd9285587ebad7e",
+      "gitBlob": "49aef6be8ea1a65d5725c16a05dab94fffa73f92"
+    },
+    "HeroHeartFetterInfo": {
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataHeroHeartFetterInfo.json",
+      "bytes": 813547,
+      "sha256": "7a150f7fd0658ffc9b05d68b8131a677290ab67710f97a22c4e4c4d78ea42b8a",
+      "gitBlob": "be61dd6fb14662d70335e833c4c857dda5105f74"
+    },
+    "SkillInfo": {
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataSkillInfo.json",
+      "bytes": 20948140,
+      "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+      "gitBlob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19"
+    },
+    "BuffInfo": {
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataBuffInfo.json",
+      "bytes": 31986726,
+      "sha256": "ce84692846e4306dc15270ad959d9a258b5e599df5aaef352bc35992f5095225",
+      "gitBlob": "bc7d5c7e5b4ac68b5192955a76cd21b810f36982"
+    }
+  },
+  "claims": [
+    {
+      "heroId": 106,
+      "heartFetterId": 106,
+      "heartFetterLevel": 7,
+      "skillId": 971940,
+      "passiveBuffIds": [
+        971940,
+        99971940
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            1046
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            1046
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 103,
+        "heroInformationRecordIndex": 106,
+        "heartFetterRecordIndex": 104,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 18131,
+        "buffRecordIndices": [
+          34426,
+          34427
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 1064,
+        "jobId": 1046
+      }
+    },
+    {
+      "heroId": 123,
+      "heartFetterId": 123,
+      "heartFetterLevel": 7,
+      "skillId": 971712,
+      "passiveBuffIds": [
+        971712,
+        99971712
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            306
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            306
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 118,
+        "heroInformationRecordIndex": 124,
+        "heartFetterRecordIndex": 121,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 17903,
+        "buffRecordIndices": [
+          34192,
+          34193
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 1235,
+        "jobId": 306
+      }
+    },
+    {
+      "heroId": 125,
+      "heartFetterId": 125,
+      "heartFetterLevel": 7,
+      "skillId": 971442,
+      "passiveBuffIds": [
+        971442,
+        99971442
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            835
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            835
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 120,
+        "heroInformationRecordIndex": 126,
+        "heartFetterRecordIndex": 123,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 17633,
+        "buffRecordIndices": [
+          33913,
+          33914
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 1255,
+        "jobId": 835
+      }
+    },
+    {
+      "heroId": 125,
+      "heartFetterId": 125,
+      "heartFetterLevel": 7,
+      "skillId": 971441,
+      "passiveBuffIds": [
+        971441,
+        99971441
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            1028
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            1028
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 120,
+        "heroInformationRecordIndex": 126,
+        "heartFetterRecordIndex": 123,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 17632,
+        "buffRecordIndices": [
+          33911,
+          33912
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 1254,
+        "jobId": 1028
+      }
+    },
+    {
+      "heroId": 99165,
+      "heartFetterId": 99165,
+      "heartFetterLevel": 7,
+      "skillId": 800079,
+      "passiveBuffIds": [
+        800079,
+        99800079
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            746
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            746
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 147,
+        "heroInformationRecordIndex": 166,
+        "heartFetterRecordIndex": 163,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 18264,
+        "buffRecordIndices": [
+          34568,
+          34569
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 991653,
+        "jobId": 746
+      }
+    },
+    {
+      "heroId": 99173,
+      "heartFetterId": 99173,
+      "heartFetterLevel": 7,
+      "skillId": 800223,
+      "passiveBuffIds": [
+        800223,
+        99800223
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            254
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            254
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 155,
+        "heroInformationRecordIndex": 174,
+        "heartFetterRecordIndex": 171,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 18408,
+        "buffRecordIndices": [
+          34713,
+          34714
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 991733,
+        "jobId": 254
+      }
+    },
+    {
+      "heroId": 99173,
+      "heartFetterId": 99173,
+      "heartFetterLevel": 7,
+      "skillId": 800224,
+      "passiveBuffIds": [
+        800224,
+        99800224
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            868
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            868
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 155,
+        "heroInformationRecordIndex": 174,
+        "heartFetterRecordIndex": 171,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 18409,
+        "buffRecordIndices": [
+          34715,
+          34716
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 991734,
+        "jobId": 868
+      }
+    },
+    {
+      "heroId": 99185,
+      "heartFetterId": 99185,
+      "heartFetterLevel": 7,
+      "skillId": 800434,
+      "passiveBuffIds": [
+        800434,
+        99800434
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            751
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            751
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 167,
+        "heroInformationRecordIndex": 186,
+        "heartFetterRecordIndex": 183,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 18619,
+        "buffRecordIndices": [
+          34927,
+          34928
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 991854,
+        "jobId": 751
+      }
+    },
+    {
+      "heroId": 99185,
+      "heartFetterId": 99185,
+      "heartFetterLevel": 7,
+      "skillId": 800433,
+      "passiveBuffIds": [
+        800433,
+        99800433
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            808
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            808
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 167,
+        "heroInformationRecordIndex": 186,
+        "heartFetterRecordIndex": 183,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 18618,
+        "buffRecordIndices": [
+          34925,
+          34926
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 991853,
+        "jobId": 808
+      }
+    },
+    {
+      "heroId": 99186,
+      "heartFetterId": 99186,
+      "heartFetterLevel": 7,
+      "skillId": 800463,
+      "passiveBuffIds": [
+        800463,
+        99800463
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            261
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            261
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 168,
+        "heroInformationRecordIndex": 187,
+        "heartFetterRecordIndex": 184,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 18648,
+        "buffRecordIndices": [
+          34957,
+          34958
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 991863,
+        "jobId": 261
+      }
+    },
+    {
+      "heroId": 99186,
+      "heartFetterId": 99186,
+      "heartFetterLevel": 7,
+      "skillId": 800464,
+      "passiveBuffIds": [
+        800464,
+        99800464
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            1060
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            1060
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 168,
+        "heroInformationRecordIndex": 187,
+        "heartFetterRecordIndex": 184,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 18649,
+        "buffRecordIndices": [
+          34959,
+          34960
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 991864,
+        "jobId": 1060
+      }
+    },
+    {
+      "heroId": 99197,
+      "heartFetterId": 99197,
+      "heartFetterLevel": 7,
+      "skillId": 800617,
+      "passiveBuffIds": [
+        800617,
+        99800617
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            760
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            760
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 179,
+        "heroInformationRecordIndex": 198,
+        "heartFetterRecordIndex": 195,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 18802,
+        "buffRecordIndices": [
+          35113,
+          35114
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 991973,
+        "jobId": 760
+      }
+    },
+    {
+      "heroId": 99199,
+      "heartFetterId": 99199,
+      "heartFetterLevel": 7,
+      "skillId": 800637,
+      "passiveBuffIds": [
+        800637,
+        99800637
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            763
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            763
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 181,
+        "heroInformationRecordIndex": 200,
+        "heartFetterRecordIndex": 197,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 18822,
+        "buffRecordIndices": [
+          35134,
+          35135
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 991993,
+        "jobId": 763
+      }
+    },
+    {
+      "heroId": 99203,
+      "heartFetterId": 99203,
+      "heartFetterLevel": 7,
+      "skillId": 800703,
+      "passiveBuffIds": [
+        800703,
+        99800703
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            512
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            512
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 185,
+        "heroInformationRecordIndex": 204,
+        "heartFetterRecordIndex": 201,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 18888,
+        "buffRecordIndices": [
+          35201,
+          35202
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 992033,
+        "jobId": 512
+      }
+    },
+    {
+      "heroId": 99203,
+      "heartFetterId": 99203,
+      "heartFetterLevel": 7,
+      "skillId": 800704,
+      "passiveBuffIds": [
+        800704,
+        99800704
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            514
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            514
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 185,
+        "heroInformationRecordIndex": 204,
+        "heartFetterRecordIndex": 201,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 18889,
+        "buffRecordIndices": [
+          35203,
+          35204
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 992034,
+        "jobId": 514
+      }
+    },
+    {
+      "heroId": 99208,
+      "heartFetterId": 99208,
+      "heartFetterLevel": 7,
+      "skillId": 800763,
+      "passiveBuffIds": [
+        800763,
+        99800763
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            117
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            117
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 190,
+        "heroInformationRecordIndex": 209,
+        "heartFetterRecordIndex": 206,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 18948,
+        "buffRecordIndices": [
+          35263,
+          35264
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 992083,
+        "jobId": 117
+      }
+    },
+    {
+      "heroId": 99213,
+      "heartFetterId": 99213,
+      "heartFetterLevel": 7,
+      "skillId": 800835,
+      "passiveBuffIds": [
+        800835,
+        99800835
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            214
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            214
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 195,
+        "heroInformationRecordIndex": 214,
+        "heartFetterRecordIndex": 211,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 19020,
+        "buffRecordIndices": [
+          35336,
+          35337
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 992133,
+        "jobId": 214
+      }
+    },
+    {
+      "heroId": 99229,
+      "heartFetterId": 99229,
+      "heartFetterLevel": 7,
+      "skillId": 801058,
+      "passiveBuffIds": [
+        801058,
+        99801058
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            896
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            896
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 211,
+        "heroInformationRecordIndex": 231,
+        "heartFetterRecordIndex": 227,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 19243,
+        "buffRecordIndices": [
+          35560,
+          35561
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 992294,
+        "jobId": 896
+      }
+    },
+    {
+      "heroId": 99231,
+      "heartFetterId": 99231,
+      "heartFetterLevel": 7,
+      "skillId": 801086,
+      "passiveBuffIds": [
+        801086,
+        99801086
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            779
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            779
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 213,
+        "heroInformationRecordIndex": 233,
+        "heartFetterRecordIndex": 229,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 19271,
+        "buffRecordIndices": [
+          35589,
+          35590
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 992314,
+        "jobId": 779
+      }
+    },
+    {
+      "heroId": 99244,
+      "heartFetterId": 99244,
+      "heartFetterLevel": 7,
+      "skillId": 801277,
+      "passiveBuffIds": [
+        801277,
+        99801277
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            789
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            789
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 226,
+        "heroInformationRecordIndex": 246,
+        "heartFetterRecordIndex": 242,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 19462,
+        "buffRecordIndices": [
+          35785,
+          35786
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 992443,
+        "jobId": 789
+      }
+    },
+    {
+      "heroId": 99244,
+      "heartFetterId": 99244,
+      "heartFetterLevel": 7,
+      "skillId": 801278,
+      "passiveBuffIds": [
+        801278,
+        99801278
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            1083
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            1083
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 226,
+        "heroInformationRecordIndex": 246,
+        "heartFetterRecordIndex": 242,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 19463,
+        "buffRecordIndices": [
+          35787,
+          35788
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 992444,
+        "jobId": 1083
+      }
+    },
+    {
+      "heroId": 99254,
+      "heartFetterId": 99254,
+      "heartFetterLevel": 7,
+      "skillId": 801417,
+      "passiveBuffIds": [
+        801417,
+        99801417
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            440
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            440
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 236,
+        "heroInformationRecordIndex": 257,
+        "heartFetterRecordIndex": 252,
+        "unlockSkillArrayIndex": 2,
+        "skillRecordIndex": 19602,
+        "buffRecordIndices": [
+          35927,
+          35928
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 992543,
+        "jobId": 440
+      }
+    },
+    {
+      "heroId": 99271,
+      "heartFetterId": 99271,
+      "heartFetterLevel": 7,
+      "skillId": 801648,
+      "passiveBuffIds": [
+        801648,
+        99801648
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            20821
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            20821
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 253,
+        "heroInformationRecordIndex": 274,
+        "heartFetterRecordIndex": 269,
+        "unlockSkillArrayIndex": 3,
+        "skillRecordIndex": 19833,
+        "buffRecordIndices": [
+          36160,
+          36161
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 992714,
+        "jobId": 20821
+      }
+    }
+  ]
+}

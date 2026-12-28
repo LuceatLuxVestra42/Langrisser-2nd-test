@@ -139,6 +139,10 @@ export function validateNormalHeartFetterOrderedTwoPassiveDivergentPilot5Data(in
   return validateNormalRawBatch(input, orderedTwoPassiveDivergentPilot5Rows, ORDERED_TWO_PASSIVE_DIVERGENT_PILOT5_PROOF_PATH, true);
 }
 
+export function validateNormalHeartFetterOrderedTwoPassiveDivergentFinal17Data(input) {
+  return validateNormalRawBatch(input, orderedTwoPassiveDivergentFinal17Rows, ORDERED_TWO_PASSIVE_DIVERGENT_FINAL17_PROOF_PATH, true);
+}
+
 function validateNormalRawBatch({ proof, internal, historical, relations, mobility }, rows, proofPath, orderedTwoPassive = false) {
   rawCheck(rawKeys(proof, ['schemaVersion','conditionType7Meaning','source','claims'])
     && proof.schemaVersion === 1 && Array.isArray(proof.claims), 'SCHEMA', 'proof shape');
@@ -1157,6 +1161,35 @@ const orderedTwoPassiveDivergentPilot5Rows = [
 const orderedTwoPassiveDivergentPilot5ProofSha256 = "3cbab80a4ed6d5cc2dee7139247d33d5e0cad296370248a7900d666d532c1e9c";
 const orderedTwoPassiveDivergentPilot5OwnerSha256 = "a8645901f59b8b8c94ea5f36e2662eaf37be4919e296bc768e0f5c647bf9bfb9";
 
+export const ORDERED_TWO_PASSIVE_DIVERGENT_FINAL17_PROOF_PATH = "evidence/source/bonds/heart-fetter-raw-conditions-normal-two-passive-ordered-divergent-final17.v1.json";
+const orderedTwoPassiveDivergentFinal17Rows = [
+  [106, 7, 1046, 971940, 18131, [34426, 34427], 3, 106, 104, 1064, 103, [971940, 99971940]],
+  [123, 7, 306, 971712, 17903, [34192, 34193], 3, 124, 121, 1235, 118, [971712, 99971712]],
+  [125, 7, 835, 971442, 17633, [33913, 33914], 3, 126, 123, 1255, 120, [971442, 99971442]],
+  [125, 7, 1028, 971441, 17632, [33911, 33912], 2, 126, 123, 1254, 120, [971441, 99971441]],
+  [99165, 7, 746, 800079, 18264, [34568, 34569], 2, 166, 163, 991653, 147, [800079, 99800079]],
+  [99173, 7, 254, 800223, 18408, [34713, 34714], 2, 174, 171, 991733, 155, [800223, 99800223]],
+  [99173, 7, 868, 800224, 18409, [34715, 34716], 3, 174, 171, 991734, 155, [800224, 99800224]],
+  [99185, 7, 751, 800434, 18619, [34927, 34928], 3, 186, 183, 991854, 167, [800434, 99800434]],
+  [99185, 7, 808, 800433, 18618, [34925, 34926], 2, 186, 183, 991853, 167, [800433, 99800433]],
+  [99186, 7, 261, 800463, 18648, [34957, 34958], 2, 187, 184, 991863, 168, [800463, 99800463]],
+  [99186, 7, 1060, 800464, 18649, [34959, 34960], 3, 187, 184, 991864, 168, [800464, 99800464]],
+  [99197, 7, 760, 800617, 18802, [35113, 35114], 2, 198, 195, 991973, 179, [800617, 99800617]],
+  [99199, 7, 763, 800637, 18822, [35134, 35135], 2, 200, 197, 991993, 181, [800637, 99800637]],
+  [99203, 7, 512, 800703, 18888, [35201, 35202], 2, 204, 201, 992033, 185, [800703, 99800703]],
+  [99203, 7, 514, 800704, 18889, [35203, 35204], 3, 204, 201, 992034, 185, [800704, 99800704]],
+  [99208, 7, 117, 800763, 18948, [35263, 35264], 2, 209, 206, 992083, 190, [800763, 99800763]],
+  [99213, 7, 214, 800835, 19020, [35336, 35337], 2, 214, 211, 992133, 195, [800835, 99800835]],
+  [99229, 7, 896, 801058, 19243, [35560, 35561], 3, 231, 227, 992294, 211, [801058, 99801058]],
+  [99231, 7, 779, 801086, 19271, [35589, 35590], 3, 233, 229, 992314, 213, [801086, 99801086]],
+  [99244, 7, 789, 801277, 19462, [35785, 35786], 2, 246, 242, 992443, 226, [801277, 99801277]],
+  [99244, 7, 1083, 801278, 19463, [35787, 35788], 3, 246, 242, 992444, 226, [801278, 99801278]],
+  [99254, 7, 440, 801417, 19602, [35927, 35928], 2, 257, 252, 992543, 236, [801417, 99801417]],
+  [99271, 7, 20821, 801648, 19833, [36160, 36161], 3, 274, 269, 992714, 253, [801648, 99801648]],
+];
+const orderedTwoPassiveDivergentFinal17ProofSha256 = "3aef936da576fec28662e68d3da5b953381a2f77bedad2920b09243756637a3e";
+const orderedTwoPassiveDivergentFinal17OwnerSha256 = "e77b1ed7c2e0b54b68532698de29557014905340d1323671c6dc6f00601d4f4d";
+
 export async function validateHero15HeartFetterRawConditions(root=process.cwd()) {
   const read = async p=>lianaFetterInput(p, JSON.parse(await readFile(resolve(root,p),'utf8')), root);
   const canonicalBytes = await readFile(resolve(root, CANONICAL_PATH));
@@ -1287,9 +1320,21 @@ export async function validateHero15HeartFetterRawConditions(root=process.cwd())
   });
   const priorWithOrderedTwoPassiveEqual = { ...historical, records: [...historical.records, ...allRecords.slice(0, 932)] };
   validateNormalHeartFetterOrderedTwoPassiveDivergentPilot5Data({ proof: JSON.parse(twoPassiveDivergentBytes),
-    internal: { ...internal, records: allRecords.slice(932) }, historical: priorWithOrderedTwoPassiveEqual, relations, mobility });
-  rawCheck(hash(twoPassiveDivergentBytes) === orderedTwoPassiveDivergentPilot5ProofSha256 && hash(canonicalBytes) === orderedTwoPassiveDivergentPilot5OwnerSha256,
+    internal: { ...internal, records: allRecords.slice(932, 938) }, historical: priorWithOrderedTwoPassiveEqual, relations, mobility });
+  const orderedTwoPassiveDivergentPilotDocument = { ...historical, internalNormalFinalJobRawConditions: { ...internal, records: allRecords.slice(0, 938) } };
+  rawCheck(hash(twoPassiveDivergentBytes) === orderedTwoPassiveDivergentPilot5ProofSha256
+    && hash(JSON.stringify(orderedTwoPassiveDivergentPilotDocument, null, 2) + '\n') === orderedTwoPassiveDivergentPilot5OwnerSha256,
     'BYTES', 'NORMAL ordered two-passive divergent pilot5 proof and owner pins');
+  const twoPassiveDivergentFinalBytes = await readFile(resolve(root, ORDERED_TWO_PASSIVE_DIVERGENT_FINAL17_PROOF_PATH)).catch(error => {
+    if (error.code === 'ENOENT') rawCheck(false, 'LOAD', 'NORMAL ordered two-passive divergent final17 proof missing');
+    throw error;
+  });
+  const priorWithOrderedTwoPassiveDivergentPilot = { ...historical, records: [...historical.records, ...allRecords.slice(0, 938)] };
+  validateNormalHeartFetterOrderedTwoPassiveDivergentFinal17Data({ proof: JSON.parse(twoPassiveDivergentFinalBytes),
+    internal: { ...internal, records: allRecords.slice(938) }, historical: priorWithOrderedTwoPassiveDivergentPilot, relations, mobility });
+  rawCheck(hash(twoPassiveDivergentFinalBytes) === orderedTwoPassiveDivergentFinal17ProofSha256 && hash(canonicalBytes) === orderedTwoPassiveDivergentFinal17OwnerSha256,
+    'BYTES', 'NORMAL ordered two-passive divergent final17 proof and owner pins');
+  process.stdout.write('NORMAL Heart Fetter ordered two-passive divergent final17 raw conditions: PASS (17 Heroes; 23 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter ordered two-passive divergent pilot5 raw conditions: PASS (5 Heroes; 6 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter ordered two-passive equal pilot5 raw conditions: PASS (5 Heroes; 8 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter mixed row equal pilot5 raw conditions: PASS (5 Heroes; 11 claims; MANUAL_REVIEW)\n');
