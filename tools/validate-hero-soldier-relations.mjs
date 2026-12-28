@@ -189,36 +189,50 @@ const rank3DirectPilotRows = [[17,203,28,10],[17,610,130,14],[17,616,132,1],[17,
 const rank3DirectPilotManifest = {"artifactPath":"evidence/source/configdata/hero-soldier-normal-rank3-direct-heroes17-21.v1.json","claimType":"hero-soldier-normal-rank3-direct-heroes17-21","claimCount":62,"admissionAuthority":false};
 const rank3DirectPilotSource = {"commit":"6475e63ee23d18adf733756c26a14fa9e3ed662c","path":"data/configdata/ConfigDataSoldierInfo.json","bytes":1078582,"sha256":"8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4","gitBlob":"23649493c4d4c602e8d990db7bb5fade11747cc3"};
 
+export const rank3DirectFirst65Path = 'evidence/source/configdata/hero-soldier-normal-rank3-direct-first65.v1.json';
+const rank3DirectFirst65Sha256 = 'd8a602960e34987ba64f11022c95a4fdd1785cda204c481d45db04d159bc3e0e';
+const rank3DirectFirst65Rows = [[22,602,125,4],[22,616,132,2],[22,621,136,5],[22,622,137,2],[22,636,143,1],[22,639,146,2],[22,640,147,11],[22,645,152,1],[22,817,169,2],[23,250,52,2],[23,602,125,5],[23,607,128,1],[23,1101,210,2],[23,1105,213,1],[23,1112,216,3],[23,1113,217,3],[23,1114,218,0],[23,1118,222,1],[24,302,56,2],[24,326,69,1],[24,333,74,3],[24,337,78,2],[24,339,80,1],[24,402,85,4],[24,413,95,1],[30,203,28,8],[30,602,125,10],[30,607,128,5],[30,610,130,13],[30,621,136,6],[30,622,137,3],[30,635,142,2],[30,639,146,4],[30,640,147,1],[30,642,149,0],[30,645,152,2],[31,602,125,9],[31,621,136,7],[31,802,158,5],[31,806,161,2],[31,811,163,3],[31,812,164,2],[31,815,167,3],[31,817,169,4],[34,102,2,7],[34,202,27,5],[34,231,39,2],[34,246,48,1],[34,248,50,2],[34,249,51,5],[34,251,53,3],[34,334,75,4],[34,338,79,3],[34,610,130,6],[34,1101,210,6],[34,1104,212,0],[34,1114,218,2],[35,106,6,5],[35,112,8,5],[35,610,130,24],[35,621,136,16],[35,636,143,3],[35,642,149,1],[35,811,163,22],[35,817,169,5],[35,1111,215,7],[36,250,52,3],[36,602,125,12],[36,610,130,4],[36,616,132,3],[36,631,140,5],[36,646,153,2],[36,1101,210,4],[36,1104,212,1],[36,1111,215,1],[36,1113,217,1],[36,1115,219,0],[38,311,62,4],[38,336,77,3],[38,410,93,5],[38,610,130,8],[38,621,136,9],[38,622,137,6],[38,638,145,5],[38,640,147,2],[38,805,160,2],[38,1009,186,3],[38,1031,200,1],[38,1034,203,3],[39,507,113,1],[39,610,130,5],[39,622,137,4],[39,641,148,3],[39,647,154,3],[39,1006,184,6],[39,1015,189,4],[39,1034,203,4],[39,1038,207,4],[39,1101,210,5],[39,1111,215,5],[39,1113,217,2],[39,1117,221,1],[39,1118,222,3],[41,106,6,1],[41,128,16,3],[41,502,108,2],[41,504,110,1],[41,510,115,1],[41,512,117,2],[41,513,118,8],[41,514,119,2],[41,1118,222,4],[42,302,56,6],[42,507,113,0],[42,631,140,3],[42,634,141,3],[42,635,142,3],[42,637,144,5],[43,105,5,3],[43,112,8,3],[43,802,158,6],[43,813,165,1],[43,814,166,2],[43,815,167,4],[43,816,168,4],[43,1015,189,3],[44,317,65,4],[44,320,66,2],[44,336,77,4],[44,337,78,3],[44,339,80,6],[44,402,85,8],[44,413,95,3],[45,102,2,10],[45,118,10,2],[45,402,85,9],[45,419,97,2],[45,420,98,3],[45,422,100,3],[45,424,102,4],[47,317,65,5],[47,320,66,3],[47,324,68,3],[47,336,77,5],[47,337,78,4],[47,420,98,0],[47,631,140,4],[48,102,2,9],[48,106,6,2],[48,133,21,0],[48,302,56,7],[48,326,69,3],[49,225,37,2],[49,402,85,11],[49,410,93,6],[49,413,95,4],[49,423,101,5],[49,425,103,3],[49,607,128,4],[49,610,130,7],[49,631,140,6],[49,646,153,3],[51,502,108,3],[51,507,113,2],[51,511,116,2],[51,513,118,1],[51,602,125,11],[51,607,128,3],[51,621,136,8],[51,645,152,3],[51,802,158,7],[51,806,161,3],[54,105,5,5],[54,112,8,4],[54,129,17,0],[54,311,62,5],[54,410,93,7],[54,413,95,6],[54,1006,184,5],[54,1009,186,5],[54,1033,202,1],[54,1035,204,2],[54,1036,205,3],[57,210,33,5],[57,602,125,16],[57,616,132,6],[57,621,136,12],[57,639,146,5],[57,645,152,4],[57,802,158,12],[57,806,161,4],[57,812,164,6],[57,813,165,2],[57,815,167,6],[58,118,10,5],[58,121,11,6],[58,202,27,12],[58,302,56,13],[58,308,61,4],[58,811,163,7],[58,812,164,8],[58,816,168,5],[59,216,35,4],[59,219,36,5],[59,244,46,1],[59,504,110,4],[59,507,113,4],[59,513,118,2],[59,621,136,13],[59,644,151,4],[59,1009,186,7],[59,1015,189,7],[59,1033,202,2],[59,1038,207,5],[61,602,125,15],[61,610,130,16],[61,616,132,5],[61,621,136,11],[61,622,137,10],[61,635,142,4],[61,639,146,6],[61,640,147,4],[61,645,152,5],[61,802,158,11],[61,812,164,5],[61,816,168,6],[61,818,170,0],[62,202,27,23],[62,210,33,6],[62,247,49,0],[62,302,56,19],[62,317,65,10],[62,326,69,9],[62,502,108,7],[62,510,115,3],[62,512,117,3],[62,513,118,4],[62,514,119,4],[62,515,120,2],[63,202,27,16],[63,231,39,7],[63,244,46,2],[63,247,49,1],[63,602,125,20],[63,613,131,6],[63,811,163,11],[63,1101,210,12],[63,1104,212,3],[64,102,2,14],[64,121,11,10],[64,131,19,5],[64,210,33,8],[64,231,39,9],[64,248,50,4],[64,249,51,7],[64,250,52,4],[64,308,61,8],[64,317,65,12],[64,338,79,5],[64,341,82,3],[64,413,95,9],[64,423,101,8],[64,426,104,5],[65,115,9,10],[65,121,11,9],[65,131,19,1],[65,134,22,4],[65,202,27,17],[65,231,39,8],[65,247,49,2],[65,251,53,4],[65,502,108,8],[65,510,115,4],[65,811,163,13],[66,202,27,11],[66,231,39,6],[66,237,41,4],[66,245,47,2],[66,302,56,12],[66,324,68,7],[66,340,81,5],[66,402,85,13],[66,419,97,6],[66,424,102,5],[66,425,103,4],[69,102,2,11],[69,106,6,4],[69,121,11,5],[69,202,27,7],[69,231,39,5],[69,247,49,3],[69,811,163,5],[69,812,164,3],[70,203,28,7],[70,219,36,4],[70,610,130,12],[70,613,131,4],[70,1101,210,8],[70,1105,213,3],[70,1111,215,4],[70,1118,222,7],[71,105,5,7],[71,118,10,3],[71,621,136,10],[71,622,137,8],[71,641,148,4],[71,644,151,5],[71,647,154,4],[71,1006,184,7],[71,1009,186,6],[71,1015,189,6],[71,1034,203,5],[71,1037,206,3],[72,115,9,7],[72,118,10,4],[72,203,28,9],[72,210,33,4],[72,225,37,4],[72,317,65,8],[72,320,66,5],[73,237,41,3],[73,403,86,7],[73,602,125,13],[73,607,128,7],[73,622,137,9],[73,642,149,3],[73,1111,215,6],[74,102,2,12],[74,202,27,8],[74,210,33,3],[74,502,108,5],[74,811,163,6],[74,812,164,4],[74,816,168,7],[75,132,20,2],[75,202,27,18],[75,247,49,4],[75,326,69,10],[75,333,74,5],[75,602,125,23],[75,621,136,21],[75,636,143,4],[75,646,153,5],[75,813,165,4],[76,216,35,9],[76,308,61,10],[76,311,62,10],[76,337,78,6],[76,339,80,8],[76,410,93,10],[76,413,95,10],[76,422,100,5],[76,423,101,9],[76,426,104,6],[76,1006,184,12],[76,1009,186,10],[76,1032,201,3],[77,202,27,19],[77,210,33,9],[77,231,39,10],[77,248,50,5],[77,302,56,15],[77,308,61,11],[77,402,85,14],[77,420,98,5],[77,423,101,10],[77,424,102,6],[78,507,113,8],[78,610,130,21],[78,637,144,6],[78,1006,184,13],[78,1015,189,11],[78,1105,213,7],[78,1111,215,8],[78,1113,217,6],[78,1114,218,3],[79,202,27,10],[79,225,37,5],[79,246,48,3],[79,247,49,5],[79,248,50,6],[79,302,56,11],[79,311,62,6],[79,324,68,6],[79,811,163,8],[79,812,164,7],[80,102,2,13],[80,105,5,8],[80,121,11,7],[80,135,23,1],[80,317,65,9],[80,326,69,6],[80,602,125,18],[80,607,128,8],[80,637,144,7],[81,621,136,15],[81,622,137,11],[81,631,140,10],[81,634,141,4],[81,802,158,13],[81,805,160,3],[81,819,171,3],[82,202,27,14],[82,216,35,5],[82,219,36,6],[82,250,52,5],[82,811,163,10],[82,812,164,10],[82,1006,184,9],[82,1009,186,8],[82,1033,202,3],[83,504,110,5],[83,507,113,6],[83,513,118,5],[83,610,130,19],[83,616,132,9],[83,1015,189,9],[83,1101,210,10],[83,1105,213,6],[83,1116,220,3],[84,602,125,19],[84,621,136,17],[84,622,137,12],[84,638,145,3],[84,640,147,5],[84,643,150,1],[84,1006,184,10],[84,1015,189,10],[84,1034,203,6],[84,1037,206,4],[84,1101,210,11],[84,1104,212,2],[84,1116,220,4],[85,216,35,6],[85,308,61,6],[85,311,62,8],[85,337,78,7],[85,338,79,6],[85,410,93,8],[85,413,95,8],[85,1006,184,11],[85,1009,186,9],[85,1032,201,4],[85,1036,205,4],[86,106,6,6],[86,115,9,8],[86,135,23,2],[86,202,27,15],[86,203,28,11],[86,237,41,6],[86,248,50,7],[86,251,53,5],[86,302,56,14],[87,105,5,9],[87,118,10,6],[87,128,16,0],[87,133,21,2],[87,203,28,12],[87,210,33,7],[87,216,35,7],[87,249,51,8],[87,308,61,7],[87,317,65,11],[88,132,20,3],[88,308,61,5],[88,311,62,7],[88,338,79,7],[88,413,95,7],[88,419,97,5],[88,610,130,17],[88,616,132,8],[88,631,140,11],[88,637,144,0],[88,646,153,6],[91,105,5,10],[91,115,9,9],[91,129,17,2],[91,132,20,4],[91,216,35,8],[91,219,36,7],[91,249,51,9],[91,250,52,6],[91,811,163,12],[91,812,164,11],[91,816,168,8],[92,602,125,21],[92,610,130,20],[92,616,132,10],[92,621,136,19],[92,622,137,13],[92,639,146,7],[92,640,147,6],[92,645,152,6],[92,802,158,14],[92,813,165,3],[92,815,167,7],[92,817,169,6],[92,818,170,1],[92,819,171,4],[93,324,68,9],[93,333,74,4],[93,419,97,7],[93,420,98,4],[93,622,137,14],[93,634,141,7],[93,1112,216,4],[94,105,5,11],[94,129,17,3],[94,132,20,5],[94,311,62,9],[94,334,75,5],[94,338,79,8],[94,410,93,9],[94,621,136,20],[94,1031,200,3],[94,1032,201,6],[95,308,61,9],[95,324,68,10],[95,340,81,6],[95,507,113,7],[95,602,125,22],[95,631,140,12],[95,637,144,3],[95,1101,210,13],[95,1112,216,5],[95,1115,219,3],[95,1116,220,5],[96,602,125,31],[96,607,128,12],[96,621,136,29],[96,802,158,18],[96,806,161,5],[96,811,163,19],[96,815,167,8],[97,105,5,12],[97,112,8,6],[97,134,22,5],[97,210,33,10],[97,302,56,17],[97,314,64,3],[97,502,108,9],[97,511,116,3],[97,512,117,0],[97,513,118,3],[97,514,119,5],[97,515,120,3],[97,516,121,1],[97,517,122,2],[98,302,56,22],[98,314,64,5],[98,402,85,19],[98,410,93,14],[98,420,98,8],[98,1006,184,17],[98,1009,186,13],[98,1035,204,3],[98,1036,205,5],[99,115,9,14],[99,202,27,24],[99,203,28,15],[99,225,37,7],[99,231,39,13],[99,247,49,6],[99,251,53,6],[99,811,163,20],[99,812,164,15],[100,245,47,4],[100,419,97,11],[100,602,125,32],[100,607,128,13],[100,622,137,18],[100,802,158,19],[100,806,161,6],[100,815,167,9],[100,819,171,5],[101,203,28,13],[101,210,33,12],[101,311,62,11],[101,317,65,16],[101,320,66,6],[101,338,79,9],[101,341,82,4],[101,403,86,9],[101,419,97,10],[101,425,103,5],[101,427,105,3],[102,115,9,12],[102,129,17,4],[102,132,20,6],[102,602,125,28],[102,621,136,26],[102,636,143,6],[102,811,163,17],[102,812,164,14],[102,815,167,15],[102,819,171,6],[103,202,27,21],[103,244,46,3],[103,602,125,25],[103,607,128,9],[103,613,131,7],[103,1006,184,14],[103,1033,202,4],[103,1038,207,7],[103,1101,210,14],[103,1113,217,5],[103,1114,218,4],[103,1118,222,8],[104,102,2,19],[104,105,5,19],[104,112,8,11],[104,128,16,7],[104,131,19,4],[104,133,21,3],[104,134,22,6],[104,216,35,12],[104,225,37,9],[104,231,39,17],[104,246,48,5],[104,247,49,7],[104,250,52,7],[104,338,79,10],[105,121,11,19],[105,129,17,5],[105,132,20,7],[105,602,125,36],[105,607,128,17],[105,621,136,33],[105,622,137,26],[105,637,144,8],[105,640,147,7],[105,643,150,2],[105,648,155,2],[105,802,158,24],[105,815,167,10],[105,817,169,7],[105,818,170,2],[106,202,27,31],[106,231,39,16],[106,244,46,4],[106,250,52,8],[106,410,93,15],[106,413,95,14],[106,426,104,7],[106,1006,184,20],[106,1009,186,15],[106,1033,202,5],[106,1035,204,4],[106,1036,205,6],[106,1038,207,8],[106,1104,212,7],[106,1117,221,4]];
+const rank3DirectFirst65Manifest = {"artifactPath":"evidence/source/configdata/hero-soldier-normal-rank3-direct-first65.v1.json","claimType":"hero-soldier-normal-rank3-direct-first65","claimCount":652,"admissionAuthority":false};
+export function validateRank3DirectFirst65(records, evidence, heroIds, soldierVariants, names, publicIds) {
+  return validateRank3DirectBatch(records, evidence, heroIds, soldierVariants, names, publicIds,
+    rank3DirectFirst65Rows, rank3DirectFirst65Manifest.claimType, 'Rank3 first65');
+}
+
 export function validateRank3DirectPilot(records, evidence, heroIds, soldierVariants, names, publicIds) {
-  check(evidence?.schemaVersion === 1 && evidence.claimType === 'hero-soldier-normal-rank3-direct-heroes17-21'
+  return validateRank3DirectBatch(records, evidence, heroIds, soldierVariants, names, publicIds,
+    rank3DirectPilotRows, rank3DirectPilotManifest.claimType, 'Rank3 pilot');
+}
+
+function validateRank3DirectBatch(records, evidence, heroIds, soldierVariants, names, publicIds, expected, claimType, labelPrefix) {
+  check(evidence?.schemaVersion === 1 && evidence.claimType === claimType
     && evidence.canonical === false && evidence.generated === false && evidence.productionRuntimeDependency === false
-    && isDeepStrictEqual(evidence.source, rank3DirectPilotSource), 'Rank3 pilot source or evidence boundary');
-  check(Array.isArray(evidence.records) && evidence.records.length === rank3DirectPilotRows.length, 'Rank3 pilot claim population');
-  check(records.length === rank3DirectPilotRows.length, 'Rank3 pilot canonical population');
+    && isDeepStrictEqual(evidence.source, rank3DirectPilotSource), `${labelPrefix} source or evidence boundary`);
+  check(Array.isArray(evidence.records) && evidence.records.length === expected.length, `${labelPrefix} claim population`);
+  check(records.length === expected.length, `${labelPrefix} canonical population`);
   const labels = new Map();
   for (const name of names) {
     if (!labels.has(name.soldierId)) labels.set(name.soldierId, []);
     labels.get(name.soldierId).push(name);
   }
-  return rank3DirectPilotRows.map(([heroId, soldierId, i, e], index) => {
+  return expected.map(([heroId, soldierId, i, e], index) => {
     const key = pairKey(heroId, soldierId);
-    check(heroIds.has(heroId) && soldierVariants.get(soldierId) === 'NORMAL', `Rank3 pilot identity ${key}`);
-    check(!publicIds.has(heroId), `Rank3 pilot public Hero ${heroId}`);
+    check(heroIds.has(heroId) && soldierVariants.get(soldierId) === 'NORMAL', `${labelPrefix} identity ${key}`);
+    check(!publicIds.has(heroId), `${labelPrefix} public Hero ${heroId}`);
     const label = labels.get(soldierId);
-    check(label?.length === 1 && label[0].evidenceClass === 'A' && label[0].nameKo?.trim(), `Rank3 pilot localization ${key}`);
+    check(label?.length === 1 && label[0].evidenceClass === 'A' && label[0].nameKo?.trim(), `${labelPrefix} localization ${key}`);
     const source = evidence.records[index];
     check(source?.recordLocator === `/${i}` && isDeepStrictEqual(source.claim, {
       heroId, soldierId, fieldLocator: `/${i}/GetSoldierHeros_ID/${e}`,
-    }), `Rank3 pilot physical locator ${key}`);
+    }), `${labelPrefix} physical locator ${key}`);
     const raw = source.rawFields;
     check(raw?.ID === soldierId && raw.Rank === 3 && Array.isArray(raw.GetSoldierHeros_ID)
       && raw.GetSoldierHeros_ID[e] === heroId && raw.GetSoldierHeros_ID.filter(id => id === heroId).length === 1,
-    `Rank3 pilot original Rank/element ${key}`);
+    `${labelPrefix} original Rank/element ${key}`);
     const provenance = [{ sourceKind: 'BASE_SOLDIER_HERO', sourceClass: 'DIRECT',
       origin: { table: 'ConfigDataSoldierInfo', recordId: soldierId, recordKeyField: 'ID', field: 'GetSoldierHeros_ID' } }];
     check(isDeepStrictEqual(records[index], { heroId, soldierId, evidenceClass: 'A',
       evidencePoolLocator: `${directManifestPath}#heroId=${heroId}&soldierId=${soldierId}`, provenance,
-    }), `Rank3 pilot canonical pair/provenance ${key}`);
+    }), `${labelPrefix} canonical pair/provenance ${key}`);
     return { heroId, soldierId, provenance };
   });
 }
@@ -258,7 +272,7 @@ export async function validateHeroSoldierRelations() {
   exactKeys(directManifest, [
     'schemaVersion','sourceRole','canonical','generated','productionRuntimeDependency','canonicalTarget',
     'claimScope','locatorFormat','locatorSemantics','sourceSemanticsContract','sources',
-    'preservedBaselineRegression','knownLimitations','claimScopedAdmissionEvidence','claimScopedDirectAdmissionEvidence','hero16DirectAdmissionEvidence','hero16PrivateDirectEvidence','rank3DirectPilotEvidence'
+    'preservedBaselineRegression','knownLimitations','claimScopedAdmissionEvidence','claimScopedDirectAdmissionEvidence','hero16DirectAdmissionEvidence','hero16PrivateDirectEvidence','rank3DirectPilotEvidence','rank3DirectFirst65Evidence'
   ], 'direct-source provenance manifest');
   check(directManifest.schemaVersion === 1
     && directManifest.sourceRole === 'hero_soldier_direct_source_provenance'
@@ -470,7 +484,12 @@ export async function validateHeroSoldierRelations() {
   check(Array.isArray(canonicalWithPilot?.records), 'canonical records are missing');
   const pilotKeys = new Set(rank3DirectPilotRows.map(([h,s]) => pairKey(h,s)));
   const pilotRows = canonicalWithPilot.records.filter(row => pilotKeys.has(pairKey(row.heroId,row.soldierId)));
-  const canonical = { ...canonicalWithPilot, records: canonicalWithPilot.records.filter(row => !pilotKeys.has(pairKey(row.heroId,row.soldierId))) };
+  const first65Keys = new Set(rank3DirectFirst65Rows.map(([h,s]) => pairKey(h,s)));
+  const first65Rows = canonicalWithPilot.records.filter(row => first65Keys.has(pairKey(row.heroId,row.soldierId)));
+  const canonical = { ...canonicalWithPilot, records: canonicalWithPilot.records.filter(row => {
+    const key = pairKey(row.heroId,row.soldierId);
+    return !pilotKeys.has(key) && !first65Keys.has(key);
+  }) };
 
   exactKeys(canonical, ['schemaVersion','scope','heroEndpointOwner','soldierEndpointOwner','evidencePool','records'], 'canonical Hero-Soldier document');
   check(canonical.schemaVersion === 1, 'unsupported canonical schemaVersion');
@@ -692,18 +711,23 @@ export async function validateHeroSoldierRelations() {
   const publication = await readJson('docs/decisions/hero-index-publication.v1.json');
   const publicIds = new Set(publication.approvedScope.detailHeroIds);
   const pilotEdges = validateRank3DirectPilot(pilotRows, JSON.parse(pilotBytes), heroIds, soldierVariant, normalNames.records, publicIds);
+  check(isDeepStrictEqual(directManifest.rank3DirectFirst65Evidence, rank3DirectFirst65Manifest), 'Rank3 first65 manifest link drift');
+  const first65Bytes = await readBytes(rank3DirectFirst65Path);
+  check(createHash('sha256').update(first65Bytes).digest('hex') === rank3DirectFirst65Sha256, 'Rank3 first65 evidence SHA-256 mismatch');
+  const first65Edges = validateRank3DirectFirst65(first65Rows, JSON.parse(first65Bytes), heroIds, soldierVariant, normalNames.records, publicIds);
+  const rank3Count = pilotEdges.length + first65Edges.length;
   const all = canonicalWithPilot.records;
-  check(all.length === admittedReconstructed.length + pilotEdges.length && all.every((row,i) => i === 0 || row.heroId > all[i-1].heroId
+  check(all.length === admittedReconstructed.length + rank3Count && all.every((row,i) => i === 0 || row.heroId > all[i-1].heroId
     || (row.heroId === all[i-1].heroId && row.soldierId > all[i-1].soldierId)), 'Rank3 pilot full owner ordering');
-  sourceKindCounts.BASE_SOLDIER_HERO += pilotEdges.length;
+  sourceKindCounts.BASE_SOLDIER_HERO += rank3Count;
 
   return {
-    relationCount: admittedReconstructed.length + pilotEdges.length,
-    provenanceCount: provenanceCount + pilotEdges.length,
+    relationCount: admittedReconstructed.length + rank3Count,
+    provenanceCount: provenanceCount + rank3Count,
     sourceKindCounts,
     admittedHero15SpInheritanceRelations: hero15SpCanonical.length,
     deferredSpInheritanceCandidates: 0,
-    sourceReconstructionCandidateCount: admittedReconstructed.length + pilotEdges.length,
+    sourceReconstructionCandidateCount: admittedReconstructed.length + rank3Count,
     missingEdges: missing.length,
     extraEdges: extra.length,
     provenanceMismatches: provenanceMismatches.length,
