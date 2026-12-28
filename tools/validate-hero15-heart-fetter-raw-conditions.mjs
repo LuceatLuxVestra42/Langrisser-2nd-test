@@ -95,18 +95,26 @@ function rawCheck(ok, code, message) {
 const rawKeys = (o, keys) => o !== null && typeof o === 'object' && !Array.isArray(o)
   && Object.keys(o).sort().join(',') === [...keys].sort().join(',');
 
-export function validateNormalHeartFetterRawConditionsData({ proof, internal, historical, relations, mobility }) {
+export function validateNormalHeartFetterRawConditionsData(input) {
+  return validateNormalRawBatch(input, normalRows, NORMAL_PROOF_PATH);
+}
+
+export function validateNormalHeartFetterFirst21Data(input) {
+  return validateNormalRawBatch(input, first21Rows, FIRST21_PROOF_PATH);
+}
+
+function validateNormalRawBatch({ proof, internal, historical, relations, mobility }, rows, proofPath) {
   rawCheck(rawKeys(proof, ['schemaVersion','conditionType7Meaning','source','claims'])
     && proof.schemaVersion === 1 && Array.isArray(proof.claims), 'SCHEMA', 'proof shape');
   rawCheck(proof.conditionType7Meaning === 'MANUAL_REVIEW'
     && internal?.conditionType7Meaning === 'MANUAL_REVIEW'
     && !hasForbiddenSemantic(proof) && !hasForbiddenSemantic(internal), 'SEMANTIC', 'MANUAL_REVIEW raw fields only');
   equal(proof.source, normalPins, 'NORMAL frozen source file pins');
-  rawCheck(proof.claims.length === normalRows.length && proof.claims.every(row =>
+  rawCheck(proof.claims.length === rows.length && proof.claims.every(row =>
     rawKeys(row, ['heroId','heartFetterId','heartFetterLevel','skillId','passiveBuffIds','conditions','sourceProvenance','normalFinalDisplayWitness'])),
   'SCHEMA', 'exact claim fields and population');
   const existing = new Set(historical.records.map(r => `${r.heroId}/${r.heartFetterLevel}/${r.skillId}`));
-  const expected = normalRows.map(([h,level,job,skill,si,bi,slot,info,fetter,connectionId], i) => {
+  const expected = rows.map(([h,level,job,skill,si,bi,slot,info,fetter,connectionId], i) => {
     const row = proof.claims[i];
     const key = `${h}/${level}/${skill}`;
     rawCheck(!existing.has(key), 'OWNER', `duplicate historical claim ${key}`);
@@ -125,11 +133,95 @@ export function validateNormalHeartFetterRawConditionsData({ proof, internal, hi
       && mobility.records.filter(r => r.heroId === h && r.jobId === job && r.connectionId === connectionId).length === 1,
     'RELATION', `NORMAL final display witness ${key}`);
     return {heroId:h,heartFetterId:h,heartFetterLevel:level,skillId:skill,passiveBuffIds:[skill],conditions,sourceProvenance,
-      sourceField:'ConfigDataBuffInfo.ConditionType+ConditionParam',provenance:`${NORMAL_PROOF_PATH}#/claims/${i}`};
+      sourceField:'ConfigDataBuffInfo.ConditionType+ConditionParam',provenance:`${proofPath}#/claims/${i}`};
   });
   rawCheck(rawKeys(internal, ['schemaVersion','conditionType7Meaning','records']) && internal.schemaVersion === 1
     && JSON.stringify(internal.records) === JSON.stringify(expected), 'OWNER', 'exact ordered internal claims');
 }
+
+export const FIRST21_PROOF_PATH = "evidence/source/bonds/heart-fetter-raw-conditions-normal-first21.v1.json";
+const first21Rows = [
+  [10, 4, 209, 70116, 16307, 32539, 1, 9, 8, 104],
+  [10, 4, 809, 70115, 16306, 32538, 0, 9, 8, 105],
+  [10, 7, 209, 70118, 16309, 32541, 4, 9, 8, 104],
+  [10, 7, 809, 70117, 16308, 32540, 3, 9, 8, 105],
+  [11, 4, 406, 70528, 16719, 32968, 1, 10, 9, 115],
+  [11, 4, 604, 70527, 16718, 32967, 0, 10, 9, 114],
+  [11, 7, 406, 70530, 16721, 32970, 4, 10, 9, 115],
+  [11, 7, 604, 70529, 16720, 32969, 3, 10, 9, 114],
+  [12, 4, 104, 70210, 16401, 32635, 1, 11, 10, 125],
+  [12, 4, 206, 70209, 16400, 32634, 0, 11, 10, 124],
+  [12, 7, 104, 70212, 16403, 32637, 4, 11, 10, 125],
+  [12, 7, 206, 70211, 16402, 32636, 3, 11, 10, 124],
+  [13, 4, 704, 70625, 16816, 33069, 0, 12, 11, 134],
+  [13, 4, 810, 70626, 16817, 33070, 1, 12, 11, 135],
+  [13, 7, 704, 70627, 16818, 33071, 3, 12, 11, 134],
+  [13, 7, 810, 70628, 16819, 33072, 4, 12, 11, 135],
+  [14, 4, 405, 70321, 16512, 32754, 0, 13, 12, 144],
+  [14, 4, 1105, 70322, 16513, 32755, 1, 13, 12, 145],
+  [14, 7, 405, 70323, 16514, 32756, 3, 13, 12, 144],
+  [14, 7, 1105, 70324, 16515, 32757, 4, 13, 12, 145],
+  [17, 4, 707, 70532, 16723, 32972, 1, 16, 15, 175],
+  [17, 4, 708, 70531, 16722, 32971, 0, 16, 15, 174],
+  [17, 7, 707, 70534, 16725, 32974, 3, 16, 15, 175],
+  [17, 7, 708, 70533, 16724, 32973, 2, 16, 15, 174],
+  [18, 4, 705, 70429, 16620, 32866, 0, 17, 16, 184],
+  [18, 4, 808, 70430, 16621, 32867, 1, 17, 16, 185],
+  [18, 7, 705, 70431, 16622, 32868, 2, 17, 16, 184],
+  [18, 7, 808, 70432, 16623, 32869, 3, 17, 16, 185],
+  [21, 4, 105, 70123, 16314, 32546, 0, 20, 19, 214],
+  [21, 4, 208, 70124, 16315, 32547, 1, 20, 19, 215],
+  [21, 7, 105, 70125, 16316, 32548, 2, 20, 19, 214],
+  [21, 7, 208, 70126, 16317, 32549, 3, 20, 19, 215],
+  [22, 4, 704, 70771, 16962, 33219, 0, 21, 20, 224],
+  [22, 7, 704, 70773, 16964, 33221, 1, 21, 20, 224],
+  [23, 4, 1105, 70951, 17142, 33411, 0, 22, 21, 234],
+  [23, 7, 1105, 70953, 17144, 33413, 1, 22, 21, 234],
+  [24, 4, 304, 70847, 17038, 33295, 0, 23, 22, 244],
+  [24, 7, 304, 70849, 17040, 33297, 1, 23, 22, 244],
+  [25, 4, 104, 70218, 16409, 32644, 1, 24, 23, 255],
+  [25, 4, 405, 70217, 16408, 32643, 0, 24, 23, 254],
+  [25, 7, 104, 70220, 16411, 32646, 4, 24, 23, 255],
+  [25, 7, 405, 70219, 16410, 32645, 3, 24, 23, 254],
+  [26, 4, 406, 70135, 16326, 32560, 0, 25, 24, 265],
+  [26, 4, 605, 70136, 16327, 32561, 1, 25, 24, 264],
+  [26, 7, 406, 70137, 16328, 32562, 3, 25, 24, 265],
+  [26, 7, 605, 70138, 16329, 32563, 4, 25, 24, 264],
+  [27, 4, 306, 70213, 16404, 32638, 0, 26, 25, 274],
+  [27, 4, 1105, 70214, 16405, 32639, 1, 26, 25, 275],
+  [27, 7, 306, 70215, 16406, 32641, 3, 26, 25, 274],
+  [27, 7, 1105, 70216, 16407, 32642, 4, 26, 25, 275],
+  [30, 4, 704, 70687, 16878, 33131, 0, 29, 28, 305],
+  [30, 4, 707, 70688, 16879, 33132, 1, 29, 28, 304],
+  [30, 7, 704, 70689, 16880, 33133, 2, 29, 28, 305],
+  [30, 7, 707, 70690, 16881, 33134, 3, 29, 28, 304],
+  [31, 4, 810, 70434, 16625, 32871, 1, 30, 29, 315],
+  [31, 4, 811, 70433, 16624, 32870, 0, 30, 29, 314],
+  [31, 7, 810, 70436, 16627, 32873, 3, 30, 29, 315],
+  [31, 7, 811, 70435, 16626, 32872, 2, 30, 29, 314],
+  [32, 4, 104, 70332, 16523, 32765, 1, 31, 30, 325],
+  [32, 4, 304, 70331, 16522, 32764, 0, 31, 30, 324],
+  [32, 7, 104, 70334, 16525, 32767, 3, 31, 30, 325],
+  [32, 7, 304, 70333, 16524, 32766, 2, 31, 30, 324],
+  [33, 4, 105, 70119, 16310, 32542, 0, 32, 31, 334],
+  [33, 4, 812, 70120, 16311, 32543, 1, 32, 31, 335],
+  [33, 7, 105, 70121, 16312, 32544, 3, 32, 31, 334],
+  [33, 7, 812, 70122, 16313, 32545, 4, 32, 31, 335],
+  [34, 4, 207, 70221, 16412, 32647, 0, 33, 32, 344],
+  [34, 4, 1104, 70222, 16413, 32648, 1, 33, 32, 345],
+  [34, 7, 207, 70223, 16414, 32650, 2, 33, 32, 344],
+  [34, 7, 1104, 70224, 16415, 32651, 3, 33, 32, 345],
+  [35, 4, 709, 971015, 17206, 33475, 0, 34, 33, 355],
+  [35, 4, 808, 971016, 17207, 33476, 1, 34, 33, 354],
+  [35, 7, 709, 971017, 17208, 33477, 2, 34, 33, 355],
+  [35, 7, 808, 971018, 17209, 33478, 3, 34, 33, 354],
+  [36, 4, 604, 70336, 16527, 32769, 1, 35, 34, 365],
+  [36, 4, 1104, 70335, 16526, 32768, 0, 35, 34, 364],
+  [36, 7, 604, 70338, 16529, 32771, 3, 35, 34, 365],
+  [36, 7, 1104, 70337, 16528, 32770, 2, 35, 34, 364],
+];
+const first21ProofSha256 = "27d31ddb55c7004c6c9c6376e66e77bfd311b772d519283b8f0657d759e716e0";
+const first21OwnerSha256 = "6f7ccd6d32cce6d54b59b7c9835922a0afbe80be4a45883342ca8aa12037179a";
 
 export async function validateHero15HeartFetterRawConditions(root=process.cwd()) {
   const read = async p=>lianaFetterInput(p, JSON.parse(await readFile(resolve(root,p),'utf8')), root);
@@ -147,9 +239,25 @@ export async function validateHero15HeartFetterRawConditions(root=process.cwd())
   const [relations,mobility] = await Promise.all([
     read('canonical/hero-job-relations.v1.json'), read('canonical/hero-final-job-base-mobility.v1.json'),
   ]);
-  validateNormalHeartFetterRawConditionsData({ proof: JSON.parse(normalBytes), internal, historical, relations, mobility });
-  rawCheck(hash(normalBytes) === normalProofSha256 && hash(canonicalBytes) === extendedCanonicalSha256,
-    'BYTES', 'NORMAL proof and owner pins');
+  const allRecords = internal?.records;
+  const pilot = { ...internal, records: Array.isArray(allRecords) ? allRecords.slice(0, 20) : allRecords };
+  validateNormalHeartFetterRawConditionsData({ proof: JSON.parse(normalBytes), internal: pilot, historical, relations, mobility });
+  const pilotDocument = { ...historical, internalNormalFinalJobRawConditions: pilot };
+  rawCheck(hash(normalBytes) === normalProofSha256
+    && hash(JSON.stringify(pilotDocument, null, 2) + '\n') === extendedCanonicalSha256,
+  'BYTES', 'NORMAL proof and owner pins');
+  const first21Bytes = await readFile(resolve(root, FIRST21_PROOF_PATH)).catch(error => {
+    if (error.code === 'ENOENT') rawCheck(false, 'LOAD', 'NORMAL first21 proof missing');
+    throw error;
+  });
+  const extension = { ...internal, records: allRecords.slice(20) };
+  const previouslyOwned = { ...historical, records: [...historical.records, ...pilot.records] };
+  validateNormalHeartFetterFirst21Data({
+    proof: JSON.parse(first21Bytes), internal: extension, historical: previouslyOwned, relations, mobility,
+  });
+  rawCheck(hash(first21Bytes) === first21ProofSha256 && hash(canonicalBytes) === first21OwnerSha256,
+    'BYTES', 'NORMAL first21 proof and owner pins');
+  process.stdout.write('NORMAL Heart Fetter first21 raw conditions: PASS (21 Heroes; 78 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter raw conditions: PASS (5 Heroes; 20 claims; MANUAL_REVIEW)\n');
   process.stdout.write('Hero 15 Heart Fetter raw conditions: PASS (4 claims; runtime meaning remains MANUAL_REVIEW; no publication)\n');
   return result;
