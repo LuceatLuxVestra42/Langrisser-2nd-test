@@ -902,7 +902,7 @@ console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases
     await json('canonical/hero-heart-fetter-raw-conditions.v1.json');
   const relations=await json('canonical/hero-job-relations.v1.json');
   const mobility=await json('canonical/hero-final-job-base-mobility.v1.json');
-  const input={internal:{...internal,records:internal.records.slice(982)},
+  const input={internal:{...internal,records:internal.records.slice(982,986)},
     historical:{...historical,records:[...historical.records,...internal.records.slice(0,982)]},
     proof:await json(THREE_PASSIVE_ONE_NORMAL_JOB_MIXED_PILOT2_PROOF_PATH),relations,mobility};
   validateNormalHeartFetterThreePassiveOneNormalJobMixedPilot2Data(input);
@@ -947,4 +947,57 @@ console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases
     console.log(expected);
   }
   console.log('NORMAL Heart Fetter ordered three-passive one-job mixed-index pilot2 focused negatives: PASS (22)');
+}
+
+{
+  const { MIXED_TWO_FOUR_ONE_NORMAL_JOB_DIVERGENT_PILOT2_PROOF_PATH, validateNormalHeartFetterMixedTwoFourOneNormalJobDivergentPilot2Data } =
+    await import('./validate-hero15-heart-fetter-raw-conditions.mjs');
+  const json = async p => JSON.parse(await readFile(`${root}/${p}`, 'utf8'));
+  const { internalNormalFinalJobRawConditions: internal, ...historical } =
+    await json('canonical/hero-heart-fetter-raw-conditions.v1.json');
+  const relations=await json('canonical/hero-job-relations.v1.json');
+  const mobility=await json('canonical/hero-final-job-base-mobility.v1.json');
+  const input={internal:{...internal,records:internal.records.slice(986)},
+    historical:{...historical,records:[...historical.records,...internal.records.slice(0,986)]},
+    proof:await json(MIXED_TWO_FOUR_ONE_NORMAL_JOB_DIVERGENT_PILOT2_PROOF_PATH),relations,mobility};
+  validateNormalHeartFetterMixedTwoFourOneNormalJobDivergentPilot2Data(input);
+  assert.deepEqual(input.proof.claims.map(c=>[
+    c.heroId,c.heartFetterLevel,c.normalFinalDisplayWitness.jobId,c.skillId,c.sourceProvenance.heroInfoRecordIndex,c.sourceProvenance.heroInformationRecordIndex,c.passiveBuffIds.length
+  ]),[[44,4,304,70851,43,44,4],[44,7,304,70853,43,44,2],[47,4,304,70767,46,47,4],[47,7,304,70769,46,47,2]]);
+  assert.deepEqual(input.proof.claims.map(c=>c.sourceProvenance.buffRecordIndices),
+    [[33299,33300,33301,33302],[33304,33305],[33211,33212,33213,33214],[33216,33217]]);
+  const claim=(d,i=0)=>d.proof.claims[i], where=(d,i=0)=>claim(d,i).sourceProvenance;
+  const swapTail=xs=>{ [xs[2],xs[3]]=[xs[3],xs[2]]; };
+  const cases=[
+    ['SCHEMA','exact claim fields and population',d=>{d.proof.claims.pop();}],
+    ['SCHEMA','exact claim fields and population',d=>{d.proof.claims.push(claim(d));}],
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 44/4/70851',d=>{[d.proof.claims[0],d.proof.claims[1]]=[claim(d,1),claim(d)];}],
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 44/4/70851',d=>{claim(d).skillId=801861;}],
+    ['LOCATOR','physical source positions 44/4/70851',d=>{where(d).heroInformationRecordIndex=43;}],
+    ['LOCATOR','physical source positions 47/4/70767',d=>{where(d,2).heroInfoRecordIndex=47;where(d,2).heroInformationRecordIndex=46;}],
+    ['LOCATOR','physical source positions 47/7/70769',d=>{where(d,3).unlockSkillArrayIndex=0;}],
+    ['LOCATOR','physical source positions 44/4/70851',d=>{swapTail(where(d).buffRecordIndices);swapTail(claim(d).passiveBuffIds);}],
+    ['PASSIVE','ordered passive Buff IDs 44/4/70851',d=>{swapTail(claim(d).passiveBuffIds);}],
+    ['PASSIVE','ordered passive Buff IDs 44/4/70851',d=>{claim(d).passiveBuffIds.length=2;}],
+    ['PASSIVE','ordered passive Buff IDs 44/7/70853',d=>{claim(d,1).passiveBuffIds.push(9870853,9770853);}],
+    ['PASSIVE','ordered passive Buff IDs 47/7/70769',d=>{claim(d,3).passiveBuffIds[1]=70769;}],
+    ['CONDITION','literal Buff conditions 44/4/70851',d=>{claim(d).conditions.pop();}],
+    ['CONDITION','literal Buff conditions 47/7/70769',d=>{claim(d,3).conditions[1].conditionParams=[503];}],
+    ['RELATION','NORMAL final display witness 47/4/70767',d=>{claim(d,2).normalFinalDisplayWitness.connectionId=444;}],
+    ['RELATION','NORMAL final display witness 44/4/70851',d=>{d.mobility.records=d.mobility.records.filter(r=>r.heroId!==44||r.jobId!==304);}],
+    ['RELATION','NORMAL final display witness 47/4/70767',d=>{d.relations.records=d.relations.records.filter(r=>r.heroId!==47||r.jobId!==304);}],
+    ['RELATION','exact single NORMAL final mobility job for Hero47',d=>{d.mobility.records.push({heroId:47,jobId:1220,connectionId:377});}],
+    ['OWNER','duplicate historical claim 44/4/70851',d=>{d.historical.records.push(claim(d));}],
+    ['OWNER','Hero47 has no earlier raw-condition ownership',d=>{d.historical.records.push({...claim(d,2),skillId:801861});}],
+    ['OWNER','exact ordered internal claims',d=>{[d.internal.records[2],d.internal.records[3]]=[d.internal.records[3],d.internal.records[2]];}],
+  ];
+  assert.equal(cases.length,21);
+  for (const [code,message,mutate] of cases) {
+    const d=structuredClone(input);
+    mutate(d);
+    const expected=`NORMAL Heart Fetter raw conditions [${code}]: ${message}`;
+    assert.throws(()=>validateNormalHeartFetterMixedTwoFourOneNormalJobDivergentPilot2Data(d),error=>error.message===expected);
+    console.log(expected);
+  }
+  console.log('NORMAL Heart Fetter mixed two/four-passive one-job divergent pilot2 focused negatives: PASS (21)');
 }
