@@ -91,7 +91,7 @@ console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases
   const json = async p => JSON.parse(await readFile(`${root}/${p}`, 'utf8'));
   const { internalNormalFinalJobRawConditions: internal, ...historical } = await json('canonical/hero-heart-fetter-raw-conditions.v1.json');
   historical.records = [...historical.records, ...internal.records.slice(0, 20)];
-  internal.records = internal.records.slice(20);
+  internal.records = internal.records.slice(20, 98);
   const input = { internal, historical, proof:await json(FIRST21_PROOF_PATH),
     relations:await json('canonical/hero-job-relations.v1.json'), mobility:await json('canonical/hero-final-job-base-mobility.v1.json') };
   validateNormalHeartFetterFirst21Data(input);
@@ -119,4 +119,44 @@ console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases
     console.log(expected);
   }
   console.log('NORMAL Heart Fetter first21 focused negatives: PASS (11)');
+}
+
+{
+  const { DIVERGENT5_PROOF_PATH, validateNormalHeartFetterDivergent5Data } =
+    await import('./validate-hero15-heart-fetter-raw-conditions.mjs');
+  const json = async p => JSON.parse(await readFile(`${root}/${p}`, 'utf8'));
+  const { internalNormalFinalJobRawConditions: internal, ...historical } = await json('canonical/hero-heart-fetter-raw-conditions.v1.json');
+  historical.records = [...historical.records, ...internal.records.slice(0, 98)];
+  internal.records = internal.records.slice(98);
+  const input = { internal, historical, proof:await json(DIVERGENT5_PROOF_PATH),
+    relations:await json('canonical/hero-job-relations.v1.json'), mobility:await json('canonical/hero-final-job-base-mobility.v1.json') };
+  validateNormalHeartFetterDivergent5Data(input);
+  const cases = [
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 1/4/70233', d => { d.proof.claims[0].heroId=3; }],
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 1/4/70233', d => { d.proof.claims[0].heartFetterLevel=10; }],
+    ['LOCATOR','physical source positions 1/4/70233', d => { d.proof.claims[0].sourceProvenance.heroInfoRecordIndex=d.proof.claims[0].sourceProvenance.heroInformationRecordIndex; }],
+    ['LOCATOR','physical source positions 1/4/70233', d => {
+      const p=d.proof.claims[0].sourceProvenance;
+      [p.heroInfoRecordIndex,p.heroInformationRecordIndex]=[p.heroInformationRecordIndex,p.heroInfoRecordIndex];
+    }],
+    ['LOCATOR','physical source positions 1/4/70233', d => { d.proof.claims[0].sourceProvenance.unlockSkillArrayIndex++; }],
+    ['LOCATOR','physical source positions 1/4/70233', d => { d.proof.claims[0].sourceProvenance.buffRecordIndices=[32669]; }],
+    ['PASSIVE','ordered passive Buff IDs 1/4/70233', d => { d.proof.claims[0].passiveBuffIds.push(70233); }],
+    ['CONDITION','literal Buff conditions 1/4/70233', d => { d.proof.claims[0].conditions[0].conditionParams=206; }],
+    ['RELATION','NORMAL final display witness 1/4/70233', d => {
+      d.mobility.records=d.mobility.records.filter(r=>r.heroId!==1||r.jobId!==206);
+    }],
+    ['OWNER','duplicate historical claim 1/4/70233', d => { d.historical.records.push(d.proof.claims[0]); }],
+    ['OWNER','exact ordered internal claims', d => { d.internal.records[0].provenance='wrong'; }],
+    ['SEMANTIC','MANUAL_REVIEW raw fields only', d => { d.internal.records[0].jobRestricted=true; }],
+  ];
+  assert.equal(cases.length, 12);
+  for (const [code,message,mutate] of cases) {
+    const d=structuredClone(input);
+    mutate(d);
+    const expected=`NORMAL Heart Fetter raw conditions [${code}]: ${message}`;
+    assert.throws(()=>validateNormalHeartFetterDivergent5Data(d),error=>error.message===expected);
+    console.log(expected);
+  }
+  console.log('NORMAL Heart Fetter divergent5 focused negatives: PASS (12)');
 }
