@@ -155,6 +155,10 @@ export function validateNormalHeartFetterOrderedFourPassiveDivergentFinal1Data(i
   return validateNormalRawBatch(input, orderedFourPassiveDivergentFinal1Rows, ORDERED_FOUR_PASSIVE_DIVERGENT_FINAL1_PROOF_PATH, 4);
 }
 
+export function validateNormalHeartFetterOrderedFourPassiveEqualPilot1Data(input) {
+  return validateNormalRawBatch(input, orderedFourPassiveEqualPilot1Rows, ORDERED_FOUR_PASSIVE_EQUAL_PILOT1_PROOF_PATH, 4);
+}
+
 function validateNormalRawBatch({ proof, internal, historical, relations, mobility }, rows, proofPath, passiveCount = 1) {
   rawCheck(passiveCount === 1 || passiveCount === 2 || passiveCount === 3 || passiveCount === 4, 'SCHEMA', 'fixed NORMAL raw passive count');
   const orderedTwoPassive = passiveCount === 2;
@@ -1248,6 +1252,13 @@ const orderedFourPassiveDivergentFinal1Rows = [
 const orderedFourPassiveDivergentFinal1ProofSha256 = "bf276156aedc6462cd7eda1c92048565f5dae18241bd9c85eaca2ad8634ae7fc";
 const orderedFourPassiveDivergentFinal1OwnerSha256 = "536899bc8abb12fcf602f9da32d19b5ea9f12bf4d72038203db569e0d677df35";
 
+export const ORDERED_FOUR_PASSIVE_EQUAL_PILOT1_PROOF_PATH = "evidence/source/bonds/heart-fetter-raw-conditions-normal-four-passive-ordered-equal-pilot1.v1.json";
+const orderedFourPassiveEqualPilot1Rows = [
+  [20, 4, 305, 70621, 16812, [33061, 33062, 33063, 33064], 0, 19, 18, 204, 19, [70621, 9970621, 9870621, 9770621]],
+];
+const orderedFourPassiveEqualPilot1ProofSha256 = "f18876bdb9d68fbc82e3c21b9e354dac9550f469c4169bcbe65a195ceb17b450";
+const orderedFourPassiveEqualPilot1OwnerSha256 = "46bdb34a73a516d53b3cc3ef285987544e75f0eb644b058716d17fe1bff2a5bc";
+
 export async function validateHero15HeartFetterRawConditions(root=process.cwd()) {
   const read = async p=>lianaFetterInput(p, JSON.parse(await readFile(resolve(root,p),'utf8')), root);
   const canonicalBytes = await readFile(resolve(root, CANONICAL_PATH));
@@ -1422,9 +1433,21 @@ export async function validateHero15HeartFetterRawConditions(root=process.cwd())
   });
   const priorWithOrderedFourPassiveDivergentPilot = { ...historical, records: [...historical.records, ...allRecords.slice(0, 974)] };
   validateNormalHeartFetterOrderedFourPassiveDivergentFinal1Data({ proof: JSON.parse(fourPassiveDivergentFinalBytes),
-    internal: { ...internal, records: allRecords.slice(974) }, historical: priorWithOrderedFourPassiveDivergentPilot, relations, mobility });
-  rawCheck(hash(fourPassiveDivergentFinalBytes) === orderedFourPassiveDivergentFinal1ProofSha256 && hash(canonicalBytes) === orderedFourPassiveDivergentFinal1OwnerSha256,
+    internal: { ...internal, records: allRecords.slice(974, 975) }, historical: priorWithOrderedFourPassiveDivergentPilot, relations, mobility });
+  const orderedFourPassiveDivergentFinalDocument = { ...historical, internalNormalFinalJobRawConditions: { ...internal, records: allRecords.slice(0, 975) } };
+  rawCheck(hash(fourPassiveDivergentFinalBytes) === orderedFourPassiveDivergentFinal1ProofSha256
+    && hash(JSON.stringify(orderedFourPassiveDivergentFinalDocument, null, 2) + '\n') === orderedFourPassiveDivergentFinal1OwnerSha256,
     'BYTES', 'NORMAL ordered four-passive divergent final1 proof and owner pins');
+  const fourPassiveEqualPilotBytes = await readFile(resolve(root, ORDERED_FOUR_PASSIVE_EQUAL_PILOT1_PROOF_PATH)).catch(error => {
+    if (error.code === 'ENOENT') rawCheck(false, 'LOAD', 'NORMAL ordered four-passive equal pilot1 proof missing');
+    throw error;
+  });
+  const priorWithOrderedFourPassiveDivergentFinal = { ...historical, records: [...historical.records, ...allRecords.slice(0, 975)] };
+  validateNormalHeartFetterOrderedFourPassiveEqualPilot1Data({ proof: JSON.parse(fourPassiveEqualPilotBytes),
+    internal: { ...internal, records: allRecords.slice(975) }, historical: priorWithOrderedFourPassiveDivergentFinal, relations, mobility });
+  rawCheck(hash(fourPassiveEqualPilotBytes) === orderedFourPassiveEqualPilot1ProofSha256 && hash(canonicalBytes) === orderedFourPassiveEqualPilot1OwnerSha256,
+    'BYTES', 'NORMAL ordered four-passive equal pilot1 proof and owner pins');
+  process.stdout.write('NORMAL Heart Fetter ordered four-passive equal pilot1 raw conditions: PASS (1 Hero; 1 claim; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter ordered four-passive divergent final1 raw conditions: PASS (1 Hero; 1 claim; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter ordered four-passive divergent pilot5 raw conditions: PASS (5 Heroes; 5 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter ordered three-passive divergent pilot5 raw conditions: PASS (5 Heroes; 8 claims; MANUAL_REVIEW)\n');

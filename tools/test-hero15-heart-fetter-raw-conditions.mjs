@@ -747,7 +747,7 @@ console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases
   const relations=await json('canonical/hero-job-relations.v1.json');
   const mobility=await json('canonical/hero-final-job-base-mobility.v1.json');
   const before = count => ({...historical,records:[...historical.records,...allRecords.slice(0,count)]});
-  const input={internal:{...internal,records:allRecords.slice(974)},historical:before(974),
+  const input={internal:{...internal,records:allRecords.slice(974,975)},historical:before(974),
     proof:await json(ORDERED_FOUR_PASSIVE_DIVERGENT_FINAL1_PROOF_PATH),relations,mobility};
   validateNormalHeartFetterOrderedFourPassiveDivergentFinal1Data(input);
   assert.equal(input.proof.claims.length,1);
@@ -784,4 +784,57 @@ console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases
     console.log(expected);
   }
   console.log('NORMAL Heart Fetter ordered four-passive divergent final1 focused negatives: PASS (8)');
+}
+
+{
+  const { ORDERED_FOUR_PASSIVE_EQUAL_PILOT1_PROOF_PATH, validateNormalHeartFetterOrderedFourPassiveEqualPilot1Data,
+    ORDERED_FOUR_PASSIVE_DIVERGENT_FINAL1_PROOF_PATH, validateNormalHeartFetterOrderedFourPassiveDivergentFinal1Data } =
+    await import('./validate-hero15-heart-fetter-raw-conditions.mjs');
+  const json = async p => JSON.parse(await readFile(`${root}/${p}`, 'utf8'));
+  const { internalNormalFinalJobRawConditions: internal, ...historical } = await json('canonical/hero-heart-fetter-raw-conditions.v1.json');
+  const allRecords=internal.records;
+  const relations=await json('canonical/hero-job-relations.v1.json');
+  const mobility=await json('canonical/hero-final-job-base-mobility.v1.json');
+  const before = count => ({...historical,records:[...historical.records,...allRecords.slice(0,count)]});
+  const input={internal:{...internal,records:allRecords.slice(975)},historical:before(975),
+    proof:await json(ORDERED_FOUR_PASSIVE_EQUAL_PILOT1_PROOF_PATH),relations,mobility};
+  validateNormalHeartFetterOrderedFourPassiveEqualPilot1Data(input);
+  assert.equal(input.proof.claims.length,1);
+  const c=input.proof.claims[0];
+  assert.equal(c.sourceProvenance.heroInfoRecordIndex,19);
+  assert.equal(c.sourceProvenance.heroInformationRecordIndex,19);
+  assert.deepEqual(c.passiveBuffIds,[70621,9970621,9870621,9770621]);
+  assert.deepEqual(c.sourceProvenance.buffRecordIndices,[33061,33062,33063,33064]);
+  assert.deepEqual(c.conditions,Array.from({length:4},()=>({conditionType:7,conditionParams:[305]})));
+  assert.deepEqual(input.historical.records.filter(r=>r.heroId===20).map(r=>r.skillId).sort((a,b)=>a-b),[70622,70623,70624]);
+
+  const prior={internal:{...internal,records:allRecords.slice(974,975)},historical:before(974),
+    proof:await json(ORDERED_FOUR_PASSIVE_DIVERGENT_FINAL1_PROOF_PATH),relations,mobility};
+  validateNormalHeartFetterOrderedFourPassiveDivergentFinal1Data(prior);
+  assert.equal(prior.proof.claims[0].skillId,800029);
+
+  const claim=d=>d.proof.claims[0], where=d=>claim(d).sourceProvenance;
+  const cases=[
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 20/4/70621',d=>{claim(d).skillId=70622;}],
+    ['LOCATOR','physical source positions 20/4/70621',d=>{where(d).heroInformationRecordIndex=7;}],
+    ['LOCATOR','physical source positions 20/4/70621',d=>{where(d).heroInfoRecordIndex=7;where(d).heroInformationRecordIndex=7;}],
+    ['LOCATOR','physical source positions 20/4/70621',d=>{
+      const ids=claim(d).passiveBuffIds, pos=where(d).buffRecordIndices;
+      [ids[2],ids[3]]=[ids[3],ids[2]]; [pos[2],pos[3]]=[pos[3],pos[2]];
+    }],
+    ['CONDITION','literal Buff conditions 20/4/70621',d=>{claim(d).conditions[3].conditionParams=[352];}],
+    ['CONDITION','literal Buff conditions 20/4/70621',d=>{claim(d).conditions=claim(d).conditions.slice(0,1);}],
+    ['RELATION','NORMAL final display witness 20/4/70621',d=>{d.mobility.records=d.mobility.records.filter(r=>r.heroId!==20||r.jobId!==305);}],
+    ['OWNER','duplicate historical claim 20/4/70621',d=>{d.historical.records.push(claim(d));}],
+    ['OWNER','exact ordered internal claims',d=>{d.internal.records[0].provenance='evidence/source/bonds/heart-fetter-raw-conditions-normal-four-passive-ordered-divergent-final1.v1.json#/claims/0';}],
+  ];
+  assert.equal(cases.length,9);
+  for (const [code,message,mutate] of cases) {
+    const d=structuredClone(input);
+    mutate(d);
+    const expected=`NORMAL Heart Fetter raw conditions [${code}]: ${message}`;
+    assert.throws(()=>validateNormalHeartFetterOrderedFourPassiveEqualPilot1Data(d),error=>error.message===expected);
+    console.log(expected);
+  }
+  console.log('NORMAL Heart Fetter ordered four-passive equal pilot1 focused negatives: PASS (9)');
 }
