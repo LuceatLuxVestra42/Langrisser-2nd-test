@@ -3064,6 +3064,412 @@
         },
         "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
         "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-first21.v1.json#/claims/77"
+      },
+      {
+        "heroId": 1,
+        "heartFetterId": 1,
+        "heartFetterLevel": 4,
+        "skillId": 70233,
+        "passiveBuffIds": [
+          70233
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              206
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 1,
+          "heroInformationRecordIndex": 0,
+          "heartFetterRecordIndex": 0,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 16424,
+          "buffRecordIndices": [
+            32664
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/0"
+      },
+      {
+        "heroId": 1,
+        "heartFetterId": 1,
+        "heartFetterLevel": 7,
+        "skillId": 70238,
+        "passiveBuffIds": [
+          70238
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              206
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 1,
+          "heroInformationRecordIndex": 0,
+          "heartFetterRecordIndex": 0,
+          "unlockSkillArrayIndex": 6,
+          "skillRecordIndex": 16429,
+          "buffRecordIndices": [
+            32669
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/1"
+      },
+      {
+        "heroId": 38,
+        "heartFetterId": 38,
+        "heartFetterLevel": 4,
+        "skillId": 70679,
+        "passiveBuffIds": [
+          70679
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              353
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 37,
+          "heroInformationRecordIndex": 38,
+          "heartFetterRecordIndex": 36,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 16870,
+          "buffRecordIndices": [
+            33123
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/2"
+      },
+      {
+        "heroId": 38,
+        "heartFetterId": 38,
+        "heartFetterLevel": 4,
+        "skillId": 70680,
+        "passiveBuffIds": [
+          70680
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              819
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 37,
+          "heroInformationRecordIndex": 38,
+          "heartFetterRecordIndex": 36,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 16871,
+          "buffRecordIndices": [
+            33124
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/3"
+      },
+      {
+        "heroId": 38,
+        "heartFetterId": 38,
+        "heartFetterLevel": 7,
+        "skillId": 70681,
+        "passiveBuffIds": [
+          70681
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              353
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 37,
+          "heroInformationRecordIndex": 38,
+          "heartFetterRecordIndex": 36,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 16872,
+          "buffRecordIndices": [
+            33125
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/4"
+      },
+      {
+        "heroId": 38,
+        "heartFetterId": 38,
+        "heartFetterLevel": 7,
+        "skillId": 70682,
+        "passiveBuffIds": [
+          70682
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              819
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 37,
+          "heroInformationRecordIndex": 38,
+          "heartFetterRecordIndex": 36,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 16873,
+          "buffRecordIndices": [
+            33126
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/5"
+      },
+      {
+        "heroId": 39,
+        "heartFetterId": 39,
+        "heartFetterLevel": 4,
+        "skillId": 70683,
+        "passiveBuffIds": [
+          70683
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1010
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 38,
+          "heroInformationRecordIndex": 39,
+          "heartFetterRecordIndex": 37,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 16874,
+          "buffRecordIndices": [
+            33127
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/6"
+      },
+      {
+        "heroId": 39,
+        "heartFetterId": 39,
+        "heartFetterLevel": 4,
+        "skillId": 70684,
+        "passiveBuffIds": [
+          70684
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1108
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 38,
+          "heroInformationRecordIndex": 39,
+          "heartFetterRecordIndex": 37,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 16875,
+          "buffRecordIndices": [
+            33128
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/7"
+      },
+      {
+        "heroId": 39,
+        "heartFetterId": 39,
+        "heartFetterLevel": 7,
+        "skillId": 70685,
+        "passiveBuffIds": [
+          70685
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1010
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 38,
+          "heroInformationRecordIndex": 39,
+          "heartFetterRecordIndex": 37,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 16876,
+          "buffRecordIndices": [
+            33129
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/8"
+      },
+      {
+        "heroId": 39,
+        "heartFetterId": 39,
+        "heartFetterLevel": 7,
+        "skillId": 70686,
+        "passiveBuffIds": [
+          70686
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1108
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 38,
+          "heroInformationRecordIndex": 39,
+          "heartFetterRecordIndex": 37,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 16877,
+          "buffRecordIndices": [
+            33130
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/9"
+      },
+      {
+        "heroId": 40,
+        "heartFetterId": 40,
+        "heartFetterLevel": 4,
+        "skillId": 70763,
+        "passiveBuffIds": [
+          70763
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              204
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 39,
+          "heroInformationRecordIndex": 40,
+          "heartFetterRecordIndex": 38,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 16954,
+          "buffRecordIndices": [
+            33207
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/10"
+      },
+      {
+        "heroId": 40,
+        "heartFetterId": 40,
+        "heartFetterLevel": 7,
+        "skillId": 70765,
+        "passiveBuffIds": [
+          70765
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              204
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 39,
+          "heroInformationRecordIndex": 40,
+          "heartFetterRecordIndex": 38,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 16956,
+          "buffRecordIndices": [
+            33209
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/11"
+      },
+      {
+        "heroId": 42,
+        "heartFetterId": 42,
+        "heartFetterLevel": 4,
+        "skillId": 971031,
+        "passiveBuffIds": [
+          971031
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              605
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 41,
+          "heroInformationRecordIndex": 42,
+          "heartFetterRecordIndex": 40,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 17222,
+          "buffRecordIndices": [
+            33491
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/12"
+      },
+      {
+        "heroId": 42,
+        "heartFetterId": 42,
+        "heartFetterLevel": 7,
+        "skillId": 971033,
+        "passiveBuffIds": [
+          971033
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              605
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 41,
+          "heroInformationRecordIndex": 42,
+          "heartFetterRecordIndex": 40,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 17224,
+          "buffRecordIndices": [
+            33493
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json#/claims/13"
       }
     ]
   }

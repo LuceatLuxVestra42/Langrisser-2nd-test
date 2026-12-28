@@ -103,6 +103,10 @@ export function validateNormalHeartFetterFirst21Data(input) {
   return validateNormalRawBatch(input, first21Rows, FIRST21_PROOF_PATH);
 }
 
+export function validateNormalHeartFetterDivergent5Data(input) {
+  return validateNormalRawBatch(input, divergent5Rows, DIVERGENT5_PROOF_PATH);
+}
+
 function validateNormalRawBatch({ proof, internal, historical, relations, mobility }, rows, proofPath) {
   rawCheck(rawKeys(proof, ['schemaVersion','conditionType7Meaning','source','claims'])
     && proof.schemaVersion === 1 && Array.isArray(proof.claims), 'SCHEMA', 'proof shape');
@@ -114,13 +118,13 @@ function validateNormalRawBatch({ proof, internal, historical, relations, mobili
     rawKeys(row, ['heroId','heartFetterId','heartFetterLevel','skillId','passiveBuffIds','conditions','sourceProvenance','normalFinalDisplayWitness'])),
   'SCHEMA', 'exact claim fields and population');
   const existing = new Set(historical.records.map(r => `${r.heroId}/${r.heartFetterLevel}/${r.skillId}`));
-  const expected = rows.map(([h,level,job,skill,si,bi,slot,info,fetter,connectionId], i) => {
+  const expected = rows.map(([h,level,job,skill,si,bi,slot,info,fetter,connectionId,heroIndex = info], i) => {
     const row = proof.claims[i];
     const key = `${h}/${level}/${skill}`;
     rawCheck(!existing.has(key), 'OWNER', `duplicate historical claim ${key}`);
     rawCheck(row.heroId === h && row.heartFetterId === h && row.heartFetterLevel === level && row.skillId === skill,
       'SCOPE', `ordered NORMAL Lv4/Lv7 claim ${key}`);
-    const sourceProvenance = { heroInfoRecordIndex:info, heroInformationRecordIndex:info, heartFetterRecordIndex:fetter,
+    const sourceProvenance = { heroInfoRecordIndex:heroIndex, heroInformationRecordIndex:info, heartFetterRecordIndex:fetter,
       unlockSkillArrayIndex:slot, skillRecordIndex:si, buffRecordIndices:[bi] };
     rawCheck(JSON.stringify(row.sourceProvenance) === JSON.stringify(sourceProvenance),
       'LOCATOR', `physical source positions ${key}`);
@@ -223,6 +227,26 @@ const first21Rows = [
 const first21ProofSha256 = "27d31ddb55c7004c6c9c6376e66e77bfd311b772d519283b8f0657d759e716e0";
 const first21OwnerSha256 = "6f7ccd6d32cce6d54b59b7c9835922a0afbe80be4a45883342ca8aa12037179a";
 
+export const DIVERGENT5_PROOF_PATH = "evidence/source/bonds/heart-fetter-raw-conditions-normal-divergent5.v1.json";
+const divergent5Rows = [
+  [1, 4, 206, 70233, 16424, 32664, 0, 0, 0, 18, 1],
+  [1, 7, 206, 70238, 16429, 32669, 6, 0, 0, 18, 1],
+  [38, 4, 353, 70679, 16870, 33123, 0, 38, 36, 383, 37],
+  [38, 4, 819, 70680, 16871, 33124, 1, 38, 36, 384, 37],
+  [38, 7, 353, 70681, 16872, 33125, 2, 38, 36, 383, 37],
+  [38, 7, 819, 70682, 16873, 33126, 3, 38, 36, 384, 37],
+  [39, 4, 1010, 70683, 16874, 33127, 0, 39, 37, 395, 38],
+  [39, 4, 1108, 70684, 16875, 33128, 1, 39, 37, 394, 38],
+  [39, 7, 1010, 70685, 16876, 33129, 2, 39, 37, 395, 38],
+  [39, 7, 1108, 70686, 16877, 33130, 3, 39, 37, 394, 38],
+  [40, 4, 204, 70763, 16954, 33207, 0, 40, 38, 404, 39],
+  [40, 7, 204, 70765, 16956, 33209, 2, 40, 38, 404, 39],
+  [42, 4, 605, 971031, 17222, 33491, 0, 42, 40, 424, 41],
+  [42, 7, 605, 971033, 17224, 33493, 1, 42, 40, 424, 41],
+];
+const divergent5ProofSha256 = "d03a608cd139f92e75c6a4fd1edcd36771b90343b84bd5b4da543369e50db73c";
+const divergent5OwnerSha256 = "2545c1b8250f835fd0869b0716d42eba21346ea09138a3f27f4a5844d8b36ed8";
+
 export async function validateHero15HeartFetterRawConditions(root=process.cwd()) {
   const read = async p=>lianaFetterInput(p, JSON.parse(await readFile(resolve(root,p),'utf8')), root);
   const canonicalBytes = await readFile(resolve(root, CANONICAL_PATH));
@@ -250,13 +274,25 @@ export async function validateHero15HeartFetterRawConditions(root=process.cwd())
     if (error.code === 'ENOENT') rawCheck(false, 'LOAD', 'NORMAL first21 proof missing');
     throw error;
   });
-  const extension = { ...internal, records: allRecords.slice(20) };
+  const extension = { ...internal, records: allRecords.slice(20, 98) };
   const previouslyOwned = { ...historical, records: [...historical.records, ...pilot.records] };
   validateNormalHeartFetterFirst21Data({
     proof: JSON.parse(first21Bytes), internal: extension, historical: previouslyOwned, relations, mobility,
   });
-  rawCheck(hash(first21Bytes) === first21ProofSha256 && hash(canonicalBytes) === first21OwnerSha256,
-    'BYTES', 'NORMAL first21 proof and owner pins');
+  const first21Document = { ...historical, internalNormalFinalJobRawConditions: { ...internal, records: allRecords.slice(0, 98) } };
+  rawCheck(hash(first21Bytes) === first21ProofSha256
+    && hash(JSON.stringify(first21Document, null, 2) + '\n') === first21OwnerSha256,
+  'BYTES', 'NORMAL first21 proof and owner pins');
+  const divergentBytes = await readFile(resolve(root, DIVERGENT5_PROOF_PATH)).catch(error => {
+    if (error.code === 'ENOENT') rawCheck(false, 'LOAD', 'NORMAL divergent5 proof missing');
+    throw error;
+  });
+  const priorBatches = { ...historical, records: [...historical.records, ...allRecords.slice(0, 98)] };
+  validateNormalHeartFetterDivergent5Data({ proof: JSON.parse(divergentBytes),
+    internal: { ...internal, records: allRecords.slice(98) }, historical: priorBatches, relations, mobility });
+  rawCheck(hash(divergentBytes) === divergent5ProofSha256 && hash(canonicalBytes) === divergent5OwnerSha256,
+    'BYTES', 'NORMAL divergent5 proof and owner pins');
+  process.stdout.write('NORMAL Heart Fetter divergent5 raw conditions: PASS (5 Heroes; 14 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter first21 raw conditions: PASS (21 Heroes; 78 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter raw conditions: PASS (5 Heroes; 20 claims; MANUAL_REVIEW)\n');
   process.stdout.write('Hero 15 Heart Fetter raw conditions: PASS (4 claims; runtime meaning remains MANUAL_REVIEW; no publication)\n');
