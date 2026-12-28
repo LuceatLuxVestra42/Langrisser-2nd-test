@@ -183,11 +183,51 @@ function verifyPreLanceBaseline(canonical, records, sourceEdges, baseline) {
   }
 }
 
+export const rank3DirectPilotPath = 'evidence/source/configdata/hero-soldier-normal-rank3-direct-heroes17-21.v1.json';
+const rank3DirectPilotSha256 = '86a974e06734b9e40df854f3b257f806182e411064fa98d7db62993b364b7e85';
+const rank3DirectPilotRows = [[17,203,28,10],[17,610,130,14],[17,616,132,1],[17,621,136,3],[17,639,146,1],[17,641,148,2],[17,644,151,2],[17,647,154,2],[17,1006,184,2],[17,1015,189,2],[17,1031,200,0],[17,1034,203,1],[17,1037,206,1],[17,1038,207,2],[18,610,130,2],[18,613,131,1],[18,621,136,4],[18,631,140,7],[18,635,142,1],[18,644,151,3],[18,802,158,8],[18,805,160,0],[18,815,167,16],[19,231,39,1],[19,502,108,1],[19,504,110,0],[19,510,115,0],[19,511,116,0],[19,512,117,1],[19,513,118,7],[19,514,119,0],[19,515,120,0],[20,311,62,1],[20,314,64,0],[20,324,68,4],[20,338,79,1],[20,340,81,3],[20,341,82,1],[20,410,93,2],[20,426,104,2],[20,427,105,2],[20,610,130,10],[20,631,140,8],[20,1009,186,1],[20,1031,200,2],[20,1032,201,2],[20,1034,203,2],[20,1035,204,0],[20,1037,206,2],[21,105,5,6],[21,112,8,2],[21,115,9,2],[21,130,18,2],[21,203,28,3],[21,216,35,1],[21,219,36,1],[21,249,51,3],[21,250,52,1],[21,334,75,3],[21,338,79,2],[21,1033,202,0],[21,1036,205,2]];
+const rank3DirectPilotManifest = {"artifactPath":"evidence/source/configdata/hero-soldier-normal-rank3-direct-heroes17-21.v1.json","claimType":"hero-soldier-normal-rank3-direct-heroes17-21","claimCount":62,"admissionAuthority":false};
+const rank3DirectPilotSource = {"commit":"6475e63ee23d18adf733756c26a14fa9e3ed662c","path":"data/configdata/ConfigDataSoldierInfo.json","bytes":1078582,"sha256":"8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4","gitBlob":"23649493c4d4c602e8d990db7bb5fade11747cc3"};
+
+export function validateRank3DirectPilot(records, evidence, heroIds, soldierVariants, names, publicIds) {
+  check(evidence?.schemaVersion === 1 && evidence.claimType === 'hero-soldier-normal-rank3-direct-heroes17-21'
+    && evidence.canonical === false && evidence.generated === false && evidence.productionRuntimeDependency === false
+    && isDeepStrictEqual(evidence.source, rank3DirectPilotSource), 'Rank3 pilot source or evidence boundary');
+  check(Array.isArray(evidence.records) && evidence.records.length === rank3DirectPilotRows.length, 'Rank3 pilot claim population');
+  check(records.length === rank3DirectPilotRows.length, 'Rank3 pilot canonical population');
+  const labels = new Map();
+  for (const name of names) {
+    if (!labels.has(name.soldierId)) labels.set(name.soldierId, []);
+    labels.get(name.soldierId).push(name);
+  }
+  return rank3DirectPilotRows.map(([heroId, soldierId, i, e], index) => {
+    const key = pairKey(heroId, soldierId);
+    check(heroIds.has(heroId) && soldierVariants.get(soldierId) === 'NORMAL', `Rank3 pilot identity ${key}`);
+    check(!publicIds.has(heroId), `Rank3 pilot public Hero ${heroId}`);
+    const label = labels.get(soldierId);
+    check(label?.length === 1 && label[0].evidenceClass === 'A' && label[0].nameKo?.trim(), `Rank3 pilot localization ${key}`);
+    const source = evidence.records[index];
+    check(source?.recordLocator === `/${i}` && isDeepStrictEqual(source.claim, {
+      heroId, soldierId, fieldLocator: `/${i}/GetSoldierHeros_ID/${e}`,
+    }), `Rank3 pilot physical locator ${key}`);
+    const raw = source.rawFields;
+    check(raw?.ID === soldierId && raw.Rank === 3 && Array.isArray(raw.GetSoldierHeros_ID)
+      && raw.GetSoldierHeros_ID[e] === heroId && raw.GetSoldierHeros_ID.filter(id => id === heroId).length === 1,
+    `Rank3 pilot original Rank/element ${key}`);
+    const provenance = [{ sourceKind: 'BASE_SOLDIER_HERO', sourceClass: 'DIRECT',
+      origin: { table: 'ConfigDataSoldierInfo', recordId: soldierId, recordKeyField: 'ID', field: 'GetSoldierHeros_ID' } }];
+    check(isDeepStrictEqual(records[index], { heroId, soldierId, evidenceClass: 'A',
+      evidencePoolLocator: `${directManifestPath}#heroId=${heroId}&soldierId=${soldierId}`, provenance,
+    }), `Rank3 pilot canonical pair/provenance ${key}`);
+    return { heroId, soldierId, provenance };
+  });
+}
+
 export async function validateHeroSoldierRelations() {
   const rewardEvidence = await validateSpHeroRewardSource();
   const [
     directManifest,
-    canonical,
+    canonicalWithPilot,
     heroOwner,
     soldierOwner,
     lanceDocuments,
@@ -218,7 +258,7 @@ export async function validateHeroSoldierRelations() {
   exactKeys(directManifest, [
     'schemaVersion','sourceRole','canonical','generated','productionRuntimeDependency','canonicalTarget',
     'claimScope','locatorFormat','locatorSemantics','sourceSemanticsContract','sources',
-    'preservedBaselineRegression','knownLimitations','claimScopedAdmissionEvidence','claimScopedDirectAdmissionEvidence','hero16DirectAdmissionEvidence','hero16PrivateDirectEvidence'
+    'preservedBaselineRegression','knownLimitations','claimScopedAdmissionEvidence','claimScopedDirectAdmissionEvidence','hero16DirectAdmissionEvidence','hero16PrivateDirectEvidence','rank3DirectPilotEvidence'
   ], 'direct-source provenance manifest');
   check(directManifest.schemaVersion === 1
     && directManifest.sourceRole === 'hero_soldier_direct_source_provenance'
@@ -426,6 +466,11 @@ export async function validateHeroSoldierRelations() {
     && sourceSemantics.compositionRules.spExpandIsAdditiveNotFullList === true
     && sourceSemantics.compositionRules.spFormLinkAloneCreatesNoEdge === true,
   'Hero-Soldier composition semantics drift');
+
+  check(Array.isArray(canonicalWithPilot?.records), 'canonical records are missing');
+  const pilotKeys = new Set(rank3DirectPilotRows.map(([h,s]) => pairKey(h,s)));
+  const pilotRows = canonicalWithPilot.records.filter(row => pilotKeys.has(pairKey(row.heroId,row.soldierId)));
+  const canonical = { ...canonicalWithPilot, records: canonicalWithPilot.records.filter(row => !pilotKeys.has(pairKey(row.heroId,row.soldierId))) };
 
   exactKeys(canonical, ['schemaVersion','scope','heroEndpointOwner','soldierEndpointOwner','evidencePool','records'], 'canonical Hero-Soldier document');
   check(canonical.schemaVersion === 1, 'unsupported canonical schemaVersion');
@@ -641,13 +686,24 @@ export async function validateHeroSoldierRelations() {
   check(isDeepStrictEqual(priorMulti, directManifest.preservedBaselineRegression.multiProvenanceEdges),
     'preserved dual-provenance edge regression drift');
 
+  check(isDeepStrictEqual(directManifest.rank3DirectPilotEvidence, rank3DirectPilotManifest), 'Rank3 pilot manifest link drift');
+  const pilotBytes = await readBytes(rank3DirectPilotPath);
+  check(createHash('sha256').update(pilotBytes).digest('hex') === rank3DirectPilotSha256, 'Rank3 pilot evidence SHA-256 mismatch');
+  const publication = await readJson('docs/decisions/hero-index-publication.v1.json');
+  const publicIds = new Set(publication.approvedScope.detailHeroIds);
+  const pilotEdges = validateRank3DirectPilot(pilotRows, JSON.parse(pilotBytes), heroIds, soldierVariant, normalNames.records, publicIds);
+  const all = canonicalWithPilot.records;
+  check(all.length === admittedReconstructed.length + pilotEdges.length && all.every((row,i) => i === 0 || row.heroId > all[i-1].heroId
+    || (row.heroId === all[i-1].heroId && row.soldierId > all[i-1].soldierId)), 'Rank3 pilot full owner ordering');
+  sourceKindCounts.BASE_SOLDIER_HERO += pilotEdges.length;
+
   return {
-    relationCount: admittedReconstructed.length,
-    provenanceCount,
+    relationCount: admittedReconstructed.length + pilotEdges.length,
+    provenanceCount: provenanceCount + pilotEdges.length,
     sourceKindCounts,
     admittedHero15SpInheritanceRelations: hero15SpCanonical.length,
     deferredSpInheritanceCandidates: 0,
-    sourceReconstructionCandidateCount: admittedReconstructed.length,
+    sourceReconstructionCandidateCount: admittedReconstructed.length + pilotEdges.length,
     missingEdges: missing.length,
     extraEdges: extra.length,
     provenanceMismatches: provenanceMismatches.length,

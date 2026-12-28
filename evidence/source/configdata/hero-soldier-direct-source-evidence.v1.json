@@ -106,5 +106,11 @@
     "claimCount": 1,
     "locatorFormat": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=<HeroID>&soldierId=<SoldierID>",
     "admissionAuthority": false
+  },
+  "rank3DirectPilotEvidence": {
+    "artifactPath": "evidence/source/configdata/hero-soldier-normal-rank3-direct-heroes17-21.v1.json",
+    "claimType": "hero-soldier-normal-rank3-direct-heroes17-21",
+    "claimCount": 62,
+    "admissionAuthority": false
   }
 }

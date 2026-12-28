@@ -1,0 +1,2338 @@
+{
+  "schemaVersion": 1,
+  "claimType": "hero-soldier-normal-rank3-direct-heroes17-21",
+  "source": {
+    "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+    "path": "data/configdata/ConfigDataSoldierInfo.json",
+    "bytes": 1078582,
+    "sha256": "8a73b178be5b2f15ebcc84e83741d42e242ea4650f1d590fb2c1bcee8b8bbcc4",
+    "gitBlob": "23649493c4d4c602e8d990db7bb5fade11747cc3"
+  },
+  "canonical": false,
+  "generated": false,
+  "productionRuntimeDependency": false,
+  "records": [
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 203,
+        "fieldLocator": "/28/GetSoldierHeros_ID/10"
+      },
+      "recordLocator": "/28",
+      "rawFields": {
+        "ID": 203,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          7,
+          12,
+          21,
+          53,
+          33,
+          55,
+          70,
+          30,
+          72,
+          17,
+          86,
+          87,
+          101,
+          135,
+          99,
+          123,
+          137,
+          112,
+          124,
+          99172,
+          99182,
+          99184,
+          99190,
+          99192,
+          99207,
+          99209,
+          99210,
+          99215,
+          99217,
+          99218,
+          99223,
+          99226,
+          99228,
+          99235,
+          99241,
+          99258,
+          99262
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 610,
+        "fieldLocator": "/130/GetSoldierHeros_ID/14"
+      },
+      "recordLocator": "/130",
+      "rawFields": {
+        "ID": 610,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          9,
+          18,
+          1,
+          36,
+          39,
+          34,
+          49,
+          38,
+          28,
+          20,
+          56,
+          70,
+          30,
+          17,
+          60,
+          61,
+          88,
+          67,
+          83,
+          92,
+          78,
+          134,
+          113,
+          35,
+          126,
+          141,
+          119,
+          99162,
+          99169,
+          99171,
+          129,
+          99167,
+          146,
+          147,
+          148,
+          99178,
+          99179,
+          99181,
+          99183,
+          99185,
+          99187,
+          99188,
+          99189,
+          99193,
+          99196,
+          99197,
+          99200,
+          99203,
+          99204,
+          99210,
+          99214,
+          99231,
+          99234,
+          99243,
+          99244,
+          99248,
+          99249,
+          99270,
+          99272,
+          99287
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 616,
+        "fieldLocator": "/132/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/132",
+      "rawFields": {
+        "ID": 616,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          9,
+          17,
+          22,
+          36,
+          28,
+          61,
+          57,
+          29,
+          88,
+          83,
+          92,
+          121,
+          113,
+          109,
+          142,
+          119,
+          99162,
+          99181,
+          99191,
+          99199,
+          99220,
+          99230
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 621,
+        "fieldLocator": "/136/GetSoldierHeros_ID/3"
+      },
+      "recordLocator": "/136",
+      "rawFields": {
+        "ID": 621,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          9,
+          13,
+          17,
+          18,
+          22,
+          30,
+          31,
+          51,
+          38,
+          71,
+          61,
+          57,
+          59,
+          15,
+          81,
+          35,
+          84,
+          4,
+          92,
+          94,
+          75,
+          111,
+          125,
+          131,
+          116,
+          102,
+          120,
+          134,
+          96,
+          113,
+          108,
+          119,
+          105,
+          99169,
+          99171,
+          129,
+          99185,
+          99188,
+          99199,
+          99205,
+          99219,
+          99220,
+          99229,
+          99231,
+          99237,
+          99238,
+          99239,
+          99240,
+          99244,
+          99261,
+          99271,
+          99274,
+          99280,
+          99283
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 639,
+        "fieldLocator": "/146/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/146",
+      "rawFields": {
+        "ID": 639,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          13,
+          17,
+          22,
+          29,
+          30,
+          57,
+          61,
+          92,
+          109,
+          111,
+          120,
+          121,
+          142,
+          99162,
+          99171,
+          129,
+          99167,
+          147,
+          99199,
+          99203,
+          99220
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 641,
+        "fieldLocator": "/148/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/148",
+      "rawFields": {
+        "ID": 641,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          9,
+          17,
+          39,
+          71,
+          126,
+          129,
+          131,
+          134,
+          99163,
+          99169,
+          99171,
+          99187,
+          99188,
+          99197,
+          99209,
+          99222,
+          99240,
+          99244,
+          99248,
+          99251,
+          99261,
+          99287
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 644,
+        "fieldLocator": "/151/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/151",
+      "rawFields": {
+        "ID": 644,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          13,
+          17,
+          18,
+          59,
+          71,
+          108,
+          119,
+          125,
+          126,
+          99169,
+          99171,
+          99187,
+          99188,
+          99220,
+          99280,
+          99287
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 647,
+        "fieldLocator": "/154/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/154",
+      "rawFields": {
+        "ID": 647,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          9,
+          17,
+          39,
+          71,
+          119,
+          129,
+          134,
+          99169,
+          99188,
+          99197,
+          99209,
+          99210,
+          99244,
+          99248,
+          99261
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 1006,
+        "fieldLocator": "/184/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/184",
+      "rawFields": {
+        "ID": 1006,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          7,
+          9,
+          17,
+          37,
+          28,
+          54,
+          39,
+          71,
+          67,
+          82,
+          84,
+          85,
+          76,
+          78,
+          103,
+          134,
+          136,
+          98,
+          108,
+          118,
+          106,
+          99166,
+          99169,
+          99171,
+          129,
+          99186,
+          99195,
+          99212,
+          99221,
+          99228,
+          99242,
+          99250,
+          99253,
+          99255,
+          99265,
+          99266,
+          99275,
+          99278,
+          99279,
+          99280
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 1015,
+        "fieldLocator": "/189/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/189",
+      "rawFields": {
+        "ID": 1015,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          9,
+          17,
+          43,
+          39,
+          28,
+          71,
+          59,
+          67,
+          83,
+          84,
+          78,
+          134,
+          108,
+          126,
+          119,
+          99169,
+          129,
+          99181,
+          99187,
+          99188,
+          99197,
+          99204,
+          99209,
+          99222,
+          99236,
+          99244,
+          99248,
+          99251,
+          99261,
+          99287
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 1031,
+        "fieldLocator": "/200/GetSoldierHeros_ID/0"
+      },
+      "recordLocator": "/200",
+      "rawFields": {
+        "ID": 1031,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          17,
+          38,
+          20,
+          94,
+          116,
+          134,
+          99169,
+          99171,
+          99188,
+          99244,
+          99248,
+          99261,
+          99264,
+          99287
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 1034,
+        "fieldLocator": "/203/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/203",
+      "rawFields": {
+        "ID": 1034,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          9,
+          17,
+          20,
+          38,
+          39,
+          71,
+          84,
+          126,
+          129,
+          134,
+          99163,
+          99171,
+          99188,
+          99197,
+          99204,
+          99209,
+          99222,
+          99251,
+          99264
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 1037,
+        "fieldLocator": "/206/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/206",
+      "rawFields": {
+        "ID": 1037,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          9,
+          17,
+          20,
+          71,
+          84,
+          126,
+          129,
+          134,
+          99188,
+          99197,
+          99204,
+          99222,
+          99244,
+          99251,
+          99264,
+          99278
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 17,
+        "soldierId": 1038,
+        "fieldLocator": "/207/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/207",
+      "rawFields": {
+        "ID": 1038,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          9,
+          17,
+          28,
+          39,
+          59,
+          67,
+          103,
+          106,
+          119,
+          129,
+          134,
+          99188,
+          99197,
+          99204,
+          99244,
+          99248,
+          99267,
+          99268,
+          99269
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 18,
+        "soldierId": 610,
+        "fieldLocator": "/130/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/130",
+      "rawFields": {
+        "ID": 610,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          9,
+          18,
+          1,
+          36,
+          39,
+          34,
+          49,
+          38,
+          28,
+          20,
+          56,
+          70,
+          30,
+          17,
+          60,
+          61,
+          88,
+          67,
+          83,
+          92,
+          78,
+          134,
+          113,
+          35,
+          126,
+          141,
+          119,
+          99162,
+          99169,
+          99171,
+          129,
+          99167,
+          146,
+          147,
+          148,
+          99178,
+          99179,
+          99181,
+          99183,
+          99185,
+          99187,
+          99188,
+          99189,
+          99193,
+          99196,
+          99197,
+          99200,
+          99203,
+          99204,
+          99210,
+          99214,
+          99231,
+          99234,
+          99243,
+          99244,
+          99248,
+          99249,
+          99270,
+          99272,
+          99287
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 18,
+        "soldierId": 613,
+        "fieldLocator": "/131/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/131",
+      "rawFields": {
+        "ID": 613,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          13,
+          18,
+          1,
+          56,
+          70,
+          60,
+          63,
+          103,
+          116,
+          109,
+          119,
+          99162,
+          99164,
+          147,
+          99177,
+          99178,
+          99181,
+          99185,
+          99187,
+          99188,
+          99189,
+          99200,
+          99204,
+          99205,
+          99210,
+          99220,
+          99236
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 18,
+        "soldierId": 621,
+        "fieldLocator": "/136/GetSoldierHeros_ID/4"
+      },
+      "recordLocator": "/136",
+      "rawFields": {
+        "ID": 621,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          9,
+          13,
+          17,
+          18,
+          22,
+          30,
+          31,
+          51,
+          38,
+          71,
+          61,
+          57,
+          59,
+          15,
+          81,
+          35,
+          84,
+          4,
+          92,
+          94,
+          75,
+          111,
+          125,
+          131,
+          116,
+          102,
+          120,
+          134,
+          96,
+          113,
+          108,
+          119,
+          105,
+          99169,
+          99171,
+          129,
+          99185,
+          99188,
+          99199,
+          99205,
+          99219,
+          99220,
+          99229,
+          99231,
+          99237,
+          99238,
+          99239,
+          99240,
+          99244,
+          99261,
+          99271,
+          99274,
+          99280,
+          99283
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 18,
+        "soldierId": 631,
+        "fieldLocator": "/140/GetSoldierHeros_ID/7"
+      },
+      "recordLocator": "/140",
+      "rawFields": {
+        "ID": 631,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          11,
+          27,
+          26,
+          42,
+          47,
+          36,
+          49,
+          18,
+          20,
+          29,
+          81,
+          88,
+          95,
+          121,
+          142,
+          148,
+          99193,
+          99225
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 18,
+        "soldierId": 635,
+        "fieldLocator": "/142/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/142",
+      "rawFields": {
+        "ID": 635,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          13,
+          18,
+          30,
+          42,
+          61,
+          111,
+          116,
+          113,
+          99162,
+          147,
+          148,
+          99196,
+          99214
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 18,
+        "soldierId": 644,
+        "fieldLocator": "/151/GetSoldierHeros_ID/3"
+      },
+      "recordLocator": "/151",
+      "rawFields": {
+        "ID": 644,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          13,
+          17,
+          18,
+          59,
+          71,
+          108,
+          119,
+          125,
+          126,
+          99169,
+          99171,
+          99187,
+          99188,
+          99220,
+          99280,
+          99287
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 18,
+        "soldierId": 802,
+        "fieldLocator": "/158/GetSoldierHeros_ID/8"
+      },
+      "recordLocator": "/158",
+      "rawFields": {
+        "ID": 802,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          5,
+          8,
+          15,
+          4,
+          29,
+          31,
+          43,
+          51,
+          18,
+          13,
+          56,
+          61,
+          57,
+          81,
+          92,
+          125,
+          116,
+          120,
+          96,
+          100,
+          113,
+          109,
+          141,
+          119,
+          105,
+          99165,
+          99168,
+          99177,
+          99178,
+          99185,
+          99191,
+          99196,
+          99199,
+          99203,
+          99205,
+          99219,
+          99229,
+          99232,
+          99237,
+          99238,
+          99239,
+          99249,
+          99271,
+          99274,
+          99283
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 18,
+        "soldierId": 805,
+        "fieldLocator": "/160/GetSoldierHeros_ID/0"
+      },
+      "recordLocator": "/160",
+      "rawFields": {
+        "ID": 805,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          18,
+          29,
+          38,
+          81
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 18,
+        "soldierId": 815,
+        "fieldLocator": "/167/GetSoldierHeros_ID/16"
+      },
+      "recordLocator": "/167",
+      "rawFields": {
+        "ID": 815,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          4,
+          8,
+          15,
+          31,
+          43,
+          56,
+          57,
+          92,
+          96,
+          100,
+          105,
+          109,
+          99165,
+          111,
+          120,
+          102,
+          18,
+          99168,
+          99174,
+          99185,
+          99184,
+          99199,
+          99205,
+          99219,
+          99232,
+          99238,
+          99283
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 19,
+        "soldierId": 231,
+        "fieldLocator": "/39/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/39",
+      "rawFields": {
+        "ID": 231,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          19,
+          34,
+          52,
+          53,
+          69,
+          66,
+          63,
+          65,
+          64,
+          77,
+          110,
+          133,
+          99,
+          139,
+          118,
+          106,
+          104,
+          99170,
+          146,
+          99175,
+          99180,
+          144,
+          145,
+          143,
+          99211,
+          99213,
+          99233,
+          99235,
+          99253,
+          99256,
+          99265,
+          99266,
+          99279,
+          99282,
+          99284
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 19,
+        "soldierId": 502,
+        "fieldLocator": "/108/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/108",
+      "rawFields": {
+        "ID": 502,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          10,
+          19,
+          41,
+          51,
+          52,
+          74,
+          60,
+          62,
+          65,
+          97,
+          99172,
+          99183,
+          99203,
+          99213,
+          99214,
+          99241,
+          99281
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 19,
+        "soldierId": 504,
+        "fieldLocator": "/110/GetSoldierHeros_ID/0"
+      },
+      "recordLocator": "/110",
+      "rawFields": {
+        "ID": 504,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          19,
+          41,
+          52,
+          37,
+          59,
+          83,
+          99213,
+          99242,
+          99281
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 19,
+        "soldierId": 510,
+        "fieldLocator": "/115/GetSoldierHeros_ID/0"
+      },
+      "recordLocator": "/115",
+      "rawFields": {
+        "ID": 510,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          19,
+          41,
+          37,
+          62,
+          65,
+          134,
+          99172,
+          99183,
+          99213
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 19,
+        "soldierId": 511,
+        "fieldLocator": "/116/GetSoldierHeros_ID/0"
+      },
+      "recordLocator": "/116",
+      "rawFields": {
+        "ID": 511,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          19,
+          40,
+          51,
+          97,
+          125,
+          119,
+          99187,
+          99203,
+          99214,
+          99281
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 19,
+        "soldierId": 512,
+        "fieldLocator": "/117/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/117",
+      "rawFields": {
+        "ID": 512,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          97,
+          19,
+          41,
+          62,
+          99172,
+          99183,
+          99213,
+          99281
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 19,
+        "soldierId": 513,
+        "fieldLocator": "/118/GetSoldierHeros_ID/7"
+      },
+      "recordLocator": "/118",
+      "rawFields": {
+        "ID": 513,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          125,
+          51,
+          59,
+          97,
+          62,
+          83,
+          37,
+          19,
+          41,
+          99172,
+          99183,
+          99197,
+          99203,
+          99222,
+          99241,
+          99248,
+          99251,
+          99281,
+          99287
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 19,
+        "soldierId": 514,
+        "fieldLocator": "/119/GetSoldierHeros_ID/0"
+      },
+      "recordLocator": "/119",
+      "rawFields": {
+        "ID": 514,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          19,
+          37,
+          41,
+          52,
+          62,
+          97,
+          125,
+          99172,
+          99183,
+          99187,
+          99191,
+          99203
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 19,
+        "soldierId": 515,
+        "fieldLocator": "/120/GetSoldierHeros_ID/0"
+      },
+      "recordLocator": "/120",
+      "rawFields": {
+        "ID": 515,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          19,
+          52,
+          62,
+          97,
+          99172,
+          99183,
+          99203,
+          99214,
+          99241
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 311,
+        "fieldLocator": "/62/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/62",
+      "rawFields": {
+        "ID": 311,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          20,
+          1,
+          37,
+          38,
+          54,
+          79,
+          88,
+          85,
+          94,
+          76,
+          101,
+          123,
+          99176,
+          99180,
+          144,
+          99198,
+          99202,
+          99212,
+          99215,
+          99221,
+          99224,
+          99255,
+          99264,
+          99275,
+          99277,
+          99279,
+          99282,
+          99284,
+          99286
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 314,
+        "fieldLocator": "/64/GetSoldierHeros_ID/0"
+      },
+      "recordLocator": "/64",
+      "rawFields": {
+        "ID": 314,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          20,
+          1,
+          37,
+          97,
+          135,
+          98,
+          99166,
+          99212,
+          99224,
+          99275,
+          99277,
+          99279
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 324,
+        "fieldLocator": "/68/GetSoldierHeros_ID/4"
+      },
+      "recordLocator": "/68",
+      "rawFields": {
+        "ID": 324,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          27,
+          16,
+          26,
+          47,
+          20,
+          53,
+          79,
+          66,
+          89,
+          93,
+          95,
+          110,
+          115,
+          137,
+          99174,
+          99176,
+          144,
+          145,
+          99202,
+          99206,
+          99273
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 338,
+        "fieldLocator": "/79/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/79",
+      "rawFields": {
+        "ID": 338,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          7,
+          20,
+          21,
+          34,
+          40,
+          64,
+          85,
+          88,
+          94,
+          101,
+          104,
+          112,
+          137,
+          144,
+          99167,
+          99170,
+          99174,
+          99180,
+          99182,
+          99194,
+          99195,
+          99208,
+          99218,
+          99221,
+          99223,
+          99225,
+          99233,
+          99246,
+          99255,
+          99256,
+          99263,
+          99264,
+          99277,
+          99286
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 340,
+        "fieldLocator": "/81/GetSoldierHeros_ID/3"
+      },
+      "recordLocator": "/81",
+      "rawFields": {
+        "ID": 340,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          14,
+          16,
+          20,
+          53,
+          66,
+          95,
+          127,
+          144,
+          99186,
+          99192,
+          99195,
+          99202,
+          99208,
+          99215,
+          99221,
+          99226,
+          99227,
+          99233,
+          99256,
+          99263,
+          99273,
+          99277,
+          99282,
+          99284,
+          99286
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 341,
+        "fieldLocator": "/82/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/82",
+      "rawFields": {
+        "ID": 341,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          20,
+          25,
+          64,
+          101,
+          99170,
+          99176,
+          99182,
+          99202,
+          99215,
+          99221,
+          99224,
+          99226,
+          99233,
+          99262,
+          99263,
+          99264,
+          99275
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 410,
+        "fieldLocator": "/93/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/93",
+      "rawFields": {
+        "ID": 410,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          25,
+          20,
+          1,
+          37,
+          38,
+          49,
+          54,
+          85,
+          94,
+          76,
+          125,
+          127,
+          136,
+          98,
+          106,
+          99163,
+          99166,
+          99186,
+          99212,
+          99221,
+          99242,
+          99263,
+          99264,
+          99273,
+          99275,
+          99278,
+          99282
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 426,
+        "fieldLocator": "/104/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/104",
+      "rawFields": {
+        "ID": 426,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          16,
+          20,
+          25,
+          53,
+          64,
+          76,
+          106,
+          110,
+          99166,
+          99170,
+          99202,
+          99212,
+          99215,
+          99226,
+          99242,
+          99259,
+          99262,
+          99263,
+          99264,
+          99278
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 427,
+        "fieldLocator": "/105/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/105",
+      "rawFields": {
+        "ID": 427,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          14,
+          16,
+          20,
+          101,
+          110,
+          99176,
+          99180,
+          99202,
+          99212,
+          99215,
+          99218,
+          99227,
+          99246,
+          99255,
+          99264,
+          99268,
+          99270,
+          99277,
+          99278,
+          99282,
+          99284
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 610,
+        "fieldLocator": "/130/GetSoldierHeros_ID/10"
+      },
+      "recordLocator": "/130",
+      "rawFields": {
+        "ID": 610,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          8,
+          9,
+          18,
+          1,
+          36,
+          39,
+          34,
+          49,
+          38,
+          28,
+          20,
+          56,
+          70,
+          30,
+          17,
+          60,
+          61,
+          88,
+          67,
+          83,
+          92,
+          78,
+          134,
+          113,
+          35,
+          126,
+          141,
+          119,
+          99162,
+          99169,
+          99171,
+          129,
+          99167,
+          146,
+          147,
+          148,
+          99178,
+          99179,
+          99181,
+          99183,
+          99185,
+          99187,
+          99188,
+          99189,
+          99193,
+          99196,
+          99197,
+          99200,
+          99203,
+          99204,
+          99210,
+          99214,
+          99231,
+          99234,
+          99243,
+          99244,
+          99248,
+          99249,
+          99270,
+          99272,
+          99287
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 631,
+        "fieldLocator": "/140/GetSoldierHeros_ID/8"
+      },
+      "recordLocator": "/140",
+      "rawFields": {
+        "ID": 631,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          11,
+          27,
+          26,
+          42,
+          47,
+          36,
+          49,
+          18,
+          20,
+          29,
+          81,
+          88,
+          95,
+          121,
+          142,
+          148,
+          99193,
+          99225
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 1009,
+        "fieldLocator": "/186/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/186",
+      "rawFields": {
+        "ID": 1009,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          7,
+          20,
+          37,
+          38,
+          28,
+          54,
+          71,
+          59,
+          82,
+          85,
+          76,
+          134,
+          136,
+          98,
+          118,
+          106,
+          99181
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 1031,
+        "fieldLocator": "/200/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/200",
+      "rawFields": {
+        "ID": 1031,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          17,
+          38,
+          20,
+          94,
+          116,
+          134,
+          99169,
+          99171,
+          99188,
+          99244,
+          99248,
+          99261,
+          99264,
+          99287
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 1032,
+        "fieldLocator": "/201/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/201",
+      "rawFields": {
+        "ID": 1032,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          7,
+          37,
+          20,
+          76,
+          85,
+          136,
+          94,
+          139,
+          99166,
+          99186,
+          99195,
+          99210,
+          99212,
+          99218,
+          99221,
+          99242,
+          99255,
+          99264,
+          99265,
+          99266,
+          99275,
+          99278,
+          99279,
+          99284
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 1034,
+        "fieldLocator": "/203/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/203",
+      "rawFields": {
+        "ID": 1034,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          9,
+          17,
+          20,
+          38,
+          39,
+          71,
+          84,
+          126,
+          129,
+          134,
+          99163,
+          99171,
+          99188,
+          99197,
+          99204,
+          99209,
+          99222,
+          99251,
+          99264
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 1035,
+        "fieldLocator": "/204/GetSoldierHeros_ID/0"
+      },
+      "recordLocator": "/204",
+      "rawFields": {
+        "ID": 1035,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          20,
+          28,
+          54,
+          98,
+          106,
+          136,
+          139,
+          99166,
+          99212,
+          99275
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 20,
+        "soldierId": 1037,
+        "fieldLocator": "/206/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/206",
+      "rawFields": {
+        "ID": 1037,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          9,
+          17,
+          20,
+          71,
+          84,
+          126,
+          129,
+          134,
+          99188,
+          99197,
+          99204,
+          99222,
+          99244,
+          99251,
+          99264,
+          99278
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 105,
+        "fieldLocator": "/5/GetSoldierHeros_ID/6"
+      },
+      "recordLocator": "/5",
+      "rawFields": {
+        "ID": 105,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          7,
+          8,
+          9,
+          43,
+          37,
+          54,
+          21,
+          71,
+          80,
+          87,
+          91,
+          94,
+          97,
+          127,
+          135,
+          136,
+          122,
+          108,
+          126,
+          104,
+          99163,
+          130,
+          99190,
+          99198,
+          99210,
+          99275
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 112,
+        "fieldLocator": "/8/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/8",
+      "rawFields": {
+        "ID": 112,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          7,
+          8,
+          21,
+          43,
+          54,
+          35,
+          97,
+          127,
+          108,
+          126,
+          118,
+          104,
+          99169,
+          130,
+          99210,
+          99220
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 115,
+        "fieldLocator": "/9/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/9",
+      "rawFields": {
+        "ID": 115,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          25,
+          12,
+          21,
+          32,
+          16,
+          53,
+          55,
+          72,
+          86,
+          91,
+          65,
+          132,
+          102,
+          136,
+          99,
+          114,
+          140,
+          99172,
+          99177,
+          99179
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 130,
+        "fieldLocator": "/18/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/18",
+      "rawFields": {
+        "ID": 130,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          7,
+          25,
+          21,
+          32,
+          136,
+          122,
+          112,
+          99161,
+          140,
+          99179,
+          99180,
+          143,
+          99202,
+          99208,
+          99211,
+          99234,
+          99250,
+          99252,
+          99253,
+          99279,
+          99282
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 203,
+        "fieldLocator": "/28/GetSoldierHeros_ID/3"
+      },
+      "recordLocator": "/28",
+      "rawFields": {
+        "ID": 203,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          7,
+          12,
+          21,
+          53,
+          33,
+          55,
+          70,
+          30,
+          72,
+          17,
+          86,
+          87,
+          101,
+          135,
+          99,
+          123,
+          137,
+          112,
+          124,
+          99172,
+          99182,
+          99184,
+          99190,
+          99192,
+          99207,
+          99209,
+          99210,
+          99215,
+          99217,
+          99218,
+          99223,
+          99226,
+          99228,
+          99235,
+          99241,
+          99258,
+          99262
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 216,
+        "fieldLocator": "/35/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/35",
+      "rawFields": {
+        "ID": 216,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          1,
+          21,
+          32,
+          37,
+          59,
+          82,
+          85,
+          87,
+          91,
+          76,
+          127,
+          134,
+          104,
+          99166,
+          99212,
+          99221,
+          99228,
+          99250,
+          99255,
+          99263
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 219,
+        "fieldLocator": "/36/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/36",
+      "rawFields": {
+        "ID": 219,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          25,
+          21,
+          3,
+          37,
+          70,
+          59,
+          82,
+          91,
+          99190,
+          99228
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 249,
+        "fieldLocator": "/51/GetSoldierHeros_ID/3"
+      },
+      "recordLocator": "/51",
+      "rawFields": {
+        "ID": 249,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          7,
+          10,
+          21,
+          33,
+          34,
+          53,
+          64,
+          87,
+          91,
+          118,
+          124,
+          143,
+          99164,
+          99182,
+          99184,
+          99215,
+          99223,
+          99224,
+          99226,
+          99230,
+          99235,
+          99245,
+          99259,
+          99262,
+          99280,
+          99284
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 250,
+        "fieldLocator": "/52/GetSoldierHeros_ID/1"
+      },
+      "recordLocator": "/52",
+      "rawFields": {
+        "ID": 250,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          10,
+          21,
+          23,
+          36,
+          64,
+          82,
+          91,
+          104,
+          106,
+          136,
+          99164,
+          99167,
+          99182,
+          99190,
+          99211,
+          99221,
+          99228,
+          99245,
+          99250,
+          99263,
+          99266,
+          99272
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 334,
+        "fieldLocator": "/75/GetSoldierHeros_ID/3"
+      },
+      "recordLocator": "/75",
+      "rawFields": {
+        "ID": 334,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          7,
+          16,
+          21,
+          34,
+          94,
+          127,
+          123,
+          99278
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 338,
+        "fieldLocator": "/79/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/79",
+      "rawFields": {
+        "ID": 338,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          7,
+          20,
+          21,
+          34,
+          40,
+          64,
+          85,
+          88,
+          94,
+          101,
+          104,
+          112,
+          137,
+          144,
+          99167,
+          99170,
+          99174,
+          99180,
+          99182,
+          99194,
+          99195,
+          99208,
+          99218,
+          99221,
+          99223,
+          99225,
+          99233,
+          99246,
+          99255,
+          99256,
+          99263,
+          99264,
+          99277,
+          99286
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 1033,
+        "fieldLocator": "/202/GetSoldierHeros_ID/0"
+      },
+      "recordLocator": "/202",
+      "rawFields": {
+        "ID": 1033,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          21,
+          54,
+          59,
+          82,
+          103,
+          106,
+          118,
+          135,
+          99163,
+          99224,
+          99228,
+          99242,
+          99244,
+          99253,
+          99265
+        ]
+      }
+    },
+    {
+      "claim": {
+        "heroId": 21,
+        "soldierId": 1036,
+        "fieldLocator": "/205/GetSoldierHeros_ID/2"
+      },
+      "recordLocator": "/205",
+      "rawFields": {
+        "ID": 1036,
+        "Rank": 3,
+        "GetSoldierHeros_ID": [
+          6,
+          7,
+          21,
+          54,
+          85,
+          98,
+          106,
+          135,
+          99166,
+          99186,
+          99212,
+          99242,
+          99250,
+          99264,
+          99279,
+          99280,
+          99284
+        ]
+      }
+    }
+  ]
+}
