@@ -123,6 +123,10 @@ export function validateNormalHeartFetterMixedRowPilot5Data(input) {
   return validateNormalRawBatch(input, mixedRowPilot5Rows, MIXED_ROW_PILOT5_PROOF_PATH);
 }
 
+export function validateNormalHeartFetterMixedRowFirst26Data(input) {
+  return validateNormalRawBatch(input, mixedRowFirst26Rows, MIXED_ROW_FIRST26_PROOF_PATH);
+}
+
 function validateNormalRawBatch({ proof, internal, historical, relations, mobility }, rows, proofPath) {
   rawCheck(rawKeys(proof, ['schemaVersion','conditionType7Meaning','source','claims'])
     && proof.schemaVersion === 1 && Array.isArray(proof.claims), 'SCHEMA', 'proof shape');
@@ -1020,6 +1024,80 @@ const mixedRowPilot5Rows = [
 const mixedRowPilot5ProofSha256 = "9bb3d562eb5e9189d15da16849260c0c7a8419424ca4bf28e27f6ce6babbe1dc";
 const mixedRowPilot5OwnerSha256 = "82cb9f99768db6be5f74ec5d57afab19d16f3112e09096674bf9ddee589ffb0a";
 
+export const MIXED_ROW_FIRST26_PROOF_PATH = "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json";
+const mixedRowFirst26Rows = [
+  [97, 4, 105, 971411, 17602, 33879, 0, 97, 95, 973, 94],
+  [97, 4, 503, 971412, 17603, 33880, 1, 97, 95, 974, 94],
+  [97, 7, 105, 971413, 17604, 33881, 2, 97, 95, 973, 94],
+  [106, 4, 214, 971937, 18128, 34423, 0, 106, 104, 1063, 103],
+  [106, 4, 1046, 971938, 18129, 34424, 1, 106, 104, 1064, 103],
+  [106, 7, 214, 971939, 18130, 34425, 2, 106, 104, 1063, 103],
+  [116, 4, 704, 971510, 17701, 33985, 1, 117, 114, 1165, 112],
+  [116, 4, 730, 971509, 17700, 33984, 0, 117, 114, 1164, 112],
+  [118, 4, 247, 971907, 18098, 34388, 0, 119, 116, 1184, 113],
+  [118, 7, 247, 971909, 18100, 34393, 2, 119, 116, 1184, 113],
+  [123, 4, 306, 971710, 17901, 34190, 1, 124, 121, 1235, 118],
+  [123, 4, 370, 971709, 17900, 34189, 0, 124, 121, 1234, 118],
+  [123, 7, 370, 971711, 17902, 34191, 2, 124, 121, 1234, 118],
+  [125, 4, 835, 971440, 17631, 33910, 1, 126, 123, 1255, 120],
+  [125, 4, 1028, 971439, 17630, 33909, 0, 126, 123, 1254, 120],
+  [131, 4, 704, 971471, 17662, 33943, 0, 132, 129, 1313, 125],
+  [131, 7, 408, 971474, 17665, 33949, 3, 132, 129, 1314, 125],
+  [131, 7, 704, 971473, 17664, 33948, 2, 132, 129, 1313, 125],
+  [136, 4, 120, 971598, 17789, 34078, 1, 137, 134, 1364, 130],
+  [136, 7, 120, 971600, 17791, 34080, 3, 137, 134, 1364, 130],
+  [136, 7, 1033, 971599, 17790, 34079, 2, 137, 134, 1363, 130],
+  [143, 4, 207, 800030, 18215, 34518, 1, 144, 141, 1434, 137],
+  [143, 7, 207, 800032, 18217, 34521, 3, 144, 141, 1434, 137],
+  [99165, 4, 746, 800077, 18262, 34566, 0, 166, 163, 991653, 147],
+  [99165, 4, 866, 800078, 18263, 34567, 1, 166, 163, 991654, 147],
+  [99165, 7, 866, 800080, 18265, 34570, 3, 166, 163, 991654, 147],
+  [99173, 4, 254, 800221, 18406, 34711, 0, 174, 171, 991733, 155],
+  [99173, 4, 868, 800222, 18407, 34712, 1, 174, 171, 991734, 155],
+  [99185, 4, 751, 800432, 18617, 34924, 1, 186, 183, 991854, 167],
+  [99185, 4, 808, 800431, 18616, 34923, 0, 186, 183, 991853, 167],
+  [99186, 4, 261, 800461, 18646, 34955, 0, 187, 184, 991863, 168],
+  [99186, 4, 1060, 800462, 18647, 34956, 1, 187, 184, 991864, 168],
+  [99197, 4, 760, 800615, 18800, 35111, 0, 198, 195, 991973, 179],
+  [99197, 4, 1066, 800616, 18801, 35112, 1, 198, 195, 991974, 179],
+  [99197, 7, 1066, 800618, 18803, 35115, 3, 198, 195, 991974, 179],
+  [99199, 4, 763, 800635, 18820, 35132, 0, 200, 197, 991993, 181],
+  [99199, 4, 811, 800636, 18821, 35133, 1, 200, 197, 991994, 181],
+  [99199, 7, 811, 800638, 18823, 35136, 3, 200, 197, 991994, 181],
+  [99203, 4, 512, 800701, 18886, 35199, 0, 204, 201, 992033, 185],
+  [99203, 4, 514, 800702, 18887, 35200, 1, 204, 201, 992034, 185],
+  [99208, 4, 117, 800761, 18946, 35261, 0, 209, 206, 992083, 190],
+  [99208, 4, 892, 800762, 18947, 35262, 1, 209, 206, 992084, 190],
+  [99208, 7, 892, 800764, 18949, 35265, 3, 209, 206, 992084, 190],
+  [99213, 4, 214, 800833, 19018, 35334, 0, 214, 211, 992133, 195],
+  [99213, 4, 516, 800834, 19019, 35335, 1, 214, 211, 992134, 195],
+  [99213, 7, 516, 800836, 19021, 35338, 3, 214, 211, 992134, 195],
+  [99229, 4, 774, 801055, 19240, 35557, 0, 231, 227, 992293, 211],
+  [99229, 4, 896, 801056, 19241, 35558, 1, 231, 227, 992294, 211],
+  [99229, 7, 774, 801057, 19242, 35559, 2, 231, 227, 992293, 211],
+  [99231, 4, 777, 801083, 19268, 35586, 0, 233, 229, 992313, 213],
+  [99231, 4, 779, 801084, 19269, 35587, 1, 233, 229, 992314, 213],
+  [99231, 7, 777, 801085, 19270, 35588, 2, 233, 229, 992313, 213],
+  [99241, 4, 20208, 801233, 19418, 35737, 0, 243, 239, 992413, 223],
+  [99241, 7, 518, 801236, 19421, 35744, 3, 243, 239, 992414, 223],
+  [99244, 4, 789, 801275, 19460, 35783, 0, 246, 242, 992443, 226],
+  [99244, 4, 1083, 801276, 19461, 35784, 1, 246, 242, 992444, 226],
+  [99254, 4, 440, 801415, 19600, 35925, 0, 257, 252, 992543, 236],
+  [99254, 4, 20219, 801416, 19601, 35926, 1, 257, 252, 992544, 236],
+  [99254, 7, 20219, 801418, 19603, 35929, 3, 257, 252, 992544, 236],
+  [99264, 4, 20302, 801552, 19737, 36063, 1, 267, 262, 992644, 246],
+  [99264, 4, 201003, 801551, 19736, 36062, 0, 267, 262, 992643, 246],
+  [99264, 7, 201003, 801553, 19738, 36064, 2, 267, 262, 992643, 246],
+  [99271, 4, 20706, 801645, 19830, 36157, 0, 274, 269, 992713, 253],
+  [99271, 4, 20821, 801646, 19831, 36158, 1, 274, 269, 992714, 253],
+  [99271, 7, 20706, 801647, 19832, 36159, 2, 274, 269, 992713, 253],
+  [99281, 4, 447, 801784, 19969, 36299, 1, 284, 279, 992814, 263],
+  [99281, 7, 447, 801786, 19971, 36301, 3, 284, 279, 992814, 263],
+  [99281, 7, 521, 801785, 19970, 36300, 2, 284, 279, 992813, 263],
+];
+const mixedRowFirst26ProofSha256 = "183bb8af83908079ea3a2ce626406e23705596fad69f80279bb23205f31540cd";
+const mixedRowFirst26OwnerSha256 = "d6badd929e6ff9334b81b54693c2e74f19758570518dce2219397d2284d864d2";
+
 export async function validateHero15HeartFetterRawConditions(root=process.cwd()) {
   const read = async p=>lianaFetterInput(p, JSON.parse(await readFile(resolve(root,p),'utf8')), root);
   const canonicalBytes = await readFile(resolve(root, CANONICAL_PATH));
@@ -1106,9 +1184,21 @@ export async function validateHero15HeartFetterRawConditions(root=process.cwd())
   });
   const priorWithFinal61 = { ...historical, records: [...historical.records, ...allRecords.slice(0, 832)] };
   validateNormalHeartFetterMixedRowPilot5Data({ proof: JSON.parse(mixedBytes),
-    internal: { ...internal, records: allRecords.slice(832) }, historical: priorWithFinal61, relations, mobility });
-  rawCheck(hash(mixedBytes) === mixedRowPilot5ProofSha256 && hash(canonicalBytes) === mixedRowPilot5OwnerSha256,
-    'BYTES', 'NORMAL mixed row pilot5 proof and owner pins');
+    internal: { ...internal, records: allRecords.slice(832, 845) }, historical: priorWithFinal61, relations, mobility });
+  const mixedPilotDocument = { ...historical, internalNormalFinalJobRawConditions: { ...internal, records: allRecords.slice(0, 845) } };
+  rawCheck(hash(mixedBytes) === mixedRowPilot5ProofSha256
+    && hash(JSON.stringify(mixedPilotDocument, null, 2) + '\n') === mixedRowPilot5OwnerSha256,
+  'BYTES', 'NORMAL mixed row pilot5 proof and owner pins');
+  const first26Bytes = await readFile(resolve(root, MIXED_ROW_FIRST26_PROOF_PATH)).catch(error => {
+    if (error.code === 'ENOENT') rawCheck(false, 'LOAD', 'NORMAL mixed row first26 proof missing');
+    throw error;
+  });
+  const priorWithMixedPilot = { ...historical, records: [...historical.records, ...allRecords.slice(0, 845)] };
+  validateNormalHeartFetterMixedRowFirst26Data({ proof: JSON.parse(first26Bytes),
+    internal: { ...internal, records: allRecords.slice(845) }, historical: priorWithMixedPilot, relations, mobility });
+  rawCheck(hash(first26Bytes) === mixedRowFirst26ProofSha256 && hash(canonicalBytes) === mixedRowFirst26OwnerSha256,
+    'BYTES', 'NORMAL mixed row first26 proof and owner pins');
+  process.stdout.write('NORMAL Heart Fetter mixed row first26 raw conditions: PASS (26 Heroes; 68 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter mixed row pilot5 raw conditions: PASS (5 Heroes; 13 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter divergent final61 raw conditions: PASS (61 Heroes; 208 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter divergent second65 raw conditions: PASS (65 Heroes; 258 claims; MANUAL_REVIEW)\n');

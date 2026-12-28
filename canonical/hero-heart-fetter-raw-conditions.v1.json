@@ -24727,6 +24727,1978 @@
         },
         "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
         "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-pilot5.v1.json#/claims/12"
+      },
+      {
+        "heroId": 97,
+        "heartFetterId": 97,
+        "heartFetterLevel": 4,
+        "skillId": 971411,
+        "passiveBuffIds": [
+          971411
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              105
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 94,
+          "heroInformationRecordIndex": 97,
+          "heartFetterRecordIndex": 95,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 17602,
+          "buffRecordIndices": [
+            33879
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/0"
+      },
+      {
+        "heroId": 97,
+        "heartFetterId": 97,
+        "heartFetterLevel": 4,
+        "skillId": 971412,
+        "passiveBuffIds": [
+          971412
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              503
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 94,
+          "heroInformationRecordIndex": 97,
+          "heartFetterRecordIndex": 95,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 17603,
+          "buffRecordIndices": [
+            33880
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/1"
+      },
+      {
+        "heroId": 97,
+        "heartFetterId": 97,
+        "heartFetterLevel": 7,
+        "skillId": 971413,
+        "passiveBuffIds": [
+          971413
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              105
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 94,
+          "heroInformationRecordIndex": 97,
+          "heartFetterRecordIndex": 95,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 17604,
+          "buffRecordIndices": [
+            33881
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/2"
+      },
+      {
+        "heroId": 106,
+        "heartFetterId": 106,
+        "heartFetterLevel": 4,
+        "skillId": 971937,
+        "passiveBuffIds": [
+          971937
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              214
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 103,
+          "heroInformationRecordIndex": 106,
+          "heartFetterRecordIndex": 104,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 18128,
+          "buffRecordIndices": [
+            34423
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/3"
+      },
+      {
+        "heroId": 106,
+        "heartFetterId": 106,
+        "heartFetterLevel": 4,
+        "skillId": 971938,
+        "passiveBuffIds": [
+          971938
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1046
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 103,
+          "heroInformationRecordIndex": 106,
+          "heartFetterRecordIndex": 104,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 18129,
+          "buffRecordIndices": [
+            34424
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/4"
+      },
+      {
+        "heroId": 106,
+        "heartFetterId": 106,
+        "heartFetterLevel": 7,
+        "skillId": 971939,
+        "passiveBuffIds": [
+          971939
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              214
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 103,
+          "heroInformationRecordIndex": 106,
+          "heartFetterRecordIndex": 104,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 18130,
+          "buffRecordIndices": [
+            34425
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/5"
+      },
+      {
+        "heroId": 116,
+        "heartFetterId": 116,
+        "heartFetterLevel": 4,
+        "skillId": 971510,
+        "passiveBuffIds": [
+          971510
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              704
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 112,
+          "heroInformationRecordIndex": 117,
+          "heartFetterRecordIndex": 114,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 17701,
+          "buffRecordIndices": [
+            33985
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/6"
+      },
+      {
+        "heroId": 116,
+        "heartFetterId": 116,
+        "heartFetterLevel": 4,
+        "skillId": 971509,
+        "passiveBuffIds": [
+          971509
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              730
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 112,
+          "heroInformationRecordIndex": 117,
+          "heartFetterRecordIndex": 114,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 17700,
+          "buffRecordIndices": [
+            33984
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/7"
+      },
+      {
+        "heroId": 118,
+        "heartFetterId": 118,
+        "heartFetterLevel": 4,
+        "skillId": 971907,
+        "passiveBuffIds": [
+          971907
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              247
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 113,
+          "heroInformationRecordIndex": 119,
+          "heartFetterRecordIndex": 116,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 18098,
+          "buffRecordIndices": [
+            34388
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/8"
+      },
+      {
+        "heroId": 118,
+        "heartFetterId": 118,
+        "heartFetterLevel": 7,
+        "skillId": 971909,
+        "passiveBuffIds": [
+          971909
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              247
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 113,
+          "heroInformationRecordIndex": 119,
+          "heartFetterRecordIndex": 116,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 18100,
+          "buffRecordIndices": [
+            34393
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/9"
+      },
+      {
+        "heroId": 123,
+        "heartFetterId": 123,
+        "heartFetterLevel": 4,
+        "skillId": 971710,
+        "passiveBuffIds": [
+          971710
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              306
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 118,
+          "heroInformationRecordIndex": 124,
+          "heartFetterRecordIndex": 121,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 17901,
+          "buffRecordIndices": [
+            34190
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/10"
+      },
+      {
+        "heroId": 123,
+        "heartFetterId": 123,
+        "heartFetterLevel": 4,
+        "skillId": 971709,
+        "passiveBuffIds": [
+          971709
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              370
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 118,
+          "heroInformationRecordIndex": 124,
+          "heartFetterRecordIndex": 121,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 17900,
+          "buffRecordIndices": [
+            34189
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/11"
+      },
+      {
+        "heroId": 123,
+        "heartFetterId": 123,
+        "heartFetterLevel": 7,
+        "skillId": 971711,
+        "passiveBuffIds": [
+          971711
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              370
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 118,
+          "heroInformationRecordIndex": 124,
+          "heartFetterRecordIndex": 121,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 17902,
+          "buffRecordIndices": [
+            34191
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/12"
+      },
+      {
+        "heroId": 125,
+        "heartFetterId": 125,
+        "heartFetterLevel": 4,
+        "skillId": 971440,
+        "passiveBuffIds": [
+          971440
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              835
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 120,
+          "heroInformationRecordIndex": 126,
+          "heartFetterRecordIndex": 123,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 17631,
+          "buffRecordIndices": [
+            33910
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/13"
+      },
+      {
+        "heroId": 125,
+        "heartFetterId": 125,
+        "heartFetterLevel": 4,
+        "skillId": 971439,
+        "passiveBuffIds": [
+          971439
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1028
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 120,
+          "heroInformationRecordIndex": 126,
+          "heartFetterRecordIndex": 123,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 17630,
+          "buffRecordIndices": [
+            33909
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/14"
+      },
+      {
+        "heroId": 131,
+        "heartFetterId": 131,
+        "heartFetterLevel": 4,
+        "skillId": 971471,
+        "passiveBuffIds": [
+          971471
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              704
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 125,
+          "heroInformationRecordIndex": 132,
+          "heartFetterRecordIndex": 129,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 17662,
+          "buffRecordIndices": [
+            33943
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/15"
+      },
+      {
+        "heroId": 131,
+        "heartFetterId": 131,
+        "heartFetterLevel": 7,
+        "skillId": 971474,
+        "passiveBuffIds": [
+          971474
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              408
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 125,
+          "heroInformationRecordIndex": 132,
+          "heartFetterRecordIndex": 129,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 17665,
+          "buffRecordIndices": [
+            33949
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/16"
+      },
+      {
+        "heroId": 131,
+        "heartFetterId": 131,
+        "heartFetterLevel": 7,
+        "skillId": 971473,
+        "passiveBuffIds": [
+          971473
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              704
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 125,
+          "heroInformationRecordIndex": 132,
+          "heartFetterRecordIndex": 129,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 17664,
+          "buffRecordIndices": [
+            33948
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/17"
+      },
+      {
+        "heroId": 136,
+        "heartFetterId": 136,
+        "heartFetterLevel": 4,
+        "skillId": 971598,
+        "passiveBuffIds": [
+          971598
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              120
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 130,
+          "heroInformationRecordIndex": 137,
+          "heartFetterRecordIndex": 134,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 17789,
+          "buffRecordIndices": [
+            34078
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/18"
+      },
+      {
+        "heroId": 136,
+        "heartFetterId": 136,
+        "heartFetterLevel": 7,
+        "skillId": 971600,
+        "passiveBuffIds": [
+          971600
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              120
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 130,
+          "heroInformationRecordIndex": 137,
+          "heartFetterRecordIndex": 134,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 17791,
+          "buffRecordIndices": [
+            34080
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/19"
+      },
+      {
+        "heroId": 136,
+        "heartFetterId": 136,
+        "heartFetterLevel": 7,
+        "skillId": 971599,
+        "passiveBuffIds": [
+          971599
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1033
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 130,
+          "heroInformationRecordIndex": 137,
+          "heartFetterRecordIndex": 134,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 17790,
+          "buffRecordIndices": [
+            34079
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/20"
+      },
+      {
+        "heroId": 143,
+        "heartFetterId": 143,
+        "heartFetterLevel": 4,
+        "skillId": 800030,
+        "passiveBuffIds": [
+          800030
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              207
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 137,
+          "heroInformationRecordIndex": 144,
+          "heartFetterRecordIndex": 141,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 18215,
+          "buffRecordIndices": [
+            34518
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/21"
+      },
+      {
+        "heroId": 143,
+        "heartFetterId": 143,
+        "heartFetterLevel": 7,
+        "skillId": 800032,
+        "passiveBuffIds": [
+          800032
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              207
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 137,
+          "heroInformationRecordIndex": 144,
+          "heartFetterRecordIndex": 141,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 18217,
+          "buffRecordIndices": [
+            34521
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/22"
+      },
+      {
+        "heroId": 99165,
+        "heartFetterId": 99165,
+        "heartFetterLevel": 4,
+        "skillId": 800077,
+        "passiveBuffIds": [
+          800077
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              746
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 147,
+          "heroInformationRecordIndex": 166,
+          "heartFetterRecordIndex": 163,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 18262,
+          "buffRecordIndices": [
+            34566
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/23"
+      },
+      {
+        "heroId": 99165,
+        "heartFetterId": 99165,
+        "heartFetterLevel": 4,
+        "skillId": 800078,
+        "passiveBuffIds": [
+          800078
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              866
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 147,
+          "heroInformationRecordIndex": 166,
+          "heartFetterRecordIndex": 163,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 18263,
+          "buffRecordIndices": [
+            34567
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/24"
+      },
+      {
+        "heroId": 99165,
+        "heartFetterId": 99165,
+        "heartFetterLevel": 7,
+        "skillId": 800080,
+        "passiveBuffIds": [
+          800080
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              866
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 147,
+          "heroInformationRecordIndex": 166,
+          "heartFetterRecordIndex": 163,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 18265,
+          "buffRecordIndices": [
+            34570
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/25"
+      },
+      {
+        "heroId": 99173,
+        "heartFetterId": 99173,
+        "heartFetterLevel": 4,
+        "skillId": 800221,
+        "passiveBuffIds": [
+          800221
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              254
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 155,
+          "heroInformationRecordIndex": 174,
+          "heartFetterRecordIndex": 171,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 18406,
+          "buffRecordIndices": [
+            34711
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/26"
+      },
+      {
+        "heroId": 99173,
+        "heartFetterId": 99173,
+        "heartFetterLevel": 4,
+        "skillId": 800222,
+        "passiveBuffIds": [
+          800222
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              868
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 155,
+          "heroInformationRecordIndex": 174,
+          "heartFetterRecordIndex": 171,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 18407,
+          "buffRecordIndices": [
+            34712
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/27"
+      },
+      {
+        "heroId": 99185,
+        "heartFetterId": 99185,
+        "heartFetterLevel": 4,
+        "skillId": 800432,
+        "passiveBuffIds": [
+          800432
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              751
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 167,
+          "heroInformationRecordIndex": 186,
+          "heartFetterRecordIndex": 183,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 18617,
+          "buffRecordIndices": [
+            34924
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/28"
+      },
+      {
+        "heroId": 99185,
+        "heartFetterId": 99185,
+        "heartFetterLevel": 4,
+        "skillId": 800431,
+        "passiveBuffIds": [
+          800431
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              808
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 167,
+          "heroInformationRecordIndex": 186,
+          "heartFetterRecordIndex": 183,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 18616,
+          "buffRecordIndices": [
+            34923
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/29"
+      },
+      {
+        "heroId": 99186,
+        "heartFetterId": 99186,
+        "heartFetterLevel": 4,
+        "skillId": 800461,
+        "passiveBuffIds": [
+          800461
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              261
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 168,
+          "heroInformationRecordIndex": 187,
+          "heartFetterRecordIndex": 184,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 18646,
+          "buffRecordIndices": [
+            34955
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/30"
+      },
+      {
+        "heroId": 99186,
+        "heartFetterId": 99186,
+        "heartFetterLevel": 4,
+        "skillId": 800462,
+        "passiveBuffIds": [
+          800462
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1060
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 168,
+          "heroInformationRecordIndex": 187,
+          "heartFetterRecordIndex": 184,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 18647,
+          "buffRecordIndices": [
+            34956
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/31"
+      },
+      {
+        "heroId": 99197,
+        "heartFetterId": 99197,
+        "heartFetterLevel": 4,
+        "skillId": 800615,
+        "passiveBuffIds": [
+          800615
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              760
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 179,
+          "heroInformationRecordIndex": 198,
+          "heartFetterRecordIndex": 195,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 18800,
+          "buffRecordIndices": [
+            35111
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/32"
+      },
+      {
+        "heroId": 99197,
+        "heartFetterId": 99197,
+        "heartFetterLevel": 4,
+        "skillId": 800616,
+        "passiveBuffIds": [
+          800616
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1066
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 179,
+          "heroInformationRecordIndex": 198,
+          "heartFetterRecordIndex": 195,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 18801,
+          "buffRecordIndices": [
+            35112
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/33"
+      },
+      {
+        "heroId": 99197,
+        "heartFetterId": 99197,
+        "heartFetterLevel": 7,
+        "skillId": 800618,
+        "passiveBuffIds": [
+          800618
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1066
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 179,
+          "heroInformationRecordIndex": 198,
+          "heartFetterRecordIndex": 195,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 18803,
+          "buffRecordIndices": [
+            35115
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/34"
+      },
+      {
+        "heroId": 99199,
+        "heartFetterId": 99199,
+        "heartFetterLevel": 4,
+        "skillId": 800635,
+        "passiveBuffIds": [
+          800635
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              763
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 181,
+          "heroInformationRecordIndex": 200,
+          "heartFetterRecordIndex": 197,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 18820,
+          "buffRecordIndices": [
+            35132
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/35"
+      },
+      {
+        "heroId": 99199,
+        "heartFetterId": 99199,
+        "heartFetterLevel": 4,
+        "skillId": 800636,
+        "passiveBuffIds": [
+          800636
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              811
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 181,
+          "heroInformationRecordIndex": 200,
+          "heartFetterRecordIndex": 197,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 18821,
+          "buffRecordIndices": [
+            35133
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/36"
+      },
+      {
+        "heroId": 99199,
+        "heartFetterId": 99199,
+        "heartFetterLevel": 7,
+        "skillId": 800638,
+        "passiveBuffIds": [
+          800638
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              811
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 181,
+          "heroInformationRecordIndex": 200,
+          "heartFetterRecordIndex": 197,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 18823,
+          "buffRecordIndices": [
+            35136
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/37"
+      },
+      {
+        "heroId": 99203,
+        "heartFetterId": 99203,
+        "heartFetterLevel": 4,
+        "skillId": 800701,
+        "passiveBuffIds": [
+          800701
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              512
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 185,
+          "heroInformationRecordIndex": 204,
+          "heartFetterRecordIndex": 201,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 18886,
+          "buffRecordIndices": [
+            35199
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/38"
+      },
+      {
+        "heroId": 99203,
+        "heartFetterId": 99203,
+        "heartFetterLevel": 4,
+        "skillId": 800702,
+        "passiveBuffIds": [
+          800702
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              514
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 185,
+          "heroInformationRecordIndex": 204,
+          "heartFetterRecordIndex": 201,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 18887,
+          "buffRecordIndices": [
+            35200
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/39"
+      },
+      {
+        "heroId": 99208,
+        "heartFetterId": 99208,
+        "heartFetterLevel": 4,
+        "skillId": 800761,
+        "passiveBuffIds": [
+          800761
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              117
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 190,
+          "heroInformationRecordIndex": 209,
+          "heartFetterRecordIndex": 206,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 18946,
+          "buffRecordIndices": [
+            35261
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/40"
+      },
+      {
+        "heroId": 99208,
+        "heartFetterId": 99208,
+        "heartFetterLevel": 4,
+        "skillId": 800762,
+        "passiveBuffIds": [
+          800762
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              892
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 190,
+          "heroInformationRecordIndex": 209,
+          "heartFetterRecordIndex": 206,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 18947,
+          "buffRecordIndices": [
+            35262
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/41"
+      },
+      {
+        "heroId": 99208,
+        "heartFetterId": 99208,
+        "heartFetterLevel": 7,
+        "skillId": 800764,
+        "passiveBuffIds": [
+          800764
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              892
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 190,
+          "heroInformationRecordIndex": 209,
+          "heartFetterRecordIndex": 206,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 18949,
+          "buffRecordIndices": [
+            35265
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/42"
+      },
+      {
+        "heroId": 99213,
+        "heartFetterId": 99213,
+        "heartFetterLevel": 4,
+        "skillId": 800833,
+        "passiveBuffIds": [
+          800833
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              214
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 195,
+          "heroInformationRecordIndex": 214,
+          "heartFetterRecordIndex": 211,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 19018,
+          "buffRecordIndices": [
+            35334
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/43"
+      },
+      {
+        "heroId": 99213,
+        "heartFetterId": 99213,
+        "heartFetterLevel": 4,
+        "skillId": 800834,
+        "passiveBuffIds": [
+          800834
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              516
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 195,
+          "heroInformationRecordIndex": 214,
+          "heartFetterRecordIndex": 211,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 19019,
+          "buffRecordIndices": [
+            35335
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/44"
+      },
+      {
+        "heroId": 99213,
+        "heartFetterId": 99213,
+        "heartFetterLevel": 7,
+        "skillId": 800836,
+        "passiveBuffIds": [
+          800836
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              516
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 195,
+          "heroInformationRecordIndex": 214,
+          "heartFetterRecordIndex": 211,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 19021,
+          "buffRecordIndices": [
+            35338
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/45"
+      },
+      {
+        "heroId": 99229,
+        "heartFetterId": 99229,
+        "heartFetterLevel": 4,
+        "skillId": 801055,
+        "passiveBuffIds": [
+          801055
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              774
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 211,
+          "heroInformationRecordIndex": 231,
+          "heartFetterRecordIndex": 227,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 19240,
+          "buffRecordIndices": [
+            35557
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/46"
+      },
+      {
+        "heroId": 99229,
+        "heartFetterId": 99229,
+        "heartFetterLevel": 4,
+        "skillId": 801056,
+        "passiveBuffIds": [
+          801056
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              896
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 211,
+          "heroInformationRecordIndex": 231,
+          "heartFetterRecordIndex": 227,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 19241,
+          "buffRecordIndices": [
+            35558
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/47"
+      },
+      {
+        "heroId": 99229,
+        "heartFetterId": 99229,
+        "heartFetterLevel": 7,
+        "skillId": 801057,
+        "passiveBuffIds": [
+          801057
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              774
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 211,
+          "heroInformationRecordIndex": 231,
+          "heartFetterRecordIndex": 227,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 19242,
+          "buffRecordIndices": [
+            35559
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/48"
+      },
+      {
+        "heroId": 99231,
+        "heartFetterId": 99231,
+        "heartFetterLevel": 4,
+        "skillId": 801083,
+        "passiveBuffIds": [
+          801083
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              777
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 213,
+          "heroInformationRecordIndex": 233,
+          "heartFetterRecordIndex": 229,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 19268,
+          "buffRecordIndices": [
+            35586
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/49"
+      },
+      {
+        "heroId": 99231,
+        "heartFetterId": 99231,
+        "heartFetterLevel": 4,
+        "skillId": 801084,
+        "passiveBuffIds": [
+          801084
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              779
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 213,
+          "heroInformationRecordIndex": 233,
+          "heartFetterRecordIndex": 229,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 19269,
+          "buffRecordIndices": [
+            35587
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/50"
+      },
+      {
+        "heroId": 99231,
+        "heartFetterId": 99231,
+        "heartFetterLevel": 7,
+        "skillId": 801085,
+        "passiveBuffIds": [
+          801085
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              777
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 213,
+          "heroInformationRecordIndex": 233,
+          "heartFetterRecordIndex": 229,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 19270,
+          "buffRecordIndices": [
+            35588
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/51"
+      },
+      {
+        "heroId": 99241,
+        "heartFetterId": 99241,
+        "heartFetterLevel": 4,
+        "skillId": 801233,
+        "passiveBuffIds": [
+          801233
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              20208
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 223,
+          "heroInformationRecordIndex": 243,
+          "heartFetterRecordIndex": 239,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 19418,
+          "buffRecordIndices": [
+            35737
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/52"
+      },
+      {
+        "heroId": 99241,
+        "heartFetterId": 99241,
+        "heartFetterLevel": 7,
+        "skillId": 801236,
+        "passiveBuffIds": [
+          801236
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              518
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 223,
+          "heroInformationRecordIndex": 243,
+          "heartFetterRecordIndex": 239,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 19421,
+          "buffRecordIndices": [
+            35744
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/53"
+      },
+      {
+        "heroId": 99244,
+        "heartFetterId": 99244,
+        "heartFetterLevel": 4,
+        "skillId": 801275,
+        "passiveBuffIds": [
+          801275
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              789
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 226,
+          "heroInformationRecordIndex": 246,
+          "heartFetterRecordIndex": 242,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 19460,
+          "buffRecordIndices": [
+            35783
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/54"
+      },
+      {
+        "heroId": 99244,
+        "heartFetterId": 99244,
+        "heartFetterLevel": 4,
+        "skillId": 801276,
+        "passiveBuffIds": [
+          801276
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              1083
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 226,
+          "heroInformationRecordIndex": 246,
+          "heartFetterRecordIndex": 242,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 19461,
+          "buffRecordIndices": [
+            35784
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/55"
+      },
+      {
+        "heroId": 99254,
+        "heartFetterId": 99254,
+        "heartFetterLevel": 4,
+        "skillId": 801415,
+        "passiveBuffIds": [
+          801415
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              440
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 236,
+          "heroInformationRecordIndex": 257,
+          "heartFetterRecordIndex": 252,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 19600,
+          "buffRecordIndices": [
+            35925
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/56"
+      },
+      {
+        "heroId": 99254,
+        "heartFetterId": 99254,
+        "heartFetterLevel": 4,
+        "skillId": 801416,
+        "passiveBuffIds": [
+          801416
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              20219
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 236,
+          "heroInformationRecordIndex": 257,
+          "heartFetterRecordIndex": 252,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 19601,
+          "buffRecordIndices": [
+            35926
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/57"
+      },
+      {
+        "heroId": 99254,
+        "heartFetterId": 99254,
+        "heartFetterLevel": 7,
+        "skillId": 801418,
+        "passiveBuffIds": [
+          801418
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              20219
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 236,
+          "heroInformationRecordIndex": 257,
+          "heartFetterRecordIndex": 252,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 19603,
+          "buffRecordIndices": [
+            35929
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/58"
+      },
+      {
+        "heroId": 99264,
+        "heartFetterId": 99264,
+        "heartFetterLevel": 4,
+        "skillId": 801552,
+        "passiveBuffIds": [
+          801552
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              20302
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 246,
+          "heroInformationRecordIndex": 267,
+          "heartFetterRecordIndex": 262,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 19737,
+          "buffRecordIndices": [
+            36063
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/59"
+      },
+      {
+        "heroId": 99264,
+        "heartFetterId": 99264,
+        "heartFetterLevel": 4,
+        "skillId": 801551,
+        "passiveBuffIds": [
+          801551
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              201003
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 246,
+          "heroInformationRecordIndex": 267,
+          "heartFetterRecordIndex": 262,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 19736,
+          "buffRecordIndices": [
+            36062
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/60"
+      },
+      {
+        "heroId": 99264,
+        "heartFetterId": 99264,
+        "heartFetterLevel": 7,
+        "skillId": 801553,
+        "passiveBuffIds": [
+          801553
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              201003
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 246,
+          "heroInformationRecordIndex": 267,
+          "heartFetterRecordIndex": 262,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 19738,
+          "buffRecordIndices": [
+            36064
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/61"
+      },
+      {
+        "heroId": 99271,
+        "heartFetterId": 99271,
+        "heartFetterLevel": 4,
+        "skillId": 801645,
+        "passiveBuffIds": [
+          801645
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              20706
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 253,
+          "heroInformationRecordIndex": 274,
+          "heartFetterRecordIndex": 269,
+          "unlockSkillArrayIndex": 0,
+          "skillRecordIndex": 19830,
+          "buffRecordIndices": [
+            36157
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/62"
+      },
+      {
+        "heroId": 99271,
+        "heartFetterId": 99271,
+        "heartFetterLevel": 4,
+        "skillId": 801646,
+        "passiveBuffIds": [
+          801646
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              20821
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 253,
+          "heroInformationRecordIndex": 274,
+          "heartFetterRecordIndex": 269,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 19831,
+          "buffRecordIndices": [
+            36158
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/63"
+      },
+      {
+        "heroId": 99271,
+        "heartFetterId": 99271,
+        "heartFetterLevel": 7,
+        "skillId": 801647,
+        "passiveBuffIds": [
+          801647
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              20706
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 253,
+          "heroInformationRecordIndex": 274,
+          "heartFetterRecordIndex": 269,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 19832,
+          "buffRecordIndices": [
+            36159
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/64"
+      },
+      {
+        "heroId": 99281,
+        "heartFetterId": 99281,
+        "heartFetterLevel": 4,
+        "skillId": 801784,
+        "passiveBuffIds": [
+          801784
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              447
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 263,
+          "heroInformationRecordIndex": 284,
+          "heartFetterRecordIndex": 279,
+          "unlockSkillArrayIndex": 1,
+          "skillRecordIndex": 19969,
+          "buffRecordIndices": [
+            36299
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/65"
+      },
+      {
+        "heroId": 99281,
+        "heartFetterId": 99281,
+        "heartFetterLevel": 7,
+        "skillId": 801786,
+        "passiveBuffIds": [
+          801786
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              447
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 263,
+          "heroInformationRecordIndex": 284,
+          "heartFetterRecordIndex": 279,
+          "unlockSkillArrayIndex": 3,
+          "skillRecordIndex": 19971,
+          "buffRecordIndices": [
+            36301
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/66"
+      },
+      {
+        "heroId": 99281,
+        "heartFetterId": 99281,
+        "heartFetterLevel": 7,
+        "skillId": 801785,
+        "passiveBuffIds": [
+          801785
+        ],
+        "conditions": [
+          {
+            "conditionType": 7,
+            "conditionParams": [
+              521
+            ]
+          }
+        ],
+        "sourceProvenance": {
+          "heroInfoRecordIndex": 263,
+          "heroInformationRecordIndex": 284,
+          "heartFetterRecordIndex": 279,
+          "unlockSkillArrayIndex": 2,
+          "skillRecordIndex": 19970,
+          "buffRecordIndices": [
+            36300
+          ]
+        },
+        "sourceField": "ConfigDataBuffInfo.ConditionType+ConditionParam",
+        "provenance": "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-first26.v1.json#/claims/67"
       }
     ]
   }
