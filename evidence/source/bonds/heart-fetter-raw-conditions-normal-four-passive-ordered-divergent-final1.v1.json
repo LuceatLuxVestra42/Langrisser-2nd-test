@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "conditionType7Meaning": "MANUAL_REVIEW",
+  "source": {
+    "HeroInfo": {
+      "path": "data/configdata/ConfigDataHeroInfo.json",
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "bytes": 16894185,
+      "sha256": "2385599493d2598aa3f7d6b2c76ecdfd8615d91f19b6241933986282fcb17f7b",
+      "gitBlob": "728daab3370f0c7779449663ea02e638677944d4"
+    },
+    "HeroInformationInfo": {
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataHeroInformationInfo.json",
+      "bytes": 313302,
+      "sha256": "ee9f81f161f79939e771b16db97329bfaa45872edad0ecbf9dd9285587ebad7e",
+      "gitBlob": "49aef6be8ea1a65d5725c16a05dab94fffa73f92"
+    },
+    "HeroHeartFetterInfo": {
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataHeroHeartFetterInfo.json",
+      "bytes": 813547,
+      "sha256": "7a150f7fd0658ffc9b05d68b8131a677290ab67710f97a22c4e4c4d78ea42b8a",
+      "gitBlob": "be61dd6fb14662d70335e833c4c857dda5105f74"
+    },
+    "SkillInfo": {
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataSkillInfo.json",
+      "bytes": 20948140,
+      "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+      "gitBlob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19"
+    },
+    "BuffInfo": {
+      "ref": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataBuffInfo.json",
+      "bytes": 31986726,
+      "sha256": "ce84692846e4306dc15270ad959d9a258b5e599df5aaef352bc35992f5095225",
+      "gitBlob": "bc7d5c7e5b4ac68b5192955a76cd21b810f36982"
+    }
+  },
+  "claims": [
+    {
+      "heroId": 143,
+      "heartFetterId": 143,
+      "heartFetterLevel": 4,
+      "skillId": 800029,
+      "passiveBuffIds": [
+        800029,
+        99800029,
+        98800029,
+        97800029
+      ],
+      "conditions": [
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            251
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            251
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            251
+          ]
+        },
+        {
+          "conditionType": 7,
+          "conditionParams": [
+            251
+          ]
+        }
+      ],
+      "sourceProvenance": {
+        "heroInfoRecordIndex": 137,
+        "heroInformationRecordIndex": 144,
+        "heartFetterRecordIndex": 141,
+        "unlockSkillArrayIndex": 0,
+        "skillRecordIndex": 18214,
+        "buffRecordIndices": [
+          34514,
+          34515,
+          34516,
+          34517
+        ]
+      },
+      "normalFinalDisplayWitness": {
+        "connectionId": 1433,
+        "jobId": 251
+      }
+    }
+  ]
+}
