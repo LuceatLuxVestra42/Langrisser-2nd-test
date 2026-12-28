@@ -169,6 +169,17 @@ export function validateNormalHeartFetterSinglePassiveThreeNormalJobsEqualPilot1
     'OWNER', 'Hero37 has no earlier raw-condition ownership');
 }
 
+export function validateNormalHeartFetterThreePassiveOneNormalJobMixedPilot2Data(input) {
+  validateNormalRawBatch(input, threePassiveOneNormalJobMixedPilot2Rows, THREE_PASSIVE_ONE_NORMAL_JOB_MIXED_PILOT2_PROOF_PATH, 3);
+  for (const [heroId, connectionId] of [[19,194],[41,414]]) {
+    const mobility = input.mobility.records.filter(row => row.heroId === heroId);
+    rawCheck(mobility.length === 1 && mobility[0].jobId === 503 && mobility[0].connectionId === connectionId,
+      'RELATION', `exact single NORMAL final mobility job for Hero${heroId}`);
+    rawCheck(!input.historical.records.some(row => row.heroId === heroId),
+      'OWNER', `Hero${heroId} has no earlier raw-condition ownership`);
+  }
+}
+
 function validateNormalRawBatch({ proof, internal, historical, relations, mobility }, rows, proofPath, passiveCount = 1) {
   rawCheck(passiveCount === 1 || passiveCount === 2 || passiveCount === 3 || passiveCount === 4, 'SCHEMA', 'fixed NORMAL raw passive count');
   const orderedTwoPassive = passiveCount === 2;
@@ -1281,6 +1292,16 @@ const singlePassiveThreeNormalJobsEqualPilot1Rows = [
 const singlePassiveThreeNormalJobsEqualPilot1ProofSha256 = "f5dacb986533a732ecc461090ccf51cf94fdab3dfc8b6b66d7aaad2b343bb585";
 const singlePassiveThreeNormalJobsEqualPilot1OwnerSha256 = "881afc336874a354fdc9e055942193d9230fe355841c020bd5bba3d076085dae";
 
+export const THREE_PASSIVE_ONE_NORMAL_JOB_MIXED_PILOT2_PROOF_PATH = "evidence/source/bonds/heart-fetter-raw-conditions-normal-three-passive-one-normal-final-job-mixed-index-pilot2.v1.json";
+const threePassiveOneNormalJobMixedPilot2Rows = [
+  [19, 4, 503, 70855, 17046, [33307, 33308, 33309], 0, 18, 17, 194, 18, [70855, 9970855, 9870855]],
+  [19, 7, 503, 70857, 17048, [33311, 33312, 33313], 1, 18, 17, 194, 18, [70857, 9970857, 9870857]],
+  [41, 4, 503, 70943, 17134, [33399, 33400, 33401], 0, 41, 39, 414, 40, [70943, 9970943, 9870943]],
+  [41, 7, 503, 70945, 17136, [33403, 33404, 33405], 1, 41, 39, 414, 40, [70945, 9970945, 9870945]],
+];
+const threePassiveOneNormalJobMixedPilot2ProofSha256 = "3e653cd26c0a319abf2f32513d3a3b622df3edc5b1661d3fcbc24317224dc10d";
+const threePassiveOneNormalJobMixedPilot2OwnerSha256 = "26407d758c5220c5d8b160389ca37d068045e167e305714b3e76bdeeb06a2e6e";
+
 export async function validateHero15HeartFetterRawConditions(root=process.cwd()) {
   const read = async p=>lianaFetterInput(p, JSON.parse(await readFile(resolve(root,p),'utf8')), root);
   const canonicalBytes = await readFile(resolve(root, CANONICAL_PATH));
@@ -1477,9 +1498,21 @@ export async function validateHero15HeartFetterRawConditions(root=process.cwd())
   });
   const priorWithOrderedFourPassiveEqualPilot = { ...historical, records: [...historical.records, ...allRecords.slice(0, 976)] };
   validateNormalHeartFetterSinglePassiveThreeNormalJobsEqualPilot1Data({ proof: JSON.parse(singlePassiveThreeNormalJobsEqualPilotBytes),
-    internal: { ...internal, records: allRecords.slice(976) }, historical: priorWithOrderedFourPassiveEqualPilot, relations, mobility });
-  rawCheck(hash(singlePassiveThreeNormalJobsEqualPilotBytes) === singlePassiveThreeNormalJobsEqualPilot1ProofSha256 && hash(canonicalBytes) === singlePassiveThreeNormalJobsEqualPilot1OwnerSha256,
+    internal: { ...internal, records: allRecords.slice(976, 982) }, historical: priorWithOrderedFourPassiveEqualPilot, relations, mobility });
+  const singlePassiveThreeNormalJobsEqualPilotDocument = { ...historical, internalNormalFinalJobRawConditions: { ...internal, records: allRecords.slice(0, 982) } };
+  rawCheck(hash(singlePassiveThreeNormalJobsEqualPilotBytes) === singlePassiveThreeNormalJobsEqualPilot1ProofSha256
+    && hash(JSON.stringify(singlePassiveThreeNormalJobsEqualPilotDocument, null, 2) + '\n') === singlePassiveThreeNormalJobsEqualPilot1OwnerSha256,
     'BYTES', 'NORMAL single-passive three-job equal pilot1 proof and owner pins');
+  const threePassiveOneNormalJobMixedPilotBytes = await readFile(resolve(root, THREE_PASSIVE_ONE_NORMAL_JOB_MIXED_PILOT2_PROOF_PATH)).catch(error => {
+    if (error.code === 'ENOENT') rawCheck(false, 'LOAD', 'NORMAL ordered three-passive one-job mixed-index pilot2 proof missing');
+    throw error;
+  });
+  const priorWithSinglePassiveThreeNormalJobsEqualPilot = { ...historical, records: [...historical.records, ...allRecords.slice(0, 982)] };
+  validateNormalHeartFetterThreePassiveOneNormalJobMixedPilot2Data({ proof: JSON.parse(threePassiveOneNormalJobMixedPilotBytes),
+    internal: { ...internal, records: allRecords.slice(982) }, historical: priorWithSinglePassiveThreeNormalJobsEqualPilot, relations, mobility });
+  rawCheck(hash(threePassiveOneNormalJobMixedPilotBytes) === threePassiveOneNormalJobMixedPilot2ProofSha256 && hash(canonicalBytes) === threePassiveOneNormalJobMixedPilot2OwnerSha256,
+    'BYTES', 'NORMAL ordered three-passive one-job mixed-index pilot2 proof and owner pins');
+  process.stdout.write('NORMAL Heart Fetter ordered three-passive one-job mixed-index pilot2 raw conditions: PASS (2 Heroes; 4 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter single-passive three-job equal pilot1 raw conditions: PASS (1 Hero; 6 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter ordered four-passive equal pilot1 raw conditions: PASS (1 Hero; 1 claim; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter ordered four-passive divergent final1 raw conditions: PASS (1 Hero; 1 claim; MANUAL_REVIEW)\n');
