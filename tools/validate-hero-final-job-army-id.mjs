@@ -83,15 +83,24 @@ export async function validateHeroFinalJobArmyIdFromRoot(root) {
   check(digest(second.bytes) === secondProofDigest && digest(JSON.stringify(secondView, null, 2) + '\n') === secondOwnerDigest,
     'BYTES', 'pinned second batch owner and proof bytes');
   const third = await load(thirdBatchPath);
+  const thirdView = { ...owner.value, scope: thirdScope,
+    records: Array.isArray(owner.value?.records) ? owner.value.records.slice(0, 239) : owner.value?.records };
   validateHeroFinalJobArmyThirdBatch({
-    owner: owner.value, proof: third.value, historical: secondView, relations: relations.value, mobility: mobility.value,
+    owner: thirdView, proof: third.value, historical: secondView, relations: relations.value, mobility: mobility.value,
   });
-  check(digest(third.bytes) === thirdProofDigest && digest(owner.bytes) === thirdOwnerDigest,
+  check(digest(third.bytes) === thirdProofDigest && digest(JSON.stringify(thirdView, null, 2) + '\n') === thirdOwnerDigest,
     'BYTES', 'pinned third batch owner and proof bytes');
+  const final = await load(finalBatchPath);
+  validateHeroFinalJobArmyFinalBatch({
+    owner: owner.value, proof: final.value, historical: thirdView, relations: relations.value, mobility: mobility.value,
+  });
+  check(digest(final.bytes) === finalProofDigest && digest(owner.bytes) === finalOwnerDigest,
+    'BYTES', 'pinned final batch owner and proof bytes');
   console.log('NORMAL final Job Army_ID pilot: PASS (5 Heroes; 10 unique Jobs)');
   console.log('NORMAL final Job Army_ID first batch: PASS (65 Heroes; 122 references; 58 new Jobs)');
   console.log('NORMAL final Job Army_ID second batch: PASS (65 Heroes; 130 references; 81 new Jobs)');
   console.log('NORMAL final Job Army_ID third batch: PASS (65 Heroes; 129 references; 90 new Jobs)');
+  console.log('NORMAL final Job Army_ID final batch: PASS (65 Heroes; 113 references; 105 new Jobs)');
 }
 
 const scope = "NORMAL displayed final-job Army_ID, Heroes 3–7 pilot. Numeric JobInfo literal only.";
@@ -114,6 +123,11 @@ export function validateHeroFinalJobArmySecondBatch(input) {
 export function validateHeroFinalJobArmyThirdBatch(input) {
   return validateContinuation(input, { label: 'third', rows: thirdBatch, endpoints: thirdArmyRows,
     proofPath: thirdBatchPath, batchScope: thirdScope });
+}
+
+export function validateHeroFinalJobArmyFinalBatch(input) {
+  return validateContinuation(input, { label: 'final', rows: finalBatch, endpoints: finalArmyRows,
+    proofPath: finalBatchPath, batchScope: finalScope });
 }
 
 function validateContinuation({ owner, proof, historical, relations, mobility },
@@ -570,3 +584,129 @@ const thirdArmyRows = [{"sourceRecordIndex": 0, "ID": 1}, {"sourceRecordIndex": 
 const thirdProofDigest = "90adbb46db15cb50a3370781bd19a693a0ebcf675d7b7256a32e251eb0594c04";
 
 const thirdOwnerDigest = "f6a1e3c703ea709d49d6243f194d501cb722dadac16bb70b6db5aba8470d5191";
+
+const finalBatchPath = "evidence/source/jobs/hero-final-job-army-id-final65.v1.json";
+
+const finalScope = "NORMAL displayed final-job Army_ID, pilot and all four qualified 65-Hero batches. Numeric JobInfo literal only.";
+
+const finalBatch = [
+  [99223, 992232, 290, 134, 2],
+  [99224, 992242, 293, 137, 2],
+  [99225, 992253, 389, 236, 3],
+  [99225, 992254, 425, 276, 4],
+  [99226, 992263, 296, 140, 2],
+  [99226, 992264, 428, 279, 4],
+  [99227, 992273, 431, 282, 4],
+  [99227, 992274, 214, 58, 2],
+  [99228, 992283, 1078, 696, 9],
+  [99228, 992284, 894, 582, 8],
+  [99229, 992293, 774, 448, 7],
+  [99229, 992294, 896, 584, 8],
+  [99230, 992303, 204, 48, 2],
+  [99230, 992304, 1146, 783, 11],
+  [99231, 992313, 777, 451, 7],
+  [99231, 992314, 779, 453, 7],
+  [99232, 992323, 20801, 587, 8],
+  [99232, 992324, 781, 455, 7],
+  [99233, 992333, 204, 48, 2],
+  [99233, 992334, 304, 193, 3],
+  [99234, 992343, 105, 4, 1],
+  [99234, 992344, 1148, 785, 11],
+  [99235, 992353, 20204, 145, 2],
+  [99235, 992354, 20205, 146, 2],
+  [99236, 992363, 1152, 789, 11],
+  [99236, 992364, 1153, 790, 11],
+  [99237, 992373, 20804, 590, 8],
+  [99237, 992374, 783, 457, 7],
+  [99238, 992383, 810, 498, 8],
+  [99238, 992384, 20806, 592, 8],
+  [99239, 992393, 704, 378, 7],
+  [99239, 992394, 20808, 594, 8],
+  [99240, 992403, 786, 460, 7],
+  [99240, 992404, 20810, 596, 8],
+  [99241, 992413, 20208, 149, 2],
+  [99241, 992414, 518, 320, 5],
+  [99242, 992423, 1081, 699, 9],
+  [99242, 992424, 433, 284, 4],
+  [99243, 992433, 648, 371, 6],
+  [99243, 992434, 1155, 792, 11],
+  [99244, 992443, 789, 463, 7],
+  [99244, 992444, 1083, 701, 9],
+  [99245, 992452, 20211, 152, 2],
+  [99246, 992462, 436, 287, 4],
+  [99247, 992472, 1158, 795, 11],
+  [99248, 992483, 1086, 704, 9],
+  [99248, 992484, 791, 465, 7],
+  [99249, 992493, 1161, 798, 11],
+  [99249, 992494, 20813, 599, 8],
+  [99250, 992503, 20214, 155, 2],
+  [99250, 992504, 1088, 706, 9],
+  [99251, 992513, 1091, 709, 9],
+  [99251, 992514, 1163, 800, 11],
+  [99252, 992523, 20217, 158, 2],
+  [99252, 992524, 140, 38, 1],
+  [99253, 992533, 214, 58, 2],
+  [99253, 992534, 1093, 711, 9],
+  [99254, 992543, 440, 291, 4],
+  [99254, 992544, 20219, 160, 2],
+  [99255, 992553, 1096, 714, 9],
+  [99255, 992554, 442, 293, 4],
+  [99256, 992562, 20222, 163, 2],
+  [99257, 992572, 794, 468, 7],
+  [99258, 992582, 1219, 832, 27],
+  [99259, 992593, 20225, 166, 2],
+  [99259, 992594, 392, 239, 3],
+  [99260, 992603, 1167, 803, 11],
+  [99260, 992604, 394, 241, 3],
+  [99261, 992613, 797, 471, 7],
+  [99261, 992614, 1099, 717, 9],
+  [99262, 992623, 143, 41, 1],
+  [99262, 992624, 396, 243, 3],
+  [99263, 992633, 20228, 169, 2],
+  [99263, 992634, 398, 245, 3],
+  [99264, 992643, 201003, 720, 9],
+  [99264, 992644, 20302, 247, 3],
+  [99265, 992653, 20817, 603, 8],
+  [99265, 992654, 201005, 722, 9],
+  [99266, 992663, 201008, 725, 9],
+  [99266, 992664, 20819, 605, 8],
+  [99267, 992672, 20703, 474, 7],
+  [99268, 992682, 1170, 806, 11],
+  [99269, 992692, 651, 374, 6],
+  [99270, 992703, 20232, 173, 2],
+  [99270, 992704, 1172, 808, 11],
+  [99271, 992713, 20706, 477, 7],
+  [99271, 992714, 20821, 607, 8],
+  [99272, 992723, 20235, 176, 2],
+  [99272, 992724, 1174, 810, 11],
+  [99273, 992733, 20238, 179, 2],
+  [99273, 992734, 20304, 249, 3],
+  [99274, 992743, 20824, 610, 8],
+  [99274, 992744, 20709, 480, 7],
+  [99275, 992753, 201011, 728, 9],
+  [99275, 992754, 20306, 251, 3],
+  [99276, 992762, 1177, 813, 11],
+  [99277, 992772, 445, 295, 4],
+  [99278, 992782, 201014, 731, 9],
+  [99279, 992793, 20242, 183, 2],
+  [99279, 992794, 201016, 733, 9],
+  [99280, 992803, 20712, 483, 7],
+  [99280, 992804, 201018, 735, 9],
+  [99281, 992813, 521, 323, 5],
+  [99281, 992814, 447, 297, 4],
+  [99282, 992823, 450, 300, 4],
+  [99282, 992824, 145, 43, 1],
+  [99283, 992833, 20827, 613, 8],
+  [99283, 992834, 20714, 485, 7],
+  [99284, 992842, 20246, 187, 2],
+  [99285, 992852, 20830, 616, 8],
+  [99286, 992862, 452, 302, 4],
+  [99287, 992873, 20717, 488, 7],
+  [99287, 992874, 201020, 737, 9],
+];
+
+const finalArmyRows = [{"sourceRecordIndex": 0, "ID": 1}, {"sourceRecordIndex": 1, "ID": 2}, {"sourceRecordIndex": 2, "ID": 3}, {"sourceRecordIndex": 3, "ID": 4}, {"sourceRecordIndex": 4, "ID": 5}, {"sourceRecordIndex": 5, "ID": 6}, {"sourceRecordIndex": 6, "ID": 7}, {"sourceRecordIndex": 7, "ID": 8}, {"sourceRecordIndex": 8, "ID": 9}, {"sourceRecordIndex": 10, "ID": 11}, {"sourceRecordIndex": 26, "ID": 27}];
+
+const finalProofDigest = "d112336fb09f53ef1af03e094e4d063ac2ba06e08ef4d2d587737dcfbc4d385c";
+
+const finalOwnerDigest = "85787e12867bef515dcd2de6354b9b5dc8affa3e2b2ee8a61a1b2ffad9178011";
