@@ -119,6 +119,10 @@ export function validateNormalHeartFetterDivergentFinal61Data(input) {
   return validateNormalRawBatch(input, divergentFinal61Rows, DIVERGENT_FINAL61_PROOF_PATH);
 }
 
+export function validateNormalHeartFetterMixedRowPilot5Data(input) {
+  return validateNormalRawBatch(input, mixedRowPilot5Rows, MIXED_ROW_PILOT5_PROOF_PATH);
+}
+
 function validateNormalRawBatch({ proof, internal, historical, relations, mobility }, rows, proofPath) {
   rawCheck(rawKeys(proof, ['schemaVersion','conditionType7Meaning','source','claims'])
     && proof.schemaVersion === 1 && Array.isArray(proof.claims), 'SCHEMA', 'proof shape');
@@ -997,6 +1001,25 @@ const divergentFinal61Rows = [
 const divergentFinal61ProofSha256 = "7852b0e4afcc7bef244870ea6b9ab75ddf1906208cb154066aebe9fcc9163e47";
 const divergentFinal61OwnerSha256 = "5eac6025c1e9e3555a6fc714165f517df8de3d9b5048a0511a24f5e47cc78392";
 
+export const MIXED_ROW_PILOT5_PROOF_PATH = "evidence/source/bonds/heart-fetter-raw-conditions-normal-mixed-row-pilot5.v1.json";
+const mixedRowPilot5Rows = [
+  [52, 4, 405, 70230, 16421, 32659, 1, 52, 50, 525, 51],
+  [52, 7, 405, 70232, 16423, 32663, 3, 52, 50, 525, 51],
+  [53, 4, 207, 70519, 16710, 32956, 0, 53, 51, 534, 52],
+  [53, 7, 207, 70521, 16712, 32961, 3, 53, 51, 534, 52],
+  [53, 7, 304, 70522, 16713, 32962, 4, 53, 51, 535, 52],
+  [62, 4, 204, 971192, 17383, 33655, 1, 62, 60, 624, 61],
+  [62, 7, 204, 971194, 17385, 33659, 3, 62, 60, 624, 61],
+  [67, 4, 604, 971086, 17277, 33546, 1, 67, 65, 674, 66],
+  [67, 4, 1105, 971085, 17276, 33545, 0, 67, 65, 675, 66],
+  [67, 7, 604, 971088, 17279, 33549, 4, 67, 65, 674, 66],
+  [77, 4, 307, 971336, 17527, 33804, 1, 77, 75, 774, 75],
+  [77, 7, 206, 971337, 17528, 33805, 2, 77, 75, 773, 75],
+  [77, 7, 307, 971338, 17529, 33806, 3, 77, 75, 774, 75],
+];
+const mixedRowPilot5ProofSha256 = "9bb3d562eb5e9189d15da16849260c0c7a8419424ca4bf28e27f6ce6babbe1dc";
+const mixedRowPilot5OwnerSha256 = "82cb9f99768db6be5f74ec5d57afab19d16f3112e09096674bf9ddee589ffb0a";
+
 export async function validateHero15HeartFetterRawConditions(root=process.cwd()) {
   const read = async p=>lianaFetterInput(p, JSON.parse(await readFile(resolve(root,p),'utf8')), root);
   const canonicalBytes = await readFile(resolve(root, CANONICAL_PATH));
@@ -1072,9 +1095,21 @@ export async function validateHero15HeartFetterRawConditions(root=process.cwd())
   });
   const priorWithSecond65 = { ...historical, records: [...historical.records, ...allRecords.slice(0, 624)] };
   validateNormalHeartFetterDivergentFinal61Data({ proof: JSON.parse(final61Bytes),
-    internal: { ...internal, records: allRecords.slice(624) }, historical: priorWithSecond65, relations, mobility });
-  rawCheck(hash(final61Bytes) === divergentFinal61ProofSha256 && hash(canonicalBytes) === divergentFinal61OwnerSha256,
-    'BYTES', 'NORMAL divergent final61 proof and owner pins');
+    internal: { ...internal, records: allRecords.slice(624, 832) }, historical: priorWithSecond65, relations, mobility });
+  const final61Document = { ...historical, internalNormalFinalJobRawConditions: { ...internal, records: allRecords.slice(0, 832) } };
+  rawCheck(hash(final61Bytes) === divergentFinal61ProofSha256
+    && hash(JSON.stringify(final61Document, null, 2) + '\n') === divergentFinal61OwnerSha256,
+  'BYTES', 'NORMAL divergent final61 proof and owner pins');
+  const mixedBytes = await readFile(resolve(root, MIXED_ROW_PILOT5_PROOF_PATH)).catch(error => {
+    if (error.code === 'ENOENT') rawCheck(false, 'LOAD', 'NORMAL mixed row pilot5 proof missing');
+    throw error;
+  });
+  const priorWithFinal61 = { ...historical, records: [...historical.records, ...allRecords.slice(0, 832)] };
+  validateNormalHeartFetterMixedRowPilot5Data({ proof: JSON.parse(mixedBytes),
+    internal: { ...internal, records: allRecords.slice(832) }, historical: priorWithFinal61, relations, mobility });
+  rawCheck(hash(mixedBytes) === mixedRowPilot5ProofSha256 && hash(canonicalBytes) === mixedRowPilot5OwnerSha256,
+    'BYTES', 'NORMAL mixed row pilot5 proof and owner pins');
+  process.stdout.write('NORMAL Heart Fetter mixed row pilot5 raw conditions: PASS (5 Heroes; 13 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter divergent final61 raw conditions: PASS (61 Heroes; 208 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter divergent second65 raw conditions: PASS (65 Heroes; 258 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter divergent first65 raw conditions: PASS (65 Heroes; 254 claims; MANUAL_REVIEW)\n');
