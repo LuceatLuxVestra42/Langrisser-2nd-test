@@ -43,3 +43,43 @@ const cases=[
 ];
 for(const [mutate,label] of cases) rejects(mutate,`rejects ${label}`);
 console.log(`Hero 15 Heart Fetter raw-condition negative controls: PASS (${cases.length})`);
+
+{
+  const { NORMAL_PROOF_PATH, validateNormalHeartFetterRawConditionsData, validateHero15HeartFetterRawConditions } =
+    await import('./validate-hero15-heart-fetter-raw-conditions.mjs');
+  const json = async p => JSON.parse(await readFile(`${root}/${p}`, 'utf8'));
+  const { internalNormalFinalJobRawConditions: internal, ...historical } =
+    await json('canonical/hero-heart-fetter-raw-conditions.v1.json');
+  const input = { internal, historical, proof:await json(NORMAL_PROOF_PATH),
+    relations:await json('canonical/hero-job-relations.v1.json'), mobility:await json('canonical/hero-final-job-base-mobility.v1.json') };
+  validateNormalHeartFetterRawConditionsData(input);
+  await validateHero15HeartFetterRawConditions(root);
+  const rows = [
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 3/4/70127', d => { d.proof.claims[0].heroId=4; }],
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 3/4/70127', d => { d.proof.claims[0].heartFetterLevel=10; }],
+    ['SCOPE','ordered NORMAL Lv4/Lv7 claim 3/4/70127', d => { d.proof.claims[0].skillId=800257; }],
+    ['LOCATOR','physical source positions 3/4/70127', d => { d.proof.claims[0].sourceProvenance.unlockSkillArrayIndex=1; }],
+    ['LOCATOR','physical source positions 3/4/70127', d => { d.proof.claims[0].sourceProvenance.buffRecordIndices=[32552]; }],
+    ['PASSIVE','ordered passive Buff IDs 3/4/70127', d => { d.proof.claims[0].passiveBuffIds=[70128,70127]; }],
+    ['CONDITION','literal Buff conditions 3/4/70127', d => { d.proof.claims[0].conditions[0].conditionType=6; }],
+    ['CONDITION','literal Buff conditions 3/4/70127', d => { d.proof.claims[0].conditions[0].conditionParams=104; }],
+    ['CONDITION','literal Buff conditions 3/4/70127', d => { d.proof.claims[0].conditions[0].conditionParams=[633]; }],
+    ['RELATION','NORMAL final display witness 3/4/70127', d => { d.proof.claims[0].normalFinalDisplayWitness.jobId=633; }],
+    ['RELATION','NORMAL final display witness 3/4/70127', d => {
+      d.mobility.records=d.mobility.records.filter(r=>r.heroId!==3||r.jobId!==104);
+    }],
+    ['OWNER','duplicate historical claim 3/4/70127', d => { d.historical.records.push(d.proof.claims[0]); }],
+    ['OWNER','exact ordered internal claims', d => { d.internal.records.push(d.internal.records[0]); }],
+    ['SEMANTIC','MANUAL_REVIEW raw fields only', d => { d.internal.records[0].jobRestricted=true; }],
+    ['SEMANTIC','MANUAL_REVIEW raw fields only', d => { d.proof.conditionType7Meaning='JOB_RESTRICTION'; }],
+  ];
+  assert.equal(rows.length,15);
+  for (const [code,message,mutation] of rows) {
+    const d=structuredClone(input);
+    mutation(d);
+    const expected=`NORMAL Heart Fetter raw conditions [${code}]: ${message}`;
+    assert.throws(()=>validateNormalHeartFetterRawConditionsData(d),error=>error.message===expected);
+    console.log(expected);
+  }
+  console.log('NORMAL Heart Fetter raw condition focused negatives: PASS (15)');
+}

@@ -62,5 +62,6 @@ export function lianaHeartConditions(document, root) {
   requireHeart(liana.map(r=>r.skillId),[70421,70422,70423,70424],'Liana source order');
   requireHeart([document.schemaVersion,document.scope,document.records],
     [1,oldScope.replace('Hero 15','Heroes 15 and 16'),[...liana,...lance]],'shared eight-row scope, order or provenance');
-  return {...document,scope:oldScope,records:document.records.slice(0,liana.length)};
+  const { internalNormalFinalJobRawConditions, ...legacy } = document;
+  return {...legacy,scope:oldScope,records:document.records.slice(0,liana.length)};
 }
