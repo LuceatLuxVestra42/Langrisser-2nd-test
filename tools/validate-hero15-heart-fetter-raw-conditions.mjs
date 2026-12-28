@@ -192,6 +192,16 @@ export function validateNormalHeartFetterMixedTwoFourOneNormalJobDivergentPilot2
   }
 }
 
+export function validateNormalHeartFetterCrossedSinglePassiveTwoNormalJobsDivergentPilot1Data(input) {
+  validateNormalRawBatch(input, crossedSinglePassiveTwoNormalJobsDivergentPilot1Rows, CROSSED_SINGLE_PASSIVE_TWO_NORMAL_JOBS_DIVERGENT_PILOT1_PROOF_PATH);
+  const mobility = input.mobility.records.filter(row => row.heroId === 99174)
+    .map(row => [row.jobId, row.connectionId]).sort((a, b) => a[0] - b[0]);
+  rawCheck(JSON.stringify(mobility) === JSON.stringify([[871,991743],[873,991744]]),
+    'RELATION', 'exact two NORMAL final mobility jobs for Hero99174');
+  rawCheck(!input.historical.records.some(row => row.heroId === 99174),
+    'OWNER', 'Hero99174 has no earlier raw-condition ownership');
+}
+
 function validateNormalRawBatch({ proof, internal, historical, relations, mobility }, rows, proofPath, passiveCount = 1) {
   const mixed = passiveCount === mixedTwoFourOneNormalJobDivergentPilot2Counts
     && rows === mixedTwoFourOneNormalJobDivergentPilot2Rows;
@@ -221,7 +231,8 @@ function validateNormalRawBatch({ proof, internal, historical, relations, mobili
       unlockSkillArrayIndex:slot, skillRecordIndex:si, buffRecordIndices:count === 1 ? [bi] : bi };
     rawCheck(JSON.stringify(row.sourceProvenance) === JSON.stringify(sourceProvenance),
       'LOCATOR', `physical source positions ${key}`);
-    const passiveBuffIds = count === 1 ? [skill] : orderedBuffIds;
+    const sourceBoundSingleton = count === 1 && rows === crossedSinglePassiveTwoNormalJobsDivergentPilot1Rows;
+    const passiveBuffIds = count === 1 ? [sourceBoundSingleton ? orderedBuffIds[0] : skill] : orderedBuffIds;
     rawCheck(Array.isArray(row.passiveBuffIds) && (orderedFourPassive
       ? row.passiveBuffIds.length === 4 && row.passiveBuffIds[0] === skill
         && new Set(row.passiveBuffIds).size === 4
@@ -235,7 +246,7 @@ function validateNormalRawBatch({ proof, internal, historical, relations, mobili
       : orderedTwoPassive
       ? row.passiveBuffIds.length === 2 && row.passiveBuffIds[0] === skill
         && row.passiveBuffIds[0] !== row.passiveBuffIds[1] && row.passiveBuffIds[1] === passiveBuffIds[1]
-      : row.passiveBuffIds.length === 1 && row.passiveBuffIds[0] === skill),
+      : row.passiveBuffIds.length === 1 && row.passiveBuffIds[0] === passiveBuffIds[0]),
       'PASSIVE', `ordered passive Buff IDs ${key}`);
     const conditions = passiveBuffIds.map(() => ({ conditionType:7, conditionParams:[job] }));
     rawCheck(JSON.stringify(row.conditions) === JSON.stringify(conditions), 'CONDITION', `literal Buff conditions ${key}`);
@@ -1329,6 +1340,16 @@ const mixedTwoFourOneNormalJobDivergentPilot2Counts = Object.freeze([4, 2, 4, 2]
 const mixedTwoFourOneNormalJobDivergentPilot2ProofSha256 = "133aaf10704941a07834e5a1087353b509b1157ba0342e51b92a69c0c34f9490";
 const mixedTwoFourOneNormalJobDivergentPilot2OwnerSha256 = "91721967bd49e782954fcc13c0fe81c4a8a1b0366f94eee2499ca362bf5ba4f7";
 
+export const CROSSED_SINGLE_PASSIVE_TWO_NORMAL_JOBS_DIVERGENT_PILOT1_PROOF_PATH = "evidence/source/bonds/heart-fetter-raw-conditions-normal-crossed-single-passive-two-final-jobs-divergent-pilot1.v1.json";
+const crossedSinglePassiveTwoNormalJobsDivergentPilot1Rows = [
+  [99174, 4, 871, 800289, 18474, 34782, 0, 175, 172, 991743, 156, [800290]],
+  [99174, 4, 873, 800290, 18475, 34781, 1, 175, 172, 991744, 156, [800289]],
+  [99174, 7, 871, 800291, 18476, 34783, 2, 175, 172, 991743, 156, [800291]],
+  [99174, 7, 873, 800292, 18477, 34784, 3, 175, 172, 991744, 156, [800292]],
+];
+const crossedSinglePassiveTwoNormalJobsDivergentPilot1ProofSha256 = "fcbed1521fc88df853a3d8bdc09099ce8086784eb8e51cbda429a53288290649";
+const crossedSinglePassiveTwoNormalJobsDivergentPilot1OwnerSha256 = "317013a2140480fa8020026cc5cdb75428b6a4e54123df11102560c494abb6b1";
+
 export async function validateHero15HeartFetterRawConditions(root=process.cwd()) {
   const read = async p=>lianaFetterInput(p, JSON.parse(await readFile(resolve(root,p),'utf8')), root);
   const canonicalBytes = await readFile(resolve(root, CANONICAL_PATH));
@@ -1547,9 +1568,21 @@ export async function validateHero15HeartFetterRawConditions(root=process.cwd())
   });
   const priorWithThreePassiveOneNormalJobMixedPilot = { ...historical, records: [...historical.records, ...allRecords.slice(0, 986)] };
   validateNormalHeartFetterMixedTwoFourOneNormalJobDivergentPilot2Data({ proof: JSON.parse(mixedTwoFourOneNormalJobDivergentPilotBytes),
-    internal: { ...internal, records: allRecords.slice(986) }, historical: priorWithThreePassiveOneNormalJobMixedPilot, relations, mobility });
-  rawCheck(hash(mixedTwoFourOneNormalJobDivergentPilotBytes) === mixedTwoFourOneNormalJobDivergentPilot2ProofSha256 && hash(canonicalBytes) === mixedTwoFourOneNormalJobDivergentPilot2OwnerSha256,
+    internal: { ...internal, records: allRecords.slice(986, 990) }, historical: priorWithThreePassiveOneNormalJobMixedPilot, relations, mobility });
+  const mixedTwoFourOneNormalJobDivergentPilotDocument = { ...historical, internalNormalFinalJobRawConditions: { ...internal, records: allRecords.slice(0, 990) } };
+  rawCheck(hash(mixedTwoFourOneNormalJobDivergentPilotBytes) === mixedTwoFourOneNormalJobDivergentPilot2ProofSha256
+    && hash(JSON.stringify(mixedTwoFourOneNormalJobDivergentPilotDocument, null, 2) + '\n') === mixedTwoFourOneNormalJobDivergentPilot2OwnerSha256,
     'BYTES', 'NORMAL mixed two/four-passive one-job divergent pilot2 proof and owner pins');
+  const crossedSinglePassiveTwoNormalJobsDivergentPilotBytes = await readFile(resolve(root, CROSSED_SINGLE_PASSIVE_TWO_NORMAL_JOBS_DIVERGENT_PILOT1_PROOF_PATH)).catch(error => {
+    if (error.code === 'ENOENT') rawCheck(false, 'LOAD', 'NORMAL crossed-single-passive two-job divergent pilot1 proof missing');
+    throw error;
+  });
+  const priorWithMixedTwoFourOneNormalJobDivergentPilot = { ...historical, records: [...historical.records, ...allRecords.slice(0, 990)] };
+  validateNormalHeartFetterCrossedSinglePassiveTwoNormalJobsDivergentPilot1Data({ proof: JSON.parse(crossedSinglePassiveTwoNormalJobsDivergentPilotBytes),
+    internal: { ...internal, records: allRecords.slice(990) }, historical: priorWithMixedTwoFourOneNormalJobDivergentPilot, relations, mobility });
+  rawCheck(hash(crossedSinglePassiveTwoNormalJobsDivergentPilotBytes) === crossedSinglePassiveTwoNormalJobsDivergentPilot1ProofSha256 && hash(canonicalBytes) === crossedSinglePassiveTwoNormalJobsDivergentPilot1OwnerSha256,
+    'BYTES', 'NORMAL crossed-single-passive two-job divergent pilot1 proof and owner pins');
+  process.stdout.write('NORMAL Heart Fetter crossed-single-passive two-job divergent pilot1 raw conditions: PASS (1 Hero; 4 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter mixed two/four-passive one-job divergent pilot2 raw conditions: PASS (2 Heroes; 4 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter ordered three-passive one-job mixed-index pilot2 raw conditions: PASS (2 Heroes; 4 claims; MANUAL_REVIEW)\n');
   process.stdout.write('NORMAL Heart Fetter single-passive three-job equal pilot1 raw conditions: PASS (1 Hero; 6 claims; MANUAL_REVIEW)\n');
