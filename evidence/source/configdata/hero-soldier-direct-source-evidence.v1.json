@@ -166,5 +166,11 @@
     "claimType": "hero-soldier-normal-rank1-direct-last28",
     "claimCount": 28,
     "admissionAuthority": false
+  },
+  "rank2DirectPilot5Evidence": {
+    "artifactPath": "evidence/source/configdata/hero-soldier-normal-rank2-direct-pilot5.v1.json",
+    "claimType": "hero-soldier-normal-rank2-direct-pilot5",
+    "claimCount": 29,
+    "admissionAuthority": false
   }
 }
