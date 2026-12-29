@@ -306,6 +306,15 @@ export function validateRank2DirectThird65(records, evidence, heroIds, soldierVa
     rank2DirectThird65Rows, rank2DirectThird65Manifest.claimType, 'Rank2 third65', 2);
 }
 
+export const rank2DirectLast36Path = 'evidence/source/configdata/hero-soldier-normal-rank2-direct-last36.v1.json';
+const rank2DirectLast36Sha256 = 'bf1b450204e1f519b1753255c436e7e43c1fa1d12fcbc282153d746927c75d7a';
+const rank2DirectLast36Rows = [[99252,101,1,68],[99252,103,3,35],[99252,201,26,95],[99252,416,96,25],[99253,103,3,36],[99253,201,26,96],[99253,228,38,40],[99253,1003,183,34],[99254,234,40,29],[99254,301,55,71],[99254,401,84,50],[99254,416,96,26],[99255,213,34,19],[99255,304,58,28],[99255,407,90,27],[99255,1003,183,35],[99256,228,38,41],[99256,301,55,72],[99257,601,124,67],[99257,619,135,72],[99258,201,26,97],[99258,401,84,51],[99259,201,26,98],[99259,234,40,30],[99259,301,55,73],[99259,401,84,52],[99260,301,55,74],[99260,401,84,53],[99260,601,124,68],[99260,1108,214,32],[99261,601,124,69],[99261,618,134,47],[99261,619,135,73],[99261,1012,188,25],[99262,101,1,69],[99262,201,26,99],[99262,301,55,75],[99262,401,84,54],[99263,213,34,20],[99263,234,40,31],[99263,301,55,76],[99263,407,90,28],[99264,304,58,29],[99264,407,90,29],[99264,619,135,74],[99264,1012,188,26],[99265,201,26,100],[99265,228,38,42],[99265,808,162,41],[99265,1003,183,36],[99266,103,3,37],[99266,228,38,43],[99266,808,162,42],[99266,1003,183,37],[99267,601,124,70],[99267,619,135,75],[99268,401,84,55],[99268,1100,209,35],[99269,601,124,71],[99269,619,135,76],[99270,201,26,101],[99270,401,84,56],[99270,604,127,55],[99270,1100,209,36],[99271,601,124,72],[99271,618,134,48],[99271,619,135,77],[99271,801,157,44],[99272,103,3,38],[99272,201,26,102],[99272,604,127,56],[99272,1100,209,37],[99273,103,3,39],[99273,201,26,103],[99273,301,55,77],[99273,407,90,30],[99274,601,124,73],[99274,618,134,49],[99274,619,135,78],[99274,801,157,45],[99275,104,4,30],[99275,304,58,30],[99275,407,90,31],[99275,1003,183,38],[99276,601,124,74],[99276,1108,214,33],[99277,304,58,31],[99277,401,84,57],[99278,407,90,32],[99278,1003,183,39],[99279,103,3,40],[99279,228,38,44],[99279,304,58,32],[99279,1003,183,40],[99280,228,38,45],[99280,618,134,50],[99280,808,162,43],[99280,1003,183,41],[99281,323,67,34],[99281,401,84,58],[99281,501,107,22],[99281,503,109,16],[99282,103,3,41],[99282,228,38,46],[99282,304,58,33],[99282,407,90,33],[99283,601,124,75],[99283,618,134,51],[99283,619,135,79],[99283,801,157,46],[99284,228,38,47],[99284,304,58,34],[99285,201,26,104],[99285,808,162,44],[99286,304,58,35],[99286,401,84,59],[99287,601,124,76],[99287,604,127,57],[99287,619,135,80],[99287,1012,188,27]];
+const rank2DirectLast36Manifest = {"artifactPath":"evidence/source/configdata/hero-soldier-normal-rank2-direct-last36.v1.json","claimType":"hero-soldier-normal-rank2-direct-last36","claimCount":120,"admissionAuthority":false};
+export function validateRank2DirectLast36(records, evidence, heroIds, soldierVariants, names, publicIds) {
+  return validateRank3DirectBatch(records, evidence, heroIds, soldierVariants, names, publicIds,
+    rank2DirectLast36Rows, rank2DirectLast36Manifest.claimType, 'Rank2 last36', 2);
+}
+
 export function validateRank3DirectPilot(records, evidence, heroIds, soldierVariants, names, publicIds) {
   return validateRank3DirectBatch(records, evidence, heroIds, soldierVariants, names, publicIds,
     rank3DirectPilotRows, rank3DirectPilotManifest.claimType, 'Rank3 pilot');
@@ -380,7 +389,7 @@ export async function validateHeroSoldierRelations() {
   exactKeys(directManifest, [
     'schemaVersion','sourceRole','canonical','generated','productionRuntimeDependency','canonicalTarget',
     'claimScope','locatorFormat','locatorSemantics','sourceSemanticsContract','sources',
-    'preservedBaselineRegression','knownLimitations','claimScopedAdmissionEvidence','claimScopedDirectAdmissionEvidence','hero16DirectAdmissionEvidence','hero16PrivateDirectEvidence','rank3DirectPilotEvidence','rank3DirectFirst65Evidence','rank3DirectSecond65Evidence','rank3DirectThird65Evidence','rank3DirectLast36Evidence','rank1DirectPilot5Evidence','rank1DirectFirst65Evidence','rank1DirectSecond65Evidence','rank1DirectThird65Evidence','rank1DirectLast28Evidence','rank2DirectPilot5Evidence','rank2DirectFirst65Evidence','rank2DirectSecond65Evidence','rank2DirectThird65Evidence'
+    'preservedBaselineRegression','knownLimitations','claimScopedAdmissionEvidence','claimScopedDirectAdmissionEvidence','hero16DirectAdmissionEvidence','hero16PrivateDirectEvidence','rank3DirectPilotEvidence','rank3DirectFirst65Evidence','rank3DirectSecond65Evidence','rank3DirectThird65Evidence','rank3DirectLast36Evidence','rank1DirectPilot5Evidence','rank1DirectFirst65Evidence','rank1DirectSecond65Evidence','rank1DirectThird65Evidence','rank1DirectLast28Evidence','rank2DirectPilot5Evidence','rank2DirectFirst65Evidence','rank2DirectSecond65Evidence','rank2DirectThird65Evidence','rank2DirectLast36Evidence'
   ], 'direct-source provenance manifest');
   check(directManifest.schemaVersion === 1
     && directManifest.sourceRole === 'hero_soldier_direct_source_provenance'
@@ -618,9 +627,11 @@ export async function validateHeroSoldierRelations() {
   const rank2Second65Rows = canonicalWithPilot.records.filter(row => rank2Second65Keys.has(pairKey(row.heroId,row.soldierId)));
   const rank2Third65Keys = new Set(rank2DirectThird65Rows.map(([h,s]) => pairKey(h,s)));
   const rank2Third65Rows = canonicalWithPilot.records.filter(row => rank2Third65Keys.has(pairKey(row.heroId,row.soldierId)));
+  const rank2Last36Keys = new Set(rank2DirectLast36Rows.map(([h,s]) => pairKey(h,s)));
+  const rank2Last36Rows = canonicalWithPilot.records.filter(row => rank2Last36Keys.has(pairKey(row.heroId,row.soldierId)));
   const canonical = { ...canonicalWithPilot, records: canonicalWithPilot.records.filter(row => {
     const key = pairKey(row.heroId,row.soldierId);
-    return !pilotKeys.has(key) && !first65Keys.has(key) && !second65Keys.has(key) && !third65Keys.has(key) && !last36Keys.has(key) && !rank1PilotKeys.has(key) && !rank1First65Keys.has(key) && !rank1Second65Keys.has(key) && !rank1Third65Keys.has(key) && !rank1Last28Keys.has(key) && !rank2PilotKeys.has(key) && !rank2First65Keys.has(key) && !rank2Second65Keys.has(key) && !rank2Third65Keys.has(key);
+    return !pilotKeys.has(key) && !first65Keys.has(key) && !second65Keys.has(key) && !third65Keys.has(key) && !last36Keys.has(key) && !rank1PilotKeys.has(key) && !rank1First65Keys.has(key) && !rank1Second65Keys.has(key) && !rank1Third65Keys.has(key) && !rank1Last28Keys.has(key) && !rank2PilotKeys.has(key) && !rank2First65Keys.has(key) && !rank2Second65Keys.has(key) && !rank2Third65Keys.has(key) && !rank2Last36Keys.has(key);
   }) };
 
   exactKeys(canonical, ['schemaVersion','scope','heroEndpointOwner','soldierEndpointOwner','evidencePool','records'], 'canonical Hero-Soldier document');
@@ -896,7 +907,11 @@ export async function validateHeroSoldierRelations() {
   const rank2Third65Bytes = await readBytes(rank2DirectThird65Path);
   check(createHash('sha256').update(rank2Third65Bytes).digest('hex') === rank2DirectThird65Sha256, 'Rank2 third65 evidence SHA-256 mismatch');
   const rank2Third65Edges = validateRank2DirectThird65(rank2Third65Rows, JSON.parse(rank2Third65Bytes), heroIds, soldierVariant, normalNames.records, publicIds);
-  const directBatchCount = rank3Count + rank1PilotEdges.length + rank1First65Edges.length + rank1Second65Edges.length + rank1Third65Edges.length + rank1Last28Edges.length + rank2PilotEdges.length + rank2First65Edges.length + rank2Second65Edges.length + rank2Third65Edges.length;
+  check(isDeepStrictEqual(directManifest.rank2DirectLast36Evidence, rank2DirectLast36Manifest), 'Rank2 last36 manifest link drift');
+  const rank2Last36Bytes = await readBytes(rank2DirectLast36Path);
+  check(createHash('sha256').update(rank2Last36Bytes).digest('hex') === rank2DirectLast36Sha256, 'Rank2 last36 evidence SHA-256 mismatch');
+  const rank2Last36Edges = validateRank2DirectLast36(rank2Last36Rows, JSON.parse(rank2Last36Bytes), heroIds, soldierVariant, normalNames.records, publicIds);
+  const directBatchCount = rank3Count + rank1PilotEdges.length + rank1First65Edges.length + rank1Second65Edges.length + rank1Third65Edges.length + rank1Last28Edges.length + rank2PilotEdges.length + rank2First65Edges.length + rank2Second65Edges.length + rank2Third65Edges.length + rank2Last36Edges.length;
   const all = canonicalWithPilot.records;
   check(all.length === admittedReconstructed.length + directBatchCount && all.every((row,i) => i === 0 || row.heroId > all[i-1].heroId
     || (row.heroId === all[i-1].heroId && row.soldierId > all[i-1].soldierId)), 'Rank3 pilot full owner ordering');
