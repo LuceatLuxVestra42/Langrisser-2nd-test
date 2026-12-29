@@ -515,6 +515,12 @@ jobs:
       - name: Test TrainingTech raw SoldierSkill field admission
         run: node tools/test-training-tech-raw-soldier-skill-fields.mjs
 
+      - name: Validate internal TrainingTech classification admission
+        run: node tools/validate-soldier-training-tech-classifications.mjs
+
+      - name: Test internal TrainingTech classification boundaries
+        run: node tools/test-soldier-training-tech-classifications.mjs
+
       - name: Validate General SSR Equipment identity
         run: node tools/validate-general-ssr-equipment-identity.mjs
 
