@@ -1,6 +1,6 @@
 import { projectApprovedFullDetailRecords } from './full-detail-public-population-contract.mjs';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { lstat, readFile, readdir } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
 
 const fail = (message) => { throw new Error('Hero portrait expansion validation failed: ' + message); };
@@ -8,6 +8,69 @@ const check = (condition, message) => { if (!condition) fail(message); };
 const targets = [28, 32, 52, 53];
 const legacyPortraitIds = [5, 6, 8];
 const presentationIds = [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 25, 26, 27, 28, 29, 32, 33, 37, 40, 52, 53, 55, 56, 60, 67, 89];
+
+// These five source files do not extend the historical evidence or publication sets.
+async function validateBasicSourceAssets(root, readJson, canonical, publication, generated) {
+  const ids = [16, 18, 19, 20, 21];
+  const raw = await readFile(resolve(root, 'docs/decisions/hero-basic-portrait-source-asset-admission.v1.json'));
+  const decision = JSON.parse(raw);
+  const rows = decision.records;
+  check(Array.isArray(rows) && JSON.stringify(rows.map(r => r.heroId)) === JSON.stringify(ids), 'basic source ID order');
+  check(decision.scope === 'BASIC_PORTRAIT_SOURCE_ASSET_ONLY' && decision.portraitPublicationApproved === false
+    && decision.fullDetailPublicationApproved === false && decision.publicBuildEligible === false
+    && decision.runtimeConsumesThisDecision === false, 'basic source publication boundary');
+  const identities = (await readJson('canonical/hero-identities.v1.json')).records;
+  const index = (await readJson('generated/hero-index.v1.json')).heroes;
+  const decimal = value => typeof value === 'string' && /^-?\d+$/.test(value);
+  for (const [i, row] of rows.entries()) {
+    const id = row.heroId;
+    const owners = identities.filter(h => h.heroId === id);
+    check(owners.length === 1 && owners[0].provenance === 'evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=' + id,
+      'basic source identity for ' + id);
+    check(row.charImageId === id && row.heroInfoIndex === [15,17,18,19,20][i] && row.charImageInfoIndex === [14,16,17,18,19][i],
+      'basic source FK or physical index for ' + id);
+    check(row.targetPng === 'assets/portraits/hero-' + id + '.png' && row.sourcePng.path === 'public/images/heroes/cards/' + id + '.png',
+      'basic source PNG path for ' + id);
+    const selection = row.extractionSelection;
+    check(selection.selectionStatus === 'UNIQUE_REFERENCED_SPRITE' && selection.hA6Status === 'VERIFIED_EXACT_H_A5_HASH'
+      && decimal(selection.prefabPathId) && decimal(selection.spritePathId)
+      && selection.texturePathIds.length === 1 && decimal(selection.texturePathIds[0]), 'basic source selection for ' + id);
+    check(!canonical.records.some(h => h.id === id || h.portrait === row.targetPng), 'basic source Canonical exposure for ' + id);
+    check(!publication.approvedScope.detailHeroIds.includes(id) && !generated.heroes.some(h => h.id === id || h.portrait === row.targetPng)
+      && !index.some(h => h.heroId === id && 'portrait' in h), 'basic source public exposure for ' + id);
+  }
+  // Bind all reviewed provenance, limitations and PNG pins before using the decision as evidence.
+  check(createHash('sha256').update(raw).digest('hex') === 'b024f0f1df63f0ad527e6693b62a3aa8affe73f5e273768a021f796caa7f82e8',
+    'basic source decision SHA-256');
+
+  const dir = resolve(root, 'assets/portraits');
+  check((await lstat(dir)).isDirectory(), 'basic source portrait directory');
+  const entries = await readdir(dir, { withFileTypes: true });
+  const names = entries.map(e => e.name).sort();
+  check(entries.every(e => e.isFile()) && names.length === 35 && ids.every(id => names.includes('hero-' + id + '.png')),
+    'basic source portrait inventory');
+  const blob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest();
+  for (const { heroId, sourcePng, targetPng } of rows) {
+    const bytes = await readFile(resolve(root, targetPng));
+    check(bytes.length >= 33 && bytes.subarray(0, 16).toString('hex') === '89504e470d0a1a0a0000000d49484452',
+      'basic PNG signature or IHDR for ' + heroId);
+    check(bytes.readUInt32BE(16) === sourcePng.dimensions[0] && bytes.readUInt32BE(20) === sourcePng.dimensions[1],
+      'basic PNG dimensions for ' + heroId);
+    check(bytes.length === sourcePng.bytes && createHash('sha256').update(bytes).digest('hex') === sourcePng.sha256
+      && blob(bytes).toString('hex') === sourcePng.gitBlob, 'basic PNG byte identity for ' + heroId);
+  }
+  // Recreate the pre-admission Git tree from the working files, including in CI copies without .git.
+  const prior = [];
+  for (const name of names) {
+    if (ids.some(id => name === 'hero-' + id + '.png')) continue;
+    const file = resolve(dir, name);
+    check(((await lstat(file)).mode & 0o111) === 0, 'executable portrait ' + name);
+    prior.push(Buffer.from('100644 ' + name + '\0'), blob(await readFile(file)));
+  }
+  const body = Buffer.concat(prior);
+  check(createHash('sha1').update('tree ' + body.length + '\0').update(body).digest('hex') === '78c9d66165c4ecc7477d78857c9035fd48147f4b',
+    'prior 30 portrait assets changed');
+}
 
 export async function validateHeroPortraitExpansion(root = process.cwd()) {
   const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
@@ -59,6 +122,7 @@ export async function validateHeroPortraitExpansion(root = process.cwd()) {
   }
   const union = [...new Set([...legacyPortraitIds, ...evidence.records.map((r) => r.heroId)])].sort((a, b) => a - b);
   check(JSON.stringify(union) === JSON.stringify([5,6,8,28,32,52,53]), 'portrait evidence population union must be exactly [5,6,8,28,32,52,53]');
-  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity)\n');
+  await validateBasicSourceAssets(root, readJson, canonical, publication, generated);
+  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits)\n');
 }
 await validateHeroPortraitExpansion();
