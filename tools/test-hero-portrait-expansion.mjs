@@ -83,7 +83,7 @@ async function testBasicSourceAssets() {
   await reject('wrong owner', { [identities]: encode(identities, d => { d.records.find(r => r.heroId === 16).provenance = 'wrong'; }) }, 'basic source identity for 16');
   await reject('duplicate owner', { [identities]: encode(identities, d => d.records.push({ heroId: 16 })) }, 'basic source identity for 16');
   await reject('missing file', { [first]: () => null }, 'basic source portrait inventory');
-  await reject('extra file', { 'assets/portraits/hero-22.png': () => original }, 'basic source portrait inventory');
+  await reject('extra file', { 'assets/portraits/hero-17.png': () => original }, 'basic source portrait inventory');
   await reject('replacement of prior file', { 'assets/portraits/hero-1.png': () => original }, 'prior 30 portrait assets changed');
   await reject('other valid PNG', { [first]: () => other }, 'basic PNG dimensions for 16');
   for (const [offset, reason] of [[0,'signature or IHDR'], [12,'signature or IHDR'], [19,'dimensions'], [original.length - 1,'byte identity']]) {
@@ -105,9 +105,25 @@ async function testBasicSourceAssets() {
   await reject('index path', { [index]: encode(index, d => { d.heroes.find(h => h.heroId === 16).portrait = first; }) }, 'basic source public exposure for 16');
   await reject('publication', { [publication]: encode(publication, d => d.approvedScope.detailHeroIds.push(16)) },
     'the current approved Full Detail endpoint set changed; a separate reviewed Full Detail publication scope is required', 'Full Detail public population projection: ');
+  const batch = 'docs/decisions/hero-basic-portrait-source-asset-first65.v1.json';
+  const next = 'assets/portraits/hero-22.png';
+  const nextBytes = await readFile(join(repo, next));
+  await reject('first65 wrong order', { [batch]: encode(batch, d => d.records.reverse()) }, 'basic first65 source ID order');
+  await reject('first65 held ID', { [batch]: encode(batch, d => { d.records[0].heroId = 17; }) }, 'basic first65 source ID order');
+  await reject('first65 publication flag', { [batch]: encode(batch, d => { d.publicBuildEligible = true; }) }, 'basic first65 source publication boundary');
+  await reject('first65 altered raw row', { [batch]: encode(batch, d => { d.records[0].heroInfoIndex++; }) }, 'basic first65 source decision SHA-256');
+  await reject('first65 coerced Unity ID', { [batch]: encode(batch, d => { d.records[0].extractionSelection.spritePathId = 1; }) }, 'basic first65 source decision SHA-256');
+  await reject('first65 missing PNG', { [next]: () => null }, 'basic source portrait inventory');
+  const changedNext = Buffer.from(nextBytes);
+  changedNext[changedNext.length - 1] ^= 1;
+  await reject('first65 substituted bytes', { [next]: () => changedNext }, 'basic PNG byte identity for 22');
+  await reject('first65 wrong identity', { [identities]: encode(identities, d => { d.records.find(r => r.heroId === 22).provenance = 'wrong'; }) },
+    'basic first65 source identity for 22');
+  await reject('first65 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = next; }) },
+    'basic first65 source public exposure for 22');
   const clean = run();
   success(clean);
-  assert.match(clean.stdout, /5 source-only portraits/);
+  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits/);
 }
 
 try {
