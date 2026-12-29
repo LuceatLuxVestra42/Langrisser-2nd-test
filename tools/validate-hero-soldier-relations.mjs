@@ -234,6 +234,15 @@ export function validateRank1DirectPilot5(records, evidence, heroIds, soldierVar
     rank1DirectPilot5Rows, rank1DirectPilot5Manifest.claimType, 'Rank1 pilot5', 1);
 }
 
+export const rank1DirectFirst65Path = 'evidence/source/configdata/hero-soldier-normal-rank1-direct-first65.v1.json';
+const rank1DirectFirst65Sha256 = '17974f58e71259a079b342f3c43b6327275443e44e0725acfb6c1216e70a9bdf';
+const rank1DirectFirst65Rows = [[22,600,123,1],[23,1102,211,0],[24,300,54,3],[30,617,133,5],[31,800,156,3],[34,200,25,5],[35,617,133,10],[36,1102,211,1],[38,300,54,8],[39,1102,211,2],[41,100,0,4],[42,625,138,0],[43,800,156,4],[44,300,54,6],[45,400,83,4],[47,300,54,7],[48,100,0,5],[49,400,83,5],[51,617,133,6],[54,1000,180,0],[57,800,156,7],[58,100,0,7],[59,617,133,9],[61,617,133,8],[63,600,123,6],[64,300,54,12],[65,500,106,1],[66,400,83,6],[69,100,0,6],[70,1102,211,4],[71,617,133,7],[72,200,25,7],[73,600,123,3],[74,800,156,6],[75,617,133,14],[76,300,54,13],[77,200,25,13],[78,1102,211,8],[79,200,25,8],[80,100,0,8],[81,800,156,8],[82,200,25,10],[83,1102,211,6],[84,617,133,11],[85,303,57,1],[86,200,25,11],[87,200,25,12],[88,600,123,5],[91,100,0,9],[92,617,133,12],[93,300,54,11],[94,617,133,13],[95,1102,211,7],[96,800,156,9],[97,500,106,2],[98,400,83,8],[99,200,25,16],[100,800,156,10],[101,300,54,15],[102,617,133,19],[103,200,25,14],[104,100,0,12],[105,617,133,25],[106,1000,180,2],[108,617,133,22]];
+const rank1DirectFirst65Manifest = {"artifactPath":"evidence/source/configdata/hero-soldier-normal-rank1-direct-first65.v1.json","claimType":"hero-soldier-normal-rank1-direct-first65","claimCount":65,"admissionAuthority":false};
+export function validateRank1DirectFirst65(records, evidence, heroIds, soldierVariants, names, publicIds) {
+  return validateRank3DirectBatch(records, evidence, heroIds, soldierVariants, names, publicIds,
+    rank1DirectFirst65Rows, rank1DirectFirst65Manifest.claimType, 'Rank1 first65', 1);
+}
+
 export function validateRank3DirectPilot(records, evidence, heroIds, soldierVariants, names, publicIds) {
   return validateRank3DirectBatch(records, evidence, heroIds, soldierVariants, names, publicIds,
     rank3DirectPilotRows, rank3DirectPilotManifest.claimType, 'Rank3 pilot');
@@ -308,7 +317,7 @@ export async function validateHeroSoldierRelations() {
   exactKeys(directManifest, [
     'schemaVersion','sourceRole','canonical','generated','productionRuntimeDependency','canonicalTarget',
     'claimScope','locatorFormat','locatorSemantics','sourceSemanticsContract','sources',
-    'preservedBaselineRegression','knownLimitations','claimScopedAdmissionEvidence','claimScopedDirectAdmissionEvidence','hero16DirectAdmissionEvidence','hero16PrivateDirectEvidence','rank3DirectPilotEvidence','rank3DirectFirst65Evidence','rank3DirectSecond65Evidence','rank3DirectThird65Evidence','rank3DirectLast36Evidence','rank1DirectPilot5Evidence'
+    'preservedBaselineRegression','knownLimitations','claimScopedAdmissionEvidence','claimScopedDirectAdmissionEvidence','hero16DirectAdmissionEvidence','hero16PrivateDirectEvidence','rank3DirectPilotEvidence','rank3DirectFirst65Evidence','rank3DirectSecond65Evidence','rank3DirectThird65Evidence','rank3DirectLast36Evidence','rank1DirectPilot5Evidence','rank1DirectFirst65Evidence'
   ], 'direct-source provenance manifest');
   check(directManifest.schemaVersion === 1
     && directManifest.sourceRole === 'hero_soldier_direct_source_provenance'
@@ -530,9 +539,11 @@ export async function validateHeroSoldierRelations() {
   const last36Rows = canonicalWithPilot.records.filter(row => last36Keys.has(pairKey(row.heroId,row.soldierId)));
   const rank1PilotKeys = new Set(rank1DirectPilot5Rows.map(([h,s]) => pairKey(h,s)));
   const rank1PilotRows = canonicalWithPilot.records.filter(row => rank1PilotKeys.has(pairKey(row.heroId,row.soldierId)));
+  const rank1First65Keys = new Set(rank1DirectFirst65Rows.map(([h,s]) => pairKey(h,s)));
+  const rank1First65Rows = canonicalWithPilot.records.filter(row => rank1First65Keys.has(pairKey(row.heroId,row.soldierId)));
   const canonical = { ...canonicalWithPilot, records: canonicalWithPilot.records.filter(row => {
     const key = pairKey(row.heroId,row.soldierId);
-    return !pilotKeys.has(key) && !first65Keys.has(key) && !second65Keys.has(key) && !third65Keys.has(key) && !last36Keys.has(key) && !rank1PilotKeys.has(key);
+    return !pilotKeys.has(key) && !first65Keys.has(key) && !second65Keys.has(key) && !third65Keys.has(key) && !last36Keys.has(key) && !rank1PilotKeys.has(key) && !rank1First65Keys.has(key);
   }) };
 
   exactKeys(canonical, ['schemaVersion','scope','heroEndpointOwner','soldierEndpointOwner','evidencePool','records'], 'canonical Hero-Soldier document');
@@ -776,7 +787,11 @@ export async function validateHeroSoldierRelations() {
   const rank1PilotBytes = await readBytes(rank1DirectPilot5Path);
   check(createHash('sha256').update(rank1PilotBytes).digest('hex') === rank1DirectPilot5Sha256, 'Rank1 pilot5 evidence SHA-256 mismatch');
   const rank1PilotEdges = validateRank1DirectPilot5(rank1PilotRows, JSON.parse(rank1PilotBytes), heroIds, soldierVariant, normalNames.records, publicIds);
-  const directBatchCount = rank3Count + rank1PilotEdges.length;
+  check(isDeepStrictEqual(directManifest.rank1DirectFirst65Evidence, rank1DirectFirst65Manifest), 'Rank1 first65 manifest link drift');
+  const rank1First65Bytes = await readBytes(rank1DirectFirst65Path);
+  check(createHash('sha256').update(rank1First65Bytes).digest('hex') === rank1DirectFirst65Sha256, 'Rank1 first65 evidence SHA-256 mismatch');
+  const rank1First65Edges = validateRank1DirectFirst65(rank1First65Rows, JSON.parse(rank1First65Bytes), heroIds, soldierVariant, normalNames.records, publicIds);
+  const directBatchCount = rank3Count + rank1PilotEdges.length + rank1First65Edges.length;
   const all = canonicalWithPilot.records;
   check(all.length === admittedReconstructed.length + directBatchCount && all.every((row,i) => i === 0 || row.heroId > all[i-1].heroId
     || (row.heroId === all[i-1].heroId && row.soldierId > all[i-1].soldierId)), 'Rank3 pilot full owner ordering');
