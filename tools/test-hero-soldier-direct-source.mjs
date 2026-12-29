@@ -1,4 +1,4 @@
-import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations, rank3DirectPilotPath, validateRank3DirectPilot, rank3DirectFirst65Path, validateRank3DirectFirst65, rank3DirectSecond65Path, validateRank3DirectSecond65, rank3DirectThird65Path, validateRank3DirectThird65, rank3DirectLast36Path, validateRank3DirectLast36, rank1DirectPilot5Path, validateRank1DirectPilot5 } from './validate-hero-soldier-relations.mjs';
+import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations, rank3DirectPilotPath, validateRank3DirectPilot, rank3DirectFirst65Path, validateRank3DirectFirst65, rank3DirectSecond65Path, validateRank3DirectSecond65, rank3DirectThird65Path, validateRank3DirectThird65, rank3DirectLast36Path, validateRank3DirectLast36, rank1DirectPilot5Path, validateRank1DirectPilot5, rank1DirectFirst65Path, validateRank1DirectFirst65 } from './validate-hero-soldier-relations.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -655,6 +655,38 @@ try {
   expectFailure(primaryValidator, 'last36 Rank3 proof checked before damaged Rank1 pilot proof', /Rank3 last36 evidence SHA-256 mismatch/);
   await restorePriorRank3ForRank1(); restores.pop();
   await restoreRank1PilotProof(); restores.pop();
+
+  const rank1First65Proof = await readDocument(rank1DirectFirst65Path);
+  const rank1First65Keys = new Set(rank1First65Proof.records.map(({ claim }) => claim.heroId + ':' + claim.soldierId));
+  const rank1First65Input = { ...pilotInput, evidence: rank1First65Proof,
+    records: inputs.records.filter(row => rank1First65Keys.has(row.heroId + ':' + row.soldierId)) };
+  const verifyRank1First65 = p => validateRank1DirectFirst65(p.records, p.evidence, p.heroIds, p.variants, p.names, p.publicIds);
+  assert.equal(verifyRank1First65(rank1First65Input).length, 65);
+  for (const [fixture, diagnostic] of [
+    [p => p.records.pop(), /Rank1 first65 canonical population/],
+    [p => p.records[1] = p.records[0], /Rank1 first65 canonical pair/],
+    [p => p.evidence.records[0].rawFields.Rank = 3, /Rank1 first65 original Rank/],
+    [p => p.evidence.records[0].rawFields.ID = 616, /Rank1 first65 original Rank\/element 22:600/],
+    [p => p.evidence.records[0].claim.fieldLocator = '/0/GetSoldierHeros_ID/0', /Rank1 first65 physical locator/],
+    [p => p.evidence.records[0].recordLocator = '/122', /Rank1 first65 physical locator 22:600/],
+    [p => p.evidence.records[0].rawFields.GetSoldierHeros_ID[1] = 23, /Rank1 first65 original Rank\/element 22:600/],
+    [p => p.evidence.records[0].rawFields.GetSoldierHeros_ID.push(22), /Rank1 first65 original Rank\/element 22:600/],
+    [p => p.heroIds.delete(22), /Rank1 first65 identity 22:600/],
+    [p => p.variants.set(600, 'SP'), /Rank1 first65 identity 22:600/],
+    [p => p.publicIds.add(22), /Rank1 first65 public Hero 22/],
+  ]) {
+    const changed = structuredClone(rank1First65Input);
+    fixture(changed);
+    assert.throws(() => verifyRank1First65(changed), diagnostic);
+  }
+  const restoreRank1First65Proof = await editJson(rank1DirectFirst65Path, doc => { doc.records.pop(); });
+  restores.push(restoreRank1First65Proof);
+  expectFailure(primaryValidator, 'Rank1 first65 proof byte drift', /Rank1 first65 evidence SHA-256 mismatch/);
+  const restorePriorRank1Pilot = await editJson(rank1DirectPilot5Path, doc => { doc.records.pop(); });
+  restores.push(restorePriorRank1Pilot);
+  expectFailure(primaryValidator, 'Rank1 pilot proof checked before damaged first65 proof', /Rank1 pilot5 evidence SHA-256 mismatch/);
+  await restorePriorRank1Pilot(); restores.pop();
+  await restoreRank1First65Proof(); restores.pop();
 
   expectFailure(primaryValidator, 'validator argument misuse', /Usage: node tools\/validate-hero-soldier-relations\.mjs/, 'sync', '--apply');
 
