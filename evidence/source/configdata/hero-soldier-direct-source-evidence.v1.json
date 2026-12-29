@@ -178,5 +178,11 @@
     "claimType": "hero-soldier-normal-rank2-direct-first65",
     "claimCount": 321,
     "admissionAuthority": false
+  },
+  "rank2DirectSecond65Evidence": {
+    "artifactPath": "evidence/source/configdata/hero-soldier-normal-rank2-direct-second65.v1.json",
+    "claimType": "hero-soldier-normal-rank2-direct-second65",
+    "claimCount": 308,
+    "admissionAuthority": false
   }
 }
