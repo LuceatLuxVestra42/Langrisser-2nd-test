@@ -4891,6 +4891,24 @@
     },
     {
       "heroId": 17,
+      "soldierId": 617,
+      "evidenceClass": "A",
+      "evidencePoolLocator": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=17&soldierId=617",
+      "provenance": [
+        {
+          "sourceKind": "BASE_SOLDIER_HERO",
+          "sourceClass": "DIRECT",
+          "origin": {
+            "table": "ConfigDataSoldierInfo",
+            "recordId": 617,
+            "recordKeyField": "ID",
+            "field": "GetSoldierHeros_ID"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 17,
       "soldierId": 621,
       "evidenceClass": "A",
       "evidencePoolLocator": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=17&soldierId=621",
@@ -5125,6 +5143,24 @@
     },
     {
       "heroId": 18,
+      "soldierId": 617,
+      "evidenceClass": "A",
+      "evidencePoolLocator": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=18&soldierId=617",
+      "provenance": [
+        {
+          "sourceKind": "BASE_SOLDIER_HERO",
+          "sourceClass": "DIRECT",
+          "origin": {
+            "table": "ConfigDataSoldierInfo",
+            "recordId": 617,
+            "recordKeyField": "ID",
+            "field": "GetSoldierHeros_ID"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 18,
       "soldierId": 621,
       "evidenceClass": "A",
       "evidencePoolLocator": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=18&soldierId=621",
@@ -5269,6 +5305,24 @@
     },
     {
       "heroId": 19,
+      "soldierId": 500,
+      "evidenceClass": "A",
+      "evidencePoolLocator": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=19&soldierId=500",
+      "provenance": [
+        {
+          "sourceKind": "BASE_SOLDIER_HERO",
+          "sourceClass": "DIRECT",
+          "origin": {
+            "table": "ConfigDataSoldierInfo",
+            "recordId": 500,
+            "recordKeyField": "ID",
+            "field": "GetSoldierHeros_ID"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 19,
       "soldierId": 502,
       "evidenceClass": "A",
       "evidencePoolLocator": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=19&soldierId=502",
@@ -5405,6 +5459,24 @@
           "origin": {
             "table": "ConfigDataSoldierInfo",
             "recordId": 515,
+            "recordKeyField": "ID",
+            "field": "GetSoldierHeros_ID"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 20,
+      "soldierId": 300,
+      "evidenceClass": "A",
+      "evidencePoolLocator": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=20&soldierId=300",
+      "provenance": [
+        {
+          "sourceKind": "BASE_SOLDIER_HERO",
+          "sourceClass": "DIRECT",
+          "origin": {
+            "table": "ConfigDataSoldierInfo",
+            "recordId": 300,
             "recordKeyField": "ID",
             "field": "GetSoldierHeros_ID"
           }
@@ -5711,6 +5783,24 @@
           "origin": {
             "table": "ConfigDataSoldierInfo",
             "recordId": 1037,
+            "recordKeyField": "ID",
+            "field": "GetSoldierHeros_ID"
+          }
+        }
+      ]
+    },
+    {
+      "heroId": 21,
+      "soldierId": 100,
+      "evidenceClass": "A",
+      "evidencePoolLocator": "evidence/source/configdata/hero-soldier-direct-source-evidence.v1.json#heroId=21&soldierId=100",
+      "provenance": [
+        {
+          "sourceKind": "BASE_SOLDIER_HERO",
+          "sourceClass": "DIRECT",
+          "origin": {
+            "table": "ConfigDataSoldierInfo",
+            "recordId": 100,
             "recordKeyField": "ID",
             "field": "GetSoldierHeros_ID"
           }
