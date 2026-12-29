@@ -1,4 +1,4 @@
-import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations, rank3DirectPilotPath, validateRank3DirectPilot, rank3DirectFirst65Path, validateRank3DirectFirst65, rank3DirectSecond65Path, validateRank3DirectSecond65 } from './validate-hero-soldier-relations.mjs';
+import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations, rank3DirectPilotPath, validateRank3DirectPilot, rank3DirectFirst65Path, validateRank3DirectFirst65, rank3DirectSecond65Path, validateRank3DirectSecond65, rank3DirectThird65Path, validateRank3DirectThird65 } from './validate-hero-soldier-relations.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -571,6 +571,32 @@ try {
   expectFailure(primaryValidator, 'first65 proof checked before damaged second65 proof', /Rank3 first65 evidence SHA-256 mismatch/);
   await restoreEarlierProof2(); restores.pop();
   await restoreSecond65Proof(); restores.pop();
+
+  const third65Proof = await readDocument(rank3DirectThird65Path);
+  const third65Keys = new Set(third65Proof.records.map(({ claim }) => claim.heroId + ':' + claim.soldierId));
+  const third65Input = { ...pilotInput, evidence: third65Proof,
+    records: inputs.records.filter(row => third65Keys.has(row.heroId + ':' + row.soldierId)) };
+  const verifyThird65 = p => validateRank3DirectThird65(p.records, p.evidence, p.heroIds, p.variants, p.names, p.publicIds);
+  assert.equal(verifyThird65(third65Input).length, 666);
+  for (const [fixture, diagnostic] of [
+    [p => p.records.pop(), /Rank3 third65 canonical population/],
+    [p => p.records[1] = p.records[0], /Rank3 third65 canonical pair/],
+    [p => p.evidence.records[0].rawFields.Rank = 2, /Rank3 third65 original Rank/],
+    [p => p.evidence.records[0].claim.fieldLocator = '/0/GetSoldierHeros_ID/0', /Rank3 third65 physical locator/],
+    [p => p.publicIds.add(99187), /Rank3 third65 public Hero 99187/],
+  ]) {
+    const changed = structuredClone(third65Input);
+    fixture(changed);
+    assert.throws(() => verifyThird65(changed), diagnostic);
+  }
+  const restoreThird65Proof = await editJson(rank3DirectThird65Path, doc => { doc.records.pop(); });
+  restores.push(restoreThird65Proof);
+  expectFailure(primaryValidator, 'third65 proof byte drift', /Rank3 third65 evidence SHA-256 mismatch/);
+  const restoreEarlierProof3 = await editJson(rank3DirectSecond65Path, doc => { doc.records.pop(); });
+  restores.push(restoreEarlierProof3);
+  expectFailure(primaryValidator, 'second65 proof checked before damaged third65 proof', /Rank3 second65 evidence SHA-256 mismatch/);
+  await restoreEarlierProof3(); restores.pop();
+  await restoreThird65Proof(); restores.pop();
 
   expectFailure(primaryValidator, 'validator argument misuse', /Usage: node tools\/validate-hero-soldier-relations\.mjs/, 'sync', '--apply');
 
