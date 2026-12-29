@@ -1,4 +1,4 @@
-import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations, rank3DirectPilotPath, validateRank3DirectPilot, rank3DirectFirst65Path, validateRank3DirectFirst65, rank3DirectSecond65Path, validateRank3DirectSecond65, rank3DirectThird65Path, validateRank3DirectThird65, rank3DirectLast36Path, validateRank3DirectLast36, rank1DirectPilot5Path, validateRank1DirectPilot5, rank1DirectFirst65Path, validateRank1DirectFirst65, rank1DirectSecond65Path, validateRank1DirectSecond65 } from './validate-hero-soldier-relations.mjs';
+import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations, rank3DirectPilotPath, validateRank3DirectPilot, rank3DirectFirst65Path, validateRank3DirectFirst65, rank3DirectSecond65Path, validateRank3DirectSecond65, rank3DirectThird65Path, validateRank3DirectThird65, rank3DirectLast36Path, validateRank3DirectLast36, rank1DirectPilot5Path, validateRank1DirectPilot5, rank1DirectFirst65Path, validateRank1DirectFirst65, rank1DirectSecond65Path, validateRank1DirectSecond65, rank1DirectThird65Path, validateRank1DirectThird65 } from './validate-hero-soldier-relations.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -719,6 +719,38 @@ try {
   expectFailure(primaryValidator, 'Rank1 first65 proof checked before damaged second65 proof', /Rank1 first65 evidence SHA-256 mismatch/);
   await restorePriorRank1First65(); restores.pop();
   await restoreRank1Second65Proof(); restores.pop();
+
+  const rank1Third65Proof = await readDocument(rank1DirectThird65Path);
+  const rank1Third65Keys = new Set(rank1Third65Proof.records.map(({ claim }) => claim.heroId + ':' + claim.soldierId));
+  const rank1Third65Input = { ...pilotInput, evidence: rank1Third65Proof,
+    records: inputs.records.filter(row => rank1Third65Keys.has(row.heroId + ':' + row.soldierId)) };
+  const verifyRank1Third65 = p => validateRank1DirectThird65(p.records, p.evidence, p.heroIds, p.variants, p.names, p.publicIds);
+  assert.equal(verifyRank1Third65(rank1Third65Input).length, 65);
+  for (const [fixture, diagnostic] of [
+    [p => p.records.pop(), /Rank1 third65 canonical population/],
+    [p => p.records[1] = p.records[0], /Rank1 third65 canonical pair/],
+    [p => p.evidence.records[0].rawFields.Rank = 3, /Rank1 third65 original Rank/],
+    [p => p.evidence.records[0].rawFields.ID = 616, /Rank1 third65 original Rank\/element 99194:200/],
+    [p => p.evidence.records[0].claim.fieldLocator = '/0/GetSoldierHeros_ID/0', /Rank1 third65 physical locator/],
+    [p => p.evidence.records[0].recordLocator = '/24', /Rank1 third65 physical locator 99194:200/],
+    [p => p.evidence.records[0].rawFields.GetSoldierHeros_ID[33] = 99195, /Rank1 third65 original Rank\/element 99194:200/],
+    [p => p.evidence.records[0].rawFields.GetSoldierHeros_ID.push(99194), /Rank1 third65 original Rank\/element 99194:200/],
+    [p => p.heroIds.delete(99194), /Rank1 third65 identity 99194:200/],
+    [p => p.variants.set(200, 'SP'), /Rank1 third65 identity 99194:200/],
+    [p => p.publicIds.add(99194), /Rank1 third65 public Hero 99194/],
+  ]) {
+    const changed = structuredClone(rank1Third65Input);
+    fixture(changed);
+    assert.throws(() => verifyRank1Third65(changed), diagnostic);
+  }
+  const restoreRank1Third65Proof = await editJson(rank1DirectThird65Path, doc => { doc.records.pop(); });
+  restores.push(restoreRank1Third65Proof);
+  expectFailure(primaryValidator, 'Rank1 third65 proof byte drift', /Rank1 third65 evidence SHA-256 mismatch/);
+  const restorePriorRank1Second65 = await editJson(rank1DirectSecond65Path, doc => { doc.records.pop(); });
+  restores.push(restorePriorRank1Second65);
+  expectFailure(primaryValidator, 'Rank1 second65 proof checked before damaged third65 proof', /Rank1 second65 evidence SHA-256 mismatch/);
+  await restorePriorRank1Second65(); restores.pop();
+  await restoreRank1Third65Proof(); restores.pop();
 
   expectFailure(primaryValidator, 'validator argument misuse', /Usage: node tools\/validate-hero-soldier-relations\.mjs/, 'sync', '--apply');
 
