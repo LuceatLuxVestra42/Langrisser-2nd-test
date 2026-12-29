@@ -1,4 +1,4 @@
-import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations, rank3DirectPilotPath, validateRank3DirectPilot, rank3DirectFirst65Path, validateRank3DirectFirst65, rank3DirectSecond65Path, validateRank3DirectSecond65, rank3DirectThird65Path, validateRank3DirectThird65, rank3DirectLast36Path, validateRank3DirectLast36, rank1DirectPilot5Path, validateRank1DirectPilot5, rank1DirectFirst65Path, validateRank1DirectFirst65, rank1DirectSecond65Path, validateRank1DirectSecond65, rank1DirectThird65Path, validateRank1DirectThird65 } from './validate-hero-soldier-relations.mjs';
+import { lanceEvidencePath, lancePrivateEvidencePath, validateLanceDirectRelations, rank3DirectPilotPath, validateRank3DirectPilot, rank3DirectFirst65Path, validateRank3DirectFirst65, rank3DirectSecond65Path, validateRank3DirectSecond65, rank3DirectThird65Path, validateRank3DirectThird65, rank3DirectLast36Path, validateRank3DirectLast36, rank1DirectPilot5Path, validateRank1DirectPilot5, rank1DirectFirst65Path, validateRank1DirectFirst65, rank1DirectSecond65Path, validateRank1DirectSecond65, rank1DirectThird65Path, validateRank1DirectThird65, rank1DirectLast28Path, validateRank1DirectLast28 } from './validate-hero-soldier-relations.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -751,6 +751,38 @@ try {
   expectFailure(primaryValidator, 'Rank1 second65 proof checked before damaged third65 proof', /Rank1 second65 evidence SHA-256 mismatch/);
   await restorePriorRank1Second65(); restores.pop();
   await restoreRank1Third65Proof(); restores.pop();
+
+  const rank1Last28Proof = await readDocument(rank1DirectLast28Path);
+  const rank1Last28Keys = new Set(rank1Last28Proof.records.map(({ claim }) => claim.heroId + ':' + claim.soldierId));
+  const rank1Last28Input = { ...pilotInput, evidence: rank1Last28Proof,
+    records: inputs.records.filter(row => rank1Last28Keys.has(row.heroId + ':' + row.soldierId)) };
+  const verifyRank1Last28 = p => validateRank1DirectLast28(p.records, p.evidence, p.heroIds, p.variants, p.names, p.publicIds);
+  assert.equal(verifyRank1Last28(rank1Last28Input).length, 28);
+  for (const [fixture, diagnostic] of [
+    [p => p.records.pop(), /Rank1 last28 canonical population/],
+    [p => p.records[1] = p.records[0], /Rank1 last28 canonical pair/],
+    [p => p.evidence.records[0].rawFields.Rank = 3, /Rank1 last28 original Rank/],
+    [p => p.evidence.records[0].rawFields.ID = 616, /Rank1 last28 original Rank\/element 99260:600/],
+    [p => p.evidence.records[0].claim.fieldLocator = '/0/GetSoldierHeros_ID/0', /Rank1 last28 physical locator/],
+    [p => p.evidence.records[0].recordLocator = '/122', /Rank1 last28 physical locator 99260:600/],
+    [p => p.evidence.records[0].rawFields.GetSoldierHeros_ID[16] = 99261, /Rank1 last28 original Rank\/element 99260:600/],
+    [p => p.evidence.records[0].rawFields.GetSoldierHeros_ID.push(99260), /Rank1 last28 original Rank\/element 99260:600/],
+    [p => p.heroIds.delete(99260), /Rank1 last28 identity 99260:600/],
+    [p => p.variants.set(600, 'SP'), /Rank1 last28 identity 99260:600/],
+    [p => p.publicIds.add(99260), /Rank1 last28 public Hero 99260/],
+  ]) {
+    const changed = structuredClone(rank1Last28Input);
+    fixture(changed);
+    assert.throws(() => verifyRank1Last28(changed), diagnostic);
+  }
+  const restoreRank1Last28Proof = await editJson(rank1DirectLast28Path, doc => { doc.records.pop(); });
+  restores.push(restoreRank1Last28Proof);
+  expectFailure(primaryValidator, 'Rank1 last28 proof byte drift', /Rank1 last28 evidence SHA-256 mismatch/);
+  const restorePriorRank1Third65 = await editJson(rank1DirectThird65Path, doc => { doc.records.pop(); });
+  restores.push(restorePriorRank1Third65);
+  expectFailure(primaryValidator, 'Rank1 third65 proof checked before damaged last28 proof', /Rank1 third65 evidence SHA-256 mismatch/);
+  await restorePriorRank1Third65(); restores.pop();
+  await restoreRank1Last28Proof(); restores.pop();
 
   expectFailure(primaryValidator, 'validator argument misuse', /Usage: node tools\/validate-hero-soldier-relations\.mjs/, 'sync', '--apply');
 
