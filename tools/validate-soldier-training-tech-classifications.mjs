@@ -1,0 +1,54 @@
+import { strict as assert } from 'node:assert';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const OWNER_PATH = 'canonical/soldier-training-tech-classifications.v1.json';
+const EVIDENCE_PATH = 'evidence/source/configdata/soldier-training-tech-classification-lancer-stat-pilot5.v1.json';
+const EVIDENCE_SHA256 = 'bc2f2836ca483de97ed77e72ec9ed7291e9023077cd05791f7a325ec84f6648f';
+const EXPECTED_TECH_IDS = [201, 202, 203, 204, 209];
+const LABEL = 'COMMON_STAT';
+
+function assertKeys(value, expected, diagnostic) {
+  assert.ok(value && typeof value === 'object' && !Array.isArray(value), diagnostic);
+  assert.deepEqual(Object.keys(value).sort(), [...expected].sort(), diagnostic);
+}
+
+export function parseClassificationEvidence(bytes) {
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  assert.equal(sha256, EVIDENCE_SHA256, 'classification evidence digest');
+  return JSON.parse(bytes);
+}
+
+export function validateTrainingTechClassifications(owner, evidence) {
+  assertKeys(owner, ['schemaVersion', 'scope', 'records'], 'classification owner fields');
+  assert.equal(owner.schemaVersion, 1, 'classification owner schema');
+  assert.equal(owner.scope, 'INTERNAL_SOURCE_CLASSIFICATION_ONLY', 'classification owner scope');
+  assert.ok(Array.isArray(owner.records), 'classification owner records');
+  assert.deepEqual(owner.records.map(record => record?.techId), EXPECTED_TECH_IDS,
+    'classification admission ordered IDs');
+  assert.ok(Array.isArray(evidence.records), 'classification proof records');
+  assert.deepEqual(evidence.records.map(record => record?.techId), EXPECTED_TECH_IDS,
+    'classification proof ordered IDs');
+
+  for (const [index, record] of owner.records.entries()) {
+    const source = evidence.records[index];
+    assertKeys(record, ['techId', 'armyIds', 'classification', 'provenance'], 'classification record fields');
+    assert.equal(source.techType, 1, 'classification proof TechType');
+    assert.equal(source.label, LABEL, 'classification proof label');
+    assert.deepEqual(source.armyIds, [1], 'classification proof Army');
+    assert.deepEqual(record.armyIds, source.armyIds, 'classification owner Army');
+    assert.equal(record.classification, source.label, 'classification owner label');
+    assert.equal(record.provenance, `${EVIDENCE_PATH}#techId=${record.techId}`, 'classification source link');
+  }
+}
+
+function load(relativePath) {
+  return readFileSync(new URL(`../${relativePath}`, import.meta.url));
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  validateTrainingTechClassifications(JSON.parse(load(OWNER_PATH)), parseClassificationEvidence(load(EVIDENCE_PATH)));
+  console.log('TrainingTech classification admission validated (5 internal records)');
+}
