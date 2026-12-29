@@ -13,6 +13,103 @@ function success(r) { assert.equal(r.error, undefined); assert.equal(r.signal, n
 function failure(r,re) { assert.equal(r.error,undefined); assert.equal(r.signal,null); assert.notEqual(r.status,0,r.stdout); assert.match(r.stderr,re); }
 async function mutate(path,change,re) { const p=join(repo,path),old=await readFile(p,'utf8');try{const d=JSON.parse(old);change(d);await writeFile(p,JSON.stringify(d,null,2)+'\n');failure(run(),re)}finally{await writeFile(p,old)} }
 async function mutateSelection(path,change,re) { const p=join(repo,path),old=await readFile(p,'utf8');try{const d=JSON.parse(old);change(d);await writeFile(p,JSON.stringify(d,null,2)+'\n');failure(runSelection(),re)}finally{await writeFile(p,old)} }
+
+async function testBasicSourceAssets() {
+  const decision = 'docs/decisions/hero-basic-portrait-source-asset-admission.v1.json';
+  const identities = 'canonical/hero-identities.v1.json';
+  const first = 'assets/portraits/hero-16.png';
+  const other = await readFile(join(repo, 'assets/portraits/hero-18.png'));
+  const original = await readFile(join(repo, first));
+  const document = await readFile(join(repo, decision));
+  const encode = (path, change) => async () => {
+    const data = JSON.parse(await readFile(join(repo, path), 'utf8'));
+    change(data);
+    return JSON.stringify(data) + '\n';
+  };
+  async function reject(label, edits, reason, prefix = 'Hero portrait expansion validation failed: ') {
+    const backups = new Map();
+    try {
+      for (const [path, edit] of Object.entries(edits)) {
+        const file = join(repo, path);
+        const before = await readFile(file).catch(err => {
+          if (err.code !== 'ENOENT') throw err;
+          return null;
+        });
+        backups.set(file, before);
+        const after = await edit();
+        if (after === null) await rm(file);
+        else await writeFile(file, after);
+      }
+      const result = run();
+      assert.ifError(result.error);
+      assert.equal(result.signal, null);
+      assert.equal(result.status, 1, label);
+      const firstError = result.stderr.match(/^Error: (.+)$/m)?.[1];
+      assert.equal(firstError, prefix + reason, result.stderr);
+      assert.doesNotMatch(result.stdout, /Hero portrait expansion: PASS/);
+      console.log('Basic source rejected ' + label + ' — ' + firstError);
+    } finally {
+      for (const [file, before] of backups) {
+        if (before === null) await rm(file, { force: true });
+        else await writeFile(file, before);
+      }
+    }
+  }
+  const editDecision = fn => encode(decision, fn);
+  const cases = [
+    ['missing ID', d => d.records.pop(), 'basic source ID order'],
+    ['duplicate ID', d => { d.records[1].heroId = 16; }, 'basic source ID order'],
+    ['outside ID', d => { d.records[4].heroId = 22; }, 'basic source ID order'],
+    ['order', d => d.records.reverse(), 'basic source ID order'],
+    ['foreign key', d => { d.records[0].charImageId = 18; }, 'basic source FK or physical index for 16'],
+    ['HeroInfo index', d => { d.records[0].heroInfoIndex++; }, 'basic source FK or physical index for 16'],
+    ['CharImageInfo index', d => { d.records[0].charImageInfoIndex++; }, 'basic source FK or physical index for 16'],
+    ['source path', d => { d.records[0].sourcePng.path = d.records[1].sourcePng.path; }, 'basic source PNG path for 16'],
+    ['target path', d => { d.records[0].targetPng = '../hero-16.png'; }, 'basic source PNG path for 16'],
+    ['object ID type', d => { d.records[0].extractionSelection.spritePathId = 1; }, 'basic source selection for 16'],
+    ['selection', d => { d.records[0].extractionSelection.selectionStatus = 'AMBIGUOUS'; }, 'basic source selection for 16'],
+    ['launch', d => { delete d.priorPrivatePilotLaunch; }, 'basic source decision SHA-256'],
+    ['raw source', d => { d.sourceExtraction.rawIdentityInputs.reverse(); }, 'basic source decision SHA-256'],
+    ['shard', d => { d.records[0].extractionSelection.hA5Shard.ref = 'main'; }, 'basic source decision SHA-256'],
+    ['render', d => { d.sourceExtraction.hA6Manifest.path = 'other'; }, 'basic source decision SHA-256'],
+    ['limitations', d => { d.sourceExtraction.historicalLimitations = []; }, 'basic source decision SHA-256'],
+    ['metadata', d => { d.records[0].sourcePng.sha256 = '0'.repeat(64); }, 'basic source decision SHA-256'],
+  ];
+  for (const [label, change, reason] of cases) await reject(label, { [decision]: editDecision(change) }, reason);
+  for (const key of ['publicBuildEligible', 'portraitPublicationApproved', 'fullDetailPublicationApproved', 'runtimeConsumesThisDecision']) {
+    await reject(key, { [decision]: editDecision(d => { d[key] = true; }) }, 'basic source publication boundary');
+  }
+  await reject('exact bytes', { [decision]: () => document.toString().trimEnd() }, 'basic source decision SHA-256');
+  await reject('wrong owner', { [identities]: encode(identities, d => { d.records.find(r => r.heroId === 16).provenance = 'wrong'; }) }, 'basic source identity for 16');
+  await reject('duplicate owner', { [identities]: encode(identities, d => d.records.push({ heroId: 16 })) }, 'basic source identity for 16');
+  await reject('missing file', { [first]: () => null }, 'basic source portrait inventory');
+  await reject('extra file', { 'assets/portraits/hero-22.png': () => original }, 'basic source portrait inventory');
+  await reject('replacement of prior file', { 'assets/portraits/hero-1.png': () => original }, 'prior 30 portrait assets changed');
+  await reject('other valid PNG', { [first]: () => other }, 'basic PNG dimensions for 16');
+  for (const [offset, reason] of [[0,'signature or IHDR'], [12,'signature or IHDR'], [19,'dimensions'], [original.length - 1,'byte identity']]) {
+    const bytes = Buffer.from(original);
+    bytes[offset] ^= 1;
+    await reject('PNG byte ' + offset, { [first]: () => bytes }, 'basic PNG ' + reason + ' for 16');
+  }
+  await reject('coordinated PNG and decision', {
+    [first]: () => other,
+    [decision]: editDecision(d => { d.records[0].sourcePng = { ...d.records[1].sourcePng, path: d.records[0].sourcePng.path }; }),
+  }, 'basic source decision SHA-256');
+  const canonical = 'canonical/heroes.v1.json';
+  const generated = 'generated/hero-slice.v1.json';
+  const index = 'generated/hero-index.v1.json';
+  const publication = 'docs/decisions/hero-index-publication.v1.json';
+  await reject('Canonical addition', { [canonical]: encode(canonical, d => d.records.push({ id: 16, portrait: first })) }, 'basic source Canonical exposure for 16');
+  await reject('Canonical path', { [canonical]: encode(canonical, d => { d.records[0].portrait = first; }) }, 'basic source Canonical exposure for 16');
+  await reject('generated path', { [generated]: encode(generated, d => { d.heroes[0].portrait = first; }) }, 'basic source public exposure for 16');
+  await reject('index path', { [index]: encode(index, d => { d.heroes.find(h => h.heroId === 16).portrait = first; }) }, 'basic source public exposure for 16');
+  await reject('publication', { [publication]: encode(publication, d => d.approvedScope.detailHeroIds.push(16)) },
+    'the current approved Full Detail endpoint set changed; a separate reviewed Full Detail publication scope is required', 'Full Detail public population projection: ');
+  const clean = run();
+  success(clean);
+  assert.match(clean.stdout, /5 source-only portraits/);
+}
+
 try {
  success(run());
  const selection = runSelection();
@@ -35,5 +132,6 @@ try {
  try{const b=Buffer.from(selectionPngOld);b[b.length-1]^=1;await writeFile(selectionPng,b);failure(runSelection(),/PNG SHA-256 mismatch for 10/)}finally{await writeFile(selectionPng,selectionPngOld)}
  const generatedPath=join(repo,'generated/hero-slice.v1.json'),generatedOld=await readFile(generatedPath);
  try{const data=JSON.parse(generatedOld.toString('utf8'));data.heroes.find(h=>h.id===3).nameKo='mutated';await writeFile(generatedPath,JSON.stringify(data,null,2)+'\n');failure(runSelection(),/Prior Hero 3 generated record parity mismatch/)}finally{await writeFile(generatedPath,generatedOld)}
+ await testBasicSourceAssets();
  process.stdout.write('Hero portrait expansion and selection regression tests: PASS (population, inherited source locators, source joins, exact PNG bytes, and prior Hero record parity negatives)\\n');
 } finally { await rm(temp,{recursive:true,force:true}); }
