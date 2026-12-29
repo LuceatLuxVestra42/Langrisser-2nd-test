@@ -43,39 +43,50 @@ async function validateBasicSourceAssets(root, readJson, canonical, publication,
   check(createHash('sha256').update(raw).digest('hex') === 'b024f0f1df63f0ad527e6693b62a3aa8affe73f5e273768a021f796caa7f82e8',
     'basic source decision SHA-256');
 
-  const batchRaw = await readFile(resolve(root, 'docs/decisions/hero-basic-portrait-source-asset-first65.v1.json'));
-  const batch = JSON.parse(batchRaw);
-  const batchIds = [22,23,24,30,31,34,35,36,38,39,41,43,44,45,47,49,51,57,59,61,62,63,64,65,69,70,71,72,73,74,75,76,77,78,79,81,82,83,84,85,86,87,88,91,92,93,94,95,96,97,99,100,101,102,103,104,105,109,110,111,112,113,114,115,116];
-  const followups = batch.records;
-  check(Array.isArray(followups) && JSON.stringify(followups.map(row => row.heroId)) === JSON.stringify(batchIds),
-    'basic first65 source ID order');
-  check(batch.schemaVersion === 1 && batch.scope === decision.scope
-    && batch.portraitPublicationApproved === false && batch.fullDetailPublicationApproved === false
-    && batch.publicBuildEligible === false && batch.runtimeConsumesThisDecision === false,
-    'basic first65 source publication boundary');
-  check(createHash('sha256').update(batchRaw).digest('hex') === '575dc69018c8f7ee75ac506247ff2397ebf435b2b69568ce0e67bf7d256a1b8e',
-    'basic first65 source decision SHA-256');
-  for (const row of followups) {
-    const id = row.heroId;
-    const owners = identities.filter(hero => hero.heroId === id);
-    check(owners.length === 1 && owners[0].provenance === row.identityProvenance,
-      'basic first65 source identity for ' + id);
-    check(!canonical.records.some(hero => hero.id === id || hero.portrait === row.targetPng),
-      'basic first65 source Canonical exposure for ' + id);
-    check(!publication.approvedScope.detailHeroIds.includes(id)
-      && !generated.heroes.some(hero => hero.id === id || hero.portrait === row.targetPng)
-      && !index.some(hero => hero.heroId === id && 'portrait' in hero), 'basic first65 source public exposure for ' + id);
+  async function loadFollowup(path, batchIds, sha256, label) {
+    const batchRaw = await readFile(resolve(root, path));
+    const batch = JSON.parse(batchRaw);
+    const followups = batch.records;
+    check(Array.isArray(followups) && JSON.stringify(followups.map(row => row.heroId)) === JSON.stringify(batchIds),
+      `basic ${label} source ID order`);
+    check(batch.schemaVersion === 1 && batch.scope === decision.scope
+      && batch.portraitPublicationApproved === false && batch.fullDetailPublicationApproved === false
+      && batch.publicBuildEligible === false && batch.runtimeConsumesThisDecision === false,
+      `basic ${label} source publication boundary`);
+    check(createHash('sha256').update(batchRaw).digest('hex') === sha256,
+      `basic ${label} source decision SHA-256`);
+    for (const row of followups) {
+      const id = row.heroId;
+      const owners = identities.filter(hero => hero.heroId === id);
+      check(owners.length === 1 && owners[0].provenance === row.identityProvenance,
+        `basic ${label} source identity for ` + id);
+      check(!canonical.records.some(hero => hero.id === id || hero.portrait === row.targetPng),
+        `basic ${label} source Canonical exposure for ` + id);
+      check(!publication.approvedScope.detailHeroIds.includes(id)
+        && !generated.heroes.some(hero => hero.id === id || hero.portrait === row.targetPng)
+        && !index.some(hero => hero.heroId === id && 'portrait' in hero), `basic ${label} source public exposure for ` + id);
+    }
+    return followups;
   }
-  const admittedIds = [...ids, ...batchIds];
+
+  const batchIds = [22,23,24,30,31,34,35,36,38,39,41,43,44,45,47,49,51,57,59,61,62,63,64,65,69,70,71,72,73,74,75,76,77,78,79,81,82,83,84,85,86,87,88,91,92,93,94,95,96,97,99,100,101,102,103,104,105,109,110,111,112,113,114,115,116];
+  const secondIds = [118,119,120,121,122,123,124,125,126,127,129,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,99162,99163,99165,99167,99168,99169,99171,99172,99173,99174,99177,99179,99180,99181,99182,99183,99184,99185,99186,99187,99188,99189,99190,99191,99192,99193,99194,99195,99196,99199,99200,99201,99202,99203,99204,99205];
+  const followups = await loadFollowup(
+    'docs/decisions/hero-basic-portrait-source-asset-first65.v1.json', batchIds,
+    '575dc69018c8f7ee75ac506247ff2397ebf435b2b69568ce0e67bf7d256a1b8e', 'first65');
+  const secondRows = await loadFollowup(
+    'docs/decisions/hero-basic-portrait-source-asset-second65.v1.json', secondIds,
+    '5b928cd2930b3688c1fcd52db2aa9f531f511a0360c2566294a5710359fa5e42', 'second65');
+  const admittedIds = [...ids, ...batchIds, ...secondIds];
 
   const dir = resolve(root, 'assets/portraits');
   check((await lstat(dir)).isDirectory(), 'basic source portrait directory');
   const entries = await readdir(dir, { withFileTypes: true });
   const names = entries.map(e => e.name).sort();
-  check(entries.every(e => e.isFile()) && names.length === 100 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
+  check(entries.every(e => e.isFile()) && names.length === 165 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
     'basic source portrait inventory');
   const blob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest();
-  for (const { heroId, sourcePng, targetPng } of [...rows, ...followups]) {
+  for (const { heroId, sourcePng, targetPng } of [...rows, ...followups, ...secondRows]) {
     const bytes = await readFile(resolve(root, targetPng));
     check(bytes.length >= 33 && bytes.subarray(0, 16).toString('hex') === '89504e470d0a1a0a0000000d49484452',
       'basic PNG signature or IHDR for ' + heroId);
@@ -148,6 +159,6 @@ export async function validateHeroPortraitExpansion(root = process.cwd()) {
   const union = [...new Set([...legacyPortraitIds, ...evidence.records.map((r) => r.heroId)])].sort((a, b) => a - b);
   check(JSON.stringify(union) === JSON.stringify([5,6,8,28,32,52,53]), 'portrait evidence population union must be exactly [5,6,8,28,32,52,53]');
   await validateBasicSourceAssets(root, readJson, canonical, publication, generated);
-  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits)\n');
+  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits)\n');
 }
 await validateHeroPortraitExpansion();
