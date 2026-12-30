@@ -301,9 +301,44 @@ async function testBasicSourceAssets() {
   await reject('external5 missing PNG', { [externalPng]: () => null }, 'basic source portrait inventory');
   await reject('external5 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = externalPng; }) },
     'basic external5 source public exposure for 17');
+  const externalFinal = 'docs/decisions/hero-basic-portrait-source-asset-external-final2.v1.json';
+  const externalFinalPng = 'assets/portraits/hero-66.png';
+  for (const [label, change, error] of [
+    ['wrong order', d => d.records.reverse(), 'source ID order'],
+    ['unique batch', d => { d.selectionType = 'UNIQUE_REFERENCED_SPRITE'; }, 'batch selection'],
+    ['unique record', d => { d.records[0].extractionSelection.selectionStatus = 'UNIQUE_REFERENCED_SPRITE'; }, 'record selection for 66'],
+    ['dominant record', d => { d.records[0].extractionSelection.selectionStatus = 'DOMINANT_REFERENCED_SPRITE'; }, 'record selection for 66'],
+    ['wrong fileID', d => { d.records[0].extractionSelection.externalFileId = 0; }, 'fileID for 66'],
+    ['string fileID', d => { d.records[0].extractionSelection.externalFileId = '1'; }, 'fileID for 66'],
+    ['owner as render bundle', d => { const q = d.records[0].extractionSelection; q.dependencyBundleName = q.bundleName; }, 'owner/dependency bundle for 66'],
+    ['wrong dependency hash', d => { const q = d.records[0].extractionSelection; q.dependencyBundleSha256 = q.recordedBundleSha256; }, 'owner/dependency bundle for 66'],
+    ['rounded as number', d => {
+      const row = d.records[0].extractionSelection;
+      row.prefabPathId = Number(row.prefabPathId);
+    }, 'exact signed PathIDs for 66'],
+    ['rounded decimal string', d => {
+      const row = d.records[0].extractionSelection;
+      row.spritePathId = String(Number(row.spritePathId));
+    }, 'exact signed PathIDs for 66'],
+    ['different exact decimal string', d => {
+      const row = d.records[0].extractionSelection;
+      row.texturePathIds[0] = String(BigInt(row.texturePathIds[0]) + 1n);
+    }, 'exact signed PathIDs for 66'],
+    ['off-by-one dependency slot', d => { d.records[0].extractionSelection.dependencySlot = 1; }, 'dependency slot for 66'],
+    ['removed dependency list', d => { delete d.records[0].extractionSelection.assetBundleDependencies; }, 'dependency slot for 66'],
+    ['foreign owner CAB', d => { const q = d.records[0].extractionSelection; q.ownerCAB = q.dependencyCAB; }, 'owner/dependency bundle for 66'],
+    ['altered serialized CAB', d => { const q = d.records[0].extractionSelection; q.serializedExternal.name = q.ownerCAB; }, 'owner/dependency bundle for 66'],
+    ['wrong texture FileID', d => { d.records[0].extractionSelection.textureFileId = 1; }, 'serialized references for 66'],
+    ['publication flag', d => { d.publicBuildEligible = true; }, 'source publication boundary'],
+  ]) {
+    await reject('external2 ' + label, { [externalFinal]: encode(externalFinal, change) }, 'basic external2 ' + error);
+  }
+  await reject('external2 missing PNG', { [externalFinalPng]: () => null }, 'basic source portrait inventory');
+  await reject('external2 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = externalFinalPng; }) },
+    'basic external2 source public exposure for 66');
   const clean = run();
   success(clean);
-  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits; 5 external-dependency source-only portraits/);
+  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits; 5 external-dependency source-only portraits; 2 final external-dependency source-only portraits/);
 }
 
 try {
