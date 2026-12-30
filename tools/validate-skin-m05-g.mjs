@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { lstat, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { skinAssetPathFromPublicUrl } from '../skin-asset-publication-contract.mjs';
@@ -8,9 +8,100 @@ import { skinAssetPathFromPublicUrl } from '../skin-asset-publication-contract.m
 const same = (a, b, label) => assert.deepEqual(a, b, label);
 const read = async (root, path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
 
+const NATIVE_SKIN_IDS = [301, 401, 402, 499, 405];
+const NATIVE_SKIN_DIR = 'assets/skin-admissions/native-type4-pilot5';
+const NATIVE_SKIN_EVIDENCE = 'evidence/assets/skin-native-type4-source-pilot5.v1.json';
+const NATIVE_SKIN_EVIDENCE_SHA256 = 'e704e9ecd675eec557464eaf0ad5f9f76aade513461a8df248c319839268bd67';
+const NATIVE_BINDINGS = {
+  301: [3, 1, 301, 3, "Spine/Char/Grenier_ABS/Grenier_Skin_Prefab.prefab"],
+  401: [4, 1, 401, 4, "Spine/Char/Aimeeda_ABS/Aimeeda_Skin01_Prefab.prefab"],
+  402: [4, 2, 402, 4, "Spine/Char/Aimeeda_ABS/Aimeeda_Skin02_Prefab.prefab"],
+  499: [4, 4, 499, 4, "Spine/Char/Aimeeda_ABS/Aimeeda_Skin04_Prefab.prefab"],
+  405: [4, 5, 405, 4, "Spine/Char/Aimeeda_ABS/Aimeeda_Skin05_Prefab.prefab"],
+};
+
+function nativeSkinPath(skinId) {
+  return `${NATIVE_SKIN_DIR}/skin-${skinId}.webp`;
+}
+
+function sha256(bytes) {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+export async function loadNativeSkinAssets(root = process.cwd()) {
+  const absoluteRoot = resolve(root);
+  for (const path of ['assets', 'assets/skin-admissions', NATIVE_SKIN_DIR]) {
+    assert.ok((await lstat(resolve(absoluteRoot, path))).isDirectory(), 'native skin source directory must be real');
+  }
+  const entries = await readdir(resolve(absoluteRoot, NATIVE_SKIN_DIR), { withFileTypes: true });
+  same(entries.filter((entry) => entry.isFile()).map((entry) => entry.name).sort(),
+    NATIVE_SKIN_IDS.map((id) => `skin-${id}.webp`).sort(), 'native skin source file inventory');
+  assert.ok(entries.every((entry) => entry.isFile()), 'native skin source files must be regular');
+  const actual = {};
+  for (const id of NATIVE_SKIN_IDS) {
+    const path = resolve(absoluteRoot, nativeSkinPath(id));
+    assert.ok((await lstat(path)).isFile(), 'native skin source files must be regular');
+    const bytes = await readFile(path);
+    assert.ok(bytes.length >= 30 && bytes.toString('ascii', 0, 4) === 'RIFF'
+      && bytes.readUInt32LE(4) + 8 === bytes.length && bytes.toString('ascii', 8, 16) === 'WEBPVP8X'
+      && bytes.readUInt32LE(16) === 10, `native skin WebP container ${id}`);
+    actual[id] = {
+      bytes: bytes.length,
+      sha256: sha256(bytes),
+      gitBlob: createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'),
+      dimensions: [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1],
+      alphaChannel: Boolean(bytes[20] & 0x10),
+    };
+  }
+  return actual;
+}
+
+function validateNativeSkinSourceOnly(input) {
+  const { assetRegistry, admissions, publication, composed, publicConsumer, publicAssets, m03Consumer,
+    heroIdentities, nativeSkinEvidenceText, nativeSkinAssets } = input;
+  same(assetRegistry.sourceOnlyRecords, NATIVE_SKIN_IDS.map((skinId) => ({
+    skinId, assetRecordSkinId: skinId, assetEvidence: NATIVE_SKIN_EVIDENCE,
+    admissionStatus: 'SOURCE_ONLY', assetValidator: 'tools/validate-skin-m05-g.mjs',
+  })), 'native skin source-only registry and ID order');
+  const excluded = new Set(NATIVE_SKIN_IDS);
+  for (const rows of [assetRegistry.records, admissions.admissions, publication.approvals,
+    composed.skins, publicConsumer.skins, publicAssets.assets, m03Consumer.skins]) {
+    assert.ok(rows.every((row) => !excluded.has(row.skinId)), 'native skin source-only owner or publication overlap');
+  }
+  assert.ok([publication.approvals, publicAssets.assets].every((rows) =>
+    !JSON.stringify(rows).includes(NATIVE_SKIN_DIR + '/')), 'native skin source-only public path exposure');
+
+  const evidence = JSON.parse(nativeSkinEvidenceText);
+  assert.ok(evidence.schemaVersion === 1 && evidence.scope === 'NATIVE_TYPE4_SOURCE_ONLY'
+    && evidence.publicationApproved === false && evidence.semanticAdmissionApproved === false
+    && evidence.includedInBuild === false && evidence.clientReleaseSynchronization === 'UNPROVEN',
+  'native skin source-only evidence boundary');
+  same(evidence.records.map((row) => row.skinId), NATIVE_SKIN_IDS, 'native skin evidence ID order');
+  same(Object.keys(nativeSkinAssets).map(Number).sort((a, b) => a - b),
+    [...NATIVE_SKIN_IDS].sort((a, b) => a - b), 'native skin actual ID inventory');
+  for (const row of evidence.records) {
+    const id = row.skinId;
+    assert.equal(row.encodedType, 4, `native skin encoded type ${id}`);
+    same([row.heroId, row.sourceOrder, row.skinResourceId, row.heroCharImageId, row.prefab],
+      NATIVE_BINDINGS[id], `native skin owner/order/resource ${id}`);
+    assert.equal(heroIdentities.records.filter((hero) => hero.heroId === row.heroId).length, 1,
+      `native skin existing Hero identity ${id}`);
+    assert.equal(row.sourcePath, nativeSkinPath(id), `native skin exact source path ${id}`);
+    same(row.decode.alphaExtrema, [0, 255], `native skin recorded alpha ${id}`);
+    assert.equal(nativeSkinAssets[id].alphaChannel, true, `native skin WebP alpha ${id}`);
+    same(nativeSkinAssets[id].dimensions, row.decode.dimensions, `native skin WebP canvas ${id}`);
+    same([nativeSkinAssets[id].bytes, nativeSkinAssets[id].sha256, nativeSkinAssets[id].gitBlob],
+      [row.transfer.image.bytes, row.transfer.image.sha256, row.transfer.image.gitBlob],
+      `native skin exact image identity ${id}`);
+  }
+  assert.equal(sha256(nativeSkinEvidenceText), NATIVE_SKIN_EVIDENCE_SHA256, 'native skin exact evidence SHA-256');
+  return NATIVE_SKIN_IDS.length;
+}
+
 export function validateM05GData(input) {
   const { frozenIdentity, frozenRelations, frozenOrders, heroIdentities, admissions, assetRegistry, assetManifest,
     publication, composed, publicConsumer, publicAssets, m03Consumer, actualAssetDigests } = input;
+  const sourceOnlyAssets = validateNativeSkinSourceOnly(input);
   const frozenRows = [
     { skinId: 102, heroId: 1, sourceOrder: 1 }, { skinId: 103, heroId: 1, sourceOrder: 2 },
     { skinId: 104, heroId: 1, sourceOrder: 3 }, { skinId: 105, heroId: 1, sourceOrder: 4 },
@@ -110,7 +201,7 @@ export function validateM05GData(input) {
   same(publicAssets, { schemaVersion: 1, assets: intersection.map((row) => ({
     skinId: row.skinId, imageUrl: approved.find((approval) => approval.skinId === row.skinId).approvedUrl,
   })) }, 'Public Asset map is not approval intersection');
-  return { status: 'PASS', frozen: frozenRows.length, composed: rows.length, assets: assetIds.size, published: intersection.length };
+  return { status: 'PASS', frozen: frozenRows.length, composed: rows.length, assets: assetIds.size, published: intersection.length, sourceOnlyAssets };
 }
 
 export async function loadM05GInputs(root = process.cwd()) {
@@ -124,6 +215,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   };
   const input = {};
   for (const [key, path] of Object.entries(paths)) input[key] = await read(root, path);
+  input.nativeSkinEvidenceText = await readFile(resolve(root, NATIVE_SKIN_EVIDENCE), 'utf8');
+  input.nativeSkinAssets = await loadNativeSkinAssets(root);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {

@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
-import { readFile } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const input = await loadM05GInputs();
 const baselineResult = validateM05GData(input);
@@ -52,3 +55,60 @@ rejects((v) => { v.m03Consumer.skins[0].sourceOrder = 99; }, /M03 frozen public 
 rejects((v) => { v.publicConsumer.skins[0].skinId = 601; }, /Public Consumer is not Semantic/);
 rejects((v) => { v.admissions.admissions[0].status = 'REVIEW'; }, /does not match Owner inputs/);
 process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; frozen/public boundaries, manifest paths and approval intersection)\n');
+
+assert.equal(baselineResult.assets, 11);
+assert.equal(baselineResult.published, 11);
+assert.equal(baselineResult.sourceOnlyAssets, 5);
+const editNativeEvidence = (fn) => (value) => {
+  const doc = JSON.parse(value.nativeSkinEvidenceText);
+  fn(doc);
+  value.nativeSkinEvidenceText = JSON.stringify(doc);
+};
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[0].skinId = 401; }, /native skin source-only registry and ID order/);
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[0].assetEvidence = '../other.json'; }, /native skin source-only registry and ID order/);
+rejects((v) => { v.assetRegistry.records.push({ ...v.assetRegistry.sourceOnlyRecords[0] }); }, /native skin source-only owner or publication overlap/);
+rejects((v) => { v.admissions.admissions.push({ skinId: 499, status: 'REVIEW' }); }, /native skin source-only owner or publication overlap/);
+rejects((v) => { v.publication.approvals.push({ skinId: 499, status: 'APPROVED' }); }, /native skin source-only owner or publication overlap/);
+rejects((v) => { v.composed.skins.push({ skinId: 499 }); }, /native skin source-only owner or publication overlap/);
+rejects((v) => { v.publicAssets.assets.push({ skinId: 499 }); }, /native skin source-only owner or publication overlap/);
+rejects((v) => { v.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-type4-pilot5/skin-499.webp'; },
+  /native skin source-only public path exposure/);
+rejects(editNativeEvidence((d) => { d.records[0].encodedType = 3; }), /native skin encoded type 301/);
+rejects(editNativeEvidence((d) => { d.records[0].skinId = d.records[1].skinId; }), /native skin evidence ID order/);
+rejects(editNativeEvidence((d) => { d.records[0].skinResourceId = 401; }), /native skin owner\/order\/resource 301/);
+rejects(editNativeEvidence((d) => { d.records[0].sourcePath = '../skin-301.webp'; }), /native skin exact source path 301/);
+rejects(editNativeEvidence((d) => { d.records[0].decode.alphaExtrema = [255, 255]; }), /native skin recorded alpha 301/);
+rejects(editNativeEvidence((d) => { d.publicationApproved = true; }), /native skin source-only evidence boundary/);
+rejects((v) => { v.nativeSkinAssets[301].alphaChannel = false; }, /native skin WebP alpha 301/);
+rejects((v) => { v.nativeSkinAssets[301].sha256 = '0'.repeat(64); }, /native skin exact image identity 301/);
+rejects((v) => { v.nativeSkinAssets[499] = structuredClone(v.nativeSkinAssets[402]); }, /native skin WebP canvas 499/);
+rejects((v) => {
+  const doc = JSON.parse(v.nativeSkinEvidenceText);
+  doc.records[0].transfer.image.sha256 = '0'.repeat(64);
+  v.nativeSkinAssets[301].sha256 = '0'.repeat(64);
+  v.nativeSkinEvidenceText = JSON.stringify(doc);
+}, /native skin exact evidence SHA-256/);
+
+const fixture = await mkdtemp(join(tmpdir(), 'native-skin-type4-'));
+const nativeDir = 'assets/skin-admissions/native-type4-pilot5';
+const fixtureDir = join(fixture, nativeDir);
+try {
+  await mkdir(fixtureDir, { recursive: true });
+  for (const { skinId } of input.assetRegistry.sourceOnlyRecords) {
+    const name = `skin-${skinId}.webp`;
+    await copyFile(join(nativeDir, name), join(fixtureDir, name));
+  }
+  assert.deepEqual(await loadNativeSkinAssets(fixture), input.nativeSkinAssets);
+  const extra = join(fixtureDir, 'skin-999999.webp');
+  await copyFile(join(fixtureDir, 'skin-301.webp'), extra, constants.COPYFILE_EXCL);
+  await assert.rejects(loadNativeSkinAssets(fixture), /native skin source file inventory/);
+  await rm(extra);
+  const compact = join(fixtureDir, 'skin-499.webp');
+  await rm(compact);
+  await assert.rejects(loadNativeSkinAssets(fixture), /native skin source file inventory/);
+  await symlink(join(fixtureDir, 'skin-301.webp'), compact);
+  await assert.rejects(loadNativeSkinAssets(fixture), /native skin source file inventory|native skin source files must be regular/);
+} finally {
+  await rm(fixture, { recursive: true, force: true });
+}
+process.stdout.write('M05-G native skin source-only failure controls: PASS (21 isolated cases)\n');

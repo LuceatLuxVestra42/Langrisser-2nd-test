@@ -79,5 +79,42 @@
       "admissionStatus": "APPROVED",
       "assetValidator": "tools/validate-skin-fullart-m07.py"
     }
+  ],
+  "sourceOnlyRecords": [
+    {
+      "skinId": 301,
+      "assetRecordSkinId": 301,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-pilot5.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 401,
+      "assetRecordSkinId": 401,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-pilot5.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 402,
+      "assetRecordSkinId": 402,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-pilot5.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 499,
+      "assetRecordSkinId": 499,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-pilot5.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 405,
+      "assetRecordSkinId": 405,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-pilot5.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    }
   ]
 }
