@@ -176,8 +176,8 @@ async function validateBasicSourceAssets(root, readJson, canonical, publication,
   const dir = resolve(root, 'assets/portraits');
   check((await lstat(dir)).isDirectory(), 'basic source portrait directory');
   const entries = await readdir(dir, { withFileTypes: true });
-  const names = entries.map(e => e.name).sort();
-  check(entries.every(e => e.isFile()) && names.length === 267 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
+  const names = entries.filter(e => e.isFile()).map(e => e.name).sort();
+  check(entries.every(e => e.isFile() || (e.name === 'sp' && e.isDirectory())) && names.length === 267 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
     'basic source portrait inventory');
   const blob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest();
   for (const { heroId, sourcePng, targetPng } of [...rows, ...followups, ...secondRows, ...thirdRows, ...residualRows, ...dominantRows, ...dominantRemainingRows, ...externalRows, ...externalFinalRows]) {
@@ -200,6 +200,54 @@ async function validateBasicSourceAssets(root, readJson, canonical, publication,
   const body = Buffer.concat(prior);
   check(createHash('sha1').update('tree ' + body.length + '\0').update(body).digest('hex') === '78c9d66165c4ecc7477d78857c9035fd48147f4b',
     'prior 30 portrait assets changed');
+}
+
+async function validateSpSourceAssets(root, readJson, canonical, publication, generated) {
+  const decisionPath = 'docs/decisions/hero-sp-portrait-source-asset-admission.v1.json';
+  const raw = await readFile(resolve(root, decisionPath));
+  const decision = JSON.parse(raw);
+  const ids = [1, 3, 4, 6, 7];
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  check(decision.schemaVersion === 1 && decision.scope === 'SP_PORTRAIT_SOURCE_ONLY'
+    && Array.isArray(decision.records) && same(decision.records.map(row => row.heroId), ids), 'SP source ordered IDs');
+  check(decision.portraitPublicationApproved === false && decision.fullDetailPublicationApproved === false
+    && decision.publicBuildEligible === false && decision.runtimeConsumesThisDecision === false, 'SP source publication boundary');
+  const index = await readJson('generated/hero-index.v1.json');
+  const identities = await readJson('canonical/hero-identities.v1.json');
+  const spOwners = await readJson('evidence/source/configdata/ConfigDataSPHeroInfo.records-sp-relation.v1.json');
+  const priorBindings = {"1":["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=1",12,1012,1081,"Spine/Char/Mathew_ABS/Mathew_SP_Prefab.prefab",12,0,"329e0f06a934268a3c9ca55698ff7c1f9e0cb6f44721fb2524b623e4ac991901","assets/portraits/hero-1.png"],"3":["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=3",10,1010,1079,"Spine/Char/Grenier_ABS/Grenier_SP_Prefab.prefab",10,1,"bc8bcdd3006ea11a74da3bfbf55a4b2faddbec70766bd535cddeb6d462367a4b","assets/portraits/hero-3.png"],"4":["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=4",15,1015,1084,"Spine/Char/Aimeeda_ABS/Aimeeda_SP_Prefab.prefab",15,2,"4cb06d230145fc0c5633307454e985dd2f21b83e405e79d77e26078c4bdd8e66","assets/portraits/hero-4.png"],"6":["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=6",13,1013,1082,"Spine/Char/Leon_ABS/Leon_SP_Prefab.prefab",13,3,"3fde9e1d477bfb8c7426e11036a7432f213237ef36944706948789a2e1c717da","assets/portraits/hero-6.png"],"7":["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=7",14,1014,1083,"Spine/Char/Bernhardt_ABS/Bernhardt_SP_Prefab.prefab",14,4,"22ce5b99d39bf9f31644330628c634c83ca7f85794a9fa3ebca664002b0c84fa","assets/portraits/hero-7.png"]};
+  check(Array.isArray(spOwners) && same(spOwners.map(row => row.ID).sort((a, b) => a - b), [1,3,4,6,7,8,9,10,11,12,13,14,25,26,27,29,33,37,40,53,55,56,60,67,89]),
+    'SP source existing owner population');
+  for (const row of decision.records) {
+    const id = row.heroId;
+    const expected = priorBindings[id];
+    const owner = identities.records.filter(item => item.heroId === id);
+    check(owner.length === 1 && owner[0].provenance === expected[0] && row.identityLocator === expected[0],
+      'SP source identity for ' + id);
+    check(same([row.spHeroRow, row.charImageId, row.charImageRow, row.spine, row.censusRow, row.renderRow, row.bundleSha256], expected.slice(1, 8))
+      && row.spineVersion === '3.3.05' && row.pose?.animation === 'idle_Normal' && row.pose.time === 0, 'SP source physical join for ' + id);
+    check(row.target === 'assets/portraits/sp/hero-' + id + '.webp' && row.source?.path === 'public/images/heroes/sp/' + id + '.webp',
+      'SP source exact paths for ' + id);
+    const detail = generated.heroes.filter(item => item.id === id);
+    check(publication.approvedScope.detailHeroIds.includes(id) && detail.length === 1 && detail[0].portrait === expected[8]
+      && row.currentPublicBasic === expected[8], 'SP source preserved basic PNG for ' + id);
+  }
+  check([canonical, publication, generated, index].every(value => !JSON.stringify(value).includes('assets/portraits/sp/')),
+    'SP source public reference');
+  check(createHash('sha256').update(raw).digest('hex') === '6280291747d2bc1839063fc8fc3fbc59517385e578c8a67c519fbb1b9c83cc16', 'SP source decision SHA-256');
+  const dir = resolve(root, 'assets/portraits/sp');
+  check((await lstat(dir)).isDirectory(), 'SP source directory');
+  const entries = await readdir(dir, { withFileTypes: true });
+  check(entries.every(entry => entry.isFile())
+    && same(entries.map(entry => entry.name).sort(), ids.map(id => 'hero-' + id + '.webp').sort()), 'SP source portrait inventory');
+  for (const row of decision.records) {
+    const bytes = await readFile(resolve(root, row.target));
+    check(bytes.length >= 12 && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP',
+      'SP source WebP header for ' + row.heroId);
+    const gitBlob = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
+    check(bytes.length === row.source.bytes && createHash('sha256').update(bytes).digest('hex') === row.source.sha256
+      && gitBlob === row.source.gitBlob, 'SP source WebP exact bytes for ' + row.heroId);
+  }
 }
 
 export async function validateHeroPortraitExpansion(root = process.cwd()) {
@@ -253,6 +301,7 @@ export async function validateHeroPortraitExpansion(root = process.cwd()) {
   const union = [...new Set([...legacyPortraitIds, ...evidence.records.map((r) => r.heroId)])].sort((a, b) => a - b);
   check(JSON.stringify(union) === JSON.stringify([5,6,8,28,32,52,53]), 'portrait evidence population union must be exactly [5,6,8,28,32,52,53]');
   await validateBasicSourceAssets(root, readJson, canonical, publication, generated);
+  await validateSpSourceAssets(root, readJson, canonical, publication, generated);
   process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits; 5 external-dependency source-only portraits; 2 final external-dependency source-only portraits)\n');
 }
 await validateHeroPortraitExpansion();
