@@ -143,9 +143,31 @@ async function testBasicSourceAssets() {
     'basic second65 source identity for 118');
   await reject('second65 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = secondPng; }) },
     'basic second65 source public exposure for 118');
+  const third = 'docs/decisions/hero-basic-portrait-source-asset-third65.v1.json';
+  const thirdPng = 'assets/portraits/hero-99206.png';
+  const thirdBytes = await readFile(join(repo, thirdPng));
+  for (const [label, change] of [
+    ['wrong order', d => d.records.reverse()],
+    ['overlap with prior batch', d => { d.records[0].heroId = 118; }],
+    ['held alternate', d => { d.records[0].heroId = 99208; }],
+  ]) {
+    await reject('third65 ' + label, { [third]: encode(third, change) }, 'basic third65 source ID order');
+  }
+  await reject('third65 publication flag', { [third]: encode(third, d => { d.publicBuildEligible = true; }) },
+    'basic third65 source publication boundary');
+  await reject('third65 raw locator', { [third]: encode(third, d => { d.records[0].heroInfoIndex++; }) },
+    'basic third65 source decision SHA-256');
+  await reject('third65 missing PNG', { [thirdPng]: () => null }, 'basic source portrait inventory');
+  const corruptThird = Buffer.from(thirdBytes);
+  corruptThird[corruptThird.length - 1] ^= 1;
+  await reject('third65 substituted bytes', { [thirdPng]: () => corruptThird }, 'basic PNG byte identity for 99206');
+  await reject('third65 wrong identity', { [identities]: encode(identities, d => { d.records.find(r => r.heroId === 99206).provenance = 'wrong'; }) },
+    'basic third65 source identity for 99206');
+  await reject('third65 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = thirdPng; }) },
+    'basic third65 source public exposure for 99206');
   const clean = run();
   success(clean);
-  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits/);
+  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits/);
 }
 
 try {
