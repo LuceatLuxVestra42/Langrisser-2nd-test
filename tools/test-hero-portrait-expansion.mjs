@@ -165,9 +165,31 @@ async function testBasicSourceAssets() {
     'basic third65 source identity for 99206');
   await reject('third65 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = thirdPng; }) },
     'basic third65 source public exposure for 99206');
+  const finalBatch = 'docs/decisions/hero-basic-portrait-source-asset-residual7.v1.json';
+  const finalPng = 'assets/portraits/hero-99279.png';
+  const finalBytes = await readFile(join(repo, finalPng));
+  for (const [label, change] of [
+    ['wrong order', d => d.records.reverse()],
+    ['overlap with prior batch', d => { d.records[0].heroId = 99206; }],
+    ['held alternate', d => { d.records[0].heroId = 99208; }],
+  ]) {
+    await reject('residual7 ' + label, { [finalBatch]: encode(finalBatch, change) }, 'basic residual7 source ID order');
+  }
+  await reject('residual7 publication flag', { [finalBatch]: encode(finalBatch, d => { d.publicBuildEligible = true; }) },
+    'basic residual7 source publication boundary');
+  await reject('residual7 raw locator', { [finalBatch]: encode(finalBatch, d => { d.records[0].heroInfoIndex++; }) },
+    'basic residual7 source decision SHA-256');
+  await reject('residual7 missing PNG', { [finalPng]: () => null }, 'basic source portrait inventory');
+  const corruptFinal = Buffer.from(finalBytes);
+  corruptFinal[corruptFinal.length - 1] ^= 1;
+  await reject('residual7 substituted bytes', { [finalPng]: () => corruptFinal }, 'basic PNG byte identity for 99279');
+  await reject('residual7 wrong identity', { [identities]: encode(identities, d => { d.records.find(r => r.heroId === 99279).provenance = 'wrong'; }) },
+    'basic residual7 source identity for 99279');
+  await reject('residual7 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = finalPng; }) },
+    'basic residual7 source public exposure for 99279');
   const clean = run();
   success(clean);
-  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits/);
+  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits/);
 }
 
 try {
