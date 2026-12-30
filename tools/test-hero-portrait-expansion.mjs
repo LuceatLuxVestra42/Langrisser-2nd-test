@@ -365,6 +365,28 @@ async function testBasicSourceAssets() {
   changedSpImage[changedSpImage.length - 1] ^= 1;
   await reject('SP byte mutation', { [sp1]: () => changedSpImage }, 'SP source WebP exact bytes for 1');
   await reject('SP generated index leakage', { [index]: encode(index, d => { d.heroes[0].spPortrait = sp1; }) }, 'SP source public reference');
+  const finalSp = 'docs/decisions/hero-sp-portrait-source-asset-final20.v1.json';
+  const sp8 = 'assets/portraits/sp/hero-8.webp';
+  const finalImage = await readFile(join(repo, sp8));
+  for (const [label, change, reason] of [
+    ['missing last ID', d => d.records.pop(), 'SP source ordered IDs'],
+    ['prior ID included', d => { d.records[0].heroId = 1; }, 'SP source ordered IDs'],
+    ['swapped native IDs', d => { [d.records[0], d.records[1]] = [d.records[1], d.records[0]]; }, 'SP source ordered IDs'],
+    ['physical SP row', d => { d.records[0].spHeroRow++; }, 'SP source physical join for 8'],
+    ['foreign CharImage and Spine', d => {
+      const next = d.records[1];
+      Object.assign(d.records[0], { charImageId: next.charImageId, charImageRow: next.charImageRow, spine: next.spine });
+    }, 'SP source physical join for 8'],
+    ['foreign frozen WebP path', d => { d.records[0].source.path = d.records[1].source.path; }, 'SP source exact paths for 8'],
+    ['old pilot target path', d => { d.records[0].target = sp1; }, 'SP source exact paths for 8'],
+    ['publication approval', d => { d.portraitPublicationApproved = true; }, 'SP source publication boundary'],
+    ['changed RGBA receipt', d => { d.records[0].source.rgbaSha256 = '0'.repeat(64); }, 'SP source decision SHA-256'],
+  ]) await reject('SP final ' + label, { [finalSp]: encode(finalSp, change) }, reason);
+  await reject('SP final missing WebP', { [sp8]: () => null }, 'SP source portrait inventory');
+  await reject('SP final substituted by pilot WebP', { [sp8]: () => spImage }, 'SP source WebP exact bytes for 8');
+  await reject('SP pilot substituted by final WebP', { [sp1]: () => finalImage }, 'SP source WebP exact bytes for 1');
+  await reject('SP final generated index leakage', { [index]: encode(index, d => { d.heroes[0].spPortrait = sp8; }) },
+    'SP source public reference');
   const clean = run();
   success(clean);
   assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits; 5 external-dependency source-only portraits; 2 final external-dependency source-only portraits/);
