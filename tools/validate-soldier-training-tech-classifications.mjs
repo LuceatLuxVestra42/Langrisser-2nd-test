@@ -21,6 +21,76 @@ const CROSS_ARMY_EXPECTED = new Map([
   [602, [8, 9, 7]],
 ]);
 const CROSS_ARMY_TECH_IDS = [...CROSS_ARMY_EXPECTED.keys()];
+const RESIDUAL_PATH = 'evidence/source/configdata/soldier-training-tech-classification-cross-army-common-stat-residual65.v1.json';
+const RESIDUAL_SHA256 = '16e021c00f775a8b5d9148a44591ec51892ad370abbd418c880fc42e1c583c59';
+const RESIDUAL_EXPECTED = new Map([
+  [102, [2]],
+  [103, [2]],
+  [104, [2]],
+  [109, [2]],
+  [110, [2]],
+  [111, [2]],
+  [118, [2]],
+  [119, [2]],
+  [120, [2]],
+  [121, [2]],
+  [127, [2]],
+  [128, [2]],
+  [129, [2]],
+  [301, [3]],
+  [302, [3]],
+  [304, [3]],
+  [309, [3]],
+  [310, [3]],
+  [311, [3]],
+  [317, [3]],
+  [318, [3]],
+  [319, [3]],
+  [320, [3]],
+  [326, [3]],
+  [327, [3]],
+  [328, [3]],
+  [401, [4, 5]],
+  [402, [4, 5]],
+  [403, [4, 5]],
+  [404, [4, 5]],
+  [411, [4, 5]],
+  [413, [4, 5]],
+  [420, [4, 5]],
+  [421, [4, 5]],
+  [422, [4, 5]],
+  [423, [4, 5]],
+  [430, [4, 5]],
+  [431, [4, 5]],
+  [432, [4, 5]],
+  [501, [6, 11]],
+  [502, [6, 11]],
+  [503, [6, 11]],
+  [504, [6, 11]],
+  [509, [6, 11]],
+  [510, [6, 11]],
+  [517, [6, 11]],
+  [518, [6, 11]],
+  [525, [6, 11]],
+  [526, [6, 11]],
+  [533, [6, 11]],
+  [534, [6, 11]],
+  [535, [6, 11]],
+  [601, [8, 9, 7]],
+  [603, [8, 9, 7]],
+  [604, [8, 9, 7]],
+  [610, [8, 9, 7]],
+  [611, [8, 9, 7]],
+  [618, [8, 9, 7]],
+  [619, [8, 9, 7]],
+  [626, [8, 9, 7]],
+  [627, [8, 9, 7]],
+  [628, [8, 9, 7]],
+  [635, [8, 9, 7]],
+  [636, [8, 9, 7]],
+  [637, [8, 9, 7]],
+]);
+const RESIDUAL_TECH_IDS = [...RESIDUAL_EXPECTED.keys()];
 const LABEL = 'COMMON_STAT';
 
 function assertKeys(value, expected, diagnostic) {
@@ -38,6 +108,10 @@ export function parseFollowupClassificationEvidence(bytes) {
 
 export function parseCrossArmyClassificationEvidence(bytes) {
   return parsePinnedClassificationEvidence(bytes, CROSS_ARMY_SHA256);
+}
+
+export function parseResidualClassificationEvidence(bytes) {
+  return parsePinnedClassificationEvidence(bytes, RESIDUAL_SHA256);
 }
 
 function parsePinnedClassificationEvidence(bytes, expectedSha256) {
@@ -69,6 +143,18 @@ export function validateTrainingTechClassificationAdmission(owner, pilot, follow
     { ...owner, records: owner.records.slice(0, historicalIds.length) }, pilot, followup);
   validateCohort({ ...owner, records: owner.records.slice(historicalIds.length) },
     crossArmy, CROSS_ARMY_TECH_IDS, CROSS_ARMY_PATH, CROSS_ARMY_EXPECTED);
+}
+
+export function validateTrainingTechClassificationFullAdmission(owner, pilot, followup, crossArmy, residual) {
+  assertKeys(owner, ['schemaVersion', 'scope', 'records'], 'classification owner fields');
+  assert.ok(Array.isArray(owner?.records), 'classification owner records');
+  const previouslyAdmitted = [...EXPECTED_TECH_IDS, ...FOLLOWUP_TECH_IDS, ...CROSS_ARMY_TECH_IDS];
+  assert.deepEqual(owner.records.map(record => record?.techId), [...previouslyAdmitted, ...RESIDUAL_TECH_IDS],
+    'classification full admission complete ordered IDs');
+  validateTrainingTechClassificationAdmission(
+    { ...owner, records: owner.records.slice(0, previouslyAdmitted.length) }, pilot, followup, crossArmy);
+  validateCohort({ ...owner, records: owner.records.slice(previouslyAdmitted.length) },
+    residual, RESIDUAL_TECH_IDS, RESIDUAL_PATH, RESIDUAL_EXPECTED);
 }
 
 function validateCohort(owner, evidence, ids, path, expectedArmyById) {
@@ -105,6 +191,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const pilot = parseClassificationEvidence(load(EVIDENCE_PATH));
   const followup = parseFollowupClassificationEvidence(load(FOLLOWUP_PATH));
   const crossArmy = parseCrossArmyClassificationEvidence(load(CROSS_ARMY_PATH));
-  validateTrainingTechClassificationAdmission(owner, pilot, followup, crossArmy);
-  console.log('TrainingTech classification admission validated (19 internal records)');
+  const residual = parseResidualClassificationEvidence(load(RESIDUAL_PATH));
+  validateTrainingTechClassificationFullAdmission(owner, pilot, followup, crossArmy, residual);
+  console.log('TrainingTech classification admission validated (84 internal records)');
 }
