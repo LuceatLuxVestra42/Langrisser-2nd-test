@@ -93,46 +93,55 @@ async function validateBasicSourceAssets(root, readJson, canonical, publication,
     const exact = BigInt(value);
     return exact >= -(1n << 63n) && exact < (1n << 63n);
   }
+  function verifyDominantBatch(batch, records, expectedPathIds, label) {
+    const prefix = 'basic ' + label + ' ';
+    check(batch.selectionType === 'DOMINANT_REFERENCED_SPRITE', prefix + 'batch selection');
+    for (const row of records) {
+      const selection = row.extractionSelection;
+      check(selection?.selectionStatus === 'DOMINANT_REFERENCED_SPRITE'
+        && selection.hA6Status === 'VERIFIED_EXACT_H_A5_HASH', prefix + 'record selection for ' + row.heroId);
+      const [width, height] = row.sourcePng.dimensions;
+      check(selection.winnerPixelArea === width * height && selection.winnerPixelArea >= 250000,
+        prefix + 'recorded winning area for ' + row.heroId);
+      const exact = [selection.prefabPathId, selection.spritePathId, ...selection.texturePathIds];
+      check(exact.every(signedPathId) && JSON.stringify(exact) === JSON.stringify(expectedPathIds.get(row.heroId)),
+        prefix + 'exact signed PathIDs for ' + row.heroId);
+      const rank = selection.rankedSprites;
+      check(Array.isArray(rank) && rank.length >= 2
+        && new Set(rank.map(item => item.spritePathId)).size === rank.length
+        && rank.every((item, index) => signedPathId(item.spritePathId)
+          && Array.isArray(item.texturePathIds) && item.texturePathIds.length > 0 && item.texturePathIds.every(signedPathId)
+          && Number.isSafeInteger(item.width) && item.width > 0 && Number.isSafeInteger(item.height) && item.height > 0
+          && Number.isSafeInteger(item.area) && item.area === item.width * item.height
+          && (index === 0 || item.area <= rank[index - 1].area)),
+        prefix + 'coherent physical ranking for ' + row.heroId);
+      check(rank[0].spritePathId === selection.spritePathId
+        && JSON.stringify(rank[0].texturePathIds) === JSON.stringify(selection.texturePathIds)
+        && rank[0].width === width && rank[0].height === height
+        && rank[0].area === selection.winnerPixelArea && rank[1].area === selection.runnerUpPixelArea
+        && rank[0].area >= 3 * rank[1].area, prefix + 'physical winner and runner-up for ' + row.heroId);
+    }
+  }
   const dominantRows = await loadFollowup(
     'docs/decisions/hero-basic-portrait-source-asset-dominant-pilot5.v1.json', dominantIds,
-    '22db890aff82421a45f997b6a2ab7e10a58eb8272bcd78fe79e8614181f34fc2', 'dominant5', (batch, records) => {
-      check(batch.selectionType === 'DOMINANT_REFERENCED_SPRITE', 'basic dominant5 batch selection');
-      for (const row of records) {
-        const selection = row.extractionSelection;
-        check(selection?.selectionStatus === 'DOMINANT_REFERENCED_SPRITE'
-          && selection.hA6Status === 'VERIFIED_EXACT_H_A5_HASH', 'basic dominant5 record selection for ' + row.heroId);
-        const [width, height] = row.sourcePng.dimensions;
-        check(selection.winnerPixelArea === width * height && selection.winnerPixelArea >= 250000,
-          'basic dominant5 recorded winning area for ' + row.heroId);
-        const exact = [selection.prefabPathId, selection.spritePathId, ...selection.texturePathIds];
-        check(exact.every(signedPathId) && JSON.stringify(exact) === JSON.stringify(dominantPathIds.get(row.heroId)),
-          'basic dominant5 exact signed PathIDs for ' + row.heroId);
-        const rank = selection.rankedSprites;
-        check(Array.isArray(rank) && rank.length >= 2
-          && new Set(rank.map(item => item.spritePathId)).size === rank.length
-          && rank.every((item, index) => signedPathId(item.spritePathId)
-            && Array.isArray(item.texturePathIds) && item.texturePathIds.length > 0 && item.texturePathIds.every(signedPathId)
-            && Number.isSafeInteger(item.width) && item.width > 0 && Number.isSafeInteger(item.height) && item.height > 0
-            && Number.isSafeInteger(item.area) && item.area === item.width * item.height
-            && (index === 0 || item.area <= rank[index - 1].area)),
-          'basic dominant5 coherent physical ranking for ' + row.heroId);
-        check(rank[0].spritePathId === selection.spritePathId
-          && JSON.stringify(rank[0].texturePathIds) === JSON.stringify(selection.texturePathIds)
-          && rank[0].width === width && rank[0].height === height
-          && rank[0].area === selection.winnerPixelArea && rank[1].area === selection.runnerUpPixelArea
-          && rank[0].area >= 3 * rank[1].area, 'basic dominant5 physical winner and runner-up for ' + row.heroId);
-      }
-    });
-  const admittedIds = [...ids, ...batchIds, ...secondIds, ...thirdIds, ...residualIds, ...dominantIds];
+    '22db890aff82421a45f997b6a2ab7e10a58eb8272bcd78fe79e8614181f34fc2', 'dominant5',
+    (batch, records) => verifyDominantBatch(batch, records, dominantPathIds, 'dominant5'));
+  const dominantRemainingIds = [99164,99166,99170,99175,99176,99178,99197,99198,99208,99225,99234,99237,99249,99259,99260,99261,99282,99287];
+  const dominantRemainingPathIds = new Map([[99164,["5872996763685893906","-2598919300486784040","1804120076370945973"]],[99166,["-3542517102837925925","2744745124459651401","2013569430868650764"]],[99170,["-2401987246906616608","-2129192540807575131","-4859880989776120521"]],[99175,["73774552272634070","3356999651332741804","-4833922540550636275"]],[99176,["-8290045819798945761","8266045326856618253","-1607756054875326087"]],[99178,["-4476067770906626189","-4041955888722139366","7589779937870357222"]],[99197,["-5030651618882390732","-2638622388184033889","154533760879698853"]],[99198,["7274259848057773937","-2876436678212990673","2639114593603935840"]],[99208,["-8058380286818806046","936737144461563234","-9064659555176746874"]],[99225,["-4173131177266721058","5872438820352812243","-3642198132969253965"]],[99234,["-1375036035372088829","-8306447539815152151","-5383722043745070603"]],[99237,["3316574694882000797","-3814910903538180979","-7388242230275074063"]],[99249,["5084170907714887324","7228790697229902563","1766219836045462061"]],[99259,["-104396076490098240","39880725770242146","-6334654712304216978"]],[99260,["-5165070837564308334","8056692540819688038","-260014595512488090"]],[99261,["6150292164938143435","-7683434853820018831","-4523917507522762077"]],[99282,["-8166964607422042055","5435858421883080113","-5372867766167306026"]],[99287,["-5808078711525315164","2614809339822692555","-4613794061260414964"]]]);
+  const dominantRemainingRows = await loadFollowup(
+    'docs/decisions/hero-basic-portrait-source-asset-dominant-remaining18.v1.json', dominantRemainingIds,
+    '540732f654085cc28944b8e149e6b6dcd5ab71051a71a4e78a2f65d5c1495ecc', 'dominant18',
+    (batch, records) => verifyDominantBatch(batch, records, dominantRemainingPathIds, 'dominant18'));
+  const admittedIds = [...ids, ...batchIds, ...secondIds, ...thirdIds, ...residualIds, ...dominantIds, ...dominantRemainingIds];
 
   const dir = resolve(root, 'assets/portraits');
   check((await lstat(dir)).isDirectory(), 'basic source portrait directory');
   const entries = await readdir(dir, { withFileTypes: true });
   const names = entries.map(e => e.name).sort();
-  check(entries.every(e => e.isFile()) && names.length === 242 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
+  check(entries.every(e => e.isFile()) && names.length === 260 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
     'basic source portrait inventory');
   const blob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest();
-  for (const { heroId, sourcePng, targetPng } of [...rows, ...followups, ...secondRows, ...thirdRows, ...residualRows, ...dominantRows]) {
+  for (const { heroId, sourcePng, targetPng } of [...rows, ...followups, ...secondRows, ...thirdRows, ...residualRows, ...dominantRows, ...dominantRemainingRows]) {
     const bytes = await readFile(resolve(root, targetPng));
     check(bytes.length >= 33 && bytes.subarray(0, 16).toString('hex') === '89504e470d0a1a0a0000000d49484452',
       'basic PNG signature or IHDR for ' + heroId);
@@ -205,6 +214,6 @@ export async function validateHeroPortraitExpansion(root = process.cwd()) {
   const union = [...new Set([...legacyPortraitIds, ...evidence.records.map((r) => r.heroId)])].sort((a, b) => a - b);
   check(JSON.stringify(union) === JSON.stringify([5,6,8,28,32,52,53]), 'portrait evidence population union must be exactly [5,6,8,28,32,52,53]');
   await validateBasicSourceAssets(root, readJson, canonical, publication, generated);
-  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits)\n');
+  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits)\n');
 }
 await validateHeroPortraitExpansion();

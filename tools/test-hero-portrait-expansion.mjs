@@ -224,9 +224,51 @@ async function testBasicSourceAssets() {
   await reject('dominant5 missing PNG', { [dominantPng]: () => null }, 'basic source portrait inventory');
   await reject('dominant5 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = dominantPng; }) },
     'basic dominant5 source public exposure for 98');
+  const dominantRemaining = 'docs/decisions/hero-basic-portrait-source-asset-dominant-remaining18.v1.json';
+  const dominantRemainingPng = 'assets/portraits/hero-99164.png';
+  for (const [label, change, error] of [
+    ['wrong order', d => d.records.reverse(), 'source ID order'],
+    ['unique batch', d => { d.selectionType = 'UNIQUE_REFERENCED_SPRITE'; }, 'batch selection'],
+    ['unique record', d => { d.records[0].extractionSelection.selectionStatus = 'UNIQUE_REFERENCED_SPRITE'; }, 'record selection for 99164'],
+    ['external record', d => { d.records[0].extractionSelection.selectionStatus = 'EXTERNAL_DEPENDENCY_SPRITE_FILEID1'; }, 'record selection for 99164'],
+    ['rounded as number', d => {
+      const row = d.records[0].extractionSelection;
+      row.prefabPathId = Number(row.prefabPathId);
+    }, 'exact signed PathIDs for 99164'],
+    ['rounded decimal string', d => {
+      const row = d.records[0].extractionSelection;
+      row.spritePathId = String(Number(row.spritePathId));
+    }, 'exact signed PathIDs for 99164'],
+    ['different exact decimal string', d => {
+      const row = d.records[0].extractionSelection;
+      row.texturePathIds[0] = String(BigInt(row.texturePathIds[0]) + 1n);
+    }, 'exact signed PathIDs for 99164'],
+    ['winning area mismatch', d => { d.records[0].extractionSelection.winnerPixelArea--; }, 'recorded winning area for 99164'],
+    ['rank order', d => { d.records[0].extractionSelection.rankedSprites.reverse(); }, 'coherent physical ranking for 99164'],
+    ['runner-up mismatch', d => { d.records[0].extractionSelection.runnerUpPixelArea++; }, 'physical winner and runner-up for 99164'],
+    ['runner-up ratio below threshold', d => {
+      const selection = d.records[0].extractionSelection;
+      const item = selection.rankedSprites[1];
+      item.width = selection.rankedSprites[0].width;
+      item.height = selection.rankedSprites[0].height - 1;
+      item.area = item.width * item.height;
+      selection.runnerUpPixelArea = item.area;
+    }, 'physical winner and runner-up for 99164'],
+    ['publication flag', d => { d.publicBuildEligible = true; }, 'source publication boundary'],
+  ]) {
+    await reject('dominant18 ' + label, { [dominantRemaining]: encode(dominantRemaining, change) }, 'basic dominant18 ' + error);
+  }
+  await reject('dominant18 missing PNG', { [dominantRemainingPng]: () => null }, 'basic source portrait inventory');
+  await reject('dominant18 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = dominantRemainingPng; }) },
+    'basic dominant18 source public exposure for 99164');
+  const dominantRemainingOriginal = await readFile(join(repo, dominantRemainingPng));
+  const corruptedDominantRemaining = Buffer.from(dominantRemainingOriginal);
+  corruptedDominantRemaining[corruptedDominantRemaining.length - 1] ^= 1;
+  await reject('dominant18 changed PNG bytes', { [dominantRemainingPng]: () => corruptedDominantRemaining },
+    'basic PNG byte identity for 99164');
   const clean = run();
   success(clean);
-  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits/);
+  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits/);
 }
 
 try {
