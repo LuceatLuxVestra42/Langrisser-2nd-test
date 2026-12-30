@@ -203,44 +203,86 @@ async function validateBasicSourceAssets(root, readJson, canonical, publication,
 }
 
 async function validateSpSourceAssets(root, readJson, canonical, publication, generated) {
-  const decisionPath = 'docs/decisions/hero-sp-portrait-source-asset-admission.v1.json';
-  const raw = await readFile(resolve(root, decisionPath));
-  const decision = JSON.parse(raw);
-  const ids = [1, 3, 4, 6, 7];
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  check(decision.schemaVersion === 1 && decision.scope === 'SP_PORTRAIT_SOURCE_ONLY'
-    && Array.isArray(decision.records) && same(decision.records.map(row => row.heroId), ids), 'SP source ordered IDs');
-  check(decision.portraitPublicationApproved === false && decision.fullDetailPublicationApproved === false
-    && decision.publicBuildEligible === false && decision.runtimeConsumesThisDecision === false, 'SP source publication boundary');
   const index = await readJson('generated/hero-index.v1.json');
   const identities = await readJson('canonical/hero-identities.v1.json');
   const spOwners = await readJson('evidence/source/configdata/ConfigDataSPHeroInfo.records-sp-relation.v1.json');
-  const priorBindings = {"1":["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=1",12,1012,1081,"Spine/Char/Mathew_ABS/Mathew_SP_Prefab.prefab",12,0,"329e0f06a934268a3c9ca55698ff7c1f9e0cb6f44721fb2524b623e4ac991901","assets/portraits/hero-1.png"],"3":["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=3",10,1010,1079,"Spine/Char/Grenier_ABS/Grenier_SP_Prefab.prefab",10,1,"bc8bcdd3006ea11a74da3bfbf55a4b2faddbec70766bd535cddeb6d462367a4b","assets/portraits/hero-3.png"],"4":["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=4",15,1015,1084,"Spine/Char/Aimeeda_ABS/Aimeeda_SP_Prefab.prefab",15,2,"4cb06d230145fc0c5633307454e985dd2f21b83e405e79d77e26078c4bdd8e66","assets/portraits/hero-4.png"],"6":["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=6",13,1013,1082,"Spine/Char/Leon_ABS/Leon_SP_Prefab.prefab",13,3,"3fde9e1d477bfb8c7426e11036a7432f213237ef36944706948789a2e1c717da","assets/portraits/hero-6.png"],"7":["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=7",14,1014,1083,"Spine/Char/Bernhardt_ABS/Bernhardt_SP_Prefab.prefab",14,4,"22ce5b99d39bf9f31644330628c634c83ca7f85794a9fa3ebca664002b0c84fa","assets/portraits/hero-7.png"]};
-  check(Array.isArray(spOwners) && same(spOwners.map(row => row.ID).sort((a, b) => a - b), [1,3,4,6,7,8,9,10,11,12,13,14,25,26,27,29,33,37,40,53,55,56,60,67,89]),
+  const ownerIds = [1,3,4,6,7,8,9,10,11,12,13,14,25,26,27,29,33,37,40,53,55,56,60,67,89];
+  check(Array.isArray(spOwners) && same(spOwners.map(row => row.ID).sort((a, b) => a - b), ownerIds),
     'SP source existing owner population');
-  for (const row of decision.records) {
-    const id = row.heroId;
-    const expected = priorBindings[id];
-    const owner = identities.records.filter(item => item.heroId === id);
-    check(owner.length === 1 && owner[0].provenance === expected[0] && row.identityLocator === expected[0],
-      'SP source identity for ' + id);
-    check(same([row.spHeroRow, row.charImageId, row.charImageRow, row.spine, row.censusRow, row.renderRow, row.bundleSha256], expected.slice(1, 8))
-      && row.spineVersion === '3.3.05' && row.pose?.animation === 'idle_Normal' && row.pose.time === 0, 'SP source physical join for ' + id);
-    check(row.target === 'assets/portraits/sp/hero-' + id + '.webp' && row.source?.path === 'public/images/heroes/sp/' + id + '.webp',
-      'SP source exact paths for ' + id);
-    const detail = generated.heroes.filter(item => item.id === id);
-    check(publication.approvedScope.detailHeroIds.includes(id) && detail.length === 1 && detail[0].portrait === expected[8]
-      && row.currentPublicBasic === expected[8], 'SP source preserved basic PNG for ' + id);
+  const pilotBindings = {
+    1: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=1",12,1012,1081,"Spine/Char/Mathew_ABS/Mathew_SP_Prefab.prefab",12,0,"329e0f06a934268a3c9ca55698ff7c1f9e0cb6f44721fb2524b623e4ac991901","assets/portraits/hero-1.png"],
+    3: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=3",10,1010,1079,"Spine/Char/Grenier_ABS/Grenier_SP_Prefab.prefab",10,1,"bc8bcdd3006ea11a74da3bfbf55a4b2faddbec70766bd535cddeb6d462367a4b","assets/portraits/hero-3.png"],
+    4: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=4",15,1015,1084,"Spine/Char/Aimeeda_ABS/Aimeeda_SP_Prefab.prefab",15,2,"4cb06d230145fc0c5633307454e985dd2f21b83e405e79d77e26078c4bdd8e66","assets/portraits/hero-4.png"],
+    6: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=6",13,1013,1082,"Spine/Char/Leon_ABS/Leon_SP_Prefab.prefab",13,3,"3fde9e1d477bfb8c7426e11036a7432f213237ef36944706948789a2e1c717da","assets/portraits/hero-6.png"],
+    7: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=7",14,1014,1083,"Spine/Char/Bernhardt_ABS/Bernhardt_SP_Prefab.prefab",14,4,"22ce5b99d39bf9f31644330628c634c83ca7f85794a9fa3ebca664002b0c84fa","assets/portraits/hero-7.png"],
+  };
+  const finalBindings = {
+    8: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=8",7,1007,1076,"Spine/Char/Lana_ABS/Lana_SP_Prefab.prefab",7,5,"683a624eaa1ffede97775af1a743d669c26d97bd383c14c01f0e3f782135c5ee","assets/portraits/hero-8.png"],
+    9: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=9",20,1020,1089,"Spine/Char/Bozel_ABS/Bozel_SP_Prefab.prefab",20,6,"06c0fa63ea9421e2f589a638e66525ef4fa17104d5683089ceba55dfebe27e53","assets/portraits/hero-9.png"],
+    10: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=10",11,1011,1080,"Spine/Char/Ledin_ABS/Ledin_SP_Prefab.prefab",11,7,"12b6dcf9e2bb08e55d5aca15918f55f580379b2ea0526a442442beb43dea87e2","assets/portraits/hero-10.png"],
+    11: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=11",6,1006,1075,"Spine/Char/Nahm_ABS/Nahm_SP_Prefab.prefab",6,8,"4a882e8376c6e747ecd63998ae4e9e05e1f8dd8d6adc1c985b3d93e7f95c51e9","assets/portraits/hero-11.png"],
+    12: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=12",0,1000,1069,"Spine/Char/Elwin_ABS/Elwin_SP_Prefab.prefab",0,9,"a88558e3f8dafff5c4869fab1bcbab8248c75b0573d2fc0cc5cef34342002b2d","assets/portraits/hero-12.png"],
+    13: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=13",3,1003,1072,"Spine/Char/Hein_ABS/Hein_DarkDragonWizardSP_Prefab.prefab",3,10,"0a46cd039934bcdf0df0fea6177809949e4ac3e36947e6b9c3277e854a999873","assets/portraits/hero-13.png"],
+    14: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=14",5,1005,1074,"Spine/Char/Sherry_ABS/Sherry_SP_Prefab.prefab",5,11,"f4d4adc5502f6ab2283deb6fa7e4f8983b556fbd44a92c686d335f80b5a86f33","assets/portraits/hero-14.png"],
+    25: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=25",4,1004,1073,"Spine/Char/Alutemurat_ABS/Alutemurat_SP_Prefab.prefab",4,12,"9074c90b6b3200c7afea5a049add876895357d06cad8c26b2c7634cfb26a747c","assets/portraits/hero-25.png"],
+    26: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=26",19,1019,1088,"Spine/Char/Luna_ABS/Luna_SP_Prefab.prefab",19,13,"65e3c1ce407d4d37dabc43464d2c8bf68935234e40d731b6cc3cd0fab756f776","assets/portraits/hero-26.png"],
+    27: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=27",9,1009,1078,"Spine/Char/Dehault_ABS/Dehault_SP_Prefab.prefab",9,14,"edd19a54f003f613d84b6e17f67a3793aba163df3de5701432c2cf4588db7034","assets/portraits/hero-27.png"],
+    29: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=29",17,1017,1086,"Spine/Char/Tialice_ABS/Tialice_SP_Prefab.prefab",17,15,"c597ff70e97b7292b030978507cc8ca006491b960f55bb59523ccdad5c6279b7","assets/portraits/hero-29.png"],
+    33: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=33",1,1001,1070,"Spine/Char/Freya_ABS/Freya_SP_Prefab.prefab",1,16,"d711ab454367a00e6b80b61b3718c1895f7283f1cd9bb93120059bd605ff5e4d","assets/portraits/hero-33.png"],
+    37: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=37",24,1024,1093,"Spine/Char/Zigodlla_ABS/Zigodlla_SP_Prefab.prefab",24,17,"8addf342cf0ae3c5db5c3d5bcded4505d690df5fe37bafcfcc613b8cd412ae25","assets/portraits/hero-37.png"],
+    40: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=40",8,1008,1077,"Spine/Char/Rune_ABS/Rune_SP_Prefab.prefab",8,18,"b7e5b3629bb6f72f2bf4d89648ad279ca1421367302bce01c4760057da05b398","assets/portraits/hero-40.png"],
+    53: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=53",16,1016,1085,"Spine/Char/Ranford_ABS/Ranford_SP_Prefab.prefab",16,19,"891f0619d1964a6cf7d1b8cb936a20103053df6c7188306fd3edd2d29a6fb4a5","assets/portraits/hero-53.png"],
+    55: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=55",18,1018,1087,"Spine/Char/Landius_ABS/Landius_SP_Prefab.prefab",18,20,"6ece05a3b98c3fb17656a7cdb47bce96726a79dbbf11c8e4acba10a6b3cbfc83","assets/portraits/hero-55.png"],
+    56: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=56",22,1022,1091,"Spine/Char/Rachel_ABS/Rachel_SP_Prefab.prefab",22,21,"d505029823f1fbea0680fffe60c1968d39136e64c06b3fbdac088a6b35246d90","assets/portraits/hero-56.png"],
+    60: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=60",2,1002,1071,"Spine/Char/Sigma_ABS/Sigma_SP_Prefab.prefab",2,22,"1dd8c6abdc1a60e5aa7abfbac1bed83a8e3b184e8bba8aede82e48749e1f979b","assets/portraits/hero-60.png"],
+    67: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=67",23,1023,1092,"Spine/Char/Omega_ABS/Omega_SP_Prefab.prefab",23,23,"8bc388e09a85f7910856d75fce917c3567eb3afb04f14a9357ecd333082827a3","assets/portraits/hero-67.png"],
+    89: ["evidence/source/configdata/ConfigDataHeroInfo.records-playable-identity.v1.json#ID=89",21,1021,1090,"Spine/Char/Yulia_ABS/Yulia_SP_Prefab.prefab",21,24,"3dc5793ca6a80b1f4fba6786d8ed6b61b6eb75adbd7f44cb87361c135bea1405","assets/portraits/hero-89.png"],
+  };
+
+  async function validateBatch(path, ids, bindings, expectedSHA) {
+    const raw = await readFile(resolve(root, path));
+    const decision = JSON.parse(raw);
+    check(decision.schemaVersion === 1 && decision.scope === 'SP_PORTRAIT_SOURCE_ONLY'
+      && Array.isArray(decision.records) && same(decision.records.map(row => row.heroId), ids), 'SP source ordered IDs');
+    check(decision.portraitPublicationApproved === false && decision.fullDetailPublicationApproved === false
+      && decision.publicBuildEligible === false && decision.runtimeConsumesThisDecision === false, 'SP source publication boundary');
+    for (const row of decision.records) {
+      const id = row.heroId;
+      const expected = bindings[id];
+      const owner = identities.records.filter(item => item.heroId === id);
+      check(owner.length === 1 && owner[0].provenance === expected[0] && row.identityLocator === expected[0],
+        'SP source identity for ' + id);
+      check(same([row.spHeroRow, row.charImageId, row.charImageRow, row.spine, row.censusRow, row.renderRow, row.bundleSha256], expected.slice(1, 8))
+        && row.spineVersion === '3.3.05' && row.pose?.animation === 'idle_Normal' && row.pose.time === 0, 'SP source physical join for ' + id);
+      check(row.target === 'assets/portraits/sp/hero-' + id + '.webp' && row.source?.path === 'public/images/heroes/sp/' + id + '.webp',
+        'SP source exact paths for ' + id);
+      const detail = generated.heroes.filter(item => item.id === id);
+      check(publication.approvedScope.detailHeroIds.includes(id) && detail.length === 1 && detail[0].portrait === expected[8]
+        && row.currentPublicBasic === expected[8], 'SP source preserved basic PNG for ' + id);
+    }
+    check(createHash('sha256').update(raw).digest('hex') === expectedSHA, 'SP source decision SHA-256');
+    return decision.records;
   }
+
+  const pilot = await validateBatch(
+    'docs/decisions/hero-sp-portrait-source-asset-admission.v1.json',
+    [1,3,4,6,7], pilotBindings, '6280291747d2bc1839063fc8fc3fbc59517385e578c8a67c519fbb1b9c83cc16',
+  );
+  const final = await validateBatch(
+    'docs/decisions/hero-sp-portrait-source-asset-final20.v1.json',
+    [8,9,10,11,12,13,14,25,26,27,29,33,37,40,53,55,56,60,67,89], finalBindings, 'c6ee5e9d997b032161b721408c38d4251646e1af0668ab19a99e4bd7346cce90',
+  );
+  const records = [...pilot, ...final];
+  check(same(records.map(row => row.heroId).sort((a, b) => a - b), ownerIds), 'SP source complete owner coverage');
   check([canonical, publication, generated, index].every(value => !JSON.stringify(value).includes('assets/portraits/sp/')),
     'SP source public reference');
-  check(createHash('sha256').update(raw).digest('hex') === '6280291747d2bc1839063fc8fc3fbc59517385e578c8a67c519fbb1b9c83cc16', 'SP source decision SHA-256');
   const dir = resolve(root, 'assets/portraits/sp');
   check((await lstat(dir)).isDirectory(), 'SP source directory');
   const entries = await readdir(dir, { withFileTypes: true });
   check(entries.every(entry => entry.isFile())
-    && same(entries.map(entry => entry.name).sort(), ids.map(id => 'hero-' + id + '.webp').sort()), 'SP source portrait inventory');
-  for (const row of decision.records) {
+    && same(entries.map(entry => entry.name).sort(), ownerIds.map(id => 'hero-' + id + '.webp').sort()), 'SP source portrait inventory');
+  for (const row of records) {
     const bytes = await readFile(resolve(root, row.target));
     check(bytes.length >= 12 && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP',
       'SP source WebP header for ' + row.heroId);
