@@ -77,16 +77,20 @@ async function validateBasicSourceAssets(root, readJson, canonical, publication,
   const secondRows = await loadFollowup(
     'docs/decisions/hero-basic-portrait-source-asset-second65.v1.json', secondIds,
     '5b928cd2930b3688c1fcd52db2aa9f531f511a0360c2566294a5710359fa5e42', 'second65');
-  const admittedIds = [...ids, ...batchIds, ...secondIds];
+  const thirdIds = [99206,99207,99209,99210,99211,99212,99213,99214,99215,99216,99217,99218,99219,99220,99221,99222,99223,99224,99226,99227,99228,99229,99230,99231,99232,99233,99235,99236,99238,99239,99240,99241,99242,99243,99244,99245,99246,99247,99248,99250,99251,99252,99253,99254,99255,99256,99257,99258,99262,99263,99264,99265,99266,99267,99268,99269,99270,99271,99272,99273,99274,99275,99276,99277,99278];
+  const thirdRows = await loadFollowup(
+    'docs/decisions/hero-basic-portrait-source-asset-third65.v1.json', thirdIds,
+    '3c70f2c9c72d04760e727ca8efdd1666ee1f4df5d284fcf4ebc1299e7192511d', 'third65');
+  const admittedIds = [...ids, ...batchIds, ...secondIds, ...thirdIds];
 
   const dir = resolve(root, 'assets/portraits');
   check((await lstat(dir)).isDirectory(), 'basic source portrait directory');
   const entries = await readdir(dir, { withFileTypes: true });
   const names = entries.map(e => e.name).sort();
-  check(entries.every(e => e.isFile()) && names.length === 165 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
+  check(entries.every(e => e.isFile()) && names.length === 230 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
     'basic source portrait inventory');
   const blob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest();
-  for (const { heroId, sourcePng, targetPng } of [...rows, ...followups, ...secondRows]) {
+  for (const { heroId, sourcePng, targetPng } of [...rows, ...followups, ...secondRows, ...thirdRows]) {
     const bytes = await readFile(resolve(root, targetPng));
     check(bytes.length >= 33 && bytes.subarray(0, 16).toString('hex') === '89504e470d0a1a0a0000000d49484452',
       'basic PNG signature or IHDR for ' + heroId);
@@ -159,6 +163,6 @@ export async function validateHeroPortraitExpansion(root = process.cwd()) {
   const union = [...new Set([...legacyPortraitIds, ...evidence.records.map((r) => r.heroId)])].sort((a, b) => a - b);
   check(JSON.stringify(union) === JSON.stringify([5,6,8,28,32,52,53]), 'portrait evidence population union must be exactly [5,6,8,28,32,52,53]');
   await validateBasicSourceAssets(root, readJson, canonical, publication, generated);
-  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits)\n');
+  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits)\n');
 }
 await validateHeroPortraitExpansion();
