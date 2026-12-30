@@ -135,42 +135,52 @@ async function validateBasicSourceAssets(root, readJson, canonical, publication,
   const externalIds = [17,42,48,54,58];
   const externalBundles = new Map([[17,["ui_heropainting_sr_abs.b","294750FF12725BF5B8DF906B6CFAB702AF6352F7BAAF2203553E3E5EACDE8ED2","begin_ui_heropainting_sr_abs.b","93D7B9BF9B51D4150AB99002AD5DC9BEDEE774BFCE03A9E0FF3CFC600E350654","CAB-88f0558e5e0c6113f9a2b6b3ac148577","CAB-449306b2e1d91b3d0488afd4cf8795b3",{"fileId":1,"name":"CAB-449306b2e1d91b3d0488afd4cf8795b3","path":"archive:/CAB-449306b2e1d91b3d0488afd4cf8795b3/CAB-449306b2e1d91b3d0488afd4cf8795b3"},{"fromPathId":"7143522942381199881","fromType":"MonoBehaviour","fieldPath":"m_Sprite","fileId":1,"pathId":"4585273470779511484"}]],[42,["ui_heropainting_r_abs.b","4F5E6D8202DC62E483CB090973BE9FFB80B0B96B0354358259EEF62BC8BBCA25","begin_ui_heropainting_r_abs.b","71A830A444269E9611D74D8F9E880783FFEF291E2F2D9E34F29EF1CB0E21AB49","CAB-5754d2c1010414866bcbba6a0496f457","CAB-ad691494a2b1c74d163884aa3e6bc4c5",{"fileId":1,"name":"CAB-ad691494a2b1c74d163884aa3e6bc4c5","path":"archive:/CAB-ad691494a2b1c74d163884aa3e6bc4c5/CAB-ad691494a2b1c74d163884aa3e6bc4c5"},{"fromPathId":"-1580800606395254799","fromType":"MonoBehaviour","fieldPath":"m_Sprite","fileId":1,"pathId":"-1345126711857629338"}]],[48,["ui_heropainting_r_abs.b","4F5E6D8202DC62E483CB090973BE9FFB80B0B96B0354358259EEF62BC8BBCA25","begin_ui_heropainting_r_abs.b","71A830A444269E9611D74D8F9E880783FFEF291E2F2D9E34F29EF1CB0E21AB49","CAB-5754d2c1010414866bcbba6a0496f457","CAB-ad691494a2b1c74d163884aa3e6bc4c5",{"fileId":1,"name":"CAB-ad691494a2b1c74d163884aa3e6bc4c5","path":"archive:/CAB-ad691494a2b1c74d163884aa3e6bc4c5/CAB-ad691494a2b1c74d163884aa3e6bc4c5"},{"fromPathId":"29403640057232899","fromType":"MonoBehaviour","fieldPath":"m_Sprite","fileId":1,"pathId":"-6778876449489667602"}]],[54,["ui_heropainting_ssr_abs.b","818942EA601B584D007D97A0E2A388554AFBAF6A83A36302E241601015D87492","begin_ui_heropainting_ssr_abs.b","7C1551C8A4626CAA0BAB5E83A6A5BC4B3EF804E831D570C724D94193C4569F8A","CAB-f709789ec91929912f68d208c3e9500b","CAB-f98de9a3e780ec8db877b26cd1e16984",{"fileId":1,"name":"CAB-f98de9a3e780ec8db877b26cd1e16984","path":"archive:/CAB-f98de9a3e780ec8db877b26cd1e16984/CAB-f98de9a3e780ec8db877b26cd1e16984"},{"fromPathId":"-8376537844449747323","fromType":"MonoBehaviour","fieldPath":"m_Sprite","fileId":1,"pathId":"5723520368758793740"}]],[58,["ui_heropainting_sr_abs.b","294750FF12725BF5B8DF906B6CFAB702AF6352F7BAAF2203553E3E5EACDE8ED2","begin_ui_heropainting_sr_abs.b","93D7B9BF9B51D4150AB99002AD5DC9BEDEE774BFCE03A9E0FF3CFC600E350654","CAB-88f0558e5e0c6113f9a2b6b3ac148577","CAB-449306b2e1d91b3d0488afd4cf8795b3",{"fileId":1,"name":"CAB-449306b2e1d91b3d0488afd4cf8795b3","path":"archive:/CAB-449306b2e1d91b3d0488afd4cf8795b3/CAB-449306b2e1d91b3d0488afd4cf8795b3"},{"fromPathId":"-7509746007544106034","fromType":"MonoBehaviour","fieldPath":"m_Sprite","fileId":1,"pathId":"-6012079287645789318"}]]]);
   const externalPathIds = new Map([[17,["8747362378180039864","4585273470779511484","6002435023447627361"]],[42,["-4240744206772383864","-1345126711857629338","-3677735280092055737"]],[48,["3391699448028039286","-6778876449489667602","861973535868453794"]],[54,["6325683872791150880","5723520368758793740","7281377949232435825"]],[58,["7154202918453224328","-6012079287645789318","3376719834818787104"]]]);
+  function verifyExternalBatch(batch, records, expectedBundles, expectedPathIds, label) {
+    const prefix = 'basic ' + label + ' ';
+    check(batch.selectionType === 'EXTERNAL_DEPENDENCY_SPRITE_FILEID1', prefix + 'batch selection');
+    for (const row of records) {
+      const selection = row.extractionSelection;
+      check(selection?.selectionStatus === 'EXTERNAL_DEPENDENCY_SPRITE_FILEID1'
+        && selection.hA6Status === 'VERIFIED_EXACT_H_A5_HASH', prefix + 'record selection for ' + row.heroId);
+      check(selection.externalFileId === 1, prefix + 'fileID for ' + row.heroId);
+      const recordedBundles = [selection.bundleName, selection.recordedBundleSha256,
+        selection.dependencyBundleName, selection.dependencyBundleSha256, selection.ownerCAB, selection.dependencyCAB,
+        selection.serializedExternal, selection.externalSpriteRef];
+      check(selection.bundleName !== selection.dependencyBundleName
+        && JSON.stringify(recordedBundles) === JSON.stringify(expectedBundles.get(row.heroId)),
+        prefix + 'owner/dependency bundle for ' + row.heroId);
+      check(selection.dependencySlot === 0 && Array.isArray(selection.assetBundleDependencies)
+        && selection.assetBundleDependencies.length === 1 && selection.assetBundleDependencies[0] === selection.dependencyBundleName,
+        prefix + 'dependency slot for ' + row.heroId);
+      const exact = [selection.prefabPathId, selection.spritePathId, ...selection.texturePathIds];
+      check(exact.every(signedPathId) && JSON.stringify(exact) === JSON.stringify(expectedPathIds.get(row.heroId)),
+        prefix + 'exact signed PathIDs for ' + row.heroId);
+      check(selection.serializedExternal?.fileId === 1 && selection.serializedExternal.name === selection.dependencyCAB
+        && selection.externalSpriteRef?.fileId === 1 && selection.externalSpriteRef.pathId === selection.spritePathId
+        && selection.textureFileId === 0, prefix + 'serialized references for ' + row.heroId);
+    }
+  }
   const externalRows = await loadFollowup(
     'docs/decisions/hero-basic-portrait-source-asset-external-pilot5.v1.json', externalIds,
-    '4f3797dc042df4ad2ba4179e9ae537a7548149b39c1d12133d69a033d29677d8', 'external5', (batch, records) => {
-      check(batch.selectionType === 'EXTERNAL_DEPENDENCY_SPRITE_FILEID1', 'basic external5 batch selection');
-      for (const row of records) {
-        const selection = row.extractionSelection;
-        check(selection?.selectionStatus === 'EXTERNAL_DEPENDENCY_SPRITE_FILEID1'
-          && selection.hA6Status === 'VERIFIED_EXACT_H_A5_HASH', 'basic external5 record selection for ' + row.heroId);
-        check(selection.externalFileId === 1, 'basic external5 fileID for ' + row.heroId);
-        const recordedBundles = [selection.bundleName, selection.recordedBundleSha256,
-          selection.dependencyBundleName, selection.dependencyBundleSha256, selection.ownerCAB, selection.dependencyCAB,
-          selection.serializedExternal, selection.externalSpriteRef];
-        check(selection.bundleName !== selection.dependencyBundleName
-          && JSON.stringify(recordedBundles) === JSON.stringify(externalBundles.get(row.heroId)),
-          'basic external5 owner/dependency bundle for ' + row.heroId);
-        check(selection.dependencySlot === 0 && Array.isArray(selection.assetBundleDependencies)
-          && selection.assetBundleDependencies.length === 1 && selection.assetBundleDependencies[0] === selection.dependencyBundleName,
-          'basic external5 dependency slot for ' + row.heroId);
-        const exact = [selection.prefabPathId, selection.spritePathId, ...selection.texturePathIds];
-        check(exact.every(signedPathId) && JSON.stringify(exact) === JSON.stringify(externalPathIds.get(row.heroId)),
-          'basic external5 exact signed PathIDs for ' + row.heroId);
-        check(selection.serializedExternal?.fileId === 1 && selection.serializedExternal.name === selection.dependencyCAB
-          && selection.externalSpriteRef?.fileId === 1 && selection.externalSpriteRef.pathId === selection.spritePathId
-          && selection.textureFileId === 0, 'basic external5 serialized references for ' + row.heroId);
-      }
-    });
-  const admittedIds = [...ids, ...batchIds, ...secondIds, ...thirdIds, ...residualIds, ...dominantIds, ...dominantRemainingIds, ...externalIds];
+    '4f3797dc042df4ad2ba4179e9ae537a7548149b39c1d12133d69a033d29677d8', 'external5',
+    (batch, records) => verifyExternalBatch(batch, records, externalBundles, externalPathIds, 'external5'));
+  const externalFinalIds = [66,80];
+  const externalFinalBundles = new Map([[66,["ui_heropainting_ssr_abs.b","818942EA601B584D007D97A0E2A388554AFBAF6A83A36302E241601015D87492","begin_ui_heropainting_ssr_abs.b","7C1551C8A4626CAA0BAB5E83A6A5BC4B3EF804E831D570C724D94193C4569F8A","CAB-f709789ec91929912f68d208c3e9500b","CAB-f98de9a3e780ec8db877b26cd1e16984",{"fileId":1,"name":"CAB-f98de9a3e780ec8db877b26cd1e16984","path":"archive:/CAB-f98de9a3e780ec8db877b26cd1e16984/CAB-f98de9a3e780ec8db877b26cd1e16984"},{"fromPathId":"-2271875948001453928","fromType":"MonoBehaviour","fieldPath":"m_Sprite","fileId":1,"pathId":"8685837478397507741"}]],[80,["ui_heropainting_ssr_abs.b","818942EA601B584D007D97A0E2A388554AFBAF6A83A36302E241601015D87492","begin_ui_heropainting_ssr_abs.b","7C1551C8A4626CAA0BAB5E83A6A5BC4B3EF804E831D570C724D94193C4569F8A","CAB-f709789ec91929912f68d208c3e9500b","CAB-f98de9a3e780ec8db877b26cd1e16984",{"fileId":1,"name":"CAB-f98de9a3e780ec8db877b26cd1e16984","path":"archive:/CAB-f98de9a3e780ec8db877b26cd1e16984/CAB-f98de9a3e780ec8db877b26cd1e16984"},{"fromPathId":"913881231965003660","fromType":"MonoBehaviour","fieldPath":"m_Sprite","fileId":1,"pathId":"7739944957935562931"}]]]);
+  const externalFinalPathIds = new Map([[66,["-5672947588303562871","8685837478397507741","7107507118759330455"]],[80,["1390657845131952734","7739944957935562931","7747863799803620895"]]]);
+  const externalFinalRows = await loadFollowup(
+    'docs/decisions/hero-basic-portrait-source-asset-external-final2.v1.json', externalFinalIds,
+    '51b26dea0fa0aa4c389f58792d3ffc97746839b664f9cc20c9fc11faba8f9be8', 'external2',
+    (batch, records) => verifyExternalBatch(batch, records, externalFinalBundles, externalFinalPathIds, 'external2'));
+  const admittedIds = [...ids, ...batchIds, ...secondIds, ...thirdIds, ...residualIds, ...dominantIds, ...dominantRemainingIds, ...externalIds, ...externalFinalIds];
 
   const dir = resolve(root, 'assets/portraits');
   check((await lstat(dir)).isDirectory(), 'basic source portrait directory');
   const entries = await readdir(dir, { withFileTypes: true });
   const names = entries.map(e => e.name).sort();
-  check(entries.every(e => e.isFile()) && names.length === 265 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
+  check(entries.every(e => e.isFile()) && names.length === 267 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
     'basic source portrait inventory');
   const blob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest();
-  for (const { heroId, sourcePng, targetPng } of [...rows, ...followups, ...secondRows, ...thirdRows, ...residualRows, ...dominantRows, ...dominantRemainingRows, ...externalRows]) {
+  for (const { heroId, sourcePng, targetPng } of [...rows, ...followups, ...secondRows, ...thirdRows, ...residualRows, ...dominantRows, ...dominantRemainingRows, ...externalRows, ...externalFinalRows]) {
     const bytes = await readFile(resolve(root, targetPng));
     check(bytes.length >= 33 && bytes.subarray(0, 16).toString('hex') === '89504e470d0a1a0a0000000d49484452',
       'basic PNG signature or IHDR for ' + heroId);
@@ -243,6 +253,6 @@ export async function validateHeroPortraitExpansion(root = process.cwd()) {
   const union = [...new Set([...legacyPortraitIds, ...evidence.records.map((r) => r.heroId)])].sort((a, b) => a - b);
   check(JSON.stringify(union) === JSON.stringify([5,6,8,28,32,52,53]), 'portrait evidence population union must be exactly [5,6,8,28,32,52,53]');
   await validateBasicSourceAssets(root, readJson, canonical, publication, generated);
-  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits; 5 external-dependency source-only portraits)\n');
+  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits; 5 external-dependency source-only portraits; 2 final external-dependency source-only portraits)\n');
 }
 await validateHeroPortraitExpansion();
