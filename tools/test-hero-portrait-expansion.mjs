@@ -187,9 +187,46 @@ async function testBasicSourceAssets() {
     'basic residual7 source identity for 99279');
   await reject('residual7 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = finalPng; }) },
     'basic residual7 source public exposure for 99279');
+  const dominant = 'docs/decisions/hero-basic-portrait-source-asset-dominant-pilot5.v1.json';
+  const dominantPng = 'assets/portraits/hero-98.png';
+  for (const [label, change, error] of [
+    ['wrong order', d => d.records.reverse(), 'source ID order'],
+    ['unique batch', d => { d.selectionType = 'UNIQUE_REFERENCED_SPRITE'; }, 'batch selection'],
+    ['unique record', d => { d.records[0].extractionSelection.selectionStatus = 'UNIQUE_REFERENCED_SPRITE'; }, 'record selection for 98'],
+    ['external record', d => { d.records[0].extractionSelection.selectionStatus = 'EXTERNAL_DEPENDENCY_SPRITE_FILEID1'; }, 'record selection for 98'],
+    ['rounded as number', d => {
+      const row = d.records[0].extractionSelection;
+      row.prefabPathId = Number(row.prefabPathId);
+    }, 'exact signed PathIDs for 98'],
+    ['rounded decimal string', d => {
+      const row = d.records[0].extractionSelection;
+      row.spritePathId = String(Number(row.spritePathId));
+    }, 'exact signed PathIDs for 98'],
+    ['different exact decimal string', d => {
+      const row = d.records[0].extractionSelection;
+      row.texturePathIds[0] = String(BigInt(row.texturePathIds[0]) + 1n);
+    }, 'exact signed PathIDs for 98'],
+    ['winning area mismatch', d => { d.records[0].extractionSelection.winnerPixelArea--; }, 'recorded winning area for 98'],
+    ['rank order', d => { d.records[0].extractionSelection.rankedSprites.reverse(); }, 'coherent physical ranking for 98'],
+    ['runner-up mismatch', d => { d.records[0].extractionSelection.runnerUpPixelArea++; }, 'physical winner and runner-up for 98'],
+    ['runner-up ratio below threshold', d => {
+      const selection = d.records[0].extractionSelection;
+      const item = selection.rankedSprites[1];
+      item.width = selection.rankedSprites[0].width;
+      item.height = selection.rankedSprites[0].height - 1;
+      item.area = item.width * item.height;
+      selection.runnerUpPixelArea = item.area;
+    }, 'physical winner and runner-up for 98'],
+    ['publication flag', d => { d.publicBuildEligible = true; }, 'source publication boundary'],
+  ]) {
+    await reject('dominant5 ' + label, { [dominant]: encode(dominant, change) }, 'basic dominant5 ' + error);
+  }
+  await reject('dominant5 missing PNG', { [dominantPng]: () => null }, 'basic source portrait inventory');
+  await reject('dominant5 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = dominantPng; }) },
+    'basic dominant5 source public exposure for 98');
   const clean = run();
   success(clean);
-  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits/);
+  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits/);
 }
 
 try {

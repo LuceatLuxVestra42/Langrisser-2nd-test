@@ -43,7 +43,7 @@ async function validateBasicSourceAssets(root, readJson, canonical, publication,
   check(createHash('sha256').update(raw).digest('hex') === 'b024f0f1df63f0ad527e6693b62a3aa8affe73f5e273768a021f796caa7f82e8',
     'basic source decision SHA-256');
 
-  async function loadFollowup(path, batchIds, sha256, label) {
+  async function loadFollowup(path, batchIds, sha256, label, verify = () => {}) {
     const batchRaw = await readFile(resolve(root, path));
     const batch = JSON.parse(batchRaw);
     const followups = batch.records;
@@ -53,6 +53,7 @@ async function validateBasicSourceAssets(root, readJson, canonical, publication,
       && batch.portraitPublicationApproved === false && batch.fullDetailPublicationApproved === false
       && batch.publicBuildEligible === false && batch.runtimeConsumesThisDecision === false,
       `basic ${label} source publication boundary`);
+    verify(batch, followups);
     check(createHash('sha256').update(batchRaw).digest('hex') === sha256,
       `basic ${label} source decision SHA-256`);
     for (const row of followups) {
@@ -85,16 +86,53 @@ async function validateBasicSourceAssets(root, readJson, canonical, publication,
   const residualRows = await loadFollowup(
     'docs/decisions/hero-basic-portrait-source-asset-residual7.v1.json', residualIds,
     '08c6870428c123b022b4ad7ed8d234ad8bb09c4996f49887c813d822deaf929e', 'residual7');
-  const admittedIds = [...ids, ...batchIds, ...secondIds, ...thirdIds, ...residualIds];
+  const dominantIds = [98,106,108,130,99161];
+  const dominantPathIds = new Map([[98,["-7541184713464428611","-759962979427269920","-3684756918900584514"]],[106,["-1744715398704397611","7644445838493507739","7409105282955426592"]],[108,["8486911003302986343","-5680421742995081920","-8319524460845388150"]],[130,["-400956747993709391","-269264755136361868","-2498005904255146410"]],[99161,["1402458152347205466","7364350403588435553","8257001368943127309"]]]);
+  function signedPathId(value) {
+    if (typeof value !== 'string' || !/^(?:0|-?[1-9]\d*)$/.test(value)) return false;
+    const exact = BigInt(value);
+    return exact >= -(1n << 63n) && exact < (1n << 63n);
+  }
+  const dominantRows = await loadFollowup(
+    'docs/decisions/hero-basic-portrait-source-asset-dominant-pilot5.v1.json', dominantIds,
+    '22db890aff82421a45f997b6a2ab7e10a58eb8272bcd78fe79e8614181f34fc2', 'dominant5', (batch, records) => {
+      check(batch.selectionType === 'DOMINANT_REFERENCED_SPRITE', 'basic dominant5 batch selection');
+      for (const row of records) {
+        const selection = row.extractionSelection;
+        check(selection?.selectionStatus === 'DOMINANT_REFERENCED_SPRITE'
+          && selection.hA6Status === 'VERIFIED_EXACT_H_A5_HASH', 'basic dominant5 record selection for ' + row.heroId);
+        const [width, height] = row.sourcePng.dimensions;
+        check(selection.winnerPixelArea === width * height && selection.winnerPixelArea >= 250000,
+          'basic dominant5 recorded winning area for ' + row.heroId);
+        const exact = [selection.prefabPathId, selection.spritePathId, ...selection.texturePathIds];
+        check(exact.every(signedPathId) && JSON.stringify(exact) === JSON.stringify(dominantPathIds.get(row.heroId)),
+          'basic dominant5 exact signed PathIDs for ' + row.heroId);
+        const rank = selection.rankedSprites;
+        check(Array.isArray(rank) && rank.length >= 2
+          && new Set(rank.map(item => item.spritePathId)).size === rank.length
+          && rank.every((item, index) => signedPathId(item.spritePathId)
+            && Array.isArray(item.texturePathIds) && item.texturePathIds.length > 0 && item.texturePathIds.every(signedPathId)
+            && Number.isSafeInteger(item.width) && item.width > 0 && Number.isSafeInteger(item.height) && item.height > 0
+            && Number.isSafeInteger(item.area) && item.area === item.width * item.height
+            && (index === 0 || item.area <= rank[index - 1].area)),
+          'basic dominant5 coherent physical ranking for ' + row.heroId);
+        check(rank[0].spritePathId === selection.spritePathId
+          && JSON.stringify(rank[0].texturePathIds) === JSON.stringify(selection.texturePathIds)
+          && rank[0].width === width && rank[0].height === height
+          && rank[0].area === selection.winnerPixelArea && rank[1].area === selection.runnerUpPixelArea
+          && rank[0].area >= 3 * rank[1].area, 'basic dominant5 physical winner and runner-up for ' + row.heroId);
+      }
+    });
+  const admittedIds = [...ids, ...batchIds, ...secondIds, ...thirdIds, ...residualIds, ...dominantIds];
 
   const dir = resolve(root, 'assets/portraits');
   check((await lstat(dir)).isDirectory(), 'basic source portrait directory');
   const entries = await readdir(dir, { withFileTypes: true });
   const names = entries.map(e => e.name).sort();
-  check(entries.every(e => e.isFile()) && names.length === 237 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
+  check(entries.every(e => e.isFile()) && names.length === 242 && admittedIds.every(id => names.includes('hero-' + id + '.png')),
     'basic source portrait inventory');
   const blob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest();
-  for (const { heroId, sourcePng, targetPng } of [...rows, ...followups, ...secondRows, ...thirdRows, ...residualRows]) {
+  for (const { heroId, sourcePng, targetPng } of [...rows, ...followups, ...secondRows, ...thirdRows, ...residualRows, ...dominantRows]) {
     const bytes = await readFile(resolve(root, targetPng));
     check(bytes.length >= 33 && bytes.subarray(0, 16).toString('hex') === '89504e470d0a1a0a0000000d49484452',
       'basic PNG signature or IHDR for ' + heroId);
@@ -167,6 +205,6 @@ export async function validateHeroPortraitExpansion(root = process.cwd()) {
   const union = [...new Set([...legacyPortraitIds, ...evidence.records.map((r) => r.heroId)])].sort((a, b) => a - b);
   check(JSON.stringify(union) === JSON.stringify([5,6,8,28,32,52,53]), 'portrait evidence population union must be exactly [5,6,8,28,32,52,53]');
   await validateBasicSourceAssets(root, readJson, canonical, publication, generated);
-  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits)\n');
+  process.stdout.write('Hero portrait expansion: PASS (7 portrait evidence IDs; 29 approved presentation IDs; exact source and PNG blob parity; 5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits)\n');
 }
 await validateHeroPortraitExpansion();
