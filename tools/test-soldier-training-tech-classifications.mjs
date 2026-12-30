@@ -13,12 +13,15 @@ import {
   validateTrainingTechClassificationPassiveFollowup,
   parseSpecificClassificationEvidence,
   validateTrainingTechClassificationSpecificPilot,
+  parseSpecificFollowupClassificationEvidence,
+  validateTrainingTechClassificationSpecificFollowup,
   validateTrainingTechClassificationCohorts,
   validateTrainingTechClassifications,
 } from './validate-soldier-training-tech-classifications.mjs';
 
 const load = path => readFileSync(new URL(`../${path}`, import.meta.url));
-const withSpecific = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const withSpecificFollowup = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const withSpecific = { ...withSpecificFollowup, records: withSpecificFollowup.records.slice(0, 135) };
 const withPassiveFollowup = { ...withSpecific, records: withSpecific.records.slice(0, 130) };
 const withPassive = { ...withPassiveFollowup, records: withPassiveFollowup.records.slice(0, 89) };
 const full = { ...withPassive, records: withPassive.records.slice(0, 84) };
@@ -251,4 +254,35 @@ const inferredArmy = structuredClone(withSpecific);
 inferredArmy.records[130].armyIds = [2];
 assert.throws(() => checkSpecific(inferredArmy), /classification specific owner fields/);
 assert.throws(() => parseSpecificClassificationEvidence(passiveFollowupBytes), /classification evidence digest/);
-console.log('TrainingTech classification boundaries: 7 positive and 85 rejected fixtures');
+const specificFollowupBytes = load('evidence/source/configdata/soldier-training-tech-classification-soldier-specific-followup22.v1.json');
+const specificFollowup = parseSpecificFollowupClassificationEvidence(specificFollowupBytes);
+assert.deepEqual(Buffer.from(JSON.stringify(specificFollowup) + '\n'), specificFollowupBytes);
+const checkSpecificFollowup = (owner = withSpecificFollowup, evidence = specificFollowup, authority = soldiers) =>
+  validateTrainingTechClassificationSpecificFollowup(owner, proof, followup, crossArmy, residual, passive, passiveFollowup,
+    specific, evidence, authority);
+checkSpecificFollowup();
+
+for (const [name, alter, error] of [
+  ['wrong soldier', rows => { rows[0].soldierIds = rows[1].soldierIds; }, /classification specific source Soldier/],
+  ['crossed tech row', rows => { rows[0].sourceRow = rows[1].sourceRow; }, /classification specific physical Tech row/],
+  ['reordered levels', rows => { rows[0].levelRefs.reverse(); }, /classification specific ordered physical FK/],
+  ['crossed level locator', rows => { rows[0].levelRefs[0].rawRow++; }, /classification specific ordered physical FK/],
+  ['held 632 FK', rows => { rows[0].levelRefs[0] = { id: 6320, rawRow: 2595 }; }, /classification specific ordered physical FK/],
+  ['invented army', rows => { rows[0].armyIds = [2]; }, /classification specific proof fields/],
+]) {
+  const changed = structuredClone(specificFollowup);
+  alter(changed.records);
+  assert.throws(() => checkSpecificFollowup(withSpecificFollowup, changed), error, name);
+}
+const incorrectlyAdmitHeld632 = structuredClone(withSpecificFollowup);
+incorrectlyAdmitHeld632.records[135].techId = 632;
+assert.throws(() => checkSpecificFollowup(incorrectlyAdmitHeld632), /classification specific followup admission ordered IDs/);
+const duplicatePilotInFollowup = structuredClone(withSpecificFollowup);
+duplicatePilotInFollowup.records[135].techId = 106;
+assert.throws(() => checkSpecificFollowup(duplicatePilotInFollowup), /classification specific followup admission ordered IDs/);
+const removedFollowupSoldier = structuredClone(soldiers);
+removedFollowupSoldier.records = removedFollowupSoldier.records.filter(row => row.id !== 234);
+assert.throws(() => checkSpecificFollowup(withSpecificFollowup, specificFollowup, removedFollowupSoldier),
+  /classification specific unique NORMAL Soldier authority/);
+assert.throws(() => parseSpecificFollowupClassificationEvidence(specificBytes), /classification evidence digest/);
+console.log('TrainingTech classification boundaries: 8 positive and 95 rejected fixtures');
