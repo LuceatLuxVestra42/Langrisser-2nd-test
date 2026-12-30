@@ -11,12 +11,15 @@ import {
   validateTrainingTechClassificationPassivePilot,
   parsePassiveFollowupClassificationEvidence,
   validateTrainingTechClassificationPassiveFollowup,
+  parseSpecificClassificationEvidence,
+  validateTrainingTechClassificationSpecificPilot,
   validateTrainingTechClassificationCohorts,
   validateTrainingTechClassifications,
 } from './validate-soldier-training-tech-classifications.mjs';
 
 const load = path => readFileSync(new URL(`../${path}`, import.meta.url));
-const withPassiveFollowup = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const withSpecific = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const withPassiveFollowup = { ...withSpecific, records: withSpecific.records.slice(0, 130) };
 const withPassive = { ...withPassiveFollowup, records: withPassiveFollowup.records.slice(0, 89) };
 const full = { ...withPassive, records: withPassive.records.slice(0, 84) };
 const admitted = { ...full, records: full.records.slice(0, 19) };
@@ -212,4 +215,40 @@ duplicateFromPilot.records[89].techId = duplicateFromPilot.records[84].techId;
 assert.throws(() => validateTrainingTechClassificationPassiveFollowup(
   duplicateFromPilot, proof, followup, crossArmy, residual, passive, passiveFollowup), /classification passive followup complete ordered IDs/);
 assert.throws(() => parsePassiveFollowupClassificationEvidence(passiveBytes), /classification evidence digest/);
-console.log('TrainingTech classification boundaries: 6 positive and 71 rejected fixtures');
+const specificBytes = load('evidence/source/configdata/soldier-training-tech-classification-soldier-specific-pilot5.v1.json');
+const specific = parseSpecificClassificationEvidence(specificBytes);
+const soldiers = JSON.parse(load('canonical/soldiers.v1.json'));
+assert.deepEqual(Buffer.from(JSON.stringify(specific) + '\n'), specificBytes);
+const checkSpecific = (owner = withSpecific, proofCandidate = specific, soldierAuthority = soldiers) =>
+  validateTrainingTechClassificationSpecificPilot(owner, proof, followup, crossArmy, residual, passive, passiveFollowup, proofCandidate, soldierAuthority);
+checkSpecific();
+
+for (const [name, mutate, diagnostic] of [
+  ['protected growth label', rows => { rows[0].label = 'SOLDIER_GROWTH'; }, /classification specific proof label/],
+  ['wrong raw type', rows => { rows[0].techType = 3; }, /classification specific proof TechType/],
+  ['invented Army proof', rows => { rows[0].armyIds = [2]; }, /classification specific proof fields/],
+  ['wrong native relation', rows => { rows[0].soldierIds = rows[1].soldierIds; }, /classification specific source Soldier/],
+  ['wrong physical source row', rows => { rows[0].sourceRow++; }, /classification specific physical Tech row/],
+  ['reversed level order', rows => { rows[0].levelRefs.reverse(); }, /classification specific ordered physical FK/],
+  ['wrong physical level row', rows => { rows[0].levelRefs[0].rawRow++; }, /classification specific ordered physical FK/],
+  ['copied level FK', rows => { rows[0].levelRefs[1] = rows[0].levelRefs[0]; }, /classification specific ordered physical FK/],
+  ['admission creep into unlock data', rows => { rows[0].SoldierIDUnlocked = 804; }, /classification specific proof fields/],
+]) {
+  const changed = structuredClone(specific);
+  mutate(changed.records);
+  assert.throws(() => checkSpecific(withSpecific, changed), diagnostic, name);
+}
+const unownedSoldier = structuredClone(soldiers);
+unownedSoldier.records = unownedSoldier.records.filter(row => row.id !== 201);
+assert.throws(() => checkSpecific(withSpecific, specific, unownedSoldier), /classification specific unique NORMAL Soldier authority/);
+const duplicateSoldier = structuredClone(soldiers);
+duplicateSoldier.records.push(duplicateSoldier.records.find(row => row.id === 201 && row.variant === 'NORMAL'));
+assert.throws(() => checkSpecific(withSpecific, specific, duplicateSoldier), /classification specific unique NORMAL Soldier authority/);
+const incorrectlyAdmit632 = structuredClone(withSpecific);
+incorrectlyAdmit632.records[130].techId = 632;
+assert.throws(() => checkSpecific(incorrectlyAdmit632), /classification specific admission ordered IDs/);
+const inferredArmy = structuredClone(withSpecific);
+inferredArmy.records[130].armyIds = [2];
+assert.throws(() => checkSpecific(inferredArmy), /classification specific owner fields/);
+assert.throws(() => parseSpecificClassificationEvidence(passiveFollowupBytes), /classification evidence digest/);
+console.log('TrainingTech classification boundaries: 7 positive and 85 rejected fixtures');
