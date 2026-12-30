@@ -198,6 +198,75 @@ const GROWTH_EXPECTED = new Map([
   [124,{"soldierIds":[219],"sourceRow":23,"fks":[[1240,245],[1241,246],[1242,247],[1243,248],[1244,249],[1245,250],[1246,251],[1247,252],[1248,253],[1249,254]]}],
   [609,{"soldierIds":[812,5812],"sourceRow":229,"fks":[[6090,2345],[6091,2346],[6092,2347],[6093,2348],[6094,2349],[6095,2350],[6096,2351],[6097,2352],[6098,2353],[6099,2354]]}],
 ]);
+const GROWTH_FOLLOWUP_PATH = 'evidence/source/configdata/soldier-training-tech-classification-soldier-growth-first65.v1.json';
+const GROWTH_FOLLOWUP_SHA256 = 'c768aa121dc42c286f08bf85559e1f597337095c82ccd05034d0f2666af72a8f';
+const GROWTH_FOLLOWUP_EXPECTED = new Map([
+  [116,{"soldierIds":[216,5216],"sourceRow":15,"fks":[[1160,130],[1161,131],[1162,132],[1163,133],[1164,134],[1165,135],[1166,136],[1167,137],[1168,138],[1169,139]]}],
+  [117,{"soldierIds":[231,5231],"sourceRow":16,"fks":[[1170,140],[1171,141],[1172,142],[1173,143],[1174,144],[1175,145],[1176,146],[1177,147],[1178,148],[1179,149]]}],
+  [125,{"soldierIds":[203,5203],"sourceRow":24,"fks":[[1250,255],[1251,256],[1252,257],[1253,258],[1254,259],[1255,260],[1256,261],[1257,262],[1258,263],[1259,264]]}],
+  [126,{"soldierIds":[225,5225],"sourceRow":25,"fks":[[1260,265],[1261,266],[1262,267],[1263,268],[1264,269],[1265,270],[1266,271],[1267,272],[1268,273],[1269,274]]}],
+  [132,{"soldierIds":[244,5244],"sourceRow":31,"fks":[[1320,325],[1321,326],[1322,327],[1323,328],[1324,329],[1325,330],[1326,331],[1327,332],[1328,333],[1329,334]]}],
+  [133,{"soldierIds":[245,5245],"sourceRow":32,"fks":[[1330,335],[1331,336],[1332,337],[1333,338],[1334,339],[1335,340],[1336,341],[1337,342],[1338,343],[1339,344]]}],
+  [135,{"soldierIds":[246],"sourceRow":34,"fks":[[1350,355],[1351,356],[1352,357],[1353,358],[1354,359],[1355,360],[1356,361],[1357,362],[1358,363],[1359,364]]}],
+  [136,{"soldierIds":[247],"sourceRow":35,"fks":[[1360,365],[1361,366],[1362,367],[1363,368],[1364,369],[1365,370],[1366,371],[1367,372],[1368,373],[1369,374]]}],
+  [137,{"soldierIds":[248,5248],"sourceRow":36,"fks":[[1370,375],[1371,376],[1372,377],[1373,378],[1374,379],[1375,380],[1376,381],[1377,382],[1378,383],[1379,384]]}],
+  [138,{"soldierIds":[249],"sourceRow":37,"fks":[[1380,385],[1381,386],[1382,387],[1383,388],[1384,389],[1385,390],[1386,391],[1387,392],[1388,393],[1389,394]]}],
+  [139,{"soldierIds":[250],"sourceRow":38,"fks":[[1390,395],[1391,396],[1392,397],[1393,398],[1394,399],[1395,400],[1396,401],[1397,402],[1398,403],[1399,404]]}],
+  [140,{"soldierIds":[251],"sourceRow":39,"fks":[[1400,405],[1401,406],[1402,407],[1403,408],[1404,409],[1405,410],[1406,411],[1407,412],[1408,413],[1409,414]]}],
+  [207,{"soldierIds":[102],"sourceRow":46,"fks":[[2070,460],[2071,461],[2072,462],[2073,463],[2074,464],[2075,465],[2076,466],[2077,467],[2078,468],[2079,469]]}],
+  [208,{"soldierIds":[106],"sourceRow":47,"fks":[[2080,470],[2081,471],[2082,472],[2083,473],[2084,474],[2085,475],[2086,476],[2087,477],[2088,478],[2089,479]]}],
+  [214,{"soldierIds":[121,5121],"sourceRow":53,"fks":[[2140,530],[2141,531],[2142,532],[2143,533],[2144,534],[2145,535],[2146,536],[2147,537],[2148,538],[2149,539]]}],
+  [215,{"soldierIds":[105],"sourceRow":54,"fks":[[2150,540],[2151,541],[2152,542],[2153,543],[2154,544],[2155,545],[2156,546],[2157,547],[2158,548],[2159,549]]}],
+  [216,{"soldierIds":[112],"sourceRow":55,"fks":[[2160,550],[2161,551],[2162,552],[2163,553],[2164,554],[2165,555],[2166,556],[2167,557],[2168,558],[2169,559]]}],
+  [223,{"soldierIds":[115,5115],"sourceRow":62,"fks":[[2230,655],[2231,656],[2232,657],[2233,658],[2234,659],[2235,660],[2236,661],[2237,662],[2238,663],[2239,664]]}],
+  [224,{"soldierIds":[118,5118],"sourceRow":63,"fks":[[2240,665],[2241,666],[2242,667],[2243,668],[2244,669],[2245,670],[2246,671],[2247,672],[2248,673],[2249,674]]}],
+  [230,{"soldierIds":[128],"sourceRow":69,"fks":[[2300,725],[2301,726],[2302,727],[2303,728],[2304,729],[2305,730],[2306,731],[2307,732],[2308,733],[2309,734]]}],
+  [231,{"soldierIds":[129,5129],"sourceRow":70,"fks":[[2310,735],[2311,736],[2312,737],[2313,738],[2314,739],[2315,740],[2316,741],[2317,742],[2318,743],[2319,744]]}],
+  [233,{"soldierIds":[130,5130],"sourceRow":72,"fks":[[2330,755],[2331,756],[2332,757],[2333,758],[2334,759],[2335,760],[2336,761],[2337,762],[2338,763],[2339,764]]}],
+  [234,{"soldierIds":[131],"sourceRow":73,"fks":[[2340,765],[2341,766],[2342,767],[2343,768],[2344,769],[2345,770],[2346,771],[2347,772],[2348,773],[2349,774]]}],
+  [235,{"soldierIds":[132,5132],"sourceRow":74,"fks":[[2350,775],[2351,776],[2352,777],[2353,778],[2354,779],[2355,780],[2356,781],[2357,782],[2358,783],[2359,784]]}],
+  [236,{"soldierIds":[133],"sourceRow":75,"fks":[[2360,785],[2361,786],[2362,787],[2363,788],[2364,789],[2365,790],[2366,791],[2367,792],[2368,793],[2369,794]]}],
+  [237,{"soldierIds":[134],"sourceRow":76,"fks":[[2370,795],[2371,796],[2372,797],[2373,798],[2374,799],[2375,800],[2376,801],[2377,802],[2378,803],[2379,804]]}],
+  [238,{"soldierIds":[135],"sourceRow":77,"fks":[[2380,805],[2381,806],[2382,807],[2383,808],[2384,809],[2385,810],[2386,811],[2387,812],[2388,813],[2389,814]]}],
+  [307,{"soldierIds":[302],"sourceRow":85,"fks":[[3070,870],[3071,871],[3072,872],[3073,873],[3074,874],[3075,875],[3076,876],[3077,877],[3078,878],[3079,879]]}],
+  [308,{"soldierIds":[308,5308],"sourceRow":86,"fks":[[3080,880],[3081,881],[3082,882],[3083,883],[3084,884],[3085,885],[3086,886],[3087,887],[3088,888],[3089,889]]}],
+  [314,{"soldierIds":[311,5311],"sourceRow":92,"fks":[[3140,940],[3141,941],[3142,942],[3143,943],[3144,944],[3145,945],[3146,946],[3147,947],[3148,948],[3149,949]]}],
+  [315,{"soldierIds":[326,5326],"sourceRow":93,"fks":[[3150,950],[3151,951],[3152,952],[3153,953],[3154,954],[3155,955],[3156,956],[3157,957],[3158,958],[3159,959]]}],
+  [316,{"soldierIds":[314,5314],"sourceRow":94,"fks":[[3160,960],[3161,961],[3162,962],[3163,963],[3164,964],[3165,965],[3166,966],[3167,967],[3168,968],[3169,969]]}],
+  [323,{"soldierIds":[317],"sourceRow":101,"fks":[[3230,1065],[3231,1066],[3232,1067],[3233,1068],[3234,1069],[3235,1070],[3236,1071],[3237,1072],[3238,1073],[3239,1074]]}],
+  [324,{"soldierIds":[324,5324],"sourceRow":102,"fks":[[3240,1075],[3241,1076],[3242,1077],[3243,1078],[3244,1079],[3245,1080],[3246,1081],[3247,1082],[3248,1083],[3249,1084]]}],
+  [325,{"soldierIds":[320,5320],"sourceRow":103,"fks":[[3250,1085],[3251,1086],[3252,1087],[3253,1088],[3254,1089],[3255,1090],[3256,1091],[3257,1092],[3258,1093],[3259,1094]]}],
+  [331,{"soldierIds":[333],"sourceRow":109,"fks":[[3310,1145],[3311,1146],[3312,1147],[3313,1148],[3314,1149],[3315,1150],[3316,1151],[3317,1152],[3318,1153],[3319,1154]]}],
+  [332,{"soldierIds":[334],"sourceRow":110,"fks":[[3320,1155],[3321,1156],[3322,1157],[3323,1158],[3324,1159],[3325,1160],[3326,1161],[3327,1162],[3328,1163],[3329,1164]]}],
+  [333,{"soldierIds":[336],"sourceRow":111,"fks":[[3330,1165],[3331,1166],[3332,1167],[3333,1168],[3334,1169],[3335,1170],[3336,1171],[3337,1172],[3338,1173],[3339,1174]]}],
+  [335,{"soldierIds":[337],"sourceRow":113,"fks":[[3350,1185],[3351,1186],[3352,1187],[3353,1188],[3354,1189],[3355,1190],[3356,1191],[3357,1192],[3358,1193],[3359,1194]]}],
+  [336,{"soldierIds":[338],"sourceRow":114,"fks":[[3360,1195],[3361,1196],[3362,1197],[3363,1198],[3364,1199],[3365,1200],[3366,1201],[3367,1202],[3368,1203],[3369,1204]]}],
+  [337,{"soldierIds":[339],"sourceRow":115,"fks":[[3370,1205],[3371,1206],[3372,1207],[3373,1208],[3374,1209],[3375,1210],[3376,1211],[3377,1212],[3378,1213],[3379,1214]]}],
+  [338,{"soldierIds":[340],"sourceRow":116,"fks":[[3380,1215],[3381,1216],[3382,1217],[3383,1218],[3384,1219],[3385,1220],[3386,1221],[3387,1222],[3388,1223],[3389,1224]]}],
+  [339,{"soldierIds":[341],"sourceRow":117,"fks":[[3390,1225],[3391,1226],[3392,1227],[3393,1228],[3394,1229],[3395,1230],[3396,1231],[3397,1232],[3398,1233],[3399,1234]]}],
+  [408,{"soldierIds":[402,5402],"sourceRow":125,"fks":[[4080,1285],[4081,1286],[4082,1287],[4083,1288],[4084,1289],[4085,1290],[4086,1291],[4087,1292],[4088,1293],[4089,1294]]}],
+  [409,{"soldierIds":[502],"sourceRow":126,"fks":[[4090,1295],[4091,1296],[4092,1297],[4093,1298],[4094,1299],[4095,1300],[4096,1301],[4097,1302],[4098,1303],[4099,1304]]}],
+  [410,{"soldierIds":[510],"sourceRow":127,"fks":[[4100,1305],[4101,1306],[4102,1307],[4103,1308],[4104,1309],[4105,1310],[4106,1311],[4107,1312],[4108,1313],[4109,1314]]}],
+  [417,{"soldierIds":[410,5410],"sourceRow":134,"fks":[[4170,1370],[4171,1371],[4172,1372],[4173,1373],[4174,1374],[4175,1375],[4176,1376],[4177,1377],[4178,1378],[4179,1379]]}],
+  [418,{"soldierIds":[419,5419],"sourceRow":135,"fks":[[4180,1380],[4181,1381],[4182,1382],[4183,1383],[4184,1384],[4185,1385],[4186,1386],[4187,1387],[4188,1388],[4189,1389]]}],
+  [419,{"soldierIds":[504,5504],"sourceRow":136,"fks":[[4190,1390],[4191,1391],[4192,1392],[4193,1393],[4194,1394],[4195,1395],[4196,1396],[4197,1397],[4198,1398],[4199,1399]]}],
+  [427,{"soldierIds":[507,5507],"sourceRow":144,"fks":[[4270,1505],[4271,1506],[4272,1507],[4273,1508],[4274,1509],[4275,1510],[4276,1511],[4277,1512],[4278,1513],[4279,1514]]}],
+  [428,{"soldierIds":[403],"sourceRow":145,"fks":[[4280,1515],[4281,1516],[4282,1517],[4283,1518],[4284,1519],[4285,1520],[4286,1521],[4287,1522],[4288,1523],[4289,1524]]}],
+  [429,{"soldierIds":[413,5413],"sourceRow":146,"fks":[[4290,1525],[4291,1526],[4292,1527],[4293,1528],[4294,1529],[4295,1530],[4296,1531],[4297,1532],[4298,1533],[4299,1534]]}],
+  [435,{"soldierIds":[511,5511],"sourceRow":152,"fks":[[4350,1585],[4351,1586],[4352,1587],[4353,1588],[4354,1589],[4355,1590],[4356,1591],[4357,1592],[4358,1593],[4359,1594]]}],
+  [436,{"soldierIds":[420],"sourceRow":153,"fks":[[4360,1595],[4361,1596],[4362,1597],[4363,1598],[4364,1599],[4365,1600],[4366,1601],[4367,1602],[4368,1603],[4369,1604]]}],
+  [439,{"soldierIds":[512],"sourceRow":156,"fks":[[4390,1625],[4391,1626],[4392,1627],[4393,1628],[4394,1629],[4395,1630],[4396,1631],[4397,1632],[4398,1633],[4399,1634]]}],
+  [440,{"soldierIds":[422,5422],"sourceRow":157,"fks":[[4400,1635],[4401,1636],[4402,1637],[4403,1638],[4404,1639],[4405,1640],[4406,1641],[4407,1642],[4408,1643],[4409,1644]]}],
+  [441,{"soldierIds":[423,5423],"sourceRow":158,"fks":[[4410,1645],[4411,1646],[4412,1647],[4413,1648],[4414,1649],[4415,1650],[4416,1651],[4417,1652],[4418,1653],[4419,1654]]}],
+  [442,{"soldierIds":[513],"sourceRow":159,"fks":[[4420,1655],[4421,1656],[4422,1657],[4423,1658],[4424,1659],[4425,1660],[4426,1661],[4427,1662],[4428,1663],[4429,1664]]}],
+  [443,{"soldierIds":[514,5514],"sourceRow":160,"fks":[[4430,1665],[4431,1666],[4432,1667],[4433,1668],[4434,1669],[4435,1670],[4436,1671],[4437,1672],[4438,1673],[4439,1674]]}],
+  [444,{"soldierIds":[424],"sourceRow":161,"fks":[[4440,1675],[4441,1676],[4442,1677],[4443,1678],[4444,1679],[4445,1680],[4446,1681],[4447,1682],[4448,1683],[4449,1684]]}],
+  [445,{"soldierIds":[515],"sourceRow":162,"fks":[[4450,1685],[4451,1686],[4452,1687],[4453,1688],[4454,1689],[4455,1690],[4456,1691],[4457,1692],[4458,1693],[4459,1694]]}],
+  [446,{"soldierIds":[425],"sourceRow":163,"fks":[[4460,1695],[4461,1696],[4462,1697],[4463,1698],[4464,1699],[4465,1700],[4466,1701],[4467,1702],[4468,1703],[4469,1704]]}],
+  [447,{"soldierIds":[426],"sourceRow":164,"fks":[[4470,1705],[4471,1706],[4472,1707],[4473,1708],[4474,1709],[4475,1710],[4476,1711],[4477,1712],[4478,1713],[4479,1714]]}],
+  [448,{"soldierIds":[516],"sourceRow":165,"fks":[[4480,1715],[4481,1716],[4482,1717],[4483,1718],[4484,1719],[4485,1720],[4486,1721],[4487,1722],[4488,1723],[4489,1724]]}],
+  [449,{"soldierIds":[517],"sourceRow":166,"fks":[[4490,1725],[4491,1726],[4492,1727],[4493,1728],[4494,1729],[4495,1730],[4496,1731],[4497,1732],[4498,1733],[4499,1734]]}],
+]);
 const LABEL = 'COMMON_STAT';
 
 function assertKeys(value, expected, diagnostic) {
@@ -239,6 +308,10 @@ export function parseSpecificFollowupClassificationEvidence(bytes) {
 
 export function parseGrowthClassificationEvidence(bytes) {
   return parsePinnedClassificationEvidence(bytes, GROWTH_SHA256);
+}
+
+export function parseGrowthFollowupClassificationEvidence(bytes) {
+  return parsePinnedClassificationEvidence(bytes, GROWTH_FOLLOWUP_SHA256);
 }
 
 function parsePinnedClassificationEvidence(bytes, expectedSha256) {
@@ -412,12 +485,17 @@ export function validateTrainingTechClassificationGrowthPilot(owner, pilot, foll
   assert.deepEqual(owner.records.map(row => row?.techId), [...priorIds, ...ids], 'classification growth admission ordered IDs');
   validateTrainingTechClassificationSpecificFollowup({ ...owner, records: owner.records.slice(0, priorIds.length) },
     pilot, followup, crossArmy, residual, passive, passiveFollowup, specific, specificFollowup, soldiers);
+  validateGrowthRecords(owner.records.slice(priorIds.length), growth, soldiers, spRelations, GROWTH_EXPECTED, GROWTH_PATH);
+}
+
+function validateGrowthRecords(records, growth, soldiers, spRelations, expectedById, evidencePath) {
+  const ids = [...expectedById.keys()];
   assert.ok(Array.isArray(growth?.records), 'classification growth source records');
   assert.deepEqual(growth.records.map(row => row?.techId), ids, 'classification growth source ordered IDs');
   assert.ok(Array.isArray(soldiers?.records) && Array.isArray(spRelations?.records), 'classification growth target authority records');
-  for (const [index, record] of owner.records.slice(priorIds.length).entries()) {
+  for (const [index, record] of records.entries()) {
     const source = growth.records[index];
-    const expected = GROWTH_EXPECTED.get(record.techId);
+    const expected = expectedById.get(record.techId);
     assertKeys(record, ['techId', 'soldierIds', 'classification', 'provenance'], 'classification growth owner fields');
     assertKeys(source, ['techId', 'sourceRow', 'techType', 'soldierIds', 'label', 'levelRefs'], 'classification growth proof fields');
     assert.equal(source.techType, 2, 'classification growth proof TechType');
@@ -435,11 +513,24 @@ export function validateTrainingTechClassificationGrowthPilot(owner, pilot, foll
       const matches = spRelations.records.filter(relation => relation.spSoldierId === spId);
       assert.deepEqual(matches.map(relation => relation.normalSoldierId), [normalId], 'classification growth direct SP relation');
     }
-    assert.equal(record.provenance, `${GROWTH_PATH}#techId=${record.techId}`, 'classification growth source link');
+    assert.equal(record.provenance, `${evidencePath}#techId=${record.techId}`, 'classification growth source link');
     assert.ok(Array.isArray(source.levelRefs), 'classification growth ordered physical FK');
     for (const fk of source.levelRefs) assertKeys(fk, ['id', 'rawRow'], 'classification growth FK fields');
     assert.deepEqual(source.levelRefs.map(fk => [fk.id, fk.rawRow]), expected.fks, 'classification growth ordered physical FK');
   }
+}
+
+export function validateTrainingTechClassificationGrowthFollowup(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup,
+  specific, specificFollowup, growth, growthFollowup, soldiers, spRelations) {
+  assertKeys(owner, ['schemaVersion', 'scope', 'records'], 'classification owner fields');
+  assert.ok(Array.isArray(owner?.records), 'classification owner records');
+  const ids = [...GROWTH_FOLLOWUP_EXPECTED.keys()];
+  const priorCount = owner.records.length - ids.length;
+  validateTrainingTechClassificationGrowthPilot({ ...owner, records: owner.records.slice(0, priorCount) },
+    pilot, followup, crossArmy, residual, passive, passiveFollowup, specific, specificFollowup, growth, soldiers, spRelations);
+  const records = owner.records.slice(priorCount);
+  assert.deepEqual(records.map(row => row?.techId), ids, 'classification growth follow-up admission ordered IDs');
+  validateGrowthRecords(records, growthFollowup, soldiers, spRelations, GROWTH_FOLLOWUP_EXPECTED, GROWTH_FOLLOWUP_PATH);
 }
 
 function load(relativePath) {
@@ -459,7 +550,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const specificFollowup = parseSpecificFollowupClassificationEvidence(load(SPECIFIC_FOLLOWUP_PATH));
   const growth = parseGrowthClassificationEvidence(load(GROWTH_PATH));
   const spRelations = JSON.parse(load('canonical/sp-soldier-normal-relations.v1.json'));
-  validateTrainingTechClassificationGrowthPilot(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup,
-    specific, specificFollowup, growth, soldiers, spRelations);
-  console.log('TrainingTech classification admission validated (162 internal records)');
+  const growthFollowup = parseGrowthFollowupClassificationEvidence(load(GROWTH_FOLLOWUP_PATH));
+  validateTrainingTechClassificationGrowthFollowup(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup,
+    specific, specificFollowup, growth, growthFollowup, soldiers, spRelations);
+  console.log('TrainingTech classification admission validated (227 internal records)');
 }
