@@ -11,6 +11,16 @@ const EXPECTED_TECH_IDS = [201, 202, 203, 204, 209];
 const FOLLOWUP_PATH = 'evidence/source/configdata/soldier-training-tech-classification-lancer-stat-followup9.v1.json';
 const FOLLOWUP_SHA256 = '6f324f238b4c57f1f1571684fa32e566664531d152af88b158351fce209fc30b';
 const FOLLOWUP_TECH_IDS = [210, 211, 217, 218, 219, 220, 225, 226, 227];
+const CROSS_ARMY_PATH = 'evidence/source/configdata/soldier-training-tech-classification-cross-army-common-stat-pilot5.v1.json';
+const CROSS_ARMY_SHA256 = 'b6c9bd12c0d0b614f55d81585faadfc9474bd28a2b9d181f016023f337e073fd';
+const CROSS_ARMY_EXPECTED = new Map([
+  [101, [2]],
+  [303, [3]],
+  [412, [4, 5]],
+  [527, [6, 11]],
+  [602, [8, 9, 7]],
+]);
+const CROSS_ARMY_TECH_IDS = [...CROSS_ARMY_EXPECTED.keys()];
 const LABEL = 'COMMON_STAT';
 
 function assertKeys(value, expected, diagnostic) {
@@ -24,6 +34,10 @@ export function parseClassificationEvidence(bytes) {
 
 export function parseFollowupClassificationEvidence(bytes) {
   return parsePinnedClassificationEvidence(bytes, FOLLOWUP_SHA256);
+}
+
+export function parseCrossArmyClassificationEvidence(bytes) {
+  return parsePinnedClassificationEvidence(bytes, CROSS_ARMY_SHA256);
 }
 
 function parsePinnedClassificationEvidence(bytes, expectedSha256) {
@@ -45,7 +59,19 @@ export function validateTrainingTechClassificationCohorts(owner, pilot, followup
     followup, FOLLOWUP_TECH_IDS, FOLLOWUP_PATH);
 }
 
-function validateCohort(owner, evidence, ids, path) {
+export function validateTrainingTechClassificationAdmission(owner, pilot, followup, crossArmy) {
+  assertKeys(owner, ['schemaVersion', 'scope', 'records'], 'classification owner fields');
+  assert.ok(Array.isArray(owner?.records), 'classification owner records');
+  const historicalIds = [...EXPECTED_TECH_IDS, ...FOLLOWUP_TECH_IDS];
+  assert.deepEqual(owner.records.map(record => record?.techId), [...historicalIds, ...CROSS_ARMY_TECH_IDS],
+    'classification admission complete ordered IDs');
+  validateTrainingTechClassificationCohorts(
+    { ...owner, records: owner.records.slice(0, historicalIds.length) }, pilot, followup);
+  validateCohort({ ...owner, records: owner.records.slice(historicalIds.length) },
+    crossArmy, CROSS_ARMY_TECH_IDS, CROSS_ARMY_PATH, CROSS_ARMY_EXPECTED);
+}
+
+function validateCohort(owner, evidence, ids, path, expectedArmyById) {
   assertKeys(owner, ['schemaVersion', 'scope', 'records'], 'classification owner fields');
   assert.equal(owner.schemaVersion, 1, 'classification owner schema');
   assert.equal(owner.scope, 'INTERNAL_SOURCE_CLASSIFICATION_ONLY', 'classification owner scope');
@@ -61,7 +87,9 @@ function validateCohort(owner, evidence, ids, path) {
     assertKeys(record, ['techId', 'armyIds', 'classification', 'provenance'], 'classification record fields');
     assert.equal(source.techType, 1, 'classification proof TechType');
     assert.equal(source.label, LABEL, 'classification proof label');
-    assert.deepEqual(source.armyIds, [1], 'classification proof Army');
+    const expectedArmy = expectedArmyById === undefined ? [1] : expectedArmyById.get(record.techId);
+    assert.ok(Array.isArray(expectedArmy), 'classification proof Army admission');
+    assert.deepEqual(source.armyIds, expectedArmy, 'classification proof Army');
     assert.deepEqual(record.armyIds, source.armyIds, 'classification owner Army');
     assert.equal(record.classification, source.label, 'classification owner label');
     assert.equal(record.provenance, `${path}#techId=${record.techId}`, 'classification source link');
@@ -76,6 +104,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const owner = JSON.parse(load(OWNER_PATH));
   const pilot = parseClassificationEvidence(load(EVIDENCE_PATH));
   const followup = parseFollowupClassificationEvidence(load(FOLLOWUP_PATH));
-  validateTrainingTechClassificationCohorts(owner, pilot, followup);
-  console.log('TrainingTech classification admission validated (14 internal records)');
+  const crossArmy = parseCrossArmyClassificationEvidence(load(CROSS_ARMY_PATH));
+  validateTrainingTechClassificationAdmission(owner, pilot, followup, crossArmy);
+  console.log('TrainingTech classification admission validated (19 internal records)');
 }

@@ -3,12 +3,15 @@ import { readFileSync } from 'node:fs';
 import {
   parseClassificationEvidence,
   parseFollowupClassificationEvidence,
+  parseCrossArmyClassificationEvidence,
+  validateTrainingTechClassificationAdmission,
   validateTrainingTechClassificationCohorts,
   validateTrainingTechClassifications,
 } from './validate-soldier-training-tech-classifications.mjs';
 
 const load = path => readFileSync(new URL(`../${path}`, import.meta.url));
-const all = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const admitted = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const all = { ...admitted, records: admitted.records.slice(0, 14) };
 const owner = { ...all, records: all.records.slice(0, 5) };
 const proofBytes = load('evidence/source/configdata/soldier-training-tech-classification-lancer-stat-pilot5.v1.json');
 const proof = parseClassificationEvidence(proofBytes);
@@ -75,4 +78,39 @@ assert.throws(() => parseFollowupClassificationEvidence(Buffer.from(JSON.stringi
   /classification evidence digest/);
 assert.throws(() => parseFollowupClassificationEvidence(proofBytes), /classification evidence digest/);
 
-console.log('TrainingTech classification boundaries: 2 positive and 25 rejected fixtures');
+const crossArmyBytes = load('evidence/source/configdata/soldier-training-tech-classification-cross-army-common-stat-pilot5.v1.json');
+const crossArmy = parseCrossArmyClassificationEvidence(crossArmyBytes);
+assert.deepEqual(Buffer.from(JSON.stringify(crossArmy) + '\n'), crossArmyBytes);
+validateTrainingTechClassificationAdmission(admitted, proof, followup, crossArmy);
+
+const crossArmyBoundaryCases = [
+  [14, [3], 'swap to another admitted cohort'],
+  [16, [5, 4], 'reverse a two-Army cohort'],
+  [17, [6, 6], 'duplicate an Army'],
+  [18, [7, 8, 9], 'sort a three-Army cohort'],
+  [18, [8, 9, 11], 'foreign Army in a cohort'],
+];
+for (const [index, army, label] of crossArmyBoundaryCases) {
+  const alteredOwner = structuredClone(admitted);
+  alteredOwner.records[index].armyIds = army;
+  assert.throws(() => validateTrainingTechClassificationAdmission(alteredOwner, proof, followup, crossArmy),
+    /classification owner Army/, label);
+  const alteredSource = structuredClone(crossArmy);
+  alteredSource.records[index - 14].armyIds = army;
+  assert.throws(() => validateTrainingTechClassificationAdmission(alteredOwner, proof, followup, alteredSource),
+    /classification proof Army/, label);
+}
+const duplicateTech = structuredClone(admitted);
+duplicateTech.records[14].techId = duplicateTech.records[15].techId;
+assert.throws(() => validateTrainingTechClassificationAdmission(duplicateTech, proof, followup, crossArmy),
+  /classification admission complete ordered IDs/);
+const wrongProvenance = structuredClone(admitted);
+wrongProvenance.records[14].provenance = wrongProvenance.records[13].provenance;
+assert.throws(() => validateTrainingTechClassificationAdmission(wrongProvenance, proof, followup, crossArmy),
+  /classification source link/);
+const swappedLevels = structuredClone(crossArmy);
+swappedLevels.records[0].levelRefs.reverse();
+assert.throws(() => parseCrossArmyClassificationEvidence(Buffer.from(JSON.stringify(swappedLevels) + '\n')),
+  /classification evidence digest/);
+assert.throws(() => parseCrossArmyClassificationEvidence(followupBytes), /classification evidence digest/);
+console.log('TrainingTech classification boundaries: 3 positive and 39 rejected fixtures');
