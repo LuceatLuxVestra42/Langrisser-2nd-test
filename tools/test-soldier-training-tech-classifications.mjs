@@ -9,12 +9,15 @@ import {
   validateTrainingTechClassificationFullAdmission,
   parsePassiveClassificationEvidence,
   validateTrainingTechClassificationPassivePilot,
+  parsePassiveFollowupClassificationEvidence,
+  validateTrainingTechClassificationPassiveFollowup,
   validateTrainingTechClassificationCohorts,
   validateTrainingTechClassifications,
 } from './validate-soldier-training-tech-classifications.mjs';
 
 const load = path => readFileSync(new URL(`../${path}`, import.meta.url));
-const withPassive = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const withPassiveFollowup = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const withPassive = { ...withPassiveFollowup, records: withPassiveFollowup.records.slice(0, 89) };
 const full = { ...withPassive, records: withPassive.records.slice(0, 84) };
 const admitted = { ...full, records: full.records.slice(0, 19) };
 const all = { ...admitted, records: admitted.records.slice(0, 14) };
@@ -184,4 +187,29 @@ duplicateOwnerId.records[84].techId = duplicateOwnerId.records[83].techId;
 assert.throws(() => validateTrainingTechClassificationPassivePilot(duplicateOwnerId, proof, followup, crossArmy, residual, passive),
   /classification passive admission complete ordered IDs/);
 assert.throws(() => parsePassiveClassificationEvidence(residualBytes), /classification evidence digest/);
-console.log('TrainingTech classification boundaries: 5 positive and 61 rejected fixtures');
+const passiveFollowupBytes = load('evidence/source/configdata/soldier-training-tech-classification-common-passive-followup41.v1.json');
+const passiveFollowup = parsePassiveFollowupClassificationEvidence(passiveFollowupBytes);
+assert.deepEqual(Buffer.from(JSON.stringify(passiveFollowup) + '\n'), passiveFollowupBytes);
+validateTrainingTechClassificationPassiveFollowup(withPassiveFollowup, proof, followup, crossArmy, residual, passive, passiveFollowup);
+
+for (const [name, change, diagnostic] of [
+  ['wrong new TechType', rows => { rows[0].techType = 1; }, /classification proof TechType/],
+  ['wrong new class', rows => { rows[0].label = 'COMMON_STAT'; }, /classification proof label/],
+  ['wrong new Army', rows => { rows[0].armyIds = [999]; }, /classification proof Army/],
+  ['wrong physical Tech row', rows => { rows[0].sourceRow = rows[1].sourceRow; }, /classification passive physical Tech row/],
+  ['reordered new FK', rows => { rows[0].levelRefs.reverse(); }, /classification passive ordered physical FK/],
+  ['altered new FK locator', rows => { rows[0].levelRefs[0].rawRow++; }, /classification passive ordered physical FK/],
+  ['duplicate new FK', rows => { rows[0].levelRefs[1] = rows[0].levelRefs[0]; }, /classification passive ordered physical FK/],
+  ['prior pilot FK copied into new batch', rows => { rows[0].levelRefs[0] = passive.records[0].levelRefs[0]; }, /classification passive ordered physical FK/],
+]) {
+  const candidate = structuredClone(passiveFollowup);
+  change(candidate.records);
+  assert.throws(() => validateTrainingTechClassificationPassiveFollowup(
+    withPassiveFollowup, proof, followup, crossArmy, residual, passive, candidate), diagnostic, name);
+}
+const duplicateFromPilot = structuredClone(withPassiveFollowup);
+duplicateFromPilot.records[89].techId = duplicateFromPilot.records[84].techId;
+assert.throws(() => validateTrainingTechClassificationPassiveFollowup(
+  duplicateFromPilot, proof, followup, crossArmy, residual, passive, passiveFollowup), /classification passive followup complete ordered IDs/);
+assert.throws(() => parsePassiveFollowupClassificationEvidence(passiveBytes), /classification evidence digest/);
+console.log('TrainingTech classification boundaries: 6 positive and 71 rejected fixtures');

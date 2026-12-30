@@ -104,6 +104,54 @@ const PASSIVE_ORDERED_FKS = new Map([
   [425,[[4250,1485],[4251,1486],[4252,1487],[4253,1488],[4254,1489],[4255,1490],[4256,1491],[4257,1492],[4258,1493],[4259,1494]]],
   [528,[[5280,2020],[5281,2021],[5282,2022],[5283,2023],[5284,2024],[5285,2025],[5286,2026],[5287,2027],[5288,2028],[5289,2029]]],
 ]);
+const PASSIVE_FOLLOWUP_PATH = 'evidence/source/configdata/soldier-training-tech-classification-common-passive-followup41.v1.json';
+const PASSIVE_FOLLOWUP_SHA256 = 'fd1e8d50f6f64896d00120337e66fe8ae304406a8f503474c0f3244e90ff94e8';
+const PASSIVE_FOLLOWUP_IDS = [123,130,131,134,205,221,222,228,229,232,305,321,322,329,330,334,424,426,433,434,437,438,505,522,529,536,537,540,541,605,622,623,629,630,631,638,639,640,645,646,647];
+const PASSIVE_FOLLOWUP_ARMIES = new Map([[123,[2]],[130,[2]],[131,[2]],[134,[2]],[205,[1]],[221,[1]],[222,[1]],[228,[1]],[229,[1]],[232,[1]],[305,[3]],[321,[3]],[322,[3]],[329,[3]],[330,[3]],[334,[3]],[424,[4,5]],[426,[4]],[433,[5]],[434,[4]],[437,[5]],[438,[4]],[505,[6,11]],[522,[6,11]],[529,[6]],[536,[11]],[537,[6]],[540,[6]],[541,[11]],[605,[8]],[622,[9,7]],[623,[9,7]],[629,[8]],[630,[8,7]],[631,[9]],[638,[9]],[639,[7]],[640,[8]],[645,[7]],[646,[8]],[647,[9]]]);
+const PASSIVE_FOLLOWUP_SOURCE_ROWS = new Map([[123,22],[130,29],[131,30],[134,33],[205,44],[221,60],[222,61],[228,67],[229,68],[232,71],[305,83],[321,99],[322,100],[329,107],[330,108],[334,112],[424,141],[426,143],[433,150],[434,151],[437,154],[438,155],[505,172],[522,189],[529,196],[536,203],[537,204],[540,207],[541,208],[605,225],[622,242],[623,243],[629,249],[630,250],[631,251],[638,258],[639,259],[640,260],[645,265],[646,266],[647,267]]);
+const PASSIVE_FOLLOWUP_ORDERED_FKS = new Map([
+  [123,[[1230,235],[1231,236],[1232,237],[1233,238],[1234,239],[1235,240],[1236,241],[1237,242],[1238,243],[1239,244]]],
+  [130,[[1300,305],[1301,306],[1302,307],[1303,308],[1304,309],[1305,310],[1306,311],[1307,312],[1308,313],[1309,314]]],
+  [131,[[1310,315],[1311,316],[1312,317],[1313,318],[1314,319],[1315,320],[1316,321],[1317,322],[1318,323],[1319,324]]],
+  [134,[[1340,345],[1341,346],[1342,347],[1343,348],[1344,349],[1345,350],[1346,351],[1347,352],[1348,353],[1349,354]]],
+  [205,[[2050,445],[2051,446],[2052,447],[2053,448],[2054,449],[2055,450],[2056,451],[2057,452],[2058,453],[2059,454]]],
+  [221,[[2210,635],[2211,636],[2212,637],[2213,638],[2214,639],[2215,640],[2216,641],[2217,642],[2218,643],[2219,644]]],
+  [222,[[2220,645],[2221,646],[2222,647],[2223,648],[2224,649],[2225,650],[2226,651],[2227,652],[2228,653],[2229,654]]],
+  [228,[[2280,705],[2281,706],[2282,707],[2283,708],[2284,709],[2285,710],[2286,711],[2287,712],[2288,713],[2289,714]]],
+  [229,[[2290,715],[2291,716],[2292,717],[2293,718],[2294,719],[2295,720],[2296,721],[2297,722],[2298,723],[2299,724]]],
+  [232,[[2320,745],[2321,746],[2322,747],[2323,748],[2324,749],[2325,750],[2326,751],[2327,752],[2328,753],[2329,754]]],
+  [305,[[3050,855],[3051,856],[3052,857],[3053,858],[3054,859],[3055,860],[3056,861],[3057,862],[3058,863],[3059,864]]],
+  [321,[[3210,1045],[3211,1046],[3212,1047],[3213,1048],[3214,1049],[3215,1050],[3216,1051],[3217,1052],[3218,1053],[3219,1054]]],
+  [322,[[3220,1055],[3221,1056],[3222,1057],[3223,1058],[3224,1059],[3225,1060],[3226,1061],[3227,1062],[3228,1063],[3229,1064]]],
+  [329,[[3290,1125],[3291,1126],[3292,1127],[3293,1128],[3294,1129],[3295,1130],[3296,1131],[3297,1132],[3298,1133],[3299,1134]]],
+  [330,[[3300,1135],[3301,1136],[3302,1137],[3303,1138],[3304,1139],[3305,1140],[3306,1141],[3307,1142],[3308,1143],[3309,1144]]],
+  [334,[[3340,1175],[3341,1176],[3342,1177],[3343,1178],[3344,1179],[3345,1180],[3346,1181],[3347,1182],[3348,1183],[3349,1184]]],
+  [424,[[4240,1475],[4241,1476],[4242,1477],[4243,1478],[4244,1479],[4245,1480],[4246,1481],[4247,1482],[4248,1483],[4249,1484]]],
+  [426,[[4260,1495],[4261,1496],[4262,1497],[4263,1498],[4264,1499],[4265,1500],[4266,1501],[4267,1502],[4268,1503],[4269,1504]]],
+  [433,[[4330,1565],[4331,1566],[4332,1567],[4333,1568],[4334,1569],[4335,1570],[4336,1571],[4337,1572],[4338,1573],[4339,1574]]],
+  [434,[[4340,1575],[4341,1576],[4342,1577],[4343,1578],[4344,1579],[4345,1580],[4346,1581],[4347,1582],[4348,1583],[4349,1584]]],
+  [437,[[4370,1605],[4371,1606],[4372,1607],[4373,1608],[4374,1609],[4375,1610],[4376,1611],[4377,1612],[4378,1613],[4379,1614]]],
+  [438,[[4380,1615],[4381,1616],[4382,1617],[4383,1618],[4384,1619],[4385,1620],[4386,1621],[4387,1622],[4388,1623],[4389,1624]]],
+  [505,[[5050,1775],[5051,1776],[5052,1777],[5053,1778],[5054,1779],[5055,1780],[5056,1781],[5057,1782],[5058,1783],[5059,1784]]],
+  [522,[[5220,1930],[5221,1931],[5222,1932],[5223,1933],[5224,1934],[5225,1935],[5226,1936],[5227,1937],[5228,1938],[5229,1939]]],
+  [529,[[5290,2030],[5291,2031],[5292,2032],[5293,2033],[5294,2034],[5295,2035],[5296,2036],[5297,2037],[5298,2038],[5299,2039]]],
+  [536,[[5360,2100],[5361,2101],[5362,2102],[5363,2103],[5364,2104],[5365,2105],[5366,2106],[5367,2107],[5368,2108],[5369,2109]]],
+  [537,[[5370,2110],[5371,2111],[5372,2112],[5373,2113],[5374,2114],[5375,2115],[5376,2116],[5377,2117],[5378,2118],[5379,2119]]],
+  [540,[[5400,2140],[5401,2141],[5402,2142],[5403,2143],[5404,2144],[5405,2145],[5406,2146],[5407,2147],[5408,2148],[5409,2149]]],
+  [541,[[5410,2150],[5411,2151],[5412,2152],[5413,2153],[5414,2154],[5415,2155],[5416,2156],[5417,2157],[5418,2158],[5419,2159]]],
+  [605,[[6050,2310],[6051,2311],[6052,2312],[6053,2313],[6054,2314],[6055,2315],[6056,2316],[6057,2317],[6058,2318],[6059,2319]]],
+  [622,[[6220,2465],[6221,2466],[6222,2467],[6223,2468],[6224,2469],[6225,2470],[6226,2471],[6227,2472],[6228,2473],[6229,2474]]],
+  [623,[[6230,2475],[6231,2476],[6232,2477],[6233,2478],[6234,2479],[6235,2480],[6236,2481],[6237,2482],[6238,2483],[6239,2484]]],
+  [629,[[6290,2565],[6291,2566],[6292,2567],[6293,2568],[6294,2569],[6295,2570],[6296,2571],[6297,2572],[6298,2573],[6299,2574]]],
+  [630,[[6300,2575],[6301,2576],[6302,2577],[6303,2578],[6304,2579],[6305,2580],[6306,2581],[6307,2582],[6308,2583],[6309,2584]]],
+  [631,[[6310,2585],[6311,2586],[6312,2587],[6313,2588],[6314,2589],[6315,2590],[6316,2591],[6317,2592],[6318,2593],[6319,2594]]],
+  [638,[[6380,2655],[6381,2656],[6382,2657],[6383,2658],[6384,2659],[6385,2660],[6386,2661],[6387,2662],[6388,2663],[6389,2664]]],
+  [639,[[6390,2665],[6391,2666],[6392,2667],[6393,2668],[6394,2669],[6395,2670],[6396,2671],[6397,2672],[6398,2673],[6399,2674]]],
+  [640,[[6400,2675],[6401,2676],[6402,2677],[6403,2678],[6404,2679],[6405,2680],[6406,2681],[6407,2682],[6408,2683],[6409,2684]]],
+  [645,[[6450,2725],[6451,2726],[6452,2727],[6453,2728],[6454,2729],[6455,2730],[6456,2731],[6457,2732],[6458,2733],[6459,2734]]],
+  [646,[[6460,2735],[6461,2736],[6462,2737],[6463,2738],[6464,2739],[6465,2740],[6466,2741],[6467,2742],[6468,2743],[6469,2744]]],
+  [647,[[6470,2745],[6471,2746],[6472,2747],[6473,2748],[6474,2749],[6475,2750],[6476,2751],[6477,2752],[6478,2753],[6479,2754]]],
+]);
 const LABEL = 'COMMON_STAT';
 
 function assertKeys(value, expected, diagnostic) {
@@ -129,6 +177,10 @@ export function parseResidualClassificationEvidence(bytes) {
 
 export function parsePassiveClassificationEvidence(bytes) {
   return parsePinnedClassificationEvidence(bytes, PASSIVE_SHA256);
+}
+
+export function parsePassiveFollowupClassificationEvidence(bytes) {
+  return parsePinnedClassificationEvidence(bytes, PASSIVE_FOLLOWUP_SHA256);
 }
 
 function parsePinnedClassificationEvidence(bytes, expectedSha256) {
@@ -184,15 +236,32 @@ export function validateTrainingTechClassificationPassivePilot(owner, pilot, fol
     { ...owner, records: owner.records.slice(0, priorIds.length) }, pilot, followup, crossArmy, residual);
   validateCohort({ ...owner, records: owner.records.slice(priorIds.length) },
     passive, PASSIVE_IDS, PASSIVE_PATH, PASSIVE_EXPECTED_ARMIES, PASSIVE_CLASS, 3);
-  for (const record of passive.records) {
+  validatePassivePhysicalReferences(passive.records, PASSIVE_SOURCE_ROWS, PASSIVE_ORDERED_FKS);
+}
+
+export function validateTrainingTechClassificationPassiveFollowup(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup) {
+  assertKeys(owner, ['schemaVersion', 'scope', 'records'], 'classification owner fields');
+  assert.ok(Array.isArray(owner?.records), 'classification owner records');
+  const priorIds = [...EXPECTED_TECH_IDS, ...FOLLOWUP_TECH_IDS, ...CROSS_ARMY_TECH_IDS, ...RESIDUAL_TECH_IDS, ...PASSIVE_IDS];
+  assert.deepEqual(owner.records.map(record => record?.techId), [...priorIds, ...PASSIVE_FOLLOWUP_IDS],
+    'classification passive followup complete ordered IDs');
+  validateTrainingTechClassificationPassivePilot(
+    { ...owner, records: owner.records.slice(0, priorIds.length) }, pilot, followup, crossArmy, residual, passive);
+  validateCohort({ ...owner, records: owner.records.slice(priorIds.length) },
+    passiveFollowup, PASSIVE_FOLLOWUP_IDS, PASSIVE_FOLLOWUP_PATH, PASSIVE_FOLLOWUP_ARMIES, PASSIVE_CLASS, 3);
+  validatePassivePhysicalReferences(passiveFollowup.records, PASSIVE_FOLLOWUP_SOURCE_ROWS, PASSIVE_FOLLOWUP_ORDERED_FKS);
+}
+
+function validatePassivePhysicalReferences(records, physicalRows, orderedFks) {
+  for (const record of records) {
     assertKeys(record, ['techId', 'sourceRow', 'techType', 'armyIds', 'label', 'levelRefs'],
       'classification passive proof fields');
-    assert.equal(record.sourceRow, PASSIVE_SOURCE_ROWS.get(record.techId), 'classification passive physical Tech row');
+    assert.equal(record.sourceRow, physicalRows.get(record.techId), 'classification passive physical Tech row');
     assert.ok(Array.isArray(record.levelRefs), 'classification passive ordered physical FK');
     for (const fk of record.levelRefs) {
       assertKeys(fk, ['id', 'rawRow'], 'classification passive FK fields');
     }
-    assert.deepEqual(record.levelRefs.map(fk => [fk.id, fk.rawRow]), PASSIVE_ORDERED_FKS.get(record.techId),
+    assert.deepEqual(record.levelRefs.map(fk => [fk.id, fk.rawRow]), orderedFks.get(record.techId),
       'classification passive ordered physical FK');
   }
 }
@@ -233,6 +302,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const crossArmy = parseCrossArmyClassificationEvidence(load(CROSS_ARMY_PATH));
   const residual = parseResidualClassificationEvidence(load(RESIDUAL_PATH));
   const passive = parsePassiveClassificationEvidence(load(PASSIVE_PATH));
-  validateTrainingTechClassificationPassivePilot(owner, pilot, followup, crossArmy, residual, passive);
-  console.log('TrainingTech classification admission validated (89 internal records)');
+  const passiveFollowup = parsePassiveFollowupClassificationEvidence(load(PASSIVE_FOLLOWUP_PATH));
+  validateTrainingTechClassificationPassiveFollowup(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup);
+  console.log('TrainingTech classification admission validated (130 internal records)');
 }
