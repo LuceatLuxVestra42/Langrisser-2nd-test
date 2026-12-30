@@ -162,6 +162,32 @@ const SPECIFIC_EXPECTED = new Map([
   [406,{"soldierIds":[501],"sourceRow":123,"fks":[[4060,1275],[4061,1276],[4062,1277],[4063,1278],[4064,1279]]}],
   [513,{"soldierIds":[1100],"sourceRow":180,"fks":[[5130,1845],[5131,1846],[5132,1847],[5133,1848],[5134,1849]]}],
 ]);
+const SPECIFIC_FOLLOWUP_PATH = 'evidence/source/configdata/soldier-training-tech-classification-soldier-specific-followup22.v1.json';
+const SPECIFIC_FOLLOWUP_SHA256 = 'adcc3a3e22b2a3f5f569b7e88c67c18380d7d401f148ad4060947d58672948a9';
+const SPECIFIC_FOLLOWUP_EXPECTED = new Map([
+  [112,{"soldierIds":[234],"sourceRow":11,"fks":[[1120,105],[1121,106],[1122,107],[1123,108],[1124,109]]}],
+  [113,{"soldierIds":[213],"sourceRow":12,"fks":[[1130,110],[1131,111],[1132,112],[1133,113],[1134,114]]}],
+  [114,{"soldierIds":[228],"sourceRow":13,"fks":[[1140,115],[1141,116],[1142,117],[1143,118],[1144,119]]}],
+  [212,{"soldierIds":[103],"sourceRow":51,"fks":[[2120,520],[2121,521],[2122,522],[2123,523],[2124,524]]}],
+  [213,{"soldierIds":[104],"sourceRow":52,"fks":[[2130,525],[2131,526],[2132,527],[2133,528],[2134,529]]}],
+  [312,{"soldierIds":[304],"sourceRow":90,"fks":[[3120,930],[3121,931],[3122,932],[3123,933],[3124,934]]}],
+  [313,{"soldierIds":[323],"sourceRow":91,"fks":[[3130,935],[3131,936],[3132,937],[3133,938],[3134,939]]}],
+  [407,{"soldierIds":[401],"sourceRow":124,"fks":[[4070,1280],[4071,1281],[4072,1282],[4073,1283],[4074,1284]]}],
+  [414,{"soldierIds":[407],"sourceRow":131,"fks":[[4140,1355],[4141,1356],[4142,1357],[4143,1358],[4144,1359]]}],
+  [415,{"soldierIds":[416],"sourceRow":132,"fks":[[4150,1360],[4151,1361],[4152,1362],[4153,1363],[4154,1364]]}],
+  [416,{"soldierIds":[503],"sourceRow":133,"fks":[[4160,1365],[4161,1366],[4162,1367],[4163,1368],[4164,1369]]}],
+  [506,{"soldierIds":[601],"sourceRow":173,"fks":[[5060,1785],[5061,1786],[5062,1787],[5063,1788],[5064,1789]]}],
+  [511,{"soldierIds":[604],"sourceRow":178,"fks":[[5110,1835],[5111,1836],[5112,1837],[5113,1838],[5114,1839]]}],
+  [512,{"soldierIds":[603],"sourceRow":179,"fks":[[5120,1840],[5121,1841],[5122,1842],[5123,1843],[5124,1844]]}],
+  [519,{"soldierIds":[1108],"sourceRow":186,"fks":[[5190,1910],[5191,1911],[5192,1912],[5193,1913],[5194,1914]]}],
+  [520,{"soldierIds":[628],"sourceRow":187,"fks":[[5200,1915],[5201,1916],[5202,1917],[5203,1918],[5204,1919]]}],
+  [606,{"soldierIds":[801],"sourceRow":226,"fks":[[6060,2320],[6061,2321],[6062,2322],[6063,2323],[6064,2324]]}],
+  [612,{"soldierIds":[1012],"sourceRow":232,"fks":[[6120,2380],[6121,2381],[6122,2382],[6123,2383],[6124,2384]]}],
+  [613,{"soldierIds":[808],"sourceRow":233,"fks":[[6130,2385],[6131,2386],[6132,2387],[6133,2388],[6134,2389]]}],
+  [614,{"soldierIds":[1003],"sourceRow":234,"fks":[[6140,2390],[6141,2391],[6142,2392],[6143,2393],[6144,2394]]}],
+  [620,{"soldierIds":[618],"sourceRow":240,"fks":[[6200,2455],[6201,2456],[6202,2457],[6203,2458],[6204,2459]]}],
+  [621,{"soldierIds":[619],"sourceRow":241,"fks":[[6210,2460],[6211,2461],[6212,2462],[6213,2463],[6214,2464]]}],
+]);
 const LABEL = 'COMMON_STAT';
 
 function assertKeys(value, expected, diagnostic) {
@@ -195,6 +221,10 @@ export function parsePassiveFollowupClassificationEvidence(bytes) {
 
 export function parseSpecificClassificationEvidence(bytes) {
   return parsePinnedClassificationEvidence(bytes, SPECIFIC_SHA256);
+}
+
+export function parseSpecificFollowupClassificationEvidence(bytes) {
+  return parsePinnedClassificationEvidence(bytes, SPECIFIC_FOLLOWUP_SHA256);
 }
 
 function parsePinnedClassificationEvidence(bytes, expectedSha256) {
@@ -315,12 +345,30 @@ export function validateTrainingTechClassificationSpecificPilot(owner, pilot, fo
   assert.deepEqual(owner.records.map(row => row?.techId), [...priorIds, ...ids], 'classification specific admission ordered IDs');
   validateTrainingTechClassificationPassiveFollowup({ ...owner, records: owner.records.slice(0, priorIds.length) },
     pilot, followup, crossArmy, residual, passive, passiveFollowup);
+  validateSpecificRecords(owner.records.slice(priorIds.length), specific, soldiers, SPECIFIC_EXPECTED, SPECIFIC_PATH);
+}
+
+export function validateTrainingTechClassificationSpecificFollowup(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup,
+  specific, specificFollowup, soldiers) {
+  assertKeys(owner, ['schemaVersion', 'scope', 'records'], 'classification owner fields');
+  assert.ok(Array.isArray(owner?.records), 'classification owner records');
+  const priorIds = [...EXPECTED_TECH_IDS, ...FOLLOWUP_TECH_IDS, ...CROSS_ARMY_TECH_IDS, ...RESIDUAL_TECH_IDS,
+    ...PASSIVE_IDS, ...PASSIVE_FOLLOWUP_IDS, ...SPECIFIC_EXPECTED.keys()];
+  const additionalIds = [...SPECIFIC_FOLLOWUP_EXPECTED.keys()];
+  assert.deepEqual(owner.records.map(row => row?.techId), [...priorIds, ...additionalIds], 'classification specific followup admission ordered IDs');
+  validateTrainingTechClassificationSpecificPilot({ ...owner, records: owner.records.slice(0, priorIds.length) },
+    pilot, followup, crossArmy, residual, passive, passiveFollowup, specific, soldiers);
+  validateSpecificRecords(owner.records.slice(priorIds.length), specificFollowup, soldiers, SPECIFIC_FOLLOWUP_EXPECTED, SPECIFIC_FOLLOWUP_PATH);
+}
+
+function validateSpecificRecords(records, specific, soldiers, expectedById, path) {
+  const ids = [...expectedById.keys()];
   assert.ok(Array.isArray(specific?.records), 'classification specific source records');
   assert.deepEqual(specific.records.map(row => row?.techId), ids, 'classification specific source ordered IDs');
   assert.ok(Array.isArray(soldiers?.records), 'classification specific Soldier authority records');
-  for (const [index, record] of owner.records.slice(priorIds.length).entries()) {
+  for (const [index, record] of records.entries()) {
     const source = specific.records[index];
-    const expected = SPECIFIC_EXPECTED.get(record.techId);
+    const expected = expectedById.get(record.techId);
     assertKeys(record, ['techId', 'soldierIds', 'classification', 'provenance'], 'classification specific owner fields');
     assertKeys(source, ['techId', 'sourceRow', 'techType', 'soldierIds', 'label', 'levelRefs'], 'classification specific proof fields');
     assert.equal(source.techType, 2, 'classification specific proof TechType');
@@ -333,7 +381,7 @@ export function validateTrainingTechClassificationSpecificPilot(owner, pilot, fo
       assert.equal(soldiers.records.filter(row => row.entity === 'Soldier' && row.variant === 'NORMAL' && row.id === soldierId).length,
         1, 'classification specific unique NORMAL Soldier authority');
     }
-    assert.equal(record.provenance, `${SPECIFIC_PATH}#techId=${record.techId}`, 'classification specific source link');
+    assert.equal(record.provenance, `${path}#techId=${record.techId}`, 'classification specific source link');
     assert.ok(Array.isArray(source.levelRefs), 'classification specific ordered physical FK');
     for (const fk of source.levelRefs) assertKeys(fk, ['id', 'rawRow'], 'classification specific FK fields');
     assert.deepEqual(source.levelRefs.map(fk => [fk.id, fk.rawRow]), expected.fks, 'classification specific ordered physical FK');
@@ -354,6 +402,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const passiveFollowup = parsePassiveFollowupClassificationEvidence(load(PASSIVE_FOLLOWUP_PATH));
   const specific = parseSpecificClassificationEvidence(load(SPECIFIC_PATH));
   const soldiers = JSON.parse(load('canonical/soldiers.v1.json'));
-  validateTrainingTechClassificationSpecificPilot(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup, specific, soldiers);
-  console.log('TrainingTech classification admission validated (135 internal records)');
+  const specificFollowup = parseSpecificFollowupClassificationEvidence(load(SPECIFIC_FOLLOWUP_PATH));
+  validateTrainingTechClassificationSpecificFollowup(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup,
+    specific, specificFollowup, soldiers);
+  console.log('TrainingTech classification admission validated (157 internal records)');
 }
