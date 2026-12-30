@@ -121,9 +121,31 @@ async function testBasicSourceAssets() {
     'basic first65 source identity for 22');
   await reject('first65 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = next; }) },
     'basic first65 source public exposure for 22');
+  const second = 'docs/decisions/hero-basic-portrait-source-asset-second65.v1.json';
+  const secondPng = 'assets/portraits/hero-118.png';
+  const secondBytes = await readFile(join(repo, secondPng));
+  for (const [label, change] of [
+    ['wrong order', d => d.records.reverse()],
+    ['overlap with prior batch', d => { d.records[0].heroId = 22; }],
+    ['held alternate', d => { d.records[0].heroId = 17; }],
+  ]) {
+    await reject('second65 ' + label, { [second]: encode(second, change) }, 'basic second65 source ID order');
+  }
+  await reject('second65 publication flag', { [second]: encode(second, d => { d.publicBuildEligible = true; }) },
+    'basic second65 source publication boundary');
+  await reject('second65 raw locator', { [second]: encode(second, d => { d.records[0].heroInfoIndex++; }) },
+    'basic second65 source decision SHA-256');
+  await reject('second65 missing PNG', { [secondPng]: () => null }, 'basic source portrait inventory');
+  const corruptSecond = Buffer.from(secondBytes);
+  corruptSecond[corruptSecond.length - 1] ^= 1;
+  await reject('second65 substituted bytes', { [secondPng]: () => corruptSecond }, 'basic PNG byte identity for 118');
+  await reject('second65 wrong identity', { [identities]: encode(identities, d => { d.records.find(r => r.heroId === 118).provenance = 'wrong'; }) },
+    'basic second65 source identity for 118');
+  await reject('second65 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = secondPng; }) },
+    'basic second65 source public exposure for 118');
   const clean = run();
   success(clean);
-  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits/);
+  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits/);
 }
 
 try {
