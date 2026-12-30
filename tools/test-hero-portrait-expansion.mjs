@@ -336,6 +336,35 @@ async function testBasicSourceAssets() {
   await reject('external2 missing PNG', { [externalFinalPng]: () => null }, 'basic source portrait inventory');
   await reject('external2 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = externalFinalPng; }) },
     'basic external2 source public exposure for 66');
+  const sp = 'docs/decisions/hero-sp-portrait-source-asset-admission.v1.json';
+  const sp1 = 'assets/portraits/sp/hero-1.webp';
+  const sp3 = 'assets/portraits/sp/hero-3.webp';
+  const spImage = await readFile(join(repo, sp1));
+  const spOther = await readFile(join(repo, sp3));
+  const basicOne = await readFile(join(repo, 'assets/portraits/hero-1.png'));
+  for (const [label, change, reason] of [
+    ['wrong order', d => d.records.reverse(), 'SP source ordered IDs'],
+    ['duplicate ID', d => { d.records[1].heroId = 1; }, 'SP source ordered IDs'],
+    ['physical SP row', d => { d.records[0].spHeroRow++; }, 'SP source physical join for 1'],
+    ['foreign CharImage', d => { d.records[0].charImageId = d.records[1].charImageId; }, 'SP source physical join for 1'],
+    ['physical CharImage row', d => { d.records[0].charImageRow++; }, 'SP source physical join for 1'],
+    ['wrong Spine', d => { d.records[0].spine = d.records[1].spine; }, 'SP source physical join for 1'],
+    ['wrong renderer pose', d => { d.records[0].pose.time = 1; }, 'SP source physical join for 1'],
+    ['duplicate asset path', d => { d.records[0].target = sp3; }, 'SP source exact paths for 1'],
+    ['literal case change', d => { d.records[0].target = sp1.toUpperCase(); }, 'SP source exact paths for 1'],
+    ['traversal', d => { d.records[0].target = '../hero-1.webp'; }, 'SP source exact paths for 1'],
+    ['public approval', d => { d.publicBuildEligible = true; }, 'SP source publication boundary'],
+    ['receipt alpha change', d => { d.records[0].source.alphaExtrema = [255, 255]; }, 'SP source decision SHA-256'],
+    ['coordinated foreign metadata', d => { d.records[0].source.sha256 = d.records[1].source.sha256; }, 'SP source decision SHA-256'],
+  ]) await reject('SP ' + label, { [sp]: encode(sp, change) }, reason);
+  await reject('SP absent WebP', { [sp1]: () => null }, 'SP source portrait inventory');
+  await reject('SP additional WebP', { 'assets/portraits/sp/hero-999999.webp': () => spImage }, 'SP source portrait inventory');
+  await reject('SP PNG substitution', { [sp1]: () => basicOne }, 'SP source WebP header for 1');
+  await reject('SP other native WebP substitution', { [sp1]: () => spOther }, 'SP source WebP exact bytes for 1');
+  const changedSpImage = Buffer.from(spImage);
+  changedSpImage[changedSpImage.length - 1] ^= 1;
+  await reject('SP byte mutation', { [sp1]: () => changedSpImage }, 'SP source WebP exact bytes for 1');
+  await reject('SP generated index leakage', { [index]: encode(index, d => { d.heroes[0].spPortrait = sp1; }) }, 'SP source public reference');
   const clean = run();
   success(clean);
   assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits; 5 external-dependency source-only portraits; 2 final external-dependency source-only portraits/);
