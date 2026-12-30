@@ -188,6 +188,16 @@ const SPECIFIC_FOLLOWUP_EXPECTED = new Map([
   [620,{"soldierIds":[618],"sourceRow":240,"fks":[[6200,2455],[6201,2456],[6202,2457],[6203,2458],[6204,2459]]}],
   [621,{"soldierIds":[619],"sourceRow":241,"fks":[[6210,2460],[6211,2461],[6212,2462],[6213,2463],[6214,2464]]}],
 ]);
+const GROWTH_PATH = 'evidence/source/configdata/soldier-training-tech-classification-soldier-growth-pilot5.v1.json';
+const GROWTH_SHA256 = 'ba83f709222c37efa2ecb4753de0a4cdaf0f1db0cbb14ef91a118f7e13b92cf2';
+const GROWTH_CLASS = 'SOLDIER_GROWTH';
+const GROWTH_EXPECTED = new Map([
+  [107,{"soldierIds":[202],"sourceRow":6,"fks":[[1070,45],[1071,46],[1072,47],[1073,48],[1074,49],[1075,50],[1076,51],[1077,52],[1078,53],[1079,54]]}],
+  [108,{"soldierIds":[210,5210],"sourceRow":7,"fks":[[1080,55],[1081,56],[1082,57],[1083,58],[1084,59],[1085,60],[1086,61],[1087,62],[1088,63],[1089,64]]}],
+  [115,{"soldierIds":[237,5237],"sourceRow":14,"fks":[[1150,120],[1151,121],[1152,122],[1153,123],[1154,124],[1155,125],[1156,126],[1157,127],[1158,128],[1159,129]]}],
+  [124,{"soldierIds":[219],"sourceRow":23,"fks":[[1240,245],[1241,246],[1242,247],[1243,248],[1244,249],[1245,250],[1246,251],[1247,252],[1248,253],[1249,254]]}],
+  [609,{"soldierIds":[812,5812],"sourceRow":229,"fks":[[6090,2345],[6091,2346],[6092,2347],[6093,2348],[6094,2349],[6095,2350],[6096,2351],[6097,2352],[6098,2353],[6099,2354]]}],
+]);
 const LABEL = 'COMMON_STAT';
 
 function assertKeys(value, expected, diagnostic) {
@@ -225,6 +235,10 @@ export function parseSpecificClassificationEvidence(bytes) {
 
 export function parseSpecificFollowupClassificationEvidence(bytes) {
   return parsePinnedClassificationEvidence(bytes, SPECIFIC_FOLLOWUP_SHA256);
+}
+
+export function parseGrowthClassificationEvidence(bytes) {
+  return parsePinnedClassificationEvidence(bytes, GROWTH_SHA256);
 }
 
 function parsePinnedClassificationEvidence(bytes, expectedSha256) {
@@ -388,6 +402,46 @@ function validateSpecificRecords(records, specific, soldiers, expectedById, path
   }
 }
 
+export function validateTrainingTechClassificationGrowthPilot(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup,
+  specific, specificFollowup, growth, soldiers, spRelations) {
+  assertKeys(owner, ['schemaVersion', 'scope', 'records'], 'classification owner fields');
+  assert.ok(Array.isArray(owner?.records), 'classification owner records');
+  const priorIds = [...EXPECTED_TECH_IDS, ...FOLLOWUP_TECH_IDS, ...CROSS_ARMY_TECH_IDS, ...RESIDUAL_TECH_IDS,
+    ...PASSIVE_IDS, ...PASSIVE_FOLLOWUP_IDS, ...SPECIFIC_EXPECTED.keys(), ...SPECIFIC_FOLLOWUP_EXPECTED.keys()];
+  const ids = [...GROWTH_EXPECTED.keys()];
+  assert.deepEqual(owner.records.map(row => row?.techId), [...priorIds, ...ids], 'classification growth admission ordered IDs');
+  validateTrainingTechClassificationSpecificFollowup({ ...owner, records: owner.records.slice(0, priorIds.length) },
+    pilot, followup, crossArmy, residual, passive, passiveFollowup, specific, specificFollowup, soldiers);
+  assert.ok(Array.isArray(growth?.records), 'classification growth source records');
+  assert.deepEqual(growth.records.map(row => row?.techId), ids, 'classification growth source ordered IDs');
+  assert.ok(Array.isArray(soldiers?.records) && Array.isArray(spRelations?.records), 'classification growth target authority records');
+  for (const [index, record] of owner.records.slice(priorIds.length).entries()) {
+    const source = growth.records[index];
+    const expected = GROWTH_EXPECTED.get(record.techId);
+    assertKeys(record, ['techId', 'soldierIds', 'classification', 'provenance'], 'classification growth owner fields');
+    assertKeys(source, ['techId', 'sourceRow', 'techType', 'soldierIds', 'label', 'levelRefs'], 'classification growth proof fields');
+    assert.equal(source.techType, 2, 'classification growth proof TechType');
+    assert.equal(source.label, GROWTH_CLASS, 'classification growth proof label');
+    assert.equal(record.classification, GROWTH_CLASS, 'classification growth owner label');
+    assert.equal(source.sourceRow, expected.sourceRow, 'classification growth physical Tech row');
+    assert.deepEqual(source.soldierIds, expected.soldierIds, 'classification growth source Soldier order');
+    assert.deepEqual(record.soldierIds, source.soldierIds, 'classification growth owner Soldier order');
+    const [normalId, ...spIds] = record.soldierIds;
+    assert.equal(soldiers.records.filter(s => s.entity === 'Soldier' && s.variant === 'NORMAL' && s.id === normalId).length,
+      1, 'classification growth unique NORMAL Soldier authority');
+    for (const spId of spIds) {
+      assert.equal(soldiers.records.filter(s => s.entity === 'Soldier' && s.variant === 'SP' && s.id === spId).length,
+        1, 'classification growth unique SP Soldier authority');
+      const matches = spRelations.records.filter(relation => relation.spSoldierId === spId);
+      assert.deepEqual(matches.map(relation => relation.normalSoldierId), [normalId], 'classification growth direct SP relation');
+    }
+    assert.equal(record.provenance, `${GROWTH_PATH}#techId=${record.techId}`, 'classification growth source link');
+    assert.ok(Array.isArray(source.levelRefs), 'classification growth ordered physical FK');
+    for (const fk of source.levelRefs) assertKeys(fk, ['id', 'rawRow'], 'classification growth FK fields');
+    assert.deepEqual(source.levelRefs.map(fk => [fk.id, fk.rawRow]), expected.fks, 'classification growth ordered physical FK');
+  }
+}
+
 function load(relativePath) {
   return readFileSync(new URL(`../${relativePath}`, import.meta.url));
 }
@@ -403,7 +457,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const specific = parseSpecificClassificationEvidence(load(SPECIFIC_PATH));
   const soldiers = JSON.parse(load('canonical/soldiers.v1.json'));
   const specificFollowup = parseSpecificFollowupClassificationEvidence(load(SPECIFIC_FOLLOWUP_PATH));
-  validateTrainingTechClassificationSpecificFollowup(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup,
-    specific, specificFollowup, soldiers);
-  console.log('TrainingTech classification admission validated (157 internal records)');
+  const growth = parseGrowthClassificationEvidence(load(GROWTH_PATH));
+  const spRelations = JSON.parse(load('canonical/sp-soldier-normal-relations.v1.json'));
+  validateTrainingTechClassificationGrowthPilot(owner, pilot, followup, crossArmy, residual, passive, passiveFollowup,
+    specific, specificFollowup, growth, soldiers, spRelations);
+  console.log('TrainingTech classification admission validated (162 internal records)');
 }

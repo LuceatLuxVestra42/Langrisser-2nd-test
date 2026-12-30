@@ -15,12 +15,15 @@ import {
   validateTrainingTechClassificationSpecificPilot,
   parseSpecificFollowupClassificationEvidence,
   validateTrainingTechClassificationSpecificFollowup,
+  parseGrowthClassificationEvidence,
+  validateTrainingTechClassificationGrowthPilot,
   validateTrainingTechClassificationCohorts,
   validateTrainingTechClassifications,
 } from './validate-soldier-training-tech-classifications.mjs';
 
 const load = path => readFileSync(new URL(`../${path}`, import.meta.url));
-const withSpecificFollowup = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const withGrowth = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const withSpecificFollowup = { ...withGrowth, records: withGrowth.records.slice(0, 157) };
 const withSpecific = { ...withSpecificFollowup, records: withSpecificFollowup.records.slice(0, 135) };
 const withPassiveFollowup = { ...withSpecific, records: withSpecific.records.slice(0, 130) };
 const withPassive = { ...withPassiveFollowup, records: withPassiveFollowup.records.slice(0, 89) };
@@ -285,4 +288,38 @@ removedFollowupSoldier.records = removedFollowupSoldier.records.filter(row => ro
 assert.throws(() => checkSpecificFollowup(withSpecificFollowup, specificFollowup, removedFollowupSoldier),
   /classification specific unique NORMAL Soldier authority/);
 assert.throws(() => parseSpecificFollowupClassificationEvidence(specificBytes), /classification evidence digest/);
-console.log('TrainingTech classification boundaries: 8 positive and 95 rejected fixtures');
+const growthBytes = load('evidence/source/configdata/soldier-training-tech-classification-soldier-growth-pilot5.v1.json');
+const growth = parseGrowthClassificationEvidence(growthBytes);
+assert.deepEqual(Buffer.from(JSON.stringify(growth) + '\n'), growthBytes);
+const spRelations = JSON.parse(load('canonical/sp-soldier-normal-relations.v1.json'));
+const checkGrowth = (owner = withGrowth, evidence = growth, authority = soldiers, relations = spRelations) =>
+  validateTrainingTechClassificationGrowthPilot(owner, proof, followup, crossArmy, residual, passive, passiveFollowup,
+    specific, specificFollowup, evidence, authority, relations);
+checkGrowth();
+
+for (const [name, change, error] of [
+  ['wrong class', rows => { rows[4].label = 'SOLDIER_SPECIFIC_PROGRESSION'; }, /classification growth proof label/],
+  ['wrong TechType', rows => { rows[0].techType = 1; }, /classification growth proof TechType/],
+  ['enemy duplicate alias', rows => { rows[4].soldierIds = [804]; }, /classification growth source Soldier order/],
+  ['swap native NORMAL/SP', rows => { rows[4].soldierIds.reverse(); }, /classification growth source Soldier order/],
+  ['wrong physical Tech row', rows => { rows[4].sourceRow = 252; }, /classification growth physical Tech row/],
+  ['reorder ordered levels', rows => { rows[4].levelRefs.reverse(); }, /classification growth ordered physical FK/],
+  ['copy enemy duplicate level', rows => { rows[4].levelRefs[0] = { id: 6320, rawRow: 2595 }; }, /classification growth ordered physical FK/],
+  ['invented Army', rows => { rows[0].armyIds = [2]; }, /classification growth proof fields/],
+  ['unlock facet creep', rows => { rows[4].SoldierIDUnlocked = 804; }, /classification growth proof fields/],
+]) {
+  const changed = structuredClone(growth);
+  change(changed.records);
+  assert.throws(() => checkGrowth(withGrowth, changed), error, name);
+}
+const mixedUpOwner = structuredClone(withGrowth);
+mixedUpOwner.records[161].techId = 632;
+assert.throws(() => checkGrowth(mixedUpOwner), /classification growth admission ordered IDs/);
+const wrongPair = structuredClone(spRelations);
+wrongPair.records.find(row => row.spSoldierId === 5812).normalSoldierId = 804;
+assert.throws(() => checkGrowth(withGrowth, growth, soldiers, wrongPair), /classification growth direct SP relation/);
+const missingSP = structuredClone(soldiers);
+missingSP.records = missingSP.records.filter(row => row.id !== 5812);
+assert.throws(() => checkGrowth(withGrowth, growth, missingSP), /classification growth unique SP Soldier authority/);
+assert.throws(() => parseGrowthClassificationEvidence(specificFollowupBytes), /classification evidence digest/);
+console.log('TrainingTech classification boundaries: 9 positive and 108 rejected fixtures');
