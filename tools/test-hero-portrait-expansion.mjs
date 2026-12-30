@@ -83,7 +83,7 @@ async function testBasicSourceAssets() {
   await reject('wrong owner', { [identities]: encode(identities, d => { d.records.find(r => r.heroId === 16).provenance = 'wrong'; }) }, 'basic source identity for 16');
   await reject('duplicate owner', { [identities]: encode(identities, d => d.records.push({ heroId: 16 })) }, 'basic source identity for 16');
   await reject('missing file', { [first]: () => null }, 'basic source portrait inventory');
-  await reject('extra file', { 'assets/portraits/hero-17.png': () => original }, 'basic source portrait inventory');
+  await reject('extra file', { 'assets/portraits/hero-999999.png': () => original }, 'basic source portrait inventory');
   await reject('replacement of prior file', { 'assets/portraits/hero-1.png': () => original }, 'prior 30 portrait assets changed');
   await reject('other valid PNG', { [first]: () => other }, 'basic PNG dimensions for 16');
   for (const [offset, reason] of [[0,'signature or IHDR'], [12,'signature or IHDR'], [19,'dimensions'], [original.length - 1,'byte identity']]) {
@@ -266,9 +266,44 @@ async function testBasicSourceAssets() {
   corruptedDominantRemaining[corruptedDominantRemaining.length - 1] ^= 1;
   await reject('dominant18 changed PNG bytes', { [dominantRemainingPng]: () => corruptedDominantRemaining },
     'basic PNG byte identity for 99164');
+  const external = 'docs/decisions/hero-basic-portrait-source-asset-external-pilot5.v1.json';
+  const externalPng = 'assets/portraits/hero-17.png';
+  for (const [label, change, error] of [
+    ['wrong order', d => d.records.reverse(), 'source ID order'],
+    ['unique batch', d => { d.selectionType = 'UNIQUE_REFERENCED_SPRITE'; }, 'batch selection'],
+    ['unique record', d => { d.records[0].extractionSelection.selectionStatus = 'UNIQUE_REFERENCED_SPRITE'; }, 'record selection for 17'],
+    ['dominant record', d => { d.records[0].extractionSelection.selectionStatus = 'DOMINANT_REFERENCED_SPRITE'; }, 'record selection for 17'],
+    ['wrong fileID', d => { d.records[0].extractionSelection.externalFileId = 0; }, 'fileID for 17'],
+    ['string fileID', d => { d.records[0].extractionSelection.externalFileId = '1'; }, 'fileID for 17'],
+    ['owner as render bundle', d => { const q = d.records[0].extractionSelection; q.dependencyBundleName = q.bundleName; }, 'owner/dependency bundle for 17'],
+    ['wrong dependency hash', d => { const q = d.records[0].extractionSelection; q.dependencyBundleSha256 = q.recordedBundleSha256; }, 'owner/dependency bundle for 17'],
+    ['rounded as number', d => {
+      const row = d.records[0].extractionSelection;
+      row.prefabPathId = Number(row.prefabPathId);
+    }, 'exact signed PathIDs for 17'],
+    ['rounded decimal string', d => {
+      const row = d.records[0].extractionSelection;
+      row.spritePathId = String(Number(row.spritePathId));
+    }, 'exact signed PathIDs for 17'],
+    ['different exact decimal string', d => {
+      const row = d.records[0].extractionSelection;
+      row.texturePathIds[0] = String(BigInt(row.texturePathIds[0]) + 1n);
+    }, 'exact signed PathIDs for 17'],
+    ['off-by-one dependency slot', d => { d.records[0].extractionSelection.dependencySlot = 1; }, 'dependency slot for 17'],
+    ['removed dependency list', d => { delete d.records[0].extractionSelection.assetBundleDependencies; }, 'dependency slot for 17'],
+    ['foreign owner CAB', d => { const q = d.records[0].extractionSelection; q.ownerCAB = q.dependencyCAB; }, 'owner/dependency bundle for 17'],
+    ['altered serialized CAB', d => { const q = d.records[0].extractionSelection; q.serializedExternal.name = q.ownerCAB; }, 'owner/dependency bundle for 17'],
+    ['wrong texture FileID', d => { d.records[0].extractionSelection.textureFileId = 1; }, 'serialized references for 17'],
+    ['publication flag', d => { d.publicBuildEligible = true; }, 'source publication boundary'],
+  ]) {
+    await reject('external5 ' + label, { [external]: encode(external, change) }, 'basic external5 ' + error);
+  }
+  await reject('external5 missing PNG', { [externalPng]: () => null }, 'basic source portrait inventory');
+  await reject('external5 generated reference', { [generated]: encode(generated, d => { d.heroes[0].portrait = externalPng; }) },
+    'basic external5 source public exposure for 17');
   const clean = run();
   success(clean);
-  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits/);
+  assert.match(clean.stdout, /5 source-only portraits; 65 additional source-only portraits; 65 further source-only portraits; 65 third-batch source-only portraits; 7 remaining same-type source-only portraits; 5 dominant source-only portraits; 18 remaining dominant source-only portraits; 5 external-dependency source-only portraits/);
 }
 
 try {
