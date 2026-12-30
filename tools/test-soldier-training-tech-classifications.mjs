@@ -5,12 +5,15 @@ import {
   parseFollowupClassificationEvidence,
   parseCrossArmyClassificationEvidence,
   validateTrainingTechClassificationAdmission,
+  parseResidualClassificationEvidence,
+  validateTrainingTechClassificationFullAdmission,
   validateTrainingTechClassificationCohorts,
   validateTrainingTechClassifications,
 } from './validate-soldier-training-tech-classifications.mjs';
 
 const load = path => readFileSync(new URL(`../${path}`, import.meta.url));
-const admitted = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const full = JSON.parse(load('canonical/soldier-training-tech-classifications.v1.json'));
+const admitted = { ...full, records: full.records.slice(0, 19) };
 const all = { ...admitted, records: admitted.records.slice(0, 14) };
 const owner = { ...all, records: all.records.slice(0, 5) };
 const proofBytes = load('evidence/source/configdata/soldier-training-tech-classification-lancer-stat-pilot5.v1.json');
@@ -113,4 +116,39 @@ swappedLevels.records[0].levelRefs.reverse();
 assert.throws(() => parseCrossArmyClassificationEvidence(Buffer.from(JSON.stringify(swappedLevels) + '\n')),
   /classification evidence digest/);
 assert.throws(() => parseCrossArmyClassificationEvidence(followupBytes), /classification evidence digest/);
-console.log('TrainingTech classification boundaries: 3 positive and 39 rejected fixtures');
+const residualBytes = load('evidence/source/configdata/soldier-training-tech-classification-cross-army-common-stat-residual65.v1.json');
+const residual = parseResidualClassificationEvidence(residualBytes);
+assert.deepEqual(Buffer.from(JSON.stringify(residual) + '\n'), residualBytes);
+validateTrainingTechClassificationFullAdmission(full, proof, followup, crossArmy, residual);
+
+const firstResidual = admitted.records.length;
+for (const [label, alter, diagnostic] of [
+  ['missing residual ID', records => { records.pop(); }, /classification full admission complete ordered IDs/],
+  ['duplicate earlier ID', records => { records[firstResidual].techId = 101; }, /classification full admission complete ordered IDs/],
+  ['unapproved replacement', records => { records[firstResidual].techId = 99999; }, /classification full admission complete ordered IDs/],
+  ['wrong Army', records => { records[firstResidual].armyIds = [3]; }, /classification owner Army/],
+  ['wrong proof link', records => { records[firstResidual].provenance = records[14].provenance; }, /classification source link/],
+]) {
+  const candidate = structuredClone(full);
+  alter(candidate.records);
+  assert.throws(() => validateTrainingTechClassificationFullAdmission(candidate, proof, followup, crossArmy, residual),
+    diagnostic, label);
+}
+
+const reorderedArmy = structuredClone(residual);
+const multiArmy = reorderedArmy.records.find(record => record.armyIds.length === 3);
+multiArmy.armyIds.reverse();
+assert.throws(() => validateTrainingTechClassificationFullAdmission(full, proof, followup, crossArmy, reorderedArmy),
+  /classification proof Army/);
+for (const [label, change] of [
+  ['reordered FKs', refs => { refs.reverse(); }],
+  ['crossed physical index', refs => { refs[0].rawRow += 1; }],
+  ['duplicate FK', refs => { refs[1] = refs[0]; }],
+]) {
+  const altered = structuredClone(residual);
+  change(altered.records[0].levelRefs);
+  assert.throws(() => parseResidualClassificationEvidence(Buffer.from(JSON.stringify(altered) + '\n')),
+    /classification evidence digest/, label);
+}
+assert.throws(() => parseResidualClassificationEvidence(crossArmyBytes), /classification evidence digest/);
+console.log('TrainingTech classification boundaries: 4 positive and 49 rejected fixtures');
