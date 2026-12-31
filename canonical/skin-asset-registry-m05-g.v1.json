@@ -570,6 +570,349 @@
       "assetEvidence": "evidence/assets/skin-native-type4-source-direct65.v1.json",
       "admissionStatus": "SOURCE_ONLY",
       "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 5505,
+      "assetRecordSkinId": 5505,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 5602,
+      "assetRecordSkinId": 5602,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 5603,
+      "assetRecordSkinId": 5603,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 6103,
+      "assetRecordSkinId": 6103,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 6104,
+      "assetRecordSkinId": 6104,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 6403,
+      "assetRecordSkinId": 6403,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 6604,
+      "assetRecordSkinId": 6604,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 6605,
+      "assetRecordSkinId": 6605,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 6703,
+      "assetRecordSkinId": 6703,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 8101,
+      "assetRecordSkinId": 8101,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 8301,
+      "assetRecordSkinId": 8301,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 8803,
+      "assetRecordSkinId": 8803,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 8903,
+      "assetRecordSkinId": 8903,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 8904,
+      "assetRecordSkinId": 8904,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 8905,
+      "assetRecordSkinId": 8905,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 8906,
+      "assetRecordSkinId": 8906,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9102,
+      "assetRecordSkinId": 9102,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9303,
+      "assetRecordSkinId": 9303,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9703,
+      "assetRecordSkinId": 9703,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9903,
+      "assetRecordSkinId": 9903,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 10103,
+      "assetRecordSkinId": 10103,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 10104,
+      "assetRecordSkinId": 10104,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 10105,
+      "assetRecordSkinId": 10105,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 10202,
+      "assetRecordSkinId": 10202,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 10402,
+      "assetRecordSkinId": 10402,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 10502,
+      "assetRecordSkinId": 10502,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 10503,
+      "assetRecordSkinId": 10503,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 10902,
+      "assetRecordSkinId": 10902,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 10903,
+      "assetRecordSkinId": 10903,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 11002,
+      "assetRecordSkinId": 11002,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 11203,
+      "assetRecordSkinId": 11203,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 11303,
+      "assetRecordSkinId": 11303,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 11503,
+      "assetRecordSkinId": 11503,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 11504,
+      "assetRecordSkinId": 11504,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 12003,
+      "assetRecordSkinId": 12003,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 12102,
+      "assetRecordSkinId": 12102,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 12203,
+      "assetRecordSkinId": 12203,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 12402,
+      "assetRecordSkinId": 12402,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 12403,
+      "assetRecordSkinId": 12403,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 12603,
+      "assetRecordSkinId": 12603,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 12702,
+      "assetRecordSkinId": 12702,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9916202,
+      "assetRecordSkinId": 9916202,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9916502,
+      "assetRecordSkinId": 9916502,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9916601,
+      "assetRecordSkinId": 9916601,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9916602,
+      "assetRecordSkinId": 9916602,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9917702,
+      "assetRecordSkinId": 9917702,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9918503,
+      "assetRecordSkinId": 9918503,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9918802,
+      "assetRecordSkinId": 9918802,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9919702,
+      "assetRecordSkinId": 9919702,
+      "assetEvidence": "evidence/assets/skin-native-type4-source-direct49.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
     }
   ]
 }
