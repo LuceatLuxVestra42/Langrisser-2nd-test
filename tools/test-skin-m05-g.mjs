@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 119);
+assert.equal(baselineResult.sourceOnlyAssets, 124);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -212,3 +212,63 @@ try {
   await rm(finalFixture, { recursive: true, force: true });
 }
 process.stdout.write('M05-G final direct-native type4 source-only failure controls: PASS (19 isolated cases)\n');
+
+const editMixedEvidence = (mutate) => (input) => {
+  const proof = JSON.parse(input.mixedNativeSkinEvidenceText);
+  mutate(proof);
+  input.mixedNativeSkinEvidenceText = JSON.stringify(proof);
+};
+const mixedProof = JSON.parse(input.mixedNativeSkinEvidenceText);
+assert.deepEqual(mixedProof.records.map((row) => row.skinId), [302, 403, 406, 803, 805]);
+assert.deepEqual(mixedProof.records.map((row) => row.rawAcquisition), [{}, {}, {}, { GetPathType: 2 }, { GetPathType: 2 }]);
+assert.ok(mixedProof.records[0].jobModelResourceIds.includes(3021));
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[119] = v.assetRegistry.sourceOnlyRecords[0]; }, /native skin source-only registry and ID order/);
+rejects(editMixedEvidence((d) => { d.records[0].rawAcquisition.GetPathType = null; }), /mixed skin raw GetPathType 302/);
+rejects(editMixedEvidence((d) => { d.records[0].rawAcquisition.GetPathType = 0; }), /mixed skin raw GetPathType 302/);
+rejects(editMixedEvidence((d) => { d.records[0].rawAcquisition.GetPathType = 2; }), /mixed skin raw GetPathType 302/);
+rejects(editMixedEvidence((d) => { delete d.records[3].rawAcquisition.GetPathType; }), /mixed skin raw GetPathType 803/);
+rejects(editMixedEvidence((d) => { d.records[3].rawAcquisition.GetPathType = '2'; }), /mixed skin raw GetPathType 803/);
+rejects(editMixedEvidence((d) => { d.records[3].rawAcquisition.GetPathType = 4; }), /mixed skin raw GetPathType 803/);
+rejects(editMixedEvidence((d) => { d.records[0].rawPrimaryResource = {"ID":9922502,"Name":"云穹誓约","Image":"UI/Icon/HeroSkin2_ABS/Skin/Skin_SovereignOfIceAbyss_Skin02.png","SpineAssetPath":"Spine/Char/IceAbyssMonarch_ABS/IceAbyssMonarch_Skin02_Prefab.prefab","Spine2AssetPath":"Spine/Char/IceAbyssMonarch_ABS/Bust_IceAbyssMonarch_Skin02_Prefab.prefab","SpineBackground":"Spine/Char/IceAbyssMonarch_ABS/IceAbyssMonarch_Skin02_BG_Prefab.prefab"}; }), /mixed skin direct primary resource shape 302/);
+for (const key of ['Spine2AssetPath', 'SpineBackground', 'ChangeChars', 'SummonSkins', 'FX']) {
+  rejects(editMixedEvidence((d) => { d.records[0].rawPrimaryResource[key] = 'fixture'; }), /mixed skin direct primary resource shape 302/);
+}
+rejects(editMixedEvidence((d) => { d.records[0].renderProof.skinResourceId = 3021; }), /mixed skin direct render receipt 302/);
+rejects(editMixedEvidence((d) => { d.records[0].renderProof.prefab = 'fixture/alternate.prefab'; }), /mixed skin direct render receipt 302/);
+for (const purpose of ['Bust portrait', 'background composite', 'summon portrait', 'FX render', 'legacy 540 asset']) {
+  rejects(editMixedEvidence((d) => { d.records[0].renderProof.purpose = purpose; }), /mixed skin direct render receipt 302/);
+}
+rejects(editMixedEvidence((d) => { d.records[0].rawAcquisition.GetPathDesc = 'inferred acquisition'; }), /mixed skin raw GetPathType 302/);
+rejects((v) => {
+  const d = JSON.parse(v.finalNativeSkinEvidenceText);
+  d.records[0].encodedType = 2;
+  v.finalNativeSkinEvidenceText = JSON.stringify(d);
+}, /native skin encoded type 5505/);
+rejects((v) => { v.mixedNativeSkinAssets[302].sha256 = '0'.repeat(64); }, /native skin exact image identity 302/);
+rejects((v) => { v.publication.approvals.push({ skinId: 302, status: 'APPROVED' }); }, /native skin source-only owner or publication overlap/);
+rejects((v) => { v.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-mixed-direct-pilot5/skin-302.webp'; },
+  /native skin source-only public path exposure/);
+rejects((v) => { v.mixedNativeSkinEvidenceText += ' '; }, /native skin exact evidence SHA-256/);
+
+const mixedFixture = await mkdtemp(join(tmpdir(), 'native-mixed-direct-pilot5-'));
+const mixedDir = 'assets/skin-admissions/native-mixed-direct-pilot5';
+const mixedFixtureDir = join(mixedFixture, mixedDir);
+try {
+  await mkdir(mixedFixtureDir, { recursive: true });
+  for (const skinId of Object.keys(input.mixedNativeSkinAssets)) {
+    const name = `skin-${skinId}.webp`;
+    await copyFile(join(mixedDir, name), join(mixedFixtureDir, name));
+  }
+  assert.deepEqual(await loadMixedNativeSkinAssets(mixedFixture), input.mixedNativeSkinAssets);
+  const extra = join(mixedFixtureDir, 'skin-999999.webp');
+  await copyFile(join(mixedFixtureDir, 'skin-302.webp'), extra, constants.COPYFILE_EXCL);
+  await assert.rejects(loadMixedNativeSkinAssets(mixedFixture), /native skin source file inventory/);
+  await rm(extra);
+  const first = join(mixedFixtureDir, 'skin-302.webp');
+  await rm(first);
+  await assert.rejects(loadMixedNativeSkinAssets(mixedFixture), /native skin source file inventory/);
+  await symlink(join(mixedFixtureDir, 'skin-403.webp'), first);
+  await assert.rejects(loadMixedNativeSkinAssets(mixedFixture), /native skin source file inventory|native skin source files must be regular/);
+} finally {
+  await rm(mixedFixture, { recursive: true, force: true });
+}
