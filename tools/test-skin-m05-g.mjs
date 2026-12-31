@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 124);
+assert.equal(baselineResult.sourceOnlyAssets, 189);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -271,4 +271,56 @@ try {
   await assert.rejects(loadMixedNativeSkinAssets(mixedFixture), /native skin source file inventory|native skin source files must be regular/);
 } finally {
   await rm(mixedFixture, { recursive: true, force: true });
+}
+
+const first65Proof = JSON.parse(input.mixedNativeFirst65EvidenceText);
+assert.deepEqual(first65Proof.records.map(row => row.skinId), [702, 902, 1002, 1202, 1203, 1204, 1206, 1207, 1302, 1401, 1403, 1405, 1406, 1502, 1506, 1507, 1601, 1701, 1702, 1802, 1901, 2001, 2101, 2102, 2201, 2301, 2502, 2601, 2702, 2803, 2804, 2902, 3002, 3101, 3102, 3201, 3301, 3302, 3401, 3501, 3602, 3702, 3901, 4001, 4301, 4401, 4701, 5101, 5201, 5202, 5401, 5402, 5403, 5501, 5502, 5504, 5601, 5604, 5701, 5702, 5801, 6001, 6002, 6101, 6102]);
+assert.equal(first65Proof.records.filter(row => !Object.hasOwn(row.rawAcquisition, 'GetPathType')).length, 52);
+assert.equal(first65Proof.records.filter(row => row.rawAcquisition.GetPathType === 2).length, 13);
+const withFirst65Evidence = (mutate) => (value) => {
+  const doc = JSON.parse(value.mixedNativeFirst65EvidenceText);
+  mutate(doc);
+  value.mixedNativeFirst65EvidenceText = JSON.stringify(doc);
+};
+const rowForFirst65 = (doc, id) => doc.records.find(row => row.skinId === id);
+rejects(withFirst65Evidence(d => d.records.reverse()), /native skin evidence ID order/);
+rejects(withFirst65Evidence(d => { rowForFirst65(d, 702).rawAcquisition = { GetPathType: null }; }), /mixed skin raw GetPathType 702/);
+rejects(withFirst65Evidence(d => { rowForFirst65(d, 702).rawAcquisition = { GetPathType: 2 }; }), /mixed skin raw GetPathType 702/);
+rejects(withFirst65Evidence(d => { rowForFirst65(d, 1002).rawAcquisition = {}; }), /mixed skin raw GetPathType 1002/);
+rejects(withFirst65Evidence(d => { rowForFirst65(d, 1002).rawAcquisition = { GetPathType: '2' }; }), /mixed skin raw GetPathType 1002/);
+rejects(withFirst65Evidence(d => { rowForFirst65(d, 1002).rawAcquisition = { GetPathType: 4 }; }), /mixed skin raw GetPathType 1002/);
+rejects(withFirst65Evidence(d => { rowForFirst65(d, 702).rawPrimaryResource.Spine2AssetPath = 'fixture'; }), /mixed skin direct primary resource shape 702/);
+rejects(withFirst65Evidence(d => { rowForFirst65(d, 702).renderProof.purpose = 'legacy 540 asset'; }), /mixed skin direct render receipt 702/);
+rejects(withFirst65Evidence(d => { rowForFirst65(d, 702).sourceOrder++; }), /native skin owner\/order\/resource 702/);
+rejects(withFirst65Evidence(d => { rowForFirst65(d, 702).heroId++; }), /native skin owner\/order\/resource 702/);
+rejects(withFirst65Evidence(d => { rowForFirst65(d, 702).sourcePath = './assets/fake.webp'; }), /native skin exact source path 702/);
+rejects((v) => { v.mixedNativeFirst65Assets[702].alphaChannel = false; }, /native skin WebP alpha 702/);
+rejects((v) => { v.mixedNativeFirst65Assets[702].dimensions[0]++; }, /native skin WebP canvas 702/);
+rejects((v) => { v.mixedNativeFirst65Assets[702].gitBlob = '0'.repeat(40); }, /native skin exact image identity 702/);
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[124] = v.assetRegistry.sourceOnlyRecords[119]; }, /native skin source-only registry and ID order/);
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[119] = v.assetRegistry.sourceOnlyRecords[124]; }, /native skin source-only registry and ID order/);
+rejects((v) => { v.publication.approvals.push({ skinId: 702, status: 'APPROVED' }); }, /native skin source-only owner or publication overlap/);
+rejects((v) => { v.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-mixed-direct-first65/skin-702.webp'; }, /native skin source-only public path exposure/);
+rejects((v) => { v.mixedNativeFirst65EvidenceText += ' '; }, /native skin exact evidence SHA-256/);
+const first65Fixture = await mkdtemp(join(tmpdir(), 'native-mixed-direct-first65-'));
+const first65Dir = 'assets/skin-admissions/native-mixed-direct-first65';
+const first65FixtureDir = join(first65Fixture, first65Dir);
+try {
+  await mkdir(first65FixtureDir, { recursive: true });
+  for (const skinId of first65Proof.records.map(row => row.skinId)) {
+    const name = `skin-${skinId}.webp`;
+    await copyFile(join(first65Dir, name), join(first65FixtureDir, name));
+  }
+  assert.deepEqual(await loadMixedNativeFirst65Assets(first65Fixture), input.mixedNativeFirst65Assets);
+  const extra = join(first65FixtureDir, 'skin-999999.webp');
+  const first = join(first65FixtureDir, 'skin-702.webp');
+  await copyFile(first, extra, constants.COPYFILE_EXCL);
+  await assert.rejects(loadMixedNativeFirst65Assets(first65Fixture), /native skin source file inventory/);
+  await rm(extra);
+  await rm(first);
+  await assert.rejects(loadMixedNativeFirst65Assets(first65Fixture), /native skin source file inventory/);
+  await symlink(join(first65FixtureDir, 'skin-1002.webp'), first);
+  await assert.rejects(loadMixedNativeFirst65Assets(first65Fixture), /native skin source file inventory|native skin source files must be regular/);
+} finally {
+  await rm(first65Fixture, { recursive: true, force: true });
 }

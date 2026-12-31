@@ -172,7 +172,148 @@ const MIXED_NATIVE_SKIN = {
   scope: 'NATIVE_MIXED_DIRECT_PILOT_SOURCE_ONLY',
   rawAcquisition: { 302: {}, 403: {}, 406: {}, 803: { GetPathType: 2 }, 805: { GetPathType: 2 } },
 };
-const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN];
+const MIXED_NATIVE_FIRST65 = {
+  ids: [702, 902, 1002, 1202, 1203, 1204, 1206, 1207, 1302, 1401, 1403, 1405, 1406, 1502, 1506, 1507, 1601, 1701, 1702, 1802, 1901, 2001, 2101, 2102, 2201, 2301, 2502, 2601, 2702, 2803, 2804, 2902, 3002, 3101, 3102, 3201, 3301, 3302, 3401, 3501, 3602, 3702, 3901, 4001, 4301, 4401, 4701, 5101, 5201, 5202, 5401, 5402, 5403, 5501, 5502, 5504, 5601, 5604, 5701, 5702, 5801, 6001, 6002, 6101, 6102],
+  directory: 'assets/skin-admissions/native-mixed-direct-first65',
+  evidencePath: 'evidence/assets/skin-native-mixed-direct-source-first65.v1.json',
+  evidenceSHA256: '2b0f0d523a8d735d5603838e54166e884798e3183cd661f5ff405b903a2e83b3',
+  bindings: {
+    702: [7, 2, 702, 7, "Spine/Char/Bernhardt_ABS/Bernhardt_Skin02_Prefab.prefab"],
+    902: [9, 2, 902, 9, "Spine/Char/Bozel_ABS/Bozel_Skin02_Prefab.prefab"],
+    1002: [10, 2, 1002, 10, "Spine/Char/Ledin_ABS/Ledin_Skin02_Prefab.prefab"],
+    1202: [12, 2, 1202, 12, "Spine/Char/Elwin_ABS/Elwin_Skin02_Prefab.prefab"],
+    1203: [12, 3, 1203, 12, "Spine/Char/Elwin_ABS/Elwin_Skin03_Prefab.prefab"],
+    1204: [12, 4, 1204, 12, "Spine/Char/Elwin_ABS/Elwin_Skin04_Prefab.prefab"],
+    1206: [12, 6, 1206, 12, "Spine/Char/Elwin_ABS/Elwin_Skin06_Prefab.prefab"],
+    1207: [12, 7, 1207, 12, "Spine/Char/Elwin_ABS/Elwin_Skin07_Prefab.prefab"],
+    1302: [13, 2, 1302, 13, "Spine/Char/Hein_ABS/Hein_Skin02_Prefab.prefab"],
+    1401: [14, 1, 1401, 14, "Spine/Char/Sherry_ABS/SherryAngel_Skin_Prefab.prefab"],
+    1403: [14, 2, 1403, 14, "Spine/Char/Sherry_ABS/Sherry_Skin03_Prefab.prefab"],
+    1405: [14, 5, 1405, 14, "Spine/Char/Sherry_ABS/Sherry_Skin07_Prefab.prefab"],
+    1406: [14, 6, 1406, 14, "Spine/Char/Sherry_ABS/Sherry_Skin08_Prefab.prefab"],
+    1502: [15, 2, 1502, 15, "Spine/Char/Riana_ABS/Riana_Skin02_Prefab.prefab"],
+    1506: [15, 6, 1506, 15, "Spine/Char/Riana_ABS/Riana_Skin05_Prefab.prefab"],
+    1507: [15, 7, 1507, 15, "Spine/Char/Riana_ABS/Riana_Skin06_Prefab.prefab"],
+    1601: [16, 1, 1601, 16, "Spine/Char/Lance_ABS/Lance_Skin01_Prefab.prefab"],
+    1701: [17, 1, 1701, 17, "Spine/Char/Eggbert_ABS/Eggbert_Skin01_Prefab.prefab"],
+    1702: [17, 2, 1702, 17, "Spine/Char/Eggbert_ABS/Eggbert_Skin02_Prefab.prefab"],
+    1802: [18, 3, 1802, 18, "Spine/Char/Imelda_ABS/Imelda_Skin03_Prefab.prefab"],
+    1901: [19, 1, 1901, 19, "Spine/Char/Lista_ABS/Lista_Skin01_Prefab.prefab"],
+    2001: [20, 1, 2001, 20, "Spine/Char/Sonia_ABS/Sonia_Skin01_Prefab.prefab"],
+    2101: [21, 1, 2101, 21, "Spine/Char/Bargas_ABS/Bargas_skin_Prefab.prefab"],
+    2102: [21, 2, 2102, 21, "Spine/Char/Bargas_ABS/Bargas_Skin02_Prefab.prefab"],
+    2201: [22, 1, 2201, 22, "Spine/Char/Jessica_ABS/Jessica_Skin01_Prefab.prefab"],
+    2301: [23, 1, 2301, 23, "Spine/Char/Rouga_ABS/Rouga_Skin01_Prefab.prefab"],
+    2502: [25, 2, 2502, 25, "Spine/Char/Alutemurat_ABS/Alutemurat_Skin02_Prefab.prefab"],
+    2601: [26, 1, 2601, 26, "Spine/Char/Luna_ABS/Luna_Skin_Prefab.prefab"],
+    2702: [27, 2, 2702, 27, "Spine/Char/Dehault_ABS/Dehault_Skin02_Prefab.prefab"],
+    2803: [28, 3, 2803, 28, "Spine/Char/Zalrahda_ABS/Zalrahda_Skin03_Prefab.prefab"],
+    2804: [28, 4, 2804, 28, "Spine/Char/Zalrahda_ABS/Zalrahda_Skin05_Prefab.prefab"],
+    2902: [29, 2, 2902, 29, "Spine/Char/Tialice_ABS/Tialice_Skin02_Prefab.prefab"],
+    3002: [30, 2, 3002, 30, "Spine/Char/Leafani_ABS/Leafani_Skin02_Prefab.prefab"],
+    3101: [31, 1, 3101, 31, "Spine/Char/Sofia_ABS/Sofia_Skin01_Prefab.prefab"],
+    3102: [31, 2, 3102, 31, "Spine/Char/Sofia_ABS/Sofia_Skin02_Prefab.prefab"],
+    3201: [32, 1, 3201, 32, "Spine/Char/Emmalink_ABS/Emmalink_Skin01_Prefab.prefab"],
+    3301: [33, 1, 3301, 33, "Spine/Char/Freya_ABS/Freya_Skin02_Prefab.prefab"],
+    3302: [33, 2, 3302, 33, "Spine/Char/Freya_ABS/Freya_Skin_Prefab.prefab"],
+    3401: [34, 1, 3401, 34, "Spine/Char/Kirikaze_ABS/Kirikaze_Skin01_Prefab.prefab"],
+    3501: [35, 1, 3501, 35, "Spine/Char/NPC_Anjelica_ABS/Anjelica_Skin01_Prefab.prefab"],
+    3602: [36, 2, 3602, 36, "Spine/Char/SilverWolf_ABS/SilverWolf_Skin02_Prefab.prefab"],
+    3702: [37, 3, 3702, 37, "Spine/Char/Zigodlla_ABS/Zigodlla_Skin03_Prefab.prefab"],
+    3901: [39, 1, 3901, 39, "Spine/Char/Flakia_ABS/Flakia_Skin01_Prefab.prefab"],
+    4001: [40, 1, 4001, 40, "Spine/Char/Rune_ABS/Rune_Skin01_Prefab.prefab"],
+    4301: [43, 1, 4301, 43, "Spine/Char/Anna_ABS/Anna_Skin01_Prefab.prefab"],
+    4401: [44, 1, 4401, 44, "Spine/Char/Lyatt_ABS/Lyatt_Skin01_Prefab.prefab"],
+    4701: [47, 1, 4701, 47, "Spine/Char/Leticia_ABS/Leticia_Skin01_Prefab.prefab"],
+    5101: [51, 1, 5101, 51, "Spine/Char/Schelfaniel_ABS/Schelfaniel_Skin01_Prefab.prefab"],
+    5201: [52, 1, 5201, 52, "Spine/Char/Angelina_ABS/Angelina_Skin_Prefab.prefab"],
+    5202: [52, 2, 5202, 52, "Spine/Char/Angelina_ABS/Angelina_Skin02_Prefab.prefab"],
+    5401: [54, 1, 5401, 54, "Spine/Char/Listell_ABS/Listell_Skin01_Prefab.prefab"],
+    5402: [54, 2, 5402, 54, "Spine/Char/Listell_ABS/Listell_Skin02_Prefab.prefab"],
+    5403: [54, 3, 5403, 54, "Spine/Char/Listell_ABS/Listell_Skin03_Prefab.prefab"],
+    5501: [55, 1, 5501, 55, "Spine/Char/Landius_ABS/Landius_Skin01_Prefab.prefab"],
+    5502: [55, 2, 5502, 55, "Spine/Char/Landius_ABS/Landius_Skin02_Prefab.prefab"],
+    5504: [55, 4, 5504, 55, "Spine/Char/Landius_ABS/Landius_Skin04_Prefab.prefab"],
+    5601: [56, 1, 5601, 56, "Spine/Char/Rachel_ABS/Rachel_Skin01_Prefab.prefab"],
+    5604: [56, 4, 5604, 56, "Spine/Char/Rachel_ABS/Rachel_Skin04_Prefab.prefab"],
+    5701: [57, 1, 5701, 57, "Spine/Char/Viler_ABS/Viler_Skin01_Prefab.prefab"],
+    5702: [57, 2, 5702, 57, "Spine/Char/Viler_ABS/Viler_Skin02_Prefab.prefab"],
+    5801: [58, 1, 5801, 58, "Spine/Char/Serena_ABS/Serena_Skin01_Prefab.prefab"],
+    6001: [60, 1, 6001, 60, "Spine/Char/Sigma_ABS/Sigma_Skin01_Prefab.prefab"],
+    6002: [60, 2, 6002, 60, "Spine/Char/Sigma_ABS/Sigma_Skin02_Prefab.prefab"],
+    6101: [61, 1, 6101, 61, "Spine/Char/Lambda_ABS/Lambda_Skin01_Prefab.prefab"],
+    6102: [61, 2, 6102, 61, "Spine/Char/Lambda_ABS/Lambda_Skin02_Prefab.prefab"],
+  },
+  scope: 'NATIVE_MIXED_DIRECT_FIRST65_SOURCE_ONLY',
+  rawAcquisition: {
+    702: {},
+    902: {},
+    1002: {"GetPathType": 2},
+    1202: {"GetPathType": 2},
+    1203: {},
+    1204: {"GetPathType": 2},
+    1206: {},
+    1207: {},
+    1302: {"GetPathType": 2},
+    1401: {},
+    1403: {},
+    1405: {"GetPathType": 2},
+    1406: {},
+    1502: {},
+    1506: {},
+    1507: {},
+    1601: {},
+    1701: {},
+    1702: {},
+    1802: {},
+    1901: {},
+    2001: {},
+    2101: {},
+    2102: {},
+    2201: {},
+    2301: {},
+    2502: {},
+    2601: {},
+    2702: {},
+    2803: {},
+    2804: {},
+    2902: {},
+    3002: {},
+    3101: {},
+    3102: {},
+    3201: {},
+    3301: {},
+    3302: {},
+    3401: {},
+    3501: {},
+    3602: {},
+    3702: {},
+    3901: {},
+    4001: {},
+    4301: {},
+    4401: {},
+    4701: {},
+    5101: {"GetPathType": 2},
+    5201: {"GetPathType": 2},
+    5202: {},
+    5401: {"GetPathType": 2},
+    5402: {},
+    5403: {},
+    5501: {"GetPathType": 2},
+    5502: {},
+    5504: {},
+    5601: {"GetPathType": 2},
+    5604: {},
+    5701: {"GetPathType": 2},
+    5702: {},
+    5801: {},
+    6001: {"GetPathType": 2},
+    6002: {},
+    6101: {"GetPathType": 2},
+    6102: {},
+  },
+};
+const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65];
 
 function nativeSkinPath(directory, skinId) {
   return `${directory}/skin-${skinId}.webp`;
@@ -196,6 +337,10 @@ export function loadFinalNativeSkinAssets(root = process.cwd()) {
 
 export function loadMixedNativeSkinAssets(root = process.cwd()) {
   return loadNativeSkinBatch(root, MIXED_NATIVE_SKIN);
+}
+
+export function loadMixedNativeFirst65Assets(root = process.cwd()) {
+  return loadNativeSkinBatch(root, MIXED_NATIVE_FIRST65);
 }
 
 async function loadNativeSkinBatch(root, { ids, directory }) {
@@ -229,7 +374,8 @@ async function loadNativeSkinBatch(root, { ids, directory }) {
 function validateNativeSkinSourceOnly(input) {
   const { assetRegistry, admissions, publication, composed, publicConsumer, publicAssets, m03Consumer,
     heroIdentities, nativeSkinEvidenceText, nativeSkinAssets, directNativeSkinEvidenceText, directNativeSkinAssets,
-    finalNativeSkinEvidenceText, finalNativeSkinAssets, mixedNativeSkinEvidenceText, mixedNativeSkinAssets } = input;
+    finalNativeSkinEvidenceText, finalNativeSkinAssets, mixedNativeSkinEvidenceText, mixedNativeSkinAssets,
+    mixedNativeFirst65EvidenceText, mixedNativeFirst65Assets } = input;
   const ids = NATIVE_SKIN_BATCHES.flatMap((batch) => batch.ids);
   const excluded = new Set(ids);
   assert.equal(excluded.size, ids.length, 'native skin source-only batch overlap');
@@ -249,7 +395,8 @@ function validateNativeSkinSourceOnly(input) {
   const directCount = validateNativeSkinBatch(DIRECT_NATIVE_SKIN, directNativeSkinEvidenceText, directNativeSkinAssets, heroIdentities);
   const finalCount = validateNativeSkinBatch(FINAL_NATIVE_SKIN, finalNativeSkinEvidenceText, finalNativeSkinAssets, heroIdentities);
   const mixedCount = validateNativeSkinBatch(MIXED_NATIVE_SKIN, mixedNativeSkinEvidenceText, mixedNativeSkinAssets, heroIdentities);
-  return pilotCount + directCount + finalCount + mixedCount;
+  const first65Count = validateNativeSkinBatch(MIXED_NATIVE_FIRST65, mixedNativeFirst65EvidenceText, mixedNativeFirst65Assets, heroIdentities);
+  return pilotCount + directCount + finalCount + mixedCount + first65Count;
 }
 
 function validateNativeSkinBatch({
@@ -421,6 +568,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   input.finalNativeSkinAssets = await loadFinalNativeSkinAssets(root);
   input.mixedNativeSkinEvidenceText = await readFile(resolve(root, MIXED_NATIVE_SKIN.evidencePath), 'utf8');
   input.mixedNativeSkinAssets = await loadMixedNativeSkinAssets(root);
+  input.mixedNativeFirst65EvidenceText = await readFile(resolve(root, MIXED_NATIVE_FIRST65.evidencePath), 'utf8');
+  input.mixedNativeFirst65Assets = await loadMixedNativeFirst65Assets(root);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {
