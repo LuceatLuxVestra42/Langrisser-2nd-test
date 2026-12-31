@@ -12,6 +12,8 @@ import {
   validateGeneralSsrMaxEffectSource,
   repeatMaxEffectSourcePath,
   validateGeneralSsrRepeatMaxEffectSource,
+  secondRepeatMaxEffectSourcePath,
+  validateGeneralSsrSecondRepeatMaxEffectSource,
 } from './validate-general-ssr-equipment-max-effect-source.mjs';
 
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -200,3 +202,49 @@ repeatReject(/reviewed raw source evidence bytes/, evidence => {
 repeatReject(/reviewed raw source evidence bytes/, evidence => { evidence.sources.SkillInfo.commit = '0'.repeat(40); });
 repeatReject(/reviewed raw source evidence bytes/, evidence => { evidence.records[0].nameKo = 'fixture'; });
 process.stdout.write('General SSR Equipment max-effect repeat checks: PASS (65 source captures, no Skill admission)\n');
+
+const secondRepeatInputs = { ...effectInputs, evidenceBytes: await readFile(secondRepeatMaxEffectSourcePath) };
+assert.doesNotThrow(() => validateGeneralSsrSecondRepeatMaxEffectSource(secondRepeatInputs));
+const secondRepeatReject = (reason, modify) => {
+  const test = { ...secondRepeatInputs };
+  const evidence = JSON.parse(test.evidenceBytes.toString('utf8'));
+  modify(evidence, test);
+  test.evidenceBytes = Buffer.from(JSON.stringify(evidence, null, 2) + '\n');
+  assert.throws(() => validateGeneralSsrSecondRepeatMaxEffectSource(test), reason);
+};
+secondRepeatReject(/source-only status/, evidence => { evidence.status = 'APPROVED'; });
+secondRepeatReject(/ordered second repeat membership/, evidence => { evidence.records[0].equipmentId = 6; });
+secondRepeatReject(/ordered second repeat membership/, evidence => { evidence.records[1] = evidence.records[0]; });
+secondRepeatReject(/ordered second repeat membership/, evidence => { evidence.records.reverse(); });
+secondRepeatReject(/admitted general SSR/, (_, test) => {
+  test.identity = { records: canonical.records.filter(row => row.id !== 198) };
+});
+secondRepeatReject(/admitted general SSR/, (_, test) => {
+  test.generated = { equipment: test.generated.equipment.filter(row => row.equipmentId !== 198) };
+});
+secondRepeatReject(/physical source rows/, evidence => { evidence.records[0].skillRow = evidence.records[1].skillRow; });
+secondRepeatReject(/physical source rows/, evidence => { evidence.records[0].stageRow += 1; });
+secondRepeatReject(/native ordered skill levels/, evidence => { evidence.records[0].orderedSkillLevels.reverse(); });
+secondRepeatReject(/native ordered skill IDs/, evidence => {
+  evidence.records[0].orderedSkillIds[0] = evidence.records[0].orderedSkillIds[1];
+});
+secondRepeatReject(/terminal exact SkillInfo join/, evidence => {
+  evidence.records[0].maxEffectSkillId = evidence.records[1].maxEffectSkillId;
+  evidence.records[0].orderedSkillIds[4] = evidence.records[1].maxEffectSkillId;
+});
+secondRepeatReject(/existing canonical Skill overlap/, (_, test) => {
+  test.skills = { records: [...test.skills.records, { skillId: 50736 }] };
+});
+secondRepeatReject(/reviewed raw source evidence bytes/, evidence => {
+  evidence.records[0].sourceName = evidence.records[1].sourceName;
+});
+secondRepeatReject(/reviewed raw source evidence bytes/, evidence => {
+  evidence.records[0].sourceDesc = evidence.records[0].sourceDesc.replace(/<[^>]+>/g, '');
+});
+secondRepeatReject(/reviewed raw source evidence bytes/, evidence => {
+  [evidence.records[0].orderedSkillIds[0], evidence.records[0].orderedSkillIds[1]] =
+    [evidence.records[0].orderedSkillIds[1], evidence.records[0].orderedSkillIds[0]];
+});
+secondRepeatReject(/reviewed raw source evidence bytes/, evidence => { evidence.sources.SkillInfo.commit = '0'.repeat(40); });
+secondRepeatReject(/reviewed raw source evidence bytes/, evidence => { evidence.records[0].nameKo = 'fixture'; });
+process.stdout.write('General SSR Equipment max-effect second repeat checks: PASS (65 source captures, no Skill admission)\n');
