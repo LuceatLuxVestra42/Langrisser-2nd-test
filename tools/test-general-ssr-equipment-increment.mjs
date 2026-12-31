@@ -7,6 +7,11 @@ import {
   verifyPinnedGeneralSsrSource,
 } from './general-ssr-equipment-increment-contract.mjs';
 
+import {
+  maxEffectSourcePath,
+  validateGeneralSsrMaxEffectSource,
+} from './validate-general-ssr-equipment-max-effect-source.mjs';
+
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const canonical = await read('canonical/general-ssr-equipment.v1.json');
 const exclusive = await read('canonical/exclusive-equipment.v1.json');
@@ -95,3 +100,55 @@ assert.equal(selectorResult.candidates[0].canonicalAdmission, 'NOT_APPROVED');
 assert.equal(selectorResult.candidates[0].publication, 'NOT_APPROVED');
 
 process.stdout.write('General SSR Equipment increment screening tests: PASS (206 baseline, 167 cross-domain collision set, ID/source boundaries, MANUAL_REVIEW and no admission/publication)\n');
+
+const effectInputs = {
+  evidenceBytes: await readFile(maxEffectSourcePath),
+  identity: canonical,
+  generated: await read('generated/general-ssr-equipment.v1.json'),
+  skills: await read('canonical/skills.v1.json'),
+};
+assert.doesNotThrow(() => validateGeneralSsrMaxEffectSource(effectInputs));
+const effectReject = (reason, modify) => {
+  const test = { ...effectInputs };
+  const evidence = JSON.parse(test.evidenceBytes.toString('utf8'));
+  modify(evidence, test);
+  test.evidenceBytes = Buffer.from(`${JSON.stringify(evidence, null, 2)}
+`);
+  assert.throws(() => validateGeneralSsrMaxEffectSource(test), reason);
+};
+effectReject(/source-only status/, evidence => { evidence.status = 'APPROVED'; });
+effectReject(/ordered pilot membership/, evidence => { evidence.records.reverse(); });
+effectReject(/ordered pilot membership/, evidence => { evidence.records[1] = evidence.records[0]; });
+effectReject(/ordered pilot membership/, evidence => { evidence.records[0].equipmentId = 265; });
+effectReject(/admitted general SSR/, (_, test) => {
+  test.identity = { records: canonical.records.filter(row => row.id !== 6) };
+});
+effectReject(/admitted general SSR/, (_, test) => {
+  test.generated = { equipment: test.generated.equipment.filter(row => row.equipmentId !== 6) };
+});
+effectReject(/physical source rows/, evidence => { evidence.records[0].skillRow = 11467; });
+effectReject(/native ordered skill levels/, evidence => { evidence.records[0].orderedSkillLevels.reverse(); });
+effectReject(/native ordered skill IDs/, evidence => {
+  evidence.records[0].orderedSkillIds[0] = evidence.records[0].orderedSkillIds[1];
+});
+effectReject(/terminal exact SkillInfo join/, evidence => { evidence.records[0].orderedSkillIds.reverse(); });
+effectReject(/terminal exact SkillInfo join/, evidence => {
+  evidence.records[0].maxEffectSkillId = evidence.records[1].maxEffectSkillId;
+  evidence.records[0].orderedSkillIds[4] = evidence.records[1].maxEffectSkillId;
+});
+effectReject(/existing canonical Skill overlap/, (_, test) => {
+  test.skills = { records: [...test.skills.records, { skillId: 50069 }] };
+});
+effectReject(/reviewed raw source evidence bytes/, evidence => {
+  evidence.records[0].sourceDesc = evidence.records[1].sourceDesc;
+});
+effectReject(/reviewed raw source evidence bytes/, evidence => {
+  evidence.records[0].sourceDesc = evidence.records[0].sourceDesc.replace(/<\/?color[^>]*>/g, '');
+});
+effectReject(/reviewed raw source evidence bytes/, evidence => {
+  [evidence.records[0].orderedSkillIds[0], evidence.records[0].orderedSkillIds[1]] =
+    [evidence.records[0].orderedSkillIds[1], evidence.records[0].orderedSkillIds[0]];
+});
+effectReject(/reviewed raw source evidence bytes/, evidence => { evidence.sources.SkillInfo.commit = '0'.repeat(40); });
+effectReject(/reviewed raw source evidence bytes/, evidence => { evidence.records[0].nameKo = 'fixture'; });
+process.stdout.write('General SSR Equipment max-effect source pilot checks: PASS (5 source captures, no Skill admission)\n');
