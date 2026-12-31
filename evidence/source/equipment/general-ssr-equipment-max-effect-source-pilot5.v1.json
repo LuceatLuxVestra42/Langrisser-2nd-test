@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CAPTURED_NOT_ADMITTED",
+  "sources": {
+    "EquipmentInfo": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentInfo.json",
+      "bytes": 1343806,
+      "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+      "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+    },
+    "SkillInfo": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataSkillInfo.json",
+      "bytes": 20948140,
+      "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+      "gitBlob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19"
+    },
+    "Stage2_5": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "7318905d9bc95f058b9599823a199f54793ebe26",
+      "path": "data/generated/equipment_stage2_5_effects.json",
+      "bytes": 580988,
+      "sha256": "056f3aaa5c9e89a4f392ad6f4e2cc090b3759a7475e01d47194fe89d83a8d46c",
+      "gitBlob": "649bdc7b4181ee119ffbd8416bc96e276d1b864b"
+    }
+  },
+  "records": [
+    {
+      "equipmentId": 6,
+      "equipmentRow": 5,
+      "orderedSkillIds": [
+        50065,
+        50066,
+        50067,
+        50068,
+        50069
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50069,
+      "skillRow": 11300,
+      "sourceName": "夜鹰",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>，魔防<color=#DC143C>+5%</color>。",
+      "stageRow": 0
+    },
+    {
+      "equipmentId": 7,
+      "equipmentRow": 6,
+      "orderedSkillIds": [
+        50232,
+        50233,
+        50234,
+        50235,
+        50236
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50236,
+      "skillRow": 11467,
+      "sourceName": "少女的怨恨",
+      "sourceDesc": "暴击率提升<color=#DC143C>10%</color>。暴击时战斗后，对敌军造成一次固定伤害，伤害值为自身攻击的<color=#DC143C>1</color>倍。",
+      "stageRow": 1
+    },
+    {
+      "equipmentId": 8,
+      "equipmentRow": 7,
+      "orderedSkillIds": [
+        50055,
+        50056,
+        50057,
+        50058,
+        50059
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50059,
+      "skillRow": 11290,
+      "sourceName": "狂暴",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>。主动进入战斗时，战后有<color=#DC143C>50%</color>的概率使敌军\"防御\"降低<color=#DC143C>20%</color>，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 2
+    },
+    {
+      "equipmentId": 13,
+      "equipmentRow": 12,
+      "orderedSkillIds": [
+        50070,
+        50071,
+        50072,
+        50073,
+        50074
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50074,
+      "skillRow": 11305,
+      "sourceName": "禁足",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>。主动进入战斗时，战后有<color=#DC143C>50%</color>的概率使敌军移动力降低<color=#DC143C>2</color>格，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 3
+    },
+    {
+      "equipmentId": 14,
+      "equipmentRow": 13,
+      "orderedSkillIds": [
+        50201,
+        50202,
+        50203,
+        50204,
+        50205
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50205,
+      "skillRow": 11436,
+      "sourceName": "屠龙者",
+      "sourceDesc": "攻击、生命<color=#DC143C>+8%</color>。与“龙”战斗时，攻击、防御、魔防额外提升<color=#DC143C>10%</color>。",
+      "stageRow": 4
+    }
+  ]
+}
