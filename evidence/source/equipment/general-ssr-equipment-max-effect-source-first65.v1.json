@@ -1,0 +1,1527 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CAPTURED_NOT_ADMITTED",
+  "sources": {
+    "EquipmentInfo": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentInfo.json",
+      "bytes": 1343806,
+      "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+      "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+    },
+    "SkillInfo": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataSkillInfo.json",
+      "bytes": 20948140,
+      "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+      "gitBlob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19"
+    },
+    "Stage2_5": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "7318905d9bc95f058b9599823a199f54793ebe26",
+      "path": "data/generated/equipment_stage2_5_effects.json",
+      "bytes": 580988,
+      "sha256": "056f3aaa5c9e89a4f392ad6f4e2cc090b3759a7475e01d47194fe89d83a8d46c",
+      "gitBlob": "649bdc7b4181ee119ffbd8416bc96e276d1b864b"
+    }
+  },
+  "records": [
+    {
+      "equipmentId": 15,
+      "equipmentRow": 14,
+      "orderedSkillIds": [
+        50075,
+        50076,
+        50077,
+        50078,
+        50079
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50079,
+      "skillRow": 11310,
+      "sourceName": "嗜血",
+      "sourceDesc": "攻击<color=#DC143C>+5%</color>。主动造成伤害之后，<color=#DC143C>50%</color>概率追加一次固定伤害，伤害值为英雄攻击的<color=#DC143C>1</color>倍。",
+      "stageRow": 5
+    },
+    {
+      "equipmentId": 22,
+      "equipmentRow": 21,
+      "orderedSkillIds": [
+        50318,
+        50319,
+        50320,
+        50321,
+        50322
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50322,
+      "skillRow": 11549,
+      "sourceName": "吞噬",
+      "sourceDesc": "生命<color=#DC143C>+5%</color>，攻击<color=#DC143C>+5%</color>。主动进入战斗时，战后对敌军造成一次固定伤害，伤害值为英雄攻击的<color=#DC143C>1</color>倍。",
+      "stageRow": 6
+    },
+    {
+      "equipmentId": 23,
+      "equipmentRow": 22,
+      "orderedSkillIds": [
+        50277,
+        50278,
+        50279,
+        50280,
+        50281
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50281,
+      "skillRow": 11509,
+      "sourceName": "激斗",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>，生命<color=#DC143C>+5%</color>。",
+      "stageRow": 7
+    },
+    {
+      "equipmentId": 24,
+      "equipmentRow": 23,
+      "orderedSkillIds": [
+        50099,
+        50100,
+        50101,
+        50102,
+        50103
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50103,
+      "skillRow": 11334,
+      "sourceName": "克敌先机",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>。主动进入战斗前，有<color=#DC143C>100%</color>的概率对敌军造成一次固定伤害，伤害值为英雄攻击的<color=#DC143C>1</color>倍。",
+      "stageRow": 8
+    },
+    {
+      "equipmentId": 30,
+      "equipmentRow": 29,
+      "orderedSkillIds": [
+        50288,
+        50289,
+        50290,
+        50291,
+        50292
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50292,
+      "skillRow": 11519,
+      "sourceName": "誓言",
+      "sourceDesc": "防御<color=#DC143C>+8%</color>，魔防<color=#DC143C>+8%</color>。",
+      "stageRow": 9
+    },
+    {
+      "equipmentId": 31,
+      "equipmentRow": 30,
+      "orderedSkillIds": [
+        50114,
+        50115,
+        50116,
+        50117,
+        50118
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50118,
+      "skillRow": 11349,
+      "sourceName": "雷神之力",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>。主动攻击进入战斗前，<color=#DC143C>100%</color>概率，驱散敌军身上<color=#DC143C>1</color>个强化效果。",
+      "stageRow": 10
+    },
+    {
+      "equipmentId": 32,
+      "equipmentRow": 31,
+      "orderedSkillIds": [
+        50293,
+        50294,
+        50295,
+        50296,
+        50297
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50297,
+      "skillRow": 11524,
+      "sourceName": "碎星",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>，防御<color=#DC143C>+5%</color>。",
+      "stageRow": 11
+    },
+    {
+      "equipmentId": 38,
+      "equipmentRow": 37,
+      "orderedSkillIds": [
+        50323,
+        50324,
+        50325,
+        50326,
+        50327
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50327,
+      "skillRow": 11554,
+      "sourceName": "圣裁",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>。主动进入战斗前，有<color=#DC143C>50%</color>的概率使得敌军“攻击、智力”降低<color=#DC143C>20%</color>，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 12
+    },
+    {
+      "equipmentId": 39,
+      "equipmentRow": 38,
+      "orderedSkillIds": [
+        50084,
+        50085,
+        50086,
+        50087,
+        50088
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50088,
+      "skillRow": 11319,
+      "sourceName": "千之棘",
+      "sourceDesc": "主动进入战斗时，防御提升<color=#DC143C>15%</color>，魔防提升<color=#DC143C>15%</color>。战斗后，有<color=#DC143C>50%</color>概率使敌军无法使用主动技能，无法遭受治疗，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 13
+    },
+    {
+      "equipmentId": 40,
+      "equipmentRow": 39,
+      "orderedSkillIds": [
+        50227,
+        50228,
+        50229,
+        50230,
+        50231
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50231,
+      "skillRow": 11462,
+      "sourceName": "流星直击",
+      "sourceDesc": "进入战斗前，每移动<color=#DC143C>1</color>格，攻击、防御、魔防各提升<color=#DC143C>5%</color>。（最多提升至<color=#DC143C>15%</color>）",
+      "stageRow": 14
+    },
+    {
+      "equipmentId": 46,
+      "equipmentRow": 45,
+      "orderedSkillIds": [
+        50298,
+        50299,
+        50300,
+        50301,
+        50302
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50302,
+      "skillRow": 11529,
+      "sourceName": "寄生之种",
+      "sourceDesc": "治疗效果<color=#DC143C>+15%</color>。主动进入战斗时，战后使得敌军“造成伤害”降低<color=#DC143C>20%</color>，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 15
+    },
+    {
+      "equipmentId": 47,
+      "equipmentRow": 46,
+      "orderedSkillIds": [
+        50135,
+        50136,
+        50137,
+        50138,
+        50139
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50139,
+      "skillRow": 11370,
+      "sourceName": "毒雾",
+      "sourceDesc": "和有弱化效果的敌军进入战斗时，智力提升<color=#DC143C>15%</color>。主动进入战斗时，战后有<color=#DC143C>30%</color>概率使敌军“晕眩”，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 16
+    },
+    {
+      "equipmentId": 48,
+      "equipmentRow": 47,
+      "orderedSkillIds": [
+        50125,
+        50126,
+        50127,
+        50128,
+        50129
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50129,
+      "skillRow": 11360,
+      "sourceName": "奇迹降临",
+      "sourceDesc": "范围技能伤害提升<color=#DC143C>15%</color>。造成伤害时，有<color=#DC143C>30%</color>概率使敌军遭受一个弱化效果。",
+      "stageRow": 17
+    },
+    {
+      "equipmentId": 52,
+      "equipmentRow": 51,
+      "orderedSkillIds": [
+        50328,
+        50329,
+        50330,
+        50331,
+        50332
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50332,
+      "skillRow": 11559,
+      "sourceName": "神射",
+      "sourceDesc": "物理伤害降低<color=#DC143C>10%</color>，部队的普通攻击射程提升<color=#DC143C>1</color>。",
+      "stageRow": 18
+    },
+    {
+      "equipmentId": 53,
+      "equipmentRow": 52,
+      "orderedSkillIds": [
+        50130,
+        50131,
+        50132,
+        50133,
+        50134
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50134,
+      "skillRow": 11365,
+      "sourceName": "九头蛇",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>。主动进入战斗前，有<color=#DC143C>50%</color>概率使敌军“造成伤害”降低<color=#DC143C>20%</color>，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 19
+    },
+    {
+      "equipmentId": 59,
+      "equipmentRow": 58,
+      "orderedSkillIds": [
+        50035,
+        50036,
+        50037,
+        50038,
+        50039
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50039,
+      "skillRow": 11270,
+      "sourceName": "抵御",
+      "sourceDesc": "防御<color=#DC143C>+10%</color>，遭受治疗效果<color=#DC143C>+10%</color>。",
+      "stageRow": 20
+    },
+    {
+      "equipmentId": 60,
+      "equipmentRow": 59,
+      "orderedSkillIds": [
+        50094,
+        50095,
+        50096,
+        50097,
+        50098
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50098,
+      "skillRow": 11329,
+      "sourceName": "大地领域",
+      "sourceDesc": "被攻击进入战斗时，防御提升<color=#DC143C>15%</color>。部队生命<color=#DC143C>80%</color>以上时，遭受魔法伤害降低<color=#DC143C>10%</color>。",
+      "stageRow": 21
+    },
+    {
+      "equipmentId": 73,
+      "equipmentRow": 72,
+      "orderedSkillIds": [
+        50166,
+        50167,
+        50168,
+        50169,
+        50170
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50170,
+      "skillRow": 11401,
+      "sourceName": "天羽",
+      "sourceDesc": "生命<color=#DC143C>+10%</color>。被攻击进入战斗前，有<color=#DC143C>30%</color>的概率驱散敌军<color=#DC143C>1</color>个强化效果，并随机附加<color=#DC143C>1</color>个弱化效果。",
+      "stageRow": 24
+    },
+    {
+      "equipmentId": 74,
+      "equipmentRow": 73,
+      "orderedSkillIds": [
+        50308,
+        50309,
+        50310,
+        50311,
+        50312
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50312,
+      "skillRow": 11539,
+      "sourceName": "魔蕴",
+      "sourceDesc": "生命<color=#DC143C>+5%</color>。被远程攻击时，防御、魔防提升<color=#DC143C>15%</color>。",
+      "stageRow": 25
+    },
+    {
+      "equipmentId": 80,
+      "equipmentRow": 79,
+      "orderedSkillIds": [
+        50176,
+        50177,
+        50178,
+        50179,
+        50180
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50180,
+      "skillRow": 11411,
+      "sourceName": "眷顾",
+      "sourceDesc": "生命<color=#DC143C>+10%</color>，防御<color=#DC143C>+5%</color>。",
+      "stageRow": 26
+    },
+    {
+      "equipmentId": 81,
+      "equipmentRow": 80,
+      "orderedSkillIds": [
+        50387,
+        50388,
+        50389,
+        50390,
+        50391
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50391,
+      "skillRow": 11614,
+      "sourceName": "大地辉光",
+      "sourceDesc": "被攻击时，魔防提升<color=#DC143C>15%</color>，部队生命<color=#DC143C>80%</color>以上时，遭受物理伤害降低<color=#DC143C>10%</color>。",
+      "stageRow": 27
+    },
+    {
+      "equipmentId": 94,
+      "equipmentRow": 93,
+      "orderedSkillIds": [
+        50171,
+        50172,
+        50173,
+        50174,
+        50175
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50175,
+      "skillRow": 11406,
+      "sourceName": "圣洁祝福",
+      "sourceDesc": "生命<color=#DC143C>+10%</color>。行动结束时，<color=#DC143C>100%</color>的概率对自身<color=#DC143C>2</color>格范围内的<color=#DC143C>1</color>名其他友军施加<color=#DC143C>1</color>个随机的强化效果。",
+      "stageRow": 30
+    },
+    {
+      "equipmentId": 95,
+      "equipmentRow": 94,
+      "orderedSkillIds": [
+        50303,
+        50304,
+        50305,
+        50306,
+        50307
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50307,
+      "skillRow": 11534,
+      "sourceName": "魔障",
+      "sourceDesc": "魔防<color=#DC143C>+10%</color>，生命<color=#DC143C>+5%</color>。",
+      "stageRow": 31
+    },
+    {
+      "equipmentId": 99,
+      "equipmentRow": 98,
+      "orderedSkillIds": [
+        50338,
+        50339,
+        50340,
+        50341,
+        50342
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50342,
+      "skillRow": 11569,
+      "sourceName": "神御",
+      "sourceDesc": "攻击<color=#DC143C>+8%</color>。被攻击时，防御提升<color=#DC143C>10%</color>。",
+      "stageRow": 32
+    },
+    {
+      "equipmentId": 100,
+      "equipmentRow": 99,
+      "orderedSkillIds": [
+        50344,
+        50345,
+        50346,
+        50347,
+        50348
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50348,
+      "skillRow": 11574,
+      "sourceName": "神行",
+      "sourceDesc": "防御<color=#DC143C>+8%</color>，移动力<color=#DC143C>+1</color>。",
+      "stageRow": 33
+    },
+    {
+      "equipmentId": 106,
+      "equipmentRow": 105,
+      "orderedSkillIds": [
+        50313,
+        50314,
+        50315,
+        50316,
+        50317
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50317,
+      "skillRow": 11544,
+      "sourceName": "精灵之怒",
+      "sourceDesc": "主动进入战斗时，攻击、防御提升<color=#DC143C>8%</color>。",
+      "stageRow": 34
+    },
+    {
+      "equipmentId": 107,
+      "equipmentRow": 106,
+      "orderedSkillIds": [
+        50161,
+        50162,
+        50163,
+        50164,
+        50165
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50165,
+      "skillRow": 11396,
+      "sourceName": "神圣庇护",
+      "sourceDesc": "智力<color=#DC143C>+8%</color>。免疫:“无法使用主动技能”。",
+      "stageRow": 35
+    },
+    {
+      "equipmentId": 108,
+      "equipmentRow": 107,
+      "orderedSkillIds": [
+        50582,
+        50583,
+        50584,
+        50585,
+        50586
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50586,
+      "skillRow": 11809,
+      "sourceName": "反弹",
+      "sourceDesc": "智力<color=#DC143C>+8%</color>。被远程攻击进入战斗时，可以反弹本次遭受伤害的<color=#DC143C>30%</color>。",
+      "stageRow": 36
+    },
+    {
+      "equipmentId": 114,
+      "equipmentRow": 113,
+      "orderedSkillIds": [
+        50587,
+        50588,
+        50589,
+        50590,
+        50591
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50591,
+      "skillRow": 11814,
+      "sourceName": "斩龙",
+      "sourceDesc": "攻击<color=#DC143C>+8%</color>。和“飞兵”战斗时，攻击额外提升<color=#DC143C>12%</color>。",
+      "stageRow": 37
+    },
+    {
+      "equipmentId": 115,
+      "equipmentRow": 114,
+      "orderedSkillIds": [
+        50109,
+        50110,
+        501111,
+        50112,
+        50113
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50113,
+      "skillRow": 11344,
+      "sourceName": "女神之泪",
+      "sourceDesc": "治疗效果<color=#DC143C>+15%</color>。行动结束时，为周围<color=#DC143C>2</color>格的<color=#DC143C>3</color>个其他友军驱散<color=#DC143C>1</color>个弱化效果。",
+      "stageRow": 38
+    },
+    {
+      "equipmentId": 116,
+      "equipmentRow": 115,
+      "orderedSkillIds": [
+        50196,
+        50197,
+        50198,
+        50199,
+        50200
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50200,
+      "skillRow": 11431,
+      "sourceName": "时光回溯",
+      "sourceDesc": "智力<color=#DC143C>+8%</color>，使用主动技能造成伤害时，<color=#DC143C>30%</color>的概率，使得该技能冷却时间<color=#DC143C>-1</color>。",
+      "stageRow": 39
+    },
+    {
+      "equipmentId": 120,
+      "equipmentRow": 119,
+      "orderedSkillIds": [
+        50366,
+        50367,
+        50368,
+        50369,
+        50370
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50370,
+      "skillRow": 11594,
+      "sourceName": "光尘",
+      "sourceDesc": "魔防<color=#DC143C>+8%</color>。免疫:“防御、魔防降低”。",
+      "stageRow": 40
+    },
+    {
+      "equipmentId": 121,
+      "equipmentRow": 120,
+      "orderedSkillIds": [
+        50217,
+        50218,
+        50219,
+        50220,
+        50221
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50221,
+      "skillRow": 11452,
+      "sourceName": "星之守护",
+      "sourceDesc": "智力<color=#DC143C>+8%</color>。和“刺客”“弓手”战斗时，防御提升<color=#DC143C>30%</color>。",
+      "stageRow": 41
+    },
+    {
+      "equipmentId": 122,
+      "equipmentRow": 121,
+      "orderedSkillIds": [
+        50141,
+        50142,
+        50143,
+        50144,
+        50145
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50145,
+      "skillRow": 11376,
+      "sourceName": "霸者",
+      "sourceDesc": "全属性<color=#DC143C>+5%</color>。免疫:“防御、魔防降低”、“攻击、智力降低”、“移动力降低”。",
+      "stageRow": 42
+    },
+    {
+      "equipmentId": 126,
+      "equipmentRow": 125,
+      "orderedSkillIds": [
+        50104,
+        50105,
+        50106,
+        50107,
+        50108
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50108,
+      "skillRow": 11339,
+      "sourceName": "反射",
+      "sourceDesc": "生命<color=#DC143C>+8%</color>。被近战攻击时，反弹本次遭受伤害的<color=#DC143C>30%</color>。",
+      "stageRow": 43
+    },
+    {
+      "equipmentId": 127,
+      "equipmentRow": 126,
+      "orderedSkillIds": [
+        50206,
+        50207,
+        50208,
+        50209,
+        50210
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50210,
+      "skillRow": 11441,
+      "sourceName": "驱魔者",
+      "sourceDesc": "治疗效果<color=#DC143C>+15%</color>。和魔族、法师战斗时，智力、魔防、防御提升<color=#DC143C>20%</color>。",
+      "stageRow": 44
+    },
+    {
+      "equipmentId": 128,
+      "equipmentRow": 127,
+      "orderedSkillIds": [
+        50211,
+        50212,
+        50213,
+        50214,
+        50215
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50215,
+      "skillRow": 11446,
+      "sourceName": "圣杯",
+      "sourceDesc": "智力<color=#DC143C>+5%</color>。本回合如果造成过伤害，行动结束时为周围<color=#DC143C>1</color>格的其他友军恢复<color=#DC143C>15%</color>的生命。",
+      "stageRow": 45
+    },
+    {
+      "equipmentId": 132,
+      "equipmentRow": 131,
+      "orderedSkillIds": [
+        50592,
+        50593,
+        50594,
+        50595,
+        50596
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50596,
+      "skillRow": 11819,
+      "sourceName": "圣王祝福",
+      "sourceDesc": "当周围<color=#DC143C>2</color>格有我方友军时，战斗中，防御、魔防提升<color=#DC143C>10%</color>",
+      "stageRow": 46
+    },
+    {
+      "equipmentId": 133,
+      "equipmentRow": 132,
+      "orderedSkillIds": [
+        50361,
+        50362,
+        50363,
+        50364,
+        50365
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50365,
+      "skillRow": 11589,
+      "sourceName": "天佑",
+      "sourceDesc": "生命<color=#DC143C>+10%</color>，治疗效果<color=#DC143C>+10%</color>。免疫:“眩晕”。",
+      "stageRow": 47
+    },
+    {
+      "equipmentId": 134,
+      "equipmentRow": 133,
+      "orderedSkillIds": [
+        50222,
+        50223,
+        50224,
+        50225,
+        50226
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50226,
+      "skillRow": 11457,
+      "sourceName": "血契",
+      "sourceDesc": "生命<color=#DC143C>+15%</color>。免疫:“无法被治疗”、“无法遭受强化效果”。",
+      "stageRow": 48
+    },
+    {
+      "equipmentId": 137,
+      "equipmentRow": 136,
+      "orderedSkillIds": [
+        50597,
+        50598,
+        50599,
+        50600,
+        50601
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50601,
+      "skillRow": 11824,
+      "sourceName": "叹息之伤",
+      "sourceDesc": "主动攻击进入战斗时，暴击率提升<color=#DC143C>15%</color>，同时遭受伤害降低<color=#DC143C>30%</color>。",
+      "stageRow": 49
+    },
+    {
+      "equipmentId": 140,
+      "equipmentRow": 139,
+      "orderedSkillIds": [
+        50602,
+        50603,
+        50604,
+        50605,
+        50606
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50606,
+      "skillRow": 11829,
+      "sourceName": "守护者",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>，防御<color=#DC143C>+5%</color>。",
+      "stageRow": 50
+    },
+    {
+      "equipmentId": 144,
+      "equipmentRow": 142,
+      "orderedSkillIds": [
+        50607,
+        50608,
+        50609,
+        50610,
+        50611
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50611,
+      "skillRow": 11834,
+      "sourceName": "战地威慑",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>。主动进入战斗前，有<color=#DC143C>50%</color>的概率使敌军的被动技能无法生效，持续<color=#DC143C>2</color>回合。",
+      "stageRow": 51
+    },
+    {
+      "equipmentId": 147,
+      "equipmentRow": 145,
+      "orderedSkillIds": [
+        50612,
+        50613,
+        50614,
+        50615,
+        50616
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50616,
+      "skillRow": 11839,
+      "sourceName": "馈赠",
+      "sourceDesc": "智力<color=#DC143C>+5%</color>。主动攻击进入战斗时，战后为生命最低的友军部队恢复生命。恢复量为施法者智力的<color=#DC143C>3</color>倍。",
+      "stageRow": 52
+    },
+    {
+      "equipmentId": 150,
+      "equipmentRow": 148,
+      "orderedSkillIds": [
+        50617,
+        50618,
+        50619,
+        50620,
+        50621
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50621,
+      "skillRow": 11844,
+      "sourceName": "矛与盾",
+      "sourceDesc": "防御<color=#DC143C>+10%</color>。战斗时无视敌军防御<color=#DC143C>15%</color>",
+      "stageRow": 53
+    },
+    {
+      "equipmentId": 153,
+      "equipmentRow": 151,
+      "orderedSkillIds": [
+        50622,
+        50623,
+        50624,
+        50625,
+        50626
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50626,
+      "skillRow": 11849,
+      "sourceName": "圣光闪烁",
+      "sourceDesc": "治疗效果<color=#DC143C>+15%</color>。主动进入战斗时，战后有<color=#DC143C>100%</color>的概率，使敌军“移动力”降低<color=#DC143C>2</color>格，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 54
+    },
+    {
+      "equipmentId": 157,
+      "equipmentRow": 155,
+      "orderedSkillIds": [
+        50627,
+        50628,
+        50629,
+        50630,
+        50631
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50631,
+      "skillRow": 11854,
+      "sourceName": "血之弦音",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>，防御<color=#DC143C>+5%</color>。",
+      "stageRow": 55
+    },
+    {
+      "equipmentId": 158,
+      "equipmentRow": 156,
+      "orderedSkillIds": [
+        50632,
+        50633,
+        50634,
+        50635,
+        50636
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50636,
+      "skillRow": 11859,
+      "sourceName": "极限",
+      "sourceDesc": "攻击<color=#DC143C>+10%</color>。部队不会受到近战伤害减免效果影响。",
+      "stageRow": 56
+    },
+    {
+      "equipmentId": 163,
+      "equipmentRow": 161,
+      "orderedSkillIds": [
+        50637,
+        50638,
+        50639,
+        50640,
+        50641
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50641,
+      "skillRow": 11864,
+      "sourceName": "血盾",
+      "sourceDesc": "生命、防御<color=#DC143C>+5%</color>。被近战攻击时，有<color=#DC143C>30%</color>的概率发动，本次战斗部队遭受伤害降低<color=#DC143C>30%</color>。",
+      "stageRow": 57
+    },
+    {
+      "equipmentId": 164,
+      "equipmentRow": 162,
+      "orderedSkillIds": [
+        50642,
+        50643,
+        50644,
+        50645,
+        50646
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50646,
+      "skillRow": 11869,
+      "sourceName": "风墙",
+      "sourceDesc": "生命、防御<color=#DC143C>+5%</color>。被远程攻击时，有<color=#DC143C>30%</color>的概率发动，本次战斗部队遭受伤害降低<color=#DC143C>30%</color>。",
+      "stageRow": 58
+    },
+    {
+      "equipmentId": 165,
+      "equipmentRow": 163,
+      "orderedSkillIds": [
+        50647,
+        50648,
+        50649,
+        50650,
+        50651
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50651,
+      "skillRow": 11874,
+      "sourceName": "镜反",
+      "sourceDesc": "生命、防御<color=#DC143C>+5%</color>。被近战攻击前，对敌军造成固定伤害，伤害值为英雄防御的<color=#DC143C>1.5</color>倍。",
+      "stageRow": 59
+    },
+    {
+      "equipmentId": 171,
+      "equipmentRow": 169,
+      "orderedSkillIds": [
+        50657,
+        50658,
+        50659,
+        50660,
+        50661
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50661,
+      "skillRow": 11884,
+      "sourceName": "暗潮",
+      "sourceDesc": "生命<color=#DC143C>+5%</color>。被攻击时，防御提升<color=#DC143C>15%</color>。",
+      "stageRow": 61
+    },
+    {
+      "equipmentId": 172,
+      "equipmentRow": 170,
+      "orderedSkillIds": [
+        50662,
+        50663,
+        50664,
+        50665,
+        50666
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50666,
+      "skillRow": 11889,
+      "sourceName": "金刚",
+      "sourceDesc": "被攻击时，攻击、暴击率提升<color=#DC143C>15%</color>",
+      "stageRow": 62
+    },
+    {
+      "equipmentId": 173,
+      "equipmentRow": 171,
+      "orderedSkillIds": [
+        50667,
+        50668,
+        50669,
+        50670,
+        50671
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50671,
+      "skillRow": 11894,
+      "sourceName": "混乱咒",
+      "sourceDesc": "生命<color=#DC143C>+10%</color>。被攻击进入战斗前，有<color=#DC143C>50%</color>的概率使敌军遭受一个随机的弱化效果。",
+      "stageRow": 63
+    },
+    {
+      "equipmentId": 174,
+      "equipmentRow": 172,
+      "orderedSkillIds": [
+        50672,
+        50673,
+        50674,
+        50675,
+        50676
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50676,
+      "skillRow": 11899,
+      "sourceName": "幸运",
+      "sourceDesc": "防御<color=#DC143C>+10%</color>。部队生命值<color=#DC143C>100%</color>时，遭受所有伤害降低<color=#DC143C>40%</color>。",
+      "stageRow": 64
+    },
+    {
+      "equipmentId": 179,
+      "equipmentRow": 177,
+      "orderedSkillIds": [
+        50677,
+        50678,
+        50679,
+        50680,
+        50681
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50681,
+      "skillRow": 11904,
+      "sourceName": "生命祝福",
+      "sourceDesc": "防御<color=#DC143C>+10%</color>，遭受治疗效果<color=#DC143C>+10%</color>。",
+      "stageRow": 65
+    },
+    {
+      "equipmentId": 180,
+      "equipmentRow": 178,
+      "orderedSkillIds": [
+        50682,
+        50683,
+        50684,
+        50685,
+        50686
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50686,
+      "skillRow": 11909,
+      "sourceName": "繁星",
+      "sourceDesc": "魔防<color=#DC143C>+10%</color>，生命<color=#DC143C>+5%</color>。",
+      "stageRow": 66
+    },
+    {
+      "equipmentId": 181,
+      "equipmentRow": 179,
+      "orderedSkillIds": [
+        50687,
+        50688,
+        50689,
+        50690,
+        50691
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50691,
+      "skillRow": 11914,
+      "sourceName": "死亡宣告",
+      "sourceDesc": "遭受暴击率降低<color=#DC143C>40%</color>。被攻击进入战斗前，有<color=#DC143C>30%</color>的概率，使得敌军“遭受伤害”提升<color=#DC143C>20%</color>，持续<color=#DC143C>2</color>回合。",
+      "stageRow": 67
+    },
+    {
+      "equipmentId": 182,
+      "equipmentRow": 180,
+      "orderedSkillIds": [
+        50692,
+        50693,
+        50694,
+        50695,
+        50696
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50696,
+      "skillRow": 11919,
+      "sourceName": "光明",
+      "sourceDesc": "魔防<color=#DC143C>+10%</color>，被近战攻击进入战斗前，有<color=#DC143C>20%</color>的概率使得本次战斗中，部队不会受到近战伤害减免效果的影响。",
+      "stageRow": 68
+    },
+    {
+      "equipmentId": 187,
+      "equipmentRow": 185,
+      "orderedSkillIds": [
+        50697,
+        50698,
+        50699,
+        50700,
+        50701
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50701,
+      "skillRow": 11924,
+      "sourceName": "领袖",
+      "sourceDesc": "生命<color=#DC143C>+10%</color>。行动结束时，使相邻的<color=#DC143C>1</color>名其他友军\"防御\"提升<color=#DC143C>20%</color>，且免疫“防御、魔防降低”、“无法遭受治疗”，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 69
+    },
+    {
+      "equipmentId": 188,
+      "equipmentRow": 186,
+      "orderedSkillIds": [
+        50702,
+        50703,
+        50704,
+        50705,
+        50706
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50706,
+      "skillRow": 11929,
+      "sourceName": "血之惊悚",
+      "sourceDesc": "防御<color=#DC143C>+10%</color>。行动结束时，<color=#DC143C>50%</color>概率使自身<color=#DC143C>2</color>格范围内的<color=#DC143C>1</color>个敌军\"防御\"降低<color=#DC143C>20%</color>，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 70
+    },
+    {
+      "equipmentId": 189,
+      "equipmentRow": 187,
+      "orderedSkillIds": [
+        50707,
+        50708,
+        50709,
+        50710,
+        50711
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50711,
+      "skillRow": 11934,
+      "sourceName": "死神的呼吸",
+      "sourceDesc": "生命<color=#DC143C>+10%</color>。如果本回合消灭过敌军，则在完成行动后，使自身<color=#DC143C>2</color>格范围内的敌军在下回合结束时，损失生命上限的<color=#DC143C>20%</color>。",
+      "stageRow": 71
+    },
+    {
+      "equipmentId": 195,
+      "equipmentRow": 193,
+      "orderedSkillIds": [
+        50717,
+        50718,
+        50719,
+        50720,
+        50721
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50721,
+      "skillRow": 11944,
+      "sourceName": "王者祝福",
+      "sourceDesc": "生命、魔防<color=#DC143C>+5%</color>。行动结束时，使相邻的<color=#DC143C>1</color>名其他友军“造成伤害”提升<color=#DC143C>20%</color>，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 73
+    },
+    {
+      "equipmentId": 196,
+      "equipmentRow": 194,
+      "orderedSkillIds": [
+        50722,
+        50723,
+        50724,
+        50725,
+        50726
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50726,
+      "skillRow": 11949,
+      "sourceName": "邪神护体",
+      "sourceDesc": "生命<color=#DC143C>+5%</color>。被近身战斗时，防御提升<color=#DC143C>15%</color>。",
+      "stageRow": 74
+    },
+    {
+      "equipmentId": 197,
+      "equipmentRow": 195,
+      "orderedSkillIds": [
+        50727,
+        50728,
+        50729,
+        50730,
+        50731
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50731,
+      "skillRow": 11954,
+      "sourceName": "世界蛇之毒",
+      "sourceDesc": "生命、防御<color=#DC143C>+5%</color>。行动结束时，有<color=#DC143C>50%</color>的概率使自身<color=#DC143C>2</color>格范围内的<color=#DC143C>1</color>个敌军“造成伤害”降低<color=#DC143C>15%</color>，持续<color=#DC143C>1</color>回合。",
+      "stageRow": 75
+    }
+  ]
+}
