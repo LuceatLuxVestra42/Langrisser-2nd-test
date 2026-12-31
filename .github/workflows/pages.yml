@@ -74,6 +74,114 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Observe own pending Pages deployment
+        if: github.event_name == 'workflow_run' && github.run_number == '673' && github.run_attempt == '1' && github.event.workflow_run.run_attempt == 1
+        continue-on-error: true
+        timeout-minutes: 1
+        run: |
+          if receipt=$(timeout -k 1s 10s python3 -I - 2>/dev/null <<'PY'
+          import json, os, re
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+          class Stop(HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          def need(ok):
+              if not ok:
+                  raise ValueError()
+
+          def ident(n):
+              need(type(n) is int and n > 0)
+              return n
+
+          def get(path):
+              req = Request("https://api.github.com/repos/" + repo + path, headers={
+                  "Accept": "application/vnd.github+json", "Cache-Control": "no-cache",
+                  "X-GitHub-Api-Version": "2022-11-28"})
+              with build_opener(Stop).open(req, timeout=4) as res:
+                  need(res.status == 200)
+                  data = res.read(524289)
+                  need(len(data) <= 524288)
+                  return json.loads(data)
+
+          def latest():
+              dep, = get("/deployments?environment=github-pages&per_page=1")
+              need(dep["sha"] == sha and dep["environment"] == "github-pages" and
+                   dep["ref"] == "main" and dep["performed_via_github_app"]["id"] == 15368)
+              return ident(dep["id"])
+
+          def pending():
+              st, = get(f"/deployments/{deployment}/statuses?per_page=1")
+              need(st["state"] in ("pending", "in_progress") and st["environment"] == "github-pages" and
+                   st["deployment_url"] == f"https://api.github.com/repos/{repo}/deployments/{deployment}" and
+                   st["log_url"] == f"https://github.com/{repo}/actions/runs/{run}/job/{job}")
+              return ident(st["id"]), st["state"]
+
+          stage = "context"
+          try:
+              env = os.environ
+              repo = "LuceatLuxVestra42/Langrisser-2nd-test"
+              sha = env["GITHUB_SHA"]
+              run = ident(int(env["GITHUB_RUN_ID"]))
+              need(env["GITHUB_REPOSITORY"] == repo and env["GITHUB_REPOSITORY_ID"] == "1382541829"
+                   and env["GITHUB_JOB"] == "deploy" and env["GITHUB_RUN_ATTEMPT"] == "1"
+                   and env["GITHUB_REF"] == "refs/heads/main" and env["GITHUB_EVENT_NAME"] == "workflow_run"
+                   and re.fullmatch("[a-f0-9]{40}", sha) and env["GITHUB_WORKFLOW_SHA"] == sha)
+              with open(env["GITHUB_EVENT_PATH"], encoding="utf-8") as file:
+                  event = json.load(file)
+              ci = event["workflow_run"]
+              need(event["action"] == "completed" and ci["event"] == "push" and ci["head_sha"] == sha
+                   and ci["head_branch"] == "main" and ci["path"] == ".github/workflows/ci.yml"
+                   and ci["status"] == "completed" and ci["conclusion"] == "success"
+                   and ci["repository"]["id"] == ci["head_repository"]["id"] == 1382541829)
+              stage = "run"
+              current = get(f"/actions/runs/{run}")
+              need(current["id"] == run and current["run_attempt"] == 1 and current["workflow_id"] == 400650228
+                   and current["run_number"] == ident(int(env["GITHUB_RUN_NUMBER"]))
+                   and current["repository"]["id"] == current["head_repository"]["id"] == 1382541829
+                   and current["event"] == "workflow_run" and current["path"] == ".github/workflows/pages.yml"
+                   and current["head_sha"] == sha and current["head_branch"] == "main"
+                   and current["status"] == "in_progress" and current["conclusion"] is None)
+              stage = "job"
+              jobs = get(f"/actions/runs/{run}/attempts/1/jobs?per_page=100")
+              rows = jobs["jobs"]
+              need(jobs["total_count"] == len(rows) == 2 and all(
+                  j["run_id"] == run and j["run_attempt"] == 1 and j["head_sha"] == sha for j in rows))
+              build, = [j for j in rows if j["name"] == "build"]
+              deploy, = [j for j in rows if j["name"] == "deploy"]
+              job = ident(deploy["id"])
+              need(build["conclusion"] == "success" and build["status"] == "completed" and
+                   deploy["status"] == "in_progress" and deploy["conclusion"] is None)
+              step, = [s for s in deploy["steps"] if s["status"] == "in_progress"]
+              need(step["name"] == "Observe own pending Pages deployment" and step["number"] == 2 and step["conclusion"] is None)
+              stage = "deployment"
+              deployment = latest()
+              same, = get(f"/deployments?environment=github-pages&sha={sha}&per_page=2")
+              need(same["id"] == deployment and same["sha"] == sha)
+              stage = "status"
+              status, state = pending()
+              stage = "recheck"
+              need(get("/git/ref/heads/main")["object"]["sha"] == sha)
+              need(latest() == deployment and pending() == (status, state))
+          except Exception:
+              print("PAGES_OBSERVE_HOLD", stage)
+              raise SystemExit(1) from None
+          print("PAGES_OBSERVE_OK", json.dumps(dict(sha=sha, run=run, attempt=1, job=job,
+                deployment=deployment, status=status, state=state), sort_keys=True))
+          PY
+          ); then
+            shape='^PAGES_OBSERVE_OK \{"attempt": 1, "deployment": [1-9][0-9]*, "job": [1-9][0-9]*, "run": ([1-9][0-9]*), "sha": "([0-9a-f]{40})", "state": "(pending|in_progress)", "status": [1-9][0-9]*\}$'
+            if [[ $receipt =~ $shape && ${BASH_REMATCH[1]} == "$GITHUB_RUN_ID" && ${BASH_REMATCH[2]} == "$GITHUB_SHA" ]]; then
+              printf '%s\n' "$receipt"
+              exit 0
+            fi
+          elif [[ $receipt =~ ^PAGES_OBSERVE_HOLD\ (context|run|job|deployment|status|recheck)$ ]]; then
+            printf '%s\n' "$receipt"
+            exit 1
+          fi
+          echo 'PAGES_OBSERVE_HOLD diagnostic'
+          exit 1
       - name: Deploy validated Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4
