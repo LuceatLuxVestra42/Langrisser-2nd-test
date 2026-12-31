@@ -1,0 +1,38 @@
+name: Temporary Pages read access proof
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - .github/workflows/pages-read-access-probe.yml
+      - tools/probe-pages-read-access.py
+
+permissions: {}
+
+jobs:
+  read-proof:
+    if: >-
+      github.repository_id == '1382541829' &&
+      github.event.pull_request.head.repo.id == github.event.repository.id &&
+      github.event.pull_request.head.ref == 'work/pages-zero-diff-hosted-read-proof'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            tools/verify-public-byte-parity.py
+            tools/verify-pages-zero-diff.py
+            tools/probe-pages-read-access.py
+          sparse-checkout-cone-mode: false
+      - name: Read pinned official production evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/probe-pages-read-access.py
