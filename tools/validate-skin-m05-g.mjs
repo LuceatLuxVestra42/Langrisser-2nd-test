@@ -157,7 +157,22 @@ const FINAL_NATIVE_SKIN = {
     9919702: [99197, 2, 9919702, 99197, "Spine/Char/Awakener_ABS/Awakener_Skin02_Prefab.prefab"],
   },
 };
-const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN];
+const MIXED_NATIVE_SKIN = {
+  ids: [302, 403, 406, 803, 805],
+  directory: 'assets/skin-admissions/native-mixed-direct-pilot5',
+  evidencePath: 'evidence/assets/skin-native-mixed-direct-source-pilot5.v1.json',
+  evidenceSHA256: '625a4457c4622c6d424d610990b75f99e9002722f9cf30ab51b6d05a3d74ed56',
+  bindings: {
+    302: [3, 2, 302, 3, "Spine/Char/Grenier_ABS/Grenier_Skin02_Prefab.prefab"],
+    403: [4, 3, 403, 4, "Spine/Char/Aimeeda_ABS/Aimeeda_Skin03_Prefab.prefab"],
+    406: [4, 6, 406, 4, "Spine/Char/Aimeeda_ABS/Aimeeda_Skin06_Prefab.prefab"],
+    803: [8, 3, 803, 8, "Spine/Char/Lana_ABS/Lana_Skin2_Prefab.prefab"],
+    805: [8, 6, 805, 8, "Spine/Char/Lana_ABS/Lana_Skin6_Prefab.prefab"],
+  },
+  scope: 'NATIVE_MIXED_DIRECT_PILOT_SOURCE_ONLY',
+  rawAcquisition: { 302: {}, 403: {}, 406: {}, 803: { GetPathType: 2 }, 805: { GetPathType: 2 } },
+};
+const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN];
 
 function nativeSkinPath(directory, skinId) {
   return `${directory}/skin-${skinId}.webp`;
@@ -177,6 +192,10 @@ export function loadDirectNativeSkinAssets(root = process.cwd()) {
 
 export function loadFinalNativeSkinAssets(root = process.cwd()) {
   return loadNativeSkinBatch(root, FINAL_NATIVE_SKIN);
+}
+
+export function loadMixedNativeSkinAssets(root = process.cwd()) {
+  return loadNativeSkinBatch(root, MIXED_NATIVE_SKIN);
 }
 
 async function loadNativeSkinBatch(root, { ids, directory }) {
@@ -210,7 +229,7 @@ async function loadNativeSkinBatch(root, { ids, directory }) {
 function validateNativeSkinSourceOnly(input) {
   const { assetRegistry, admissions, publication, composed, publicConsumer, publicAssets, m03Consumer,
     heroIdentities, nativeSkinEvidenceText, nativeSkinAssets, directNativeSkinEvidenceText, directNativeSkinAssets,
-    finalNativeSkinEvidenceText, finalNativeSkinAssets } = input;
+    finalNativeSkinEvidenceText, finalNativeSkinAssets, mixedNativeSkinEvidenceText, mixedNativeSkinAssets } = input;
   const ids = NATIVE_SKIN_BATCHES.flatMap((batch) => batch.ids);
   const excluded = new Set(ids);
   assert.equal(excluded.size, ids.length, 'native skin source-only batch overlap');
@@ -229,12 +248,15 @@ function validateNativeSkinSourceOnly(input) {
   const pilotCount = validateNativeSkinBatch(PILOT_NATIVE_SKIN, nativeSkinEvidenceText, nativeSkinAssets, heroIdentities);
   const directCount = validateNativeSkinBatch(DIRECT_NATIVE_SKIN, directNativeSkinEvidenceText, directNativeSkinAssets, heroIdentities);
   const finalCount = validateNativeSkinBatch(FINAL_NATIVE_SKIN, finalNativeSkinEvidenceText, finalNativeSkinAssets, heroIdentities);
-  return pilotCount + directCount + finalCount;
+  const mixedCount = validateNativeSkinBatch(MIXED_NATIVE_SKIN, mixedNativeSkinEvidenceText, mixedNativeSkinAssets, heroIdentities);
+  return pilotCount + directCount + finalCount + mixedCount;
 }
 
-function validateNativeSkinBatch({ ids, directory, bindings, evidenceSHA256 }, nativeSkinEvidenceText, nativeSkinAssets, heroIdentities) {
+function validateNativeSkinBatch({
+  ids, directory, bindings, evidenceSHA256, scope = 'NATIVE_TYPE4_SOURCE_ONLY', rawAcquisition,
+}, nativeSkinEvidenceText, nativeSkinAssets, heroIdentities) {
   const evidence = JSON.parse(nativeSkinEvidenceText);
-  assert.ok(evidence.schemaVersion === 1 && evidence.scope === 'NATIVE_TYPE4_SOURCE_ONLY'
+  assert.ok(evidence.schemaVersion === 1 && evidence.scope === scope
     && evidence.publicationApproved === false && evidence.semanticAdmissionApproved === false
     && evidence.includedInBuild === false && evidence.clientReleaseSynchronization === 'UNPROVEN',
   'native skin source-only evidence boundary');
@@ -243,7 +265,21 @@ function validateNativeSkinBatch({ ids, directory, bindings, evidenceSHA256 }, n
     [...ids].sort((a, b) => a - b), 'native skin actual ID inventory');
   for (const row of evidence.records) {
     const id = row.skinId;
-    assert.equal(row.encodedType, 4, `native skin encoded type ${id}`);
+    if (rawAcquisition) {
+      same(row.rawAcquisition, rawAcquisition[id], `mixed skin raw GetPathType ${id}`);
+      assert.ok(!Object.hasOwn(row, 'encodedType'), `mixed skin raw GetPathType ${id}`);
+      same(Object.keys(row.rawPrimaryResource).sort(), ['ID', 'Image', 'Name', 'SpineAssetPath'],
+        `mixed skin direct primary resource shape ${id}`);
+      assert.ok(row.rawPrimaryResource.ID === id && row.skinResourceId === id
+        && row.rawPrimaryResource.SpineAssetPath === row.prefab,
+      `mixed skin explicit native primary resource ${id}`);
+      same(row.renderProof, {
+        purpose: 'explicit resource-ID single-layer direct portrait',
+        status: 'MECHANICAL_PASS_VISUAL_PENDING', prefab: row.prefab, skinResourceId: id,
+      }, `mixed skin direct render receipt ${id}`);
+    } else {
+      assert.equal(row.encodedType, 4, `native skin encoded type ${id}`);
+    }
     same([row.heroId, row.sourceOrder, row.skinResourceId, row.heroCharImageId, row.prefab],
       bindings[id], `native skin owner/order/resource ${id}`);
     assert.equal(heroIdentities.records.filter((hero) => hero.heroId === row.heroId).length, 1,
@@ -383,6 +419,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   input.directNativeSkinAssets = await loadDirectNativeSkinAssets(root);
   input.finalNativeSkinEvidenceText = await readFile(resolve(root, FINAL_NATIVE_SKIN.evidencePath), 'utf8');
   input.finalNativeSkinAssets = await loadFinalNativeSkinAssets(root);
+  input.mixedNativeSkinEvidenceText = await readFile(resolve(root, MIXED_NATIVE_SKIN.evidencePath), 'utf8');
+  input.mixedNativeSkinAssets = await loadMixedNativeSkinAssets(root);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {
