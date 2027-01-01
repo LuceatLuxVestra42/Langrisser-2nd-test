@@ -155,6 +155,72 @@ export function validateGeneralSsrSecondRepeatMaxEffectSource(inputs) {
   validateSourceBatch(inputs, approvedSecondRepeatRows, approvedSecondRepeatEvidenceSha256, 'ordered second repeat membership');
 }
 
+export const finalRepeatMaxEffectSourcePath = 'evidence/source/equipment/general-ssr-equipment-max-effect-source-final57.v1.json';
+const approvedFinalRepeatEvidenceSha256 = 'c9388de8b8b84d57ceb60f9ff8fbec9e1b988abcad7e6df27b44e444d1227bfe';
+const approvedFinalRepeatRows = [
+  { equipmentId: 506, equipmentRow: 363, skillRow: 12769, stageRow: 235, maxEffectSkillId: 51541 },
+  { equipmentId: 515, equipmentRow: 372, skillRow: 12825, stageRow: 244, maxEffectSkillId: 51597 },
+  { equipmentId: 516, equipmentRow: 373, skillRow: 12830, stageRow: 245, maxEffectSkillId: 51602 },
+  { equipmentId: 517, equipmentRow: 374, skillRow: 12835, stageRow: 246, maxEffectSkillId: 51607 },
+  { equipmentId: 518, equipmentRow: 375, skillRow: 12840, stageRow: 247, maxEffectSkillId: 51612 },
+  { equipmentId: 527, equipmentRow: 384, skillRow: 12875, stageRow: 256, maxEffectSkillId: 51647 },
+  { equipmentId: 528, equipmentRow: 385, skillRow: 12880, stageRow: 257, maxEffectSkillId: 51652 },
+  { equipmentId: 529, equipmentRow: 386, skillRow: 12885, stageRow: 258, maxEffectSkillId: 51657 },
+  { equipmentId: 530, equipmentRow: 387, skillRow: 12890, stageRow: 259, maxEffectSkillId: 51662 },
+  { equipmentId: 541, equipmentRow: 398, skillRow: 12947, stageRow: 270, maxEffectSkillId: 51717 },
+  { equipmentId: 542, equipmentRow: 399, skillRow: 12952, stageRow: 271, maxEffectSkillId: 51722 },
+  { equipmentId: 543, equipmentRow: 400, skillRow: 12957, stageRow: 272, maxEffectSkillId: 51727 },
+  { equipmentId: 544, equipmentRow: 401, skillRow: 12962, stageRow: 273, maxEffectSkillId: 51732 },
+  { equipmentId: 553, equipmentRow: 410, skillRow: 13008, stageRow: 282, maxEffectSkillId: 51777 },
+  { equipmentId: 554, equipmentRow: 411, skillRow: 13013, stageRow: 283, maxEffectSkillId: 51782 },
+  { equipmentId: 555, equipmentRow: 412, skillRow: 13018, stageRow: 284, maxEffectSkillId: 51787 },
+  { equipmentId: 556, equipmentRow: 413, skillRow: 13023, stageRow: 285, maxEffectSkillId: 51792 },
+  { equipmentId: 563, equipmentRow: 420, skillRow: 13058, stageRow: 292, maxEffectSkillId: 51827 },
+  { equipmentId: 564, equipmentRow: 421, skillRow: 13063, stageRow: 293, maxEffectSkillId: 51832 },
+  { equipmentId: 565, equipmentRow: 422, skillRow: 13068, stageRow: 294, maxEffectSkillId: 51837 },
+  { equipmentId: 566, equipmentRow: 423, skillRow: 13073, stageRow: 295, maxEffectSkillId: 51842 },
+  { equipmentId: 574, equipmentRow: 431, skillRow: 13119, stageRow: 303, maxEffectSkillId: 51887 },
+  { equipmentId: 575, equipmentRow: 432, skillRow: 13124, stageRow: 304, maxEffectSkillId: 51892 },
+  { equipmentId: 576, equipmentRow: 433, skillRow: 13129, stageRow: 305, maxEffectSkillId: 51897 },
+  { equipmentId: 577, equipmentRow: 434, skillRow: 13134, stageRow: 306, maxEffectSkillId: 51902 },
+  { equipmentId: 583, equipmentRow: 440, skillRow: 13159, stageRow: 312, maxEffectSkillId: 51927 },
+  { equipmentId: 584, equipmentRow: 441, skillRow: 13164, stageRow: 313, maxEffectSkillId: 51932 },
+  { equipmentId: 585, equipmentRow: 442, skillRow: 13169, stageRow: 314, maxEffectSkillId: 51937 },
+  { equipmentId: 586, equipmentRow: 443, skillRow: 13174, stageRow: 315, maxEffectSkillId: 51942 },
+  { equipmentId: 591, equipmentRow: 448, skillRow: 13200, stageRow: 320, maxEffectSkillId: 51967 },
+  { equipmentId: 592, equipmentRow: 449, skillRow: 13205, stageRow: 321, maxEffectSkillId: 51972 },
+  { equipmentId: 593, equipmentRow: 450, skillRow: 13210, stageRow: 322, maxEffectSkillId: 51977 },
+  { equipmentId: 594, equipmentRow: 451, skillRow: 13215, stageRow: 323, maxEffectSkillId: 51982 },
+  { equipmentId: 599, equipmentRow: 456, skillRow: 13240, stageRow: 328, maxEffectSkillId: 52007 },
+  { equipmentId: 600, equipmentRow: 457, skillRow: 13246, stageRow: 329, maxEffectSkillId: 52012 },
+  { equipmentId: 601, equipmentRow: 458, skillRow: 13251, stageRow: 330, maxEffectSkillId: 52017 },
+  { equipmentId: 602, equipmentRow: 459, skillRow: 13256, stageRow: 331, maxEffectSkillId: 52022 },
+  { equipmentId: 607, equipmentRow: 464, skillRow: 13281, stageRow: 336, maxEffectSkillId: 52047 },
+  { equipmentId: 608, equipmentRow: 465, skillRow: 13286, stageRow: 337, maxEffectSkillId: 52052 },
+  { equipmentId: 609, equipmentRow: 466, skillRow: 13291, stageRow: 338, maxEffectSkillId: 52057 },
+  { equipmentId: 610, equipmentRow: 467, skillRow: 13296, stageRow: 339, maxEffectSkillId: 52062 },
+  { equipmentId: 615, equipmentRow: 472, skillRow: 13320, stageRow: 344, maxEffectSkillId: 52082 },
+  { equipmentId: 616, equipmentRow: 473, skillRow: 13325, stageRow: 345, maxEffectSkillId: 52087 },
+  { equipmentId: 617, equipmentRow: 474, skillRow: 13330, stageRow: 346, maxEffectSkillId: 52092 },
+  { equipmentId: 618, equipmentRow: 475, skillRow: 13335, stageRow: 347, maxEffectSkillId: 52097 },
+  { equipmentId: 623, equipmentRow: 480, skillRow: 13366, stageRow: 352, maxEffectSkillId: 52127 },
+  { equipmentId: 624, equipmentRow: 481, skillRow: 13371, stageRow: 353, maxEffectSkillId: 52132 },
+  { equipmentId: 625, equipmentRow: 482, skillRow: 13376, stageRow: 354, maxEffectSkillId: 52137 },
+  { equipmentId: 626, equipmentRow: 483, skillRow: 13381, stageRow: 355, maxEffectSkillId: 52142 },
+  { equipmentId: 630, equipmentRow: 487, skillRow: 13401, stageRow: 359, maxEffectSkillId: 52162 },
+  { equipmentId: 631, equipmentRow: 488, skillRow: 13406, stageRow: 360, maxEffectSkillId: 52167 },
+  { equipmentId: 632, equipmentRow: 489, skillRow: 13411, stageRow: 361, maxEffectSkillId: 52172 },
+  { equipmentId: 633, equipmentRow: 490, skillRow: 13416, stageRow: 362, maxEffectSkillId: 52177 },
+  { equipmentId: 639, equipmentRow: 496, skillRow: 13446, stageRow: 368, maxEffectSkillId: 52207 },
+  { equipmentId: 640, equipmentRow: 497, skillRow: 13451, stageRow: 369, maxEffectSkillId: 52212 },
+  { equipmentId: 641, equipmentRow: 498, skillRow: 13456, stageRow: 370, maxEffectSkillId: 52217 },
+  { equipmentId: 642, equipmentRow: 499, skillRow: 13461, stageRow: 371, maxEffectSkillId: 52222 },
+];
+
+export function validateGeneralSsrFinalRepeatMaxEffectSource(inputs) {
+  validateSourceBatch(inputs, approvedFinalRepeatRows, approvedFinalRepeatEvidenceSha256, 'ordered final repeat membership');
+}
+
 function equipIds(rows, selected) {
   return new Set(rows.filter(selected).map(row => row.id));
 }
