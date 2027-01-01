@@ -221,6 +221,45 @@ export function validateGeneralSsrFinalRepeatMaxEffectSource(inputs) {
   validateSourceBatch(inputs, approvedFinalRepeatRows, approvedFinalRepeatEvidenceSha256, 'ordered final repeat membership');
 }
 
+export const sharedPairMaxEffectSourcePath = 'evidence/source/equipment/general-ssr-equipment-max-effect-source-shared6.v1.json';
+const approvedSharedPairRows = [
+  {"equipmentId":66,"equipmentRow":65,"skillRow":11514,"stageRow":22,"maxEffectSkillId":50286},
+  {"equipmentId":67,"equipmentRow":66,"skillRow":11381,"stageRow":23,"maxEffectSkillId":50150},
+  {"equipmentId":87,"equipmentRow":86,"skillRow":11514,"stageRow":28,"maxEffectSkillId":50286},
+  {"equipmentId":88,"equipmentRow":87,"skillRow":11381,"stageRow":29,"maxEffectSkillId":50150},
+  {"equipmentId":166,"equipmentRow":164,"skillRow":11879,"stageRow":60,"maxEffectSkillId":50656},
+  {"equipmentId":190,"equipmentRow":188,"skillRow":11879,"stageRow":72,"maxEffectSkillId":50656},
+];
+const approvedSharedPairChains = [
+  {"equipmentIds":[66,87],"orderedSkillIds":[50282,50283,50284,50285,50286]},
+  {"equipmentIds":[67,88],"orderedSkillIds":[50146,50147,50148,50149,50150]},
+  {"equipmentIds":[166,190],"orderedSkillIds":[50652,50653,50654,50655,50656]},
+];
+
+export function validateGeneralSsrSharedPairMaxEffectSource(inputs) {
+  const evidence = JSON.parse(inputs.evidenceBytes.toString('utf8'));
+  assert.deepEqual(evidence.records.map(row => row.equipmentId), approvedSharedPairRows.map(row => row.equipmentId),
+    'ordered shared pair membership');
+  const priorBytes = inputs.priorEvidenceBytes;
+  assert.deepEqual(priorBytes.map(bytes => createHash('sha256').update(bytes).digest('hex')),
+    [approvedEvidenceSha256, approvedRepeatEvidenceSha256, approvedSecondRepeatEvidenceSha256, approvedFinalRepeatEvidenceSha256],
+    'exact prior single-owner evidence');
+  const prior = new Set(priorBytes.flatMap(bytes => JSON.parse(bytes.toString('utf8')).records.flatMap(row => row.orderedSkillIds)));
+  const canonical = new Set(inputs.skills.records.map(row => row.skillId));
+  const recordsById = new Map(evidence.records.map(row => [row.equipmentId, row]));
+  const seen = new Set();
+  for (const {equipmentIds, orderedSkillIds} of approvedSharedPairChains) {
+    for (const id of equipmentIds) {
+      assert.deepEqual(recordsById.get(id).orderedSkillIds, orderedSkillIds, 'exact ordered shared pair chain');
+    }
+    for (const id of orderedSkillIds) {
+      assert(!seen.has(id) && !prior.has(id) && !canonical.has(id), 'shared pair chain Skill overlap');
+      seen.add(id);
+    }
+  }
+  validateSourceBatch(inputs, approvedSharedPairRows, 'e1542f6a420ddb561b3be69645343d0215319d6185e2d9771f213e9f45dc2428', 'ordered shared pair membership');
+}
+
 function equipIds(rows, selected) {
   return new Set(rows.filter(selected).map(row => row.id));
 }

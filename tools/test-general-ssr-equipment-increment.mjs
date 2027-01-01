@@ -16,6 +16,8 @@ import {
   validateGeneralSsrSecondRepeatMaxEffectSource,
   finalRepeatMaxEffectSourcePath,
   validateGeneralSsrFinalRepeatMaxEffectSource,
+  sharedPairMaxEffectSourcePath,
+  validateGeneralSsrSharedPairMaxEffectSource,
 } from './validate-general-ssr-equipment-max-effect-source.mjs';
 
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -296,3 +298,38 @@ finalRepeatReject(/reviewed raw source evidence bytes/, evidence => {
 finalRepeatReject(/reviewed raw source evidence bytes/, evidence => { evidence.sources.SkillInfo.commit = '0'.repeat(40); });
 finalRepeatReject(/reviewed raw source evidence bytes/, evidence => { evidence.records[0].nameKo = 'fixture'; });
 process.stdout.write('General SSR Equipment max-effect final repeat checks: PASS (57 source captures, no Skill admission)\n');
+
+const sharedPairInputs = {
+  ...effectInputs, evidenceBytes: await readFile(sharedPairMaxEffectSourcePath),
+  priorEvidenceBytes: [effectInputs, repeatInputs, secondRepeatInputs, finalRepeatInputs].map(({ evidenceBytes }) => evidenceBytes),
+};
+assert.doesNotThrow(() => validateGeneralSsrSharedPairMaxEffectSource(sharedPairInputs));
+const sharedPairReject = (reason, modify) => {
+  const inputs = { ...sharedPairInputs };
+  const evidence = JSON.parse(inputs.evidenceBytes.toString('utf8'));
+  modify(evidence, inputs);
+  inputs.evidenceBytes = Buffer.from(JSON.stringify(evidence, null, 2) + '\n');
+  assert.throws(() => validateGeneralSsrSharedPairMaxEffectSource(inputs), reason);
+};
+sharedPairReject(/ordered shared pair membership/, e => { e.records.splice(2, 1); });
+sharedPairReject(/ordered shared pair membership/, e => { e.records[2] = e.records[0]; });
+sharedPairReject(/ordered shared pair membership/, e => { [e.records[0], e.records[1]] = [e.records[1], e.records[0]]; });
+sharedPairReject(/exact ordered shared pair chain/, e => { e.records[2].orderedSkillIds = e.records[1].orderedSkillIds; });
+sharedPairReject(/exact ordered shared pair chain/, e => { e.records[0].orderedSkillIds[0] = 50283; });
+sharedPairReject(/shared pair chain Skill overlap/, (_, i) => {
+  i.skills = { records: [...i.skills.records, { skillId: 50282 }] };
+});
+sharedPairReject(/exact prior single-owner evidence/, (_, i) => {
+  const altered = JSON.parse(i.priorEvidenceBytes[0]);
+  altered.records[0].orderedSkillIds[0] = 50282;
+  i.priorEvidenceBytes = [Buffer.from(JSON.stringify(altered)), ...i.priorEvidenceBytes.slice(1)];
+});
+sharedPairReject(/physical source rows/, e => { e.records[2].equipmentRow = e.records[0].equipmentRow; });
+sharedPairReject(/native ordered skill levels/, e => { e.records[0].orderedSkillLevels.reverse(); });
+sharedPairReject(/terminal exact SkillInfo join/, e => { e.records[0].maxEffectSkillId = 50150; });
+sharedPairReject(/admitted general SSR equipment endpoint/, (_, i) => {
+  i.generated = { equipment: i.generated.equipment.filter(row => row.equipmentId !== 87) };
+});
+sharedPairReject(/source-only status/, e => { e.status = 'ADMITTED'; });
+sharedPairReject(/reviewed raw source evidence bytes/, e => { e.records[0].sourceDesc += 'altered'; });
+process.stdout.write('General SSR shared maximum-effect source checks: PASS (6 source captures, 3 exact pairs, no Skill admission)\n');
