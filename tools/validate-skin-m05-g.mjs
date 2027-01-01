@@ -874,7 +874,74 @@ const ALTERNATE_BUST_REPEAT65 = {
     9926201: "Spine/Char/NPC_Bianca_ABS/Bust_Bianca_Skin01_Prefab.prefab",
   },
 };
-const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65];
+const ALTERNATE_BUST_RESIDUAL18 = {
+  ids: [9926001, 9926002, 9926101, 9926103, 9926301, 9926302, 9926501, 9926701, 9927001, 9927101, 9927201, 9927401, 9927501, 9927601, 9927702, 9927802, 9928001, 9928701],
+  directory: 'assets/skin-admissions/native-alternate-bust-residual18',
+  evidencePath: 'evidence/assets/skin-native-alternate-bust-primary-source-residual18.v1.json',
+  evidenceSHA256: 'c5ba0e0efe0b252b254b17017598728ae331e8fc2743cb29346dfe3ffc164973',
+  bindings: {
+    9926001: [99260, 1, 9926001, 99260, "Spine/Char/Sharikh_ABS/Sharikh_Skin01_Prefab.prefab"],
+    9926002: [99260, 2, 9926002, 99260, "Spine/Char/Sharikh_ABS/Sharikh_Skin02_Prefab.prefab"],
+    9926101: [99261, 1, 9926101, 99261, "Spine/Char/Humbaba_ABS/Humbaba_Skin01_Prefab.prefab"],
+    9926103: [99261, 3, 9926103, 99261, "Spine/Char/Humbaba_ABS/Humbaba_Skin03_Prefab.prefab"],
+    9926301: [99263, 1, 9926301, 99263, "Spine/Char/NPC_Cybele_ABS/Cybele_Skin01_Prefab.prefab"],
+    9926302: [99263, 2, 9926302, 99263, "Spine/Char/NPC_Cybele_ABS/Cybele_Skin02_Prefab.prefab"],
+    9926501: [99265, 1, 9926501, 99265, "Spine/Char/Reiga_ABS/Reiga_Skin01_Prefab.prefab"],
+    9926701: [99267, 1, 9926701, 99267, "Spine/Char/Reisalin_ABS/Reisalin_Skin01_Prefab.prefab"],
+    9927001: [99270, 1, 9927001, 99270, "Spine/Char/Taj_ABS/Taj_Skin01_Prefab.prefab"],
+    9927101: [99271, 1, 9927101, 99271, "Spine/Char/Lynn_ABS/Lynn_Skin01_Prefab.prefab"],
+    9927201: [99272, 1, 9927201, 99272, "Spine/Char/Mullin_ABS/Mullin_Skin01_Prefab.prefab"],
+    9927401: [99274, 1, 9927401, 99274, "Spine/Char/Ranka_ABS/Ranka_Skin01_Prefab.prefab"],
+    9927501: [99275, 1, 9927501, 99275, "Spine/Char/Ora_ABS/Ora_Skin01_Prefab.prefab"],
+    9927601: [99276, 1, 9927601, 99276, "Spine/Char/Miyuki_ABS/Miyuki_Skin01_Prefab.prefab"],
+    9927702: [99277, 2, 9927702, 99277, "Spine/Char/D-Boy_ABS/D-Boy_Skin02_Prefab.prefab"],
+    9927802: [99278, 2, 9927802, 99278, "Spine/Char/Shinya_ABS/Shinya_Skin02_Prefab.prefab"],
+    9928001: [99280, 1, 9928001, 99280, "Spine/Char/Sallune_ABS/Sallune_Skin01_Prefab.prefab"],
+    9928701: [99287, 1, 9928701, 99287, "Spine/Char/Necroblade_ABS/Necroblade_Skin01_Prefab.prefab"],
+  },
+  scope: 'NATIVE_ALTERNATE_BUST_PRIMARY_RESIDUAL18_SOURCE_ONLY',
+  rawAcquisition: {
+    9926001: {"GetPathType": 2},
+    9926002: {},
+    9926101: {"GetPathType": 2},
+    9926103: {"GetPathType": 4},
+    9926301: {"GetPathType": 2},
+    9926302: {"GetPathType": 4},
+    9926501: {"GetPathType": 2},
+    9926701: {"GetPathType": 2},
+    9927001: {"GetPathType": 2},
+    9927101: {"GetPathType": 2},
+    9927201: {"GetPathType": 2},
+    9927401: {"GetPathType": 2},
+    9927501: {"GetPathType": 2},
+    9927601: {},
+    9927702: {},
+    9927802: {},
+    9928001: {"GetPathType": 2},
+    9928701: {"GetPathType": 2},
+  },
+  alternateBust: {
+    9926001: "Spine/Char/Sharikh_ABS/Bust_Sharikh_Skin01_Prefab.prefab",
+    9926002: "Spine/Char/Sharikh_ABS/Bust_Sharikh_Skin02_Prefab.prefab",
+    9926101: "Spine/Char/Humbaba_ABS/Bust_Humbaba_Skin01_Prefab.prefab",
+    9926103: "Spine/Char/Humbaba_ABS/Bust_Humbaba_Skin03_Prefab.prefab",
+    9926301: "Spine/Char/NPC_Cybele_ABS/Bust_Cybele_Skin01_Prefab.prefab",
+    9926302: "Spine/Char/NPC_Cybele_ABS/Bust_Cybele_Skin02_Prefab.prefab",
+    9926501: "Spine/Char/Reiga_ABS/Bust_Reiga_Skin01_Prefab.prefab",
+    9926701: "Spine/Char/Reisalin_ABS/Bust_Reisalin_Skin01_Prefab.prefab",
+    9927001: "Spine/Char/Taj_ABS/Bust_Taj_Skin01_Prefab.prefab",
+    9927101: "Spine/Char/Lynn_ABS/Bust_Lynn_Skin01_Prefab.prefab",
+    9927201: "Spine/Char/Mullin_ABS/Bust_Mullin_Skin01_Prefab.prefab",
+    9927401: "Spine/Char/Ranka_ABS/Bust_Ranka_Skin01_Prefab.prefab",
+    9927501: "Spine/Char/Ora_ABS/Bust_Ora_Skin01_Prefab.prefab",
+    9927601: "Spine/Char/Miyuki_ABS/Bust_Miyuki_Skin01_Prefab.prefab",
+    9927702: "Spine/Char/D-Boy_ABS/Bust_D-Boy_Skin02_Prefab.prefab",
+    9927802: "Spine/Char/Shinya_ABS/Bust_Shinya_Skin02_Prefab.prefab",
+    9928001: "Spine/Char/Sallune_ABS/Bust_Sallune_Skin01_Prefab.prefab",
+    9928701: "Spine/Char/Necroblade_ABS/Bust_Necroblade_Skin01_Prefab.prefab",
+  },
+};
+const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18];
 
 function nativeSkinPath(directory, skinId) {
   return `${directory}/skin-${skinId}.webp`;
@@ -924,6 +991,10 @@ export function loadAlternateBustRepeat65Assets(root = process.cwd()) {
   return loadNativeSkinBatch(root, ALTERNATE_BUST_REPEAT65);
 }
 
+export function loadAlternateBustResidual18Assets(root = process.cwd()) {
+  return loadNativeSkinBatch(root, ALTERNATE_BUST_RESIDUAL18);
+}
+
 async function loadNativeSkinBatch(root, { ids, directory }) {
   const absoluteRoot = resolve(root);
   for (const path of ['assets', 'assets/skin-admissions', directory]) {
@@ -961,7 +1032,8 @@ function validateNativeSkinSourceOnly(input) {
     mixedNativeThird65EvidenceText, mixedNativeThird65Assets,
     mixedNativeFinal16EvidenceText, mixedNativeFinal16Assets,
     alternateBustEvidenceText, alternateBustAssets,
-    alternateBustRepeat65EvidenceText, alternateBustRepeat65Assets } = input;
+    alternateBustRepeat65EvidenceText, alternateBustRepeat65Assets,
+    alternateBustResidual18EvidenceText, alternateBustResidual18Assets } = input;
   const ids = NATIVE_SKIN_BATCHES.flatMap((batch) => batch.ids);
   const excluded = new Set(ids);
   assert.equal(excluded.size, ids.length, 'native skin source-only batch overlap');
@@ -987,7 +1059,8 @@ function validateNativeSkinSourceOnly(input) {
   const final16Count = validateNativeSkinBatch(MIXED_NATIVE_FINAL16, mixedNativeFinal16EvidenceText, mixedNativeFinal16Assets, heroIdentities);
   const alternateBustCount = validateNativeSkinBatch(ALTERNATE_BUST_PILOT, alternateBustEvidenceText, alternateBustAssets, heroIdentities);
   const alternateBustRepeat65Count = validateNativeSkinBatch(ALTERNATE_BUST_REPEAT65, alternateBustRepeat65EvidenceText, alternateBustRepeat65Assets, heroIdentities);
-  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count;
+  const alternateBustResidual18Count = validateNativeSkinBatch(ALTERNATE_BUST_RESIDUAL18, alternateBustResidual18EvidenceText, alternateBustResidual18Assets, heroIdentities);
+  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count;
 }
 
 function validateNativeSkinBatch({
@@ -1186,6 +1259,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   input.alternateBustAssets = await loadAlternateBustAssets(root);
   input.alternateBustRepeat65EvidenceText = await readFile(resolve(root, ALTERNATE_BUST_REPEAT65.evidencePath), 'utf8');
   input.alternateBustRepeat65Assets = await loadAlternateBustRepeat65Assets(root);
+  input.alternateBustResidual18EvidenceText = await readFile(resolve(root, ALTERNATE_BUST_RESIDUAL18.evidencePath), 'utf8');
+  input.alternateBustResidual18Assets = await loadAlternateBustResidual18Assets(root);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {
