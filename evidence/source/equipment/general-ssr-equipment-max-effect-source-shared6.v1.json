@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CAPTURED_NOT_ADMITTED",
+  "sources": {
+    "EquipmentInfo": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataEquipmentInfo.json",
+      "bytes": 1343806,
+      "sha256": "b4e4a27c68a7038c1b282140b82a634c9d18c348f79b9e6d411840c7ffe54e70",
+      "gitBlob": "353c4f00b44a2ba0f8eb32dd03a76c3224635d04"
+    },
+    "SkillInfo": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "6475e63ee23d18adf733756c26a14fa9e3ed662c",
+      "path": "data/configdata/ConfigDataSkillInfo.json",
+      "bytes": 20948140,
+      "sha256": "2ff6d67e8c010037597928bccd2dc7b4b9abc0d2a78c9705d816c8218df3e741",
+      "gitBlob": "dbd7f8f94702bb43d2ceb0091e9755c9aebaed19"
+    },
+    "Stage2_5": {
+      "repository": "LuceatLuxVestra42/langrisser-future-guide",
+      "commit": "7318905d9bc95f058b9599823a199f54793ebe26",
+      "path": "data/generated/equipment_stage2_5_effects.json",
+      "bytes": 580988,
+      "sha256": "056f3aaa5c9e89a4f392ad6f4e2cc090b3759a7475e01d47194fe89d83a8d46c",
+      "gitBlob": "649bdc7b4181ee119ffbd8416bc96e276d1b864b"
+    }
+  },
+  "records": [
+    {
+      "equipmentId": 66,
+      "equipmentRow": 65,
+      "orderedSkillIds": [
+        50282,
+        50283,
+        50284,
+        50285,
+        50286
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50286,
+      "skillRow": 11514,
+      "sourceName": "薄雾",
+      "sourceDesc": "魔防<color=#DC143C>+8%</color>，防御<color=#DC143C>+8%</color>。",
+      "stageRow": 22
+    },
+    {
+      "equipmentId": 67,
+      "equipmentRow": 66,
+      "orderedSkillIds": [
+        50146,
+        50147,
+        50148,
+        50149,
+        50150
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50150,
+      "skillRow": 11381,
+      "sourceName": "突击者",
+      "sourceDesc": "生命<color=#DC143C>+5%</color>。主动攻击进入战斗时，防御和魔防提升<color=#DC143C>10%</color>。",
+      "stageRow": 23
+    },
+    {
+      "equipmentId": 87,
+      "equipmentRow": 86,
+      "orderedSkillIds": [
+        50282,
+        50283,
+        50284,
+        50285,
+        50286
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50286,
+      "skillRow": 11514,
+      "sourceName": "薄雾",
+      "sourceDesc": "魔防<color=#DC143C>+8%</color>，防御<color=#DC143C>+8%</color>。",
+      "stageRow": 28
+    },
+    {
+      "equipmentId": 88,
+      "equipmentRow": 87,
+      "orderedSkillIds": [
+        50146,
+        50147,
+        50148,
+        50149,
+        50150
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50150,
+      "skillRow": 11381,
+      "sourceName": "突击者",
+      "sourceDesc": "生命<color=#DC143C>+5%</color>。主动攻击进入战斗时，防御和魔防提升<color=#DC143C>10%</color>。",
+      "stageRow": 29
+    },
+    {
+      "equipmentId": 166,
+      "equipmentRow": 164,
+      "orderedSkillIds": [
+        50652,
+        50653,
+        50654,
+        50655,
+        50656
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50656,
+      "skillRow": 11879,
+      "sourceName": "流体",
+      "sourceDesc": "部队生命<color=#DC143C>50%</color>以上时，防御、魔防提升<color=#DC143C>8%</color>。部队生命<color=#DC143C>50%</color>以下时，攻击、技巧提升<color=#DC143C>8%</color>。",
+      "stageRow": 60
+    },
+    {
+      "equipmentId": 190,
+      "equipmentRow": 188,
+      "orderedSkillIds": [
+        50652,
+        50653,
+        50654,
+        50655,
+        50656
+      ],
+      "orderedSkillLevels": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "maxEffectSkillId": 50656,
+      "skillRow": 11879,
+      "sourceName": "流体",
+      "sourceDesc": "部队生命<color=#DC143C>50%</color>以上时，防御、魔防提升<color=#DC143C>8%</color>。部队生命<color=#DC143C>50%</color>以下时，攻击、技巧提升<color=#DC143C>8%</color>。",
+      "stageRow": 72
+    }
+  ]
+}
