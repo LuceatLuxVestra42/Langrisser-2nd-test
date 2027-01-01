@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 319);
+assert.equal(baselineResult.sourceOnlyAssets, 335);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -427,4 +427,56 @@ try {
   await assert.rejects(loadMixedNativeThird65Assets(third65Fixture), /native skin source file inventory|native skin source files must be regular/);
 } finally {
   await rm(third65Fixture, { recursive: true, force: true });
+}
+
+const final16Proof = JSON.parse(input.mixedNativeFinal16EvidenceText);
+assert.deepEqual(final16Proof.records.map(row => row.skinId), [9919002, 9919202, 9919501, 9919601, 9919801, 9920001, 9920101, 9920401, 9920901, 9921101, 9921301, 9921401, 9921801, 9921901, 9922101, 9922301]);
+assert.equal(final16Proof.records.filter(row => !Object.hasOwn(row.rawAcquisition, 'GetPathType')).length, 2);
+assert.equal(final16Proof.records.filter(row => row.rawAcquisition.GetPathType === 2).length, 14);
+const withFinal16Evidence = (mutate) => (value) => {
+  const doc = JSON.parse(value.mixedNativeFinal16EvidenceText);
+  mutate(doc);
+  value.mixedNativeFinal16EvidenceText = JSON.stringify(doc);
+};
+const rowForFinal16 = (doc, id) => doc.records.find(row => row.skinId === id);
+rejects(withFinal16Evidence(d => d.records.reverse()), /native skin evidence ID order/);
+rejects(withFinal16Evidence(d => { rowForFinal16(d, 9919002).rawAcquisition = { GetPathType: null }; }), /mixed skin raw GetPathType 9919002/);
+rejects(withFinal16Evidence(d => { rowForFinal16(d, 9919002).rawAcquisition = { GetPathType: 2 }; }), /mixed skin raw GetPathType 9919002/);
+rejects(withFinal16Evidence(d => { rowForFinal16(d, 9919501).rawAcquisition = {}; }), /mixed skin raw GetPathType 9919501/);
+rejects(withFinal16Evidence(d => { rowForFinal16(d, 9919501).rawAcquisition = { GetPathType: '2' }; }), /mixed skin raw GetPathType 9919501/);
+rejects(withFinal16Evidence(d => { rowForFinal16(d, 9919501).rawAcquisition = { GetPathType: 4 }; }), /mixed skin raw GetPathType 9919501/);
+rejects(withFinal16Evidence(d => { rowForFinal16(d, 9919002).rawPrimaryResource.Spine2AssetPath = 'fixture'; }), /mixed skin direct primary resource shape 9919002/);
+rejects(withFinal16Evidence(d => { rowForFinal16(d, 9919002).renderProof.purpose = 'legacy 540 asset'; }), /mixed skin direct render receipt 9919002/);
+rejects(withFinal16Evidence(d => { rowForFinal16(d, 9919002).sourceOrder++; }), /native skin owner\/order\/resource 9919002/);
+rejects(withFinal16Evidence(d => { rowForFinal16(d, 9919002).heroId++; }), /native skin owner\/order\/resource 9919002/);
+rejects(withFinal16Evidence(d => { rowForFinal16(d, 9919002).sourcePath = './assets/fake.webp'; }), /native skin exact source path 9919002/);
+rejects((v) => { v.mixedNativeFinal16Assets[9919002].alphaChannel = false; }, /native skin WebP alpha 9919002/);
+rejects((v) => { v.mixedNativeFinal16Assets[9919002].dimensions[0]++; }, /native skin WebP canvas 9919002/);
+rejects((v) => { v.mixedNativeFinal16Assets[9919002].gitBlob = '0'.repeat(40); }, /native skin exact image identity 9919002/);
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[319] = v.assetRegistry.sourceOnlyRecords[254]; }, /native skin source-only registry and ID order/);
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[254] = v.assetRegistry.sourceOnlyRecords[319]; }, /native skin source-only registry and ID order/);
+rejects((v) => { v.publication.approvals.push({ skinId: 9919002, status: 'APPROVED' }); }, /native skin source-only owner or publication overlap/);
+rejects((v) => { v.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-mixed-direct-final16/skin-9919002.webp'; }, /native skin source-only public path exposure/);
+rejects((v) => { v.mixedNativeFinal16EvidenceText += ' '; }, /native skin exact evidence SHA-256/);
+const final16Fixture = await mkdtemp(join(tmpdir(), 'native-mixed-direct-final16-'));
+const final16Dir = 'assets/skin-admissions/native-mixed-direct-final16';
+const final16FixtureDir = join(final16Fixture, final16Dir);
+try {
+  await mkdir(final16FixtureDir, { recursive: true });
+  for (const skinId of final16Proof.records.map(row => row.skinId)) {
+    const name = `skin-${skinId}.webp`;
+    await copyFile(join(final16Dir, name), join(final16FixtureDir, name));
+  }
+  assert.deepEqual(await loadMixedNativeFinal16Assets(final16Fixture), input.mixedNativeFinal16Assets);
+  const extra = join(final16FixtureDir, 'skin-999999.webp');
+  const first = join(final16FixtureDir, 'skin-9919002.webp');
+  await copyFile(first, extra, constants.COPYFILE_EXCL);
+  await assert.rejects(loadMixedNativeFinal16Assets(final16Fixture), /native skin source file inventory/);
+  await rm(extra);
+  await rm(first);
+  await assert.rejects(loadMixedNativeFinal16Assets(final16Fixture), /native skin source file inventory/);
+  await symlink(join(final16FixtureDir, 'skin-9919501.webp'), first);
+  await assert.rejects(loadMixedNativeFinal16Assets(final16Fixture), /native skin source file inventory|native skin source files must be regular/);
+} finally {
+  await rm(final16Fixture, { recursive: true, force: true });
 }

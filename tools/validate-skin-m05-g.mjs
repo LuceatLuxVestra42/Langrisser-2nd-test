@@ -595,7 +595,50 @@ const MIXED_NATIVE_THIRD65 = {
     9918803: {},
   },
 };
-const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65];
+const MIXED_NATIVE_FINAL16 = {
+  ids: [9919002, 9919202, 9919501, 9919601, 9919801, 9920001, 9920101, 9920401, 9920901, 9921101, 9921301, 9921401, 9921801, 9921901, 9922101, 9922301],
+  directory: 'assets/skin-admissions/native-mixed-direct-final16',
+  evidencePath: 'evidence/assets/skin-native-mixed-direct-source-final16.v1.json',
+  evidenceSHA256: '20627d3f9edd948b1f8889c89c19d579db375386a2d350daff1c13a4459e35e7',
+  bindings: {
+    9919002: [99190, 2, 9919002, 99190, "Spine/Char/Polyal_ABS/Polyal_Skin02_Prefab.prefab"],
+    9919202: [99192, 2, 9919202, 99192, "Spine/Char/Grunhind_ABS/Grunhind_Skin02_Prefab.prefab"],
+    9919501: [99195, 1, 9919501, 99195, "Spine/Char/Van_ABS/Van_Skin01_Prefab.prefab"],
+    9919601: [99196, 1, 9919601, 99196, "Spine/Char/Agnes_ABS/Agnes_Skin01_Prefab.prefab"],
+    9919801: [99198, 1, 9919801, 99198, "Spine/Char/Amadeus_ABS/Amadeus_Skin01_Prefab.prefab"],
+    9920001: [99200, 1, 9920001, 99200, "Spine/Char/Kirika_ABS/Kirika_Skin01_Prefab.prefab"],
+    9920101: [99201, 1, 9920101, 99201, "Spine/Char/Branche_ABS/Branche_Skin01_Prefab.prefab"],
+    9920401: [99204, 1, 9920401, 99204, "Spine/Char/Tatalia_ABS/Tatalia_Skin01_Prefab.prefab"],
+    9920901: [99209, 1, 9920901, 99209, "Spine/Char/Lina_ABS/Lina_Skin01_Prefab.prefab"],
+    9921101: [99211, 1, 9921101, 99211, "Spine/Char/Gourry_ABS/Gourry_Skin01_Prefab.prefab"],
+    9921301: [99213, 1, 9921301, 99213, "Spine/Char/NPC_Jack_ABS/Jack_Skin01_Prefab.prefab"],
+    9921401: [99214, 1, 9921401, 99214, "Spine/Char/Nemia_ABS/Nemia_Skin01_Prefab.prefab"],
+    9921801: [99218, 1, 9921801, 99218, "Spine/Char/Isolde_ABS/Isolde_Skin01_Prefab.prefab"],
+    9921901: [99219, 1, 9921901, 99219, "Spine/Char/Jayce_ABS/Jayce_Skin01_Prefab.prefab"],
+    9922101: [99221, 1, 9922101, 99221, "Spine/Char/Gunn_ABS/Gunn_Skin01_Prefab.prefab"],
+    9922301: [99223, 1, 9922301, 99223, "Spine/Char/Guyver01_ABS/Guyver_Skin01_Prefab.prefab"],
+  },
+  scope: 'NATIVE_MIXED_DIRECT_FINAL16_SOURCE_ONLY',
+  rawAcquisition: {
+    9919002: {},
+    9919202: {},
+    9919501: {"GetPathType": 2},
+    9919601: {"GetPathType": 2},
+    9919801: {"GetPathType": 2},
+    9920001: {"GetPathType": 2},
+    9920101: {"GetPathType": 2},
+    9920401: {"GetPathType": 2},
+    9920901: {"GetPathType": 2},
+    9921101: {"GetPathType": 2},
+    9921301: {"GetPathType": 2},
+    9921401: {"GetPathType": 2},
+    9921801: {"GetPathType": 2},
+    9921901: {"GetPathType": 2},
+    9922101: {"GetPathType": 2},
+    9922301: {"GetPathType": 2},
+  },
+};
+const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16];
 
 function nativeSkinPath(directory, skinId) {
   return `${directory}/skin-${skinId}.webp`;
@@ -633,6 +676,10 @@ export function loadMixedNativeThird65Assets(root = process.cwd()) {
   return loadNativeSkinBatch(root, MIXED_NATIVE_THIRD65);
 }
 
+export function loadMixedNativeFinal16Assets(root = process.cwd()) {
+  return loadNativeSkinBatch(root, MIXED_NATIVE_FINAL16);
+}
+
 async function loadNativeSkinBatch(root, { ids, directory }) {
   const absoluteRoot = resolve(root);
   for (const path of ['assets', 'assets/skin-admissions', directory]) {
@@ -667,7 +714,8 @@ function validateNativeSkinSourceOnly(input) {
     finalNativeSkinEvidenceText, finalNativeSkinAssets, mixedNativeSkinEvidenceText, mixedNativeSkinAssets,
     mixedNativeFirst65EvidenceText, mixedNativeFirst65Assets,
     mixedNativeSecond65EvidenceText, mixedNativeSecond65Assets,
-    mixedNativeThird65EvidenceText, mixedNativeThird65Assets } = input;
+    mixedNativeThird65EvidenceText, mixedNativeThird65Assets,
+    mixedNativeFinal16EvidenceText, mixedNativeFinal16Assets } = input;
   const ids = NATIVE_SKIN_BATCHES.flatMap((batch) => batch.ids);
   const excluded = new Set(ids);
   assert.equal(excluded.size, ids.length, 'native skin source-only batch overlap');
@@ -690,7 +738,8 @@ function validateNativeSkinSourceOnly(input) {
   const first65Count = validateNativeSkinBatch(MIXED_NATIVE_FIRST65, mixedNativeFirst65EvidenceText, mixedNativeFirst65Assets, heroIdentities);
   const second65Count = validateNativeSkinBatch(MIXED_NATIVE_SECOND65, mixedNativeSecond65EvidenceText, mixedNativeSecond65Assets, heroIdentities);
   const third65Count = validateNativeSkinBatch(MIXED_NATIVE_THIRD65, mixedNativeThird65EvidenceText, mixedNativeThird65Assets, heroIdentities);
-  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count;
+  const final16Count = validateNativeSkinBatch(MIXED_NATIVE_FINAL16, mixedNativeFinal16EvidenceText, mixedNativeFinal16Assets, heroIdentities);
+  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count;
 }
 
 function validateNativeSkinBatch({
@@ -868,6 +917,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   input.mixedNativeSecond65Assets = await loadMixedNativeSecond65Assets(root);
   input.mixedNativeThird65EvidenceText = await readFile(resolve(root, MIXED_NATIVE_THIRD65.evidencePath), 'utf8');
   input.mixedNativeThird65Assets = await loadMixedNativeThird65Assets(root);
+  input.mixedNativeFinal16EvidenceText = await readFile(resolve(root, MIXED_NATIVE_FINAL16.evidencePath), 'utf8');
+  input.mixedNativeFinal16Assets = await loadMixedNativeFinal16Assets(root);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {
