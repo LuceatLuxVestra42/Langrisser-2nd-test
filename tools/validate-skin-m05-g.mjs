@@ -638,7 +638,35 @@ const MIXED_NATIVE_FINAL16 = {
     9922301: {"GetPathType": 2},
   },
 };
-const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16];
+const ALTERNATE_BUST_PILOT = {
+  ids: [1408, 1602, 11103, 12205, 9917903],
+  directory: 'assets/skin-admissions/native-alternate-bust-pilot5',
+  evidencePath: 'evidence/assets/skin-native-alternate-bust-primary-source-pilot5.v1.json',
+  evidenceSHA256: '05759ead3b87a1c3075368f57afacb6b3f161e6e4dfaa672c80d2451e8fff783',
+  bindings: {
+    1408: [14, 8, 1408, 14, "Spine/Char/Sherry_ABS/Sherry_Skin10_Prefab.prefab"],
+    1602: [16, 2, 1602, 16, "Spine/Char/Lance_ABS/Lance_Skin02_Prefab.prefab"],
+    11103: [111, 3, 11103, 111, "Spine/Char/Maiya_ABS/Maiya_Skin03_Prefab.prefab"],
+    12205: [122, 5, 12205, 122, "Spine/Char/Hilda_ABS/Hilda_Skin05_Prefab.prefab"],
+    9917903: [99179, 3, 9917903, 99179, "Spine/Char/Rostam_ABS/Rostam_Skin03_Prefab.prefab"],
+  },
+  scope: 'NATIVE_ALTERNATE_BUST_PRIMARY_PILOT5_SOURCE_ONLY',
+  rawAcquisition: {
+    1408: {},
+    1602: {},
+    11103: {"GetPathType": 4},
+    12205: {"GetPathType": 2},
+    9917903: {"GetPathType": 2},
+  },
+  alternateBust: {
+    1408: "Spine/Char/Sherry_ABS/Bust_Sherry_Skin10_Prefab.prefab",
+    1602: "Spine/Char/Lance_ABS/Bust_Lance_Skin02_Prefab.prefab",
+    11103: "Spine/Char/Maiya_ABS/Bust_Maiya_Skin03_Prefab.prefab",
+    12205: "Spine/Char/Hilda_ABS/Bust_Hilda_Skin05_Prefab.prefab",
+    9917903: "Spine/Char/Rostam_ABS/Bust_Rostam_Skin03_Prefab.prefab",
+  },
+};
+const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT];
 
 function nativeSkinPath(directory, skinId) {
   return `${directory}/skin-${skinId}.webp`;
@@ -680,6 +708,10 @@ export function loadMixedNativeFinal16Assets(root = process.cwd()) {
   return loadNativeSkinBatch(root, MIXED_NATIVE_FINAL16);
 }
 
+export function loadAlternateBustAssets(root = process.cwd()) {
+  return loadNativeSkinBatch(root, ALTERNATE_BUST_PILOT);
+}
+
 async function loadNativeSkinBatch(root, { ids, directory }) {
   const absoluteRoot = resolve(root);
   for (const path of ['assets', 'assets/skin-admissions', directory]) {
@@ -715,7 +747,8 @@ function validateNativeSkinSourceOnly(input) {
     mixedNativeFirst65EvidenceText, mixedNativeFirst65Assets,
     mixedNativeSecond65EvidenceText, mixedNativeSecond65Assets,
     mixedNativeThird65EvidenceText, mixedNativeThird65Assets,
-    mixedNativeFinal16EvidenceText, mixedNativeFinal16Assets } = input;
+    mixedNativeFinal16EvidenceText, mixedNativeFinal16Assets,
+    alternateBustEvidenceText, alternateBustAssets } = input;
   const ids = NATIVE_SKIN_BATCHES.flatMap((batch) => batch.ids);
   const excluded = new Set(ids);
   assert.equal(excluded.size, ids.length, 'native skin source-only batch overlap');
@@ -739,11 +772,12 @@ function validateNativeSkinSourceOnly(input) {
   const second65Count = validateNativeSkinBatch(MIXED_NATIVE_SECOND65, mixedNativeSecond65EvidenceText, mixedNativeSecond65Assets, heroIdentities);
   const third65Count = validateNativeSkinBatch(MIXED_NATIVE_THIRD65, mixedNativeThird65EvidenceText, mixedNativeThird65Assets, heroIdentities);
   const final16Count = validateNativeSkinBatch(MIXED_NATIVE_FINAL16, mixedNativeFinal16EvidenceText, mixedNativeFinal16Assets, heroIdentities);
-  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count;
+  const alternateBustCount = validateNativeSkinBatch(ALTERNATE_BUST_PILOT, alternateBustEvidenceText, alternateBustAssets, heroIdentities);
+  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount;
 }
 
 function validateNativeSkinBatch({
-  ids, directory, bindings, evidenceSHA256, scope = 'NATIVE_TYPE4_SOURCE_ONLY', rawAcquisition,
+  ids, directory, bindings, evidenceSHA256, scope = 'NATIVE_TYPE4_SOURCE_ONLY', rawAcquisition, alternateBust,
 }, nativeSkinEvidenceText, nativeSkinAssets, heroIdentities) {
   const evidence = JSON.parse(nativeSkinEvidenceText);
   assert.ok(evidence.schemaVersion === 1 && evidence.scope === scope
@@ -758,15 +792,30 @@ function validateNativeSkinBatch({
     if (rawAcquisition) {
       same(row.rawAcquisition, rawAcquisition[id], `mixed skin raw GetPathType ${id}`);
       assert.ok(!Object.hasOwn(row, 'encodedType'), `mixed skin raw GetPathType ${id}`);
-      same(Object.keys(row.rawPrimaryResource).sort(), ['ID', 'Image', 'Name', 'SpineAssetPath'],
-        `mixed skin direct primary resource shape ${id}`);
-      assert.ok(row.rawPrimaryResource.ID === id && row.skinResourceId === id
-        && row.rawPrimaryResource.SpineAssetPath === row.prefab,
-      `mixed skin explicit native primary resource ${id}`);
-      same(row.renderProof, {
-        purpose: 'explicit resource-ID single-layer direct portrait',
-        status: 'MECHANICAL_PASS_VISUAL_PENDING', prefab: row.prefab, skinResourceId: id,
-      }, `mixed skin direct render receipt ${id}`);
+      if (alternateBust) {
+        const resource = row.rawPrimaryResource;
+        same(Object.keys(resource).sort(), ['ID', 'Image', 'Name', 'Spine2AssetPath', 'SpineAssetPath'],
+          `alternate Bust primary resource shape ${id}`);
+        assert.ok(resource.ID === id && row.skinResourceId === id && resource.SpineAssetPath === row.prefab,
+          `alternate Bust exact primary prefab ${id}`);
+        assert.ok(typeof alternateBust[id] === 'string' && resource.Spine2AssetPath === alternateBust[id]
+          && resource.Spine2AssetPath !== resource.SpineAssetPath, `alternate Bust exact distinct prefab ${id}`);
+        same(row.renderProof, {
+          purpose: 'primary full Char portrait; source separately binds distinct Bust alternate; no background/special',
+          status: 'MECHANICAL_PASS_VISUAL_PENDING', prefab: row.prefab, skinResourceId: id,
+          alternateBustPrefab: alternateBust[id],
+        }, `alternate Bust primary render receipt ${id}`);
+      } else {
+        same(Object.keys(row.rawPrimaryResource).sort(), ['ID', 'Image', 'Name', 'SpineAssetPath'],
+          `mixed skin direct primary resource shape ${id}`);
+        assert.ok(row.rawPrimaryResource.ID === id && row.skinResourceId === id
+          && row.rawPrimaryResource.SpineAssetPath === row.prefab,
+        `mixed skin explicit native primary resource ${id}`);
+        same(row.renderProof, {
+          purpose: 'explicit resource-ID single-layer direct portrait',
+          status: 'MECHANICAL_PASS_VISUAL_PENDING', prefab: row.prefab, skinResourceId: id,
+        }, `mixed skin direct render receipt ${id}`);
+      }
     } else {
       assert.equal(row.encodedType, 4, `native skin encoded type ${id}`);
     }
@@ -919,6 +968,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   input.mixedNativeThird65Assets = await loadMixedNativeThird65Assets(root);
   input.mixedNativeFinal16EvidenceText = await readFile(resolve(root, MIXED_NATIVE_FINAL16.evidencePath), 'utf8');
   input.mixedNativeFinal16Assets = await loadMixedNativeFinal16Assets(root);
+  input.alternateBustEvidenceText = await readFile(resolve(root, ALTERNATE_BUST_PILOT.evidencePath), 'utf8');
+  input.alternateBustAssets = await loadAlternateBustAssets(root);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {

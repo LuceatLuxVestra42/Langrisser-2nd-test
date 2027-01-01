@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 335);
+assert.equal(baselineResult.sourceOnlyAssets, 340);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -479,4 +479,69 @@ try {
   await assert.rejects(loadMixedNativeFinal16Assets(final16Fixture), /native skin source file inventory|native skin source files must be regular/);
 } finally {
   await rm(final16Fixture, { recursive: true, force: true });
+}
+
+const alternateBustProof = JSON.parse(input.alternateBustEvidenceText);
+assert.deepEqual(alternateBustProof.records.map(row => row.skinId), [1408, 1602, 11103, 12205, 9917903]);
+assert.deepEqual(alternateBustProof.records.map(row => row.rawAcquisition), [{}, {}, { GetPathType: 4 }, { GetPathType: 2 }, { GetPathType: 2 }]);
+const withAlternateBustEvidence = (mutate) => (value) => {
+  const doc = JSON.parse(value.alternateBustEvidenceText);
+  mutate(doc);
+  value.alternateBustEvidenceText = JSON.stringify(doc);
+};
+const rowForAlternateBust = (doc, id) => doc.records.find(row => row.skinId === id);
+rejects(withAlternateBustEvidence(d => d.records.reverse()), /native skin evidence ID order/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 1408).rawAcquisition = { GetPathType: null }; }), /mixed skin raw GetPathType 1408/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 1408).rawAcquisition = { GetPathType: 2 }; }), /mixed skin raw GetPathType 1408/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 12205).rawAcquisition = {}; }), /mixed skin raw GetPathType 12205/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 12205).rawAcquisition = { GetPathType: '2' }; }), /mixed skin raw GetPathType 12205/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 12205).rawAcquisition = { GetPathType: 4 }; }), /mixed skin raw GetPathType 12205/);
+rejects(withAlternateBustEvidence(d => { delete rowForAlternateBust(d, 1408).rawPrimaryResource.Spine2AssetPath; }), /alternate Bust primary resource shape 1408/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 1408).rawPrimaryResource.SpineBackground = 'fixture'; }), /alternate Bust primary resource shape 1408/);
+rejects(withAlternateBustEvidence(d => {
+  const resource = rowForAlternateBust(d, 1408).rawPrimaryResource;
+  resource.Spine2AssetPath = resource.SpineAssetPath;
+}), /alternate Bust exact distinct prefab 1408/);
+rejects(withAlternateBustEvidence(d => {
+  const resource = rowForAlternateBust(d, 1408).rawPrimaryResource;
+  resource.Spine2AssetPath = rowForAlternateBust(d, 1602).rawPrimaryResource.Spine2AssetPath;
+}), /alternate Bust exact distinct prefab 1408/);
+rejects(withAlternateBustEvidence(d => {
+  const row = rowForAlternateBust(d, 1408);
+  row.renderProof.prefab = row.rawPrimaryResource.Spine2AssetPath;
+}), /alternate Bust primary render receipt 1408/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 11103).rawAcquisition = { GetPathType: 2 }; }), /mixed skin raw GetPathType 11103/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 1408).renderProof.purpose = 'legacy 540 asset'; }), /alternate Bust primary render receipt 1408/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 1408).sourceOrder++; }), /native skin owner\/order\/resource 1408/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 1408).heroId++; }), /native skin owner\/order\/resource 1408/);
+rejects(withAlternateBustEvidence(d => { rowForAlternateBust(d, 1408).sourcePath = './assets/fake.webp'; }), /native skin exact source path 1408/);
+rejects((v) => { v.alternateBustAssets[1408].alphaChannel = false; }, /native skin WebP alpha 1408/);
+rejects((v) => { v.alternateBustAssets[1408].dimensions[0]++; }, /native skin WebP canvas 1408/);
+rejects((v) => { v.alternateBustAssets[1408].gitBlob = '0'.repeat(40); }, /native skin exact image identity 1408/);
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[335] = v.assetRegistry.sourceOnlyRecords[319]; }, /native skin source-only registry and ID order/);
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[319] = v.assetRegistry.sourceOnlyRecords[335]; }, /native skin source-only registry and ID order/);
+rejects((v) => { v.publication.approvals.push({ skinId: 1408, status: 'APPROVED' }); }, /native skin source-only owner or publication overlap/);
+rejects((v) => { v.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-alternate-bust-pilot5/skin-1408.webp'; }, /native skin source-only public path exposure/);
+rejects((v) => { v.alternateBustEvidenceText += ' '; }, /native skin exact evidence SHA-256/);
+const alternateBustFixture = await mkdtemp(join(tmpdir(), 'native-alternate-bust-pilot5-'));
+const alternateBustDir = 'assets/skin-admissions/native-alternate-bust-pilot5';
+const alternateBustFixtureDir = join(alternateBustFixture, alternateBustDir);
+try {
+  await mkdir(alternateBustFixtureDir, { recursive: true });
+  for (const skinId of alternateBustProof.records.map(row => row.skinId)) {
+    const name = `skin-${skinId}.webp`;
+    await copyFile(join(alternateBustDir, name), join(alternateBustFixtureDir, name));
+  }
+  assert.deepEqual(await loadAlternateBustAssets(alternateBustFixture), input.alternateBustAssets);
+  const extra = join(alternateBustFixtureDir, 'skin-999999.webp');
+  const first = join(alternateBustFixtureDir, 'skin-1408.webp');
+  await copyFile(first, extra, constants.COPYFILE_EXCL);
+  await assert.rejects(loadAlternateBustAssets(alternateBustFixture), /native skin source file inventory/);
+  await rm(extra);
+  await rm(first);
+  await assert.rejects(loadAlternateBustAssets(alternateBustFixture), /native skin source file inventory/);
+  await symlink(join(alternateBustFixtureDir, 'skin-12205.webp'), first);
+  await assert.rejects(loadAlternateBustAssets(alternateBustFixture), /native skin source file inventory|native skin source files must be regular/);
+} finally {
+  await rm(alternateBustFixture, { recursive: true, force: true });
 }
