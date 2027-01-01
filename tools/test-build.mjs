@@ -5,7 +5,7 @@ import { lanceTalentDecision, lanceTalentPublic } from './hero-16-talent-publica
 import { HERO_15_SOLDIER_TEXT_DECISION, HERO_15_SOLDIER_TEXT_PUBLIC } from './hero-15-soldier-text-publication-contract.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { cpSync } from 'node:fs';
+import { createBuildFixtures } from './test-build-fixtures.mjs';
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile, mkdtemp, mkdir, rm, cp, writeFile, symlink, copyFile, rename } from 'node:fs/promises';
@@ -43,6 +43,7 @@ const heroMinimalDetailThirtyOneBatchConsumer = JSON.parse(await readFile(HERO_M
 const heroMinimalDetailFortyBatchDecision = JSON.parse(await readFile(HERO_MINIMAL_DETAIL_FORTY_BATCH_PUBLICATION_PATH, 'utf8'));
 const heroMinimalDetailFortyBatchConsumer = JSON.parse(await readFile(HERO_MINIMAL_DETAIL_FORTY_BATCH_PATH, 'utf8'));
 const temp = await mkdtemp(join(tmpdir(), 'public-build-test-'));
+const fixtures = createBuildFixtures(temp);
 const output = join(temp, 'site');
 const trainingPath = 'generated/soldier-training-tech-descriptions.v1.json';
 const skinConsumerPath = 'generated/skin-consumer.v1.json';
@@ -310,15 +311,15 @@ async function checkHeroDetailBuildFailures() {
       const dir = await mkdtemp(join(temp, 'lance-text-key-'));
       const source = join(dir, 'source');
       const destination = join(dir, 'package');
-      await cp(normalSource, source, { recursive: true });
-      if (mode === '--verify-dir') await cp(normalPackage, destination, { recursive: true });
+      await fixtures.copy(normalSource, source);
+      if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
       await writeFile(join(mode === '--verify-dir' ? destination : source, 'app.js'), original.replace(rowLiteral, replacement));
       const result = run(source, mode, destination);
       assert.equal(result.status, 1, result.stderr);
       assert.ok(result.stderr.includes('Error: Lance Soldier text: packaged candidate keys differ from approved order: '
         + JSON.stringify(expectedKeys)), result.stderr);
-      console.log(`Lance ${mode}: rejected ${label} packaged Soldier text key before cache validation`);
-      await rm(dir, { recursive: true });
+      fixtures.rejected(`Lance ${mode}: rejected ${label} packaged Soldier text key before cache validation`);
+      await fixtures.cleanup(dir);
     }
   }
 
@@ -1188,8 +1189,8 @@ function lianaFetterInput(path, union) {
       const fixture = await mkdtemp(join(temp, `keys-${test.name}-`));
       const source = join(fixture, 'source');
       const destination = join(fixture, 'package');
-      cpSync(normalSource, source, { recursive: true });
-      if (mode === '--verify-dir') await cp(normalPackage, destination, { recursive: true });
+      await fixtures.copy(normalSource, source);
+      if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
       const path = join(test.finalFile && mode === '--verify-dir' ? destination : source, test.decisionPath);
       if (test.mutateSource) {
         await writeFile(path, test.mutateSource(await readFile(path, 'utf8')));
@@ -1204,8 +1205,8 @@ function lianaFetterInput(path, union) {
       const result = run(source, mode, destination);
       assert.equal(result.status, 1, `${test.name} ${mode}: ${result.stderr}`);
       assert.ok(result.stderr.split('\n').includes(test.error(path)), result.stderr);
-      console.log(`Hero detail ${mode}: rejected ${test.name} (exit ${result.status})`);
-      await rm(fixture, { recursive: true });
+      fixtures.rejected(`Hero detail ${mode}: rejected ${test.name} (exit ${result.status})`);
+      await fixtures.cleanup(fixture);
     }
   }
 
@@ -1213,21 +1214,21 @@ function lianaFetterInput(path, union) {
     const root = await mkdtemp(join(temp, 'lance-json-missing-'));
     const source = join(root, 'source');
     const destination = join(root, 'package');
-    cpSync(normalSource, source, { recursive: true });
-    if (mode === '--verify-dir') await cp(normalPackage,destination,{recursive:true});
+    await fixtures.copy(normalSource, source);
+    if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
     await rm(join(mode === '--verify-dir' ? destination : source, file));
     const result = run(source,mode,destination);
     assert.equal(result.status,1);
     assert.ok(result.stderr.split('\n').some(line=>line.includes('ENOENT') && line.includes(file)),result.stderr);
-    console.log(`Lance ${mode}: rejected missing ${file}`);
-    await rm(root,{recursive:true});
+    fixtures.rejected(`Lance ${mode}: rejected missing ${file}`);
+    await fixtures.cleanup(root);
   }
   for (const mode of modes) {
     const root = await mkdtemp(join(temp, 'lance-selector-'));
     const source = join(root, 'source');
     const destination = join(root, 'package');
-    cpSync(normalSource, source, { recursive: true });
-    if (mode === '--verify-dir') await cp(normalPackage,destination,{recursive:true});
+    await fixtures.copy(normalSource, source);
+    if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
     const owner = join(source,'tools/hero-16-talent-publication-contract.mjs');
     const correct = await readFile(owner,'utf8');
     const broken = correct.replace('connection.TalentSkill_IDs[star - 1]', 'connection.TalentSkill_IDs[star === 2 ? 0 : star - 1]');
@@ -1236,8 +1237,8 @@ function lianaFetterInput(path, union) {
     const result = run(source,mode,destination);
     assert.equal(result.status,1);
     assert.match(result.stderr,/AssertionError \[ERR_ASSERTION\]: Lance two-star selector must use index 1/);
-    console.log(`Lance ${mode}: rejected production selector reading index zero`);
-    await rm(root,{recursive:true});
+    fixtures.rejected(`Lance ${mode}: rejected production selector reading index zero`);
+    await fixtures.cleanup(root);
   }
   const firstIcon = 'assets/bond-materials/FetterMaterial01.png';
   const secondIcon = 'assets/bond-materials/FetterMaterial02.png';
@@ -1427,17 +1428,17 @@ function lianaFetterInput(path, union) {
       const fixture = await mkdtemp(join(temp, 'hero15-display-'));
       const source = join(fixture, 'source');
       const destination = join(fixture, 'package');
-      cpSync(normalSource, source, { recursive: true });
+      await fixtures.copy(normalSource, source);
       await changeRenderer(source, before, after);
       if (mode === '--verify-dir') {
-        await cp(normalPackage, destination, { recursive: true });
+        await fixtures.copy(normalPackage, destination);
         for (const file of ['app.js', 'index.html']) await copyFile(join(source, file), join(destination, file));
       }
       const result = run(source, mode, destination);
       assert.equal(result.status, 1, result.stderr);
       assert.ok(result.stderr.includes(`AssertionError [ERR_ASSERTION]: ${error}`), result.stderr);
-      console.log(`Hero detail ${mode}: rejected ${name}`);
-      await rm(fixture, { recursive: true });
+      fixtures.rejected(`Hero detail ${mode}: rejected ${name}`);
+      await fixtures.cleanup(fixture);
     }
   }
   const isFirstBadge = "parent.textContent === 'Lv.2 · 1,500 골드'";
@@ -1495,8 +1496,8 @@ function lianaFetterInput(path, union) {
       const source = join(fixture, 'source');
       const destination = join(fixture, 'package');
       const root = mode === '--output-dir' ? source : destination;
-      cpSync(normalSource, source, { recursive: true });
-      if (mode === '--verify-dir') await cp(normalPackage, destination, { recursive: true });
+      await fixtures.copy(normalSource, source);
+      if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
       await mutate(root, mode);
       if (mode === '--verify-dir') {
         for (const file of ['app.js', 'index.html']) await copyFile(join(destination, file), join(source, file));
@@ -1504,13 +1505,14 @@ function lianaFetterInput(path, union) {
       const result = run(source, mode, destination);
       assert.equal(result.status, 1, name + ' ' + mode);
       assert.match(result.stderr, error);
-      console.log(`Bond key icons ${mode}: rejected ${name}`);
-      await rm(fixture, { recursive: true });
+      fixtures.rejected(`Bond key icons ${mode}: rejected ${name}`);
+      await fixtures.cleanup(fixture);
     }
   }
 }
 
 try {
+  await fixtures.probe();
   await checkHeroDetailBuildFailures();
   const built = await buildSite({ outputDir: output });
   const publicEquipment = JSON.parse(await readFile(join(output, 'generated/general-ssr-equipment.v1.json'), 'utf8'));
@@ -1724,7 +1726,8 @@ try {
   assert.throws(() => publicSitePaths(heroes, fullDetailPublicationDecision, invalid), /contract approval\/effectiveness state mismatch/);
   await validate();
   await buildSite({ verifyDir: output });
+  fixtures.reportRejections();
   console.log('Public Build checks: PASS (generic approved Skin projections, registry WebP URLs, byte parity, private Evidence and allowlist negatives)');
 } finally {
-  await rm(temp, { recursive: true, force: true });
+  await fixtures.finish();
 }

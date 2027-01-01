@@ -795,6 +795,8 @@ jobs:
       - *stale
       - *unchanged
       - name: Test public artifact allowlist and publication gates
+        env:
+          LANGRISSER_TEST_BUILD_FIXTURES: overlay
         run: node tools/test-build.mjs
       - *unchanged
       - *package
