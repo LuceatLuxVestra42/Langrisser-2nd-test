@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 405);
+assert.equal(baselineResult.sourceOnlyAssets, 423);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -609,4 +609,69 @@ try {
   await assert.rejects(loadAlternateBustRepeat65Assets(alternateBustRepeat65Fixture), /native skin source file inventory|native skin source files must be regular/);
 } finally {
   await rm(alternateBustRepeat65Fixture, { recursive: true, force: true });
+}
+
+const alternateBustResidual18Proof = JSON.parse(input.alternateBustResidual18EvidenceText);
+assert.deepEqual(alternateBustResidual18Proof.records.map(row => row.skinId), [9926001, 9926002, 9926101, 9926103, 9926301, 9926302, 9926501, 9926701, 9927001, 9927101, 9927201, 9927401, 9927501, 9927601, 9927702, 9927802, 9928001, 9928701]);
+assert.deepEqual(alternateBustResidual18Proof.records.map(row => row.rawAcquisition), [{"GetPathType": 2}, {}, {"GetPathType": 2}, {"GetPathType": 4}, {"GetPathType": 2}, {"GetPathType": 4}, {"GetPathType": 2}, {"GetPathType": 2}, {"GetPathType": 2}, {"GetPathType": 2}, {"GetPathType": 2}, {"GetPathType": 2}, {"GetPathType": 2}, {}, {}, {}, {"GetPathType": 2}, {"GetPathType": 2}]);
+const withAlternateBustResidual18Evidence = (mutate) => (value) => {
+  const doc = JSON.parse(value.alternateBustResidual18EvidenceText);
+  mutate(doc);
+  value.alternateBustResidual18EvidenceText = JSON.stringify(doc);
+};
+const rowForAlternateBustResidual18 = (doc, id) => doc.records.find(row => row.skinId === id);
+rejects(withAlternateBustResidual18Evidence(d => d.records.reverse()), /native skin evidence ID order/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926002).rawAcquisition = { GetPathType: null }; }), /mixed skin raw GetPathType 9926002/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926002).rawAcquisition = { GetPathType: 2 }; }), /mixed skin raw GetPathType 9926002/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926001).rawAcquisition = {}; }), /mixed skin raw GetPathType 9926001/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926001).rawAcquisition = { GetPathType: '2' }; }), /mixed skin raw GetPathType 9926001/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926001).rawAcquisition = { GetPathType: 4 }; }), /mixed skin raw GetPathType 9926001/);
+rejects(withAlternateBustResidual18Evidence(d => { delete rowForAlternateBustResidual18(d, 9926002).rawPrimaryResource.Spine2AssetPath; }), /alternate Bust primary resource shape 9926002/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926002).rawPrimaryResource.SpineBackground = 'fixture'; }), /alternate Bust primary resource shape 9926002/);
+rejects(withAlternateBustResidual18Evidence(d => {
+  const resource = rowForAlternateBustResidual18(d, 9926002).rawPrimaryResource;
+  resource.Spine2AssetPath = resource.SpineAssetPath;
+}), /alternate Bust exact distinct prefab 9926002/);
+rejects(withAlternateBustResidual18Evidence(d => {
+  const resource = rowForAlternateBustResidual18(d, 9926002).rawPrimaryResource;
+  resource.Spine2AssetPath = rowForAlternateBustResidual18(d, 9926101).rawPrimaryResource.Spine2AssetPath;
+}), /alternate Bust exact distinct prefab 9926002/);
+rejects(withAlternateBustResidual18Evidence(d => {
+  const row = rowForAlternateBustResidual18(d, 9926002);
+  row.renderProof.prefab = row.rawPrimaryResource.Spine2AssetPath;
+}), /alternate Bust primary render receipt 9926002/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926103).rawAcquisition = { GetPathType: 2 }; }), /mixed skin raw GetPathType 9926103/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926002).renderProof.purpose = 'legacy 540 asset'; }), /alternate Bust primary render receipt 9926002/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926002).sourceOrder++; }), /native skin owner\/order\/resource 9926002/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926002).heroId++; }), /native skin owner\/order\/resource 9926002/);
+rejects(withAlternateBustResidual18Evidence(d => { rowForAlternateBustResidual18(d, 9926002).sourcePath = './assets/fake.webp'; }), /native skin exact source path 9926002/);
+rejects((v) => { v.alternateBustResidual18Assets[9926002].alphaChannel = false; }, /native skin WebP alpha 9926002/);
+rejects((v) => { v.alternateBustResidual18Assets[9926002].dimensions[0]++; }, /native skin WebP canvas 9926002/);
+rejects((v) => { v.alternateBustResidual18Assets[9926002].gitBlob = '0'.repeat(40); }, /native skin exact image identity 9926002/);
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[405] = v.assetRegistry.sourceOnlyRecords[404]; }, /native skin source-only registry and ID order/);
+rejects((v) => { v.assetRegistry.sourceOnlyRecords[404] = v.assetRegistry.sourceOnlyRecords[405]; }, /native skin source-only registry and ID order/);
+rejects((v) => { v.publication.approvals.push({ skinId: 9926002, status: 'APPROVED' }); }, /native skin source-only owner or publication overlap/);
+rejects((v) => { v.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-alternate-bust-residual18/skin-9926002.webp'; }, /native skin source-only public path exposure/);
+rejects((v) => { v.alternateBustResidual18EvidenceText += ' '; }, /native skin exact evidence SHA-256/);
+const alternateBustResidual18Fixture = await mkdtemp(join(tmpdir(), 'native-alternate-bust-residual18-'));
+const alternateBustResidual18Dir = 'assets/skin-admissions/native-alternate-bust-residual18';
+const alternateBustResidual18FixtureDir = join(alternateBustResidual18Fixture, alternateBustResidual18Dir);
+try {
+  await mkdir(alternateBustResidual18FixtureDir, { recursive: true });
+  for (const skinId of alternateBustResidual18Proof.records.map(row => row.skinId)) {
+    const name = `skin-${skinId}.webp`;
+    await copyFile(join(alternateBustResidual18Dir, name), join(alternateBustResidual18FixtureDir, name));
+  }
+  assert.deepEqual(await loadAlternateBustResidual18Assets(alternateBustResidual18Fixture), input.alternateBustResidual18Assets);
+  const extra = join(alternateBustResidual18FixtureDir, 'skin-999999.webp');
+  const first = join(alternateBustResidual18FixtureDir, 'skin-9926002.webp');
+  await copyFile(first, extra, constants.COPYFILE_EXCL);
+  await assert.rejects(loadAlternateBustResidual18Assets(alternateBustResidual18Fixture), /native skin source file inventory/);
+  await rm(extra);
+  await rm(first);
+  await assert.rejects(loadAlternateBustResidual18Assets(alternateBustResidual18Fixture), /native skin source file inventory/);
+  await symlink(join(alternateBustResidual18FixtureDir, 'skin-9926001.webp'), first);
+  await assert.rejects(loadAlternateBustResidual18Assets(alternateBustResidual18Fixture), /native skin source file inventory|native skin source files must be regular/);
+} finally {
+  await rm(alternateBustResidual18Fixture, { recursive: true, force: true });
 }
