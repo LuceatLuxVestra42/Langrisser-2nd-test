@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, loadLegacyReceiptNoAltPilot5Assets, loadLegacyReceiptNoAltRepeat29Assets, loadModernChangeCharsPilot5Assets, loadLegacyAltBgPilot3Assets, loadLegacyAltNoBgRepeat2Assets, loadSpecialNonSkinPilot2Assets, loadSpecialNullAltBgPilot2Assets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, loadLegacyReceiptNoAltPilot5Assets, loadLegacyReceiptNoAltRepeat29Assets, loadModernChangeCharsPilot5Assets, loadLegacyAltBgPilot3Assets, loadLegacyAltNoBgRepeat2Assets, loadSpecialNonSkinPilot2Assets, loadSpecialNullAltBgPilot2Assets, loadModernAltNoBgPilot1Assets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 516);
+assert.equal(baselineResult.sourceOnlyAssets, 517);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -1139,4 +1139,59 @@ try {
   await assert.rejects(loadSpecialNullAltBgPilot2Assets(specialNullAltBgFixture), /native skin source file inventory/);
 } finally {
   await rm(specialNullAltBgFixture, { recursive: true, force: true });
+}
+
+const modernAltNoBgPilot2Proof = JSON.parse(input.modernAltNoBgPilot1EvidenceText);
+assert.deepEqual(modernAltNoBgPilot2Proof.records.map(row => row.skinId), [3003]);
+const mutateModernAltNoBg = (mutate) => (value) => {
+  const doc = JSON.parse(value.modernAltNoBgPilot1EvidenceText);
+  mutate(doc.records[0]);
+  value.modernAltNoBgPilot1EvidenceText = JSON.stringify(doc);
+};
+rejects(mutateModernAltNoBg(row => { row.rawAcquisition.GetPathType = 0; }),
+  /mixed skin raw GetPathType 3003/);
+rejects(mutateModernAltNoBg(row => { row.rawHeroSkinCharImageId = null; }),
+  /modern alt source locator absence 3003/);
+rejects(mutateModernAltNoBg(row => { row.locatorReceipt.charImageId = 3003; }),
+  /modern alt exact receipt fields 3003/);
+rejects(mutateModernAltNoBg(row => { row.rawPrimaryResource.SpineBackground = row.prefab; }),
+  /modern alt exact resource fields 3003/);
+rejects(mutateModernAltNoBg(row => { row.rawPrimaryResource.ID++; }),
+  /modern alt exact resource paths 3003/);
+rejects(mutateModernAltNoBg(row => { row.locatorReceipt.prefab = row.locatorReceipt.alternateBustPrefab; }),
+  /modern alt primary-only receipt identity 3003/);
+rejects(mutateModernAltNoBg(row => { row.locatorReceipt.alternateBustPrefab = row.prefab; }),
+  /modern alt primary-only receipt identity 3003/);
+rejects(mutateModernAltNoBg(row => { row.locatorReceipt.heroSkinRow++; }),
+  /modern alt receipt source rows 3003/);
+rejects(mutateModernAltNoBg(row => { row.heroId++; row.locatorReceipt.heroId = row.heroId; }),
+  /native skin owner\/order\/resource 3003/);
+rejects(mutateModernAltNoBg(row => { row.alternateAndModelReferencesEvidenceOnly = false; }),
+  /modern alt evidence-only boundary 3003/);
+rejects(mutateModernAltNoBg(row => { row.rawChangeChars = []; }), /modern alt evidence-only boundary 3003/);
+rejects(mutateModernAltNoBg(row => { row.rawSummonSkins = []; }), /modern alt evidence-only boundary 3003/);
+rejects((value) => {
+  value.modernAltNoBgPilot1Assets[3003].sha256 = '0'.repeat(64);
+}, /native skin exact image identity 3003/);
+rejects((value) => {
+  value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-modern-alt-no-bg-pilot1/skin-3003.webp';
+}, /native skin source-only public path exposure/);
+const modernAltNoBgFixture = await mkdtemp(join(tmpdir(), 'native-modern-alt-no-bg-pilot1-'));
+const modernAltNoBgDir = 'assets/skin-admissions/native-modern-alt-no-bg-pilot1';
+const modernAltNoBgFixtureDir = join(modernAltNoBgFixture, modernAltNoBgDir);
+try {
+  await mkdir(modernAltNoBgFixtureDir, { recursive: true });
+  for (const { skinId } of modernAltNoBgPilot2Proof.records) {
+    const name = `skin-${skinId}.webp`;
+    await copyFile(join(modernAltNoBgDir, name), join(modernAltNoBgFixtureDir, name));
+  }
+  assert.deepEqual(await loadModernAltNoBgPilot1Assets(modernAltNoBgFixture), input.modernAltNoBgPilot1Assets);
+  const extra = join(modernAltNoBgFixtureDir, 'skin-999999.webp');
+  await copyFile(join(modernAltNoBgFixtureDir, 'skin-3003.webp'), extra);
+  await assert.rejects(loadModernAltNoBgPilot1Assets(modernAltNoBgFixture), /native skin source file inventory/);
+  await rm(extra);
+  await rm(join(modernAltNoBgFixtureDir, 'skin-3003.webp'));
+  await assert.rejects(loadModernAltNoBgPilot1Assets(modernAltNoBgFixture), /native skin source file inventory/);
+} finally {
+  await rm(modernAltNoBgFixture, { recursive: true, force: true });
 }
