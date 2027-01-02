@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, loadLegacyReceiptNoAltPilot5Assets, loadLegacyReceiptNoAltRepeat29Assets, loadModernChangeCharsPilot5Assets, loadLegacyAltBgPilot3Assets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, loadLegacyReceiptNoAltPilot5Assets, loadLegacyReceiptNoAltRepeat29Assets, loadModernChangeCharsPilot5Assets, loadLegacyAltBgPilot3Assets, loadLegacyAltNoBgRepeat2Assets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 510);
+assert.equal(baselineResult.sourceOnlyAssets, 512);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -1006,4 +1006,38 @@ try {
   await assert.rejects(loadLegacyAltBgPilot3Assets(legacyAltBgFixture), /native skin source file inventory/);
 } finally {
   await rm(legacyAltBgFixture, { recursive: true, force: true });
+}
+
+const legacyAltNoBgRepeat2Proof = JSON.parse(input.legacyAltNoBgRepeat2EvidenceText);
+assert.deepEqual(legacyAltNoBgRepeat2Proof.records.map(row => row.skinId), [704, 905]);
+const mutateLegacyAltNoBg = (mutate) => (value) => {
+  const doc = JSON.parse(value.legacyAltNoBgRepeat2EvidenceText);
+  mutate(doc.records[0]);
+  value.legacyAltNoBgRepeat2EvidenceText = JSON.stringify(doc);
+};
+rejects(mutateLegacyAltNoBg(row => { row.rawAcquisition.GetPathType = 2; }),
+  /mixed skin raw GetPathType 704/);
+rejects(mutateLegacyAltNoBg(row => { row.rawPrimaryResource.SpineBackground = row.prefab; }),
+  /alternate Bust primary resource shape 704/);
+rejects(mutateLegacyAltNoBg(row => { row.legacyReceipt.charImageId = row.heroCharImageId; }),
+  /legacy receipt distinct image locator 704/);
+rejects(mutateLegacyAltNoBg(row => { row.legacyImageLocator.Spine2 = row.prefab; }),
+  /legacy receipt locator paths 704/);
+rejects((value) => {
+  value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-legacy-alt-no-bg-repeat2/skin-704.webp';
+}, /native skin source-only public path exposure/);
+const legacyAltNoBgFixture = await mkdtemp(join(tmpdir(), 'native-legacy-alt-no-bg-repeat2-'));
+const legacyAltNoBgDir = 'assets/skin-admissions/native-legacy-alt-no-bg-repeat2';
+const legacyAltNoBgFixtureDir = join(legacyAltNoBgFixture, legacyAltNoBgDir);
+try {
+  await mkdir(legacyAltNoBgFixtureDir, { recursive: true });
+  for (const { skinId } of legacyAltNoBgRepeat2Proof.records) {
+    const name = `skin-${skinId}.webp`;
+    await copyFile(join(legacyAltNoBgDir, name), join(legacyAltNoBgFixtureDir, name));
+  }
+  assert.deepEqual(await loadLegacyAltNoBgRepeat2Assets(legacyAltNoBgFixture), input.legacyAltNoBgRepeat2Assets);
+  await rm(join(legacyAltNoBgFixtureDir, 'skin-704.webp'));
+  await assert.rejects(loadLegacyAltNoBgRepeat2Assets(legacyAltNoBgFixture), /native skin source file inventory/);
+} finally {
+  await rm(legacyAltNoBgFixture, { recursive: true, force: true });
 }
