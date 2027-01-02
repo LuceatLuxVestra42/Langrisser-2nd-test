@@ -308,6 +308,7 @@ async function checkHeroDetailBuildFailures() {
     ['added', rowLiteral + ', ' + otherKey, [['NORMAL', 340], ['NORMAL', 115]]],
   ]) {
     for (const mode of modes) {
+      if (!fixtures.select(`Lance ${mode}: rejected ${label} packaged Soldier text key before cache validation`)) continue;
       const dir = await mkdtemp(join(temp, 'lance-text-key-'));
       const source = join(dir, 'source');
       const destination = join(dir, 'package');
@@ -1186,6 +1187,7 @@ function lianaFetterInput(path, union) {
   ];
   for (const test of cases) {
     for (const mode of modes) {
+      if (!fixtures.select(`Hero detail ${mode}: rejected ${test.name} (exit 1)`)) continue;
       const fixture = await mkdtemp(join(temp, `keys-${test.name}-`));
       const source = join(fixture, 'source');
       const destination = join(fixture, 'package');
@@ -1211,6 +1213,7 @@ function lianaFetterInput(path, union) {
   }
 
   for (const file of [lanceTalentPublic,ordinaryPublic,ordinaryPublicV2,ordinaryPublicV3,ordinaryPublicV4,ordinaryPublicV5]) for (const mode of modes) {
+    if (!fixtures.select(`Lance ${mode}: rejected missing ${file}`)) continue;
     const root = await mkdtemp(join(temp, 'lance-json-missing-'));
     const source = join(root, 'source');
     const destination = join(root, 'package');
@@ -1224,6 +1227,7 @@ function lianaFetterInput(path, union) {
     await fixtures.cleanup(root);
   }
   for (const mode of modes) {
+    if (!fixtures.select(`Lance ${mode}: rejected production selector reading index zero`)) continue;
     const root = await mkdtemp(join(temp, 'lance-selector-'));
     const source = join(root, 'source');
     const destination = join(root, 'package');
@@ -1425,6 +1429,7 @@ function lianaFetterInput(path, union) {
   ];
   for (const [name, error, before, after] of rendererCases) {
     for (const mode of modes) {
+      if (!fixtures.select(`Hero detail ${mode}: rejected ${name}`)) continue;
       const fixture = await mkdtemp(join(temp, 'hero15-display-'));
       const source = join(fixture, 'source');
       const destination = join(fixture, 'package');
@@ -1492,6 +1497,7 @@ function lianaFetterInput(path, union) {
   ];
   for (const [name, mutate, error] of copyCases) {
     for (const mode of modes) {
+      if (!fixtures.select(`Bond key icons ${mode}: rejected ${name}`)) continue;
       const fixture = await mkdtemp(join(temp, 'icons-'));
       const source = join(fixture, 'source');
       const destination = join(fixture, 'package');

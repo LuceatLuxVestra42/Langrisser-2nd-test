@@ -38,6 +38,28 @@ export function createBuildFixtures(temp, option = process.env.LANGRISSER_TEST_B
   const root = resolve(temp);
   const mounts = new Map();
   const digest = createHash('sha256');
+  const shard = process.env.LANGRISSER_TEST_BUILD_SHARD;
+  const experiment = shard !== undefined;
+  const orderedPlan = createHash('sha256');
+  const receipts = [];
+  let planned = 0;
+  let pending = null;
+  const cut = 598, expectedCount = 994;
+  if (experiment) {
+    assert.ok(optedIn && process.platform === 'linux' && ['all','1','2'].includes(shard), 'Invalid isolated shard test mode');
+    assert.ok(process.env.RUNNER_TEMP && process.env.LANGRISSER_TEST_BUILD_RESULT_FILE, 'Missing shard result path');
+    assert.equal(resolve(process.env.LANGRISSER_TEST_BUILD_RESULT_FILE), join(resolve(process.env.RUNNER_TEMP), 'shard-proof.json'), 'Unexpected shard result destination');
+  }
+  function select(line) {
+    if (!experiment) return true;
+    assert.equal(pending, null, 'Selected negative did not complete');
+    const normalized = line.trimEnd();
+    const index = ++planned;
+    orderedPlan.update(normalized + '\n');
+    const selected = shard === 'all' || (shard === '1' ? index <= cut : index > cut);
+    if (selected) pending = { index, line: normalized };
+    return selected;
+  }
   let negativeCount = 0;
   let mode = optedIn ? 'overlay' : 'copy';
   const stats = { source: 0, package: 0, setupMs: 0, cleanupMs: 0 };
@@ -165,6 +187,11 @@ export function createBuildFixtures(temp, option = process.env.LANGRISSER_TEST_B
   }
 
   function rejected(line) {
+    if (experiment) {
+      assert.ok(pending && pending.line === line.trimEnd(), 'Rejection differs from selected case');
+      receipts.push(pending);
+      pending = null;
+    }
     if (optedIn) {
       digest.update(line.trimEnd() + '\n');
       negativeCount++;
@@ -183,7 +210,16 @@ export function createBuildFixtures(temp, option = process.env.LANGRISSER_TEST_B
     if (!optedIn) return;
     const negativeSHA256 = digest.digest('hex');
     console.log('COPY_ISOLATION_REJECTIONS ' + JSON.stringify({ mode, negativeCount, negativeSHA256 }));
+    if (experiment) {
+      assert.equal(pending, null, 'Pending rejection');
+      assert.equal(planned, expectedCount, 'Trial baseline plan changed');
+      assert.equal(mode, 'overlay', 'Trial must use existing overlay fixtures; no copy fallback');
+      assert.equal(receipts.length, shard === 'all' ? expectedCount : shard === '1' ? cut : expectedCount - cut);
+      const planSHA256 = orderedPlan.digest('hex');
+      assert.equal(planSHA256, '32bdf4a81af3222a7efa1355d68d4433d16ce36a02a8ab84d5e28ce486d43a06', 'Prior ordered 994 case plan mismatch');
+      writeFileSync(process.env.LANGRISSER_TEST_BUILD_RESULT_FILE, JSON.stringify({ shard, planned, cut, planSHA256, negativeCount, negativeSHA256, receipts, source: process.env.GITHUB_SHA, run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT, setupMs: stats.setupMs, cleanupMs: stats.cleanupMs, elapsedMs: performance.now() - began }) + '\n', { flag: 'wx' });
+    }
   }
 
-  return { copy, cleanup, probe, rejected, finish, reportRejections };
+  return { copy, cleanup, probe, select, rejected, finish, reportRejections };
 }

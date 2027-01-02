@@ -1,0 +1,138 @@
+name: Isolated public build shard equivalence trial
+on:
+  push:
+    branches: [trials/public-build-shards-v1]
+    paths:
+      - .github/workflows/public-build-shard-trial.yml
+      - tools/test-build.mjs
+      - tools/test-build-fixtures.mjs
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.ref == 'refs/heads/trials/public-build-shards-v1' && github.actor_id == '306511590' && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [all, '1', '2']
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact isolated trial source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact source and clean checkout
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --ignored --untracked-files=all)"
+          git ls-files -z | xargs -0 -r sha256sum --zero -- | sha256sum > "$RUNNER_TEMP/inputs"
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax and unchanged generated-parts checks
+        run: |
+          set -euo pipefail
+          node --check tools/test-build.mjs
+          node --check tools/test-build-fixtures.mjs
+          node tools/generate-skin-m05-g.mjs
+          git diff --exit-code -- generated/skin-consumer-composed-m05-g.v1.json generated/skin-consumer-public-m05-g.v1.json generated/skin-assets-public-m05-g.v1.json
+          test -z "$(git status --porcelain --ignored --untracked-files=all)"
+      - name: Run every assigned original negative plus existing positive/public boundaries
+        env:
+          LANGRISSER_TEST_BUILD_FIXTURES: overlay
+          LANGRISSER_TEST_BUILD_SHARD: ${{ matrix.shard }}
+          LANGRISSER_TEST_BUILD_RESULT_FILE: ${{ runner.temp }}/shard-proof.json
+        run: node tools/test-build.mjs
+      - name: Verify fresh public Build and exact source after tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain --ignored --untracked-files=all)"
+          git ls-files -z | xargs -0 -r sha256sum --zero -- | sha256sum | cmp - "$RUNNER_TEMP/inputs"
+          root=$(mktemp -d "$RUNNER_TEMP/public-shards.XXXXXXXX")
+          trap 'rm -rf -- "$root"' EXIT
+          node tools/build.mjs --output-dir "$root/site" --manifest "$root/manifest.json"
+          python3 -I - "$root" <<'PY'
+          import hashlib,json,os,runpy,sys
+          from pathlib import Path
+          root=Path(sys.argv[1]); site=root/"site"
+          parity=runpy.run_path("tools/verify-public-byte-parity.py")
+          expected=parity["table"]((root/"manifest.json").read_bytes(),os.environ["GITHUB_SHA"])
+          assert site.is_dir() and not site.is_symlink()
+          actual={}
+          for p in site.rglob("*"):
+              assert not p.is_symlink() and (p.is_dir() or p.is_file())
+              if p.is_file():
+                  data=p.read_bytes()
+                  actual[p.relative_to(site).as_posix()]=(len(data),hashlib.sha256(data).hexdigest())
+          assert actual==expected
+          rows=sorted((p,*e) for p,e in actual.items())
+          digest=hashlib.sha256(json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+          assert len(rows)==78 and digest=="ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c"
+          print("Public files",len(rows),digest)
+          result={"source":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"],"inputs":(Path(os.environ["RUNNER_TEMP"])/"inputs").read_text().strip(),"rows":rows,"digest":digest}
+          with open(Path(os.environ["RUNNER_TEMP"])/"public-proof.json","x") as out: json.dump(result,out,ensure_ascii=False)
+          PY
+      - name: Upload only deterministic trial receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shard-proof-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/shard-proof.json
+            ${{ runner.temp }}/public-proof.json
+          retention-days: 3
+          if-no-files-found: error
+  equivalence:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Require successful complete matrix
+        env:
+          MATRIX_RESULT: ${{ needs.test.result }}
+        run: test "$MATRIX_RESULT" = success
+      - name: Download exact three proof bundles
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: shard-proof-*
+          path: proofs
+          merge-multiple: false
+      - name: Verify all 994 original ordered results and public files
+        run: |
+          python3 -I - <<'PY'
+          import json,hashlib,os
+          from pathlib import Path
+          roots=Path("proofs")
+          assert {p.name for p in roots.iterdir()}=={"shard-proof-all","shard-proof-1","shard-proof-2"}
+          def read(n,p):
+              f=roots/("shard-proof-"+n)
+              assert {x.name for x in f.iterdir()}=={"shard-proof.json","public-proof.json"}
+              return json.loads((f/p).read_bytes())
+          names=["all","1","2"]
+          proof={n:read(n,"shard-proof.json") for n in names}
+          public={n:read(n,"public-proof.json") for n in names}
+          prior="32bdf4a81af3222a7efa1355d68d4433d16ce36a02a8ab84d5e28ce486d43a06"
+          for n,count in [("all",994),("1",598),("2",396)]:
+              p=proof[n]
+              assert p["shard"]==n and p["planned"]==994 and p["cut"]==598 and p["negativeCount"]==count and len(p["receipts"])==count and p["planSHA256"]==prior
+              for v in (p,public[n]):
+                  assert v["source"]==os.environ["GITHUB_SHA"] and v["run"]==os.environ["GITHUB_RUN_ID"] and v["attempt"]==os.environ["GITHUB_RUN_ATTEMPT"]
+              raw="".join(x["line"]+"\n" for x in p["receipts"]).encode()
+              assert hashlib.sha256(raw).hexdigest()==p["negativeSHA256"]
+          whole=proof["all"]["receipts"]; combined=proof["1"]["receipts"]+proof["2"]["receipts"]
+          assert [x["index"] for x in combined]==list(range(1,995))
+          assert whole==combined and proof["all"]["negativeSHA256"]==prior
+          assert public["all"]==public["1"]==public["2"]
+          assert public["all"]["digest"]=="ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c"
+          result={"result":"PASS","rejections":994,"omissions":0,"duplicates":0,"orderedSHA256":prior,"publicFiles":len(public["all"]["rows"]),"publicSHA256":public["all"]["digest"],"elapsedMs":{n:round(proof[n]["elapsedMs"]) for n in names},"run":os.environ["GITHUB_RUN_ID"],"source":os.environ["GITHUB_SHA"]}
+          print("SHARD_EQUIVALENCE="+json.dumps(result,sort_keys=True))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out: out.write("Public shard equivalence PASS\n\n`"+json.dumps(result,sort_keys=True)+"`\n")
+          PY
