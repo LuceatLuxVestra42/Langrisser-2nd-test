@@ -782,10 +782,17 @@ jobs:
 
       - *unchanged
 
-  public:
+  public_1:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    outputs: *evidence
+    outputs:
+      source: ${{ steps.source.outputs.head }}
+      tree: ${{ steps.source.outputs.tree }}
+      inputs: ${{ steps.source.outputs.inputs }}
+      run: ${{ steps.source.outputs.run }}
+      attempt: ${{ steps.source.outputs.attempt }}
+      public: ${{ steps.package.outputs.digest }}
+      proof: ${{ steps.proof.outputs.encoded }}
     steps:
       - *checkout
       - *source
@@ -797,10 +804,99 @@ jobs:
       - name: Test public artifact allowlist and publication gates
         env:
           LANGRISSER_TEST_BUILD_FIXTURES: overlay
+          LANGRISSER_TEST_BUILD_SHARD: "1"
         run: node tools/test-build.mjs
       - *unchanged
       - *package
       - *unchanged
+      - name: Record completed public negative shard
+        id: proof
+        run: |
+          set -euo pipefail
+          proof=$(base64 -w0 -- "$RUNNER_TEMP/public-negative-proof.json")
+          test -n "$proof"
+          test "${#proof}" -le 96000
+          printf 'encoded=%s\n' "$proof" >> "$GITHUB_OUTPUT"
+
+  public_2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      source: ${{ steps.source.outputs.head }}
+      tree: ${{ steps.source.outputs.tree }}
+      inputs: ${{ steps.source.outputs.inputs }}
+      run: ${{ steps.source.outputs.run }}
+      attempt: ${{ steps.source.outputs.attempt }}
+      public: ${{ steps.package.outputs.digest }}
+      proof: ${{ steps.proof.outputs.encoded }}
+    steps:
+      - *checkout
+      - *source
+      - *node
+      - *python
+      - *generate
+      - *stale
+      - *unchanged
+      - name: Test public artifact allowlist and publication gates
+        env:
+          LANGRISSER_TEST_BUILD_FIXTURES: overlay
+          LANGRISSER_TEST_BUILD_SHARD: "2"
+        run: node tools/test-build.mjs
+      - *unchanged
+      - *package
+      - *unchanged
+      - name: Record completed public negative shard
+        id: proof
+        run: |
+          set -euo pipefail
+          proof=$(base64 -w0 -- "$RUNNER_TEMP/public-negative-proof.json")
+          test -n "$proof"
+          test "${#proof}" -le 96000
+          printf 'encoded=%s\n' "$proof" >> "$GITHUB_OUTPUT"
+
+  public:
+    needs: [public_1, public_2]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      source: ${{ steps.aggregate.outputs.source }}
+      tree: ${{ steps.aggregate.outputs.tree }}
+      inputs: ${{ steps.aggregate.outputs.inputs }}
+      run: ${{ steps.aggregate.outputs.run }}
+      attempt: ${{ steps.aggregate.outputs.attempt }}
+      public: ${{ steps.aggregate.outputs.public }}
+    steps:
+      - *checkout
+      - *source
+      - *node
+      - name: Test shard proof boundaries
+        run: node tools/test-public-build-shard-proof.mjs
+      - name: Require both public shards with exact ordered coverage
+        id: aggregate
+        env:
+          PUBLIC_ONE: ${{ toJSON(needs.public_1) }}
+          PUBLIC_TWO: ${{ toJSON(needs.public_2) }}
+          PUBLIC_TREE: ${{ steps.source.outputs.tree }}
+          PUBLIC_INPUTS: ${{ steps.source.outputs.inputs }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          import { verifyShards } from './tools/public-build-shard-proof.mjs';
+          const env = process.env;
+          const result = verifyShards(JSON.parse(env.PUBLIC_ONE), JSON.parse(env.PUBLIC_TWO), {
+            source: env.GITHUB_SHA, tree: env.PUBLIC_TREE, inputs: env.PUBLIC_INPUTS,
+            run: env.GITHUB_RUN_ID, attempt: env.GITHUB_RUN_ATTEMPT,
+          });
+          console.log('PUBLIC_SHARD_EQUIVALENCE ' + JSON.stringify(result));
+          appendFileSync(env.GITHUB_OUTPUT,
+            Object.entries(result.evidence).map(([key, value]) => key + '=' + value + '\n').join(''));
+          NODE
+      - *unchanged
+      - name: Reject workflow cancellation
+        if: ${{ cancelled() }}
+        run: exit 1
 
   fetter_raw_details:
     runs-on: ubuntu-latest
