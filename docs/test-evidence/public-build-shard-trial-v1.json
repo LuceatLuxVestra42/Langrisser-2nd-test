@@ -1,0 +1,58 @@
+{
+  "scope": "isolated experiment, no production change",
+  "proof": {
+    "duplicates": 0,
+    "elapsedMs": {
+      "1": 469973,
+      "2": 462149,
+      "all": 923100
+    },
+    "omissions": 0,
+    "orderedSHA256": "32bdf4a81af3222a7efa1355d68d4433d16ce36a02a8ab84d5e28ce486d43a06",
+    "publicFiles": 78,
+    "publicSHA256": "ee35182dcdb136a8ac9129649acf3ca590ed4cbb545c97463cb8b8c6b1a1ad5c",
+    "rejections": 994,
+    "result": "PASS",
+    "run": "53262655095",
+    "source": "714f3ef612a32663d2877fc523d31e1b684858df"
+  },
+  "jobs": [
+    {
+      "name": "test (all)",
+      "id": 164944962857,
+      "conclusion": "success",
+      "started": "2027-01-02T06:52:24Z",
+      "ended": "2027-01-02T07:08:42Z",
+      "overallSeconds": 978,
+      "negativeTestSeconds": 923
+    },
+    {
+      "name": "test (2)",
+      "id": 164944963023,
+      "conclusion": "success",
+      "started": "2027-01-02T06:52:24Z",
+      "ended": "2027-01-02T07:00:55Z",
+      "overallSeconds": 511,
+      "negativeTestSeconds": 462
+    },
+    {
+      "name": "test (1)",
+      "id": 164944963133,
+      "conclusion": "success",
+      "started": "2027-01-02T06:52:33Z",
+      "ended": "2027-01-02T07:01:22Z",
+      "overallSeconds": 529,
+      "negativeTestSeconds": 470
+    },
+    {
+      "name": "equivalence",
+      "id": 164950075705,
+      "conclusion": "success",
+      "started": "2027-01-02T07:08:44Z",
+      "ended": "2027-01-02T07:08:50Z",
+      "overallSeconds": 6,
+      "negativeTestSeconds": null
+    }
+  ],
+  "interpretation": "All 994 original negative labels in exact order, no omission/duplicate; public file bytes unchanged. Slowest shard measured 469.973s vs whole 923.1s; actual regular CI walltime still depends on other jobs. Trial not merged; adoption requires approved production integration and five distinct real cases."
+}
