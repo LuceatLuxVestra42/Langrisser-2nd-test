@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, loadLegacyReceiptNoAltPilot5Assets, loadLegacyReceiptNoAltRepeat29Assets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, loadLegacyReceiptNoAltPilot5Assets, loadLegacyReceiptNoAltRepeat29Assets, loadModernChangeCharsPilot5Assets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 480);
+assert.equal(baselineResult.sourceOnlyAssets, 485);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -839,4 +839,49 @@ rejects(withLegacyReceiptNoAltRepeat29Evidence(row => { row.legacyReceipt.output
   /legacy receipt image receipt 3502/);
 rejects((value) => {
   value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-legacy-receipt-noalt-repeat29/skin-3502.webp';
+}, /native skin source-only public path exposure/);
+
+const modernChangeCharsPilot5Proof = JSON.parse(input.modernChangeCharsPilot5EvidenceText);
+assert.deepEqual(modernChangeCharsPilot5Proof.records.map(row => row.skinId), [3801, 5302, 9201, 12503, 9920701]);
+const withModernChangeCharsPilot5Evidence = (mutate) => (value) => {
+  const doc = JSON.parse(value.modernChangeCharsPilot5EvidenceText);
+  mutate(doc.records[0], doc.records[1]);
+  value.modernChangeCharsPilot5EvidenceText = JSON.stringify(doc);
+};
+rejects(withModernChangeCharsPilot5Evidence(row => { delete row.rawChangeChars; }),
+  /modern ChangeChars exact ordered raw list 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.rawChangeChars[0].NewJobConnectionId++; }),
+  /modern ChangeChars exact ordered raw list 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.rawChangeChars.push(row.rawChangeChars[0]); }),
+  /modern ChangeChars exact ordered raw list 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.rawChangeChars.reverse(); }),
+  /modern ChangeChars exact ordered raw list 3801/);
+rejects(withModernChangeCharsPilot5Evidence((row, foreign) => { row.rawChangeChars = foreign.rawChangeChars; }),
+  /modern ChangeChars exact ordered raw list 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.modernReceipt.changeChars.reverse(); }),
+  /modern ChangeChars receipt list 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { delete row.modernReceipt.changeChars; }),
+  /modern ChangeChars exact receipt fields 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.changeCharsEvidenceOnly = false; }),
+  /modern ChangeChars evidence-only boundary 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.modernReceipt.heroSkinRow++; }),
+  /modern ChangeChars physical source rows 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.originals.CharImageSkinResourceInfo.row++; }),
+  /modern ChangeChars physical source rows 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => {
+  row.heroId++;
+  row.modernReceipt.heroId = row.heroId;
+}), /native skin owner\/order\/resource 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.modernReceipt.heroId++; }),
+  /modern ChangeChars receipt identity and primary-only 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.modernReceipt.alternateBustPrefab = row.prefab; }),
+  /modern ChangeChars receipt identity and primary-only 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.rawPrimaryResource.Spine2AssetPath = null; }),
+  /modern ChangeChars primary-only resource fields 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.rawPrimaryResource.SpineBackground = null; }),
+  /modern ChangeChars primary-only resource fields 3801/);
+rejects(withModernChangeCharsPilot5Evidence(row => { row.modernReceipt.outputBytes++; }),
+  /modern ChangeChars image receipt 3801/);
+rejects((value) => {
+  value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-modern-changechars-pilot5/skin-3801.webp';
 }, /native skin source-only public path exposure/);
