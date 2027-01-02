@@ -3629,6 +3629,27 @@
       "assetEvidence": "evidence/assets/skin-native-modern-summons-source-repeat5.v1.json",
       "admissionStatus": "SOURCE_ONLY",
       "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9922501,
+      "assetRecordSkinId": 9922501,
+      "assetEvidence": "evidence/assets/skin-native-legacy-alt-bg-source-pilot3.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9926401,
+      "assetRecordSkinId": 9926401,
+      "assetEvidence": "evidence/assets/skin-native-legacy-alt-bg-source-pilot3.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9928101,
+      "assetRecordSkinId": 9928101,
+      "assetEvidence": "evidence/assets/skin-native-legacy-alt-bg-source-pilot3.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
     }
   ]
 }

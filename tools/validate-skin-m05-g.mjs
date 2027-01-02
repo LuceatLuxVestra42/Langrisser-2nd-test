@@ -1334,7 +1334,30 @@ const MODERN_SUMMONS_REPEAT5 = {
     9916801: [254, 255, [{"HeroId": 40026, "SkinId": 99168001}]],
   },
 };
-const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18, LEGACY_RECEIPT_PILOT5, LEGACY_RECEIPT_REPEAT18, LEGACY_RECEIPT_NO_ALT_PILOT5, LEGACY_RECEIPT_NO_ALT_REPEAT29, MODERN_CHANGECHARS_PILOT5, MODERN_CHANGECHARS_REPEAT12, MODERN_SUMMONS_PILOT5, MODERN_SUMMONS_REPEAT5];
+const LEGACY_ALT_BG_PILOT3 = {
+  ids: [9922501, 9926401, 9928101],
+  directory: 'assets/skin-admissions/native-legacy-alt-bg-pilot3',
+  evidencePath: 'evidence/assets/skin-native-legacy-alt-bg-source-pilot3.v1.json',
+  evidenceSHA256: '20214e0ad511834e646b80c2bf1dc4e34eeb1a38324915cf2afd3ff51aa9c16e',
+  bindings: {
+    9922501: [99225, 1, 9922501, 99225, "Spine/Char/IceAbyssMonarch_ABS/IceAbyssMonarch_Skin01_Prefab.prefab"],
+    9926401: [99264, 1, 9926401, 99264, "Spine/Char/HeavenDefier_ABS/HeavenDefier_Skin01_Prefab.prefab"],
+    9928101: [99281, 1, 9928101, 99281, "Spine/Char/TidalVindicator_ABS/TidalVindicator_Skin01_Prefab.prefab"],
+  },
+  scope: 'LEGACY_RECEIPT_PRIMARY_ALT_BACKGROUND_TYPE2_SOURCE_ONLY',
+  rawAcquisition: {
+    9922501: {"GetPathType": 2},
+    9926401: {"GetPathType": 2},
+    9928101: {"GetPathType": 2},
+  },
+  legacyReceiptKeys: LEGACY_RECEIPT_PILOT5.legacyReceiptKeys,
+  legacyAltBackground: {
+    9922501: [790, "Spine/Char/IceAbyssMonarch_ABS/IceAbyssMonarch_Skin01_Prefab.prefab", "Spine/Char/IceAbyssMonarch_ABS/Bust_IceAbyssMonarch_Skin01_Prefab.prefab", "Spine/Char/IceAbyssMonarch_ABS/IceAbyssMonarch_Skin01_BG_Prefab.prefab", [207, 427, 428, 861, 207]],
+    9926401: [1100, "Spine/Char/HeavenDefier_ABS/HeavenDefier_Skin01_Prefab.prefab", "Spine/Char/HeavenDefier_ABS/Bust_HeavenDefier_Skin01_Prefab.prefab", "Spine/Char/HeavenDefier_ABS/HeavenDefier_Skin01_BG_Prefab.prefab", [246, 521, 522, 1094, 246]],
+    9928101: [1109, "Spine/Char/TidalVindicator_ABS/TidalVindicator_Skin01_Prefab.prefab", "Spine/Char/TidalVindicator_ABS/Bust_TidalVindicator_Skin01_Prefab.prefab", "Spine/Char/TidalVindicator_ABS/TidalVindicator_Skin01_BG_Prefab.prefab", [263, 552, 553, 1103, 263]],
+  },
+};
+const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18, LEGACY_RECEIPT_PILOT5, LEGACY_RECEIPT_REPEAT18, LEGACY_RECEIPT_NO_ALT_PILOT5, LEGACY_RECEIPT_NO_ALT_REPEAT29, MODERN_CHANGECHARS_PILOT5, MODERN_CHANGECHARS_REPEAT12, MODERN_SUMMONS_PILOT5, MODERN_SUMMONS_REPEAT5, LEGACY_ALT_BG_PILOT3];
 
 function nativeSkinPath(directory, skinId) {
   return `${directory}/skin-${skinId}.webp`;
@@ -1408,6 +1431,10 @@ export function loadModernChangeCharsPilot5Assets(root = process.cwd()) {
   return loadNativeSkinBatch(root, MODERN_CHANGECHARS_PILOT5);
 }
 
+export function loadLegacyAltBgPilot3Assets(root = process.cwd()) {
+  return loadNativeSkinBatch(root, LEGACY_ALT_BG_PILOT3);
+}
+
 async function loadNativeSkinBatch(root, { ids, directory }) {
   const absoluteRoot = resolve(root);
   for (const path of ['assets', 'assets/skin-admissions', directory]) {
@@ -1454,7 +1481,8 @@ function validateNativeSkinSourceOnly(input) {
     modernChangeCharsPilot5EvidenceText, modernChangeCharsPilot5Assets,
     modernChangeCharsRepeat12EvidenceText, modernChangeCharsRepeat12Assets,
     modernSummonsPilot5EvidenceText, modernSummonsPilot5Assets,
-    modernSummonsRepeat5EvidenceText, modernSummonsRepeat5Assets } = input;
+    modernSummonsRepeat5EvidenceText, modernSummonsRepeat5Assets,
+    legacyAltBgPilot3EvidenceText, legacyAltBgPilot3Assets } = input;
   const ids = NATIVE_SKIN_BATCHES.flatMap((batch) => batch.ids);
   const excluded = new Set(ids);
   assert.equal(excluded.size, ids.length, 'native skin source-only batch overlap');
@@ -1489,11 +1517,12 @@ function validateNativeSkinSourceOnly(input) {
   const modernChangeCharsRepeat12Count = validateNativeSkinBatch(MODERN_CHANGECHARS_REPEAT12, modernChangeCharsRepeat12EvidenceText, modernChangeCharsRepeat12Assets, heroIdentities);
   const modernSummonsPilot5Count = validateNativeSkinBatch(MODERN_SUMMONS_PILOT5, modernSummonsPilot5EvidenceText, modernSummonsPilot5Assets, heroIdentities);
   const modernSummonsRepeat5Count = validateNativeSkinBatch(MODERN_SUMMONS_REPEAT5, modernSummonsRepeat5EvidenceText, modernSummonsRepeat5Assets, heroIdentities);
-  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count + legacyReceiptPilot5Count + legacyReceiptRepeat18Count + legacyReceiptNoAltPilot5Count + legacyReceiptNoAltRepeat29Count + modernChangeCharsPilot5Count + modernChangeCharsRepeat12Count + modernSummonsPilot5Count + modernSummonsRepeat5Count;
+  const legacyAltBgPilot3Count = validateNativeSkinBatch(LEGACY_ALT_BG_PILOT3, legacyAltBgPilot3EvidenceText, legacyAltBgPilot3Assets, heroIdentities);
+  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count + legacyReceiptPilot5Count + legacyReceiptRepeat18Count + legacyReceiptNoAltPilot5Count + legacyReceiptNoAltRepeat29Count + modernChangeCharsPilot5Count + modernChangeCharsRepeat12Count + modernSummonsPilot5Count + modernSummonsRepeat5Count + legacyAltBgPilot3Count;
 }
 
 function validateNativeSkinBatch({
-  ids, directory, bindings, evidenceSHA256, scope = 'NATIVE_TYPE4_SOURCE_ONLY', rawAcquisition, alternateBust, legacyReceiptKeys, legacyLocatorIds, legacyNoAlternate = false, modernReceiptKeys, modernChangeChars, modernSummonSkins,
+  ids, directory, bindings, evidenceSHA256, scope = 'NATIVE_TYPE4_SOURCE_ONLY', rawAcquisition, alternateBust, legacyReceiptKeys, legacyLocatorIds, legacyNoAlternate = false, modernReceiptKeys, modernChangeChars, modernSummonSkins, legacyAltBackground,
 }, nativeSkinEvidenceText, nativeSkinAssets, heroIdentities) {
   const evidence = JSON.parse(nativeSkinEvidenceText);
   assert.ok(evidence.schemaVersion === 1 && evidence.scope === scope
@@ -1508,7 +1537,30 @@ function validateNativeSkinBatch({
     if (rawAcquisition) {
       same(row.rawAcquisition, rawAcquisition[id], `mixed skin raw GetPathType ${id}`);
       assert.ok(!Object.hasOwn(row, 'encodedType'), `mixed skin raw GetPathType ${id}`);
-      if (modernSummonSkins) {
+      if (legacyAltBackground) {
+        const resource = row.rawPrimaryResource;
+        const receipt = row.legacyReceipt;
+        const [locatorId, primary, alternate, background, physicalRows] = legacyAltBackground[id];
+        same(Object.keys(resource).sort(), ['ID', 'Image', 'Name', 'Spine2AssetPath', 'SpineAssetPath', 'SpineBackground'],
+          `legacy alt/BG exact resource fields ${id}`);
+        same([resource.ID, row.skinResourceId, row.prefab, resource.SpineAssetPath, resource.Spine2AssetPath, resource.SpineBackground],
+          [id, id, primary, primary, alternate, background], `legacy alt/BG exact resource paths ${id}`);
+        assert.ok(new Set([primary, alternate, background]).size === 3 && row.alternateAndBackgroundEvidenceOnly === true
+          && !Object.hasOwn(row, 'rawChangeChars') && !Object.hasOwn(row, 'rawSummonSkins'),
+          `legacy alt/BG evidence-only boundary ${id}`);
+        same(Object.keys(receipt).sort(), legacyReceiptKeys, `legacy alt/BG exact receipt fields ${id}`);
+        assert.ok(locatorId !== id && locatorId !== row.heroCharImageId && receipt.charImageId === locatorId,
+          `legacy alt/BG distinct locator ${id}`);
+        same(row.legacyImageLocator, { ID: locatorId, Spine: primary, Spine2: alternate, SpineBackground: background },
+          `legacy alt/BG exact locator paths ${id}`);
+        same(['HeroInfo', 'HeroSkinInfo', 'CharImageSkinResourceInfo', 'CharImageInfoReceiptLocator', 'CharImageInfoBaseOwner']
+          .map((name) => row.originals[name].row), physicalRows, `legacy alt/BG physical source rows ${id}`);
+        same([receipt.skinId, receipt.heroId, receipt.prefab, receipt.status],
+          [id, row.heroId, primary, 'MECHANICAL_PASS_VISUAL_PENDING'], `legacy alt/BG primary output identity ${id}`);
+        same([receipt.outputSHA256, receipt.outputBytes, receipt.width, receipt.height, receipt.alphaExtrema],
+          [row.transfer.image.sha256, row.transfer.image.bytes, ...row.decode.dimensions, row.decode.alphaExtrema],
+          `legacy alt/BG image receipt ${id}`);
+      } else if (modernSummonSkins) {
         const resource = row.rawPrimaryResource;
         const receipt = row.modernReceipt;
         const [heroSkinRow, resourceRow, summonSkins] = modernSummonSkins[id];
@@ -1775,6 +1827,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   input.modernSummonsPilot5Assets = await loadNativeSkinBatch(root, MODERN_SUMMONS_PILOT5);
   input.modernSummonsRepeat5EvidenceText = await readFile(resolve(root, MODERN_SUMMONS_REPEAT5.evidencePath), 'utf8');
   input.modernSummonsRepeat5Assets = await loadNativeSkinBatch(root, MODERN_SUMMONS_REPEAT5);
+  input.legacyAltBgPilot3EvidenceText = await readFile(resolve(root, LEGACY_ALT_BG_PILOT3.evidencePath), 'utf8');
+  input.legacyAltBgPilot3Assets = await loadLegacyAltBgPilot3Assets(root);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {

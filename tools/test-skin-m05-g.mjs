@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, loadLegacyReceiptNoAltPilot5Assets, loadLegacyReceiptNoAltRepeat29Assets, loadModernChangeCharsPilot5Assets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, loadLegacyReceiptNoAltPilot5Assets, loadLegacyReceiptNoAltRepeat29Assets, loadModernChangeCharsPilot5Assets, loadLegacyAltBgPilot3Assets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 507);
+assert.equal(baselineResult.sourceOnlyAssets, 510);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -960,3 +960,50 @@ rejects(withModernSummonsRepeat5Evidence(row => { row.modernReceipt.alternateBus
 rejects((value) => {
   value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-modern-summons-repeat5/skin-5902.webp';
 }, /native skin source-only public path exposure/);
+
+const legacyAltBgPilot3Proof = JSON.parse(input.legacyAltBgPilot3EvidenceText);
+assert.deepEqual(legacyAltBgPilot3Proof.records.map(row => row.skinId), [9922501, 9926401, 9928101]);
+const mutateLegacyAltBg = (mutate) => (value) => {
+  const doc = JSON.parse(value.legacyAltBgPilot3EvidenceText);
+  mutate(doc.records[0]);
+  value.legacyAltBgPilot3EvidenceText = JSON.stringify(doc);
+};
+rejects(mutateLegacyAltBg(row => { row.rawPrimaryResource.SpineBackground = row.prefab; }),
+  /legacy alt\/BG exact resource paths 9922501/);
+rejects(mutateLegacyAltBg(row => { row.legacyImageLocator.SpineBackground = row.legacyImageLocator.Spine2; }),
+  /legacy alt\/BG exact locator paths 9922501/);
+rejects(mutateLegacyAltBg(row => { row.legacyReceipt.charImageId = row.heroCharImageId; }),
+  /legacy alt\/BG distinct locator 9922501/);
+rejects(mutateLegacyAltBg(row => { row.legacyReceipt.prefab = row.legacyImageLocator.SpineBackground; }),
+  /legacy alt\/BG primary output identity 9922501/);
+rejects(mutateLegacyAltBg(row => { row.originals.HeroSkinInfo.row++; }),
+  /legacy alt\/BG physical source rows 9922501/);
+rejects(mutateLegacyAltBg(row => { row.sourceOrder++; }),
+  /native skin owner\/order\/resource 9922501/);
+rejects(mutateLegacyAltBg(row => { row.rawAcquisition.GetPathType = 4; }),
+  /mixed skin raw GetPathType 9922501/);
+rejects(mutateLegacyAltBg(row => { row.legacyReceipt.outputBytes++; }),
+  /legacy alt\/BG image receipt 9922501/);
+rejects(mutateLegacyAltBg(row => { row.alternateAndBackgroundEvidenceOnly = false; }),
+  /legacy alt\/BG evidence-only boundary 9922501/);
+rejects((value) => {
+  value.legacyAltBgPilot3Assets[9922501].sha256 = '0'.repeat(64);
+}, /native skin exact image identity 9922501/);
+rejects((value) => {
+  value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-legacy-alt-bg-pilot3/skin-9922501.webp';
+}, /native skin source-only public path exposure/);
+const legacyAltBgFixture = await mkdtemp(join(tmpdir(), 'native-legacy-alt-bg-pilot3-'));
+const legacyAltBgDir = 'assets/skin-admissions/native-legacy-alt-bg-pilot3';
+const legacyAltBgFixtureDir = join(legacyAltBgFixture, legacyAltBgDir);
+try {
+  await mkdir(legacyAltBgFixtureDir, { recursive: true });
+  for (const { skinId } of legacyAltBgPilot3Proof.records) {
+    const name = `skin-${skinId}.webp`;
+    await copyFile(join(legacyAltBgDir, name), join(legacyAltBgFixtureDir, name));
+  }
+  assert.deepEqual(await loadLegacyAltBgPilot3Assets(legacyAltBgFixture), input.legacyAltBgPilot3Assets);
+  await copyFile(join(legacyAltBgFixtureDir, 'skin-9922501.webp'), join(legacyAltBgFixtureDir, 'skin-999999.webp'));
+  await assert.rejects(loadLegacyAltBgPilot3Assets(legacyAltBgFixture), /native skin source file inventory/);
+} finally {
+  await rm(legacyAltBgFixture, { recursive: true, force: true });
+}
