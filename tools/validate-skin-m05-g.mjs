@@ -1357,7 +1357,31 @@ const LEGACY_ALT_BG_PILOT3 = {
     9928101: [1109, "Spine/Char/TidalVindicator_ABS/TidalVindicator_Skin01_Prefab.prefab", "Spine/Char/TidalVindicator_ABS/Bust_TidalVindicator_Skin01_Prefab.prefab", "Spine/Char/TidalVindicator_ABS/TidalVindicator_Skin01_BG_Prefab.prefab", [263, 552, 553, 1103, 263]],
   },
 };
-const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18, LEGACY_RECEIPT_PILOT5, LEGACY_RECEIPT_REPEAT18, LEGACY_RECEIPT_NO_ALT_PILOT5, LEGACY_RECEIPT_NO_ALT_REPEAT29, MODERN_CHANGECHARS_PILOT5, MODERN_CHANGECHARS_REPEAT12, MODERN_SUMMONS_PILOT5, MODERN_SUMMONS_REPEAT5, LEGACY_ALT_BG_PILOT3];
+const LEGACY_ALT_NO_BG_REPEAT2 = {
+  ids: [704, 905],
+  directory: 'assets/skin-admissions/native-legacy-alt-no-bg-repeat2',
+  evidencePath: 'evidence/assets/skin-native-legacy-alt-no-bg-source-repeat2.v1.json',
+  evidenceSHA256: '278899c6858c810b53ee7c92d3665eb416734fd13556c034297a0970109764a6',
+  bindings: {
+    704: [7, 4, 704, 7, "Spine/Char/Bernhardt_ABS/Bernhardt_Skin04_Prefab.prefab"],
+    905: [9, 5, 905, 9, "Spine/Char/Bozel_ABS/Bozel_Skin05_Prefab.prefab"],
+  },
+  scope: 'NATIVE_LEGACY_RECEIPT_REPEAT2_SOURCE_ONLY',
+  rawAcquisition: {
+    704: {},
+    905: {},
+  },
+  legacyReceiptKeys: LEGACY_RECEIPT_PILOT5.legacyReceiptKeys,
+  alternateBust: {
+    704: "Spine/Char/Bernhardt_ABS/Bust_Bernhardt_Skin04_Prefab.prefab",
+    905: "Spine/Char/Bozel_ABS/Bust_Bozel_Skin05_Prefab.prefab",
+  },
+  legacyLocatorIds: {
+    704: 1115,
+    905: 987,
+  },
+};
+const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18, LEGACY_RECEIPT_PILOT5, LEGACY_RECEIPT_REPEAT18, LEGACY_RECEIPT_NO_ALT_PILOT5, LEGACY_RECEIPT_NO_ALT_REPEAT29, MODERN_CHANGECHARS_PILOT5, MODERN_CHANGECHARS_REPEAT12, MODERN_SUMMONS_PILOT5, MODERN_SUMMONS_REPEAT5, LEGACY_ALT_BG_PILOT3, LEGACY_ALT_NO_BG_REPEAT2];
 
 function nativeSkinPath(directory, skinId) {
   return `${directory}/skin-${skinId}.webp`;
@@ -1435,6 +1459,10 @@ export function loadLegacyAltBgPilot3Assets(root = process.cwd()) {
   return loadNativeSkinBatch(root, LEGACY_ALT_BG_PILOT3);
 }
 
+export function loadLegacyAltNoBgRepeat2Assets(root = process.cwd()) {
+  return loadNativeSkinBatch(root, LEGACY_ALT_NO_BG_REPEAT2);
+}
+
 async function loadNativeSkinBatch(root, { ids, directory }) {
   const absoluteRoot = resolve(root);
   for (const path of ['assets', 'assets/skin-admissions', directory]) {
@@ -1482,7 +1510,8 @@ function validateNativeSkinSourceOnly(input) {
     modernChangeCharsRepeat12EvidenceText, modernChangeCharsRepeat12Assets,
     modernSummonsPilot5EvidenceText, modernSummonsPilot5Assets,
     modernSummonsRepeat5EvidenceText, modernSummonsRepeat5Assets,
-    legacyAltBgPilot3EvidenceText, legacyAltBgPilot3Assets } = input;
+    legacyAltBgPilot3EvidenceText, legacyAltBgPilot3Assets,
+    legacyAltNoBgRepeat2EvidenceText, legacyAltNoBgRepeat2Assets } = input;
   const ids = NATIVE_SKIN_BATCHES.flatMap((batch) => batch.ids);
   const excluded = new Set(ids);
   assert.equal(excluded.size, ids.length, 'native skin source-only batch overlap');
@@ -1518,7 +1547,8 @@ function validateNativeSkinSourceOnly(input) {
   const modernSummonsPilot5Count = validateNativeSkinBatch(MODERN_SUMMONS_PILOT5, modernSummonsPilot5EvidenceText, modernSummonsPilot5Assets, heroIdentities);
   const modernSummonsRepeat5Count = validateNativeSkinBatch(MODERN_SUMMONS_REPEAT5, modernSummonsRepeat5EvidenceText, modernSummonsRepeat5Assets, heroIdentities);
   const legacyAltBgPilot3Count = validateNativeSkinBatch(LEGACY_ALT_BG_PILOT3, legacyAltBgPilot3EvidenceText, legacyAltBgPilot3Assets, heroIdentities);
-  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count + legacyReceiptPilot5Count + legacyReceiptRepeat18Count + legacyReceiptNoAltPilot5Count + legacyReceiptNoAltRepeat29Count + modernChangeCharsPilot5Count + modernChangeCharsRepeat12Count + modernSummonsPilot5Count + modernSummonsRepeat5Count + legacyAltBgPilot3Count;
+  const legacyAltNoBgRepeat2Count = validateNativeSkinBatch(LEGACY_ALT_NO_BG_REPEAT2, legacyAltNoBgRepeat2EvidenceText, legacyAltNoBgRepeat2Assets, heroIdentities);
+  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count + legacyReceiptPilot5Count + legacyReceiptRepeat18Count + legacyReceiptNoAltPilot5Count + legacyReceiptNoAltRepeat29Count + modernChangeCharsPilot5Count + modernChangeCharsRepeat12Count + modernSummonsPilot5Count + modernSummonsRepeat5Count + legacyAltBgPilot3Count + legacyAltNoBgRepeat2Count;
 }
 
 function validateNativeSkinBatch({
@@ -1829,6 +1859,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   input.modernSummonsRepeat5Assets = await loadNativeSkinBatch(root, MODERN_SUMMONS_REPEAT5);
   input.legacyAltBgPilot3EvidenceText = await readFile(resolve(root, LEGACY_ALT_BG_PILOT3.evidencePath), 'utf8');
   input.legacyAltBgPilot3Assets = await loadLegacyAltBgPilot3Assets(root);
+  input.legacyAltNoBgRepeat2EvidenceText = await readFile(resolve(root, LEGACY_ALT_NO_BG_REPEAT2.evidencePath), 'utf8');
+  input.legacyAltNoBgRepeat2Assets = await loadLegacyAltNoBgRepeat2Assets(root);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {
