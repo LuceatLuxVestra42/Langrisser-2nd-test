@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 502);
+assert.equal(baselineResult.sourceOnlyAssets, 507);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -940,4 +940,23 @@ rejects(withModernSummonsPilot5Evidence(row => { row.modernReceipt.outputBytes++
   /modern SummonSkins image receipt 5901/);
 rejects((value) => {
   value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-modern-summons-pilot5/skin-5901.webp';
+}, /native skin source-only public path exposure/);
+
+const modernSummonsRepeat5Proof = JSON.parse(input.modernSummonsRepeat5EvidenceText);
+assert.deepEqual(modernSummonsRepeat5Proof.records.map(row => row.skinId), [5902, 9402, 11901, 11902, 9916801]);
+const withModernSummonsRepeat5Evidence = (mutate) => (value) => {
+  const doc = JSON.parse(value.modernSummonsRepeat5EvidenceText);
+  mutate(doc.records[0]);
+  value.modernSummonsRepeat5EvidenceText = JSON.stringify(doc);
+};
+rejects(withModernSummonsRepeat5Evidence(row => { row.rawSummonSkins.reverse(); }),
+  /modern SummonSkins exact ordered raw list 5902/);
+rejects(withModernSummonsRepeat5Evidence(row => { row.modernReceipt.summonSkins[0].SkinId++; }),
+  /modern SummonSkins receipt list 5902/);
+rejects(withModernSummonsRepeat5Evidence(row => { row.modernReceipt.resourceRow++; }),
+  /modern SummonSkins physical source rows 5902/);
+rejects(withModernSummonsRepeat5Evidence(row => { row.modernReceipt.alternateBustPrefab = row.prefab; }),
+  /modern SummonSkins receipt identity and primary-only 5902/);
+rejects((value) => {
+  value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-modern-summons-repeat5/skin-5902.webp';
 }, /native skin source-only public path exposure/);
