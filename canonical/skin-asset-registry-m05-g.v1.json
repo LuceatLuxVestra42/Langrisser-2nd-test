@@ -3692,6 +3692,13 @@
       "assetEvidence": "evidence/assets/skin-native-special-null-alt-bg-source-pilot2.v1.json",
       "admissionStatus": "SOURCE_ONLY",
       "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 3003,
+      "assetRecordSkinId": 3003,
+      "assetEvidence": "evidence/assets/skin-native-modern-alt-no-bg-source-pilot1.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
     }
   ]
 }
