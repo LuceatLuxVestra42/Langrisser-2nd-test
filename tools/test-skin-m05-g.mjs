@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 428);
+assert.equal(baselineResult.sourceOnlyAssets, 446);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -753,3 +753,30 @@ for (const key of ['outputSHA256', 'outputBytes', 'width', 'height', 'alphaExtre
   rejects(withLegacyReceiptPilot5Evidence(d => { rowForLegacyReceiptPilot5(d, 5106).legacyReceipt[key] = null; }), /legacy receipt image receipt 5106/);
 }
 rejects(withLegacyReceiptPilot5Evidence(d => { rowForLegacyReceiptPilot5(d, 9920802).rawAcquisition = { GetPathType: 2 }; }), /mixed skin raw GetPathType 9920802/);
+
+const legacyReceiptRepeat18Proof = JSON.parse(input.legacyReceiptRepeat18EvidenceText);
+assert.deepEqual(legacyReceiptRepeat18Proof.records.map(row => row.skinId), [9921602, 9921603, 9922002, 9922801, 9922802, 9923902, 9924801, 9924803, 9925902, 9926102, 9926601, 9926801, 9927202, 9927901, 9928201, 9928301, 9928401, 9928501]);
+const withLegacyReceiptRepeat18Evidence = (mutate) => (value) => {
+  const doc = JSON.parse(value.legacyReceiptRepeat18EvidenceText);
+  mutate(doc.records[0]);
+  value.legacyReceiptRepeat18EvidenceText = JSON.stringify(doc);
+};
+rejects(withLegacyReceiptRepeat18Evidence(row => {
+  row.heroId++;
+  row.legacyReceipt.heroId = row.heroId;
+}), /native skin owner\/order\/resource 9921602/);
+rejects(withLegacyReceiptRepeat18Evidence(row => {
+  row.legacyReceipt.charImageId = row.heroCharImageId;
+}), /legacy receipt distinct image locator 9921602/);
+rejects(withLegacyReceiptRepeat18Evidence(row => {
+  row.legacyReceipt.purpose = 'fixture';
+}), /legacy receipt exact fields 9921602/);
+rejects(withLegacyReceiptRepeat18Evidence(row => {
+  row.legacyReceipt.prefab = row.rawPrimaryResource.Spine2AssetPath;
+}), /legacy receipt primary output identity 9921602/);
+rejects((value) => {
+  value.assetRegistry.sourceOnlyRecords[428] = value.assetRegistry.sourceOnlyRecords[427];
+}, /native skin source-only registry and ID order/);
+rejects((value) => {
+  value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-legacy-receipt-repeat18/skin-9921602.webp';
+}, /native skin source-only public path exposure/);
