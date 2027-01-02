@@ -1226,7 +1226,57 @@ const MODERN_CHANGECHARS_PILOT5 = {
     9920701: [371, 372, [{"JobConnectionId": 992072, "NewJobConnectionId": 400342}, {"JobConnectionId": 992074, "NewJobConnectionId": 400344}, {"JobConnectionId": 992071, "NewJobConnectionId": 400341}, {"JobConnectionId": 992073, "NewJobConnectionId": 400343}]],
   },
 };
-const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18, LEGACY_RECEIPT_PILOT5, LEGACY_RECEIPT_REPEAT18, LEGACY_RECEIPT_NO_ALT_PILOT5, LEGACY_RECEIPT_NO_ALT_REPEAT29, MODERN_CHANGECHARS_PILOT5];
+const MODERN_CHANGECHARS_REPEAT12 = {
+  ids: [5301, 5303, 9202, 9203, 9204, 12501, 12502, 13301, 9917501, 9917502, 9917503, 9921201],
+  directory: 'assets/skin-admissions/native-modern-changechars-repeat12',
+  evidencePath: 'evidence/assets/skin-native-modern-changechars-source-repeat12.v1.json',
+  evidenceSHA256: '76da477f12bb1e7dad7321d96a96b6c2611f1919e1ae8a4be5f27b677ca2b611',
+  bindings: {
+    5301: [53, 1, 5301, 53, "Spine/Char/Ranford_ABS/Ranford_Skin01_Prefab.prefab"],
+    5303: [53, 3, 5303, 53, "Spine/Char/Ranford_ABS/Ranford_Skin03_Prefab.prefab"],
+    9202: [92, 2, 9202, 92, "Spine/Char/PeakJessica_ABS/PeekJessica_Skin02_Prefab.prefab"],
+    9203: [92, 3, 9203, 92, "Spine/Char/PeakJessica_ABS/PeakJessica_Skin03_Prefab.prefab"],
+    9204: [92, 4, 9204, 92, "Spine/Char/PeakJessica_ABS/PeakJessica_Skin04_Prefab.prefab"],
+    12501: [125, 1, 12501, 125, "Spine/Char/Licorice_ABS/Licorice_Skin01_Prefab.prefab"],
+    12502: [125, 2, 12502, 125, "Spine/Char/Licorice_ABS/Licorice_Skin02_Prefab.prefab"],
+    13301: [133, 1, 13301, 133, "Spine/Char/Rean_ABS/Rean_Skin01_Prefab.prefab"],
+    9917501: [99175, 1, 9917501, 99175, "Spine/Char/Oboro_ABS/Oboro_Skin01_Prefab.prefab"],
+    9917502: [99175, 2, 9917502, 99175, "Spine/Char/Oboro_ABS/Oboro_Skin02_Prefab.prefab"],
+    9917503: [99175, 3, 9917503, 99175, "Spine/Char/Oboro_ABS/Oboro_Skin03_Prefab.prefab"],
+    9921201: [99212, 1, 9921201, 99212, "Spine/Char/Apotheosis_ABS/Apotheosis_Skin01_Prefab.prefab"],
+  },
+  scope: 'MODERN_RECEIPT_CHANGECHARS_EVIDENCE_ONLY_PRIMARY_SOURCE_ONLY',
+  rawAcquisition: {
+    5301: {"GetPathType": 2},
+    5303: {"GetPathType": 4},
+    9202: {},
+    9203: {"GetPathType": 4},
+    9204: {"GetPathType": 4},
+    12501: {"GetPathType": 2},
+    12502: {},
+    13301: {"GetPathType": 2},
+    9917501: {"GetPathType": 2},
+    9917502: {},
+    9917503: {},
+    9921201: {"GetPathType": 2},
+  },
+  modernReceiptKeys: MODERN_CHANGECHARS_PILOT5.modernReceiptKeys,
+  modernChangeChars: {
+    5301: [36, 37, [{"JobConnectionId": 400355, "NewJobConnectionId": 400356}]],
+    5303: [139, 140, [{"JobConnectionId": 400355, "NewJobConnectionId": 400358}]],
+    9202: [138, 139, [{"JobConnectionId": 400007, "NewJobConnectionId": 400013}]],
+    9203: [246, 247, [{"JobConnectionId": 400007, "NewJobConnectionId": 400019}]],
+    9204: [265, 266, [{"JobConnectionId": 400007, "NewJobConnectionId": 400027}]],
+    12501: [136, 137, [{"JobConnectionId": 400011, "NewJobConnectionId": 400012}]],
+    12502: [206, 207, [{"JobConnectionId": 400011, "NewJobConnectionId": 400017}]],
+    13301: [140, 141, [{"JobConnectionId": 400015, "NewJobConnectionId": 400016}]],
+    9917501: [286, 287, [{"JobConnectionId": 400290, "NewJobConnectionId": 400291}]],
+    9917502: [343, 344, [{"JobConnectionId": 400290, "NewJobConnectionId": 400292}]],
+    9917503: [425, 426, [{"JobConnectionId": 400290, "NewJobConnectionId": 400293}]],
+    9921201: [385, 386, [{"JobConnectionId": 400353, "NewJobConnectionId": 400354}]],
+  },
+};
+const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18, LEGACY_RECEIPT_PILOT5, LEGACY_RECEIPT_REPEAT18, LEGACY_RECEIPT_NO_ALT_PILOT5, LEGACY_RECEIPT_NO_ALT_REPEAT29, MODERN_CHANGECHARS_PILOT5, MODERN_CHANGECHARS_REPEAT12];
 
 function nativeSkinPath(directory, skinId) {
   return `${directory}/skin-${skinId}.webp`;
@@ -1343,7 +1393,8 @@ function validateNativeSkinSourceOnly(input) {
     legacyReceiptRepeat18EvidenceText, legacyReceiptRepeat18Assets,
     legacyReceiptNoAltPilot5EvidenceText, legacyReceiptNoAltPilot5Assets,
     legacyReceiptNoAltRepeat29EvidenceText, legacyReceiptNoAltRepeat29Assets,
-    modernChangeCharsPilot5EvidenceText, modernChangeCharsPilot5Assets } = input;
+    modernChangeCharsPilot5EvidenceText, modernChangeCharsPilot5Assets,
+    modernChangeCharsRepeat12EvidenceText, modernChangeCharsRepeat12Assets } = input;
   const ids = NATIVE_SKIN_BATCHES.flatMap((batch) => batch.ids);
   const excluded = new Set(ids);
   assert.equal(excluded.size, ids.length, 'native skin source-only batch overlap');
@@ -1375,7 +1426,8 @@ function validateNativeSkinSourceOnly(input) {
   const legacyReceiptNoAltPilot5Count = validateNativeSkinBatch(LEGACY_RECEIPT_NO_ALT_PILOT5, legacyReceiptNoAltPilot5EvidenceText, legacyReceiptNoAltPilot5Assets, heroIdentities);
   const legacyReceiptNoAltRepeat29Count = validateNativeSkinBatch(LEGACY_RECEIPT_NO_ALT_REPEAT29, legacyReceiptNoAltRepeat29EvidenceText, legacyReceiptNoAltRepeat29Assets, heroIdentities);
   const modernChangeCharsPilot5Count = validateNativeSkinBatch(MODERN_CHANGECHARS_PILOT5, modernChangeCharsPilot5EvidenceText, modernChangeCharsPilot5Assets, heroIdentities);
-  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count + legacyReceiptPilot5Count + legacyReceiptRepeat18Count + legacyReceiptNoAltPilot5Count + legacyReceiptNoAltRepeat29Count + modernChangeCharsPilot5Count;
+  const modernChangeCharsRepeat12Count = validateNativeSkinBatch(MODERN_CHANGECHARS_REPEAT12, modernChangeCharsRepeat12EvidenceText, modernChangeCharsRepeat12Assets, heroIdentities);
+  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count + legacyReceiptPilot5Count + legacyReceiptRepeat18Count + legacyReceiptNoAltPilot5Count + legacyReceiptNoAltRepeat29Count + modernChangeCharsPilot5Count + modernChangeCharsRepeat12Count;
 }
 
 function validateNativeSkinBatch({
@@ -1633,6 +1685,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   input.legacyReceiptNoAltRepeat29Assets = await loadLegacyReceiptNoAltRepeat29Assets(root);
   input.modernChangeCharsPilot5EvidenceText = await readFile(resolve(root, MODERN_CHANGECHARS_PILOT5.evidencePath), 'utf8');
   input.modernChangeCharsPilot5Assets = await loadModernChangeCharsPilot5Assets(root);
+  input.modernChangeCharsRepeat12EvidenceText = await readFile(resolve(root, MODERN_CHANGECHARS_REPEAT12.evidencePath), 'utf8');
+  input.modernChangeCharsRepeat12Assets = await loadNativeSkinBatch(root, MODERN_CHANGECHARS_REPEAT12);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {

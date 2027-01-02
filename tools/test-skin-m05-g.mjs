@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 485);
+assert.equal(baselineResult.sourceOnlyAssets, 497);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -884,4 +884,23 @@ rejects(withModernChangeCharsPilot5Evidence(row => { row.modernReceipt.outputByt
   /modern ChangeChars image receipt 3801/);
 rejects((value) => {
   value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-modern-changechars-pilot5/skin-3801.webp';
+}, /native skin source-only public path exposure/);
+
+const modernChangeCharsRepeat12Proof = JSON.parse(input.modernChangeCharsRepeat12EvidenceText);
+assert.deepEqual(modernChangeCharsRepeat12Proof.records.map(row => row.skinId), [5301, 5303, 9202, 9203, 9204, 12501, 12502, 13301, 9917501, 9917502, 9917503, 9921201]);
+const withModernChangeCharsRepeat12Evidence = (mutate) => (value) => {
+  const doc = JSON.parse(value.modernChangeCharsRepeat12EvidenceText);
+  mutate(doc.records[0]);
+  value.modernChangeCharsRepeat12EvidenceText = JSON.stringify(doc);
+};
+rejects(withModernChangeCharsRepeat12Evidence(row => { row.rawChangeChars[0].NewJobConnectionId++; }),
+  /modern ChangeChars exact ordered raw list 5301/);
+rejects(withModernChangeCharsRepeat12Evidence(row => { row.modernReceipt.changeChars[0].NewJobConnectionId++; }),
+  /modern ChangeChars receipt list 5301/);
+rejects(withModernChangeCharsRepeat12Evidence(row => { row.modernReceipt.resourceRow++; }),
+  /modern ChangeChars physical source rows 5301/);
+rejects(withModernChangeCharsRepeat12Evidence(row => { row.changeCharsEvidenceOnly = false; }),
+  /modern ChangeChars evidence-only boundary 5301/);
+rejects((value) => {
+  value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-modern-changechars-repeat12/skin-5301.webp';
 }, /native skin source-only public path exposure/);
