@@ -941,7 +941,43 @@ const ALTERNATE_BUST_RESIDUAL18 = {
     9928701: "Spine/Char/Necroblade_ABS/Bust_Necroblade_Skin01_Prefab.prefab",
   },
 };
-const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18];
+const LEGACY_RECEIPT_PILOT5 = {
+  ids: [5106, 12504, 9920402, 9920802, 9921503],
+  directory: 'assets/skin-admissions/native-legacy-receipt-pilot5',
+  evidencePath: 'evidence/assets/skin-native-legacy-receipt-source-pilot5.v1.json',
+  evidenceSHA256: '4efbee7e13e68a01d3adfe21843916aa8f5e52bc14d827c5fa6f927066a411f9',
+  bindings: {
+    5106: [51, 7, 5106, 51, "Spine/Char/Schelfaniel_ABS/Schelfaniel_Skin07_Prefab.prefab"],
+    12504: [125, 4, 12504, 125, "Spine/Char/Licorice_ABS/Licorice_Skin04_Prefab.prefab"],
+    9920402: [99204, 2, 9920402, 99204, "Spine/Char/Tatalia_ABS/Tatalia_Skin02_Prefab.prefab"],
+    9920802: [99208, 2, 9920802, 99208, "Spine/Char/Precia_ABS/Precia_Skin02_Prefab.prefab"],
+    9921503: [99215, 3, 9921503, 99215, "Spine/Char/Andriole_ABS/Andriole_Skin03_Prefab.prefab"],
+  },
+  scope: 'NATIVE_LEGACY_RECEIPT_PILOT5_SOURCE_ONLY',
+  rawAcquisition: {
+    5106: {},
+    12504: {},
+    9920402: {},
+    9920802: {"GetPathType": 4},
+    9921503: {},
+  },
+  alternateBust: {
+    5106: "Spine/Char/Schelfaniel_ABS/Bust_Schelfaniel_Skin07_Prefab.prefab",
+    12504: "Spine/Char/Licorice_ABS/Bust_Licorice_Skin04_Prefab.prefab",
+    9920402: "Spine/Char/Tatalia_ABS/Bust_Tatalia_Skin02_Prefab.prefab",
+    9920802: "Spine/Char/Precia_ABS/Bust_Precia_Skin02_Prefab.prefab",
+    9921503: "Spine/Char/Andriole_ABS/Bust_Andriole_Skin03_Prefab.prefab",
+  },
+  legacyReceiptKeys: ["alphaExtrema", "atlasSHA256", "bbox", "bundle", "bundleBytes", "bundleMtime", "bundleSHA256", "charImageId", "configuredAnimationName", "dependencies", "elapsedSeconds", "height", "heroId", "objects", "outputBytes", "outputSHA256", "pose", "prefab", "prefabRuntimePath", "renderableAttachmentCount", "skeletonSHA256", "skinId", "skinName", "source", "sourceCanvas", "spineVersion", "status", "texturePngSHA256", "textureRuntimePath", "triangleCount", "width"],
+  legacyLocatorIds: {
+    5106: 1108,
+    12504: 1101,
+    9920402: 890,
+    9920802: 981,
+    9921503: 937,
+  },
+};
+const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18, LEGACY_RECEIPT_PILOT5];
 
 function nativeSkinPath(directory, skinId) {
   return `${directory}/skin-${skinId}.webp`;
@@ -995,6 +1031,10 @@ export function loadAlternateBustResidual18Assets(root = process.cwd()) {
   return loadNativeSkinBatch(root, ALTERNATE_BUST_RESIDUAL18);
 }
 
+export function loadLegacyReceiptPilot5Assets(root = process.cwd()) {
+  return loadNativeSkinBatch(root, LEGACY_RECEIPT_PILOT5);
+}
+
 async function loadNativeSkinBatch(root, { ids, directory }) {
   const absoluteRoot = resolve(root);
   for (const path of ['assets', 'assets/skin-admissions', directory]) {
@@ -1033,7 +1073,8 @@ function validateNativeSkinSourceOnly(input) {
     mixedNativeFinal16EvidenceText, mixedNativeFinal16Assets,
     alternateBustEvidenceText, alternateBustAssets,
     alternateBustRepeat65EvidenceText, alternateBustRepeat65Assets,
-    alternateBustResidual18EvidenceText, alternateBustResidual18Assets } = input;
+    alternateBustResidual18EvidenceText, alternateBustResidual18Assets,
+    legacyReceiptPilot5EvidenceText, legacyReceiptPilot5Assets } = input;
   const ids = NATIVE_SKIN_BATCHES.flatMap((batch) => batch.ids);
   const excluded = new Set(ids);
   assert.equal(excluded.size, ids.length, 'native skin source-only batch overlap');
@@ -1060,11 +1101,12 @@ function validateNativeSkinSourceOnly(input) {
   const alternateBustCount = validateNativeSkinBatch(ALTERNATE_BUST_PILOT, alternateBustEvidenceText, alternateBustAssets, heroIdentities);
   const alternateBustRepeat65Count = validateNativeSkinBatch(ALTERNATE_BUST_REPEAT65, alternateBustRepeat65EvidenceText, alternateBustRepeat65Assets, heroIdentities);
   const alternateBustResidual18Count = validateNativeSkinBatch(ALTERNATE_BUST_RESIDUAL18, alternateBustResidual18EvidenceText, alternateBustResidual18Assets, heroIdentities);
-  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count;
+  const legacyReceiptPilot5Count = validateNativeSkinBatch(LEGACY_RECEIPT_PILOT5, legacyReceiptPilot5EvidenceText, legacyReceiptPilot5Assets, heroIdentities);
+  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count + legacyReceiptPilot5Count;
 }
 
 function validateNativeSkinBatch({
-  ids, directory, bindings, evidenceSHA256, scope = 'NATIVE_TYPE4_SOURCE_ONLY', rawAcquisition, alternateBust,
+  ids, directory, bindings, evidenceSHA256, scope = 'NATIVE_TYPE4_SOURCE_ONLY', rawAcquisition, alternateBust, legacyReceiptKeys, legacyLocatorIds,
 }, nativeSkinEvidenceText, nativeSkinAssets, heroIdentities) {
   const evidence = JSON.parse(nativeSkinEvidenceText);
   assert.ok(evidence.schemaVersion === 1 && evidence.scope === scope
@@ -1087,11 +1129,29 @@ function validateNativeSkinBatch({
           `alternate Bust exact primary prefab ${id}`);
         assert.ok(typeof alternateBust[id] === 'string' && resource.Spine2AssetPath === alternateBust[id]
           && resource.Spine2AssetPath !== resource.SpineAssetPath, `alternate Bust exact distinct prefab ${id}`);
-        same(row.renderProof, {
-          purpose: 'primary full Char portrait; source separately binds distinct Bust alternate; no background/special',
-          status: 'MECHANICAL_PASS_VISUAL_PENDING', prefab: row.prefab, skinResourceId: id,
-          alternateBustPrefab: alternateBust[id],
-        }, `alternate Bust primary render receipt ${id}`);
+        if (legacyReceiptKeys) {
+          const receipt = row.legacyReceipt;
+          const locatorId = legacyLocatorIds[id];
+          same(Object.keys(receipt).sort(), legacyReceiptKeys, `legacy receipt exact fields ${id}`);
+          assert.ok(!Object.hasOwn(row, 'renderProof') && Number.isSafeInteger(locatorId)
+            && locatorId !== id && locatorId !== row.heroCharImageId && receipt.charImageId === locatorId,
+          `legacy receipt distinct image locator ${id}`);
+          same(row.legacyImageLocator, {
+            ID: locatorId, Spine: resource.SpineAssetPath, Spine2: resource.Spine2AssetPath,
+          }, `legacy receipt locator paths ${id}`);
+          same([receipt.skinId, receipt.heroId, receipt.prefab, receipt.status],
+            [id, row.heroId, row.prefab, 'MECHANICAL_PASS_VISUAL_PENDING'],
+            `legacy receipt primary output identity ${id}`);
+          same([receipt.outputSHA256, receipt.outputBytes, receipt.width, receipt.height, receipt.alphaExtrema],
+            [row.transfer.image.sha256, row.transfer.image.bytes, ...row.decode.dimensions, row.decode.alphaExtrema],
+            `legacy receipt image receipt ${id}`);
+        } else {
+          same(row.renderProof, {
+            purpose: 'primary full Char portrait; source separately binds distinct Bust alternate; no background/special',
+            status: 'MECHANICAL_PASS_VISUAL_PENDING', prefab: row.prefab, skinResourceId: id,
+            alternateBustPrefab: alternateBust[id],
+          }, `alternate Bust primary render receipt ${id}`);
+        }
       } else {
         same(Object.keys(row.rawPrimaryResource).sort(), ['ID', 'Image', 'Name', 'SpineAssetPath'],
           `mixed skin direct primary resource shape ${id}`);
@@ -1261,6 +1321,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   input.alternateBustRepeat65Assets = await loadAlternateBustRepeat65Assets(root);
   input.alternateBustResidual18EvidenceText = await readFile(resolve(root, ALTERNATE_BUST_RESIDUAL18.evidencePath), 'utf8');
   input.alternateBustResidual18Assets = await loadAlternateBustResidual18Assets(root);
+  input.legacyReceiptPilot5EvidenceText = await readFile(resolve(root, LEGACY_RECEIPT_PILOT5.evidencePath), 'utf8');
+  input.legacyReceiptPilot5Assets = await loadLegacyReceiptPilot5Assets(root);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {
