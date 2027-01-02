@@ -3664,6 +3664,20 @@
       "assetEvidence": "evidence/assets/skin-native-legacy-alt-no-bg-source-repeat2.v1.json",
       "admissionStatus": "SOURCE_ONLY",
       "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 3703,
+      "assetRecordSkinId": 3703,
+      "assetEvidence": "evidence/assets/skin-native-special-nonskin-noalt-source-pilot2.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 8401,
+      "assetRecordSkinId": 8401,
+      "assetEvidence": "evidence/assets/skin-native-special-nonskin-noalt-source-pilot2.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
     }
   ]
 }

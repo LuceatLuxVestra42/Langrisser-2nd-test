@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, loadLegacyReceiptNoAltPilot5Assets, loadLegacyReceiptNoAltRepeat29Assets, loadModernChangeCharsPilot5Assets, loadLegacyAltBgPilot3Assets, loadLegacyAltNoBgRepeat2Assets, validateM05GData } from './validate-skin-m05-g.mjs';
+import { loadM05GInputs, loadNativeSkinAssets, loadDirectNativeSkinAssets, loadFinalNativeSkinAssets, loadMixedNativeSkinAssets, loadMixedNativeFirst65Assets, loadMixedNativeSecond65Assets, loadMixedNativeThird65Assets, loadMixedNativeFinal16Assets, loadAlternateBustAssets, loadAlternateBustRepeat65Assets, loadAlternateBustResidual18Assets, loadLegacyReceiptPilot5Assets, loadLegacyReceiptRepeat18Assets, loadLegacyReceiptNoAltPilot5Assets, loadLegacyReceiptNoAltRepeat29Assets, loadModernChangeCharsPilot5Assets, loadLegacyAltBgPilot3Assets, loadLegacyAltNoBgRepeat2Assets, loadSpecialNonSkinPilot2Assets, validateM05GData } from './validate-skin-m05-g.mjs';
 import { generateSkinM05G } from './generate-skin-m05-g.mjs';
 import { constants } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
@@ -58,7 +58,7 @@ process.stdout.write('M05-G failure controls: PASS (14 isolated mutations; froze
 
 assert.equal(baselineResult.assets, 11);
 assert.equal(baselineResult.published, 11);
-assert.equal(baselineResult.sourceOnlyAssets, 512);
+assert.equal(baselineResult.sourceOnlyAssets, 514);
 const editNativeEvidence = (fn) => (value) => {
   const doc = JSON.parse(value.nativeSkinEvidenceText);
   fn(doc);
@@ -1040,4 +1040,54 @@ try {
   await assert.rejects(loadLegacyAltNoBgRepeat2Assets(legacyAltNoBgFixture), /native skin source file inventory/);
 } finally {
   await rm(legacyAltNoBgFixture, { recursive: true, force: true });
+}
+
+const specialNonSkinPilot2Proof = JSON.parse(input.specialNonSkinPilot2EvidenceText);
+assert.deepEqual(specialNonSkinPilot2Proof.records.map(row => row.skinId), [3703, 8401]);
+const mutateSpecialNonSkin = (mutate) => (value) => {
+  const doc = JSON.parse(value.specialNonSkinPilot2EvidenceText);
+  mutate(doc.records[0]);
+  value.specialNonSkinPilot2EvidenceText = JSON.stringify(doc);
+};
+rejects(mutateSpecialNonSkin(row => { row.rawAcquisition.GetPathType = null; }),
+  /mixed skin raw GetPathType 3703/);
+rejects((value) => {
+  const doc = JSON.parse(value.specialNonSkinPilot2EvidenceText);
+  doc.records[1].rawAcquisition.GetPathType = '2';
+  value.specialNonSkinPilot2EvidenceText = JSON.stringify(doc);
+}, /mixed skin raw GetPathType 8401/);
+rejects(mutateSpecialNonSkin(row => { row.locatorReceipt.explicitNonSkinCharImageId = row.skinId; }),
+  /non-skin locator distinct identity 3703/);
+rejects(mutateSpecialNonSkin(row => { row.locatorReceipt.explicitNonSkinCharImageId = row.heroCharImageId; }),
+  /non-skin locator distinct identity 3703/);
+rejects(mutateSpecialNonSkin(row => { row.explicitNonSkinLocator.Spine = row.prefab; }),
+  /non-skin locator exact base Spine 3703/);
+rejects(mutateSpecialNonSkin(row => { row.prefab = row.heroBasePrefab; row.rawPrimaryResource.SpineAssetPath = row.prefab; }),
+  /non-skin locator evidence-only separation 3703/);
+rejects(mutateSpecialNonSkin(row => { delete row.locatorReceipt.backgroundPrefab; }),
+  /non-skin locator exact receipt fields 3703/);
+rejects(mutateSpecialNonSkin(row => { row.locatorReceipt.backgroundPrefab = row.prefab; }),
+  /non-skin locator primary-only receipt identity 3703/);
+rejects(mutateSpecialNonSkin(row => { row.locatorReceipt.heroSkinOrder++; }),
+  /non-skin locator receipt source rows and order 3703/);
+rejects((value) => {
+  value.specialNonSkinPilot2Assets[3703].sha256 = '0'.repeat(64);
+}, /native skin exact image identity 3703/);
+rejects((value) => {
+  value.publicAssets.assets[0].imageUrl = './assets/skin-admissions/native-special-nonskin-noalt-pilot2/skin-3703.webp';
+}, /native skin source-only public path exposure/);
+const specialNonSkinFixture = await mkdtemp(join(tmpdir(), 'native-special-nonskin-noalt-pilot2-'));
+const specialNonSkinDir = 'assets/skin-admissions/native-special-nonskin-noalt-pilot2';
+const specialNonSkinFixtureDir = join(specialNonSkinFixture, specialNonSkinDir);
+try {
+  await mkdir(specialNonSkinFixtureDir, { recursive: true });
+  for (const { skinId } of specialNonSkinPilot2Proof.records) {
+    const name = `skin-${skinId}.webp`;
+    await copyFile(join(specialNonSkinDir, name), join(specialNonSkinFixtureDir, name));
+  }
+  assert.deepEqual(await loadSpecialNonSkinPilot2Assets(specialNonSkinFixture), input.specialNonSkinPilot2Assets);
+  await rm(join(specialNonSkinFixtureDir, 'skin-3703.webp'));
+  await assert.rejects(loadSpecialNonSkinPilot2Assets(specialNonSkinFixture), /native skin source file inventory/);
+} finally {
+  await rm(specialNonSkinFixture, { recursive: true, force: true });
 }
