@@ -3594,6 +3594,41 @@
       "assetEvidence": "evidence/assets/skin-native-modern-summons-source-pilot5.v1.json",
       "admissionStatus": "SOURCE_ONLY",
       "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 5902,
+      "assetRecordSkinId": 5902,
+      "assetEvidence": "evidence/assets/skin-native-modern-summons-source-repeat5.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9402,
+      "assetRecordSkinId": 9402,
+      "assetEvidence": "evidence/assets/skin-native-modern-summons-source-repeat5.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 11901,
+      "assetRecordSkinId": 11901,
+      "assetEvidence": "evidence/assets/skin-native-modern-summons-source-repeat5.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 11902,
+      "assetRecordSkinId": 11902,
+      "assetEvidence": "evidence/assets/skin-native-modern-summons-source-repeat5.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
+    },
+    {
+      "skinId": 9916801,
+      "assetRecordSkinId": 9916801,
+      "assetEvidence": "evidence/assets/skin-native-modern-summons-source-repeat5.v1.json",
+      "admissionStatus": "SOURCE_ONLY",
+      "assetValidator": "tools/validate-skin-m05-g.mjs"
     }
   ]
 }

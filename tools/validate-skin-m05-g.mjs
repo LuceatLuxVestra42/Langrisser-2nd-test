@@ -1305,7 +1305,36 @@ const MODERN_SUMMONS_PILOT5 = {
     9919901: [353, 354, [{"HeroId": 40032, "SkinId": 99199001}]],
   },
 };
-const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18, LEGACY_RECEIPT_PILOT5, LEGACY_RECEIPT_REPEAT18, LEGACY_RECEIPT_NO_ALT_PILOT5, LEGACY_RECEIPT_NO_ALT_REPEAT29, MODERN_CHANGECHARS_PILOT5, MODERN_CHANGECHARS_REPEAT12, MODERN_SUMMONS_PILOT5];
+const MODERN_SUMMONS_REPEAT5 = {
+  ids: [5902, 9402, 11901, 11902, 9916801],
+  directory: 'assets/skin-admissions/native-modern-summons-repeat5',
+  evidencePath: 'evidence/assets/skin-native-modern-summons-source-repeat5.v1.json',
+  evidenceSHA256: '8123c68238da0b1dd1b2ddf5c3f200c97d971708528266a84e81cf844ac74c2a',
+  bindings: {
+    5902: [59, 2, 5902, 59, "Spine/Char/Gizlof_ABS/Gizlof_Skin02_Prefab.prefab"],
+    9402: [94, 2, 9402, 94, "Spine/Char/Aka_ABS/Aka_Skin02_Prefab.prefab"],
+    11901: [119, 1, 11901, 119, "Spine/Char/Lucretia_ABS/Lucretia_Skin01_Prefab.prefab"],
+    11902: [119, 2, 11902, 119, "Spine/Char/Lucretia_ABS/Lucretia_Skin02_Prefab.prefab"],
+    9916801: [99168, 1, 9916801, 99168, "Spine/Char/Erma_ABS/Erma_Skin01_Prefab.prefab"],
+  },
+  scope: 'MODERN_RECEIPT_SUMMONSKINS_EVIDENCE_ONLY_PRIMARY_SOURCE_ONLY',
+  rawAcquisition: {
+    5902: {},
+    9402: {},
+    11901: {"GetPathType": 2},
+    11902: {},
+    9916801: {"GetPathType": 2},
+  },
+  modernReceiptKeys: MODERN_SUMMONS_PILOT5.modernReceiptKeys,
+  modernSummonSkins: {
+    5902: [189, 190, [{"HeroId": 6407, "SkinId": 59004}, {"HeroId": 6408, "SkinId": 59005}, {"HeroId": 6410, "SkinId": 59006}]],
+    9402: [180, 181, [{"HeroId": 40002, "SkinId": 94003}, {"HeroId": 40003, "SkinId": 94004}]],
+    11901: [221, 222, [{"HeroId": 40021, "SkinId": 119001}]],
+    11902: [279, 280, [{"HeroId": 40021, "SkinId": 119002}]],
+    9916801: [254, 255, [{"HeroId": 40026, "SkinId": 99168001}]],
+  },
+};
+const NATIVE_SKIN_BATCHES = [PILOT_NATIVE_SKIN, DIRECT_NATIVE_SKIN, FINAL_NATIVE_SKIN, MIXED_NATIVE_SKIN, MIXED_NATIVE_FIRST65, MIXED_NATIVE_SECOND65, MIXED_NATIVE_THIRD65, MIXED_NATIVE_FINAL16, ALTERNATE_BUST_PILOT, ALTERNATE_BUST_REPEAT65, ALTERNATE_BUST_RESIDUAL18, LEGACY_RECEIPT_PILOT5, LEGACY_RECEIPT_REPEAT18, LEGACY_RECEIPT_NO_ALT_PILOT5, LEGACY_RECEIPT_NO_ALT_REPEAT29, MODERN_CHANGECHARS_PILOT5, MODERN_CHANGECHARS_REPEAT12, MODERN_SUMMONS_PILOT5, MODERN_SUMMONS_REPEAT5];
 
 function nativeSkinPath(directory, skinId) {
   return `${directory}/skin-${skinId}.webp`;
@@ -1424,7 +1453,8 @@ function validateNativeSkinSourceOnly(input) {
     legacyReceiptNoAltRepeat29EvidenceText, legacyReceiptNoAltRepeat29Assets,
     modernChangeCharsPilot5EvidenceText, modernChangeCharsPilot5Assets,
     modernChangeCharsRepeat12EvidenceText, modernChangeCharsRepeat12Assets,
-    modernSummonsPilot5EvidenceText, modernSummonsPilot5Assets } = input;
+    modernSummonsPilot5EvidenceText, modernSummonsPilot5Assets,
+    modernSummonsRepeat5EvidenceText, modernSummonsRepeat5Assets } = input;
   const ids = NATIVE_SKIN_BATCHES.flatMap((batch) => batch.ids);
   const excluded = new Set(ids);
   assert.equal(excluded.size, ids.length, 'native skin source-only batch overlap');
@@ -1458,7 +1488,8 @@ function validateNativeSkinSourceOnly(input) {
   const modernChangeCharsPilot5Count = validateNativeSkinBatch(MODERN_CHANGECHARS_PILOT5, modernChangeCharsPilot5EvidenceText, modernChangeCharsPilot5Assets, heroIdentities);
   const modernChangeCharsRepeat12Count = validateNativeSkinBatch(MODERN_CHANGECHARS_REPEAT12, modernChangeCharsRepeat12EvidenceText, modernChangeCharsRepeat12Assets, heroIdentities);
   const modernSummonsPilot5Count = validateNativeSkinBatch(MODERN_SUMMONS_PILOT5, modernSummonsPilot5EvidenceText, modernSummonsPilot5Assets, heroIdentities);
-  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count + legacyReceiptPilot5Count + legacyReceiptRepeat18Count + legacyReceiptNoAltPilot5Count + legacyReceiptNoAltRepeat29Count + modernChangeCharsPilot5Count + modernChangeCharsRepeat12Count + modernSummonsPilot5Count;
+  const modernSummonsRepeat5Count = validateNativeSkinBatch(MODERN_SUMMONS_REPEAT5, modernSummonsRepeat5EvidenceText, modernSummonsRepeat5Assets, heroIdentities);
+  return pilotCount + directCount + finalCount + mixedCount + first65Count + second65Count + third65Count + final16Count + alternateBustCount + alternateBustRepeat65Count + alternateBustResidual18Count + legacyReceiptPilot5Count + legacyReceiptRepeat18Count + legacyReceiptNoAltPilot5Count + legacyReceiptNoAltRepeat29Count + modernChangeCharsPilot5Count + modernChangeCharsRepeat12Count + modernSummonsPilot5Count + modernSummonsRepeat5Count;
 }
 
 function validateNativeSkinBatch({
@@ -1742,6 +1773,8 @@ export async function loadM05GInputs(root = process.cwd()) {
   input.modernChangeCharsRepeat12Assets = await loadNativeSkinBatch(root, MODERN_CHANGECHARS_REPEAT12);
   input.modernSummonsPilot5EvidenceText = await readFile(resolve(root, MODERN_SUMMONS_PILOT5.evidencePath), 'utf8');
   input.modernSummonsPilot5Assets = await loadNativeSkinBatch(root, MODERN_SUMMONS_PILOT5);
+  input.modernSummonsRepeat5EvidenceText = await readFile(resolve(root, MODERN_SUMMONS_REPEAT5.evidencePath), 'utf8');
+  input.modernSummonsRepeat5Assets = await loadNativeSkinBatch(root, MODERN_SUMMONS_REPEAT5);
   input.assetManifest = {};
   input.actualAssetDigests = {};
   for (const record of input.assetRegistry.records.filter((row) => row.admissionStatus === 'APPROVED')) {
