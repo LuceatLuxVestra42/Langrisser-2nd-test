@@ -5,6 +5,7 @@ import { lanceTalentDecision, lanceTalentPublic } from './hero-16-talent-publica
 import { HERO_15_SOLDIER_TEXT_DECISION, HERO_15_SOLDIER_TEXT_PUBLIC } from './hero-15-soldier-text-publication-contract.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { chooseShard } from './public-build-shard-proof.mjs';
 import { createBuildFixtures } from './test-build-fixtures.mjs';
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -42,6 +43,15 @@ const heroMinimalDetailThirtyOneBatchDecision = JSON.parse(await readFile(HERO_M
 const heroMinimalDetailThirtyOneBatchConsumer = JSON.parse(await readFile(HERO_MINIMAL_DETAIL_THIRTY_ONE_BATCH_PATH, 'utf8'));
 const heroMinimalDetailFortyBatchDecision = JSON.parse(await readFile(HERO_MINIMAL_DETAIL_FORTY_BATCH_PUBLICATION_PATH, 'utf8'));
 const heroMinimalDetailFortyBatchConsumer = JSON.parse(await readFile(HERO_MINIMAL_DETAIL_FORTY_BATCH_PATH, 'utf8'));
+const shardOption = process.env.LANGRISSER_TEST_BUILD_SHARD;
+assert.ok(shardOption === undefined || shardOption === '1' || shardOption === '2', 'Invalid public build shard');
+const shard = shardOption === undefined ? undefined : Number(shardOption);
+const queued = [];
+let shardProof;
+async function schedule(label, execute) {
+  if (shard === undefined) await execute();
+  else queued.push({ label: label.trimEnd(), execute });
+}
 const temp = await mkdtemp(join(tmpdir(), 'public-build-test-'));
 const fixtures = createBuildFixtures(temp);
 const output = join(temp, 'site');
@@ -308,18 +318,22 @@ async function checkHeroDetailBuildFailures() {
     ['added', rowLiteral + ', ' + otherKey, [['NORMAL', 340], ['NORMAL', 115]]],
   ]) {
     for (const mode of modes) {
-      const dir = await mkdtemp(join(temp, 'lance-text-key-'));
-      const source = join(dir, 'source');
-      const destination = join(dir, 'package');
-      await fixtures.copy(normalSource, source);
-      if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
-      await writeFile(join(mode === '--verify-dir' ? destination : source, 'app.js'), original.replace(rowLiteral, replacement));
-      const result = run(source, mode, destination);
-      assert.equal(result.status, 1, result.stderr);
-      assert.ok(result.stderr.includes('Error: Lance Soldier text: packaged candidate keys differ from approved order: '
-        + JSON.stringify(expectedKeys)), result.stderr);
-      fixtures.rejected(`Lance ${mode}: rejected ${label} packaged Soldier text key before cache validation`);
-      await fixtures.cleanup(dir);
+      await schedule(`Lance ${mode}: rejected ${label} packaged Soldier text key before cache validation`, async () => {
+        const dir = await mkdtemp(join(temp, 'lance-text-key-'));
+        const source = join(dir, 'source');
+        const destination = join(dir, 'package');
+        await fixtures.copy(normalSource, source);
+        if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
+        await writeFile(join(mode === '--verify-dir' ? destination : source, 'app.js'), original.replace(rowLiteral, replacement));
+        const result = run(source, mode, destination);
+        assert.equal(result.status, 1, result.stderr);
+        assert.ok(result.stderr.includes('Error: Lance Soldier text: packaged candidate keys differ from approved order: '
+          + JSON.stringify(expectedKeys)), result.stderr);
+        const observed = `Lance ${mode}: rejected ${label} packaged Soldier text key before cache validation`;
+        fixtures.rejected(observed);
+        await fixtures.cleanup(dir);
+        return observed;
+      });
     }
   }
 
@@ -1186,59 +1200,71 @@ function lianaFetterInput(path, union) {
   ];
   for (const test of cases) {
     for (const mode of modes) {
-      const fixture = await mkdtemp(join(temp, `keys-${test.name}-`));
-      const source = join(fixture, 'source');
-      const destination = join(fixture, 'package');
-      await fixtures.copy(normalSource, source);
-      if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
-      const path = join(test.finalFile && mode === '--verify-dir' ? destination : source, test.decisionPath);
-      if (test.mutateSource) {
-        await writeFile(path, test.mutateSource(await readFile(path, 'utf8')));
-      } else if (test.mutate) {
-        const decision = JSON.parse(await readFile(path, 'utf8'));
-        test.mutate(decision);
-        await writeFile(path, JSON.stringify(decision, null, 2) + '\n');
-      } else {
-        await rm(path);
-      }
-      assert.deepEqual(await readFile(join(source, 'app.js')), approvedApp);
-      const result = run(source, mode, destination);
-      assert.equal(result.status, 1, `${test.name} ${mode}: ${result.stderr}`);
-      assert.ok(result.stderr.split('\n').includes(test.error(path)), result.stderr);
-      fixtures.rejected(`Hero detail ${mode}: rejected ${test.name} (exit ${result.status})`);
-      await fixtures.cleanup(fixture);
+      await schedule(`Hero detail ${mode}: rejected ${test.name} (exit 1)`, async () => {
+        const fixture = await mkdtemp(join(temp, `keys-${test.name}-`));
+        const source = join(fixture, 'source');
+        const destination = join(fixture, 'package');
+        await fixtures.copy(normalSource, source);
+        if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
+        const path = join(test.finalFile && mode === '--verify-dir' ? destination : source, test.decisionPath);
+        if (test.mutateSource) {
+          await writeFile(path, test.mutateSource(await readFile(path, 'utf8')));
+        } else if (test.mutate) {
+          const decision = JSON.parse(await readFile(path, 'utf8'));
+          test.mutate(decision);
+          await writeFile(path, JSON.stringify(decision, null, 2) + '\n');
+        } else {
+          await rm(path);
+        }
+        assert.deepEqual(await readFile(join(source, 'app.js')), approvedApp);
+        const result = run(source, mode, destination);
+        assert.equal(result.status, 1, `${test.name} ${mode}: ${result.stderr}`);
+        assert.ok(result.stderr.split('\n').includes(test.error(path)), result.stderr);
+        const observed = `Hero detail ${mode}: rejected ${test.name} (exit ${result.status})`;
+        fixtures.rejected(observed);
+        await fixtures.cleanup(fixture);
+        return observed;
+      });
     }
   }
 
   for (const file of [lanceTalentPublic,ordinaryPublic,ordinaryPublicV2,ordinaryPublicV3,ordinaryPublicV4,ordinaryPublicV5]) for (const mode of modes) {
-    const root = await mkdtemp(join(temp, 'lance-json-missing-'));
-    const source = join(root, 'source');
-    const destination = join(root, 'package');
-    await fixtures.copy(normalSource, source);
-    if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
-    await rm(join(mode === '--verify-dir' ? destination : source, file));
-    const result = run(source,mode,destination);
-    assert.equal(result.status,1);
-    assert.ok(result.stderr.split('\n').some(line=>line.includes('ENOENT') && line.includes(file)),result.stderr);
-    fixtures.rejected(`Lance ${mode}: rejected missing ${file}`);
-    await fixtures.cleanup(root);
+    await schedule(`Lance ${mode}: rejected missing ${file}`, async () => {
+      const root = await mkdtemp(join(temp, 'lance-json-missing-'));
+      const source = join(root, 'source');
+      const destination = join(root, 'package');
+      await fixtures.copy(normalSource, source);
+      if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
+      await rm(join(mode === '--verify-dir' ? destination : source, file));
+      const result = run(source,mode,destination);
+      assert.equal(result.status,1);
+      assert.ok(result.stderr.split('\n').some(line=>line.includes('ENOENT') && line.includes(file)),result.stderr);
+      const observed = `Lance ${mode}: rejected missing ${file}`;
+      fixtures.rejected(observed);
+      await fixtures.cleanup(root);
+      return observed;
+    });
   }
   for (const mode of modes) {
-    const root = await mkdtemp(join(temp, 'lance-selector-'));
-    const source = join(root, 'source');
-    const destination = join(root, 'package');
-    await fixtures.copy(normalSource, source);
-    if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
-    const owner = join(source,'tools/hero-16-talent-publication-contract.mjs');
-    const correct = await readFile(owner,'utf8');
-    const broken = correct.replace('connection.TalentSkill_IDs[star - 1]', 'connection.TalentSkill_IDs[star === 2 ? 0 : star - 1]');
-    assert.notEqual(broken,correct);
-    await writeFile(owner,broken);
-    const result = run(source,mode,destination);
-    assert.equal(result.status,1);
-    assert.match(result.stderr,/AssertionError \[ERR_ASSERTION\]: Lance two-star selector must use index 1/);
-    fixtures.rejected(`Lance ${mode}: rejected production selector reading index zero`);
-    await fixtures.cleanup(root);
+    await schedule(`Lance ${mode}: rejected production selector reading index zero`, async () => {
+      const root = await mkdtemp(join(temp, 'lance-selector-'));
+      const source = join(root, 'source');
+      const destination = join(root, 'package');
+      await fixtures.copy(normalSource, source);
+      if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
+      const owner = join(source,'tools/hero-16-talent-publication-contract.mjs');
+      const correct = await readFile(owner,'utf8');
+      const broken = correct.replace('connection.TalentSkill_IDs[star - 1]', 'connection.TalentSkill_IDs[star === 2 ? 0 : star - 1]');
+      assert.notEqual(broken,correct);
+      await writeFile(owner,broken);
+      const result = run(source,mode,destination);
+      assert.equal(result.status,1);
+      assert.match(result.stderr,/AssertionError \[ERR_ASSERTION\]: Lance two-star selector must use index 1/);
+      const observed = `Lance ${mode}: rejected production selector reading index zero`;
+      fixtures.rejected(observed);
+      await fixtures.cleanup(root);
+      return observed;
+    });
   }
   const firstIcon = 'assets/bond-materials/FetterMaterial01.png';
   const secondIcon = 'assets/bond-materials/FetterMaterial02.png';
@@ -1425,20 +1451,24 @@ function lianaFetterInput(path, union) {
   ];
   for (const [name, error, before, after] of rendererCases) {
     for (const mode of modes) {
-      const fixture = await mkdtemp(join(temp, 'hero15-display-'));
-      const source = join(fixture, 'source');
-      const destination = join(fixture, 'package');
-      await fixtures.copy(normalSource, source);
-      await changeRenderer(source, before, after);
-      if (mode === '--verify-dir') {
-        await fixtures.copy(normalPackage, destination);
-        for (const file of ['app.js', 'index.html']) await copyFile(join(source, file), join(destination, file));
-      }
-      const result = run(source, mode, destination);
-      assert.equal(result.status, 1, result.stderr);
-      assert.ok(result.stderr.includes(`AssertionError [ERR_ASSERTION]: ${error}`), result.stderr);
-      fixtures.rejected(`Hero detail ${mode}: rejected ${name}`);
-      await fixtures.cleanup(fixture);
+      await schedule(`Hero detail ${mode}: rejected ${name}`, async () => {
+        const fixture = await mkdtemp(join(temp, 'hero15-display-'));
+        const source = join(fixture, 'source');
+        const destination = join(fixture, 'package');
+        await fixtures.copy(normalSource, source);
+        await changeRenderer(source, before, after);
+        if (mode === '--verify-dir') {
+          await fixtures.copy(normalPackage, destination);
+          for (const file of ['app.js', 'index.html']) await copyFile(join(source, file), join(destination, file));
+        }
+        const result = run(source, mode, destination);
+        assert.equal(result.status, 1, result.stderr);
+        assert.ok(result.stderr.includes(`AssertionError [ERR_ASSERTION]: ${error}`), result.stderr);
+        const observed = `Hero detail ${mode}: rejected ${name}`;
+        fixtures.rejected(observed);
+        await fixtures.cleanup(fixture);
+        return observed;
+      });
     }
   }
   const isFirstBadge = "parent.textContent === 'Lv.2 · 1,500 골드'";
@@ -1492,21 +1522,33 @@ function lianaFetterInput(path, union) {
   ];
   for (const [name, mutate, error] of copyCases) {
     for (const mode of modes) {
-      const fixture = await mkdtemp(join(temp, 'icons-'));
-      const source = join(fixture, 'source');
-      const destination = join(fixture, 'package');
-      const root = mode === '--output-dir' ? source : destination;
-      await fixtures.copy(normalSource, source);
-      if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
-      await mutate(root, mode);
-      if (mode === '--verify-dir') {
-        for (const file of ['app.js', 'index.html']) await copyFile(join(destination, file), join(source, file));
-      }
-      const result = run(source, mode, destination);
-      assert.equal(result.status, 1, name + ' ' + mode);
-      assert.match(result.stderr, error);
-      fixtures.rejected(`Bond key icons ${mode}: rejected ${name}`);
-      await fixtures.cleanup(fixture);
+      await schedule(`Bond key icons ${mode}: rejected ${name}`, async () => {
+        const fixture = await mkdtemp(join(temp, 'icons-'));
+        const source = join(fixture, 'source');
+        const destination = join(fixture, 'package');
+        const root = mode === '--output-dir' ? source : destination;
+        await fixtures.copy(normalSource, source);
+        if (mode === '--verify-dir') await fixtures.copy(normalPackage, destination);
+        await mutate(root, mode);
+        if (mode === '--verify-dir') {
+          for (const file of ['app.js', 'index.html']) await copyFile(join(destination, file), join(source, file));
+        }
+        const result = run(source, mode, destination);
+        assert.equal(result.status, 1, name + ' ' + mode);
+        assert.match(result.stderr, error);
+        const observed = `Bond key icons ${mode}: rejected ${name}`;
+        fixtures.rejected(observed);
+        await fixtures.cleanup(fixture);
+        return observed;
+      });
+    }
+  }
+  if (shard !== undefined) {
+    shardProof = chooseShard(queued.map(({ label }) => label), shard);
+    const selected = queued.slice(shardProof.offset, shardProof.offset + shardProof.labels.length);
+    for (const [index, { execute }] of selected.entries()) {
+      const observed = await execute();
+      assert.equal(observed.trimEnd(), shardProof.labels[index], 'Shard execution differs from planned case');
     }
   }
 }
@@ -1726,8 +1768,19 @@ try {
   assert.throws(() => publicSitePaths(heroes, fullDetailPublicationDecision, invalid), /contract approval\/effectiveness state mismatch/);
   await validate();
   await buildSite({ verifyDir: output });
-  fixtures.reportRejections();
+  const rejections = fixtures.reportRejections();
+  if (shard !== undefined) {
+    assert.equal(rejections?.mode, 'overlay', 'Public shard requires active OverlayFS');
+    assert.equal(rejections.negativeCount, shardProof.labels.length);
+    assert.equal(rejections.negativeSHA256, shardProof.negativeSHA256);
+  }
   console.log('Public Build checks: PASS (generic approved Skin projections, registry WebP URLs, byte parity, private Evidence and allowlist negatives)');
 } finally {
   await fixtures.finish();
+}
+
+if (shard !== undefined) {
+  assert.ok(process.env.RUNNER_TEMP, 'Missing runner temp for shard proof');
+  await writeFile(join(process.env.RUNNER_TEMP, 'public-negative-proof.json'),
+    JSON.stringify(shardProof) + '\n', { flag: 'wx' });
 }

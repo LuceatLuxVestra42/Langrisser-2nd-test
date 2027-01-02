@@ -183,6 +183,7 @@ export function createBuildFixtures(temp, option = process.env.LANGRISSER_TEST_B
     if (!optedIn) return;
     const negativeSHA256 = digest.digest('hex');
     console.log('COPY_ISOLATION_REJECTIONS ' + JSON.stringify({ mode, negativeCount, negativeSHA256 }));
+    return { mode, negativeCount, negativeSHA256 };
   }
 
   return { copy, cleanup, probe, rejected, finish, reportRejections };
